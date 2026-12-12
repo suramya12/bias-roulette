@@ -31,3 +31,35 @@ body { background: var(--bg); color: var(--ink); margin: 0; font: 1rem/1.45 var(
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition: none !important; animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Keep these layers outside hit testing, including during taps on the controls. */
+.ambience, .feedback { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.ambience { z-index: -1; }
+.feedback { z-index: 90; }
+.constellation { position: absolute; inset: -24px; transition: transform .35s ease-out; }
+.mote {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--tint); box-shadow: 0 0 8px 1px var(--tint);
+  animation: drift ease-in-out infinite alternate;
+}
+.mote:nth-child(3n) { background: white; width: 2px; height: 2px; }
+.mote:nth-child(5n) { background: var(--lime); box-shadow: 0 0 8px var(--lime); }
+@keyframes drift {
+  from { opacity: .12; transform: translate(0, 35px); }
+  58% { opacity: .86; }
+  to { opacity: .3; transform: translate(24px, -52px); }
+}
+.pointer-glow {
+  position: absolute; width: 410px; height: 410px; top: -205px; left: -205px;
+  background: radial-gradient(closest-side,color-mix(in srgb,var(--tint) 17%,transparent),transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.spark-note, .sound-wave { position: absolute; }
+.spark-note { color: var(--tint); font: 700 21px/1 system-ui,sans-serif; margin: -10px; text-shadow: 0 0 10px currentColor; }
+.spark-note:nth-child(3n) { color: var(--lime); }
+.spark-note:nth-child(2n) { color: white; font-size: 15px; }
+.sound-wave { width: 116px; height: 116px; margin: -58px; border-radius: 50%; border: 2px solid var(--tint); box-shadow: 0 0 12px var(--tint), inset 0 0 15px var(--tint); }
+.lite .mote:nth-child(n+9) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ambience, .feedback { display: none; }
+}

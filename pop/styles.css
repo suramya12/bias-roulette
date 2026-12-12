@@ -1,4 +1,5 @@
 html { scroll-padding-top: 96px; }
+.mode { scroll-margin-top: 180px; }
 body { overflow-x: clip; }
 :root {
   --cyan: var(--lime);
@@ -529,4 +530,104 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
   .wheel-side .ghost { padding-inline: 10px; }
   .chart-actions { gap: 4px; }
   .chart-actions .pull { padding-inline: 14px; }
+}
+/* A fixed pin reads the moving rim. The highlight follows the actual wedge. */
+.wheel-wrap {
+  --lip: 12px;
+  padding: var(--lip);
+  isolation: isolate;
+  container-type: inline-size;
+}
+.wheel-wrap::before, .wheel-wrap::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+}
+.wheel-wrap::before {
+  inset: -7px;
+  background: repeating-conic-gradient(from -1deg, var(--tint) 0deg 2deg, transparent 2deg 6deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px) calc(100% - 2px), transparent calc(100% - 1px));
+  opacity: .58;
+}
+.wheel-wrap::after {
+  inset: -9px; z-index: -1;
+  border: 2px solid var(--tint);
+  box-shadow: 0 0 26px var(--wash), 0 0 64px var(--wash);
+  opacity: .24;
+  transition: opacity .4s;
+}
+.wheel-wrap:hover::after, .rolling::after { opacity: .83; }
+.pointer {
+  transform-origin: 50% 15%;
+  translate: -50% 0;
+  transform: none;
+  width: clamp(23px, 7cqw, 34px);
+  height: clamp(30px, 8cqw, 39px);
+  background: radial-gradient(circle at 50% 21%, #0c0c10 0 9%, #fff8 10% 12%, transparent 13%),
+    linear-gradient(110deg,#ebffbc 10%,var(--lime) 54%,#88be35);
+}
+.sector {
+  position: absolute; inset: var(--lip); border-radius: 50%; pointer-events: none;
+  background: conic-gradient(#ffffff38 0 var(--arc), transparent var(--arc));
+  mask: radial-gradient(closest-side,#0004,black);
+}
+.landed .sector {
+  background: conic-gradient(#c3fa6759 0 var(--arc), transparent var(--arc));
+  mask: radial-gradient(closest-side, #0004 20%, #0008 84%, #000 100%);
+}
+.wheel-peek {
+  position: absolute; z-index: 5; translate: -50% 0; max-width: 53%; pointer-events: none;
+  padding: 7px 12px; border-radius: 12px; background: #111118f2; border: 1px solid var(--tint);
+  color: white; box-shadow: 0 5px 18px #0007; font-size: .94rem; text-align: center; overflow-wrap: anywhere;
+}
+.spin { z-index: 1; }
+.rolling .spin { color: var(--lime); background: #17171b; box-shadow: 0 0 0 5px #101015, 0 0 0 7px var(--lime); }
+.wheel-zone:has(.rolling) .readout { color: var(--tint); }
+.wheel-zone:has(.landed) .readout { color: var(--lime); }
+
+.wheel-side { transition: border-color .35s; }
+.wheel-zone:has(.rolling) .wheel-side { border-color: color-mix(in srgb, var(--tint) 55%, transparent); }
+.hand .fin { transition: translate .2s; }
+.hand .fin:not(.empty):hover { translate: 0 -6px; }
+@media (min-width: 821px) {
+  .wheel-zone { grid-template-columns: 49% minmax(0, 1fr); gap: 4%; max-width: 1140px; }
+  .wheel-wrap { max-width: clamp(390px, 59svh, 540px); margin-block: 6px; }
+  .title { margin-top: clamp(14px,2.6svh,35px); }
+  .steps { margin: 12px auto 23px; }
+}
+@media (max-width: 820px) {
+  .wheel-wrap { --lip: 9px; width: 93%; max-width: min(410px, 42svh); }
+  .wheel-zone { gap: 15px; }
+  .steps { margin-bottom: 13px; }
+  .hand .fin.empty { padding-bottom: 0; }
+  .hand .pips:empty { display: none; }
+  .hand .fin { max-width: 76px; }
+  .hand { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .wheel-wrap { max-width: min(360px,39svh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rolling::before { animation: chase 2.2s linear infinite; opacity: 1; }
+  .landed::after { animation: echo .65s ease-out both; }
+  .landed .spin { animation: pop-hub .32s ease-out; }
+  .wheel-wrap:not(.rolling):not(.landed)::after { animation: breathe 3.5s ease-in-out infinite alternate; }
+  .rolling .sector { will-change: transform; }
+  .wheel-zone:has(.rolling) .empty::before { animation: waiting .65s infinite alternate; }
+  .wheel-zone:has(.rolling) .empty:nth-child(2)::before { animation-delay: .13s; }
+  .wheel-zone:has(.rolling) .empty:nth-child(3)::before { animation-delay: .26s; }
+  .wheel-zone:has(.rolling) .empty:nth-child(4)::before { animation-delay: .39s; }
+  .wheel-zone:has(.rolling) .empty:nth-child(5)::before { animation-delay: .52s; }
+}
+@keyframes chase { to { transform: rotate(-360deg); } }
+@keyframes waiting { to { opacity: 1; transform: translateY(-4px); } }
+@keyframes pop-hub { 40% { transform: translate(-50%,-50%) scale(1.06); } }
+@keyframes echo { 0% { opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes breathe { from { opacity: .16; } to { opacity: .53; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring-stage .ring { translate: var(--slide-x,0px) var(--slide-y,0px); transition: translate .26s; }
+  .stage-bg::before { animation: slow-pan 20s ease-in-out alternate infinite; }
+  body:has(.rolling) .stage-bg::before { opacity: .34; }
+  .stage-bg::before { transition: opacity .6s; }
+  @keyframes slow-pan { to { transform: scale(1.07) translateY(2%); } }
+  .lite .stage-bg::before { animation: none; }
 }

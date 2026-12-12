@@ -220,7 +220,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const generation = roundGeneration;
     const wasWindowed = windowed();
     const ev = duel.spin();
-    hint('Spinning…'); // the old result never sits beside a new spin
+    hint(fast ? 'Spinning…' : 'Tap again to stop early.'); // the old result never sits beside a new spin
     const name = label(items[ev.index]);
     let segment = ev.segment;
     if (wasWindowed) { showWindow(ev.index); segment = view.indexOf(ev.index); }
@@ -233,14 +233,24 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     if (!document.hidden) {
       if (!fast && !reduced.matches) $('.spin').textContent = 'STOP';
       await wheel.spin(segment, onTick, fast);
-      if (generation === roundGeneration) $('.spin').textContent = 'SPIN';
+      if (generation === roundGeneration && !fast) $('.spin').textContent = '…';
     }
     else { wheel.spin(segment, null, true); $('.readout').textContent = name; }
     if (generation !== roundGeneration) return;
+    if (!document.hidden && !reduced.matches) {
+      sound?.clack();
+      readout.animate([{ transform: 'translateY(5px)', opacity: .65 }, { transform: 'none', opacity: 1 }],
+        { duration: 240, easing: 'ease-out' });
+      if (!fast) await wait(320);
+      if (generation !== roundGeneration) return;
+    }
     if (ev.kind === 'draw') {
       await addFinalist(ev, fast);
       if (generation !== roundGeneration) return;
       if (duel.phase === 'duel') {
+        // Keep the fifth name under the pin through its card reveal.
+        if (!fast && !document.hidden) await wait(460);
+        if (generation !== roundGeneration) return;
         drawWheel();
         slots.forEach((s, f) => { s.p.textContent = pips(f); });
         hint(`Showdown! First to ${duel.target} hits wins.`);
@@ -262,11 +272,15 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     $('.auto').disabled = true;
     $('.spin').disabled = automatic;
     $('.restart').disabled = true;
-    try { await fn(); } finally { $('.spin').disabled = $('.auto').disabled = $('.restart').disabled = false; busy = false; }
+    try { await fn(); } finally {
+      if (stage !== 'done') $('.spin').textContent = 'SPIN';
+      $('.spin').disabled = $('.auto').disabled = $('.restart').disabled = false;
+      busy = false;
+    }
   }
 
   $('.spin').addEventListener('click', () => {
-    if (busy) { wheel.finish(); return; }
+    if (busy) { wheel.brake(); return; }
     run(async () => {
       invalidate(false);
       if (stage === 'done') { newGame(true); return; }

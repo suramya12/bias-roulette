@@ -330,11 +330,24 @@ try {
   await until('document.querySelector(".spin")');
   assert.equal(await evaluate('document.querySelector("#ring").childElementCount'), 0);
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await cdp('Input.dispatchMouseEvent', {type: 'mouseMoved', x: 185, y: 275});
+  await until('document.querySelector(".wheel-peek:not([hidden])")?.textContent.length > 0');
+  await evaluate('document.body.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: 18, clientY: 200 }))');
+  assert.equal(await evaluate('!!document.querySelector(".sound-wave")'), true);
+  await click('.spin');
+  await until('document.querySelector(".spin").textContent === "STOP"');
+  await delay(3100);
+  assert.equal(await evaluate('document.querySelector(".wheel-wrap").classList.contains("rolling")'), true);
+  assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 0);
+  await until('document.querySelector(".tally").textContent === "1 / 5"');
+  await until('document.querySelector(".spin").textContent === "SPIN"');
+  assert.equal(await evaluate('document.querySelector(".readout").textContent === document.querySelector(".hand .name").textContent'), true);
+  assert.equal(await evaluate('document.querySelectorAll(".sound-wave, .spark-note").length'), 0);
   await click('.spin');
   await until('document.querySelector(".spin").textContent === "STOP"');
   await click('.spin');
-  await until('document.querySelector(".tally").textContent === "1 / 5"');
-  assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 1);
+  await until('document.querySelector(".tally").textContent === "2 / 5"', 2500);
+  assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 2);
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await cdp('Network.setBlockedURLs', { urls: ['https://*'] });
 

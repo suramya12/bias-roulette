@@ -1,4 +1,5 @@
 // Draw the record once per deck/size change. Only its transform moves during a spin.
+import { spinPath, brakePath } from './spin-motion.js';
 import * as G from './game.js';
 import { reduced } from './cards.js';
 
@@ -8,7 +9,42 @@ export function createWheel(canvas) {
   const tint = theme.getPropertyValue('--tint').trim();
   const wash = theme.getPropertyValue('--wash').trim();
   let labels = [], taken = [], rotation = 0, lastSize = 0;
-  let finish = () => {};
+  const wrap = canvas.parentElement;
+  const pin = wrap.querySelector('.pointer');
+  const sector = wrap.querySelector('.sector');
+  const peek = wrap.querySelector('.wheel-peek');
+  const button = wrap.querySelector('.spin');
+  let finish = () => {}, brake = null, landed = -1;
+  let pinMotion, hoverFrame;
+
+  function illuminate(index, angle) {
+    sector.hidden = index < 0;
+    if (index >= 0) sector.style.transform = 'rotate(' + (angle + index * 360 / labels.length) + 'deg)';
+  }
+  function clearPeek() {
+    cancelAnimationFrame(hoverFrame);
+    peek.hidden = true;
+    if (!wrap.classList.contains('rolling')) illuminate(landed, rotation);
+  }
+  canvas.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || wrap.classList.contains('rolling') || !labels.length) return;
+    cancelAnimationFrame(hoverFrame);
+    hoverFrame = requestAnimationFrame(() => {
+      // Measure the stationary housing, never the rotated canvas's bounding box.
+      const rect = wrap.getBoundingClientRect();
+      const x = event.clientX - rect.left, y = event.clientY - rect.top;
+      const angle = Math.atan2(x - rect.width / 2, rect.height / 2 - y) * 180 / Math.PI;
+      const index = G.segmentAt(rotation - angle, labels.length);
+      illuminate(index, rotation);
+      peek.textContent = labels[index];
+      peek.style.left = Math.max(25, Math.min(75, 100 * x / rect.width)) + '%';
+      peek.style.top = (y < 55 ? y + 24 : y - 51) + 'px';
+      peek.hidden = false;
+    });
+  });
+  canvas.addEventListener('pointerleave', clearPeek);
+  wrap.addEventListener('pointercancel', clearPeek);
+  sector.hidden = true;
 
   function draw(force = false) {
     const size = canvas.clientWidth;
@@ -21,9 +57,9 @@ export function createWheel(canvas) {
     const step = 2 * Math.PI / n;
     ctx.setTransform(px / size, 0, 0, px / size, px / 2, px / 2);
     ctx.clearRect(-r, -r, size, size);
-    const shades = [0.22, 0.53, 0.87, 0.42].map(alpha => {
+    const shades = [0.15, 0.72, 0.34, 1].map(alpha => {
       const g = ctx.createRadialGradient(0, 0, r * .21, 0, 0, r);
-      g.addColorStop(0, '#13121b');
+      g.addColorStop(0, '#100e19');
       g.addColorStop(1, wash + Math.round(alpha * 255).toString(16).padStart(2, '0'));
       return g;
     });
@@ -48,7 +84,13 @@ export function createWheel(canvas) {
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.fillStyle = tint;
-      ctx.fillRect(r - 10, -1.5, 6, 3);
+      ctx.save();
+      ctx.rotate(-step / 2);
+      ctx.beginPath();
+      ctx.arc(r - 5, 0, r * .012, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff6e0';
+      ctx.fill();
+      ctx.restore();
       let text = labels[i];
       const width = r * .59;
       ctx.font = '620 ' + base + 'px Outfit, system-ui, sans-serif';
@@ -71,48 +113,90 @@ export function createWheel(canvas) {
   document.fonts.ready.then(() => draw(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
 
+  reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
+
   return {
     set(list, flags = []) {
       labels = list;
       taken = flags;
+      landed = -1;
+      wrap.classList.remove('landed');
+      clearPeek();
+      sector.style.setProperty('--arc', 360 / labels.length + 'deg');
       draw(true);
       canvas.setAttribute('aria-label', 'Wheel: ' + list.join(', '));
     },
     finish: () => finish(),
+    brake: () => brake?.(),
     spin(index, onTick, fast = false) {
+      landed = -1;
+      clearPeek();
+      wrap.classList.remove('landed');
       const start = rotation;
-      rotation = G.spinAngle(start, index, labels.length, fast ? 1 : 4, Math.random() * 2 - 1);
-      const transform = 'rotate(' + rotation + 'deg)';
-      canvas.style.transform = transform;
+      rotation = G.spinAngle(start, index, labels.length, fast ? 2 : 5, Math.random() * 2 - 1);
+      canvas.style.transform = 'rotate(' + rotation + 'deg)';
       if (!onTick || reduced.matches || document.hidden) {
+        landed = index;
+        illuminate(index, rotation);
         onTick?.(labels[index]);
         return Promise.resolve();
       }
-      const duration = fast ? 190 : 2450;
-      const motion = canvas.animate([{ transform: 'rotate(' + start + 'deg)' }, { transform }],
-        { duration, easing: 'cubic-bezier(.18,.69,.12,1)' });
+      const duration = fast ? 560 : 5150 + Math.random() * 550;
+      let path = spinPath(start, rotation, labels.length, fast);
+      const frames = () => path.angles.map(angle => ({ transform: 'rotate(' + angle + 'deg)' }));
+      const motion = canvas.animate(frames(), { duration, easing: 'linear', fill: 'backwards' });
+      wrap.classList.add('rolling');
       return new Promise(resolve => {
-        let frame, last = -1;
+        let frame, last = -1, lastKnock = -Infinity;
         const report = i => {
           if (i !== last) onTick(labels[i]);
           last = i;
         };
-        // Sample the animation clock with no computed-style or matrix read per frame.
-        function tick() {
-          const p = motion.effect.getComputedTiming().progress;
-          if (p != null) report(G.segmentAt(start + (rotation - start) * p, labels.length));
+        function tick(now) {
+          const p = motion.effect.getComputedTiming().progress ?? 0;
+          const angle = path.angleAt(p);
+          const i = G.segmentAt(angle, labels.length);
+          if (i !== last && now - lastKnock > 55) {
+            lastKnock = now;
+            pinMotion?.cancel();
+            pinMotion = pin.animate([
+              { rotate: '-19deg' }, { rotate: '5deg', offset: .65 }, { rotate: '0deg' },
+            ], { duration: 116, easing: 'ease-out' });
+          }
+          report(i);
+          illuminate(i, angle);
           frame = requestAnimationFrame(tick);
         }
+        // A second tap shortens the run-out without changing the draw or jumping the pointer.
+        brake = () => {
+          brake = null;
+          const p = motion.effect.getComputedTiming().progress ?? 0;
+          if (duration * (1 - p) > 1100) {
+            const angle = path.angleAt(p);
+            const speed = (path.angleAt(p + .01) - angle) / (.01 * duration);
+            path = brakePath(angle, rotation, speed, 1050);
+            motion.effect.setKeyframes(frames());
+            motion.effect.updateTiming({ duration: 1050 });
+            motion.currentTime = 0;
+          }
+          button.textContent = '…';
+        };
         finish = () => {
           finish = () => {};
+          brake = null;
           motion.onfinish = null;
           motion.cancel();
           cancelAnimationFrame(frame);
-          report(index);
+          pinMotion?.cancel();
+          wrap.classList.remove('rolling');
+          wrap.classList.add('landed');
+          landed = index;
+          illuminate(index, rotation);
+          if (!document.hidden) report(index);
           resolve();
         };
         motion.onfinish = finish;
-        if (!fast) frame = requestAnimationFrame(tick);
+        frame = requestAnimationFrame(tick);
       });
     },
   };

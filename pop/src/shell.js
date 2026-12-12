@@ -45,6 +45,8 @@ const markup = (config) => `
         <div class="wheel-wrap">
           <div class="pointer" aria-hidden="true"></div>
           <canvas class="wheel-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas>
+          <div class="sector" aria-hidden="true"></div>
+          <div class="wheel-peek" aria-hidden="true" hidden></div>
           <button class="spin" type="button">SPIN</button>
         </div>
         <div class="wheel-side">

@@ -239,3 +239,20 @@ h2 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); letter-spacing: -.04em; font-weig
   .stage-card { padding: 9px; }
   .label { font-size: 1.15rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-card, .record { transform: perspective(850px) rotateX(var(--lean-x,0deg)) rotateY(var(--lean-y,0deg)); transition: transform .2s ease-out; }
+  .stage-card .scene, .artwork .scene { scale: 1.1; translate: calc(var(--slide-x,0px) * -.65) calc(var(--slide-y,0px) * -.65); transition: translate .25s; }
+  .stage-card .figure, .artwork .figure { translate: var(--slide-x,0px) var(--slide-y,0px); transition: translate .2s, transform .26s; }
+  .stage-card:hover { translate: 0 -4px; }
+  .record { cursor: pointer; }
+  .record .sleeve { animation: float-cover 4.4s ease-in-out infinite alternate; }
+  .vinyl { translate: 55% 2%; transform: none; transition: translate .65s cubic-bezier(.22,.7,.24,1); }
+  .feature:hover .vinyl { translate: 63% 2%; transform: none; }
+  .vinyl i::after { content:""; position:absolute; inset:20%; background:linear-gradient(90deg,transparent 42%,#fffc 42% 58%,transparent 58%) top center / 100% 20% no-repeat; animation: vinyl-play 7s linear infinite; }
+  .feature:hover .vinyl i::after { animation-duration: 3s; }
+  .counts svg { animation: levels .65s ease-in-out infinite alternate; }
+  @keyframes vinyl-play { to { transform: rotate(360deg); } }
+  @keyframes float-cover { from { translate: 0 -2%; } to { translate: 0 2%; } }
+  @keyframes levels { from { scale: 1 .65; } to { scale: 1 1.08; } }
+}

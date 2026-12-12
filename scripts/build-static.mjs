@@ -9,7 +9,7 @@ const files = [
   'index.html', 'landing.css', 'landing.js', 'favicon.svg', 'landing-art',
   'data/landing.json', 'data/sets.json', 'pop/styles.css', 'pop/src',
   'src/outfit.woff2', 'src/outfit-LICENSE.txt', 'src/identity.css',
-  ...['auto-advance', 'fx', 'game', 'landing-redirect', 'passport', 'pull-machine',
+  ...['ambience', 'auto-advance', 'fx', 'game', 'landing-redirect', 'passport', 'pull-machine',
     'share-card', 'sound', 'strikes', 'toast', 'validation', 'version', 'youtube-api']
     .map(name => 'src/' + name + '.js'),
 ];
