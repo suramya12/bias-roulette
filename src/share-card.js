@@ -315,7 +315,7 @@ function paintCard(ctx, summary, covers, images) {
 
   ctx.fillStyle = '#a9a3c4';
   ctx.font = '500 21px system-ui, -apple-system, sans-serif';
-  ctx.fillText('suramya12.github.io/bias-roulette', WIDTH / 2, PANEL_Y + 1012);
+  ctx.fillText(location.host + new URL('.', location.href).pathname, WIDTH / 2, PANEL_Y + 1012);
 }
 
 function canvasToPngBlob(canvas) {

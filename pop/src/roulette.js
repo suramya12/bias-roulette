@@ -44,7 +44,7 @@ function renderAuto() {
   });
 }
 
-export function createRoulette(section, { pool, songsById, portraits, win, artistCard, songCard, fills, noun = 'artist', sound = null }) {
+export function createRoulette(section, { pool, songsById, portraits, win, artistCard, songCard, noun = 'artist', sound = null }) {
   section.append(document.querySelector('#rouletteTpl').content.cloneNode(true));
   const $ = (s) => section.querySelector(s);
   $('.autoplay').dataset.noun = noun;
@@ -61,7 +61,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     $('.hint').textContent = `No ${noun}s are available in this deck yet.`;
     return { stop() {} };
   }
-  const wheel = createWheel($('.wheel-canvas'), fills);
+  const wheel = createWheel($('.wheel-canvas'));
   const player = createPlayer($('.player'), {
     onEnd: (token) => autoplay.end(token),
     onFail: (token) => autoplay.fail(token),
@@ -117,13 +117,19 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
   /** Put a stage's pool on the wheel: every artist, or every song of the chosen artist. */
   function startStage(next, list) {
     stage = next; items = list; duel = new G.Duel(list.length); slots = [];
-    $('.hand').replaceChildren();
-    $('.readout').textContent = '';
+    $('.hand').replaceChildren(...Array.from({ length: duel.needed }, () => {
+      const empty = document.createElement('div');
+      empty.className = 'fin empty';
+      empty.setAttribute('aria-hidden', 'true');
+      return empty;
+    }));
+    $('.tally').textContent = '0 / ' + duel.needed;
+    $('.readout').textContent = stage === 'artist' ? 'Draw your finalists' : chosen.name;
     drawWheel();
     const what = stage === 'artist' ? `${noun}s` : 'songs';
     hint(view
-      ? `All ${list.length} ${what} are in the draw; the wheel shows ${MAX_SLICES} at a time. Spin to draw ${duel.needed} finalists.`
-      : `All ${list.length} ${what} are on the wheel. Spin to draw ${duel.needed} finalists.`);
+      ? `Spin to draw ${duel.needed} of ${list.length} ${what}. The wheel shows ${MAX_SLICES} at a time.`
+      : `Spin to draw ${duel.needed} finalists from ${list.length} ${what}.`);
   }
 
   /** keepResult: after a finished round the MV keeps playing below; otherwise clear the old result. */
@@ -144,7 +150,8 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const card = make(items[ev.index], { size: 'mini', faceDown: true });
     const p = Object.assign(document.createElement('span'), { className: 'pips', textContent: '' });
     box.append(card, p);
-    $('.hand').append(box);
+    $('.hand .empty').replaceWith(box);
+    $('.tally').textContent = ev.count + ' / ' + ev.needed;
     slots.push({ card, p });
     if (!fast) await wait(80);
     reveal(card);
@@ -171,7 +178,8 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
       // One song: no wheel to spin. Let the winner's card land, then reveal that song and play it.
       stage = 'song'; items = songs; duel = new G.Duel(1); slots = [];
       $('.hand').replaceChildren();
-      $('.readout').textContent = '';
+      $('.readout').textContent = chosen.name;
+      $('.tally').textContent = '1 / 1';
       hint(`${chosen.name} wins${isNew ? ' and joins your collection' : ''}! Its only song plays next.`);
       if (!document.hidden) await wait(fast ? 500 : 1100);
       if (generation !== roundGeneration) return;
@@ -198,6 +206,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     hint(isNew ? 'New card collected! Spin again?' : 'Already in your collection. Spin again?');
     stage = 'done';
     $('.spin').textContent = 'AGAIN';
+    $('.readout').textContent = song.t;
     $('.auto').hidden = true;
     $('.another').hidden = G.wheelSongs(chosen, songsById, Infinity).length < 2; // one song: nothing to redo
     $('.another').textContent = `Another ${chosen.name} song`;
@@ -215,13 +224,17 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const name = label(items[ev.index]);
     let segment = ev.segment;
     if (wasWindowed) { showWindow(ev.index); segment = view.indexOf(ev.index); }
-    let last = '';
+    const readout = $('.readout');
     const onTick = (t) => {
-      $('.readout').textContent = t;
-      if (t !== last) { last = t; sound?.tick(); }
+      readout.textContent = t;
+      sound?.tick();
     };
     // Hidden tab: no animation, but the wheel and title still land on the result so they never disagree with the hint.
-    if (!document.hidden) await wheel.spin(segment, onTick, fast);
+    if (!document.hidden) {
+      if (!fast && !reduced.matches) $('.spin').textContent = 'STOP';
+      await wheel.spin(segment, onTick, fast);
+      if (generation === roundGeneration) $('.spin').textContent = 'SPIN';
+    }
     else { wheel.spin(segment, null, true); $('.readout').textContent = name; }
     if (generation !== roundGeneration) return;
     if (ev.kind === 'draw') {
@@ -237,24 +250,35 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     slots.forEach((s, f) => { s.card.classList.toggle('lit', f === ev.finalist); s.p.textContent = pips(f); });
     if (!ev.won) { hint(`${name}: ${ev.hits} of ${ev.target}. Spin again.`); return; }
     slots.forEach((s, f) => s.card.classList.toggle('lose', f !== ev.finalist));
-    if (!document.hidden) await wait(fast ? 300 : 600);
+    if (!document.hidden) await wait(fast ? 160 : 480);
     if (generation !== roundGeneration) return;
     if (stage === 'artist') await finishArtist(fast); else await finishSong();
   }
 
-  async function run(fn) {
+  async function run(fn, automatic = true) {
     if (busy) return;
     busy = true;
     sound?.unlock();
-    $('.spin').disabled = $('.auto').disabled = true;
-    try { await fn(); } finally { $('.spin').disabled = $('.auto').disabled = false; busy = false; }
+    $('.auto').disabled = true;
+    $('.spin').disabled = automatic;
+    $('.restart').disabled = true;
+    try { await fn(); } finally { $('.spin').disabled = $('.auto').disabled = $('.restart').disabled = false; busy = false; }
   }
 
-  $('.spin').addEventListener('click', () => run(async () => {
-    invalidate(false);
-    if (stage === 'done') { newGame(true); return; }
-    await step();
-  }));
+  $('.spin').addEventListener('click', () => {
+    if (busy) { wheel.finish(); return; }
+    run(async () => {
+      invalidate(false);
+      if (stage === 'done') { newGame(true); return; }
+      await step();
+    }, false);
+  });
+  $('.wheel-canvas').addEventListener('click', () => $('.spin').click());
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'Space' || event.target !== document.body || section.closest('[hidden]')) return;
+    event.preventDefault();
+    if (!event.repeat) $('.spin').click();
+  });
   // Plays every remaining spin quickly, keeping whatever has been drawn so far.
   $('.auto').addEventListener('click', () => run(async () => {
     invalidate(false);
@@ -307,5 +331,5 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
   });
   renderAuto();
   newGame();
-  return { stop: () => { invalidate(); if (busy) newGame(); } };
+  return { stop: () => { invalidate(); wheel.finish(); if (busy) newGame(); } };
 }

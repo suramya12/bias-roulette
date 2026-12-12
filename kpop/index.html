@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org; font-src https://fonts.gstatic.com; connect-src 'self'; frame-src https://www.youtube.com; media-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org; font-src 'self'; connect-src 'self'; frame-src https://www.youtube.com; media-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- YouTube needs a Referer from the embedding page (player error 153 without it). -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,25 +12,16 @@
   <meta property="og:title" content="K-pop Roulette and Top 100 · Bias Roulette">
   <meta property="og:description" content="Spin for K-pop idols and songs, or pull a photocard from the K-pop Top 100 and watch the music video.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://suramya12.github.io/bias-roulette/kpop/">
-  <meta property="og:image" content="https://suramya12.github.io/bias-roulette/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="K-pop Roulette and Top 100 · Bias Roulette">
   <meta name="twitter:description" content="Spin for K-pop idols and songs, or pull a photocard from the K-pop Top 100 and watch the music video.">
-  <meta name="twitter:image" content="https://suramya12.github.io/bias-roulette/og.png">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="../src/display-scale.js"></script>
+  <link rel="preload" href="../src/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/identity.css">
   <link rel="stylesheet" href="../pop/styles.css">
-  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="stage-bg" aria-hidden="true">
-    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
-    <canvas id="crowd"></canvas>
-  </div>
+<body data-side="kpop">
+  <div class="stage-bg" aria-hidden="true"></div>
   <noscript><p class="noscript">This game needs JavaScript.</p></noscript>
   <script type="module" src="entry.js"></script>
 </body>

@@ -48,7 +48,8 @@ export function setCardImage(art, model, size) {
   img.loading = 'lazy';
   img.decoding = 'async';
   img.referrerPolicy = 'no-referrer';
-  img.src = size === 'mini' ? smaller(src) : src;
+  img.addEventListener('error', () => img.remove(), { once: true });
+  img.src = size === 'mini' ? (model.yt ? src.replace('/hqdefault.', '/mqdefault.') : smaller(src)) : src;
   art.prepend(img);
 }
 
@@ -123,8 +124,11 @@ export function attachTilt(card) {
 /** Flip the card in, sweep a shine, count numbers up; Legendary adds sparks and a flare. */
 export function reveal(card) {
   card.classList.remove('face-down');
+  const name = card.querySelector('.name')?.textContent;
+  if (name) card.setAttribute('aria-label', name);
   if (reduced.matches) return;
   card.classList.add('reveal');
+  if (card.classList.contains('mini')) return;
   for (const b of card.querySelectorAll('.stone b')) countUp(b);
   if (card.classList.contains('legendary') && card.classList.contains('big')) {
     const host = card.parentElement;

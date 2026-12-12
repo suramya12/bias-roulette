@@ -152,6 +152,8 @@ try {
     }
   }
   const origin = 'http://localhost:5174/';
+  // Each acceptance run starts with a clean collection and Auto settings in this isolated test profile.
+  await cdp('Storage.clearDataForOrigin', { origin, storageTypes: 'local_storage' });
   const navigate = (page) => cdp('Page.navigate', { url: origin + page });
   const desktop = (height) => cdp('Emulation.setDeviceMetricsOverride', { width: 1280, height, deviceScaleFactor: 1, mobile: false });
   const phone = () => cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -161,9 +163,10 @@ try {
     return { x, y, width, height, right, bottom };
   })`);
   const click = async (selector) => {
-    const { x, y } = await evaluate(`(() => {
+    const { x, y } = await evaluate(`(async () => {
       const node = document.querySelector(${JSON.stringify(selector)});
       node.scrollIntoView({ block: 'center' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const rect = node.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     })()`);
@@ -195,16 +198,23 @@ try {
     await evaluate('document.fonts.ready.then(() => true)');
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, page + ' phone overflow');
     if (!page) {
+      await click('.stage-card[data-side="pop"]');
+      assert.equal(await evaluate("document.querySelector('.charts').href"), origin + 'pop/#top100');
+      await press('.stage-card[data-side="pop"]', 'ArrowRight');
+      assert.equal(await evaluate("document.querySelector('#genre').textContent"), 'Anime');
+      await click('#help');
+      assert.equal(await evaluate("document.querySelector('#guide').open"), true);
+      await click('#guide button');
       const json = await evaluate('performance.getEntriesByType("resource").filter(x => x.name.endsWith(".json")).map(x => new URL(x.name).pathname)');
       assert.deepEqual(json.sort(), ['/data/landing.json']);
       assert.deepEqual(await evaluate('[...document.querySelectorAll(".stage-card")].map(card => card.dataset.side)'), ['kpop', 'pop', 'anime', 'bollywood']);
       await until('[...document.querySelectorAll(".card-face img")].filter(image => image.complete && image.naturalWidth).length >= 6');
       await evaluate('localStorage.setItem("bias-roulette.lastSide","bollywood"); dispatchEvent(new PageTransitionEvent("pageshow", {persisted:true}))');
-      assert.equal(await evaluate('document.querySelector(".continue").href'), origin + 'bollywood/');
+      assert.equal(await evaluate('document.querySelector(".continue").href'), origin + 'bollywood/#roulette');
       assert.equal(await evaluate(noScroll), true, 'landing fits 390 × 844');
       const boxes = await landingBoxes();
-      assert.ok(boxes.every(({ width, height, bottom }) => width >= 350 && height < 152 && bottom < 844), 'four full-width landing strips');
-      assert.equal(new Set(boxes.map(({ y }) => y)).size, 4, 'landing phone cards stack');
+      assert.ok(boxes.every(({ width, height, bottom }) => width >= 168 && height >= 100 && height < 152 && bottom < 844), 'two-column genre covers');
+      assert.equal(new Set(boxes.map(({ y }) => y)).size, 2, 'two rows on phones');
     }
     await until('document.querySelector(' + JSON.stringify(targetSelector) + ')?.getBoundingClientRect().height > 0');
     await checkHitAreas(targetSelector);
@@ -230,7 +240,7 @@ try {
           assert.equal(await evaluate(noScroll), true, 'landing fits 1280 × 720');
           const boxes = await landingBoxes();
           assert.equal(new Set(boxes.map(({ y }) => y)).size, 1, 'landing desktop cards share a row');
-          assert.ok(boxes.every(({ width, height, right, bottom }) => Math.abs(width / height - 5 / 7) < .01 && right < 1280 && bottom < 720), 'four proportional desktop cards');
+          assert.ok(boxes.every(({ width, height, right, bottom }) => width > 240 && height > 135 && width > height && right < 1280 && bottom < 720), 'four landscape genre covers');
         }
         await shot(name + '-desktop');
         await phone();
@@ -274,6 +284,10 @@ try {
     const rounds = await evaluate('__yt.length');
     await click('#openBinder');
     assert.equal(await evaluate('document.querySelector("#binder").open && document.querySelector("#binderGrid").childElementCount > 0'), true, `${side.id}: collection opens`);
+    await click('[data-bt="s"]');
+    assert.equal(await evaluate("document.querySelector('#binderGrid').childElementCount"), 60);
+    await click('#moreCards');
+    assert.equal(await evaluate("document.querySelector('#binderGrid').childElementCount"), 120);
     await click('#closeBinder');
     // Top 100: Pull reaches the card, the player, the stats strip and the three result buttons.
     await click('#tab-top100');
@@ -310,6 +324,18 @@ try {
     console.log(`${side.label}: genre menu, Choose for me, collection, Top 100 pull, stats strip, Next, Full chart passed`);
   }
 
+  await navigate('kpop/#surprise');
+  await until('__yt.length === 1 && location.hash === "#top100"');
+  await navigate('pop/#roulette');
+  await until('document.querySelector(".spin")');
+  assert.equal(await evaluate('document.querySelector("#ring").childElementCount'), 0);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await click('.spin');
+  await until('document.querySelector(".spin").textContent === "STOP"');
+  await click('.spin');
+  await until('document.querySelector(".tally").textContent === "1 / 5"');
+  assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 1);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await cdp('Network.setBlockedURLs', { urls: ['https://*'] });
 
   for (const side of SIDES.filter((x) => x.id !== 'pop')) { // Pop's own retry, tabs and credits follow

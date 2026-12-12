@@ -3,7 +3,6 @@ import { makeCard, reveal, songModel, artistModel, reduced, setCardImage, credit
 import { createPlayer } from './player.js';
 import { createRoulette, configureAutoplay } from './roulette.js';
 import { renderShell } from './shell.js';
-import { startCrowd } from './stage.js';
 import { PullMachine } from '../../src/pull-machine.js';
 import { Sound } from '../../src/sound.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
@@ -126,6 +125,7 @@ function init(data) {
   const modeTabs = [...document.querySelectorAll('.top .toggle button')];
   const stops = {};
   let chartRendered = false;
+  let ringReady = false;
   let playingTopId = null;
   function ensureChart() {
     if (chartRendered) return;
@@ -152,7 +152,11 @@ function init(data) {
     }
     $('#titleAccent').textContent = m === 'top100' ? 'Top 100' : 'Roulette';
     if (m === 'top100') {
-      if (!deferChart) ensureChart();
+      if (!ringReady) {
+        machine.setPool(pool(), pick);
+        ringReady = true;
+      }
+      if (deferChart) scheduleChart(); else ensureChart();
       machine.activate();
     }
     for (const [k, stop] of Object.entries(stops)) if (k !== m) stop();
@@ -187,7 +191,8 @@ function init(data) {
   try { soundOn = localStorage.getItem(config.storage + '.sound') !== 'off'; } catch {}
   const sound = new Sound(soundOn);
   function soundLabel() {
-    $('#sound').textContent = sound.enabled ? 'Sound on' : 'Sound off';
+    $('#sound span').textContent = sound.enabled ? 'Sound on' : 'Sound off';
+    $('#sound').setAttribute('aria-label', sound.enabled ? 'Sound on' : 'Sound off');
     $('#sound').setAttribute('aria-pressed', String(sound.enabled));
   }
   $('#sound').addEventListener('click', () => {
@@ -201,7 +206,7 @@ function init(data) {
   // ---------- Mode 1: Roulette ----------
   stops.roulette = createRoulette($(`#deck-${config.deck}`), {
     songsById, portraits, win, artistCard, songCard, sound,
-    pool: deck.artists, fills: config.fills, noun: config.noun,
+    pool: deck.artists, noun: config.noun,
   }).stop;
 
   // ---------- Mode 2: Top 100 ----------
@@ -254,7 +259,19 @@ function init(data) {
     radius: (width, n) => Math.round((width / 2) / Math.tan(Math.PI / n) + 18),
     renderSlot: (slot, song) => {
       slot.classList.add('slot');
-      slot.replaceChildren(songCard(song, { size: 'mini', faceDown: true }));
+      // The ring only needs a sleeve. Build the full collectible once, on reveal.
+      const cover = document.createElement('div');
+      cover.className = 'card sleeve';
+      const src = videoThumbnail(song.id, 'mqdefault');
+      if (src) {
+        const img = Object.assign(document.createElement('img'), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer' });
+        img.addEventListener('error', () => img.remove(), { once: true });
+        img.src = src;
+        cover.append(img);
+      }
+      cover.append(Object.assign(document.createElement('strong'), { textContent: song.t }));
+      cover.append(Object.assign(document.createElement('small'), { textContent: song.by }));
+      slot.replaceChildren(cover);
     },
     sound, tierOf: (song) => G.songRarity(song.o).id,
     onPull: () => { topAuto.invalidate(); tPlayer.stop(); tPlayer.clearAutoPaused(); },
@@ -267,7 +284,6 @@ function init(data) {
       playTop(song, !short, isNew, () => machine.generation === token && machine.active, short);
     },
   });
-  machine.setPool(pool(), pick);
   renderRange();
   say(intro());
   for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
@@ -354,6 +370,7 @@ function init(data) {
       rank.textContent = s.o;
       rank.classList.add(tier);
       const src = videoThumbnail(s.id, 'mqdefault');
+      li.querySelector('img').addEventListener('error', e => { e.target.hidden = true; }, { once: true });
       if (src) li.querySelector('img').src = src;
       li.querySelector('.row-text b').textContent = s.t;
       li.querySelector('.row-text span').textContent = s.by;
@@ -397,15 +414,29 @@ function init(data) {
     }
     const gridWidth = $('#binderGrid').clientWidth || Math.min(innerWidth - 16, 1100);
     const firstRow = Math.max(2, Math.floor((gridWidth - 20) / 130));
-    const frag = document.createDocumentFragment();
-    list.forEach((x, index) => {
-      const id = binderTab === 'a' ? x.name : x.id;
-      const o = { size: 'mini', faceDown: !have.has(id), locked: true, lazy: index >= firstRow }; // uncollected: a plain back, no art loaded
-      const card = binderTab === 'a' ? artistCard(x, o) : songCard(x, o);
-      if (binderTab !== 'a' && o.lazy) tunePortraitImg(card);
-      frag.append(card);
-    });
-    $('#binderGrid').replaceChildren(frag);
+    // Keep a large catalogue from blocking the dialog or search on low-end phones.
+    const grid = $('#binderGrid');
+    const more = $('#moreCards');
+    let cursor = 0;
+    function appendPage() {
+      const frag = document.createDocumentFragment();
+      const end = Math.min(cursor + 60, list.length);
+      for (; cursor < end; cursor++) {
+        const x = list[cursor];
+        const owned = have.has(idOf(x));
+        const opts = { size: 'mini', faceDown: !owned, locked: true, lazy: cursor >= firstRow };
+        // Face-down cards do not need a portrait, stats or even a model.
+        const card = !owned
+          ? makeCard({ kind: binderTab === 'a' ? 'artist' : 'song', tier: { id: 'locked' } }, opts)
+          : binderTab === 'a' ? artistCard(x, opts) : songCard(x, opts);
+        frag.append(card);
+      }
+      grid.append(frag);
+      more.hidden = cursor === list.length;
+    }
+    grid.replaceChildren();
+    more.onclick = appendPage;
+    appendPage();
   }
   $('#openBinder').addEventListener('click', () => { renderBinder(); binder.showModal(); });
   $('#closeBinder').addEventListener('click', () => binder.close());
@@ -456,17 +487,18 @@ function init(data) {
   });
 
   // ---------- boot ----------
-  if ($('#crowd')) startCrowd($('#crowd'), config.crowdColors);
   updateCount();
   reportPassport();
   /** #top100 or #roulette (also the old #top link). No hash: Roulette. */
   function modeFromHash(initial = false) {
     const h = location.hash.slice(1);
-    setMode(h === 'top100' || h === 'top' ? 'top100' : 'roulette', { deferChart: initial });
+    // Consume this one-shot request so refresh and back navigation stay silent.
+    const surprise = h === 'surprise';
+    setMode(surprise || h === 'top100' || h === 'top' ? 'top100' : 'roulette', { deferChart: initial });
+    if (surprise) machine.pull();
   }
   addEventListener('hashchange', () => modeFromHash(false));
   addEventListener('pagehide', () => { for (const stop of Object.values(stops)) stop(); });
   addEventListener('pageshow', (e) => { if (e.persisted) modeFromHash(false); });
   modeFromHash(true);
-  scheduleChart();
 }

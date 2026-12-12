@@ -12,7 +12,7 @@ const SIDES = [
 
 const markup = (config) => `
   <header class="top">
-    <a class="home-link" href="../" aria-label="Bias Roulette home"><span aria-hidden="true">←</span> <span class="long">Bias Roulette</span></a>
+    <a class="brand home-link" href="../" aria-label="Bias Roulette home"><img width="32" height="32" src="../favicon.svg" alt=""><span class="long">Bias Roulette</span></a>
     <details class="genre" id="genre">
       <summary id="genreSummary"><span id="genreFirst"></span><span class="long" id="genreRest"></span> <span aria-hidden="true">▾</span></summary>
       <div class="genre-menu">${SIDES.map((side) => (side.id === config.side
@@ -23,8 +23,8 @@ const markup = (config) => `
       <button role="tab" id="tab-roulette" aria-selected="true" aria-controls="roulette" data-mode="roulette">Roulette</button>
       <button role="tab" id="tab-top100" aria-selected="false" aria-controls="top100" tabindex="-1" data-mode="top100">Top 100</button>
     </div>
-    <button class="binder-btn" id="openBinder" aria-haspopup="dialog" aria-label="Collection"><span class="long">Collection</span><span class="icon" aria-hidden="true">\u{1F0CF}</span> <b id="binderCount">0</b></button>
-    <button class="ghost sound-btn" id="sound" type="button" aria-pressed="true">Sound on</button>
+    <button class="binder-btn" id="openBinder" aria-haspopup="dialog" aria-label="Collection"><span class="long">Collection</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="4" width="13" height="17" rx="2"/><path d="M5 19 2 5l3-1"/></svg> <b id="binderCount">0</b></button>
+    <button class="ghost sound-btn" id="sound" type="button" aria-pressed="true"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button>
   </header>
 
   <main>
@@ -45,11 +45,12 @@ const markup = (config) => `
         <div class="wheel-wrap">
           <div class="pointer" aria-hidden="true"></div>
           <canvas class="wheel-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas>
-          <button class="spin">SPIN</button>
+          <button class="spin" type="button">SPIN</button>
         </div>
         <div class="wheel-side">
           <p class="readout" aria-hidden="true"></p>
           <p class="hint" role="status">Loading…</p>
+          <div class="lineup"><span>Finalists</span><span class="tally"></span></div>
           <div class="hand"></div>
           <div class="row-btns">
             <button class="ghost another" hidden>Another song</button>
@@ -128,12 +129,13 @@ const markup = (config) => `
       </div>
       <button class="close" id="closeBinder" type="button">Close <span aria-hidden="true">✕</span></button>
       <div class="binder-tools">
-        <input type="search" id="binderSearch" placeholder="Search" aria-label="Search your collection" autocomplete="off" spellcheck="false">
+        <input type="search" id="binderSearch" placeholder="Search collected cards" aria-label="Search your collection" autocomplete="off" spellcheck="false">
         <button class="chip-btn" id="binderOwned" type="button" aria-pressed="false">Collected only</button>
       </div>
     </div>
     <p class="binder-empty" id="binderEmpty" hidden></p>
     <div class="grid" id="binderGrid"></div>
+    <button class="ghost" id="moreCards" hidden>Show more cards</button>
   </dialog>
 
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
@@ -177,7 +179,7 @@ export function renderShell(config) {
 function paintInitialState(config) {
   const $ = (selector) => document.querySelector(selector);
   const h = location.hash.slice(1);
-  const mode = h === 'top100' || h === 'top' ? 'top100' : 'roulette';
+  const mode = h === 'top100' || h === 'top' || h === 'surprise' ? 'top100' : 'roulette';
   $('#roulette').hidden = mode !== 'roulette';
   $('#top100').hidden = mode !== 'top100';
   for (const tab of document.querySelectorAll('.top .toggle button')) {

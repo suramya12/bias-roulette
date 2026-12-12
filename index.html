@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; manifest-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Spin for K-pop, Pop &amp; Latin, Anime, or Bollywood, and discover music videos.">
@@ -10,102 +10,89 @@
   <meta property="og:title" content="Bias Roulette">
   <meta property="og:description" content="Spin for K-pop, Pop &amp; Latin, Anime, or Bollywood, and discover music videos.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://suramya12.github.io/bias-roulette/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bias Roulette">
   <meta name="twitter:description" content="Spin for K-pop, Pop &amp; Latin, Anime, or Bollywood, and discover music videos.">
   <script src="src/landing-redirect.js"></script>
   <title>Bias Roulette</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preload" as="image" href="landing-art/s/kpop-bg.webp" imagesrcset="landing-art/s/kpop-bg.webp 512w, landing-art/kpop-bg.webp 1024w" imagesizes="(max-width: 699px) 240px, 260px">
-  <link rel="preload" as="image" href="landing-art/s/poplatin-bg.webp" imagesrcset="landing-art/s/poplatin-bg.webp 512w, landing-art/poplatin-bg.webp 1024w" imagesizes="(max-width: 699px) 240px, 260px">
-  <link rel="preload" as="image" href="landing-art/s/anime-bg.webp" imagesrcset="landing-art/s/anime-bg.webp 512w, landing-art/anime-bg.webp 1024w" imagesizes="(max-width: 699px) 240px, 260px">
-  <link rel="preload" as="image" href="landing-art/s/bollywood-bg.webp" imagesrcset="landing-art/s/bollywood-bg.webp 512w, landing-art/bollywood-bg.webp 1024w" imagesizes="(max-width: 699px) 240px, 260px">
+  <link rel="preload" href="src/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/identity.css">
   <link rel="stylesheet" href="landing.css">
   <script type="module" src="landing.js"></script>
 </head>
-<body>
-  <canvas class="particles" aria-hidden="true"></canvas>
-  <main class="stage">
-    <div class="stage-picker">
-      <header class="stage-heading">
-        <h1 class="wordmark">Bias Roulette</h1>
-        <p class="tagline">Spin a wheel. Pull a card. Watch the video.</p>
-      </header>
-      <div class="cards">
-        <a class="stage-card" data-side="kpop" href="kpop/#roulette">
-          <div class="card-tilt"><div class="card-flip">
-            <div class="card-face">
-              <img class="card-scene" src="landing-art/s/kpop-bg.webp" srcset="landing-art/s/kpop-bg.webp 512w, landing-art/kpop-bg.webp 1024w" sizes="(max-width: 699px) 240px, 260px" decoding="async" alt="">
-              <img class="card-figure" data-src="landing-art/s/kpop-fg.webp" data-srcset="landing-art/s/kpop-fg.webp 512w, landing-art/kpop-fg.webp 1024w" sizes="(max-width: 699px) 220px, 250px" decoding="async" alt="">
-              <span class="card-seal" role="img" aria-label="Today's drop: ready"></span>
-              <div class="card-copy">
-                <h2>K-pop</h2>
-                <p>Bias wheels, showdowns and the all-time Top 100</p>
-                <p class="stat" hidden></p>
-                <span class="enter">Enter <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-            <div class="card-back" aria-hidden="true">Bias Roulette</div>
-          </div></div>
-        </a>
-        <a class="stage-card" data-side="pop" href="pop/#roulette">
-          <div class="card-tilt"><div class="card-flip">
-            <div class="card-face">
-              <img class="card-scene" src="landing-art/s/poplatin-bg.webp" srcset="landing-art/s/poplatin-bg.webp 512w, landing-art/poplatin-bg.webp 1024w" sizes="(max-width: 699px) 240px, 260px" decoding="async" alt="">
-              <img class="card-figure" data-src="landing-art/s/poplatin-fg.webp" data-srcset="landing-art/s/poplatin-fg.webp 512w, landing-art/poplatin-fg.webp 1024w" sizes="(max-width: 699px) 220px, 250px" decoding="async" alt="">
-              <span class="card-seal" role="img" aria-label="Today's drop: ready"></span>
-              <div class="card-copy">
-                <h2>Pop &amp; Latin</h2>
-                <p>Artist roulette and a bilingual Top 100</p>
-                <p class="stat" hidden></p>
-                <span class="enter">Enter <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-            <div class="card-back" aria-hidden="true">Bias Roulette</div>
-          </div></div>
-        </a>
-        <a class="stage-card" data-side="anime" href="anime/">
-          <div class="card-tilt"><div class="card-flip">
-            <div class="card-face">
-              <img class="card-scene" src="landing-art/s/anime-bg.webp" srcset="landing-art/s/anime-bg.webp 512w, landing-art/anime-bg.webp 1024w" sizes="(max-width: 699px) 240px, 260px" decoding="async" alt="">
-              <img class="card-figure" data-src="landing-art/s/anime-fg-v2.webp" data-srcset="landing-art/s/anime-fg-v2.webp 512w, landing-art/anime-fg-v2.webp 1024w" sizes="(max-width: 699px) 220px, 250px" decoding="async" alt="">
-              <span class="card-seal" role="img" aria-label="Today's drop: ready"></span>
-              <div class="card-copy">
-                <h2>Anime</h2>
-                <p>Openings, endings, MVs and film songs</p>
-                <p class="stat" hidden></p>
-                <span class="enter">Enter <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-            <div class="card-back" aria-hidden="true">Bias Roulette</div>
-          </div></div>
-        </a>
-        <a class="stage-card" data-side="bollywood" href="bollywood/">
-          <div class="card-tilt"><div class="card-flip">
-            <div class="card-face">
-              <img class="card-scene" src="landing-art/s/bollywood-bg.webp" srcset="landing-art/s/bollywood-bg.webp 512w, landing-art/bollywood-bg.webp 1024w" sizes="(max-width: 699px) 240px, 260px" decoding="async" alt="">
-              <img class="card-figure" data-src="landing-art/s/bollywood-fg.webp" data-srcset="landing-art/s/bollywood-fg.webp 512w, landing-art/bollywood-fg.webp 1024w" sizes="(max-width: 699px) 220px, 250px" decoding="async" alt="">
-              <span class="card-seal" role="img" aria-label="Today's drop: ready"></span>
-              <div class="card-copy">
-                <h2>Bollywood</h2>
-                <p>Star wheels, showdowns and the Hindi film Top 100</p>
-                <p class="stat" hidden></p>
-                <span class="enter">Enter <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-            <div class="card-back" aria-hidden="true">Bias Roulette</div>
-          </div></div>
-        </a>
-        <div class="intro-card card-back" aria-hidden="true" hidden>Bias Roulette</div>
+<body data-side="kpop">
+  <header>
+    <a class="brand" href="./"><img width="34" height="34" src="favicon.svg" alt="">Bias Roulette</a>
+    <button id="help" aria-label="How to play" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17h.01"/></svg><span>How to play</span></button>
+    <button id="passportBar" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8M12 6q-3 4 0 8 3-4 0-8M9 17h6"/></svg>Passport<b hidden></b></button>
+  </header>
+  <main>
+    <section class="feature" aria-labelledby="genre">
+      <div class="copy">
+        <div class="counts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" stroke-width="2.5"/></svg><span>Music roulette</span></div>
+        <h1 id="genre" aria-live="polite">K-pop</h1>
+        <p>Spin for your bias, then let their songs battle it out for the winning music video.</p>
+        <div class="actions">
+          <a class="continue" href="kpop/#roulette"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4.5a1 1 0 0 1 1.5-.9l13 7.5a1 1 0 0 1 0 1.8l-13 7.5a1 1 0 0 1-1.5-.9Z"/></svg>Play roulette</a>
+          <a class="charts" href="kpop/#top100"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m5 10V4m6 16V8m5 12v-7" stroke-width="3"/></svg>Top 100</a>
+        </div>
       </div>
-      <div class="stage-footer">
-        <button class="passport-bar" id="passportBar" type="button" aria-haspopup="dialog"></button>
-        <a class="continue" hidden></a>
+      <div class="record" aria-hidden="true">
+        <div class="vinyl"><i></i></div>
+        <div class="sleeve">
+          <div class="artwork"><img class="scene" src="landing-art/kpop-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/kpop-fg.webp" alt="" decoding="async"></div>
+          <img class="mark" width="32" height="32" alt="" src="favicon.svg">
+          <div class="barcode"></div>
+        </div>
       </div>
+    </section>
+    <div class="library">
+      <h2>Choose a genre</h2>
+      <button id="surprise" title="Pull a Top 100 card from a random genre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2q3 0 6 5l1 2q3 5 6 5h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Surprise me</button>
+    </div>
+    <div class="cards" role="group" aria-label="Genre">
+      <button class="stage-card" data-side="kpop" data-description="Spin for your bias, then let their songs battle it out for the winning music video." aria-pressed="true">
+        <span class="card-face"><img class="scene" src="landing-art/s/kpop-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/s/kpop-fg.webp" alt="" decoding="async"></span>
+        <span class="label">K-pop</span>
+        <span class="stat" hidden></span>
+        <span class="active" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" stroke-width="2.5"/></svg></span>
+      </button>
+      <button class="stage-card" data-side="pop" data-description="From English pop to Latin hits, spin for an artist and find out which song wins." aria-pressed="false">
+        <span class="card-face"><img class="scene" src="landing-art/s/poplatin-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/s/poplatin-fg.webp" alt="" decoding="async"></span>
+        <span class="label">Pop &amp; Latin</span>
+        <span class="stat" hidden></span>
+        <span class="active" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" stroke-width="2.5"/></svg></span>
+      </button>
+      <button class="stage-card" data-side="anime" data-description="Draw a title and spin through openings, endings and film songs to find your next video." aria-pressed="false">
+        <span class="card-face"><img class="scene" src="landing-art/s/anime-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/s/anime-fg-v2.webp" alt="" decoding="async"></span>
+        <span class="label">Anime</span>
+        <span class="stat" hidden></span>
+        <span class="active" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" stroke-width="2.5"/></svg></span>
+      </button>
+      <button class="stage-card" data-side="bollywood" data-description="Spin for a Bollywood star, then pick a winner from their Hindi film songs." aria-pressed="false">
+        <span class="card-face"><img class="scene" src="landing-art/s/bollywood-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/s/bollywood-fg.webp" alt="" decoding="async"></span>
+        <span class="label">Bollywood</span>
+        <span class="stat" hidden></span>
+        <span class="active" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" stroke-width="2.5"/></svg></span>
+      </button>
     </div>
   </main>
-
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="sheet-head">
+      <h2 id="guideTitle">How to play</h2>
+      <button class="sheet-close">Close</button>
+    </div>
+    <div class="sheet-body">
+      <h3>Roulette</h3>
+      <p>Pick a genre and tap Play roulette. Spin to draw up to five finalists. In the showdown, the first to three hits wins. Repeat with their songs to play the winning video.</p>
+      <p>Use <strong>Choose for me</strong> to finish the round automatically. Turn on <strong>Auto</strong> to keep the music going.</p>
+      <h3>Top 100</h3>
+      <p>Pick a range and pull a card. Tap the ring again to stop it early. Surprise me pulls a card from a random genre.</p>
+      <h3>Collection &amp; Passport</h3>
+      <p>Winners and pulls go into your genre collection. Open Passport to track sets across genres. Progress is saved in this browser.</p>
+    </div>
+  </dialog>
   <dialog class="passport-sheet" id="passportSheet" aria-labelledby="passportTitle">
     <div class="sheet-head">
       <div class="sheet-ring" id="sheetRing"></div>

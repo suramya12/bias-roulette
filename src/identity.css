@@ -1,0 +1,33 @@
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  src: url(outfit.woff2) format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --lime: #c3fa67;
+  --gold: #ffda82;
+  --ink: #fbfafc;
+  --muted: #b6b5c1;
+  --line: #ffffff21;
+  --body: Outfit, system-ui, sans-serif;
+  --display: var(--body);
+  --bg: #0c0c10;
+  --panel: #ffffff08;
+  --menu-bg: #1c1c24;
+  --dialog-bg: #121218;
+}
+[data-side=kpop] { --tint: #b999ff; --wash: #6139b3; --scene: url(../landing-art/s/kpop-bg.webp); }
+[data-side=pop] { --tint: #ffb078; --wash: #aa4024; --scene: url(../landing-art/s/poplatin-bg.webp); }
+[data-side=anime] { --tint: #ff8099; --wash: #972447; --scene: url(../landing-art/s/anime-bg.webp); }
+[data-side=bollywood] { --tint: #57ebca; --wash: #007868; --scene: url(../landing-art/s/bollywood-bg.webp); }
+body { background: var(--bg); color: var(--ink); margin: 0; font: 1rem/1.45 var(--body); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 750 1.45rem/1 var(--body); letter-spacing: -.055em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand img { transition: transform .5s ease; }
+.brand:hover img { transform: rotate(135deg); }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { transition: none !important; animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
