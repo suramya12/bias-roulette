@@ -2,7 +2,8 @@
 import { fileURLToPath } from 'node:url';
 import { serveStatic } from '../../scripts/static-server.mjs';
 
-const PUBLIC = ['pop/index.html', 'pop/styles.css', 'pop/src/', 'pop/data/', 'favicon.svg',
+const PUBLIC = ['pop/index.html', 'pop/styles.css', 'pop/src/', 'pop/data/', 'favicon.svg', 'landing-art/',
+  'src/identity.css', 'src/ambience.js', 'src/outfit.woff2', 'src/passport.js', 'src/toast.js', 'src/version.js',
   'src/display-scale.js', 'src/pull-machine.js', 'src/game.js', 'src/fx.js', 'src/sound.js',
   'src/auto-advance.js', 'src/strikes.js', 'src/youtube-api.js', 'src/validation.js'];
 

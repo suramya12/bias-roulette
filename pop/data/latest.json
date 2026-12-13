@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-17",
+ "asOf": "2026-12-13",
  "Taylor Swift": {
   "id": "mw3kSNIxjqo",
   "title": "Taylor Swift - Patient Zero (Official Music Video)",
@@ -7,10 +7,11 @@
   "channel": "Taylor Swift"
  },
  "The Weeknd": {
-  "id": "8zHWTsdnC7A",
-  "title": "The Weeknd - Baptized In Fear (Official Music Video)",
-  "published": "2025-06-06",
-  "channel": "TheWeekndVEVO"
+  "id": "hX9S94XsySk",
+  "title": "The Weeknd - Hong Kong (feat. 王菲季候風) (Official Music Video)",
+  "published": "2026-12",
+  "channel": "The Weeknd",
+  "views": 41544763
  },
  "Bruno Mars": {
   "id": "1l7wbZmdtys",
@@ -199,10 +200,11 @@
   "channel": "Marshmello"
  },
  "Alan Walker": {
-  "id": "h73KXh4RkjA",
-  "title": "Alan Walker & KIDDO - INDIAN SUMMER (Official Music Video)",
-  "published": "2026-10-30",
-  "channel": "Alan Walker"
+  "id": "xpRB5Huqe9Y",
+  "title": "Alan Walker & Raul (ラウール) - YUME (Official Music Video)",
+  "published": "2026-12",
+  "channel": "Alan Walker",
+  "views": 4146847
  },
  "Juice WRLD": {
   "id": "LW_BSEjgBss",
@@ -235,10 +237,11 @@
   "channel": "ZaraLarssonMusicVEVO"
  },
  "Sean Paul": {
-  "id": "WASMvLC1g7A",
-  "title": "Sean Paul, Marcus I - Stepping Stone (Official Video)",
-  "published": "2025-10-17",
-  "channel": "SeanPaulVEVO"
+  "id": "wwg8V4zhKpw",
+  "title": "Sean Paul & Amanda Reifer \"No One\" (Official Music Video)",
+  "published": "2026-12",
+  "channel": "Sean Paul",
+  "views": 996528
  },
  "Akon": {
   "id": "YGGVCMh4HBM",
@@ -337,16 +340,18 @@
   "channel": "RickyMartinVEVO"
  },
  "Feid": {
-  "id": "e2dRcsc98m4",
-  "title": "Feid - A Xon De Que (Official Video)",
-  "published": "2026-09-18",
-  "channel": "FeidVEVO"
+  "id": "LE_ga8K_4p8",
+  "title": "Feid, Snoop Dogg - GRACIAS (Official Video)",
+  "published": "2026-12",
+  "channel": "FeidVEVO",
+  "views": 2248233
  },
  "Myke Towers": {
-  "id": "5j8fIDh1V0A",
-  "title": "Myke Towers - TE IMAGINO (Official Music Video)",
-  "published": "2026-10-22",
-  "channel": "Myke Towers"
+  "id": "N6AzI_oU6LE",
+  "title": "Myke Towers & Rauw Alejandro - TREMENDO DESASTRE (Official Music Video)",
+  "published": "2026-12",
+  "channel": "Myke Towers",
+  "views": 17622287
  },
  "ROSALÍA": {
   "id": "u7pr0p3ShXU",
@@ -385,10 +390,11 @@
   "channel": "wisinofficalVEVO"
  },
  "Yandel": {
-  "id": "-oX-Rr15obY",
-  "title": "Yandel, Kapo - Rondando (Official Video) / Infinito",
-  "published": "2026-01-30",
-  "channel": "Yandel"
+  "id": "XgYdyfinUmA",
+  "title": "Yandel, Grupo Frontera - Mascara (Official Video)",
+  "published": "2026-12",
+  "channel": "Yandel",
+  "views": 2944916
  },
  "Quevedo": {
   "id": "7cHRcVDPnR0",
@@ -439,10 +445,11 @@
   "channel": "RitaOraVEVO"
  },
  "Hilary Duff": {
-  "id": "TJnu8KEtCqY",
-  "title": "Hilary Duff - My Kind (Official Video)",
-  "published": "2015-07-15",
-  "channel": "HilaryDuffVEVO"
+  "id": "aBVz4XHaSTo",
+  "title": "Hilary Duff - All You Want for Christmas is Me (Official Video)",
+  "published": "2026-12",
+  "channel": "Hilary Duff",
+  "views": 279585
  },
  "Nelly Furtado": {
   "id": "lHYEMWFuErM",
@@ -534,6 +541,48 @@
   "published": "2024-01-12",
   "channel": "FantasiaVEVO"
  },
+ "Paul McCartney": {
+  "id": "2L86g0b3NCE",
+  "title": "Paul McCartney - Chelsea Boots (Official Video)",
+  "published": "2026-12",
+  "channel": "PaulMcCartneyVEVO",
+  "views": 391462
+ },
+ "Imagine Dragons": {
+  "id": "Ps7mzz66Iwg",
+  "title": "Imagine Dragons, Lil Baby - Don't Forget Where You Came From (Official Music Video)",
+  "published": "2026-12",
+  "channel": "ImagineDragonsVEVO",
+  "views": 776857
+ },
+ "Ozuna": {
+  "id": "Upwv_9hJbAs",
+  "title": "Ozuna x De La Rose - Malas Ideas (Video Oficial)",
+  "published": "2026-12",
+  "channel": "Ozuna",
+  "views": 13333685
+ },
+ "Anuel AA": {
+  "id": "jaH9yYArVy0",
+  "title": "Anuel AA - BICHOTE ( Video Oficial ) | R.H.L.M 2",
+  "published": "2026-12",
+  "channel": "Anuel AA",
+  "views": 16867624
+ },
+ "Manuel Turizo": {
+  "id": "s0_oaWXa6R0",
+  "title": "Manuel Turizo x Kapo - COGIENDO PAREJA (Video Oficial)",
+  "published": "2026-12",
+  "channel": "Manuel Turizo",
+  "views": 388395
+ },
+ "Pabllo Vittar": {
+  "id": "rg8m1elYJWc",
+  "title": "Pabllo Vittar - BAD GOOD (Official Video)",
+  "published": "2026-12",
+  "channel": "Pabllo Vittar",
+  "views": 549177
+ },
  "_none": [
   "Ed Sheeran",
   "Justin Bieber",
@@ -562,7 +611,6 @@
   "Whitney Houston",
   "Britney Spears",
   "Freddie Mercury",
-  "Paul McCartney",
   "John Lennon",
   "Calvin Harris",
   "David Guetta",
@@ -572,7 +620,6 @@
   "Mike Posner",
   "Shaggy",
   "Coldplay",
-  "Imagine Dragons",
   "Linkin Park",
   "Twenty One Pilots",
   "Little Mix",
@@ -583,9 +630,7 @@
   "Major Lazer",
   "LMFAO",
   "Bad Bunny",
-  "Ozuna",
   "Becky G",
-  "Anuel AA",
   "Enrique Iglesias",
   "Nicky Jam",
   "Peso Pluma",
@@ -593,7 +638,6 @@
   "Don Omar",
   "Anitta",
   "Bizarrap",
-  "Manuel Turizo",
   "Danny Ocean",
   "Sech",
   "TINI",

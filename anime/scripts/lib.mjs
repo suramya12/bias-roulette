@@ -63,6 +63,11 @@ function extractAssignment(html, name) {
 }
 
 export const extractInitialData = html => extractAssignment(html, 'ytInitialData');
+// YouTube serves some search pages in a newer layout (lockupViewModel) with no videoRenderer entries.
+// Those pages parse but list nothing, so callers treat them as a failed request and ask again.
+export function assertSearchLayout(html) {
+  if (!html.includes('"videoRenderer"') && html.includes('"lockupViewModel"')) throw new Error('search results came in a layout this script cannot read');
+}
 export const extractPlayerResponse = html => extractAssignment(html, 'ytInitialPlayerResponse');
 
 export function playability(html) {

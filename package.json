@@ -1,9 +1,9 @@
 {
   "name": "bias-roulette",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "K-pop roulette game with a built-in YouTube player. Static site, no dependencies.",
+  "description": "Music roulette for K-pop, Pop & Latin, Anime and Bollywood with a built-in YouTube player. Static site, no dependencies.",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "lan": "node scripts/serve.mjs --lan",
@@ -20,6 +20,8 @@
     "sets": "node scripts/sets.mjs",
     "data:kpop": "node scripts/kpop-engine-data.mjs",
     "kpop:views": "node scripts/kpop-views.mjs",
-    "data:anime-engine": "node anime/scripts/engine-data.mjs"
+    "data:anime-engine": "node anime/scripts/engine-data.mjs",
+    "bollywood:resolve": "node bollywood/scripts/resolve.mjs",
+    "build": "node scripts/build-static.mjs"
   }
 }

@@ -78,7 +78,7 @@ export function createWheel(canvas) {
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, r - 1, -step / 2, step / 2);
       ctx.closePath();
-      ctx.fillStyle = shades[i % shades.length];
+      ctx.fillStyle = shades[i === n - 1 && n > 1 && i % shades.length === 0 ? 2 : i % shades.length];
       ctx.fill();
       ctx.strokeStyle = '#ffffff35';
       ctx.lineWidth = 1;
@@ -149,7 +149,7 @@ export function createWheel(canvas) {
       return new Promise(resolve => {
         let frame, last = -1, lastKnock = -Infinity;
         const report = i => {
-          if (i !== last) onTick(labels[i]);
+          if (i !== last) onTick?.(labels[i]);
           last = i;
         };
         function tick(now) {
@@ -192,7 +192,7 @@ export function createWheel(canvas) {
           wrap.classList.add('landed');
           landed = index;
           illuminate(index, rotation);
-          if (!document.hidden) report(index);
+          report(index);
           resolve();
         };
         motion.onfinish = finish;

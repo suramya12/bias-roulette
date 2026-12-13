@@ -75,6 +75,7 @@ function resume() {
   const count = passportBar.querySelector('b');
   count.textContent = passport.summary().totalOwned.toLocaleString();
   count.hidden = count.textContent === '0';
+  passportBar.setAttribute('aria-label', count.hidden ? 'Passport' : `Passport, ${count.textContent} cards collected`);
 }
 
 document.querySelector('#surprise').addEventListener('click', () => {

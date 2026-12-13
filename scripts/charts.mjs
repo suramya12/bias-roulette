@@ -75,6 +75,7 @@ const EXTRA_VIDEOS = [
   ['ROSÉ', 'ekr2nIex040'], // APT.
   ['K/DA', 'UOxkGD8qRB4'], // POP/STARS
   ['K/DA', '3VTkBuxU4yk'], // MORE
+  ['KATSEYE', 'CjnB56tSCQI'], // Gabriela
 ];
 // The KPop Demon Hunters songs come from Sony Animation's channel page on kworb.
 const KDH_ACTS = { golden: 'HUNTR/X', 'how it\'s done': 'HUNTR/X', 'what it sounds like': 'HUNTR/X', takedown: 'HUNTR/X', free: 'HUNTR/X', 'soda pop': 'Saja Boys', 'your idol': 'Saja Boys' };

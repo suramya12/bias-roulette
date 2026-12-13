@@ -2,15 +2,22 @@
 
 Spin a wheel of idols, a showdown picks one, spin a wheel of that idol's songs, a second showdown picks one, and the music video plays in the page. Static site, no dependencies, no build step.
 
-## Three sides, one site
+## Four sides, one site
 
 | Side | Where | What |
 |---|---|---|
-| **K-pop** | [`kpop/`](kpop/) | Bias Roulette of idols, K-pop Top 100 (Real 100 / Easy 100) |
-| **Pop & Latin** | [`pop/`](pop/README.md) | Roulette of English and Latin artists (All / Favourites decks), Pop & Latin Top 100 |
-| **Anime** | [`anime/`](anime/README.md) | Surprise me ring for openings, endings, insert songs and animated MVs, with Auto, filters and backup copies. |
+| **K-pop** | [`kpop/`](kpop/) | Roulette of idols, all-time K-pop Top 100 |
+| **Pop & Latin** | [`pop/`](pop/README.md) | Roulette of English and Latin artists, Pop & Latin Top 100 |
+| **Anime** | [`anime/`](anime/README.md) | Roulette of series, films and animated MVs, Top 100 by views |
+| **Bollywood** | [`bollywood/`](bollywood/) | Roulette of 100 actresses and the songs picturised on them, Top 100 by views |
 
-Pick a side on the home page or switch from the genre menu. K-pop and Pop & Latin keep the current Roulette or Top 100 mode when you switch between them. All three sides use shared player or game modules from `src/`.
+The home page shows one genre as a record sleeve with **Play roulette** and **Top 100** buttons; pick another genre from the row below it, with the arrow keys, or by swiping the sleeve. **Surprise me** pulls a Top 100 card from a random genre. All four sides run on one engine (`pop/src/`) and switch from the genre menu without losing the current mode.
+
+## How a round goes
+
+- **Roulette**: spin to draw five finalists (the panel beside the wheel fills as they land), then a showdown wheel picks the winner; the same happens again with that winner's songs. Tap the wheel or SPIN again while it turns to stop it early. **Choose for me** plays the rest of the round by itself.
+- **Top 100**: pull a card from the ring, tap again to stop it early, and its video plays.
+- Every winner and pull goes into that genre's Collection. **Passport** on the home page tracks sets across genres.
 
 ## Run it
 
@@ -30,8 +37,10 @@ runs the game-logic tests.
 
 | Path | What it is |
 |---|---|
-| `index.html`, `landing.css`, `landing.js` | Landing page for all three sides. |
-| `kpop/index.html`, `styles.css` | K-pop page and styles. |
+| `index.html`, `landing.css`, `landing.js` | Home page for all four sides. |
+| `src/identity.css`, `src/ambience.js`, `src/outfit.woff2` | Shared look: colours per genre, the self-hosted Outfit font, pointer glow and tap ripples (off with reduced motion). |
+| `pop/src/`, `pop/styles.css` | The engine and styles every side runs on. Each side's `entry.js` configures it. |
+| `kpop/index.html`, `kpop/entry.js` | K-pop page and its engine settings. |
 | `data/cardart.json`, `art/` | Illustrated K-pop card covers and their index. |
 | `data/roster.json` | Groups, shared song sets and idols. Edit songs here. |
 | `data/overrides.json` | Your manual video picks. Never written by scripts. |
@@ -88,9 +97,16 @@ Card art is painted in the browser by `src/art.js`, in a digital cel-shaded styl
 
 `http://localhost:5173/kpop/?forceVideo=VIDEO_ID` plays that ID on every result. `IX1dkYoLHVs` (age-restricted) and `_k7gZaDjTTM` (embedding blocked) show the fallback. Old root links with `forceVideo` or a K-pop hash redirect to `kpop/`.
 
+## Other sides' songs
+
+- **Pop & Latin**: see [`pop/README.md`](pop/README.md). `node scripts/chart.mjs --fresh` inside `pop/` rebuilds everything from kworb.net.
+- **Anime**: append lines to `anime/data/seeds/*.txt`, then `npm run anime:resolve`. On a fresh clone add `-- --trust-catalog` so only the new lines are searched. Then `npm run data:anime-engine`.
+- **Bollywood**: append rows to `bollywood/data/seeds.csv`, then `npm run bollywood:resolve`. Only new rows are searched; `-- --retry-dropped` searches the dropped songs again and `-- --refresh` searches everything.
+- After any of these, `npm run landing` refreshes the counts on the home page.
+
 ## Deploy
 
-Serve `index.html`, `landing.css`, `landing.js`, `styles.css`, `kpop/`, `src/`, `data/`, `art/`, and the `index.html`, `styles.css`, `src/`, and `data/` files inside both `pop/` and `anime/`. Keep the same folder structure on a static host. Relative paths work under a sub-path, and `.nojekyll` makes GitHub Pages serve the files as they are.
+The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder.
 
-- **GitHub Pages**: push the folder to a repo, then Settings, Pages, Deploy from branch, `main`, `/ (root)`.
-- **Netlify or Cloudflare Pages**: drag the folder into the dashboard, or connect the repo with no build command and the root as output folder.
+- **GitHub Pages**: Settings, Pages, Deploy from branch, `main`, `/ (root)`.
+- **Netlify or Cloudflare Pages**: connect the repo with `npm run build` as the build command and `.cache/site` as the output folder, or no build command and the root as output folder.

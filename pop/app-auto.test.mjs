@@ -56,7 +56,7 @@ test('Top 100 Auto skips stale timers, resumes after three failures, plays hidde
     game: { top100: (s) => s, wheelSongs: () => [], dealRing: (pool) => [pool[0]], songRarity: () => ({ id: 'gold', label: 'Gold' }), collect: (col) => ({ col, isNew: true }), fmt: String, score: () => 1 },
     cards: { makeCard: () => { const el = new Element(); el.classList = { 1: 'gold', add() {}, toggle() {} }; return el; }, reveal: () => { h.reveals++; }, songModel: () => ({}), artistModel: () => ({}), setCardImage() {}, creditLine() {}, reduced: { matches: false } },
     player: { createPlayer: (host, callbacks) => { const p = { callbacks, plays: [], stops: 0, play(id, token) { this.plays.push({ id, token }); }, stop() { this.stops++; }, showAutoPaused(resume) { this.resume = resume; }, clearAutoPaused() { this.resume = null; } }; players.push(p); return p; } },
-    roulette: { createRoulette: () => ({ stop() {} }), configureAutoplay() {} }, stage: { startCrowd() {} }, shell: { renderShell() {} },
+    roulette: { createRoulette: () => ({ stop() {} }), configureAutoplay() {} }, shell: { renderShell() {} },
     passport: { report() {}, loadSets: async () => [], checkSets: () => ({ completed: [] }) }, toast: { showToast() {} },
     sound: { Sound: class { constructor(enabled) { this.enabled = enabled; } unlock() {} } },
     pull: { PullMachine: class {
@@ -74,7 +74,7 @@ test('Top 100 Auto skips stale timers, resumes after three failures, plays hidde
     const stubs = {
       './game.js': ['game', Object.keys(h.game)], './cards.js': ['cards', Object.keys(h.cards)],
       './player.js': ['player', ['createPlayer']], './roulette.js': ['roulette', ['createRoulette', 'configureAutoplay']],
-      './shell.js': ['shell', ['renderShell']], './stage.js': ['stage', ['startCrowd']],
+      './shell.js': ['shell', ['renderShell']],
       '../../src/pull-machine.js': ['pull', ['PullMachine']], '../../src/sound.js': ['sound', ['Sound']],
       '../../src/passport.js': ['passport', ['report', 'loadSets', 'checkSets']], '../../src/toast.js': ['toast', ['showToast']],
     };

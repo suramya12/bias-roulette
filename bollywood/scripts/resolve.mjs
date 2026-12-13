@@ -36,7 +36,7 @@ function searchVideos(data) {
     if (v?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO' && v.contentId && !seen.has(v.contentId)) {
       const m = v.metadata?.lockupMetadataViewModel, avatar = m?.image?.decoratedAvatarViewModel;
       const parts = (m?.metadata?.contentMetadataViewModel?.metadataRows ?? []).flatMap(r => r.metadataParts ?? []);
-      const channel = avatar?.a11yLabel?.replace(/^Go to channel /, '').replace(/ and d+ more$/, '') ?? '';
+      const channel = avatar?.a11yLabel?.replace(/^Go to channel /, '').replace(/ and \d+ more$/, '') ?? '';
       const channelId = avatar?.rendererContext?.commandContext?.onTap?.innertubeCommand?.browseEndpoint?.browseId ?? '';
       const duration = (v.contentImage?.thumbnailViewModel?.overlays ?? []).flatMap(o => o.thumbnailBottomOverlayViewModel?.badges ?? []).map(b => b.thumbnailBadgeViewModel?.text).find(t => /^\d+(?::\d{2}){1,2}$/.test(t ?? ''));
       const seconds = duration ? duration.split(':').reduce((n, p) => n * 60 + Number(p), 0) : 0;
@@ -51,7 +51,9 @@ function searchVideos(data) {
 }
 const groups = new Map();
 for (const row of rows) { const key = `${fold(row.song)}|${fold(row.film)}`; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(row); }
-const allow = /^(?:T-Series|YRF|Yash Raj Films|Saregama Music|Saregama India|Saregama GenY|Saregama Hum Bhojpuri|Saregama Music Tamil|Sony Music India|Zee Music Company|Tips Official|Tips Music|Eros Now Music|Shemaroo Filmi Gaane|Venus|Venus Movies|Ultra Bollywood|Rajshri|Goldmines Gaane Sune Ansune|Red Chillies Entertainment|Dharma Productions|Excel Entertainment|Junglee Music|Ultra Classic|Shemaroo Romantic Songs|Universal Music India|Rajshri Music|Tips Films|Eros Now|Saregama Classics|Aditya Music|Lahari Music|Sony Music South|Think Music India|Saregama Tamil|Saregama Telugu|T-Series Telugu|T-Series Tamil|Mango Music|Sun TV|Divo Music|Sony Music Kannada|Zee Music South|Speed Records)$/i;
+const allow = /^(?:T-Series|YRF|Yash Raj Films|Saregama Music|Saregama India|Saregama GenY|Saregama Hum Bhojpuri|Saregama Music Tamil|Sony Music India|Zee Music Company|Tips Official|Tips Music|Eros Now Music|Shemaroo Filmi Gaane|Venus|Venus Movies|Ultra Bollywood|Rajshri|Goldmines Gaane Sune Ansune|Red Chillies Entertainment|Dharma Productions|Excel Entertainment|Junglee Music|Ultra Classic|Shemaroo Romantic Songs|Universal Music India|Rajshri Music|Tips Films|Eros Now|Saregama Classics|Aditya Music|Lahari Music|Sony Music South|Think Music India|Saregama Tamil|Saregama Telugu|T-Series Telugu|T-Series Tamil|Mango Music|Sun TV|Divo Music|Sony Music Kannada|Zee Music South|Speed Records|SonyMusicIndiaVEVO|SonyMusicSouthVEVO|UMusicIndiaVEVO|T-Series Bollywood Classics)$/i;
+// A joint upload is listed as "Label and Other Channel": the first name is the owner.
+const allowed = channel => allow.test(channel) || allow.test(channel.split(' and ')[0]);
 const reject = /\b(?:audio|lyrical|lyrics?|jukebox|teaser|trailer|unplugged|covers?|8d|slowed|reverb|lo[ -]?fi|mashup|karaoke|instrumental|status|shorts|making|live|concert|revival|remix|remake)\b|\b(?:lp|original) recording\b|behind[ -]the[ -]scenes/i;
 let last = 0;
 async function page(url) {
@@ -69,7 +71,7 @@ async function page(url) {
   }
 }
 function gate(v, seed, search = false) {
-  if (!(search && !v.channel) && !allow.test(v.channel)) return false;
+  if (!(search && !v.channel) && !allowed(v.channel)) return false;
   const hindi = /[ऀ-ॿ]/;
   if (search && hindi.test(v.title)) return !v.seconds || (v.seconds >= 90 && v.seconds <= 600); // localized title: real check on the English watch page
   if (!contains(v.title, seed.song) || reject.test(v.title)) return false;
@@ -82,13 +84,44 @@ function gate(v, seed, search = false) {
   return ((search && !v.seconds) || (v.seconds >= 90 && v.seconds <= 600)) && (contains(v.title, seed.film) || seed.picturised_on.split(',').some(s => contains(v.title, s.trim())) || /\b(?:full video|video song)\b/i.test(v.title));
 }
 const unknown = new Map(), output = [], dropped = [], flagged = [], used = new Set();
-for (const [index, [key, group]] of [...groups].entries()) {
+// Incremental by default: songs already in data/data.json keep their video, and songs the last run
+// dropped stay dropped, so only new seed rows are searched. --refresh searches everything again;
+// --retry-dropped searches the dropped songs again (after a channel or rule change).
+const REFRESH = process.argv.includes('--refresh'), RETRY = process.argv.includes('--retry-dropped');
+const previous = REFRESH ? null : await readFile(join(root, 'data/data.json'), 'utf8').then(JSON.parse).catch(() => null);
+const review = REFRESH ? '' : await readFile(join(root, 'REVIEW.md'), 'utf8').catch(() => '');
+const section = name => (review.split(/^## /m).find(part => part.startsWith(name)) ?? '').split('\n').slice(1).filter(l => l.startsWith('- '));
+const keptSongs = new Map((previous?.songs ?? []).map(song => [`${fold(song.t)}|${fold(song.film)}`, song]));
+const keptLines = new Map(section('Resolved').map(l => [(l.match(/: ([\w\\-]{11,}) \| /)?.[1] ?? '').replaceAll('\\', ''), l]));
+const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), oldResolved = section('Resolved');
+const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
+// Two passes: everything kept or still dropped is settled first, so a run that stops early never writes a short data.json.
+const todo = [];
+for (const [key, group] of groups) {
+  const seed = group[0];
+  const kept = keptSongs.get(key), prior = oldDropped.find(l => l.startsWith(prefix(seed)));
+  // --retry-dropped never brings back a song that was taken out by hand.
+  const wasDropped = prior && (!RETRY || /Removed by hand after review\.$/.test(prior)) ? prior : null;
+  if (kept) {
+    used.add(kept.id);
+    const stars = [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
+    output.push({ key, group, song: { ...kept, stars }, line: keptLines.get(kept.id) });
+    for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
+    continue;
+  }
+  if (wasDropped) { dropped.push({ seed, line: wasDropped }); continue; }
+  // Resolved last time but no longer in data.json: taken out by hand after review, so it stays out.
+  if (!RETRY && oldResolved.some(l => l.startsWith(prefix(seed)))) { dropped.push({ seed, reason: 'Removed by hand after review.' }); continue; }
+  todo.push([key, group]);
+}
+console.log(`${output.length} kept, ${dropped.length} still dropped, ${todo.length} to search`);
+for (const [index, [key, group]] of todo.entries()) {
   const seed = group[0];
   const picks = [], checkedIds = new Set();
   for (const query of [`${seed.song} ${seed.film} official video song`, `${seed.song} ${seed.film}`]) {
     const candidates = searchVideos(extractInitialData(await page(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`)));
     if (!candidates.length) { console.warn(`No videos parsed for ${query}`); continue; }
-    for (const v of candidates) if (!allow.test(v.channel)) unknown.set(`${v.channel}|${v.channelId}`, (unknown.get(`${v.channel}|${v.channelId}`) ?? 0) + 1);
+    for (const v of candidates) if (!allowed(v.channel)) unknown.set(`${v.channel}|${v.channelId}`, (unknown.get(`${v.channel}|${v.channelId}`) ?? 0) + 1);
     for (const candidate of candidates.filter(v => gate(v, seed, true)).sort((a, b) => (b.views ?? 0) - (a.views ?? 0))) {
       if (used.has(candidate.id) || checkedIds.has(candidate.id)) continue; checkedIds.add(candidate.id);
       let html = await page(`https://www.youtube.com/watch?v=${candidate.id}`);
@@ -108,9 +141,10 @@ for (const [index, [key, group]] of [...groups].entries()) {
     if (titleStars.length && !stars.some(n => contains(best.title, n))) flagged.push({ seed, reason: `Title names ${titleStars.join(', ')} but no listed star: ${best.title}` });
     output.push({ key, group, song: { id: best.id, t: seed.song, film: seed.film, year: Number(seed.year), singers: seed.singers.split(',').map(s => s.trim()).filter(Boolean), composer: seed.composer, stars, v: best.views, backups: picks.slice(1).map(p => p.id) }, channel: best.channel, title: best.title });
   }
-  console.log(`${index + 1}/${groups.size}: ${seed.song} | ${seed.film}: ${picks.length ? picks[0].id : 'dropped'}`);
+  console.log(`${index + 1}/${todo.length}: ${seed.song} | ${seed.film}: ${picks.length ? picks[0].id : 'dropped'}`);
   await emit();
 }
+await emit();
 async function emit() {
   const songs = output.map(o => o.song).sort((a, b) => b.v - a.v || a.t.localeCompare(b.t)); songs.forEach((s, i) => { s.o = i + 1; });
   const artistMap = new Map();
@@ -120,7 +154,7 @@ async function emit() {
   const byId = new Map(songs.map(s => [s.id, s])); const totals = artists.map(a => a.songs.reduce((n, id) => n + byId.get(id).v, 0)); const max = Math.max(1, ...totals);
   artists.forEach((a, i) => { a.power = Math.max(1, Math.min(10, Math.ceil(10 * Math.log1p(totals[i]) / Math.log1p(max)))); });
   await writeFile(join(process.env.BOLLY_OUT || root, 'data/data.json'), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), artists, songs }));
-  const line = x => `- ${cell(x.seed.song)} | ${cell(x.seed.film)}: ${cell(x.reason)}`;
-  const report = [`# Bollywood resolution review`, ``, `Processed ${output.length + dropped.length} / ${groups.size}; resolved ${output.length}; flagged ${flagged.length}; dropped ${dropped.length}.`, `Artists: stars ${artists.filter(a => a.deck === 'stars').length}; voices ${artists.filter(a => a.deck === 'voices').length}; dropped ${removed.length}.`, `Unknown channels: ${unknown.size} unique channel/name pairs.`, '', '## Resolved', ...output.map(x => `- ${cell(x.song.t)} | ${cell(x.song.film)}: ${cell(x.song.id)} | ${cell(x.channel)} | ${cell(x.title)}`), '', '## Flagged', ...flagged.map(line), '', '## Dropped songs', ...dropped.map(line), '', '## Dropped artists (fewer than 3 resolved songs)', ...removed.map(a => `- ${cell(a.name)} (${cell(a.deck)}): ${a.songs.length}`), '', '## Unknown channels', ...[...unknown].sort((a, b) => b[1] - a[1]).map(([name, count]) => `- ${cell(name)}: ${count}`), ''];
+  const line = x => x.line ?? `- ${cell(x.seed.song)} | ${cell(x.seed.film)}: ${cell(x.reason)}`;
+  const report = [`# Bollywood resolution review`, ``, `Processed ${output.length + dropped.length} / ${groups.size}; resolved ${output.length}; flagged ${flagged.length}; dropped ${dropped.length}.`, `Artists: stars ${artists.filter(a => a.deck === 'stars').length}; voices ${artists.filter(a => a.deck === 'voices').length}; dropped ${removed.length}.`, `Unknown channels: ${unknown.size} unique channel/name pairs${previous ? ' (this run only)' : ''}.`, '', '## Resolved', ...output.map(x => x.line ?? `- ${cell(x.song.t)} | ${cell(x.song.film)}: ${cell(x.song.id)} | ${cell(x.channel)} | ${cell(x.title)}`), '', '## Flagged', ...flagged.map(line), '', '## Dropped songs', ...dropped.map(line), '', '## Dropped artists (fewer than 3 resolved songs)', ...removed.map(a => `- ${cell(a.name)} (${cell(a.deck)}): ${a.songs.length}`), '', '## Unknown channels', ...[...unknown].sort((a, b) => b[1] - a[1]).map(([name, count]) => `- ${cell(name)}: ${count}`), ''];
   await writeFile(join(process.env.BOLLY_OUT || root, 'REVIEW.md'), report.join('\n'));
 }

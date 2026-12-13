@@ -3,12 +3,11 @@ import { DECKS } from '../pop/src/deck.js';
 import * as G from '../pop/src/game.js';
 import { videoThumbnail } from '../src/validation.js';
 
-const fills = [['#ff2d55', '#8f0f2c'], ['#8b5cff', '#3d1d9e'], ['#3de8ff', '#0b6f96'], ['#ffd76a', '#b07400'], ['#ff7a3d', '#a33000'], ['#38f2a5', '#0a7a50']];
 const USE = { OP: 'OP', ED: 'ED', IN: 'Insert', MV: 'MV' };
 const useOf = (s) => USE[s.use] ?? s.use;
 
 start({
-  side: 'anime', label: 'Anime', noun: DECKS.anime.noun, storage: 'anime', deck: 'shows', fills, photos: false,
+  side: 'anime', label: 'Anime', noun: DECKS.anime.noun, storage: 'anime', deck: 'shows', photos: false,
   deckNote: 'Spin for an anime series, film or animated MV, then for one of its songs.',
   chartMethod: 'Ranked by official video views.',
   pool: DECKS.anime.pool,
@@ -28,7 +27,6 @@ start({
       chips: [...new Set(songs.map(useOf))], flavour: '',
     };
   },
-  crowdColors: ['#ff2d55', '#8b5cff', '#ff8fa6', '#ffd76a'],
   score: (s) => s.v,
   chartScore: (s) => (s.v > 0 ? G.fmt(s.v) + ' views' : ''),
   statStrip: (s) => [

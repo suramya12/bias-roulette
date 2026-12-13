@@ -1,6 +1,6 @@
 # Video matches
 
-1205 songs matched, 34 flagged for a look, 18 dropped (see DROPPED.md).
+1220 songs matched, 34 flagged for a look, 18 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (1205)
+## All matches (1220)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -281,8 +281,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CL | \+HWA\+ | [CL \+H₩A\+ Official Video](https://youtu.be/_6_DE4SIq44) | CL Official Channel | manual override |
 | CL | Chuck | [CL - Chuck \(Official Video\)](https://youtu.be/o0AkME8JD14) | CL | manual override |
 | CL | HELLO BITCHES | [CL - ‘HELLO BITCHES’ DANCE PERFORMANCE VIDEO](https://youtu.be/5L-4ZrOk1Tc) | CL Official Channel ✔ | alternate version |
+| CL | ICONIC | [CL - ‘ICONIC’ M/V](https://youtu.be/A_H1EH6p4A0) | THEBLACKLABEL | manual override |
 | CL | LIFTED | [CL - 'LIFTED' M/V](https://youtu.be/Mr29X77OA5g) | CL Official Channel ✔ |  |
 | CL | Lover Like Me | [CL - Lover Like Me \(Official Video\)](https://youtu.be/qoqA-th1ZPE) | CL Official Channel ✔ |  |
+| CL | SAY IT TO MY FACE | [CL - ‘SAY IT TO MY FACE’ M/V](https://youtu.be/tm9IPzsDiKo) | THEBLACKLABEL | manual override |
 | CL | SPICY | [CL - SPICY \(Official Video\)](https://youtu.be/QMwJtMJLXE0) | CL Official Channel ✔ |  |
 | CL | THE BADDEST FEMALE | [CL - 나쁜 기집애\(THE BADDEST FEMALE\) M/V](https://youtu.be/7LP4foN3Xs4) | 2NE1 ✔ |  |
 | CL | Tie a Cherry | [CL - Tie a Cherry \(Official Video\)](https://youtu.be/LrYwqmlSAK0) | CL Official Channel ✔ |  |
@@ -300,10 +302,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CNBLUE | You're So Fine | [CNBLUE \(씨엔블루\) – 이렇게 예뻤나 \(YOU’RE SO FINE\) MV](https://youtu.be/tQtdCBTcpR4) | CNBLUE \(씨엔블루\) ✔ |  |
 | Crush | Oasis | [\[MV\] Crush\(크러쉬\) \_ Oasis \(Feat. ZICO\)](https://youtu.be/_1SX7W1IfJw) | 1theK \(원더케이\) ✔ |  |
 | Crush | Rush Hour | [Crush \(크러쉬\) - 'Rush Hour \(Feat. j-hope of BTS\)' MV](https://youtu.be/PS0qkO5qty0) | Crush ✔ |  |
+| D.O. | Darling | [도경수\(D.O.\) l 'Darling' MV](https://youtu.be/KSeciQOgsWM) | 도경수\(DOH KYUNG SOO\) | manual override |
 | D.O. | Mars | [ROSÉ & Bruno Mars - APT. \(Official Music Video\)](https://youtu.be/ekr2nIex040) | ROSÉ and Bruno Mars ✔ |  |
-| D.O. | Popcorn | [Warhaus - Popcorn \(Official Video\)](https://youtu.be/3NNLYiw0YxM) | Warhaus ✔ |  |
+| D.O. | Popcorn | [도경수 Doh Kyung Soo 'Popcorn' MV](https://youtu.be/3AoruwUKQ3I) | 컴퍼니수수 Company Soosoo ✔ | manual override |
 | D.O. | Rose | [D.O. 디오 'Rose' MV](https://youtu.be/_btxV8tJM7w) | SMTOWN ✔ |  |
-| D.O. | Sing Along\! | [Sturgill Simpson - Sing Along \(Official Video\)](https://youtu.be/SpSMoBp8awM) | Johnny Blue Skies ✔ |  |
+| D.O. | Sing Along\! | [도경수 Doh Kyung Soo 'SING ALONG\!' MV](https://youtu.be/JESHGc9PXNg) | 컴퍼니수수 Company Soosoo ✔ | manual override |
 | D.O. | Somebody | [D.O. 디오 'Somebody' MV](https://youtu.be/jNYVbmVIP4A) | SMTOWN ✔ |  |
 | D.O. | That's okay | [\[STATION 3\] D.O. 디오 '괜찮아도 괜찮아 \(That's okay\)' MV](https://youtu.be/j2aQ_NqeTNw) | SMTOWN ✔ |  |
 | DAY6 | Time of Our Life | [DAY6 "Time of Our Life\(한 페이지가 될 수 있게\)" M/V](https://youtu.be/vnS_jn2uibs) | JYP Entertainment ✔ |  |
@@ -338,7 +341,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ENHYPEN | Fever | [ENHYPEN \(엔하이픈\) 'FEVER' Official MV](https://youtu.be/X7d6Dt17yHk) | HYBE LABELS ✔ |  |
 | ENHYPEN | Future Perfect \(Pass the MIC\) | [ENHYPEN \(엔하이픈\) 'Future Perfect \(Pass the MIC\)' Official MV](https://youtu.be/QMlNLo74mOw) | HYBE LABELS ✔ |  |
 | ENHYPEN | Given-Taken | [ENHYPEN \(엔하이픈\) 'Given-Taken' Official MV](https://youtu.be/nQ6wLuYvGd4) | HYBE LABELS ✔ |  |
-| ENHYPEN | I Want You | [\#ENHYPEN \(\#엔하이픈\) 'I Want You' Official MV](https://youtu.be/tngDB-qo2A0) | HYBE LABELS | manual override |
+| ENHYPEN | I Want You | [ENHYPEN \(엔하이픈\) 'I Want You' Official MV](https://youtu.be/dE_Ro8Sac2M) | HYBE LABELS | manual override |
 | ENHYPEN | No Doubt | [ENHYPEN \(엔하이픈\) 'No Doubt' Official MV](https://youtu.be/rDolt3jJRsM) | HYBE LABELS ✔ |  |
 | ENHYPEN | Sweet Venom | [ENHYPEN \(엔하이픈\) 'Sweet Venom' Official MV](https://youtu.be/qedonJosQ3g) | HYBE LABELS ✔ |  |
 | ENHYPEN | Tamed-Dashed | [ENHYPEN \(엔하이픈\) 'Tamed-Dashed' Official MV](https://youtu.be/6IRsW_TkyVA) | HYBE LABELS ✔ |  |
@@ -369,6 +372,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | EXO | Wolf | [EXO 엑소 '늑대와 미녀 \(Wolf\)' MV \(Korean Ver.\)](https://youtu.be/gAal8xHfV0c) | SMTOWN ✔ | alternate version |
 | EXO-CBX | Blooming Day | [EXO-CBX \(첸백시\) '花요일 \(Blooming Day\)' MV](https://youtu.be/Ib674A1yMtg) | SMTOWN ✔ |  |
 | EXO-CBX | Hey Mama\! | [EXO-CBX \(첸백시\) 'Hey Mama\!' MV](https://youtu.be/AOzVyVv1HtQ) | SMTOWN ✔ |  |
+| EXO-KASE | Waking Up The City | [EXO-KASE 엑소-카이세훈 'Waking Up The City' MV](https://youtu.be/wWvcqdz_jgE) | SMTOWN | manual override |
 | EXO-SC | 1 Billion Views | [EXO-SC 세훈&찬열 '10억뷰 \(1 Billion Views\) \(Feat. MOON\)' MV](https://youtu.be/9sLaT9eHAYQ) | SMTOWN ✔ |  |
 | EXO-SC | What a life | [EXO-SC 세훈&찬열 'What a life' MV](https://youtu.be/AtNBhPxVwh0) | SMTOWN ✔ |  |
 | f\(x\) | 4 Walls | [f\(x\) 에프엑스 '4 Walls' MV](https://youtu.be/4j7Umwfx60Q) | SMTOWN ✔ |  |
@@ -385,7 +389,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | G-DRAGON | TOO BAD | [G-DRAGON - TOO BAD \(feat. Anderson .Paak\) \(Official Video\)](https://youtu.be/o9DhvbqYzns) | OfficialGDRAGON ✔ |  |
 | G-DRAGON | UNTITLED, 2014 | [G-DRAGON - '무제\(無題\) \(Untitled, 2014\)' M/V](https://youtu.be/9kaCAbIXuyg) | BIGBANG ✔ |  |
 | G-DRAGON | Who You? | [G-DRAGON - 니가 뭔데\(WHO YOU?\) M/V](https://youtu.be/doFK7Eanm3I) | BIGBANG ✔ |  |
-| g.o.d | Road | [Lil Nas X - Old Town Road \(Official Video\) ft. Billy Ray Cyrus](https://youtu.be/r7qovpFAGrQ) | Lil Nas X ✔ |  |
+| g.o.d | Road | [god\(지오디\) '길\(Road\)' OFFICIAL MV](https://youtu.be/LwJ2FsAljLc) | god ✔ | manual override |
 | GD X TAEYANG | GOOD BOY | [GD X TAEYANG - GOOD BOY M/V](https://youtu.be/1ZRb1we80kM) | BIGBANG ✔ |  |
 | GFRIEND | Apple | [GFRIEND \(여자친구\) 'Apple' Official M/V](https://youtu.be/XQSse3b2ge4) | HYBE LABELS ✔ |  |
 | GFRIEND | Crossroads | [GFRIEND \(여자친구\) '교차로 \(Crossroads\)' Official M/V](https://youtu.be/kx5TWKPE5sU) | HYBE LABELS ✔ |  |
@@ -533,6 +537,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | IVE | LOVE DIVE | [IVE 아이브 'LOVE DIVE' MV](https://youtu.be/Y8JFxS1HlDo) | STARSHIP and IVE |  |
 | IVE | Off The Record | [IVE 아이브 'Off The Record' MV](https://youtu.be/_ApV7Lm87cg) | STARSHIP and IVE |  |
 | IVE | REBEL HEART | [IVE 아이브 'REBEL HEART' MV](https://youtu.be/g36q0ZLvygQ) | STARSHIP and IVE |  |
+| IVE | Renegade | [THE SQUAD \| IVE - Renegade MV](https://youtu.be/Zsxo-9dW_2Y) | STARSHIP | manual override |
 | IVE | XOXZ | [IVE 아이브 ‘XOXZ’ MV](https://youtu.be/B1ShLiq3EVc) | STARSHIP and IVE |  |
 | j-hope | Airplane | [j-hope 'Airplane' MV](https://youtu.be/8O_MwlZ2dEg) | HYBE LABELS ✔ |  |
 | j-hope | Arson | [j-hope '방화 \(Arson\)' Official MV](https://youtu.be/QmpTkkaKYSU) | HYBE LABELS ✔ |  |
@@ -606,11 +611,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JISOO & ZAYN | Eyes Closed | [JISOO X ZAYN - EYES CLOSED \(OFFICIAL MV\)](https://youtu.be/EN1tMeXQii0) | JISOO and zayn ✔ |  |
 | JISOO | earthquake | [JISOO - earthquake \(Official Music Video\)](https://youtu.be/2V6lvCUPT8I) | JISOO ✔ |  |
 | JISOO | FLOWER | [JISOO - ‘꽃\(FLOWER\)’ M/V](https://youtu.be/YudHcBIxlYw) | BLACKPINK ✔ |  |
+| JISOO | SUN SHOWERS | [JISOO - SUN SHOWERS from THE ANGRY BIRDS MOVIE 3 \(Official MV\)](https://youtu.be/REUpBcmDbTE) | JISOO | manual override |
 | JISOO | Your Love | [JISOO – Your Love Special Video \(Rainforest Wild ASIA, Singapore\)](https://youtu.be/6y70hwfVeVU) | JISOO ✔ |  |
 | JJ Project | Bounce | [JJ Project "BOUNCE" M/V](https://youtu.be/1yvic9sAg64) | GOT7 ✔ |  |
 | JJ Project | Tomorrow, Today | [JJ Project "Tomorrow, Today\(내일, 오늘\)" M/V](https://youtu.be/ktdqlQ1zhg4) | JYP Entertainment ✔ |  |
 | JOY | Hello | [JOY 조이 '안녕 \(Hello\)' MV](https://youtu.be/lNvBbh5jDcA) | SMTOWN ✔ |  |
-| JOY | Je T'aime | [\[MV\] 해이 \_ Je T'aime](https://youtu.be/kiRYllgp8dI) | 1theK \(원더케이\) ✔ |  |
+| JOY | Je T'aime | [JOY 조이 'Je T’aime' Live Video](https://youtu.be/ZYBY490Undc) | Red Velvet ✔ | manual override |
 | JOY | Love Splash\! | [JOY 조이 'Love Splash\!' MV](https://youtu.be/-2fAmkQS854) | SMTOWN ✔ |  |
 | Jung Kook | 3D | [정국 \(Jung Kook\) '3D \(feat. Jack Harlow\)' Official MV](https://youtu.be/mHNCM-YALSA) | HYBE LABELS ✔ |  |
 | Jung Kook | Dreamers | [정국 Jung Kook \(of BTS\) featuring Fahad Al Kubaisi - Dreamers \| FIFA World Cup 2022 Soundtrack](https://youtu.be/IwzkfMmNMpM) | FIFA ✔ | no MV marker in title |
@@ -637,7 +643,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KANGDANIEL | Upside Down | [강다니엘\(KANGDANIEL\) - Upside Down M/V](https://youtu.be/7ttdmB00qHk) | KONNECT Entertainment |  |
 | KANGDANIEL | What are you up to | [강다니엘\(KANGDANIEL\) - 뭐해\(What are you up to\) M/V](https://youtu.be/_-QY40Reub8) | 강다니엘 KANGDANIEL |  |
 | KANGDANIEL | Who U Are | [강다니엘\(KANGDANIEL\) - 깨워 \(Who U Are\) M/V](https://youtu.be/SQj7Ed-Z9Lk) | 강다니엘 KANGDANIEL |  |
-| KARA | Mister | [BLINGONE - 미스터 Mister Official M/V](https://youtu.be/MONePHBPUBo) | GENIE MUSIC ✔ |  |
+| KARA | Mister | [KARA - ミスター M/V](https://youtu.be/pHtDaScwNjU) | KARA Official ✔ | manual override |
 | KARA | Step | [KARA - STEP M/V](https://youtu.be/zYoYoBtLqOY) | KARA Official ✔ |  |
 | KARD | Hola Hola | [KARD - Hola Hola M/V](https://youtu.be/USx4WyrkfU4) | KARD ✔ |  |
 | KIHYUN | VOYAGER | [KIHYUN 기현 'VOYAGER' MV](https://youtu.be/K26EZJVHakE) | STARSHIP and MONSTA X |  |
@@ -659,6 +665,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JAE HWAN | Ponytail | [김재환\(KIM JAE HWAN\) - Ponytail MV](https://youtu.be/rb926gXWeDw) | 김재환 KIM JAE HWAN ✔ |  |
 | KIM JAE HWAN | The Time I Need | [김재환 \(Kim Jaehwan\) - 시간이 필요해 \(The Time I Need\) MV](https://youtu.be/t_aAAx2gtvY) | STONE MUSIC ✔ |  |
 | KIM JAE HWAN | Unforgettable | [김재환 \(KIMJAEHWAN\) - 다 잊은 줄 알았어 \(Unforgettable\) MV](https://youtu.be/ix_dXLrokBk) | STONE MUSIC ✔ |  |
+| KISS OF LIFE | Greedy | [KISS OF LIFE \(키스오브라이프\) 'Greedy' Official Music Video](https://youtu.be/9AzCkUyVmdE) | KISS OF LIFE | manual override |
 | KISS OF LIFE | Sticky | [KISS OF LIFE \(키스오브라이프\) 'Sticky' Official Music Video](https://youtu.be/IajeQM00yfE) | KISS OF LIFE ✔ |  |
 | KYUHYUN | A Million Pieces | [KYUHYUN 규현 '밀리언조각\(A Million Pieces\)' MV](https://youtu.be/wUXdWyCjs8w) | SMTOWN ✔ |  |
 | KYUHYUN | At Gwanghwamun | [KYUHYUN 규현 '광화문에서 \(At Gwanghwamun\)' MV](https://youtu.be/rUbq_IXBaYg) | SMTOWN ✔ |  |
@@ -689,7 +696,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LISA | Dream | [LISA - DREAM feat. Kentaro Sakaguchi \(Official Short Film MV\)](https://youtu.be/FMX98ROVRCE) | LLOUD Official ✔ |  |
 | LISA | FUTW | [LISA - FUTW \(Vixi Solo Version\) \(Official Music Video\)](https://youtu.be/r5VRqWkFpEQ) | LLOUD Official ✔ |  |
 | LISA | LALISA | [LISA - 'LALISA' M/V](https://youtu.be/awkkyBH2zEo) | BLACKPINK ✔ |  |
-| LISA | MONEY | [Lisa - "MONEY" F/MV](https://youtu.be/YUKKmvRB3WA) | Kpop Cloud ✔ |  |
+| LISA | Leave With Me | [LISA - Leave With Me \(Featured in Always Lalisa\) \(Official Music Video\)](https://youtu.be/M8fO5lQpfrc) | LISAOfficialVEVO | manual override |
+| LISA | MONEY | [LISA - 'MONEY' EXCLUSIVE PERFORMANCE VIDEO](https://youtu.be/dNCWe_6HAM8) | BLACKPINK ✔ | manual override |
 | LISA | Moonlit Floor | [LISA - MOONLIT FLOOR \(Official Performance Video\)](https://youtu.be/pxGM_TOgHuM) | LLOUD Official ✔ | alternate version |
 | LISA | New Woman | [LISA - NEW WOMAN feat. Rosalía \(Official Music Video\)](https://youtu.be/UxXY_hR_wzo) | LLOUD Official ✔ |  |
 | LISA | Rockstar | [LISA - ROCKSTAR \(Official Music Video\)](https://youtu.be/hbcGx4MGUMg) | LLOUD Official ✔ |  |
@@ -708,6 +716,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LOONA Odd Eye Circle | Girl Front | [\[MV\] 이달의 소녀 오드아이써클 \(LOONA/ODD EYE CIRCLE\) "Girl Front"](https://youtu.be/tyInv6RWL0Q) | loonatheworld ✔ |  |
 | LUCAS | Renegade | [LUCAS 루카스 'Renegade' MV \(Plan A\)](https://youtu.be/-SVJi2nDixU) | SMTOWN ✔ |  |
 | LUCY | Flowering | [\[MV\] LUCY \_ Flowering\(개화\)](https://youtu.be/WQdFA55hT80) | 1theK \(원더케이\) ✔ |  |
+| LUCY | 다시\! | [\[MV\] LUCY - 다시\!](https://youtu.be/CWTVVUhB4fc) | LUCY ISLAND | manual override |
 | MAMAMOO | AYA | [\[MV\] 마마무 \(MAMAMOO\) - AYA](https://youtu.be/UoI9riNffEU) | MAMAMOO ✔ |  |
 | MAMAMOO | Décalcomanie | [마마무 \(MAMAMOO\) - Décalcomanie \(데칼코마니\) MV](https://youtu.be/y2OFPvYxZuY) | STONE MUSIC ✔ |  |
 | MAMAMOO | Dingga | [\[MV\] 마마무 \(MAMAMOO\) - 딩가딩가 \(Dingga\)](https://youtu.be/dfl9KIX1WpU) | MAMAMOO ✔ |  |
@@ -778,6 +787,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MOONBIN & SANHA \(ASTRO\) | WHO | [ASTRO 아스트로 문빈&산하 - WHO ​M/V](https://youtu.be/3QlnzXjc4oI) | fantagio 판타지오 ✔ |  |
 | N.Flying | Rooftop | [\[MV\] N.Flying\(엔플라잉\) \_ Rooftop\(옥탑방\)](https://youtu.be/VpaUh_BGqE0) | 1theK \(원더케이\) ✔ |  |
 | NAYEON | ABCD | [NAYEON "ABCD" M/V](https://youtu.be/oUZttxRcPZw) | JYP Entertainment ✔ |  |
+| NAYEON | BABY ANGEL | [NAYEON “BABY ANGEL” M/V](https://youtu.be/0JQ9k6kcKVs) | JYP Entertainment | manual override |
+| NAYEON | BOY | [NAYEON “BOY” M/V](https://youtu.be/QrxDetnioXA) | JYP Entertainment | manual override |
 | NAYEON | POP\! | [NAYEON "POP\!" M/V](https://youtu.be/f6YDKF0LVWw) | JYP Entertainment ✔ |  |
 | NCT 127 | 2 Baddies | [NCT 127 엔시티 127 '질주 \(2 Baddies\)' MV](https://youtu.be/FRilMXZqNhA) | SMTOWN ✔ |  |
 | NCT 127 | Ay-Yo | [NCT 127 엔시티 127 'Ay-Yo' MV](https://youtu.be/R9XpA_zXDDI) | SMTOWN ✔ |  |
@@ -914,7 +925,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | S.COUPS X MINGYU | 5, 4, 3 \(Pretty woman\) | [에스쿱스X민규 \(SEVENTEEN\) '5, 4, 3 \(Pretty woman\) \(feat. Lay Bankz\)' Official MV](https://youtu.be/u89aNeJlyg0) | HYBE LABELS and SEVENTEEN |  |
 | S.E.S. | I'm Your Girl | [S.E.S. '\('Cause\) I'm Your Girl' MV](https://youtu.be/fBge8oUfFwU) | SMTOWN ✔ |  |
 | SEHUN | On Me | [EXO-SC 세훈&찬열 'On Me' Track MV \(SEHUN Solo\)](https://youtu.be/6SbXGBC7GU4) | EXO ✔ |  |
-| SEJEONG | Flower Way | [경하나 Kyung Hana - 꽃길 Flower Way Official M/V](https://youtu.be/z40o7Y_AQls) | GENIE MUSIC ✔ |  |
+| SEJEONG | Flower Way | [\[MV\] KIM SEJEONG - Flower Way](https://youtu.be/zumBqDr0FCk) | Jellyfish Entertainment ✔ | manual override |
 | SEJEONG | Plant | [\[MV\] SEJEONG\(세정\) \_ Plant\(화분\)](https://youtu.be/vDdQv-safCs) | 1theK \(원더케이\) ✔ |  |
 | SEJEONG | Top or Cliff | [김세정\(KIM SEJEONG\) ‘Top or Cliff' Official M/V \(Full ver.\)](https://youtu.be/-R8uBMBlUyI) | OFFICIAL KIMSEJEONG ✔ |  |
 | SEJEONG | Voyage | [\[MV\] KIM SEJEONG\(김세정\) \_ PRE-RELEASE 'Voyage\(항해\)'](https://youtu.be/8qy4LQHSqKg) | 1theK \(원더케이\) ✔ |  |
@@ -1082,6 +1093,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TAEYEON | Rain | [TAEYEON 태연 'Rain' MV](https://youtu.be/eHir_vB1RUI) | SMTOWN ✔ |  |
 | TAEYEON | Spark | [TAEYEON 태연 '불티 \(Spark\)' MV](https://youtu.be/eP4ga_fNm-E) | SMTOWN ✔ |  |
 | TAEYEON | To. X | [TAEYEON 태연 'To. X' MV](https://youtu.be/5_n6t9G2TUQ) | SMTOWN ✔ |  |
+| TAEYEON | Unspecial | [TAEYEON 태연 'Unspecial' MV](https://youtu.be/facbcD1b2B4) | SMTOWN | manual override |
 | TAEYEON | Weekend | [TAEYEON 태연 'Weekend' MV](https://youtu.be/RmuL-BPFi2Q) | SMTOWN ✔ |  |
 | TAEYEON | What Do I Call You | [TAEYEON 태연 'What Do I Call You' MV](https://youtu.be/5LbFdY6vGsQ) | SMTOWN ✔ |  |
 | TAEYEON | Why | [TAEYEON 태연 'Why' MV](https://youtu.be/WkdtmT8A2iY) | SMTOWN ✔ |  |
@@ -1099,6 +1111,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TREASURE | MY TREASURE | [TREASURE - ‘MY TREASURE’ M/V](https://youtu.be/p9LLoijPQfg) | TREASURE \(트레저\) ✔ |  |
 | TREASURE | PARADISE | [TREASURE - ‘PARADISE’ M/V](https://youtu.be/gZNQs3jA7aE) | TREASURE \(트레저\) ✔ |  |
 | TREASURE | YELLOW | [TREASURE - ‘YELLOW’ M/V](https://youtu.be/R55VGD7aYUI) | TREASURE \(트레저\) ✔ |  |
+| tripleS | Dream Drip | [tripleS\(트리플에스\) Aura ‘Dream Drip’ Official MV](https://youtu.be/eznv4iznl_w) | tripleS official | manual override |
 | tripleS | Girls Never Die | [tripleS\(트리플에스\) 'Girls Never Die' Official MV](https://youtu.be/2tda_TCjz8w) | tripleS official ✔ |  |
 | Trouble Maker | Now | [Trouble Maker - '내일은 없어 \(Now\)' M/V](https://youtu.be/6pw972Kl3L0) | Trouble Maker \(Official YouTube Channel\) ✔ |  |
 | Trouble Maker | Trouble Maker | [Trouble Maker 'Trouble Maker' M/V](https://youtu.be/s-zRAQmKUkI) | Trouble Maker \(Official YouTube Channel\) ✔ |  |
@@ -1137,7 +1150,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TWICE | Yes or Yes | [TWICE "YES or YES" M/V](https://youtu.be/mAKsZ26SabQ) | JYP Entertainment ✔ |  |
 | TWS | plot twist | [\[최초공개\] TWS\(투어스\) - 첫 만남은 계획대로 되지 않아 \(plot twist\) \(4K\) \| TWS DEBUT SHOW \| Mnet 240122 방송](https://youtu.be/9f6AdfijSTg) | M2 ✔ | no MV marker in title |
 | TXT | 0X1=LOVESONG | [TXT \(투모로우바이투게더\) '0X1=LOVESONG \(I Know I Love You\) feat. Seori' Official MV](https://youtu.be/d5bbqKYu51w) | HYBE LABELS ✔ |  |
-| TXT | Angel Bite | [TXT \(투모로우바이투게더\) ‘Angel Bite’ Official MV](https://youtu.be/Cf3daiQ4lBU) | HYBE LABELS | manual override |
+| TXT | Angel Bite | [TXT \(투모로우바이투게더\) 'Angel Bite' Official MV](https://youtu.be/M9G4guYg-i8) | HYBE LABELS | manual override |
 | TXT | Beautiful Strangers | [TXT \(투모로우바이투게더\) 'Beautiful Strangers' Official MV](https://youtu.be/IcwHopeT5gY) | HYBE LABELS ✔ |  |
 | TXT | Blue Hour | [TXT \(투모로우바이투게더\) '5시 53분의 하늘에서 발견한 너와 나' Official MV](https://youtu.be/Vd9QkWsd5p4) | HYBE LABELS | manual override |
 | TXT | Can't You See Me? | [TXT \(투모로우바이투게더\) '세계가 불타버린 밤, 우린... \(Can't You See Me?\)' Official MV](https://youtu.be/cMFHUTJ13Ys) | HYBE LABELS ✔ |  |
@@ -1151,6 +1164,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TXT | Over The Moon | [TXT \(투모로우바이투게더\) 'Over The Moon' Official MV](https://youtu.be/80SH8Z_DOnY) | HYBE LABELS ✔ |  |
 | TXT | Run Away | [TXT \(투모로우바이투게더\) '9와 4분의 3 승강장에서 너를 기다려 \(Run Away\)' Official MV](https://youtu.be/6yWPfUz0z94) | HYBE LABELS ✔ |  |
 | TXT | Sugar Rush Ride | [TXT \(투모로우바이투게더\) 'Sugar Rush Ride' Official MV](https://youtu.be/P9tKTxbgdkk) | HYBE LABELS ✔ |  |
+| TXT | Sweet Dreams | [TXT \(투모로우바이투게더\) ‘Sweet Dreams’ Official MV](https://youtu.be/T_wGArLELD0) | HYBE LABELS | manual override |
 | TZUYU | Run Away | [TZUYU "Run Away" M/V](https://youtu.be/IIrCrGAX03Y) | JYP Entertainment ✔ |  |
 | U-KNOW | Follow | [U-KNOW 유노윤호 'Follow' MV](https://youtu.be/9_gmjmIqA4M) | SMTOWN ✔ |  |
 | U-KNOW | Vuja De | [U-KNOW 유노윤호 'Vuja De' MV](https://youtu.be/szZq9FGIeSY) | SMTOWN ✔ |  |
@@ -1183,12 +1197,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | WayV | Regular | [WayV 威神V '理所当然 \(Regular\)' MV](https://youtu.be/FG0nTVU3fRM) | SMTOWN ✔ |  |
 | WayV | Take Off | [WayV 威神V '无翼而飞 \(Take Off\)' MV](https://youtu.be/irXZve4QRos) | SMTOWN ✔ |  |
 | WayV | Turn Back Time | [WayV 威神V 'Turn Back Time \(超时空 回\)' MV](https://youtu.be/eUCVRF6hjSQ) | SMTOWN ✔ |  |
+| WENDY | Before Sunrise | [WENDY \(웬디\) 'Before Sunrise' MV](https://youtu.be/4FVkUBRVXiU) | 웬디 WENDY | manual override |
 | WENDY | Like Water | [WENDY 웬디 'Like Water' MV](https://youtu.be/-Ih5UArd4zk) | SMTOWN ✔ |  |
 | WENDY | Wish You Hell | [WENDY 웬디 'Wish You Hell' MV](https://youtu.be/yIQgSDpwFEo) | SMTOWN ✔ |  |
 | WHEE IN | coco water | [휘인\(Whee In\) - coco water MV](https://youtu.be/IKISOlTAYLY) | THEL1VE | manual override |
 | WHEE IN | Easy | [\[MV\] Whee In\(휘인\) \_ EASY \(Feat. Sik-K\)](https://youtu.be/KNWLQI5_JLc) | 1theK \(원더케이\) ✔ |  |
 | WHEE IN | Good bye | [\[MV\] Whee In\(휘인\) \_ Good bye\(헤어지자\) \(Prod. Jung Key\(정키\)\)](https://youtu.be/vRnAQgNNpm4) | 1theK \(원더케이\) ✔ |  |
-| WHEE IN | In The Mood | [COUPLE REACTS TO 휘인\(Whee In\) - In The Mood MV](https://youtu.be/6YfWrMpR7c0) | Kess and Han Reacts ✔ |  |
+| WHEE IN | In The Mood | [휘인\(Whee In\) - In The Mood MV](https://youtu.be/_znHIJ8rY24) | THEL1VE ✔ | manual override |
 | WHEE IN | Make Me Happy | [휘인\(Whee In\) - 오묘해\(Make Me Happy\) MV](https://youtu.be/8nVyoH0ppmI) | THEL1VE |  |
 | WHEE IN | water color | [\[MV\] 휘인 \(Whee In\) - water color](https://youtu.be/ShFKF2YN7H0) | MAMAMOO ✔ |  |
 | WINNER | AH YEAH | [WINNER - 'AH YEAH \(아예\)' M/V](https://youtu.be/Pm0_G8Zl0ek) | WINNER ✔ |  |

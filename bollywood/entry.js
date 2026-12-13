@@ -3,9 +3,8 @@ import { DECKS } from '../pop/src/deck.js';
 import * as G from '../pop/src/game.js';
 import { videoThumbnail } from '../src/validation.js';
 
-const fills = [['#22d3b0', '#075b4b'], ['#0b614d', '#043328'], ['#f2c14e', '#80601b'], ['#148b75', '#064337']];
 start({
-  side: 'bollywood', label: 'Bollywood', noun: 'star', storage: 'bolly', deck: 'stars', fills,
+  side: 'bollywood', label: 'Bollywood', noun: 'star', storage: 'bolly', deck: 'stars',
   deckNote: 'Spin for a star, then for one of their songs.',
   chartMethod: 'Ranked by official video views.',
   pool: DECKS.bollywood.pool,

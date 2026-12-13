@@ -192,7 +192,7 @@ function init(data) {
   const sound = new Sound(soundOn);
   function soundLabel() {
     $('#sound span').textContent = sound.enabled ? 'Sound on' : 'Sound off';
-    $('#sound').setAttribute('aria-label', sound.enabled ? 'Sound on' : 'Sound off');
+    $('#sound').setAttribute('aria-label', 'Sound');
     $('#sound').setAttribute('aria-pressed', String(sound.enabled));
   }
   $('#sound').addEventListener('click', () => {

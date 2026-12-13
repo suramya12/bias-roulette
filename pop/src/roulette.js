@@ -279,8 +279,12 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     }
   }
 
-  $('.spin').addEventListener('click', () => {
-    if (busy) { wheel.brake(); return; }
+  let spunAt = 0;
+  $('.spin').addEventListener('click', (event) => {
+    const now = performance.now();
+    // The second click of a double click on Spin is not a request to stop; a separate tap is.
+    if (busy) { if (event.detail < 2 || now - spunAt > 450) wheel.brake(); return; }
+    spunAt = now;
     run(async () => {
       invalidate(false);
       if (stage === 'done') { newGame(true); return; }

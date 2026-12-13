@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { isVideoId } from '../../src/validation.js';
 import {
-  parseSeedLine, extractInitialData, extractPlayerResponse, videosFromSearch,
+  parseSeedLine, extractInitialData, assertSearchLayout, extractPlayerResponse, videosFromSearch,
   playability, classify, score, watchMetadata, copySource, copyGate, orderCopies, sameSong, COPY_POLICY,
 } from './lib.mjs';
 import { writeRuntimeCatalog } from './runtime.mjs';
@@ -13,11 +13,13 @@ import { writeRuntimeCatalog } from './runtime.mjs';
 const animeRoot = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
 const videoIdPattern = /^[\w-]{11}$/;
-const usage = `Usage: node anime/scripts/resolve.mjs [--refresh] [--only "text"] [--help]
+const usage = `Usage: node anime/scripts/resolve.mjs [--refresh] [--trust-catalog] [--only "text"] [--help]
 
 Resolve new or changed seed songs into anime/data/catalog.json and anime/REVIEW.md.
 Collect up to four HD copies per song; video remains an alias for videos[0].
   --refresh       Re-search selected songs and bypass cached pages.
+  --trust-catalog On a fresh clone (no anime/.cache state), keep songs already in the catalogue
+                  and search only new or changed seed lines.
   --only "text"   Match artist, title, aliases, show/source, or kind (case-insensitive).
   --help, -h      Print this help without reading files or making requests.
 
@@ -30,6 +32,7 @@ export function parseArgs(args) {
   const options = { refresh: false, only: '', help: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--refresh') options.refresh = true;
+    else if (args[i] === '--trust-catalog') options.trustCatalog = true;
     else if (args[i] === '--help' || args[i] === '-h') options.help = true;
     else if (args[i] === '--only' && args[i + 1] && !args[i + 1].startsWith('--')) options.only = args[++i];
     else throw new Error(`Unknown or incomplete argument: ${args[i]}`);
@@ -84,7 +87,7 @@ export function createPageLoader({
           // A 200 can still be a consent/challenge page: treat a page without the data as throttling,
           // and never cache it as a successful result.
           try {
-            if (url.includes('/results?')) extractInitialData(html);
+            if (url.includes('/results?')) { extractInitialData(html); assertSearchLayout(html); }
             else extractPlayerResponse(html);
             break;
           } catch (error) { problem = error.message; }
@@ -233,12 +236,12 @@ function fingerprint(seed, overrides, channels, health) {
   return hash(JSON.stringify({ policy: COPY_POLICY, seed, override: Object.hasOwn(overrides, key) ? overrides[key] : 'absent', channels, health }));
 }
 
-export async function runResolver({ root = animeRoot, refresh = false, only = '', refill = false, loadPage, log = console.log, now = () => new Date().toISOString() } = {}) {
+export async function runResolver({ root = animeRoot, refresh = false, only = '', refill = false, trustCatalog = false, loadPage, log = console.log, now = () => new Date().toISOString() } = {}) {
   const dataDir = join(root, 'data'), cacheDir = join(root, '.cache');
   const [kinds, overrides, channels, previous, state, health] = await Promise.all([
     readJSON(join(dataDir, 'kinds.json')), readJSON(join(dataDir, 'overrides.json')),
     readJSON(join(dataDir, 'channels.json')), readJSON(join(dataDir, 'catalog.json'), { songs: [] }),
-    readJSON(join(cacheDir, 'resolve-state.json'), {}),
+    readJSON(join(cacheDir, 'resolve-state.json'), null),
     readJSON(join(dataDir, 'health.json'), {}),
   ]);
   const seeds = [], ids = new Set(), kindIds = new Set();
@@ -261,6 +264,11 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
     if (id !== null && (typeof id !== 'string' || !videoIdPattern.test(id))) throw new Error(`Invalid override for ${key}`);
   }
   const oldSongs = new Map(previous.songs.map(song => [song.id, song]));
+  // A fresh clone has the committed catalogue but no state file (.cache is not committed). By default
+  // that re-checks everything; --trust-catalog keeps songs whose seed line and override are unchanged,
+  // so only new lines are searched.
+  const bootstrap = trustCatalog && state === null && previous.songs.length > 0;
+  const known = state ?? {};
   const nextState = {}, songs = [];
   const loader = loadPage ?? createPageLoader({ cacheDir, refresh });
   for (const seed of seeds) {
@@ -277,11 +285,12 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
     const sameOverride = hasOverride
       ? overrides[overrideKey] === null ? old?.flag === 'dropped by override' : old?.video?.id === overrides[overrideKey]
       : !/^(?:dropped by override|override |manual override)/.test(old?.flag ?? '');
-    const unchanged = sameSeed && sameOverride && state[seed.id] === stamp;
+    const unchanged = sameSeed && sameOverride && (bootstrap ? true : known[seed.id] === stamp);
     const fullQueue = !hasOverride && oldCopies.length >= 4 && oldCopies.every(v => !copyGate(v, seed, channels, now()));
     if (!selected || (refill ? fullQueue : !refresh && unchanged)) {
       songs.push(old ? { ...old, videos: oldCopies, video: oldCopies[0] ?? null } : { ...seed, videos: [], video: null, flag: 'not resolved' });
-      if (state[seed.id]) nextState[seed.id] = state[seed.id];
+      if (bootstrap && unchanged) nextState[seed.id] = stamp;
+      else if (known[seed.id]) nextState[seed.id] = known[seed.id];
       continue;
     }
     log(`Resolving ${seed.artist} | ${seed.title}`);

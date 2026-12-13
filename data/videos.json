@@ -9113,15 +9113,15 @@
   "source": "override"
  },
  "TXT | Angel Bite": {
-  "id": "Cf3daiQ4lBU",
-  "title": "TXT (투모로우바이투게더) ‘Angel Bite’ Official MV",
+  "id": "M9G4guYg-i8",
+  "title": "TXT (투모로우바이투게더) 'Angel Bite' Official MV",
   "channel": "HYBE LABELS",
   "flags": [],
   "source": "override"
  },
  "ENHYPEN | I Want You": {
-  "id": "tngDB-qo2A0",
-  "title": "#ENHYPEN (#엔하이픈) 'I Want You' Official MV",
+  "id": "dE_Ro8Sac2M",
+  "title": "ENHYPEN (엔하이픈) 'I Want You' Official MV",
   "channel": "HYBE LABELS",
   "flags": [],
   "source": "override"
@@ -9666,5 +9666,110 @@
   "verified": false,
   "flags": [],
   "source": "search"
+ },
+ "TAEYEON | Unspecial": {
+  "id": "facbcD1b2B4",
+  "title": "TAEYEON 태연 'Unspecial' MV",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "JISOO | SUN SHOWERS": {
+  "id": "REUpBcmDbTE",
+  "title": "JISOO - SUN SHOWERS from THE ANGRY BIRDS MOVIE 3 (Official MV)",
+  "channel": "JISOO",
+  "flags": [],
+  "source": "override"
+ },
+ "LISA | Leave With Me": {
+  "id": "M8fO5lQpfrc",
+  "title": "LISA - Leave With Me (Featured in Always Lalisa) (Official Music Video)",
+  "channel": "LISAOfficialVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "IVE | Renegade": {
+  "id": "Zsxo-9dW_2Y",
+  "title": "THE SQUAD | IVE - Renegade MV",
+  "channel": "STARSHIP",
+  "flags": [],
+  "source": "override"
+ },
+ "WENDY | Before Sunrise": {
+  "id": "4FVkUBRVXiU",
+  "title": "WENDY (웬디) 'Before Sunrise' MV",
+  "channel": "웬디 WENDY",
+  "flags": [],
+  "source": "override"
+ },
+ "NAYEON | BABY ANGEL": {
+  "id": "0JQ9k6kcKVs",
+  "title": "NAYEON “BABY ANGEL” M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "D.O. | Darling": {
+  "id": "KSeciQOgsWM",
+  "title": "도경수(D.O.) l 'Darling' MV",
+  "channel": "도경수(DOH KYUNG SOO)",
+  "flags": [],
+  "source": "override"
+ },
+ "NAYEON | BOY": {
+  "id": "QrxDetnioXA",
+  "title": "NAYEON “BOY” M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "TXT | Sweet Dreams": {
+  "id": "T_wGArLELD0",
+  "title": "TXT (투모로우바이투게더) ‘Sweet Dreams’ Official MV",
+  "channel": "HYBE LABELS",
+  "flags": [],
+  "source": "override"
+ },
+ "EXO-KASE | Waking Up The City": {
+  "id": "wWvcqdz_jgE",
+  "title": "EXO-KASE 엑소-카이세훈 'Waking Up The City' MV",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "CL | SAY IT TO MY FACE": {
+  "id": "tm9IPzsDiKo",
+  "title": "CL - ‘SAY IT TO MY FACE’ M/V",
+  "channel": "THEBLACKLABEL",
+  "flags": [],
+  "source": "override"
+ },
+ "LUCY | 다시!": {
+  "id": "CWTVVUhB4fc",
+  "title": "[MV] LUCY - 다시!",
+  "channel": "LUCY ISLAND",
+  "flags": [],
+  "source": "override"
+ },
+ "CL | ICONIC": {
+  "id": "A_H1EH6p4A0",
+  "title": "CL - ‘ICONIC’ M/V",
+  "channel": "THEBLACKLABEL",
+  "flags": [],
+  "source": "override"
+ },
+ "KISS OF LIFE | Greedy": {
+  "id": "9AzCkUyVmdE",
+  "title": "KISS OF LIFE (키스오브라이프) 'Greedy' Official Music Video",
+  "channel": "KISS OF LIFE",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | Dream Drip": {
+  "id": "eznv4iznl_w",
+  "title": "tripleS(트리플에스) Aura ‘Dream Drip’ Official MV",
+  "channel": "tripleS official",
+  "flags": [],
+  "source": "override"
  }
 }

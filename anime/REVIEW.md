@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-11-20T10:09:26.593Z
+Generated: 2026-12-12T22:14:48.241Z
 
 ## Flagged
 
@@ -8,48 +8,48 @@ Generated: 2026-11-20T10:09:26.593Z
 | --- | --- |
 | Yuko Matsutani — Lum no Love Song | 3NealvmeeCk: fan age/views gate unknown or unmet |
 | Hiroki Takahashi — Makafushigi Adventure\! | Qu9m-vgSzJQ: fan age/views gate unknown or unmet; L7Yfq0Em8Ac: fan age/views gate unknown or unmet; G-s4hjcEJWU: fan age/views gate unknown or unmet; mkRm2QgZ\_ds: fan age/views gate unknown or unmet; VQrhAPLQgFk: SD source; cCEeh\_BgJgA: fan age/views gate unknown or unmet; h50xenagK7M: fan age/views gate unknown or unmet |
-| DALI — Moonlight Densetsu | set aside: no eligible HD copy; XLHD7DjneKQ: SD source; oRRDNf\_chVk: fan age/views gate unknown or unmet; gGt8jhP-fAc: SD source; D786EyLf6dw: fan age/views gate unknown or unmet |
+| DALI — Moonlight Densetsu | set aside: no eligible HD copy |
 | Seatbelts — Tank\! | T6zDfxZ4NcE: SD source |
 | bôa — Duvet | mv used for a theme |
 | FLOW — GO\!\!\! | bchuU57eTjA: SD source |
 | Shoko Nakagawa — Sorairo Days | PKRUKalbx3s: fan MV for a theme; JrBvEFH7fU8: Topic channel; galkY9ER-Mk: SD source |
 | YUI — again | cMi-QhJthGM: fan age/views gate unknown or unmet; a-Jr5JW-EMQ: fan age/views gate unknown or unmet |
-| ClariS — Connect | set aside: no eligible HD copy; A\_sKoV8Cw2Y: Topic channel |
+| ClariS — Connect | set aside: no eligible HD copy |
 | Linked Horizon — Guren no Yumiya | 5TRktZ698qE: fan age/views gate unknown or unmet; FtFW9BqcAEI: fan age/views gate unknown or unmet; h5LyZNHnv9U: fan age/views gate unknown or unmet |
 | TK from Ling tosite sigure — unravel | RrfyrqvQ\_Wk: fan age/views gate unknown or unmet |
 | BRADIO — Flyers | yqDAUWo6fCA: fan age/views gate unknown or unmet; RmyeBnIKQ38: fan age/views gate unknown or unmet |
-| MOB CHOIR — 99 | set aside: no eligible HD copy; iBjzcgG7tOg: fan age/views gate unknown or unmet |
+| MOB CHOIR — 99 | set aside: no eligible HD copy |
 | Void\_Chords feat. MARU — The Other Side of the Wall | mv used for a theme; diVMnEqlzHM: fan age/views gate unknown or unmet |
 | MYTH & ROID — shadowgraph | Wt7fBc-UcU0: SD source |
 | Eve — Kaikai Kitan | F2cgJ1BButY: fan age/views gate unknown or unmet |
 | QUEENDOM — Chiki Chiki Banban | set aside: no eligible HD copy |
 | TM NETWORK — Get Wild | kJ-czeTKspk: SD source; Q0hk3FtTD3Y: fan age/views gate unknown or unmet |
 | Maaya Sakamoto — gravity | CNt-1-v9EYQ: SD source; bmIFyBwdmwM: SD source |
-| Sayuri — Heikousen | set aside: no eligible HD copy; jzqKi7gg5kc: fan age/views gate unknown or unmet |
+| Sayuri — Heikousen | set aside: no eligible HD copy |
 | milet — Anytime Anywhere | ruZLNJmQRuA: fan age/views gate unknown or unmet |
 | Aya Hirano — God knows... | set aside: no eligible HD copy |
 | Ho-kago Tea Time — U&I | set aside: no eligible HD copy |
 | RADWIMPS — Sparkle | set aside: no eligible HD copy |
 | Yoko Maekawa — Cutie Honey | SrUhmbUNggs: fan age/views gate unknown or unmet; \_ACapVVGcC4: SD source; jCX77Je16fk: SD source; SnBDQYuMrCc: SD source; 5uJWDdNEirg: SD source |
 | Isao Sasaki — Uchuu Senkan Yamato | GW0e4gJ2pXY: SD source; 57IyhWzpwD4: SD source; TWpam4WgB9w: fan age/views gate unknown or unmet; H1K8Jq0CsQ0: fan age/views gate unknown or unmet; LKe0wARmks4: SD source |
-| Mitsuko Horie — Candy Candy | set aside: no eligible HD copy; 2VJBjIoDzdo: fan age/views gate unknown or unmet; d81pYiS4ec8: SD source; OYvjCpaaDMc: SD source; KeIOVCuSggI: SD source; KQrmNEatIRY: fan age/views gate unknown or unmet; JWat9ycr\_8Y: fan age/views gate unknown or unmet; o9vVur3Bl6c: fan age/views gate unknown or unmet; xeQIAKDIgHs: SD source |
+| Mitsuko Horie — Candy Candy | set aside: no eligible HD copy |
 | You & Explosion Band — Theme from Lupin III '78 | set aside: no eligible HD copy |
 | Isao Sasaki — Ginga Tetsudou 999 | Lnd8Uld7Nx4: SD source; sXPsg8Nyobk: SD source; \_SGUt7\_eXiA: fan age/views gate unknown or unmet |
 | Koh Ikeda — Tobe\! Gundam | set aside: no eligible HD copy |
-| Hiroko Suzuki — Bara wa Utsukushiku Chiru | set aside: no eligible HD copy; PLENIlX1Qks: SD source; zWOwNyU1ofo: SD source |
-| Yoshito Machida — Takarajima | set aside: no eligible HD copy; 95vchJ1lCd8: SD source; ei\_NthSixkw: SD source |
+| Hiroko Suzuki — Bara wa Utsukushiku Chiru | set aside: no eligible HD copy |
+| Yoshito Machida — Takarajima | set aside: no eligible HD copy |
 | Makoto Fujiwara — Macross | uO1-dOulxNY: fan age/views gate unknown or unmet; zb0gki1argM: fan age/views gate unknown or unmet; SZnW0MdAlmo: fan age/views gate unknown or unmet; KuVCJ84aZT0: SD source; xJGFghsex3c: fan age/views gate unknown or unmet; S07WOHoWPhc: fan age/views gate unknown or unmet |
 | Mari Iijima — Ai Oboete Imasu ka | set aside: no eligible HD copy |
 | Crystal King — Ai wo Torimodose\!\! | xp6rspO4uYY: SD source; b2Crw3MxYZc: fan age/views gate unknown or unmet |
 | Hiroko Moriguchi — Mizu no Hoshi e Ai wo Komete | set aside: no eligible HD copy |
-| Yoshimi Iwasaki — Touch | set aside: no eligible HD copy; rkWxM9i1\_Rc: fan age/views gate unknown or unmet; Bm1n0zF0yEk: SD source; cIau8azCl3k: fan age/views gate unknown or unmet; t9E2\_mf\_DxA: fan age/views gate unknown or unmet |
-| Yuki Saito — Kanashimi yo Konnichiwa | set aside: no eligible HD copy; BSg3YHBXG5Q: SD source |
+| Yoshimi Iwasaki — Touch | set aside: no eligible HD copy |
+| Yuki Saito — Kanashimi yo Konnichiwa | set aside: no eligible HD copy |
 | Hironobu Kageyama — Cha-La Head-Cha-La | sbijaXmbEME: SD source; 1QMAxVsdY8U: fan age/views gate unknown or unmet; R6vHbf\_-aEA: SD source; AxSSdXffSBY: fan age/views gate unknown or unmet; \_ACFgCvTWO8: SD source; VrJubs1QCfY: SD source; ORsp33t66og: fan age/views gate unknown or unmet |
 | Maki Otsuki — Memories | N90B-bMWHR4: fan age/views gate unknown or unmet; XeeR8nG3gac: SD source; N8XorsUsoL4: fan age/views gate unknown or unmet |
 | Hiroshi Kitadani — We Are\! | XpSp86FnhkI: fan age/views gate unknown or unmet; j8sfqv9jZTA: fan age/views gate unknown or unmet; JTNL6ZvadGY: fan age/views gate unknown or unmet; 8r2d2mX9Sok: fan age/views gate unknown or unmet; 2ELhNtLA2pU: fan age/views gate unknown or unmet; F3r0n84BEe8: fan age/views gate unknown or unmet |
 | Matsuko Mawatari — Hohoemi no Bakudan | IMkmbAP0CAo: fan age/views gate unknown or unmet |
 | BAAD — Kimi ga Suki da to Sakebitai | L4VF4xfERRs: fan age/views gate unknown or unmet |
-| JUDY AND MARY — Sobakasu | set aside: no eligible HD copy; 4Pmcw5fQOms: fan age/views gate unknown or unmet |
+| JUDY AND MARY — Sobakasu | set aside: no eligible HD copy |
 | Masami Okui — Rinbu Revolution | set aside: no eligible HD copy |
 | Megumi Hayashibara — Give a Reason | dDtV85bK2EI: fan age/views gate unknown or unmet |
 | Maaya Sakamoto — Yakusoku wa Iranai | m0tGDSiYL4o: SD source |
@@ -68,11 +68,11 @@ Generated: 2026-11-20T10:09:26.593Z
 | Tomofumi Tanizawa — Kimi ni Todoke | OZNSNX9jzbM: fan age/views gate unknown or unmet; xKsip3TzJ64: fan age/views gate unknown or unmet; qU1MhsaHrc0: fan age/views gate unknown or unmet; mnIAvx2uL5E: fan age/views gate unknown or unmet; PTzUTMLNqyM: fan age/views gate unknown or unmet; eeDouWRdsvY: fan age/views gate unknown or unmet; sjJzR6ghQ2c: SD source |
 | abingdon boys school — HOWLING | set aside: no eligible HD copy |
 | Suga Shikao — 19sai | RbKcqtqE6AU: SD source; tmPqCvoF6V4: SD source |
-| ALI PROJECT — Seishoujo Ryouiki | set aside: no eligible HD copy; tByB4anHsVw: SD source |
-| SunSet Swish — Mosaic Kakera | set aside: no eligible HD copy; 7ZsxMEx3gnA: SD source; 4WABqjGKWXY: SD source; u21TiMcEIc0: SD source; bo0YQ5o2G4c: fan age/views gate unknown or unmet |
+| ALI PROJECT — Seishoujo Ryouiki | set aside: no eligible HD copy |
+| SunSet Swish — Mosaic Kakera | set aside: no eligible HD copy |
 | FLOW — COLORS | pPC35AL30GI: fan age/views gate unknown or unmet; mFCZDChGf8Y: fan age/views gate unknown or unmet |
 | BUMP OF CHICKEN — Souvenir | mv used for a theme; 9j6er-D3kok: fan age/views gate unknown or unmet |
-| Official HIGE DANdism — Mixed Nuts | set aside: no eligible HD copy; IAooXxMXG4Y: fan age/views gate unknown or unmet |
+| Official HIGE DANdism — Mixed Nuts | set aside: no eligible HD copy |
 | Ado — Kura Kura | JTRV5qgWvro: fan age/views gate unknown or unmet |
 | YOASOBI — Yuusha | DMVt0QxUTHA: fan age/views gate unknown or unmet |
 | Yorushika — Haru | iV5IIZGg6fY: fan age/views gate unknown or unmet; agq2Pu1Vp1M: fan age/views gate unknown or unmet |
@@ -87,13 +87,13 @@ Generated: 2026-11-20T10:09:26.593Z
 | LiSA — Homura | set aside: no eligible HD copy |
 | Aimer — Zankyosanka | SHxzLV2X86Q: fan age/views gate unknown or unmet; AgT4BtXggQQ: fan age/views gate unknown or unmet |
 | Aimer — Asa ga Kuru | set aside: no eligible HD copy |
-| Creepy Nuts — Bling-Bang-Bang-Born | set aside: no eligible HD copy; 1mjPD73BU2c: fan age/views gate unknown or unmet; kUqK1lkNqM0: fan age/views gate unknown or unmet; Z\_mf2LLrzkU: fan age/views gate unknown or unmet |
+| Creepy Nuts — Bling-Bang-Bang-Born | set aside: no eligible HD copy |
 | Creepy Nuts — Otonoke | rl2AsWx8BA4: fan age/views gate unknown or unmet; bqeFbpNSpR4: fan age/views gate unknown or unmet; LUMs3ACM70Q: fan age/views gate unknown or unmet |
 | ZUTOMAYO — TAIDADA | 20laZ8MM0JQ: fan age/views gate unknown or unmet; L7CoTReTWwM: fan age/views gate unknown or unmet; yUP4KXvU-H4: fan age/views gate unknown or unmet; NSMCxeKdv-0: fan age/views gate unknown or unmet; DWH1QluSu-k: fan age/views gate unknown or unmet |
 | AiNA THE END — Kakumei Douchuu | wRpfPZQhD0s: fan age/views gate unknown or unmet; f9B7CPGytNU: fan age/views gate unknown or unmet; JyA8iFAZwxI: fan age/views gate unknown or unmet |
-| RADWIMPS feat. Toaka — Suzume | set aside: no eligible HD copy; 9LW9DpmhrPE: Topic channel |
+| RADWIMPS feat. Toaka — Suzume | set aside: no eligible HD copy |
 | RADWIMPS — Kanata Haluka | set aside: no eligible HD copy |
-| RADWIMPS feat. Toko Miura — Grand Escape | set aside: no eligible HD copy; saDmN2f3HI0: Topic channel |
+| RADWIMPS feat. Toko Miura — Grand Escape | set aside: no eligible HD copy |
 | Kenshi Yonezu — Spinning Globe | mv used for a theme |
 | haruka nakamura feat. urara — Light song | set aside: no eligible HD copy |
 | millennium parade & Belle — U | set aside: no eligible HD copy |
@@ -108,12 +108,12 @@ Generated: 2026-11-20T10:09:26.593Z
 | SUPER BEAVER — Hitamuki | uLr4CYmZdcY: fan age/views gate unknown or unmet; DbA80eNPpRs: fan age/views gate unknown or unmet |
 | Official HIGE DANdism — Cry Baby | rvJG1p0Q1YM: fan age/views gate unknown or unmet |
 | Official HIGE DANdism — White Noise | qZHYpXfGJhk: fan age/views gate unknown or unmet; GOHaL1TFS8E: fan age/views gate unknown or unmet |
-| Cö shu Nie — asphyxia | set aside: no eligible HD copy; yWJlaumHQIY: fan age/views gate unknown or unmet; 9YhbHRGAZio: fan age/views gate unknown or unmet |
+| Cö shu Nie — asphyxia | set aside: no eligible HD copy |
 | amazarashi — Sayonara Gokko | iNMxn8Ib6jI: fan MV for a theme |
 | Survive Said The Prophet — MUKANJYO | 0tfQ54Qm97c: fan age/views gate unknown or unmet |
 | Anonymouz — River | 5LpA8VMl4iA: fan age/views gate unknown or unmet |
 | Eve — Shinkai | mv used for a theme |
-| Eve — Ao no Waltz | set aside: no eligible HD copy; pyDCubgU57g: fan MV for a theme; -jUCARm9pzU: SD source |
+| Eve — Ao no Waltz | set aside: no eligible HD copy |
 | Kenshi Yonezu — Umi no Yuurei | mv used for a theme |
 | Kessoku Band — Guitar to Kodoku to Aoi Hoshi | set aside: no eligible HD copy |
 | Kessoku Band — Ano Band | set aside: no eligible HD copy |
@@ -126,7 +126,7 @@ Generated: 2026-11-20T10:09:26.593Z
 | Shocking Lemon — Under Star | nb04udTrAxE: fan age/views gate unknown or unmet |
 | Unison Square Garden — Chaos ga Kiwamaru | azUQi9FZa-0: fan age/views gate unknown or unmet; 9m16oEuZ-vI: fan age/views gate unknown or unmet |
 | ASH DA HERO — Judgement | P7KYoQsE8PA: fan age/views gate unknown or unmet |
-| Rude-α — Paradise | set aside: no eligible HD copy; usYq\_x9gIzk: SD source |
+| Rude-α — Paradise | set aside: no eligible HD copy |
 | Yorushika — Hanabourei | mv used for a theme |
 | Yorushika — Yakou | set aside: no eligible HD copy |
 | Ado — Shinjidai | mv used for a theme |
@@ -146,11 +146,11 @@ Generated: 2026-11-20T10:09:26.593Z
 | angela — Asu e no Brilliant Road | F5TST9XOyNM: fan age/views gate unknown or unmet; gNpnuDYwwQo: SD source |
 | Mami Kawada — Hishoku no Sora | KeZ9vUW3RAA: fan age/views gate unknown or unmet |
 | KOTOKO — Re-sublimity | UEWRujtQsZ8: SD source; 7WpG7a1ikGo: SD source |
-| KOTOKO — Being | set aside: no eligible HD copy; BoHEctPtVGc: fan age/views gate unknown or unmet |
+| KOTOKO — Being | set aside: no eligible HD copy |
 | HIGH and MIGHTY COLOR — Ichirin no Hana | 25b4GC1QjUE: SD source; km1CEwOaXsg: fan age/views gate unknown or unmet; E8C1Us39abo: fan age/views gate unknown or unmet |
 | ORANGE RANGE — Asterisk | 6WtTdabDZdw: SD source |
 | Rie Fu — Life Is Like a Boat | LIZOJwuG12U: fan age/views gate unknown or unmet |
-| Ikimono-gakari — Blue Bird | set aside: no eligible HD copy; cltX\_y7WtPg: fan age/views gate unknown or unmet; d36VwpOHpik: SD source |
+| Ikimono-gakari — Blue Bird | set aside: no eligible HD copy |
 | T.M.Revolution — Invoke | set aside: no eligible HD copy |
 | See-Saw — Anna ni Issho Datta no ni | set aside: no eligible HD copy |
 | Rie Tanaka — Ningyo Hime | \_zRtIiiT65U: SD source; fRdxcs4MpVI: SD source; 2E46FilizX0: SD source |
@@ -159,47 +159,47 @@ Generated: 2026-11-20T10:09:26.593Z
 | ROUND TABLE feat. Nino — Puzzle | P56ZPSOeFEE: fan age/views gate unknown or unmet |
 | Kenji Ohtsuki & Fumihiko Kitsutaka — Odoru Akachan Ningen | 4D72h2cVxI8: fan age/views gate unknown or unmet |
 | Aya Hirano, Emiri Katou, Kaori Fukuhara & Aya Endou — Motteke\! Sailor Fuku | PV8FrbO8Jag: fan age/views gate unknown or unmet |
-| Ho-kago Tea Time — NO, Thank You\! | set aside: no eligible HD copy; x--\_-2wO688: fan age/views gate unknown or unmet |
+| Ho-kago Tea Time — NO, Thank You\! | set aside: no eligible HD copy |
 | eufonius — Megumeru | z35nVyNWpQU: fan age/views gate unknown or unmet |
 | Lia — Toki wo Kizamu Uta | KhZiBWX4\_eU: SD source |
 | Lia — Tori no Uta | AMI72VPAZcs: SD source; OsSTgOuJtr8: SD source; CNMTBmVISj4: SD source; XWBHgkiLZSE: fan age/views gate unknown or unmet; Wkcwl54YWeU: fan age/views gate unknown or unmet |
 | Lia — My Soul, Your Beats\! | set aside: no eligible HD copy |
 | Girls Dead Monster — Crow Song | set aside: no eligible HD copy |
 | YUI — Rolling Star | Rm066J9UYPg: SD source |
-| Yuya Matsushita — Trust Me | set aside: no eligible HD copy; sb0Hx6eBABs: SD source; XNK3bL8KxYI: SD source |
-| Junko Iwao — Scarlet | set aside: no eligible HD copy; shkKfFQdyxI: SD source; pB9UlQxqUvA: SD source |
+| Yuya Matsushita — Trust Me | set aside: no eligible HD copy |
+| Junko Iwao — Scarlet | set aside: no eligible HD copy |
 | Junko Iwao — Yoru no Uta | set aside: no eligible HD copy |
 | Megumi Nakajima — Seikan Hikou | set aside: no eligible HD copy |
-| May'n & Megumi Nakajima — Lion | set aside: no eligible HD copy; QSd4oCQEHEg: SD source |
+| May'n & Megumi Nakajima — Lion | set aside: no eligible HD copy |
 | Hikaru Utada — Beautiful World | set aside: no eligible HD copy |
 | Hikaru Utada — Sakura Nagashi | set aside: no eligible HD copy |
 | Hanako Oku — Garnet | set aside: no eligible HD copy |
 | Tatsuro Yamashita — Bokura no Natsu no Yume | set aside: no eligible HD copy |
-| Masayoshi Yamazaki — One More Time, One More Chance | set aside: no eligible HD copy; 4WA586-\_KUQ: fan MV for a theme |
+| Masayoshi Yamazaki — One More Time, One More Chance | set aside: no eligible HD copy |
 | Yoko Kanno feat. Origa — Inner Universe | xNkmz\_sF-tE: fan age/views gate unknown or unmet; NwJiwV3v3WQ: fan age/views gate unknown or unmet |
 | Kenji Kawai — Making of Cyborg | set aside: no eligible HD copy |
 | Kenji Kawai — Kugutsu Uta Ura Mite Chiru | set aside: no eligible HD copy |
-| Kana Hanazawa — Renai Circulation | set aside: no eligible HD copy; 3yUTkjkPDzw: fan age/views gate unknown or unmet; 8SKxhL5RWGI: fan age/views gate unknown or unmet |
+| Kana Hanazawa — Renai Circulation | set aside: no eligible HD copy |
 | Chiwa Saito — Staple Stable | -vgjc\_7BVcs: fan age/views gate unknown or unmet; NpxqZefE8uQ: fan age/views gate unknown or unmet |
-| Kanako Ito — Hacking to the Gate | set aside: no eligible HD copy; YO6vNspyatY: fan age/views gate unknown or unmet; G4M98iDKKQw: fan age/views gate unknown or unmet; x\_mCF0Gz80k: fan age/views gate unknown or unmet; W9d3QmWPnBM: fan age/views gate unknown or unmet |
+| Kanako Ito — Hacking to the Gate | set aside: no eligible HD copy |
 | Yui Sakakibara — Toki Tsukasadoru Juuni no Meiyaku | 1Zn10r6dxHQ: fan age/views gate unknown or unmet; 6qgtbifL8gE: fan age/views gate unknown or unmet; CJKxYx\_NdIw: fan age/views gate unknown or unmet |
 | Hyadain — Hyadain no Joujou Yuujou | set aside: no eligible HD copy |
 | Satomi Sato & Ai Kayano — Madoromi no Yakusoku | hjPZ5cCULc4: SD source |
 | LiSA — oath sign | x8RW2eMmf2o: SD source |
-| Kalafina — to the beginning | set aside: no eligible HD copy; VW04Huy\_p0I: SD source |
+| Kalafina — to the beginning | set aside: no eligible HD copy |
 | Aimer — Brave Shine | 7ljyMYgMBYY: fan age/views gate unknown or unmet; Q-q7MPccmvo: fan age/views gate unknown or unmet |
 | Aimer — Last Stardust | set aside: no eligible HD copy |
 | Eiko Shimamiya — Higurashi no Naku Koro ni | XgWkIrFQQE0: SD source; idovoRQuKx0: SD source; 5I4MhR3pM4w: fan age/views gate unknown or unmet; zQoK1bS8VfU: fan age/views gate unknown or unmet; s7zSPpf9hXo: fan age/views gate unknown or unmet; 9GZgzc3\_-eA: SD source |
 | BUCK-TICK — Kuchizuke | S\_uhAtyptGE: SD source; 9gcmdMT0oNQ: SD source |
 | ALI PROJECT — Kyoumu Densen | set aside: no eligible HD copy |
-| Ling tosite sigure — abnormalize | set aside: no eligible HD copy; ibUQMqNFOmc: fan age/views gate unknown or unmet |
-| Nothing's Carved In Stone — Out of Control | set aside: no eligible HD copy; 7sKZk0rFLPc: fan age/views gate unknown or unmet |
-| SID — Monochrome no Kiss | set aside: no eligible HD copy; cQ6iK6IcwaI: Topic channel; 0BTMT1SpINk: Topic channel |
+| Ling tosite sigure — abnormalize | set aside: no eligible HD copy |
+| Nothing's Carved In Stone — Out of Control | set aside: no eligible HD copy |
+| SID — Monochrome no Kiss | set aside: no eligible HD copy |
 | LiSA — crossing field | SavCGaTakc4: fan age/views gate unknown or unmet |
 | Haruka Tomatsu — Yume Sekai | uzumBOwFzNE: fan age/views gate unknown or unmet; wHNBC99dnfA: SD source |
 | Eir Aoi — Ignite | hvSq\_Q-3mos: fan age/views gate unknown or unmet; e3mpIcD5oUo: SD source |
 | Konomi Suzuki — This Game | Mg999iRg-ak: SD source |
-| Konomi Suzuki — Redo | set aside: no eligible HD copy; Zvlh-AmeuYY: fan age/views gate unknown or unmet |
+| Konomi Suzuki — Redo | set aside: no eligible HD copy |
 | OxT — Clattanoia | 1wN2KpW2I2U: fan age/views gate unknown or unmet |
 | SPYAIR — Imagination | YeKP2klzOm4: fan age/views gate unknown or unmet |
 | BURNOUT SYNDROMES — Fly High\!\! | HM-kb0O2B6A: fan age/views gate unknown or unmet |
@@ -215,37 +215,37 @@ Generated: 2026-11-20T10:09:26.593Z
 | Nujabes feat. Shing02 — Battlecry | rEPBSmwT4Zw: fan age/views gate unknown or unmet |
 | Dawid Podsiadło — Let You Down | set aside: no eligible HD copy |
 | Rosa Walton & Hallie Coggins — I Really Want to Stay at Your House | mv used for a theme |
-| Franz Ferdinand — This Fffire | set aside: no eligible HD copy; DLDqLpNtnzw: fan age/views gate unknown or unmet |
+| Franz Ferdinand — This Fffire | set aside: no eligible HD copy |
 | Hiroyuki Sawano feat. Benjamin & mpi — Inferno | set aside: no eligible HD copy |
 | Superfly — Kakusei | set aside: no eligible HD copy |
 | Superfly — Koori ni Tojikomete | set aside: no eligible HD copy |
-| Rica Matsumoto — Mezase Pokémon Master | set aside: no eligible HD copy; Y2wpKjc0SeQ: SD source; JbLNEgNUM3M: SD source |
+| Rica Matsumoto — Mezase Pokémon Master | set aside: no eligible HD copy |
 | Linked Horizon — Shinzou wo Sasageyo\! | sRltlxCFCfQ: fan age/views gate unknown or unmet; isKaUqhA\_dE: fan age/views gate unknown or unmet |
 | Hironobu Kageyama — We Gotta Power | 2V0BmNqIwKU: fan age/views gate unknown or unmet; pPcZT\_SbYLw: SD source; S6RfOg0N1SY: fan age/views gate unknown or unmet; jRSyI6wV08k: fan age/views gate unknown or unmet |
-| FIELD OF VIEW — Dan Dan Kokoro Hikareteku | set aside: no eligible HD copy; Oeirh47B4V4: fan age/views gate unknown or unmet; x9n7Byu\_uG0: fan age/views gate unknown or unmet |
-| TRUE — Sincerely | set aside: no eligible HD copy; 1H4O\_IfWD2o: fan age/views gate unknown or unmet |
+| FIELD OF VIEW — Dan Dan Kokoro Hikareteku | set aside: no eligible HD copy |
+| TRUE — Sincerely | set aside: no eligible HD copy |
 | Minori Chihara — Michishirube | set aside: no eligible HD copy |
 | TRUE — WILL | set aside: no eligible HD copy |
 | Daichi Miura — It's the Right Time | y6c\_EOmjBRc: fan age/views gate unknown or unmet; lNEX\_u2Y2lg: fan age/views gate unknown or unmet; Tt3XL2LmdP4: fan age/views gate unknown or unmet; keor5xboudQ: SD source |
-| Kumiko Noma — Lilium | set aside: no eligible HD copy; 9GaVESwssxU: SD source; V\_eAFMTv2PI: fan age/views gate unknown or unmet |
-| Nightmare — Alumina | set aside: no eligible HD copy; XAFzbrzOlbg: fan age/views gate unknown or unmet |
+| Kumiko Noma — Lilium | set aside: no eligible HD copy |
+| Nightmare — Alumina | set aside: no eligible HD copy |
 | MAXIMUM THE HORMONE — What's up, people?\! | wiE3XXRkdpc: fan age/views gate unknown or unmet |
 | 10-FEET — Dai Zero Kan | set aside: no eligible HD copy |
 | The Birthday — LOVE ROCKETS | set aside: no eligible HD copy |
-| m.o.v.e — Rage your dream | set aside: no eligible HD copy; PMIw4-bFLpE: SD source; cKiXkGPdDMg: fan age/views gate unknown or unmet |
+| m.o.v.e — Rage your dream | set aside: no eligible HD copy |
 | Dave Rodgers — Deja Vu | set aside: no eligible HD copy |
-| PENPALS — Tell Me Why | set aside: no eligible HD copy; XomOhWAH2fA: fan age/views gate unknown or unmet; myq-n9fqKaM: SD source; 9A12rBHyY3A: fan age/views gate unknown or unmet |
-| Susumu Hirasawa — Forces | set aside: no eligible HD copy; 96GNlVG4xik: fan age/views gate unknown or unmet |
+| PENPALS — Tell Me Why | set aside: no eligible HD copy |
+| Susumu Hirasawa — Forces | set aside: no eligible HD copy |
 | Silver Fins — Waiting So Long | set aside: no eligible HD copy |
 | Eir Aoi — Sirius | set aside: no eligible HD copy |
 | Hiroyuki Sawano feat. Mika Kobayashi & David Whitaker — Before My Body Is Dry | set aside: no eligible HD copy |
 | EGOIST — KABANERI OF THE IRON FORTRESS | co7edYIEjys: fan age/views gate unknown or unmet; ya41F\_95vGo: SD source |
 | Miyu Tomita, Mariya Ise & Shiori Izawa — Tabi no Hidarite, Saihate no Migite | set aside: no eligible HD copy |
 | Kevin Penkin feat. Takeshi Saito — Hanezeve Caradhina | set aside: no eligible HD copy |
-| AiM — I wish | set aside: no eligible HD copy; B6vGCaVy7ng: SD source; nYFkpajL2Xk: fan age/views gate unknown or unmet; wVaeZYUNjqE: fan age/views gate unknown or unmet |
+| AiM — I wish | set aside: no eligible HD copy |
 | Asian Kung-Fu Generation — Haruka Kanata | myt8J64vfok: fan age/views gate unknown or unmet; slq\_YcCI5xk: fan age/views gate unknown or unmet |
 | Gumi — Catch You Catch Me | WXxvp\_suXh8: SD source |
-| Chieko Kawabe — Sakura Kiss | set aside: no eligible HD copy; UR-M6lbg0Oo: fan age/views gate unknown or unmet; q-iNS1\_npqM: SD source; ZQRNLjYcGgI: SD source; Au\_ZMJE3Gwc: SD source; fyDkHfA0FNc: SD source |
+| Chieko Kawabe — Sakura Kiss | set aside: no eligible HD copy |
 | Anna Tsuchiya — rose | J2zgQclvw6A: fan age/views gate unknown or unmet; lky1f7exoK0: fan age/views gate unknown or unmet; BUyBEmpsAww: SD source; -MDpOEL1nZs: SD source; NjZNI2Jn1Qo: SD source |
 | Ritsuko Okazaki — For Fruits Basket | set aside: no eligible HD copy |
 | TWO-MIX — Just Communication | MuE40PpUgRA: fan age/views gate unknown or unmet; VJxhOxudb\_o: SD source; UdnwibsBtnY: fan age/views gate unknown or unmet |
@@ -259,9 +259,9 @@ Generated: 2026-11-20T10:09:26.593Z
 | Rie Kugimiya, Yui Horie, Eri Kitamura — Orange | PKjekLGZEII: SD source; 50qkh1qV3kc: fan age/views gate unknown or unmet |
 | Galneryus — HUNTING FOR YOUR DREAM | 9xNHHMgb-m4: fan age/views gate unknown or unmet |
 | TOOBOE — Jouzai | ZXkHf8H8e\_U: fan age/views gate unknown or unmet |
-| QUEEN BEE — Mephisto | set aside: no eligible HD copy; Mgl7A9NV8\_A: fan age/views gate unknown or unmet |
-| halca — Sentimental Crisis | set aside: no eligible HD copy; wdg7VWiBjVU: fan age/views gate unknown or unmet; QjtPpH4erNc: fan age/views gate unknown or unmet; IhAguRHCwec: fan age/views gate unknown or unmet |
-| Konomi Kohara — Chikatto Chika Chika | set aside: no eligible HD copy; qoFdDvelgNc: fan age/views gate unknown or unmet |
+| QUEEN BEE — Mephisto | set aside: no eligible HD copy |
+| halca — Sentimental Crisis | set aside: no eligible HD copy |
+| Konomi Kohara — Chikatto Chika Chika | set aside: no eligible HD copy |
 | Yoko Hikasa — Utsukushiki Zankoku na Sekai | dqFC4pZlTuo: fan age/views gate unknown or unmet; 3cdpKBhAeEA: SD source |
 | Yes — Roundabout | 1YGw8GHhnMM: fan age/views gate unknown or unmet |
 | SawanoHiroyuki\[nZk\]:mizuki — aLIEz | set aside: no eligible HD copy |
@@ -269,8 +269,8 @@ Generated: 2026-11-20T10:09:26.593Z
 | MISIA — Orphans no Namida | B0SlTh\_A20I: fan age/views gate unknown or unmet |
 | Asami Seto, Nao Toyama, Atsumi Tanezaki, Maaya Uchida, Yurika Kubo, Inori Minase — Fukashigi no Carte | z\_2xglQi1lU: unrecognised video kind |
 | NICO Touches the Walls — Tenchi Gaeshi | u6WrPNzJWp4: Topic channel |
-| GRANRODEO — Can Do | set aside: no eligible HD copy; tl66OTHTl90: fan age/views gate unknown or unmet |
-| Masayuki Suzuki feat. Rikka Ihara — Love Dramatic | set aside: no eligible HD copy; SG2ESnsUAaM: fan age/views gate unknown or unmet |
+| GRANRODEO — Can Do | set aside: no eligible HD copy |
+| Masayuki Suzuki feat. Rikka Ihara — Love Dramatic | set aside: no eligible HD copy |
 | Yoh Kamiyama — Iro Kousui | -yox3tK8w2U: fan age/views gate unknown or unmet; jOseEEKrLlo: fan age/views gate unknown or unmet |
 | sumika — Fiction | GdO2lBCYPxY: fan age/views gate unknown or unmet; XKjcKJJKGhA: fan age/views gate unknown or unmet; sEZfJ3uWm9w: fan age/views gate unknown or unmet |
 | Hanae — Kamisama Hajimemashita | PrheFAL4J3o: fan age/views gate unknown or unmet |
@@ -291,20 +291,120 @@ Generated: 2026-11-20T10:09:26.593Z
 | krage — request | 0RVWbmHHqgI: fan age/views gate unknown or unmet; Yx6VZ3Fx4UU: fan age/views gate unknown or unmet |
 | LiSA feat. Felix — ReawakeR | etxYrOHTghU: fan age/views gate unknown or unmet; OZtWtiIqVfM: fan age/views gate unknown or unmet; SwcrvJ7VljY: fan age/views gate unknown or unmet; o5A95N277ew: fan age/views gate unknown or unmet |
 | YUNGBLUD — Abyss | 2of\_7Y9pBAA: fan age/views gate unknown or unmet |
-| GEMN — Fatale | set aside: no eligible HD copy; PAcf55v6zqQ: not this song; u-meJLUTIb8: fan age/views gate unknown or unmet; IIqBGDwVEE4: fan age/views gate unknown or unmet; 91PTqpBbaOA: fan age/views gate unknown or unmet; NrSW78cbT\_M: fan age/views gate unknown or unmet; IXd6Bgnc42k: fan age/views gate unknown or unmet; CgxfJshOtzc: fan age/views gate unknown or unmet |
-| Hitsujibungaku — Burning | set aside: no eligible HD copy; JuS4iuhG-vc: SD source; fK2SogrYM-w: fan age/views gate unknown or unmet; MPVyejUcIIw: fan age/views gate unknown or unmet; AhPq61Hvuts: fan age/views gate unknown or unmet |
-| Uru — Ambivalent | set aside: no eligible HD copy; s1gkOX6OhXk: fan age/views gate unknown or unmet; Qb3FsKDLQfw: fan age/views gate unknown or unmet; Gs1eNNnRNfY: fan age/views gate unknown or unmet |
+| GEMN — Fatale | set aside: no eligible HD copy |
+| Hitsujibungaku — Burning | set aside: no eligible HD copy |
+| Uru — Ambivalent | set aside: no eligible HD copy |
 | Lilas Ikuta — Hyakka Ryouran | Zl7GtMqEUdQ: fan age/views gate unknown or unmet; RlQVnKwfyfY: fan age/views gate unknown or unmet |
 | BUMP OF CHICKEN — Sleep Walking Orchestra | set aside: no eligible HD copy |
 | Ryokuoushoku Shakai — Party\!\! | set aside: no eligible HD copy |
 | Vaundy — Hashire SAKAMOTO | 6tl9EBh4q2g: fan age/views gate unknown or unmet |
+| Conton Candy — Futsuu | set aside: no eligible HD copy; 8SpMHADYTD4: fan age/views gate unknown or unmet |
+| ALI — CASANOVA POSSE | Awm\_vYKJhrQ: fan age/views gate unknown or unmet; R3HzeiqnXuI: fan age/views gate unknown or unmet |
+| neguse. — Atashi no Dress | Vbkcw5l5WuE: fan age/views gate unknown or unmet; uj3tlzxP5zE: fan age/views gate unknown or unmet |
+| Ziyoou-vachi — Tsuyobi | DJEPWf9X-qo: fan age/views gate unknown or unmet; 4ep0CvDan14: fan age/views gate unknown or unmet |
+| UmedaCypher — Uru-Siren | set aside: no eligible HD copy; wuXjUONg8UE: fan age/views gate unknown or unmet; d1kddraTCcU: fan age/views gate unknown or unmet |
+| YOASOBI — Watch me\! | xnWdI6g7dA8: fan age/views gate unknown or unmet; J9umgYNmmEc: fan age/views gate unknown or unmet; KWIy2VSv7aA: fan age/views gate unknown or unmet; rf3pRE1F9Kc: fan age/views gate unknown or unmet; 3Hpk5d7o3MY: fan age/views gate unknown or unmet; b7c3Zkbt7Qg: fan age/views gate unknown or unmet |
+| Who-ya Extended — Bitter end | set aside: no eligible HD copy |
+| Kenshi Yonezu — Plazma | WyK2AeCO55w: fan age/views gate unknown or unmet; R1aGasVwS0o: fan age/views gate unknown or unmet; JmwBt6stS\_4: fan age/views gate unknown or unmet |
+| Suisei Hoshimachi — Mou Dou Natte mo Ii ya | ap0smMOJ2mU: fan age/views gate unknown or unmet |
+| Suiyoubi no Campanella — Summertime Ghost | set aside: no eligible HD copy |
+| King Gnu — TWILIGHT\!\!\! | set aside: no eligible HD copy |
+| Paledusk — HUGs | w5XxUNnsqwg: fan age/views gate unknown or unmet; dg5RnRKkL0E: fan age/views gate unknown or unmet; dl1f2lLKp-I: fan age/views gate unknown or unmet; iDTJszylVTw: fan age/views gate unknown or unmet; DpawNkCU62A: fan age/views gate unknown or unmet |
+| Mori Calliope — LET'S JUST CRASH | ycm5VwXYsss: fan age/views gate unknown or unmet; lNWeluiCsCQ: fan age/views gate unknown or unmet; RAunoILIQ3Q: fan age/views gate unknown or unmet; VgQjIzusET0: fan age/views gate unknown or unmet |
+| DUSTCELL — Tomoshibi | \_r8XHQtADlQ: fan age/views gate unknown or unmet |
+| Vaundy — Saikai | MsO\_RccDS28: fan age/views gate unknown or unmet; a-fDlC7dV78: fan age/views gate unknown or unmet; YaR4wdzSKm4: fan age/views gate unknown or unmet; 2GICXfT-GIw: fan age/views gate unknown or unmet; \_zKVWVKgzRk: fan age/views gate unknown or unmet; M6CCHHbwaK4: fan age/views gate unknown or unmet; GJudHyCPxa0: fan age/views gate unknown or unmet |
+| TOOBOE — Anata wa Kaibutsu | 2XIA5fd3VhM: fan age/views gate unknown or unmet |
+| Creepy Nuts — Mirage | N2AkDLt8V48: fan age/views gate unknown or unmet; 6iPdp1kkRbM: fan age/views gate unknown or unmet; l\_yhJgubNkk: fan age/views gate unknown or unmet; qjBcMYcS\_jc: fan age/views gate unknown or unmet |
+| Creepy Nuts — Nemure | 6xvFLv4kFw0: fan age/views gate unknown or unmet; JHNC-7EGLck: fan age/views gate unknown or unmet; yylaic\_Hlhg: fan age/views gate unknown or unmet; qsxr0PZWHj0: fan age/views gate unknown or unmet; XKmu7r6tkVk: Topic channel |
+| KANA-BOON — SUPERNOVA | 0OgJ77njuz4: fan age/views gate unknown or unmet; TEK6cX67hnA: fan age/views gate unknown or unmet; Vb-UIey6lRk: fan age/views gate unknown or unmet |
+| Kroi — Method | dAk8aVCIlBI: fan age/views gate unknown or unmet; x3rtzJqEu0Q: fan age/views gate unknown or unmet |
+| go\!go\!vanillas — Dandelion | 3u8JxBtxt5k: fan age/views gate unknown or unmet; Ga5xF2m\_oHU: fan age/views gate unknown or unmet; VNOy3mz1ozs: fan age/views gate unknown or unmet |
+| AURORA — You Can't Run From Yourself | HNGYIHlEHoE: fan MV for a theme; PZJlHLVjjZI: fan age/views gate unknown or unmet; qZWTHwmEglY: fan age/views gate unknown or unmet |
+| OneRepublic — Beautiful Colors | WtOFFZcXc1w: fan age/views gate unknown or unmet |
+| Tatsuya Kitani — Manazashi wa Hikari | Yv80Y6DNkAE: fan age/views gate unknown or unmet; yGGldhKg9io: fan age/views gate unknown or unmet; GTR\_uMnkGes: fan age/views gate unknown or unmet |
+| Reira Ushio — Hare no Hi ni | set aside: no eligible HD copy |
+| Shounan no Kaze feat. Atarashii Gakkou no Leaders — Seishun Towa | set aside: no eligible HD copy |
+| Aimer — Taiyou ga Noboranai Sekai | set aside: no eligible HD copy |
+| LiSA — Zankoku na Yoru ni Kagayake | set aside: no eligible HD copy |
+| JAM Project feat. BABYMETAL — Get No Satisfied\! | P8Pc623XMfY: fan age/views gate unknown or unmet; jpkgzm7Oi-k: fan age/views gate unknown or unmet; WGWk77X57ls: fan age/views gate unknown or unmet; KWh46uqzO3I: fan age/views gate unknown or unmet; jsyiCYaHEsM: fan age/views gate unknown or unmet; A0lsvfXjs94: fan age/views gate unknown or unmet; HYEkkjCf4lE: fan age/views gate unknown or unmet |
+| Makoto Furukawa — Soko ni Aru Akari | set aside: no eligible HD copy; DsWsyXCv8bQ: fan age/views gate unknown or unmet |
+| Spitz — Hi wo Mamoru | set aside: no eligible HD copy; yV0UPgb-7zY: Topic channel |
+| Lilas Ikuta — Actor | set aside: no eligible HD copy; e0wrj-qP4LI: not this song |
+| Porno Graffitti — THE REVO | 9kUgV5GdVAU: fan age/views gate unknown or unmet; uGqbbP9bxV8: fan age/views gate unknown or unmet; 56qdX76duqI: fan age/views gate unknown or unmet |
+| BUMP OF CHICKEN — I | smywYPikig4: fan age/views gate unknown or unmet; kQhZz40R\_M0: fan age/views gate unknown or unmet |
+| Perfume — Fumetsu no Anata | 0Ldw59S5B8c: fan age/views gate unknown or unmet; mPU8uPjVJ6k: fan age/views gate unknown or unmet |
+| yama — Adult Chick Children | set aside: no eligible HD copy; e7M23FiQsPM: fan age/views gate unknown or unmet |
+| Soushi Sakiyama — Diary | set aside: no eligible HD copy; PwOKS7BiJ50: fan age/views gate unknown or unmet; se6xwL0y3Sg: fan age/views gate unknown or unmet |
+| TOGENASHI TOGEARI — Mou Nanimo Iranai Mirai | set aside: no eligible HD copy |
+| TOGENASHI TOGEARI — Inochi wo Kure yo | set aside: no eligible HD copy |
+| Mrs. GREEN APPLE — lulu. | DwJTTe5W0k0: fan age/views gate unknown or unmet; bRj59\_2aqSw: fan age/views gate unknown or unmet; 37iU\_fjnjus: fan age/views gate unknown or unmet; CamuzV6iiWw: fan age/views gate unknown or unmet; BOTB1kOpNPw: fan age/views gate unknown or unmet |
+| milet — The Story of Us | fBBsbWFUVyQ: fan age/views gate unknown or unmet; \_gOL8--qv5g: unrecognised video kind |
+| King Gnu — AIZO | AJl-cwZXIck: fan age/views gate unknown or unmet |
+| Tatsuya Kitani feat. BABYMETAL — Kasukana Hana | 4-CTVoxgTso: fan age/views gate unknown or unmet; Ytgrd4sbbZ4: fan age/views gate unknown or unmet |
+| Ziyoou-vachi — PERSONAL | set aside: no eligible HD copy; N-Go4JtUw6U: fan age/views gate unknown or unmet; wKQOZbo9\_Uk: fan age/views gate unknown or unmet |
+| CHANMINA — TEST ME | xZVxqgOOgdQ: fan age/views gate unknown or unmet; qXVWHhE-SCc: fan age/views gate unknown or unmet; WRF3EyNGvgk: fan age/views gate unknown or unmet; DfW4AQj44CU: fan age/views gate unknown or unmet; vCBKKRdV28Q: fan age/views gate unknown or unmet |
+| natori — Serenade | LT4mrAgBj4k: fan age/views gate unknown or unmet; awqxwCNoioU: fan age/views gate unknown or unmet |
+| Takanori Nishikawa — Ignis | moUb0TWQBUE: fan age/views gate unknown or unmet; VNA1tejLRec: fan age/views gate unknown or unmet; Xcu1xJNYhxA: fan age/views gate unknown or unmet; QIjKFQrBQGw: fan age/views gate unknown or unmet |
+| Survive Said The Prophet — Speak of the Devil | X0vvI2XY-Qs: fan age/views gate unknown or unmet; rvIIQonDUro: fan age/views gate unknown or unmet; v3ncxCiMjAI: fan age/views gate unknown or unmet; 2ZHM8g-XnFE: fan age/views gate unknown or unmet |
+| SawanoHiroyuki\[nZk\]:Jean-Ken Johnny & TAKUMA — PROVANT | 5Jyflcob9\_k: fan age/views gate unknown or unmet |
+| 13.3g — Senzaiteki na Ai | 5T1\_rMsl5mQ: fan age/views gate unknown or unmet |
+| ano — Picaresque Hero | set aside: no eligible HD copy; GdoDaUTrqQ0: fan age/views gate unknown or unmet |
+| FOMARE — Stardust | 6tuaWihI3Jg: fan age/views gate unknown or unmet; -f73gkiYFk8: fan age/views gate unknown or unmet |
+| TOMOO — Sonare | set aside: no eligible HD copy; g\_nDJVMvSD8: fan age/views gate unknown or unmet |
+| Bialystocks — Kotozute | set aside: no eligible HD copy; fyzUQiDSXqs: fan age/views gate unknown or unmet; CJ0wJnYfwJM: fan age/views gate unknown or unmet |
+| Awich & ALI — Kogane no Kanata | w9Vj4uMripw: fan age/views gate unknown or unmet; t6gXmTjv9\_0: fan age/views gate unknown or unmet |
+| Ken Yokoyama — The Ballad | set aside: no eligible HD copy; SrmET-l5P\_4: fan age/views gate unknown or unmet; 2-lwqSSJWb0: fan age/views gate unknown or unmet |
+| Yorushika — Akane | set aside: no eligible HD copy |
+| SUPER BEAVER — Sanzen | set aside: no eligible HD copy |
+| TRUE — Utopia | set aside: no eligible HD copy |
+| Eve feat. suis from Yorushika — Kaze no Anthem | aniiYVUhJH8: fan age/views gate unknown or unmet; SanJFa1Udf8: fan age/views gate unknown or unmet; AE9bsKSor7A: fan age/views gate unknown or unmet; 2-2he2TlC0M: fan age/views gate unknown or unmet; LuAlh711Q90: fan age/views gate unknown or unmet; Uo295juaSU0: fan age/views gate unknown or unmet; Pe15hBRK3kc: fan age/views gate unknown or unmet |
+| Nakamura Hak — Tada Utsukushii Noroi | set aside: no eligible HD copy; tN\_1OM5BGws: fan age/views gate unknown or unmet; 3c8BAunkoU4: fan age/views gate unknown or unmet; OXeF\_qXb3do: fan age/views gate unknown or unmet |
+| Konomi Suzuki feat. Ashnikko — Recollect | Eek1f-2JD3I: fan age/views gate unknown or unmet; 9NyPKsdx0t0: fan age/views gate unknown or unmet; WU-EG9AlHFA: fan age/views gate unknown or unmet; 6nrBu1Fh8Cs: fan age/views gate unknown or unmet; zkBKqQuBb4Q: fan age/views gate unknown or unmet; bzy5pliD5dQ: fan age/views gate unknown or unmet; tVTNTOa84g8: fan age/views gate unknown or unmet |
+| MYTH & ROID feat. TK from Ling tosite sigure — Ender Ember | w7WuRDn-1aI: fan age/views gate unknown or unmet; aUS9C7KE2Wc: fan age/views gate unknown or unmet |
+| Eir Aoi — Esoragoto | set aside: no eligible HD copy; j0izMEnal50: fan age/views gate unknown or unmet; KGk6DbXQ2eU: fan age/views gate unknown or unmet; FInvk4SI8W0: fan age/views gate unknown or unmet |
+| Daoko — TACTIC | set aside: no eligible HD copy; b6CRuFLCcVw: fan age/views gate unknown or unmet; oJtO4qiRYUY: fan age/views gate unknown or unmet; kKtOIrNboTg: fan age/views gate unknown or unmet; 0w5uKXoc3H0: fan age/views gate unknown or unmet; uW9SqyzBjzs: fan age/views gate unknown or unmet; LRIwpWhtk7s: fan age/views gate unknown or unmet; Dz8PXwEJOi8: fan age/views gate unknown or unmet |
+| Eir Aoi — MONSTER | eJq5Jx3Jyks: fan age/views gate unknown or unmet; LwTDPQkxry0: fan age/views gate unknown or unmet; WNZ\_qUg65qg: fan age/views gate unknown or unmet; bs4WTrLQLDE: fan age/views gate unknown or unmet; YMKHGkuXXyg: fan age/views gate unknown or unmet; iueQ5DEA6l8: fan age/views gate unknown or unmet; m-Afy85KUKs: fan age/views gate unknown or unmet; 1xxndQA5gWE: fan age/views gate unknown or unmet |
+| ZAQ — Liar Veil | n-PWCsd4RoE: fan age/views gate unknown or unmet; i3HCoyVXum8: fan age/views gate unknown or unmet; PGIZGKxccMo: fan age/views gate unknown or unmet; Ay82zXxKAOI: fan age/views gate unknown or unmet; TCia20\_Osuk: fan age/views gate unknown or unmet; FPzwGTYYPW8: fan age/views gate unknown or unmet |
+| Vaundy — Tobu Toki | set aside: no eligible HD copy; 8Qes\_t8ZlPA: fan age/views gate unknown or unmet; SHAN00hIpAE: fan age/views gate unknown or unmet |
+| yama — Tobou yo | set aside: no eligible HD copy |
+| ASH DA HERO — BELIEVERS | 4nTSHAGdi0M: fan age/views gate unknown or unmet; I5u5gNcKVfk: fan age/views gate unknown or unmet; eYTCg\_6fcDg: fan age/views gate unknown or unmet; E-6Tv4Z\_1O4: fan age/views gate unknown or unmet |
+| Asian Kung-Fu Generation — Skins | WwAG3S16vOU: fan age/views gate unknown or unmet |
+| Keisuke Kuwata — Hitotarashi | DByAYM4wn14: fan age/views gate unknown or unmet |
+| aespa — ATTITUDE | PTwW-tZTk1A: fan age/views gate unknown or unmet; UgssiGWbKyM: fan age/views gate unknown or unmet; AFTEFZdxPwU: fan age/views gate unknown or unmet; Y3D13iODjeg: fan age/views gate unknown or unmet; 9sDqFUDY6sI: fan age/views gate unknown or unmet; \_Kj8DafHMrE: fan age/views gate unknown or unmet |
+| RIIZE — KILL SHOT | 6-FyFfObMag: fan age/views gate unknown or unmet |
+| Yorushika — Abuku | mv used for a theme; cO-1gYl2swk: fan age/views gate unknown or unmet; HJT2faa-rfE: fan age/views gate unknown or unmet |
+| Lucky Kilimanjaro — Asahi | wobJD5hgPDc: fan age/views gate unknown or unmet; gZikfmwBrR0: fan age/views gate unknown or unmet; HdAETOkULno: fan age/views gate unknown or unmet |
+| Novelbright — Toumei | set aside: no eligible HD copy; fWsHcllfmx4: fan age/views gate unknown or unmet; zrtMA2jTDnU: fan age/views gate unknown or unmet; engj5M7bEyE: fan age/views gate unknown or unmet |
+| Mika Nakashima — Inori, Owareba | set aside: no eligible HD copy; Zv4WSfIqbUk: fan age/views gate unknown or unmet |
+| MYTH & ROID — Why? RED induction | Nz61ibP-EMQ: fan age/views gate unknown or unmet; 4tXC6bm3aGQ: fan age/views gate unknown or unmet; c\_hJ7XB6Q14: fan age/views gate unknown or unmet; zizEyWatSiE: fan age/views gate unknown or unmet |
+| jo0ji — I-BULL | set aside: no eligible HD copy; \_ANJE\_uW1kI: fan age/views gate unknown or unmet |
+| 9Lana — Rasen | set aside: no eligible HD copy; q8yX8Cyzfnk: fan age/views gate unknown or unmet |
+| FUNKY MONKEY BΛBY'S — Natsuko | set aside: no eligible HD copy; OUnkRuVbirs: fan age/views gate unknown or unmet; ktPTy5hgKbU: fan age/views gate unknown or unmet; E8Qi9IlsfZA: fan age/views gate unknown or unmet; 0loIhAf15bU: fan age/views gate unknown or unmet |
+| King Gnu — GO GHOST | -T13Rp-EQpk: fan age/views gate unknown or unmet; DEjbw\_OGMPA: fan age/views gate unknown or unmet; 0eLRxMUBmlM: fan age/views gate unknown or unmet; zJof90oDwNY: fan age/views gate unknown or unmet |
+| millennium parade feat. Saya Gray & Daniel Caesar — Blue | set aside: no eligible HD copy; YSg5H6kjKCo: fan age/views gate unknown or unmet; IwnUKgmV5QQ: fan age/views gate unknown or unmet; FrzVgYD0pRk: fan age/views gate unknown or unmet |
+| ZUTOMAYO — Ichijiku Kemuri | 0bYEoHcaEPU: fan age/views gate unknown or unmet; ghsNpP7urDg: fan age/views gate unknown or unmet |
+| imase — Fiction | set aside: no eligible HD copy; 3hmH8LmWGfg: fan age/views gate unknown or unmet; SNOYu5fYQbM: fan age/views gate unknown or unmet; 2OEFrUk7LT0: fan age/views gate unknown or unmet; rn0QtVBIo2o: fan age/views gate unknown or unmet; mOYKIc2tBuw: fan age/views gate unknown or unmet |
+| SiM — FREEZE ME UP | set aside: no eligible HD copy; 2FjRzlo5zHI: fan age/views gate unknown or unmet; \_cbb1RmE5H8: fan age/views gate unknown or unmet; JXvIgnBUcd8: fan age/views gate unknown or unmet |
+| Yorushika — Kumo wo Nuke Kazashimo e Watashi dake | jiFSBgZEMjU: fan age/views gate unknown or unmet; 4vMX0a0JkQk: fan age/views gate unknown or unmet; qliLUUONgWk: fan age/views gate unknown or unmet |
+| Eve — AIYOU | 7X\_SkPRZZxE: fan age/views gate unknown or unmet |
+| WANIMA — Kienai Riyuu | zdEBg7DeZC4: fan age/views gate unknown or unmet; kL6Qspv4f2w: fan age/views gate unknown or unmet |
+| ONE OR EIGHT — Yellow Brick Road | 7COC473M\_4U: fan age/views gate unknown or unmet; umzOm3846cA: fan age/views gate unknown or unmet; PEkCj2KBUag: fan age/views gate unknown or unmet; oq-NYWiReVI: fan age/views gate unknown or unmet; SexJBMKEWAM: fan age/views gate unknown or unmet |
+| aiko — Anata no Hana no Iro | set aside: no eligible HD copy; BJkE2arPtJ4: fan age/views gate unknown or unmet |
+| JO1 — IGNITE | w9MK86L550U: fan age/views gate unknown or unmet; TgsiMuGAW6Q: fan age/views gate unknown or unmet; ir1AzyNsLIs: fan age/views gate unknown or unmet; uNU4IdPuDW0: fan age/views gate unknown or unmet; 0Tz1ljpbt6Y: fan age/views gate unknown or unmet; AVPvfonuNqU: fan age/views gate unknown or unmet; FOprO-1jtMk: fan age/views gate unknown or unmet |
+| go\!go\!vanillas — Trickster | set aside: no eligible HD copy; KKxnWfww-24: fan age/views gate unknown or unmet; k28R1MVEkOs: fan age/views gate unknown or unmet; Z8TND51fhtM: fan age/views gate unknown or unmet |
+| Megatera Zero — Onogami | A\_93pyBnk1M: fan age/views gate unknown or unmet; nO8WyaOBNEU: fan age/views gate unknown or unmet; rFgJ4ihaDAU: fan age/views gate unknown or unmet; bEzVHNmPQd4: fan age/views gate unknown or unmet; MHF5mmAZTwY: fan age/views gate unknown or unmet |
+| Vickeblanka — Kanpeki no Peki | set aside: no eligible HD copy; p0Of3KOiyCI: fan age/views gate unknown or unmet; YYQRDmrzE3I: fan age/views gate unknown or unmet; EdYrdq2grDk: fan age/views gate unknown or unmet |
+| Koume — Kono Shinzou ni Hanataba wo | WGVRnzW\_ncI: fan age/views gate unknown or unmet |
+| Kroi — SPIN | XPzuwgTLNsA: fan age/views gate unknown or unmet; azHD7yPK\_GM: fan age/views gate unknown or unmet |
+| Yuuki Chiba — Shinu ka Ikiru ka | set aside: no eligible HD copy |
+| Nagi Yanagi — Yoru no Ao | set aside: no eligible HD copy |
 | Linkin Park — Breaking the Habit | RwTwd5tAq1U: Topic channel; 1bQL\_-duId4: fan copy of an animated MV |
-| Daft Punk — Something About Us | set aside: no eligible HD copy; sOS9aOIXPEk: SD source |
+| Daft Punk — Something About Us | set aside: no eligible HD copy |
 | Porter Robinson & Madeon — Shelter | 9m2w1eHg84w: fan copy of an animated MV; Qt2pEKVnPOo: fan copy of an animated MV |
 | Gorillaz — Clint Eastwood | 4L3Yg8uNeFc: Topic channel; 5Z\_rT4zAVdE: fan copy of an animated MV; XcVd0tyl6JM: fan copy of an animated MV |
 | SIAMÉS — The Wolf | 8SE4Bi-kibk: not a music video; \_aoP792lEoU: fan copy of an animated MV |
 | Eve — Dramaturgy | sHO-cVXWWY0: Topic channel; jtWYu0y\_8SM: fan copy of an animated MV |
-| HUNTR/X — Golden | set aside: no eligible HD copy; -mcXJAHOGzk: fan copy of an animated MV |
+| HUNTR/X — Golden | set aside: no eligible HD copy |
 | Saja Boys — Your Idol | iqbsfcvuqUQ: fan copy of an animated MV; 5ydShq8aip0: fan copy of an animated MV; mEK0owuRoks: fan copy of an animated MV |
 | K/DA — MORE | xIFfO7sfOyY: fan copy of an animated MV |
 | K/DA — VILLAIN | XzJZ9xi9eNE: fan copy of an animated MV |
@@ -316,11 +416,11 @@ Generated: 2026-11-20T10:09:26.593Z
 | Linkin Park — Heavy Is the Crown | 9dBiDsDtaSs: fan copy of an animated MV |
 | Stromae & Pomme — Ma Meilleure Ennemie | FdZScqZOcoE: fan copy of an animated MV; 34O4TxvuEKE: Topic channel |
 | Twenty One Pilots — The Line | FFrsdaykHrM: fan copy of an animated MV |
-| Woodkid — Guns for Hire | set aside: no eligible HD copy; EZIKBvtZHcE: fan copy of an animated MV; dQ72f1smDEU: fan copy of an animated MV |
+| Woodkid — Guns for Hire | set aside: no eligible HD copy |
 | Gorillaz — On Melancholy Hill | BGn2oo-0Dqc: Topic channel; AQeoWubHKIM: fan copy of an animated MV; RTrGFb9uqt0: fan copy of an animated MV |
 | Gorillaz — DARE | RpdW-NN1G-4: fan copy of an animated MV; mqk439t0fHE: fan copy of an animated MV; ogI6Vio4Uok: fan copy of an animated MV; DXju2B1bmIQ: fan copy of an animated MV |
-| Daft Punk — One More Time | set aside: no eligible HD copy; FGBhQbmPwH8: SD source; fa5IWHDbftI: Topic channel; bmjsUsS8QuM: Topic channel; C-u5WLJ9Yk4: fan copy of an animated MV |
-| Daft Punk — Harder, Better, Faster, Stronger | set aside: no eligible HD copy; gAjR4\_CbPpQ: SD source |
+| Daft Punk — One More Time | set aside: no eligible HD copy |
+| Daft Punk — Harder, Better, Faster, Stronger | set aside: no eligible HD copy |
 | Daft Punk — Digital Love | xy98W3a26gs: fan copy of an animated MV; hyVGQ\_3EuUY: fan copy of an animated MV; b9pQjxcygXA: fan copy of an animated MV |
 | Porter Robinson — Mirror | wa232iCTASE: fan copy of an animated MV |
 | Linkin Park — In the End | gB9P0kpc1O4: Topic channel; 2XNp39e9pLw: fan copy of an animated MV; E-2INqo6ay4: fan copy of an animated MV |
@@ -331,14 +431,14 @@ Generated: 2026-11-20T10:09:26.593Z
 | Eve — Okinimesumama | AMsqaAi0Ob8: Topic channel; CdH\_IPu4E3A: fan copy of an animated MV; VGa3n4r79VA: fan copy of an animated MV |
 | Eve — Inochi no Tabekata | 2qtvPBymDxo: Topic channel; 4KvbR6bWCFM: fan copy of an animated MV |
 | Eve — Bokura Mada Underground | H9VxXR2iFmg: fan copy of an animated MV |
-| Hachi feat. Hatsune Miku & GUMI — Matryoshka | set aside: no eligible HD copy; HOz-9FzIDf0: SD source; uqZEcgq6MgM: fan copy of an animated MV |
+| Hachi feat. Hatsune Miku & GUMI — Matryoshka | set aside: no eligible HD copy |
 | Hachi feat. GUMI — Donut Hole | qnX2CdOBcDI: SD source; 4TCvD4C6N0c: fan copy of an animated MV |
 | Hachi feat. Hatsune Miku — Sand Planet | ttuQqpCpGSM: fan copy of an animated MV; Kn8Vs\_kKQMc: fan copy of an animated MV; 4I12qNrKb4s: fan copy of an animated MV; G3mX\_puphjc: fan copy of an animated MV; 6NlHl5VAU40: fan copy of an animated MV |
 | Kenshi Yonezu — Eine Kleine | xB2GXNjFYlM: fan copy of an animated MV; hAlyhrxH8FQ: fan copy of an animated MV |
 | Ado — Odo | J9xHXPdwbzI: fan copy of an animated MV |
 | Ado — Readymade | EiemO7r\_UMo: fan copy of an animated MV |
-| YOASOBI — Yoru ni Kakeru | set aside: no eligible HD copy; by4SYYWlhEs: Topic channel; QdnVT22LBBs: fan copy of an animated MV |
-| YOASOBI — Tabun | set aside: no eligible HD copy; tYP-i\_tShDY: Topic channel |
+| YOASOBI — Yoru ni Kakeru | set aside: no eligible HD copy |
+| YOASOBI — Tabun | set aside: no eligible HD copy |
 | YOASOBI — Ano Yume wo Nazotte | iAOTwdlEdVg: Topic channel; QIP\_ZdBhhGU: fan copy of an animated MV; X4aLOVWKVZI: excluded title |
 | Yorushika — Itte. | MMb9nd25Z14: fan copy of an animated MV; NupNISL-6Ao: fan copy of an animated MV |
 | Yorushika — Hitchcock | x0LWO9sn8SA: Topic channel |
@@ -350,17 +450,17 @@ Generated: 2026-11-20T10:09:26.593Z
 | DECO\*27 feat. Hatsune Miku — The Vampire | -Qn\_yN4g8IM: Topic channel; hGZ\_oWDolb8: fan copy of an animated MV; vg1ofaFeM-M: fan copy of an animated MV |
 | Kikuo feat. Hatsune Miku — Aishite Aishite Aishite | U8BlNEKq0r8: Topic channel; sxmz\_4F-ItM: fan copy of an animated MV |
 | a-ha — Take On Me | MIgK3zOk0zg: Topic channel; yVC2b43fL1w: Topic channel; uAqW9uJi2-g: fan copy of an animated MV; tOmAvT1lL08: fan copy of an animated MV |
-| Dire Straits — Money for Nothing | set aside: no eligible HD copy; wTP2RUD\_cL0: fan copy of an animated MV; 2zXTaB\_9JQg: Topic channel; 0WPzFnZkZmI: fan copy of an animated MV |
-| Pearl Jam — Do the Evolution | set aside: no eligible HD copy; aDaOgu2CQtI: fan copy of an animated MV; VY15Gh8Om20: SD source; QKIli0WfISk: fan copy of an animated MV; SDh5nPCmQV4: fan copy of an animated MV; U4ctF3luTsA: fan copy of an animated MV |
+| Dire Straits — Money for Nothing | set aside: no eligible HD copy |
+| Pearl Jam — Do the Evolution | set aside: no eligible HD copy |
 | Radiohead — Paranoid Android | Lt8AfIeJOxw: Topic channel; jbfP0nxIVUA: fan copy of an animated MV |
 | The White Stripes — Fell in Love with a Girl | svlxrhSeoZA: fan copy of an animated MV; wRvDbz11NpY: fan copy of an animated MV |
 | Fleet Foxes — White Winter Hymnal | HzAYuHupzHk: fan copy of an animated MV; lxMfORffpqI: fan copy of an animated MV; OSLE0Z3vkdc: Topic channel; 0Rz6u6GGcA0: fan copy of an animated MV |
-| Kanye West — Heartless | set aside: no eligible HD copy; Co0tTeuUVhU: fan copy of an animated MV; 1DpH-icPpl0: fan copy of an animated MV |
-| Kanye West — Good Morning | set aside: no eligible HD copy; 6CHs4x2uqcQ: fan copy of an animated MV; wqCz3-v3PHA: Topic channel; vXhB\_zLSgCs: fan copy of an animated MV; VT5jvQ-feSg: fan copy of an animated MV; 5IV5dmT\_DUE: fan copy of an animated MV |
+| Kanye West — Heartless | set aside: no eligible HD copy |
+| Kanye West — Good Morning | set aside: no eligible HD copy |
 | Eve — Nonsense Bungaku | DIpzBjXT7sA: Topic channel; 1KR0Pg3crMc: fan copy of an animated MV; \_NNDuc9dGT8: fan copy of an animated MV; 0dO2OvoAGkE: fan copy of an animated MV |
-| Eve — Anoko Secret | set aside: no eligible HD copy; wjrL65oxiYQ: Topic channel; 8X8o3ygvH10: fan copy of an animated MV |
+| Eve — Anoko Secret | set aside: no eligible HD copy |
 | Eve — Raison d'Etre | 9CUpuAtMIRA: fan copy of an animated MV; fWyKm66w0qM: Topic channel |
-| Eve — Yoru wa Honoka | set aside: no eligible HD copy; -qc87n3XWBU: fan copy of an animated MV |
+| Eve — Yoru wa Honoka | set aside: no eligible HD copy |
 | YOASOBI — Haruka | UdQNWNgbk8I: Topic channel |
 | YOASOBI feat. Midories — Tsubame | -R4w9sl3GRQ: fan copy of an animated MV |
 | YOASOBI — Taishou Roman | CaLMWmVnpgI: fan copy of an animated MV; exmUDuzNcq8: fan copy of an animated MV |
@@ -368,48 +468,51 @@ Generated: 2026-11-20T10:09:26.593Z
 | ZUTOMAYO — Humanoid | A7pzjsf7Gy4: fan copy of an animated MV |
 | ZUTOMAYO — Teiketsu Volt | set aside: no eligible HD copy |
 | Kenshi Yonezu — vivi | set aside: no eligible HD copy |
-| Kenshi Yonezu — Go Go Yuureisen | set aside: no eligible HD copy; 2PqxOytUjz0: SD source |
-| Hachi feat. GUMI — Panda Hero | set aside: no eligible HD copy; 0RU\_05zpETo: SD source |
-| Hachi feat. Hatsune Miku — Musunde Hiraite Rasetsu to Mukuro | set aside: no eligible HD copy; AKffZySqQts: SD source |
-| Hachi feat. Hatsune Miku — Wonderland to Hitsuji no Uta | set aside: no eligible HD copy; wjau2XZEH4A: SD source |
+| Kenshi Yonezu — Go Go Yuureisen | set aside: no eligible HD copy |
+| Hachi feat. GUMI — Panda Hero | set aside: no eligible HD copy |
+| Hachi feat. Hatsune Miku — Musunde Hiraite Rasetsu to Mukuro | set aside: no eligible HD copy |
+| Hachi feat. Hatsune Miku — Wonderland to Hitsuji no Uta | set aside: no eligible HD copy |
 | Linkin Park — Lost | QlfrXbyTkpI: fan copy of an animated MV; BCOSckYDsb4: fan copy of an animated MV |
 | Dua Lipa — Hallucinate | Bs3oL-rTl-k: fan copy of an animated MV; H1lYRJ-TuBQ: fan copy of an animated MV |
 | Fleet Foxes — The Shrine / An Argument | p8xdgPENxDs: fan copy of an animated MV; NsXQ13VpNpk: fan copy of an animated MV |
-| BUMP OF CHICKEN — Acacia | set aside: no eligible HD copy; BoZ0Zwab6Oc: fan copy of an animated MV; oe2f0fnNylo: fan copy of an animated MV; hOT2WWvDFl8: Topic channel; DNm9XSqG2c0: fan copy of an animated MV; Tj2EOI7zWD8: fan copy of an animated MV; 4dnT-kKIO6Y: Topic channel |
+| BUMP OF CHICKEN — Acacia | set aside: no eligible HD copy |
+| YOASOBI — The Bloom | set aside: no eligible HD copy |
+| Aiobahn feat. Kana Hanazawa — Fade into Blue | set aside: no eligible HD copy; 04L-NZAObiE: fan copy of an animated MV |
+| HUNTR/X — Takedown | -IMRzPJEAyE: fan copy of an animated MV |
 | Jodi Benson — Part of Your World | M7biCRgoQkI: fan copy of an animated MV; 80m2W5j6eRM: fan copy of an animated MV; pidfZNTXBbY: fan copy of an animated MV |
 | Carmen Twillie & Lebo M. — Circle of Life | pdu0JYK3B\_Q: fan copy of an animated MV; -zytX4zFQfw: fan copy of an animated MV |
 | Idina Menzel — Let It Go | kHue-HaXXzg: fan copy of an animated MV |
 | Anthony Gonzalez & Gael García Bernal — Un Poco Loco | udVsicP882c: fan copy of an animated MV |
 | 4\*TOWN — Nobody Like U | kvAn0YRI9NQ: fan copy of an animated MV |
-| Ofra Haza & Eden Riegel — Deliver Us | set aside: no eligible HD copy; Ig-4StuBfSE: fan copy of an animated MV |
-| Jennifer Saunders — Holding Out for a Hero | set aside: no eligible HD copy; bWcASV2sey0: fan copy of an animated MV; tUcRIw4QV\_U: Topic channel |
+| Ofra Haza & Eden Riegel — Deliver Us | set aside: no eligible HD copy |
+| Jennifer Saunders — Holding Out for a Hero | set aside: no eligible HD copy |
 | Jack Black — Peaches | aW7bzd8uwyQ: fan copy of an animated MV; 49M3oGCxtFM: fan copy of an animated MV; 3BuCPsNdMOw: fan copy of an animated MV; 1EEReqjlCY0: fan copy of an animated MV |
 | Regina Spektor — While My Guitar Gently Weeps | xLRx6iF90nU: fan copy of an animated MV; 0CP-f8KB5ZM: fan copy of an animated MV; y-T1TRzep4k: fan copy of an animated MV; KoujdXqptnc: Topic channel |
-| Lisa Hannigan — Song of the Sea | set aside: no eligible HD copy; IFlioLWmE7k: Topic channel; C32q5UoIdfQ: Topic channel |
+| Lisa Hannigan — Song of the Sea | set aside: no eligible HD copy |
 | Gregory Mann — Ciao Papa | set aside: no eligible HD copy |
-| Adriana Caselotti — Someday My Prince Will Come | set aside: no eligible HD copy; 4bFQUpbNi4M: fan copy of an animated MV |
-| Cliff Edwards — When You Wish Upon a Star | set aside: no eligible HD copy; Vxfcn3bsPBE: fan copy of an animated MV |
-| Ilene Woods — A Dream Is a Wish Your Heart Makes | set aside: no eligible HD copy; cSgUzkcKa1o: fan copy of an animated MV |
+| Adriana Caselotti — Someday My Prince Will Come | set aside: no eligible HD copy |
+| Cliff Edwards — When You Wish Upon a Star | set aside: no eligible HD copy |
+| Ilene Woods — A Dream Is a Wish Your Heart Makes | set aside: no eligible HD copy |
 | Samuel E. Wright — Under the Sea | 1MLg8r3EB50: fan copy of an animated MV; OSvc7PxgPn4: fan copy of an animated MV |
-| Pat Carroll — Poor Unfortunate Souls | set aside: no eligible HD copy; LW-ph35-vtw: fan copy of an animated MV; NbUZ6XcHJeg: fan copy of an animated MV; hCg9EKSX8jQ: fan copy of an animated MV |
-| Angela Lansbury — Beauty and the Beast | set aside: no eligible HD copy; 3QaEHfqVuT4: fan copy of an animated MV; 5rr\_Mny0h24: fan copy of an animated MV |
+| Pat Carroll — Poor Unfortunate Souls | set aside: no eligible HD copy |
+| Angela Lansbury — Beauty and the Beast | set aside: no eligible HD copy |
 | Jerry Orbach & Angela Lansbury — Be Our Guest | set aside: no eligible HD copy |
-| Paige O'Hara & Richard White — Belle | set aside: no eligible HD copy; snrc92q3wEc: fan copy of an animated MV |
-| Robin Williams — Friend Like Me | set aside: no eligible HD copy; 3mA5zI18ga8: fan copy of an animated MV |
-| Brad Kane & Lea Salonga — A Whole New World | set aside: no eligible HD copy; PekSv53OqSU: fan copy of an animated MV |
-| Brad Kane — One Jump Ahead | set aside: no eligible HD copy; WVCAK1nRxUI: fan copy of an animated MV; 6axbsZDRfoA: fan copy of an animated MV; t13t1UKnZQY: fan copy of an animated MV |
-| Jason Weaver, Laura Williams & Rowan Atkinson — I Just Can't Wait to Be King | set aside: no eligible HD copy; T5lq8ottT7s: Topic channel; 1\_te-k2n5uY: fan copy of an animated MV |
+| Paige O'Hara & Richard White — Belle | set aside: no eligible HD copy |
+| Robin Williams — Friend Like Me | set aside: no eligible HD copy |
+| Brad Kane & Lea Salonga — A Whole New World | set aside: no eligible HD copy |
+| Brad Kane — One Jump Ahead | set aside: no eligible HD copy |
+| Jason Weaver, Laura Williams & Rowan Atkinson — I Just Can't Wait to Be King | set aside: no eligible HD copy |
 | Nathan Lane, Ernie Sabella, Jason Weaver & Joseph Williams — Hakuna Matata | set aside: no eligible HD copy |
-| Jeremy Irons — Be Prepared | set aside: no eligible HD copy; g5v\_NzkKtS4: fan copy of an animated MV |
-| Judy Kuhn — Colors of the Wind | set aside: no eligible HD copy; UguNykHEbD0: fan copy of an animated MV; eha7E26Y18c: fan copy of an animated MV; hcmpj5HPue0: Topic channel |
-| Tony Jay & Tom Hulce — Out There | set aside: no eligible HD copy; S7YP6onNlXc: Topic channel; nE91BwrH79E: Topic channel; wfy9iftJx34: fan copy of an animated MV |
-| Tony Jay — Hellfire | set aside: no eligible HD copy; KYZUhbEPj0w: fan copy of an animated MV; wYleCKxV\_WA: Topic channel; Txf-cuC-R60: fan copy of an animated MV |
-| Susan Egan — I Won't Say \(I'm in Love\) | set aside: no eligible HD copy; 8wyo2B75ZVE: fan copy of an animated MV; E4R\_5-qppQM: Topic channel |
-| Roger Bart — Go the Distance | set aside: no eligible HD copy; DgftPPOzkgo: fan copy of an animated MV; 0BmYF4dCErg: fan copy of an animated MV |
-| Donny Osmond — I'll Make a Man Out of You | set aside: no eligible HD copy; HOG1evML8vs: fan copy of an animated MV; -RWpCRiNMi4: fan copy of an animated MV; ftd5ovwJ5-M: fan copy of an animated MV; elBKil5zE2g: Topic channel |
+| Jeremy Irons — Be Prepared | set aside: no eligible HD copy |
+| Judy Kuhn — Colors of the Wind | set aside: no eligible HD copy |
+| Tony Jay & Tom Hulce — Out There | set aside: no eligible HD copy |
+| Tony Jay — Hellfire | set aside: no eligible HD copy |
+| Susan Egan — I Won't Say \(I'm in Love\) | set aside: no eligible HD copy |
+| Roger Bart — Go the Distance | set aside: no eligible HD copy |
+| Donny Osmond — I'll Make a Man Out of You | set aside: no eligible HD copy |
 | Lea Salonga — Reflection | set aside: no eligible HD copy |
-| Phil Collins — You'll Be in My Heart | set aside: no eligible HD copy; SUqYG9qV890: fan copy of an animated MV; RzgZzdwmCqI: fan copy of an animated MV; smJU3cSx9F0: fan copy of an animated MV; PaEEOsZH71M: Topic channel |
-| Keith David — Friends on the Other Side | set aside: no eligible HD copy; yUqVYsawj2Y: fan copy of an animated MV; HTFy31hePqU: fan copy of an animated MV; POTbOgMLrUE: fan copy of an animated MV |
+| Phil Collins — You'll Be in My Heart | set aside: no eligible HD copy |
+| Keith David — Friends on the Other Side | set aside: no eligible HD copy |
 | Mandy Moore & Zachary Levi — I See the Light | Jp0IEGuNHN0: fan copy of an animated MV |
 | Mandy Moore — When Will My Life Begin? | Q9I\_8S\_h7GI: fan copy of an animated MV; AkFSSFFtGM4: fan copy of an animated MV |
 | Kristen Bell, Agatha Lee Monn & Katie Lopez — Do You Want to Build a Snowman? | FHpkTa2JeCM: fan copy of an animated MV |
@@ -419,49 +522,55 @@ Generated: 2026-11-20T10:09:26.593Z
 | Opetaia Foaʻi & Lin-Manuel Miranda — We Know the Way | QmF8MIM\_\_M0: fan copy of an animated MV |
 | Stephanie Beatriz — Waiting on a Miracle | DAylBz3aN28: fan copy of an animated MV |
 | Randy Newman — You've Got a Friend in Me | zRzjYIL1aaY: fan copy of an animated MV; QB87GFQBqrE: Topic channel; 7vhA4KWXil0: Topic channel |
-| Sarah McLachlan — When She Loved Me | set aside: no eligible HD copy; czmjVFxxNDw: Topic channel; QApcQh9\_kQw: Topic channel; y-e9\_k3aBzI: fan copy of an animated MV; 6gfusU7cw-I: Topic channel |
-| Blackway & Black Caviar — What's Up Danger | set aside: no eligible HD copy; lAf3ejg3osc: fan copy of an animated MV; 5fnJ6x0kSw8: fan copy of an animated MV |
-| Metro Boomin, A$AP Rocky & Roisee — Am I Dreaming | set aside: no eligible HD copy; 7aUZtDaxS60: fan copy of an animated MV |
+| Sarah McLachlan — When She Loved Me | set aside: no eligible HD copy |
+| Blackway & Black Caviar — What's Up Danger | set aside: no eligible HD copy |
+| Metro Boomin, A$AP Rocky & Roisee — Am I Dreaming | set aside: no eligible HD copy |
 | Metro Boomin, Swae Lee, NAV & A Boogie wit da Hoodie — Calling | D5d5xinZI3E: fan copy of an animated MV; iWDxMpLvaUE: fan copy of an animated MV; 1ryjV19T5bg: fan copy of an animated MV |
-| Michelle Pfeiffer & Sally Dworsky — When You Believe | set aside: no eligible HD copy; LKaXY4IdZ40: fan copy of an animated MV |
-| Steve Martin & Martin Short — Playing with the Big Boys | set aside: no eligible HD copy; qQ39HEYysOA: Topic channel |
-| Eddie Murphy — I'm a Believer | set aside: no eligible HD copy; i6c80H-ZE08: fan copy of an animated MV; 0mYBSayCsH0: fan copy of an animated MV; 4O2WE1qFjPo: Topic channel |
-| Counting Crows — Accidentally in Love | set aside: no eligible HD copy; 7zZ369GwFJQ: fan copy of an animated MV; vnBec1gpXSM: Topic channel; GEo7W-uJNkc: Topic channel; zSPy8y7btlM: Topic channel; Yn8CZyqfex8: fan copy of an animated MV; eSsA8uO-10o: fan copy of an animated MV |
-| Justin Timberlake — Can't Stop the Feeling\! | set aside: no eligible HD copy; ru0K8uYEZWw: fan copy of an animated MV; p5RobDomh5U: fan copy of an animated MV |
-| Anna Kendrick & Justin Timberlake — True Colors | set aside: no eligible HD copy; LPn0KFlbqX8: fan copy of an animated MV |
-| Tegan and Sara feat. The Lonely Island — Everything Is Awesome | set aside: no eligible HD copy; AkLM7CJEeBg: Topic channel; 9UJ1syXaNoQ: fan copy of an animated MV |
-| AURORA — Running with the Wolves | set aside: no eligible HD copy; 06ht9MyJLT4: fan copy of an animated MV; 6gcTMffeq5s: Topic channel; 2\_kQtAmieZw: fan copy of an animated MV |
+| Michelle Pfeiffer & Sally Dworsky — When You Believe | set aside: no eligible HD copy |
+| Steve Martin & Martin Short — Playing with the Big Boys | set aside: no eligible HD copy |
+| Eddie Murphy — I'm a Believer | set aside: no eligible HD copy |
+| Counting Crows — Accidentally in Love | set aside: no eligible HD copy |
+| Justin Timberlake — Can't Stop the Feeling\! | set aside: no eligible HD copy |
+| Anna Kendrick & Justin Timberlake — True Colors | set aside: no eligible HD copy |
+| Tegan and Sara feat. The Lonely Island — Everything Is Awesome | set aside: no eligible HD copy |
+| AURORA — Running with the Wolves | set aside: no eligible HD copy |
 | Scarlett Johansson — Set It All Free | set aside: no eligible HD copy |
-| Taron Egerton — I'm Still Standing | set aside: no eligible HD copy; g65o6ttw85M: fan copy of an animated MV; ZHwVBirqD2s: fan copy of an animated MV |
-| Zara Larsson — Invisible | set aside: no eligible HD copy; Mesf2\_Ywh6g: fan copy of an animated MV |
-| Alex Lahey — On My Way | set aside: no eligible HD copy; JrNJjlnA3Qw: Topic channel |
+| Taron Egerton — I'm Still Standing | set aside: no eligible HD copy |
+| Zara Larsson — Invisible | set aside: no eligible HD copy |
+| Alex Lahey — On My Way | set aside: no eligible HD copy |
 | Anna Kendrick — Get Back Up Again | set aside: no eligible HD copy |
-| \*NSYNC — Better Place | set aside: no eligible HD copy; sxvJD17IVj8: fan copy of an animated MV |
-| Alessia Cara — I Choose | set aside: no eligible HD copy; p69JwB8AUiY: fan copy of an animated MV; E0X494L7HA0: Topic channel |
-| Sacha Baron Cohen — I Like to Move It | set aside: no eligible HD copy; 9osbpEHvQVE: fan copy of an animated MV; -B2Q51gJJag: fan copy of an animated MV; PLEQRIisP\_Q: Topic channel |
+| \*NSYNC — Better Place | set aside: no eligible HD copy |
+| Alessia Cara — I Choose | set aside: no eligible HD copy |
+| Sacha Baron Cohen — I Like to Move It | set aside: no eligible HD copy |
+| Shakira — Zoo | DS8twwyGoXE: fan copy of an animated MV; AdX3Wys2dws: fan copy of an animated MV |
+| Maren Morris — Kiss the Sky | set aside: no eligible HD copy; euwqT8Kjr0g: fan copy of an animated MV |
+| Taylor Swift — I Knew It, I Knew You | hDU4GB1PTxc: fan copy of an animated MV; fKEltwAgBJA: fan copy of an animated MV; RYWsSjayzt8: fan copy of an animated MV |
+| SZA — Save the Day | P5GZpWayz-s: fan copy of an animated MV; 6Gp1YPb8g40: fan copy of an animated MV; tK7XB3TlrJA: Topic channel |
+| Pharrell Williams — Double Life | set aside: no eligible HD copy; DIzqQXf60qE: fan copy of an animated MV; \_VUCUqHIPkY: fan copy of an animated MV; 4g9huxIfkQ8: fan copy of an animated MV; BVv8ph5JiOI: fan copy of an animated MV |
+| Rag'n'Bone Man feat. WizTheMc — GOODLIFE | set aside: no eligible HD copy; s3zrTAhO-58: Topic channel |
 
 ## Set aside
 
 | Song | Reason |
 | --- | --- |
-| DALI — Moonlight Densetsu | set aside: no eligible HD copy; XLHD7DjneKQ: SD source; oRRDNf\_chVk: fan age/views gate unknown or unmet; gGt8jhP-fAc: SD source; D786EyLf6dw: fan age/views gate unknown or unmet |
-| ClariS — Connect | set aside: no eligible HD copy; A\_sKoV8Cw2Y: Topic channel |
-| MOB CHOIR — 99 | set aside: no eligible HD copy; iBjzcgG7tOg: fan age/views gate unknown or unmet |
+| DALI — Moonlight Densetsu | set aside: no eligible HD copy |
+| ClariS — Connect | set aside: no eligible HD copy |
+| MOB CHOIR — 99 | set aside: no eligible HD copy |
 | QUEENDOM — Chiki Chiki Banban | set aside: no eligible HD copy |
-| Sayuri — Heikousen | set aside: no eligible HD copy; jzqKi7gg5kc: fan age/views gate unknown or unmet |
+| Sayuri — Heikousen | set aside: no eligible HD copy |
 | Aya Hirano — God knows... | set aside: no eligible HD copy |
 | Ho-kago Tea Time — U&I | set aside: no eligible HD copy |
 | RADWIMPS — Sparkle | set aside: no eligible HD copy |
-| Mitsuko Horie — Candy Candy | set aside: no eligible HD copy; 2VJBjIoDzdo: fan age/views gate unknown or unmet; d81pYiS4ec8: SD source; OYvjCpaaDMc: SD source; KeIOVCuSggI: SD source; KQrmNEatIRY: fan age/views gate unknown or unmet; JWat9ycr\_8Y: fan age/views gate unknown or unmet; o9vVur3Bl6c: fan age/views gate unknown or unmet; xeQIAKDIgHs: SD source |
+| Mitsuko Horie — Candy Candy | set aside: no eligible HD copy |
 | You & Explosion Band — Theme from Lupin III '78 | set aside: no eligible HD copy |
 | Koh Ikeda — Tobe\! Gundam | set aside: no eligible HD copy |
-| Hiroko Suzuki — Bara wa Utsukushiku Chiru | set aside: no eligible HD copy; PLENIlX1Qks: SD source; zWOwNyU1ofo: SD source |
-| Yoshito Machida — Takarajima | set aside: no eligible HD copy; 95vchJ1lCd8: SD source; ei\_NthSixkw: SD source |
+| Hiroko Suzuki — Bara wa Utsukushiku Chiru | set aside: no eligible HD copy |
+| Yoshito Machida — Takarajima | set aside: no eligible HD copy |
 | Mari Iijima — Ai Oboete Imasu ka | set aside: no eligible HD copy |
 | Hiroko Moriguchi — Mizu no Hoshi e Ai wo Komete | set aside: no eligible HD copy |
-| Yoshimi Iwasaki — Touch | set aside: no eligible HD copy; rkWxM9i1\_Rc: fan age/views gate unknown or unmet; Bm1n0zF0yEk: SD source; cIau8azCl3k: fan age/views gate unknown or unmet; t9E2\_mf\_DxA: fan age/views gate unknown or unmet |
-| Yuki Saito — Kanashimi yo Konnichiwa | set aside: no eligible HD copy; BSg3YHBXG5Q: SD source |
-| JUDY AND MARY — Sobakasu | set aside: no eligible HD copy; 4Pmcw5fQOms: fan age/views gate unknown or unmet |
+| Yoshimi Iwasaki — Touch | set aside: no eligible HD copy |
+| Yuki Saito — Kanashimi yo Konnichiwa | set aside: no eligible HD copy |
+| JUDY AND MARY — Sobakasu | set aside: no eligible HD copy |
 | Masami Okui — Rinbu Revolution | set aside: no eligible HD copy |
 | Koji Wada — Butter-Fly | set aside: no eligible HD copy |
 | Azumi Inoue — Tonari no Totoro | set aside: no eligible HD copy |
@@ -472,23 +581,23 @@ Generated: 2026-11-20T10:09:26.593Z
 | Susumu Hirasawa — Parade | set aside: no eligible HD copy |
 | Susumu Hirasawa — Byakkoya no Musume | set aside: no eligible HD copy |
 | abingdon boys school — HOWLING | set aside: no eligible HD copy |
-| ALI PROJECT — Seishoujo Ryouiki | set aside: no eligible HD copy; tByB4anHsVw: SD source |
-| SunSet Swish — Mosaic Kakera | set aside: no eligible HD copy; 7ZsxMEx3gnA: SD source; 4WABqjGKWXY: SD source; u21TiMcEIc0: SD source; bo0YQ5o2G4c: fan age/views gate unknown or unmet |
-| Official HIGE DANdism — Mixed Nuts | set aside: no eligible HD copy; IAooXxMXG4Y: fan age/views gate unknown or unmet |
+| ALI PROJECT — Seishoujo Ryouiki | set aside: no eligible HD copy |
+| SunSet Swish — Mosaic Kakera | set aside: no eligible HD copy |
+| Official HIGE DANdism — Mixed Nuts | set aside: no eligible HD copy |
 | Aimer — Ref:rain | set aside: no eligible HD copy |
 | LiSA — Homura | set aside: no eligible HD copy |
 | Aimer — Asa ga Kuru | set aside: no eligible HD copy |
-| Creepy Nuts — Bling-Bang-Bang-Born | set aside: no eligible HD copy; 1mjPD73BU2c: fan age/views gate unknown or unmet; kUqK1lkNqM0: fan age/views gate unknown or unmet; Z\_mf2LLrzkU: fan age/views gate unknown or unmet |
-| RADWIMPS feat. Toaka — Suzume | set aside: no eligible HD copy; 9LW9DpmhrPE: Topic channel |
+| Creepy Nuts — Bling-Bang-Bang-Born | set aside: no eligible HD copy |
+| RADWIMPS feat. Toaka — Suzume | set aside: no eligible HD copy |
 | RADWIMPS — Kanata Haluka | set aside: no eligible HD copy |
-| RADWIMPS feat. Toko Miura — Grand Escape | set aside: no eligible HD copy; saDmN2f3HI0: Topic channel |
+| RADWIMPS feat. Toko Miura — Grand Escape | set aside: no eligible HD copy |
 | haruka nakamura feat. urara — Light song | set aside: no eligible HD copy |
 | millennium parade & Belle — U | set aside: no eligible HD copy |
 | Kaho Nakamura — Kokoro no Soba ni | set aside: no eligible HD copy |
 | ASIAN KUNG-FU GENERATION — Kouya wo Aruke | set aside: no eligible HD copy |
 | Kensuke Ushio feat. Avu-chan — Devilman no Uta | set aside: no eligible HD copy |
-| Cö shu Nie — asphyxia | set aside: no eligible HD copy; yWJlaumHQIY: fan age/views gate unknown or unmet; 9YhbHRGAZio: fan age/views gate unknown or unmet |
-| Eve — Ao no Waltz | set aside: no eligible HD copy; pyDCubgU57g: fan MV for a theme; -jUCARm9pzU: SD source |
+| Cö shu Nie — asphyxia | set aside: no eligible HD copy |
+| Eve — Ao no Waltz | set aside: no eligible HD copy |
 | Kessoku Band — Guitar to Kodoku to Aoi Hoshi | set aside: no eligible HD copy |
 | Kessoku Band — Ano Band | set aside: no eligible HD copy |
 | μ's — Snow halation | set aside: no eligible HD copy |
@@ -496,40 +605,40 @@ Generated: 2026-11-20T10:09:26.593Z
 | 765PRO ALLSTARS — READY\!\! | set aside: no eligible HD copy |
 | 765PRO ALLSTARS — CHANGE\!\!\!\! | set aside: no eligible HD copy |
 | Merengue — Bokura ni Tsuite | set aside: no eligible HD copy |
-| Rude-α — Paradise | set aside: no eligible HD copy; usYq\_x9gIzk: SD source |
+| Rude-α — Paradise | set aside: no eligible HD copy |
 | Yorushika — Yakou | set aside: no eligible HD copy |
 | Hikaru Utada — Good Night | set aside: no eligible HD copy |
 | The Pillows — Little Busters | set aside: no eligible HD copy |
 | Kinya Kotani — Aerial | set aside: no eligible HD copy |
-| KOTOKO — Being | set aside: no eligible HD copy; BoHEctPtVGc: fan age/views gate unknown or unmet |
-| Ikimono-gakari — Blue Bird | set aside: no eligible HD copy; cltX\_y7WtPg: fan age/views gate unknown or unmet; d36VwpOHpik: SD source |
+| KOTOKO — Being | set aside: no eligible HD copy |
+| Ikimono-gakari — Blue Bird | set aside: no eligible HD copy |
 | T.M.Revolution — Invoke | set aside: no eligible HD copy |
 | See-Saw — Anna ni Issho Datta no ni | set aside: no eligible HD copy |
-| Ho-kago Tea Time — NO, Thank You\! | set aside: no eligible HD copy; x--\_-2wO688: fan age/views gate unknown or unmet |
+| Ho-kago Tea Time — NO, Thank You\! | set aside: no eligible HD copy |
 | Lia — My Soul, Your Beats\! | set aside: no eligible HD copy |
 | Girls Dead Monster — Crow Song | set aside: no eligible HD copy |
-| Yuya Matsushita — Trust Me | set aside: no eligible HD copy; sb0Hx6eBABs: SD source; XNK3bL8KxYI: SD source |
-| Junko Iwao — Scarlet | set aside: no eligible HD copy; shkKfFQdyxI: SD source; pB9UlQxqUvA: SD source |
+| Yuya Matsushita — Trust Me | set aside: no eligible HD copy |
+| Junko Iwao — Scarlet | set aside: no eligible HD copy |
 | Junko Iwao — Yoru no Uta | set aside: no eligible HD copy |
 | Megumi Nakajima — Seikan Hikou | set aside: no eligible HD copy |
-| May'n & Megumi Nakajima — Lion | set aside: no eligible HD copy; QSd4oCQEHEg: SD source |
+| May'n & Megumi Nakajima — Lion | set aside: no eligible HD copy |
 | Hikaru Utada — Beautiful World | set aside: no eligible HD copy |
 | Hikaru Utada — Sakura Nagashi | set aside: no eligible HD copy |
 | Hanako Oku — Garnet | set aside: no eligible HD copy |
 | Tatsuro Yamashita — Bokura no Natsu no Yume | set aside: no eligible HD copy |
-| Masayoshi Yamazaki — One More Time, One More Chance | set aside: no eligible HD copy; 4WA586-\_KUQ: fan MV for a theme |
+| Masayoshi Yamazaki — One More Time, One More Chance | set aside: no eligible HD copy |
 | Kenji Kawai — Making of Cyborg | set aside: no eligible HD copy |
 | Kenji Kawai — Kugutsu Uta Ura Mite Chiru | set aside: no eligible HD copy |
-| Kana Hanazawa — Renai Circulation | set aside: no eligible HD copy; 3yUTkjkPDzw: fan age/views gate unknown or unmet; 8SKxhL5RWGI: fan age/views gate unknown or unmet |
-| Kanako Ito — Hacking to the Gate | set aside: no eligible HD copy; YO6vNspyatY: fan age/views gate unknown or unmet; G4M98iDKKQw: fan age/views gate unknown or unmet; x\_mCF0Gz80k: fan age/views gate unknown or unmet; W9d3QmWPnBM: fan age/views gate unknown or unmet |
+| Kana Hanazawa — Renai Circulation | set aside: no eligible HD copy |
+| Kanako Ito — Hacking to the Gate | set aside: no eligible HD copy |
 | Hyadain — Hyadain no Joujou Yuujou | set aside: no eligible HD copy |
-| Kalafina — to the beginning | set aside: no eligible HD copy; VW04Huy\_p0I: SD source |
+| Kalafina — to the beginning | set aside: no eligible HD copy |
 | Aimer — Last Stardust | set aside: no eligible HD copy |
 | ALI PROJECT — Kyoumu Densen | set aside: no eligible HD copy |
-| Ling tosite sigure — abnormalize | set aside: no eligible HD copy; ibUQMqNFOmc: fan age/views gate unknown or unmet |
-| Nothing's Carved In Stone — Out of Control | set aside: no eligible HD copy; 7sKZk0rFLPc: fan age/views gate unknown or unmet |
-| SID — Monochrome no Kiss | set aside: no eligible HD copy; cQ6iK6IcwaI: Topic channel; 0BTMT1SpINk: Topic channel |
-| Konomi Suzuki — Redo | set aside: no eligible HD copy; Zvlh-AmeuYY: fan age/views gate unknown or unmet |
+| Ling tosite sigure — abnormalize | set aside: no eligible HD copy |
+| Nothing's Carved In Stone — Out of Control | set aside: no eligible HD copy |
+| SID — Monochrome no Kiss | set aside: no eligible HD copy |
+| Konomi Suzuki — Redo | set aside: no eligible HD copy |
 | BURNOUT SYNDROMES — Hikariare | set aside: no eligible HD copy |
 | YUKI — Sayonara Bystander | set aside: no eligible HD copy |
 | Masatoshi Ono — Departure\! | set aside: no eligible HD copy |
@@ -538,116 +647,163 @@ Generated: 2026-11-20T10:09:26.593Z
 | Ai Kayano, Haruka Tomatsu & Saori Hayami — secret base ~Kimi ga Kureta Mono~ \(10 years after Ver.\) | set aside: no eligible HD copy |
 | Oresama — Trip Trip Trip | set aside: no eligible HD copy |
 | Dawid Podsiadło — Let You Down | set aside: no eligible HD copy |
-| Franz Ferdinand — This Fffire | set aside: no eligible HD copy; DLDqLpNtnzw: fan age/views gate unknown or unmet |
+| Franz Ferdinand — This Fffire | set aside: no eligible HD copy |
 | Hiroyuki Sawano feat. Benjamin & mpi — Inferno | set aside: no eligible HD copy |
 | Superfly — Kakusei | set aside: no eligible HD copy |
 | Superfly — Koori ni Tojikomete | set aside: no eligible HD copy |
-| Rica Matsumoto — Mezase Pokémon Master | set aside: no eligible HD copy; Y2wpKjc0SeQ: SD source; JbLNEgNUM3M: SD source |
-| FIELD OF VIEW — Dan Dan Kokoro Hikareteku | set aside: no eligible HD copy; Oeirh47B4V4: fan age/views gate unknown or unmet; x9n7Byu\_uG0: fan age/views gate unknown or unmet |
-| TRUE — Sincerely | set aside: no eligible HD copy; 1H4O\_IfWD2o: fan age/views gate unknown or unmet |
+| Rica Matsumoto — Mezase Pokémon Master | set aside: no eligible HD copy |
+| FIELD OF VIEW — Dan Dan Kokoro Hikareteku | set aside: no eligible HD copy |
+| TRUE — Sincerely | set aside: no eligible HD copy |
 | Minori Chihara — Michishirube | set aside: no eligible HD copy |
 | TRUE — WILL | set aside: no eligible HD copy |
-| Kumiko Noma — Lilium | set aside: no eligible HD copy; 9GaVESwssxU: SD source; V\_eAFMTv2PI: fan age/views gate unknown or unmet |
-| Nightmare — Alumina | set aside: no eligible HD copy; XAFzbrzOlbg: fan age/views gate unknown or unmet |
+| Kumiko Noma — Lilium | set aside: no eligible HD copy |
+| Nightmare — Alumina | set aside: no eligible HD copy |
 | 10-FEET — Dai Zero Kan | set aside: no eligible HD copy |
 | The Birthday — LOVE ROCKETS | set aside: no eligible HD copy |
-| m.o.v.e — Rage your dream | set aside: no eligible HD copy; PMIw4-bFLpE: SD source; cKiXkGPdDMg: fan age/views gate unknown or unmet |
+| m.o.v.e — Rage your dream | set aside: no eligible HD copy |
 | Dave Rodgers — Deja Vu | set aside: no eligible HD copy |
-| PENPALS — Tell Me Why | set aside: no eligible HD copy; XomOhWAH2fA: fan age/views gate unknown or unmet; myq-n9fqKaM: SD source; 9A12rBHyY3A: fan age/views gate unknown or unmet |
-| Susumu Hirasawa — Forces | set aside: no eligible HD copy; 96GNlVG4xik: fan age/views gate unknown or unmet |
+| PENPALS — Tell Me Why | set aside: no eligible HD copy |
+| Susumu Hirasawa — Forces | set aside: no eligible HD copy |
 | Silver Fins — Waiting So Long | set aside: no eligible HD copy |
 | Eir Aoi — Sirius | set aside: no eligible HD copy |
 | Hiroyuki Sawano feat. Mika Kobayashi & David Whitaker — Before My Body Is Dry | set aside: no eligible HD copy |
 | Miyu Tomita, Mariya Ise & Shiori Izawa — Tabi no Hidarite, Saihate no Migite | set aside: no eligible HD copy |
 | Kevin Penkin feat. Takeshi Saito — Hanezeve Caradhina | set aside: no eligible HD copy |
-| AiM — I wish | set aside: no eligible HD copy; B6vGCaVy7ng: SD source; nYFkpajL2Xk: fan age/views gate unknown or unmet; wVaeZYUNjqE: fan age/views gate unknown or unmet |
-| Chieko Kawabe — Sakura Kiss | set aside: no eligible HD copy; UR-M6lbg0Oo: fan age/views gate unknown or unmet; q-iNS1\_npqM: SD source; ZQRNLjYcGgI: SD source; Au\_ZMJE3Gwc: SD source; fyDkHfA0FNc: SD source |
+| AiM — I wish | set aside: no eligible HD copy |
+| Chieko Kawabe — Sakura Kiss | set aside: no eligible HD copy |
 | Ritsuko Okazaki — For Fruits Basket | set aside: no eligible HD copy |
 | ALI PROJECT — Yuukyou Seishunka | set aside: no eligible HD copy |
-| QUEEN BEE — Mephisto | set aside: no eligible HD copy; Mgl7A9NV8\_A: fan age/views gate unknown or unmet |
-| halca — Sentimental Crisis | set aside: no eligible HD copy; wdg7VWiBjVU: fan age/views gate unknown or unmet; QjtPpH4erNc: fan age/views gate unknown or unmet; IhAguRHCwec: fan age/views gate unknown or unmet |
-| Konomi Kohara — Chikatto Chika Chika | set aside: no eligible HD copy; qoFdDvelgNc: fan age/views gate unknown or unmet |
+| QUEEN BEE — Mephisto | set aside: no eligible HD copy |
+| halca — Sentimental Crisis | set aside: no eligible HD copy |
+| Konomi Kohara — Chikatto Chika Chika | set aside: no eligible HD copy |
 | SawanoHiroyuki\[nZk\]:mizuki — aLIEz | set aside: no eligible HD copy |
-| GRANRODEO — Can Do | set aside: no eligible HD copy; tl66OTHTl90: fan age/views gate unknown or unmet |
-| Masayuki Suzuki feat. Rikka Ihara — Love Dramatic | set aside: no eligible HD copy; SG2ESnsUAaM: fan age/views gate unknown or unmet |
+| GRANRODEO — Can Do | set aside: no eligible HD copy |
+| Masayuki Suzuki feat. Rikka Ihara — Love Dramatic | set aside: no eligible HD copy |
 | Joe Hisaishi — One Summer's Day | set aside: no eligible HD copy |
 | Joe Hisaishi — Merry-Go-Round of Life | set aside: no eligible HD copy |
 | Yumi Arai — Rouge no Dengon | set aside: no eligible HD copy |
 | RADWIMPS — Zenzenzense | set aside: no eligible HD copy |
 | King Gnu — Ichizu | set aside: no eligible HD copy |
 | Kessoku Band — If I Could Be a Constellation | set aside: no eligible HD copy |
-| GEMN — Fatale | set aside: no eligible HD copy; PAcf55v6zqQ: not this song; u-meJLUTIb8: fan age/views gate unknown or unmet; IIqBGDwVEE4: fan age/views gate unknown or unmet; 91PTqpBbaOA: fan age/views gate unknown or unmet; NrSW78cbT\_M: fan age/views gate unknown or unmet; IXd6Bgnc42k: fan age/views gate unknown or unmet; CgxfJshOtzc: fan age/views gate unknown or unmet |
-| Hitsujibungaku — Burning | set aside: no eligible HD copy; JuS4iuhG-vc: SD source; fK2SogrYM-w: fan age/views gate unknown or unmet; MPVyejUcIIw: fan age/views gate unknown or unmet; AhPq61Hvuts: fan age/views gate unknown or unmet |
-| Uru — Ambivalent | set aside: no eligible HD copy; s1gkOX6OhXk: fan age/views gate unknown or unmet; Qb3FsKDLQfw: fan age/views gate unknown or unmet; Gs1eNNnRNfY: fan age/views gate unknown or unmet |
+| GEMN — Fatale | set aside: no eligible HD copy |
+| Hitsujibungaku — Burning | set aside: no eligible HD copy |
+| Uru — Ambivalent | set aside: no eligible HD copy |
 | BUMP OF CHICKEN — Sleep Walking Orchestra | set aside: no eligible HD copy |
 | Ryokuoushoku Shakai — Party\!\! | set aside: no eligible HD copy |
-| Daft Punk — Something About Us | set aside: no eligible HD copy; sOS9aOIXPEk: SD source |
-| HUNTR/X — Golden | set aside: no eligible HD copy; -mcXJAHOGzk: fan copy of an animated MV |
+| Conton Candy — Futsuu | set aside: no eligible HD copy; 8SpMHADYTD4: fan age/views gate unknown or unmet |
+| UmedaCypher — Uru-Siren | set aside: no eligible HD copy; wuXjUONg8UE: fan age/views gate unknown or unmet; d1kddraTCcU: fan age/views gate unknown or unmet |
+| Who-ya Extended — Bitter end | set aside: no eligible HD copy |
+| Suiyoubi no Campanella — Summertime Ghost | set aside: no eligible HD copy |
+| King Gnu — TWILIGHT\!\!\! | set aside: no eligible HD copy |
+| Reira Ushio — Hare no Hi ni | set aside: no eligible HD copy |
+| Shounan no Kaze feat. Atarashii Gakkou no Leaders — Seishun Towa | set aside: no eligible HD copy |
+| Aimer — Taiyou ga Noboranai Sekai | set aside: no eligible HD copy |
+| LiSA — Zankoku na Yoru ni Kagayake | set aside: no eligible HD copy |
+| Makoto Furukawa — Soko ni Aru Akari | set aside: no eligible HD copy; DsWsyXCv8bQ: fan age/views gate unknown or unmet |
+| Spitz — Hi wo Mamoru | set aside: no eligible HD copy; yV0UPgb-7zY: Topic channel |
+| Lilas Ikuta — Actor | set aside: no eligible HD copy; e0wrj-qP4LI: not this song |
+| yama — Adult Chick Children | set aside: no eligible HD copy; e7M23FiQsPM: fan age/views gate unknown or unmet |
+| Soushi Sakiyama — Diary | set aside: no eligible HD copy; PwOKS7BiJ50: fan age/views gate unknown or unmet; se6xwL0y3Sg: fan age/views gate unknown or unmet |
+| TOGENASHI TOGEARI — Mou Nanimo Iranai Mirai | set aside: no eligible HD copy |
+| TOGENASHI TOGEARI — Inochi wo Kure yo | set aside: no eligible HD copy |
+| Ziyoou-vachi — PERSONAL | set aside: no eligible HD copy; N-Go4JtUw6U: fan age/views gate unknown or unmet; wKQOZbo9\_Uk: fan age/views gate unknown or unmet |
+| ano — Picaresque Hero | set aside: no eligible HD copy; GdoDaUTrqQ0: fan age/views gate unknown or unmet |
+| TOMOO — Sonare | set aside: no eligible HD copy; g\_nDJVMvSD8: fan age/views gate unknown or unmet |
+| Bialystocks — Kotozute | set aside: no eligible HD copy; fyzUQiDSXqs: fan age/views gate unknown or unmet; CJ0wJnYfwJM: fan age/views gate unknown or unmet |
+| Ken Yokoyama — The Ballad | set aside: no eligible HD copy; SrmET-l5P\_4: fan age/views gate unknown or unmet; 2-lwqSSJWb0: fan age/views gate unknown or unmet |
+| Yorushika — Akane | set aside: no eligible HD copy |
+| SUPER BEAVER — Sanzen | set aside: no eligible HD copy |
+| TRUE — Utopia | set aside: no eligible HD copy |
+| Nakamura Hak — Tada Utsukushii Noroi | set aside: no eligible HD copy; tN\_1OM5BGws: fan age/views gate unknown or unmet; 3c8BAunkoU4: fan age/views gate unknown or unmet; OXeF\_qXb3do: fan age/views gate unknown or unmet |
+| Eir Aoi — Esoragoto | set aside: no eligible HD copy; j0izMEnal50: fan age/views gate unknown or unmet; KGk6DbXQ2eU: fan age/views gate unknown or unmet; FInvk4SI8W0: fan age/views gate unknown or unmet |
+| Daoko — TACTIC | set aside: no eligible HD copy; b6CRuFLCcVw: fan age/views gate unknown or unmet; oJtO4qiRYUY: fan age/views gate unknown or unmet; kKtOIrNboTg: fan age/views gate unknown or unmet; 0w5uKXoc3H0: fan age/views gate unknown or unmet; uW9SqyzBjzs: fan age/views gate unknown or unmet; LRIwpWhtk7s: fan age/views gate unknown or unmet; Dz8PXwEJOi8: fan age/views gate unknown or unmet |
+| Vaundy — Tobu Toki | set aside: no eligible HD copy; 8Qes\_t8ZlPA: fan age/views gate unknown or unmet; SHAN00hIpAE: fan age/views gate unknown or unmet |
+| yama — Tobou yo | set aside: no eligible HD copy |
+| Novelbright — Toumei | set aside: no eligible HD copy; fWsHcllfmx4: fan age/views gate unknown or unmet; zrtMA2jTDnU: fan age/views gate unknown or unmet; engj5M7bEyE: fan age/views gate unknown or unmet |
+| Mika Nakashima — Inori, Owareba | set aside: no eligible HD copy; Zv4WSfIqbUk: fan age/views gate unknown or unmet |
+| jo0ji — I-BULL | set aside: no eligible HD copy; \_ANJE\_uW1kI: fan age/views gate unknown or unmet |
+| 9Lana — Rasen | set aside: no eligible HD copy; q8yX8Cyzfnk: fan age/views gate unknown or unmet |
+| FUNKY MONKEY BΛBY'S — Natsuko | set aside: no eligible HD copy; OUnkRuVbirs: fan age/views gate unknown or unmet; ktPTy5hgKbU: fan age/views gate unknown or unmet; E8Qi9IlsfZA: fan age/views gate unknown or unmet; 0loIhAf15bU: fan age/views gate unknown or unmet |
+| millennium parade feat. Saya Gray & Daniel Caesar — Blue | set aside: no eligible HD copy; YSg5H6kjKCo: fan age/views gate unknown or unmet; IwnUKgmV5QQ: fan age/views gate unknown or unmet; FrzVgYD0pRk: fan age/views gate unknown or unmet |
+| imase — Fiction | set aside: no eligible HD copy; 3hmH8LmWGfg: fan age/views gate unknown or unmet; SNOYu5fYQbM: fan age/views gate unknown or unmet; 2OEFrUk7LT0: fan age/views gate unknown or unmet; rn0QtVBIo2o: fan age/views gate unknown or unmet; mOYKIc2tBuw: fan age/views gate unknown or unmet |
+| SiM — FREEZE ME UP | set aside: no eligible HD copy; 2FjRzlo5zHI: fan age/views gate unknown or unmet; \_cbb1RmE5H8: fan age/views gate unknown or unmet; JXvIgnBUcd8: fan age/views gate unknown or unmet |
+| aiko — Anata no Hana no Iro | set aside: no eligible HD copy; BJkE2arPtJ4: fan age/views gate unknown or unmet |
+| go\!go\!vanillas — Trickster | set aside: no eligible HD copy; KKxnWfww-24: fan age/views gate unknown or unmet; k28R1MVEkOs: fan age/views gate unknown or unmet; Z8TND51fhtM: fan age/views gate unknown or unmet |
+| Vickeblanka — Kanpeki no Peki | set aside: no eligible HD copy; p0Of3KOiyCI: fan age/views gate unknown or unmet; YYQRDmrzE3I: fan age/views gate unknown or unmet; EdYrdq2grDk: fan age/views gate unknown or unmet |
+| Yuuki Chiba — Shinu ka Ikiru ka | set aside: no eligible HD copy |
+| Nagi Yanagi — Yoru no Ao | set aside: no eligible HD copy |
+| Daft Punk — Something About Us | set aside: no eligible HD copy |
+| HUNTR/X — Golden | set aside: no eligible HD copy |
 | Lil Nas X — STAR WALKIN' | set aside: no eligible HD copy |
-| Woodkid — Guns for Hire | set aside: no eligible HD copy; EZIKBvtZHcE: fan copy of an animated MV; dQ72f1smDEU: fan copy of an animated MV |
-| Daft Punk — One More Time | set aside: no eligible HD copy; FGBhQbmPwH8: SD source; fa5IWHDbftI: Topic channel; bmjsUsS8QuM: Topic channel; C-u5WLJ9Yk4: fan copy of an animated MV |
-| Daft Punk — Harder, Better, Faster, Stronger | set aside: no eligible HD copy; gAjR4\_CbPpQ: SD source |
-| Hachi feat. Hatsune Miku & GUMI — Matryoshka | set aside: no eligible HD copy; HOz-9FzIDf0: SD source; uqZEcgq6MgM: fan copy of an animated MV |
-| YOASOBI — Yoru ni Kakeru | set aside: no eligible HD copy; by4SYYWlhEs: Topic channel; QdnVT22LBBs: fan copy of an animated MV |
-| YOASOBI — Tabun | set aside: no eligible HD copy; tYP-i\_tShDY: Topic channel |
-| Dire Straits — Money for Nothing | set aside: no eligible HD copy; wTP2RUD\_cL0: fan copy of an animated MV; 2zXTaB\_9JQg: Topic channel; 0WPzFnZkZmI: fan copy of an animated MV |
-| Pearl Jam — Do the Evolution | set aside: no eligible HD copy; aDaOgu2CQtI: fan copy of an animated MV; VY15Gh8Om20: SD source; QKIli0WfISk: fan copy of an animated MV; SDh5nPCmQV4: fan copy of an animated MV; U4ctF3luTsA: fan copy of an animated MV |
-| Kanye West — Heartless | set aside: no eligible HD copy; Co0tTeuUVhU: fan copy of an animated MV; 1DpH-icPpl0: fan copy of an animated MV |
-| Kanye West — Good Morning | set aside: no eligible HD copy; 6CHs4x2uqcQ: fan copy of an animated MV; wqCz3-v3PHA: Topic channel; vXhB\_zLSgCs: fan copy of an animated MV; VT5jvQ-feSg: fan copy of an animated MV; 5IV5dmT\_DUE: fan copy of an animated MV |
-| Eve — Anoko Secret | set aside: no eligible HD copy; wjrL65oxiYQ: Topic channel; 8X8o3ygvH10: fan copy of an animated MV |
-| Eve — Yoru wa Honoka | set aside: no eligible HD copy; -qc87n3XWBU: fan copy of an animated MV |
+| Woodkid — Guns for Hire | set aside: no eligible HD copy |
+| Daft Punk — One More Time | set aside: no eligible HD copy |
+| Daft Punk — Harder, Better, Faster, Stronger | set aside: no eligible HD copy |
+| Hachi feat. Hatsune Miku & GUMI — Matryoshka | set aside: no eligible HD copy |
+| YOASOBI — Yoru ni Kakeru | set aside: no eligible HD copy |
+| YOASOBI — Tabun | set aside: no eligible HD copy |
+| Dire Straits — Money for Nothing | set aside: no eligible HD copy |
+| Pearl Jam — Do the Evolution | set aside: no eligible HD copy |
+| Kanye West — Heartless | set aside: no eligible HD copy |
+| Kanye West — Good Morning | set aside: no eligible HD copy |
+| Eve — Anoko Secret | set aside: no eligible HD copy |
+| Eve — Yoru wa Honoka | set aside: no eligible HD copy |
 | ZUTOMAYO — Teiketsu Volt | set aside: no eligible HD copy |
 | Kenshi Yonezu — vivi | set aside: no eligible HD copy |
-| Kenshi Yonezu — Go Go Yuureisen | set aside: no eligible HD copy; 2PqxOytUjz0: SD source |
-| Hachi feat. GUMI — Panda Hero | set aside: no eligible HD copy; 0RU\_05zpETo: SD source |
-| Hachi feat. Hatsune Miku — Musunde Hiraite Rasetsu to Mukuro | set aside: no eligible HD copy; AKffZySqQts: SD source |
-| Hachi feat. Hatsune Miku — Wonderland to Hitsuji no Uta | set aside: no eligible HD copy; wjau2XZEH4A: SD source |
-| BUMP OF CHICKEN — Acacia | set aside: no eligible HD copy; BoZ0Zwab6Oc: fan copy of an animated MV; oe2f0fnNylo: fan copy of an animated MV; hOT2WWvDFl8: Topic channel; DNm9XSqG2c0: fan copy of an animated MV; Tj2EOI7zWD8: fan copy of an animated MV; 4dnT-kKIO6Y: Topic channel |
-| Ofra Haza & Eden Riegel — Deliver Us | set aside: no eligible HD copy; Ig-4StuBfSE: fan copy of an animated MV |
-| Jennifer Saunders — Holding Out for a Hero | set aside: no eligible HD copy; bWcASV2sey0: fan copy of an animated MV; tUcRIw4QV\_U: Topic channel |
-| Lisa Hannigan — Song of the Sea | set aside: no eligible HD copy; IFlioLWmE7k: Topic channel; C32q5UoIdfQ: Topic channel |
+| Kenshi Yonezu — Go Go Yuureisen | set aside: no eligible HD copy |
+| Hachi feat. GUMI — Panda Hero | set aside: no eligible HD copy |
+| Hachi feat. Hatsune Miku — Musunde Hiraite Rasetsu to Mukuro | set aside: no eligible HD copy |
+| Hachi feat. Hatsune Miku — Wonderland to Hitsuji no Uta | set aside: no eligible HD copy |
+| BUMP OF CHICKEN — Acacia | set aside: no eligible HD copy |
+| YOASOBI — The Bloom | set aside: no eligible HD copy |
+| Aiobahn feat. Kana Hanazawa — Fade into Blue | set aside: no eligible HD copy; 04L-NZAObiE: fan copy of an animated MV |
+| Ofra Haza & Eden Riegel — Deliver Us | set aside: no eligible HD copy |
+| Jennifer Saunders — Holding Out for a Hero | set aside: no eligible HD copy |
+| Lisa Hannigan — Song of the Sea | set aside: no eligible HD copy |
 | Gregory Mann — Ciao Papa | set aside: no eligible HD copy |
-| Adriana Caselotti — Someday My Prince Will Come | set aside: no eligible HD copy; 4bFQUpbNi4M: fan copy of an animated MV |
-| Cliff Edwards — When You Wish Upon a Star | set aside: no eligible HD copy; Vxfcn3bsPBE: fan copy of an animated MV |
-| Ilene Woods — A Dream Is a Wish Your Heart Makes | set aside: no eligible HD copy; cSgUzkcKa1o: fan copy of an animated MV |
-| Pat Carroll — Poor Unfortunate Souls | set aside: no eligible HD copy; LW-ph35-vtw: fan copy of an animated MV; NbUZ6XcHJeg: fan copy of an animated MV; hCg9EKSX8jQ: fan copy of an animated MV |
-| Angela Lansbury — Beauty and the Beast | set aside: no eligible HD copy; 3QaEHfqVuT4: fan copy of an animated MV; 5rr\_Mny0h24: fan copy of an animated MV |
+| Adriana Caselotti — Someday My Prince Will Come | set aside: no eligible HD copy |
+| Cliff Edwards — When You Wish Upon a Star | set aside: no eligible HD copy |
+| Ilene Woods — A Dream Is a Wish Your Heart Makes | set aside: no eligible HD copy |
+| Pat Carroll — Poor Unfortunate Souls | set aside: no eligible HD copy |
+| Angela Lansbury — Beauty and the Beast | set aside: no eligible HD copy |
 | Jerry Orbach & Angela Lansbury — Be Our Guest | set aside: no eligible HD copy |
-| Paige O'Hara & Richard White — Belle | set aside: no eligible HD copy; snrc92q3wEc: fan copy of an animated MV |
-| Robin Williams — Friend Like Me | set aside: no eligible HD copy; 3mA5zI18ga8: fan copy of an animated MV |
-| Brad Kane & Lea Salonga — A Whole New World | set aside: no eligible HD copy; PekSv53OqSU: fan copy of an animated MV |
-| Brad Kane — One Jump Ahead | set aside: no eligible HD copy; WVCAK1nRxUI: fan copy of an animated MV; 6axbsZDRfoA: fan copy of an animated MV; t13t1UKnZQY: fan copy of an animated MV |
-| Jason Weaver, Laura Williams & Rowan Atkinson — I Just Can't Wait to Be King | set aside: no eligible HD copy; T5lq8ottT7s: Topic channel; 1\_te-k2n5uY: fan copy of an animated MV |
+| Paige O'Hara & Richard White — Belle | set aside: no eligible HD copy |
+| Robin Williams — Friend Like Me | set aside: no eligible HD copy |
+| Brad Kane & Lea Salonga — A Whole New World | set aside: no eligible HD copy |
+| Brad Kane — One Jump Ahead | set aside: no eligible HD copy |
+| Jason Weaver, Laura Williams & Rowan Atkinson — I Just Can't Wait to Be King | set aside: no eligible HD copy |
 | Nathan Lane, Ernie Sabella, Jason Weaver & Joseph Williams — Hakuna Matata | set aside: no eligible HD copy |
-| Jeremy Irons — Be Prepared | set aside: no eligible HD copy; g5v\_NzkKtS4: fan copy of an animated MV |
-| Judy Kuhn — Colors of the Wind | set aside: no eligible HD copy; UguNykHEbD0: fan copy of an animated MV; eha7E26Y18c: fan copy of an animated MV; hcmpj5HPue0: Topic channel |
-| Tony Jay & Tom Hulce — Out There | set aside: no eligible HD copy; S7YP6onNlXc: Topic channel; nE91BwrH79E: Topic channel; wfy9iftJx34: fan copy of an animated MV |
-| Tony Jay — Hellfire | set aside: no eligible HD copy; KYZUhbEPj0w: fan copy of an animated MV; wYleCKxV\_WA: Topic channel; Txf-cuC-R60: fan copy of an animated MV |
-| Susan Egan — I Won't Say \(I'm in Love\) | set aside: no eligible HD copy; 8wyo2B75ZVE: fan copy of an animated MV; E4R\_5-qppQM: Topic channel |
-| Roger Bart — Go the Distance | set aside: no eligible HD copy; DgftPPOzkgo: fan copy of an animated MV; 0BmYF4dCErg: fan copy of an animated MV |
-| Donny Osmond — I'll Make a Man Out of You | set aside: no eligible HD copy; HOG1evML8vs: fan copy of an animated MV; -RWpCRiNMi4: fan copy of an animated MV; ftd5ovwJ5-M: fan copy of an animated MV; elBKil5zE2g: Topic channel |
+| Jeremy Irons — Be Prepared | set aside: no eligible HD copy |
+| Judy Kuhn — Colors of the Wind | set aside: no eligible HD copy |
+| Tony Jay & Tom Hulce — Out There | set aside: no eligible HD copy |
+| Tony Jay — Hellfire | set aside: no eligible HD copy |
+| Susan Egan — I Won't Say \(I'm in Love\) | set aside: no eligible HD copy |
+| Roger Bart — Go the Distance | set aside: no eligible HD copy |
+| Donny Osmond — I'll Make a Man Out of You | set aside: no eligible HD copy |
 | Lea Salonga — Reflection | set aside: no eligible HD copy |
-| Phil Collins — You'll Be in My Heart | set aside: no eligible HD copy; SUqYG9qV890: fan copy of an animated MV; RzgZzdwmCqI: fan copy of an animated MV; smJU3cSx9F0: fan copy of an animated MV; PaEEOsZH71M: Topic channel |
-| Keith David — Friends on the Other Side | set aside: no eligible HD copy; yUqVYsawj2Y: fan copy of an animated MV; HTFy31hePqU: fan copy of an animated MV; POTbOgMLrUE: fan copy of an animated MV |
-| Sarah McLachlan — When She Loved Me | set aside: no eligible HD copy; czmjVFxxNDw: Topic channel; QApcQh9\_kQw: Topic channel; y-e9\_k3aBzI: fan copy of an animated MV; 6gfusU7cw-I: Topic channel |
-| Blackway & Black Caviar — What's Up Danger | set aside: no eligible HD copy; lAf3ejg3osc: fan copy of an animated MV; 5fnJ6x0kSw8: fan copy of an animated MV |
-| Metro Boomin, A$AP Rocky & Roisee — Am I Dreaming | set aside: no eligible HD copy; 7aUZtDaxS60: fan copy of an animated MV |
-| Michelle Pfeiffer & Sally Dworsky — When You Believe | set aside: no eligible HD copy; LKaXY4IdZ40: fan copy of an animated MV |
-| Steve Martin & Martin Short — Playing with the Big Boys | set aside: no eligible HD copy; qQ39HEYysOA: Topic channel |
-| Eddie Murphy — I'm a Believer | set aside: no eligible HD copy; i6c80H-ZE08: fan copy of an animated MV; 0mYBSayCsH0: fan copy of an animated MV; 4O2WE1qFjPo: Topic channel |
-| Counting Crows — Accidentally in Love | set aside: no eligible HD copy; 7zZ369GwFJQ: fan copy of an animated MV; vnBec1gpXSM: Topic channel; GEo7W-uJNkc: Topic channel; zSPy8y7btlM: Topic channel; Yn8CZyqfex8: fan copy of an animated MV; eSsA8uO-10o: fan copy of an animated MV |
-| Justin Timberlake — Can't Stop the Feeling\! | set aside: no eligible HD copy; ru0K8uYEZWw: fan copy of an animated MV; p5RobDomh5U: fan copy of an animated MV |
-| Anna Kendrick & Justin Timberlake — True Colors | set aside: no eligible HD copy; LPn0KFlbqX8: fan copy of an animated MV |
-| Tegan and Sara feat. The Lonely Island — Everything Is Awesome | set aside: no eligible HD copy; AkLM7CJEeBg: Topic channel; 9UJ1syXaNoQ: fan copy of an animated MV |
-| AURORA — Running with the Wolves | set aside: no eligible HD copy; 06ht9MyJLT4: fan copy of an animated MV; 6gcTMffeq5s: Topic channel; 2\_kQtAmieZw: fan copy of an animated MV |
+| Phil Collins — You'll Be in My Heart | set aside: no eligible HD copy |
+| Keith David — Friends on the Other Side | set aside: no eligible HD copy |
+| Sarah McLachlan — When She Loved Me | set aside: no eligible HD copy |
+| Blackway & Black Caviar — What's Up Danger | set aside: no eligible HD copy |
+| Metro Boomin, A$AP Rocky & Roisee — Am I Dreaming | set aside: no eligible HD copy |
+| Michelle Pfeiffer & Sally Dworsky — When You Believe | set aside: no eligible HD copy |
+| Steve Martin & Martin Short — Playing with the Big Boys | set aside: no eligible HD copy |
+| Eddie Murphy — I'm a Believer | set aside: no eligible HD copy |
+| Counting Crows — Accidentally in Love | set aside: no eligible HD copy |
+| Justin Timberlake — Can't Stop the Feeling\! | set aside: no eligible HD copy |
+| Anna Kendrick & Justin Timberlake — True Colors | set aside: no eligible HD copy |
+| Tegan and Sara feat. The Lonely Island — Everything Is Awesome | set aside: no eligible HD copy |
+| AURORA — Running with the Wolves | set aside: no eligible HD copy |
 | Scarlett Johansson — Set It All Free | set aside: no eligible HD copy |
-| Taron Egerton — I'm Still Standing | set aside: no eligible HD copy; g65o6ttw85M: fan copy of an animated MV; ZHwVBirqD2s: fan copy of an animated MV |
-| Zara Larsson — Invisible | set aside: no eligible HD copy; Mesf2\_Ywh6g: fan copy of an animated MV |
-| Alex Lahey — On My Way | set aside: no eligible HD copy; JrNJjlnA3Qw: Topic channel |
+| Taron Egerton — I'm Still Standing | set aside: no eligible HD copy |
+| Zara Larsson — Invisible | set aside: no eligible HD copy |
+| Alex Lahey — On My Way | set aside: no eligible HD copy |
 | Anna Kendrick — Get Back Up Again | set aside: no eligible HD copy |
-| \*NSYNC — Better Place | set aside: no eligible HD copy; sxvJD17IVj8: fan copy of an animated MV |
-| Alessia Cara — I Choose | set aside: no eligible HD copy; p69JwB8AUiY: fan copy of an animated MV; E0X494L7HA0: Topic channel |
-| Sacha Baron Cohen — I Like to Move It | set aside: no eligible HD copy; 9osbpEHvQVE: fan copy of an animated MV; -B2Q51gJJag: fan copy of an animated MV; PLEQRIisP\_Q: Topic channel |
+| \*NSYNC — Better Place | set aside: no eligible HD copy |
+| Alessia Cara — I Choose | set aside: no eligible HD copy |
+| Sacha Baron Cohen — I Like to Move It | set aside: no eligible HD copy |
+| Maren Morris — Kiss the Sky | set aside: no eligible HD copy; euwqT8Kjr0g: fan copy of an animated MV |
+| Pharrell Williams — Double Life | set aside: no eligible HD copy; DIzqQXf60qE: fan copy of an animated MV; \_VUCUqHIPkY: fan copy of an animated MV; 4g9huxIfkQ8: fan copy of an animated MV; BVv8ph5JiOI: fan copy of an animated MV |
+| Rag'n'Bone Man feat. WizTheMc — GOODLIFE | set aside: no eligible HD copy; s3zrTAhO-58: Topic channel |
 
 ## All songs
 
@@ -1028,6 +1184,118 @@ Generated: 2026-11-20T10:09:26.593Z
 | BUMP OF CHICKEN — Sleep Walking Orchestra | — | — | — | — |
 | Ryokuoushoku Shakai — Party\!\! | — | — | — | — |
 | Vaundy — Hashire SAKAMOTO | [ZVkcjgTfLHU](https://www.youtube.com/watch?v=ZVkcjgTfLHU) | Netflix Anime | tv | 103 |
+| TK from Ling tosite sigure — UN-APEX | [KxeHOxO3A3I](https://www.youtube.com/watch?v=KxeHOxO3A3I) | Crunchyroll | tv | 100 |
+| Dai Hirai — Shiawase no Recipe | [WDL0jSFr6e8](https://www.youtube.com/watch?v=WDL0jSFr6e8) | TOHO animation チャンネル | creditless | 90 |
+| Omoinotake — Hitorigoto | [2ujbjT7k6ak](https://www.youtube.com/watch?v=2ujbjT7k6ak) | TOHO animation チャンネル | creditless | 90 |
+| Conton Candy — Futsuu | — | — | — | — |
+| ALI — CASANOVA POSSE | [fG07I9UlnoI](https://www.youtube.com/watch?v=fG07I9UlnoI) | TOHO animation チャンネル | creditless | 90 |
+| BREIMEN — Rolling Stone | [dMexB5n52EQ](https://www.youtube.com/watch?v=dMexB5n52EQ) | TOHO animation チャンネル | creditless | 90 |
+| neguse. — Atashi no Dress | [2R8GebiQcds](https://www.youtube.com/watch?v=2R8GebiQcds) | アニメ『メダリスト』公式チャンネル | creditless | 90 |
+| Ziyoou-vachi — Tsuyobi | [nv\_Ghx0Jk-I](https://www.youtube.com/watch?v=nv_Ghx0Jk-I) | Crunchyroll | tv | 100 |
+| UmedaCypher — Uru-Siren | — | — | — | — |
+| SixTONES — BOYZ | [AWlUVr7Du04](https://www.youtube.com/watch?v=AWlUVr7Du04) | アニプレックス チャンネル | creditless | 90 |
+| YOASOBI — Watch me\! | [Fkt\_1iz\_gSQ](https://www.youtube.com/watch?v=Fkt_1iz_gSQ) | Netflix Anime | tv | 64 |
+| Who-ya Extended — Bitter end | — | — | — | — |
+| Kenshi Yonezu — Plazma | [dcxhZTb\_6zs](https://www.youtube.com/watch?v=dcxhZTb_6zs) | ガンダムチャンネル | creditless | 90 |
+| Suisei Hoshimachi — Mou Dou Natte mo Ii ya | [Rd3Gu4pQURY](https://www.youtube.com/watch?v=Rd3Gu4pQURY) | ガンダムチャンネル | creditless | 97 |
+| Suiyoubi no Campanella — Summertime Ghost | — | — | — | — |
+| King Gnu — TWILIGHT\!\!\! | — | — | — | — |
+| Paledusk — HUGs | [9f89PWhv8YE](https://www.youtube.com/watch?v=9f89PWhv8YE) | Crunchyroll | tv | 100 |
+| Mori Calliope — LET'S JUST CRASH | [EN2a0JGUHFM](https://www.youtube.com/watch?v=EN2a0JGUHFM) | Crunchyroll | tv | 100 |
+| DUSTCELL — Tomoshibi | [EXneg1C9iLg](https://www.youtube.com/watch?v=EXneg1C9iLg) | Crunchyroll | tv | 100 |
+| Vaundy — Saikai | [UP7la6a1H1g](https://www.youtube.com/watch?v=UP7la6a1H1g) | KADOKAWAanime | creditless | 91 |
+| TOOBOE — Anata wa Kaibutsu | [\_dq21OHPJTk](https://www.youtube.com/watch?v=_dq21OHPJTk) | KADOKAWAanime | creditless | 90 |
+| Creepy Nuts — Mirage | [l5S0JhqULAU](https://www.youtube.com/watch?v=l5S0JhqULAU) | 【フジテレビ】アニメ公式チャンネル | creditless | 90 |
+| Creepy Nuts — Nemure | [K5T\_aKoN31Q](https://www.youtube.com/watch?v=K5T_aKoN31Q) | 【フジテレビ】アニメ公式チャンネル | creditless | 90 |
+| KANA-BOON — SUPERNOVA | [HNYp4T0kMNU](https://www.youtube.com/watch?v=HNYp4T0kMNU) | TOHO animation チャンネル | creditless | 90 |
+| otoha — no man's world | [slJjDE64mFY](https://www.youtube.com/watch?v=slJjDE64mFY) | TOHO animation チャンネル | creditless | 90 |
+| Kroi — Method | [PjksZ-iUdb8](https://www.youtube.com/watch?v=PjksZ-iUdb8) | Netflix Anime | tv | 104 |
+| go\!go\!vanillas — Dandelion | [i\_X2-0w4bYw](https://www.youtube.com/watch?v=i_X2-0w4bYw) | Netflix Anime | tv | 99 |
+| AURORA — You Can't Run From Yourself | [rH8FCwzOdpI](https://www.youtube.com/watch?v=rH8FCwzOdpI) | TOHO animation チャンネル | creditless | 90 |
+| OneRepublic — Beautiful Colors | [R5AHlP2cny0](https://www.youtube.com/watch?v=R5AHlP2cny0) | TOHO animation チャンネル | creditless | 90 |
+| Tatsuya Kitani — Manazashi wa Hikari | [8WLNNu78mUk](https://www.youtube.com/watch?v=8WLNNu78mUk) | アニプレックス チャンネル | creditless | 91 |
+| Reira Ushio — Hare no Hi ni | — | — | — | — |
+| Spira Spica — Ao to Kirameki | [ie5GcVid\_8k](https://www.youtube.com/watch?v=ie5GcVid_8k) | Crunchyroll | tv | 100 |
+| Shounan no Kaze feat. Atarashii Gakkou no Leaders — Seishun Towa | — | — | — | — |
+| Conton Candy — Snowdrop | [cL-iFsAL-xI](https://www.youtube.com/watch?v=cL-iFsAL-xI) | Crunchyroll | tv | 100 |
+| Aimer — Taiyou ga Noboranai Sekai | — | — | — | — |
+| LiSA — Zankoku na Yoru ni Kagayake | — | — | — | — |
+| JAM Project feat. BABYMETAL — Get No Satisfied\! | [Mo6yWVF6Md0](https://www.youtube.com/watch?v=Mo6yWVF6Md0) | バンダイナムコフィルムワークス チャンネル | creditless | 90 |
+| Makoto Furukawa — Soko ni Aru Akari | — | — | — | — |
+| Spitz — Hi wo Mamoru | — | — | — | — |
+| Lilas Ikuta — Actor | — | — | — | — |
+| Porno Graffitti — THE REVO | [OC02sw6zn90](https://www.youtube.com/watch?v=OC02sw6zn90) | TOHO animation チャンネル | creditless | 95 |
+| BUMP OF CHICKEN — I | [Ps3-Ab96Ius](https://www.youtube.com/watch?v=Ps3-Ab96Ius) | TOHO animation チャンネル | creditless | 96 |
+| Perfume — Fumetsu no Anata | [UHErlhtuvg0](https://www.youtube.com/watch?v=UHErlhtuvg0) | Crunchyroll | tv | 100 |
+| yama — Adult Chick Children | — | — | — | — |
+| Soushi Sakiyama — Diary | — | — | — | — |
+| TOGENASHI TOGEARI — Mou Nanimo Iranai Mirai | — | — | — | — |
+| TOGENASHI TOGEARI — Inochi wo Kure yo | — | — | — | — |
+| Mrs. GREEN APPLE — lulu. | [C0BG3B7aksU](https://www.youtube.com/watch?v=C0BG3B7aksU) | TOHO animation チャンネル | creditless | 96 |
+| milet — The Story of Us | [FY4Bx2qtkRM](https://www.youtube.com/watch?v=FY4Bx2qtkRM) | TOHO animation チャンネル | creditless | 96 |
+| King Gnu — AIZO | [Xr032EhUDPw](https://www.youtube.com/watch?v=Xr032EhUDPw) | TOHO animation チャンネル | creditless | 90 |
+| jo0ji — Yoake no Uta | [-i8LR9-WVps](https://www.youtube.com/watch?v=-i8LR9-WVps) | TOHO animation チャンネル | creditless | 90 |
+| Tatsuya Kitani feat. BABYMETAL — Kasukana Hana | [gHIA3Mhc618](https://www.youtube.com/watch?v=gHIA3Mhc618) | TWIN ENGINE | creditless | 90 |
+| Ziyoou-vachi — PERSONAL | — | — | — | — |
+| CHANMINA — TEST ME | [RDI1OgHl3BQ](https://www.youtube.com/watch?v=RDI1OgHl3BQ) | AniverseFX | creditless | 121 |
+| natori — Serenade | [ZWvFR00t-NE](https://www.youtube.com/watch?v=ZWvFR00t-NE) | TVアニメ【推しの子】公式チャンネル | creditless | 90 |
+| Takanori Nishikawa — Ignis | [cJf37Wi8k0w](https://www.youtube.com/watch?v=cJf37Wi8k0w) | Crunchyroll | tv | 100 |
+| Survive Said The Prophet — Speak of the Devil | [4VIt81c\_IPM](https://www.youtube.com/watch?v=4VIt81c_IPM) | Crunchyroll | tv | 100 |
+| SawanoHiroyuki\[nZk\]:Jean-Ken Johnny & TAKUMA — PROVANT | [tcC9g9dlv58](https://www.youtube.com/watch?v=tcC9g9dlv58) | アニプレックス チャンネル | creditless | 90 |
+| 13.3g — Senzaiteki na Ai | [rHlLzmlc69I](https://www.youtube.com/watch?v=rHlLzmlc69I) | アニプレックス チャンネル | creditless | 90 |
+| ano — Picaresque Hero | — | — | — | — |
+| FOMARE — Stardust | [Dz3TitQnWvo](https://www.youtube.com/watch?v=Dz3TitQnWvo) | TOHO animation チャンネル | creditless | 89 |
+| TOMOO — Sonare | — | — | — | — |
+| Bialystocks — Kotozute | — | — | — | — |
+| Awich & ALI — Kogane no Kanata | [YcRYX8hwQ8Y](https://www.youtube.com/watch?v=YcRYX8hwQ8Y) | NBCUniversal Anime/Music | creditless | 90 |
+| Ken Yokoyama — The Ballad | — | — | — | — |
+| Yorushika — Akane | — | — | — | — |
+| SUPER BEAVER — Sanzen | — | — | — | — |
+| TRUE — Utopia | — | — | — | — |
+| Eve feat. suis from Yorushika — Kaze no Anthem | [rQ0S\_0CepIo](https://www.youtube.com/watch?v=rQ0S_0CepIo) | TVアニメ「とんがり帽子のアトリエ」公式 | creditless | 104 |
+| Nakamura Hak — Tada Utsukushii Noroi | — | — | — | — |
+| Konomi Suzuki feat. Ashnikko — Recollect | [VDGG9zi53rQ](https://www.youtube.com/watch?v=VDGG9zi53rQ) | 「Re:ゼロから始める異世界生活」チャンネル【公式】 | creditless | 90 |
+| MYTH & ROID feat. TK from Ling tosite sigure — Ender Ember | [iKLqlb\_oX60](https://www.youtube.com/watch?v=iKLqlb_oX60) | 「Re:ゼロから始める異世界生活」チャンネル【公式】 | creditless | 90 |
+| Eir Aoi — Esoragoto | — | — | — | — |
+| Daoko — TACTIC | — | — | — | — |
+| Eir Aoi — MONSTER | [Bc0OpYrMbUI](https://www.youtube.com/watch?v=Bc0OpYrMbUI) | Crunchyroll | tv | 100 |
+| ZAQ — Liar Veil | [-nD2GklKrFA](https://www.youtube.com/watch?v=-nD2GklKrFA) | Crunchyroll | tv | 100 |
+| Vaundy — Tobu Toki | — | — | — | — |
+| yama — Tobou yo | — | — | — | — |
+| ASH DA HERO — BELIEVERS | [8AQKPPPTLyY](https://www.youtube.com/watch?v=8AQKPPPTLyY) | Crunchyroll | tv | 100 |
+| Asian Kung-Fu Generation — Skins | [ycH4Twoq83I](https://www.youtube.com/watch?v=ycH4Twoq83I) | TOHO animation チャンネル | creditless | 90 |
+| BURNOUT SYNDROMES — ROCKET | [HXvZ7Y7uYbo](https://www.youtube.com/watch?v=HXvZ7Y7uYbo) | TOHO animation チャンネル | creditless | 90 |
+| Keisuke Kuwata — Hitotarashi | [33pSxvDNnIQ](https://www.youtube.com/watch?v=33pSxvDNnIQ) | tv asahi  animation YouTubeチャンネル | creditless | 90 |
+| aespa — ATTITUDE | [1zgsM9fC61M](https://www.youtube.com/watch?v=1zgsM9fC61M) | DMM pictures | creditless | 90 |
+| RIIZE — KILL SHOT | [nP-aNevWpX8](https://www.youtube.com/watch?v=nP-aNevWpX8) | DMM pictures | creditless | 90 |
+| Yorushika — Abuku | [OHAjc-ayhus](https://www.youtube.com/watch?v=OHAjc-ayhus) | ヨルシカ / n-buna Official | mv | 235 |
+| Lucky Kilimanjaro — Asahi | [\_qibr48mJwg](https://www.youtube.com/watch?v=_qibr48mJwg) | Crunchyroll | tv | 100 |
+| Novelbright — Toumei | — | — | — | — |
+| Yuiko Ohara — Ketsui no Uta | [3F8-KF40VhI](https://www.youtube.com/watch?v=3F8-KF40VhI) | TOHO animation チャンネル | creditless | 86 |
+| Mika Nakashima — Inori, Owareba | — | — | — | — |
+| MYTH & ROID — Why? RED induction | [IVyvkwvsqW0](https://www.youtube.com/watch?v=IVyvkwvsqW0) | KADOKAWAanime | creditless | 90 |
+| jo0ji — I-BULL | — | — | — | — |
+| 9Lana — Rasen | — | — | — | — |
+| FUNKY MONKEY BΛBY'S — Natsuko | — | — | — | — |
+| King Gnu — GO GHOST | [FhzaLI\_Npg8](https://www.youtube.com/watch?v=FhzaLI_Npg8) | Ghost in the Shell Official Channel | creditless | 90 |
+| millennium parade feat. Saya Gray & Daniel Caesar — Blue | — | — | — | — |
+| ZUTOMAYO — Ichijiku Kemuri | [0HGEaVFajSU](https://www.youtube.com/watch?v=0HGEaVFajSU) | Asmik Ace | creditless | 90 |
+| imase — Fiction | — | — | — | — |
+| SiM — FREEZE ME UP | — | — | — | — |
+| SEKAI NO OWARI — Stella | [\_GlLp6hyM2E](https://www.youtube.com/watch?v=_GlLp6hyM2E) | tv asahi  animation YouTubeチャンネル | creditless | 90 |
+| Yorushika — Kumo wo Nuke Kazashimo e Watashi dake | [lBsQCQDbgOE](https://www.youtube.com/watch?v=lBsQCQDbgOE) | TOHO animation チャンネル | creditless | 90 |
+| Eve — AIYOU | [kswDfgziS9I](https://www.youtube.com/watch?v=kswDfgziS9I) | TOHO animation チャンネル | creditless | 90 |
+| WANIMA — Kienai Riyuu | [PtBmc0oFIx4](https://www.youtube.com/watch?v=PtBmc0oFIx4) | テレ東アニメ | creditless | 90 |
+| ONE OR EIGHT — Yellow Brick Road | [-aSSceKnJkg](https://www.youtube.com/watch?v=-aSSceKnJkg) | Crunchyroll | tv | 99 |
+| aiko — Anata no Hana no Iro | — | — | — | — |
+| JO1 — IGNITE | [aKs9Tod3mro](https://www.youtube.com/watch?v=aKs9Tod3mro) | TVアニメ『東京リベンジャーズ』チャンネル | creditless | 90 |
+| go\!go\!vanillas — Trickster | — | — | — | — |
+| Megatera Zero — Onogami | [p7j-iOhl8GI](https://www.youtube.com/watch?v=p7j-iOhl8GI) | 東映アニメーション公式YouTubeチャンネル | tv | 90 |
+| Vickeblanka — Kanpeki no Peki | — | — | — | — |
+| Koume — Kono Shinzou ni Hanataba wo | [0C9t6lrFM\_o](https://www.youtube.com/watch?v=0C9t6lrFM_o) | KADOKAWAanime | creditless | 90 |
+| Kroi — SPIN | [6UF\_qprQiu0](https://www.youtube.com/watch?v=6UF_qprQiu0) | Warner Bros. Japan Anime | creditless | 90 |
+| Yuuki Chiba — Shinu ka Ikiru ka | — | — | — | — |
+| Nagi Yanagi — Yoru no Ao | — | — | — | — |
 | K/DA — POP/STARS | [UOxkGD8qRB4](https://www.youtube.com/watch?v=UOxkGD8qRB4) | League of Legends | mv | 203 |
 | The Glitch Mob, Mako & The Word Alive — RISE | [fB8TyLTD7EE](https://www.youtube.com/watch?v=fB8TyLTD7EE) | League of Legends | mv | 210 |
 | Linkin Park — Breaking the Habit | [v2H4l9RpkwM](https://www.youtube.com/watch?v=v2H4l9RpkwM) | Linkin Park | mv | 198 |
@@ -1139,6 +1407,11 @@ Generated: 2026-11-20T10:09:26.593Z
 | Fleet Foxes — Mykonos | [DT-dxG4WWf4](https://www.youtube.com/watch?v=DT-dxG4WWf4) | Sub Pop | mv | 228 |
 | Fleet Foxes — The Shrine / An Argument | [9yAxIdkF2Qo](https://www.youtube.com/watch?v=9yAxIdkF2Qo) | Sub Pop | mv | 503 |
 | BUMP OF CHICKEN — Acacia | — | — | — | — |
+| YOASOBI — The Bloom | — | — | — | — |
+| Ado — KIRA | [qpcz3-iDUP8](https://www.youtube.com/watch?v=qpcz3-iDUP8) | Ado | mv | 198 |
+| Aiobahn feat. Kana Hanazawa — Fade into Blue | — | — | — | — |
+| HUNTR/X — Takedown | [j5itLHDMJsE](https://www.youtube.com/watch?v=j5itLHDMJsE) | Netflix | mv | 193 |
+| HUNTR/X — What It Sounds Like | [Ug\_pv5-r1js](https://www.youtube.com/watch?v=Ug_pv5-r1js) | Netflix Family | mv | 346 |
 | Jodi Benson — Part of Your World | [SXKlJuO07eM](https://www.youtube.com/watch?v=SXKlJuO07eM) | DisneyMusicVEVO | mv | 188 |
 | Carmen Twillie & Lebo M. — Circle of Life | [GibiNy4d4gc](https://www.youtube.com/watch?v=GibiNy4d4gc) | DisneyMusicVEVO | mv | 247 |
 | Idina Menzel — Let It Go | [L0MK7qz13bU](https://www.youtube.com/watch?v=L0MK7qz13bU) | DisneyMusicVEVO | mv | 223 |
@@ -1212,3 +1485,12 @@ Generated: 2026-11-20T10:09:26.593Z
 | \*NSYNC — Better Place | — | — | — | — |
 | Alessia Cara — I Choose | — | — | — | — |
 | Sacha Baron Cohen — I Like to Move It | — | — | — | — |
+| Shakira — Zoo | [Kw3935PH01E](https://www.youtube.com/watch?v=Kw3935PH01E) | DisneyMusicVEVO | mv | 198 |
+| Auliʻi Cravalho — Beyond | [4SUpJide3RI](https://www.youtube.com/watch?v=4SUpJide3RI) | DisneyMusicVEVO | mv | 269 |
+| Dwayne Johnson — Can I Get a Chee Hoo? | [GsdxoL89Qsc](https://www.youtube.com/watch?v=GsdxoL89Qsc) | DisneyMusicVEVO | mv | 193 |
+| Maren Morris — Kiss the Sky | — | — | — | — |
+| Taylor Swift — I Knew It, I Knew You | [aj4MysWiobw](https://www.youtube.com/watch?v=aj4MysWiobw) | DisneyMusicVEVO | mv | 179 |
+| SZA — Save the Day | [\_YQfmIIg7-0](https://www.youtube.com/watch?v=_YQfmIIg7-0) | DisneyMusicVEVO | mv | 175 |
+| Pharrell Williams — Double Life | — | — | — | — |
+| Rag'n'Bone Man feat. WizTheMc — GOODLIFE | — | — | — | — |
+| Braelyn Rankins, Theo Somolu, Aaron Pierre & Kelvin Harrison Jr. — I Always Wanted a Brother | [LnqikN644lM](https://www.youtube.com/watch?v=LnqikN644lM) | DisneyMusicVEVO | mv | 215 |

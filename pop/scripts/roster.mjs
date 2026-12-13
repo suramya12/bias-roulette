@@ -304,6 +304,7 @@ export const EXTRA_VIDEOS = {
   'Shakira|wakawakasong': 'pRpeEdMmmQ0',
   'Bizarrap|quevedobzrpmusicsessionsvol5266': 'A_g3lMcWVy0',
   'Bizarrap|shakirabzrpmusicsessionsvol5366': 'CocEMWdc7Ck',
+  'The Weeknd|dieforyou': 'uPD0QOGTmMI', // the official MV; YouTube titles it "5th Year Anniversary Music Video"
 };
 
 // Videos the matcher accepted that are not the official MV (TV specials, live clips, alternate versions).

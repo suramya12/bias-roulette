@@ -23,8 +23,6 @@ start({
   deckNote: 'Spin for an idol, then for one of their songs.',
   chartMethod: 'Score = (Spotify streams + official music video views) / 2.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
-  fills: [['#ff4fa3', '#a1135c'], ['#b693ff', '#5a2fb8'], ['#ffe45c', '#b08a00'], ['#6ff2c8', '#0d8a69'], ['#7fd0ff', '#1a6aa8'], ['#ff8ad1', '#b0307e']],
-  crowdColors: ['#ff4fa3', '#ffe45c', '#6ff2c8', '#b693ff', '#7fd0ff'],
   pool: DECKS.kpop.pool,
   prepare: (data) => migrateCollection(data, 'kpop.collection.v1'),
   artistModel: (a, portrait, songs) => ({

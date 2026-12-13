@@ -45,7 +45,7 @@ function reset() {
   stars.style.transform = '';
 }
 motion.addEventListener('change', () => { reset(); seed(); });
-document.addEventListener('pointerleave', reset);
+document.documentElement.addEventListener('pointerleave', reset);
 window.addEventListener('blur', reset);
 window.addEventListener('pagehide', reset);
 

@@ -6,10 +6,10 @@ import { resolve, join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = resolve(process.argv[2] || join(root, '.cache/site'));
 const files = [
-  'index.html', 'landing.css', 'landing.js', 'favicon.svg', 'landing-art',
+  'index.html', 'landing.css', 'landing.js', 'favicon.svg', 'og.png', 'landing-art',
   'data/landing.json', 'data/sets.json', 'pop/styles.css', 'pop/src',
   'src/outfit.woff2', 'src/outfit-LICENSE.txt', 'src/identity.css',
-  ...['ambience', 'auto-advance', 'fx', 'game', 'landing-redirect', 'passport', 'pull-machine',
+  ...['ambience', 'auto-advance', 'display-scale', 'fx', 'game', 'landing-redirect', 'passport', 'pull-machine',
     'share-card', 'sound', 'strikes', 'toast', 'validation', 'version', 'youtube-api']
     .map(name => 'src/' + name + '.js'),
 ];

@@ -128,7 +128,10 @@ function pickBest(pool, g, a) {
 function ytSearch(a, g) { return ytQuery(a, `${a.name} ${g.title} official music video`); }
 async function ytQuery(a, query) {
   const q = encodeURIComponent(query);
-  const html = await getText(`https://www.youtube.com/results?search_query=${q}&hl=en&gl=US`, { delay: 400 });
+  const url = `https://www.youtube.com/results?search_query=${q}&hl=en&gl=US`;
+  let html = await getText(url, { delay: 400 });
+  // YouTube serves some result pages in a newer layout with no videoRenderer entries: ask again.
+  for (let i = 0; i < 3 && html && !html.includes('"videoRenderer"') && html.includes('"lockupViewModel"'); i++) html = await getText(url, { delay: 1500, force: true });
   const ak = fold(a.name).replace(/[^a-z0-9]+/g, '');
   const str = (re, s) => { const m = s.match(re); return m ? JSON.parse(`"${m[1]}"`) : ''; };
   const out = [];
@@ -195,6 +198,7 @@ for (let i = 0; i < need.length; i += 6)
 for (const a of acts) for (const g of a.songs) {
   const v = found.get(g);
   if (!v) { if (g.s >= 1e9) unmatched.push(`${a.name}|${g.k}  "${g.title}"  ${(g.s / 1e9).toFixed(2)}B streams`); continue; }
+  if (v.title === '(manual)' && !v.views) v.views = await ytViews(v.id); // an EXTRA_VIDEOS id kworb does not list
   const song = { id: v.id, t: g.title, by: a.name, s: g.s, v: v.views, vt: v.title, ch: v.channel, src: v.src, ver: v.verified, latin: a.latin, band: a.isBand };
   const prev = byVideo.get(v.id);
   if (!prev) { byVideo.set(v.id, song); continue; }
@@ -265,7 +269,8 @@ for (const r of ALL) {
     continue;
   }
   const a = acts.find((x) => x.name === by);
-  const views = allVideos.get(l.id)?.views || (await ytViews(l.id));
+  // `views` in latest.json is a fallback for when YouTube refuses the watch page.
+  const views = allVideos.get(l.id)?.views || (await ytViews(l.id)) || l.views || 0;
   if (!views) console.warn(`no view count for latest MV ${l.id} (${r.name})`);
   const t = t0;
   byVideo.set(l.id, { id: l.id, t, by, s: 0, v: views, vt: l.title, ch: l.channel, src: 'latest', ver: false, latin: a.latin, band: a.isBand, fresh: true });

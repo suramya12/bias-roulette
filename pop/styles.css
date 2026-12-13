@@ -31,7 +31,6 @@ a { color: var(--cyan); }
 [hidden] { display: none !important; }
 
 /* ---------- header ---------- */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .genre { position: relative; }
 .genre summary {
   list-style: none; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
@@ -363,7 +362,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 }
 
 /* lite: slow devices (see src/fx.js) keep the game and drop the ambient effects */
-.lite .beam { animation: none; mix-blend-mode: normal; opacity: .2; }
 .lite .top { background: rgba(7, 6, 26, .95); backdrop-filter: none; }
 .lite dialog::backdrop { backdrop-filter: none; }
 .lite .flare { animation: fadeIn 1s .6s both; }
@@ -389,7 +387,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 .top .sound-btn { min-width: 100px; justify-content: center; }
 body .brand { font-size: 1.3rem; }
 main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-box; }
-.title { text-align: center; margin: clamp(20px,4vh,48px) 0 6px; letter-spacing: -.045em; font: 750 clamp(2rem,4.4vw,4rem)/1.05 var(--body); }
+.title { text-align: center; margin: clamp(20px,4vh / var(--z, 1),48px) 0 6px; letter-spacing: -.045em; font: 750 clamp(2rem,4.4vw,4rem)/1.05 var(--body); }
 .title-accent { color: var(--tint); }
 .deck-note { font-size: 1.04rem; }
 .steps { margin: 16px auto 28px; display: flex; list-style: none; align-items: center; justify-content: center; counter-reset: step; padding: 0; }
@@ -401,7 +399,7 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
 .steps li.done::before { content: "✓"; }
 .wheel-zone { display: grid; grid-template-columns: 46% minmax(0,1fr); align-items: center; gap: 6%; max-width: 1090px; margin-inline: auto; }
 .wheel-wrap {
-  position: relative; width: 96%; max-width: clamp(375px, 55svh, 490px); aspect-ratio: 1; margin: 10px auto;
+  position: relative; width: 96%; max-width: clamp(375px, 55svh / var(--z, 1), 490px); aspect-ratio: 1; margin: 10px auto;
   border-radius: 50%; padding: 12px;
   background: repeating-radial-gradient(closest-side, #fff1 0 1px, transparent 1px 3px), #121016;
   box-shadow: 0 0 0 1px #fff5, 0 0 0 6px #0b0a0e, 0 0 0 7px #fff2, 0 8px 44px #0008, 0 0 80px color-mix(in srgb, var(--wash) 50%, transparent);
@@ -478,7 +476,7 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
   .top .sound-btn { min-width: 42px; }
   .top .toggle button { padding-inline: 14px; }
   .wheel-zone { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .wheel-wrap { width: 91%; max-width: min(400px, 41svh); min-width: 255px; padding: 9px; }
+  .wheel-wrap { width: 91%; max-width: min(400px, 41svh / var(--z, 1)); min-width: 255px; padding: 9px; }
   .wheel-side { width: 100%; max-width: 510px; margin: auto; padding: 0; border: 0; background: none; }
   .readout { font-size: 1.45rem; margin-bottom: 2px; }
   .hint { font-size: .93rem; }
@@ -508,7 +506,7 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
   .top :is(.binder-btn,.genre summary) { padding-inline: 10px; font-size: .9rem; }
   .genre .long { display: inline; }
   .top .home-link img { width: 30px; }
-  .wheel-wrap { max-width: min(340px,36svh); }
+  .wheel-wrap { max-width: min(340px,36svh / var(--z, 1)); }
   .deck-note { display: none; }
   .title { font-size: 1.8rem; }
   .auto, .another { flex: 1; }
@@ -589,12 +587,12 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
 .hand .fin:not(.empty):hover { translate: 0 -6px; }
 @media (min-width: 821px) {
   .wheel-zone { grid-template-columns: 49% minmax(0, 1fr); gap: 4%; max-width: 1140px; }
-  .wheel-wrap { max-width: clamp(390px, 59svh, 540px); margin-block: 6px; }
-  .title { margin-top: clamp(14px,2.6svh,35px); }
+  .wheel-wrap { max-width: clamp(390px, 59svh / var(--z, 1), 540px); margin-block: 6px; }
+  .title { margin-top: clamp(14px,2.6svh / var(--z, 1),35px); }
   .steps { margin: 12px auto 23px; }
 }
 @media (max-width: 820px) {
-  .wheel-wrap { --lip: 9px; width: 93%; max-width: min(410px, 42svh); }
+  .wheel-wrap { --lip: 9px; width: 93%; max-width: min(410px, 42svh / var(--z, 1)); }
   .wheel-zone { gap: 15px; }
   .steps { margin-bottom: 13px; }
   .hand .fin.empty { padding-bottom: 0; }
@@ -603,7 +601,7 @@ main { max-width: 1150px; margin: auto; padding: 0 4% 56px; box-sizing: content-
   .hand { justify-content: center; }
 }
 @media (max-width: 600px) {
-  .wheel-wrap { max-width: min(360px,39svh); }
+  .wheel-wrap { max-width: min(360px,39svh / var(--z, 1)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .rolling::before { animation: chase 2.2s linear infinite; opacity: 1; }

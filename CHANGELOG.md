@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.2.0 (2026-12-13)
+
+### Design
+- New look from the `ChatGPT` branch, now on main: a record-sleeve landing page with Play roulette and Top 100 buttons, a genre deck, Surprise me, How to play and a Passport button.
+- The wheel is tonal with a lime pointer and pegs, shows the name under the pointer while it spins, and stops early when you tap it again. Finalists land in a five-slot "Draw your finalists" panel.
+- Each side keeps its own colour through one shared stylesheet (`src/identity.css`). The Outfit typeface is served from the site (`src/outfit.woff2`), so no font request leaves it.
+
+### Fixed on top of that branch
+- A double click on Spin no longer counts as "stop": the second tap only brakes the wheel after 450 ms.
+- Link previews work again (`og:image`, `og:url` and the large Twitter card had been dropped). `og.png` is redrawn from the new landing page.
+- TVs and 4K screens get their zoom back on all four sides, and the wheel is sized so it still fits a 1080p screen when zoomed.
+- Neighbouring wheel slices never share a shade, the name readout keeps up in a background tab, and the landing glow resets when the pointer leaves the window.
+- Screen readers hear "Sound" with its on/off state, and the Passport button says how many cards are collected.
+- Removed files nothing loaded any more (three per-side stylesheets, the old stage script and its crowd colours).
+
+### Songs
+- K-pop: 1,234 songs (was 1,218). 15 official MVs from the last month added (NAYEON, CL, TXT, TAEYEON, WENDY, D.O., JISOO, LISA, KISS OF LIFE, LUCY, tripleS, IVE, EXO-KASE). TXT "Angel Bite" and ENHYPEN "I Want You" now play the main MV instead of a second upload. The Top 100 is rebuilt from fresh chart data and gains KATSEYE "Gabriela", which was missing.
+- Pop & Latin: 3,137 songs (was 3,125), rebuilt from fresh streams and views. 13 official MVs from the last month are now the newest-MV pick on their artist's wheel: The Weeknd "Hong Kong", Ozuna, Anuel AA, Myke Towers, Feid, Yandel, Alan Walker, Sean Paul, Imagine Dragons, Paul McCartney, Pabllo Vittar, Manuel Turizo and Hilary Duff. The Top 100 changes by one song (Coldplay "The Scientist" in, Don Omar "Danza Kuduro" out).
+- Anime: 434 songs across 285 titles (was 355 across 250). 79 themes and film songs from 2025 and 2026 added, from Gachiakuta and Frieren season 2 to Zootopia 2. 47 more are listed in `anime/REVIEW.md` with no official or old-enough copy yet.
+- Bollywood: 918 songs (was 825). 34 songs from 2025 and 2026 added (there were four), and 59 older songs recovered now that Sony Music India VEVO, Sony Music South VEVO, Universal Music India VEVO and T-Series Bollywood Classics count as official channels.
+
+### Tools
+- `npm run bollywood:resolve` only searches songs it has not seen. `-- --retry-dropped` tries dropped songs again and `-- --refresh` starts over. A song removed from `data.json` by hand stays removed.
+- `npm run anime:resolve -- --trust-catalog` keeps the committed catalogue on a fresh clone and searches only new seed lines.
+- `npm run build` writes the deployable site to `.cache/site`.
+- YouTube now serves some search pages in a newer layout. The Pop chart and the anime resolver ask again when they get one, instead of treating the song as having no video (this had dropped songs such as RAYE "Escapism.").
+- Pop: `pop/data/latest.json` entries may carry a `views` number, used when YouTube refuses the watch page. An `EXTRA_VIDEOS` id that kworb does not list gets its view count from YouTube.
+
 ## 1.1.1 (2026-11-21)
 
 ### Data

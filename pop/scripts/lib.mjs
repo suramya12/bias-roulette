@@ -15,10 +15,10 @@ const hosts = ['kworb.net', 'www.youtube.com', 'en.wikipedia.org'];
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** GET a URL as text, caching it in .cache/. Backs off on 429/5xx. Returns null on 404. */
-export async function getText(url, { delay = 250, json = false } = {}) {
+export async function getText(url, { delay = 250, json = false, force = false } = {}) {
   await mkdir(CACHE, { recursive: true });
   const file = join(CACHE, createHash('sha1').update(url).digest('hex') + (json ? '.json' : '.html'));
-  if (!FRESH && existsSync(file)) {
+  if (!FRESH && !force && existsSync(file)) {
     const body = await readFile(file, 'utf8');
     return body === '__404__' ? null : body;
   }
