@@ -129,6 +129,11 @@ header button, #surprise { font-size: .95rem; font-weight: 550; gap: 9px; min-he
 }
 .feature::before, .feature::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 .feature::before { background: var(--scene) center 47% / cover; opacity: .36; mask-image: linear-gradient(90deg, transparent, black); }
+/* A url() in a custom property resolves against the sheet that uses it, not src/identity.css, so name the scenes here. */
+[data-side=kpop] .feature::before { background-image: url(landing-art/s/kpop-bg.webp); }
+[data-side=pop] .feature::before { background-image: url(landing-art/s/poplatin-bg.webp); }
+[data-side=anime] .feature::before { background-image: url(landing-art/s/anime-bg.webp); }
+[data-side=bollywood] .feature::before { background-image: url(landing-art/s/bollywood-bg.webp); }
 .feature::after {
   background: repeating-radial-gradient(circle at 74% 48%, transparent 0 17px, #ffffff1c 18px, transparent 19px);
   mask-image: linear-gradient(90deg,transparent 30%,black 75%,transparent 110%);

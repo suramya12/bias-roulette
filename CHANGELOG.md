@@ -13,6 +13,7 @@
 - TVs and 4K screens get their zoom back on all four sides, and the wheel is sized so it still fits a 1080p screen when zoomed.
 - Neighbouring wheel slices never share a shade, the name readout keeps up in a background tab, and the landing glow resets when the pointer leaves the window.
 - Screen readers hear "Sound" with its on/off state, and the Passport button says how many cards are collected.
+- The landing page's background scene loads on GitHub Pages too (it was requested from the domain root and only worked locally).
 - Removed files nothing loaded any more (three per-side stylesheets, the old stage script and its crowd colours).
 
 ### Songs

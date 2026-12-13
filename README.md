@@ -1,5 +1,7 @@
 # Bias Roulette
 
+**Play it: <https://suramya12.github.io/bias-roulette/>**
+
 Spin a wheel of idols, a showdown picks one, spin a wheel of that idol's songs, a second showdown picks one, and the music video plays in the page. Static site, no dependencies, no build step.
 
 ## Four sides, one site
