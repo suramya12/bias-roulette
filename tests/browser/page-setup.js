@@ -7,7 +7,7 @@
   document.addEventListener('securitypolicyviolation', (event) => __csp.push([event.effectiveDirective, event.blockedURI]));
   // A player: its size, the part of it on screen, and how many pixels a header lies over it.
   window.__view = (host) => {
-    const r = host.getBoundingClientRect(), dialog = host.closest('dialog');
+    const r = host.getBoundingClientRect();
     let top = 0, bottom = innerHeight;
     for (let n = host.parentElement; n && n !== document.body; n = n.parentElement) {
       if (getComputedStyle(n).overflowY === 'visible') continue;
@@ -15,9 +15,26 @@
       top = Math.max(top, clip.top); bottom = Math.min(bottom, clip.bottom);
     }
     top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom);
-    const header = document.querySelector(dialog ? '.binder-head' : '.top').getBoundingClientRect();
+    const header = document.querySelector('.top').getBoundingClientRect();
     const covered = Math.max(0, Math.min(bottom, header.bottom) - Math.max(top, header.top));
     return { width: r.width, height: r.height, part: (bottom - top - covered) / r.height, covered };
+  };
+  // Whatever is in front of a player or touches the part of it on screen: messages, buttons, the hub, and the dial's drawing.
+  window.__front = (host) => {
+    const r = host.getBoundingClientRect(), section = host.closest('.mode')?.getBoundingClientRect() ?? r, over = [];
+    const box = { left: Math.max(0, r.left), right: Math.min(innerWidth, r.right), top: Math.max(section.top, r.top, 0), bottom: Math.min(section.bottom, r.bottom, innerHeight) };
+    if (box.bottom - box.top < 1 || box.right - box.left < 1) return over;
+    for (const node of document.querySelectorAll('.toast, .tap-to-play, .auto-paused, .top, #hub, #tuner, dialog[open]')) {
+      const o = node.getBoundingClientRect();
+      if (o.width > 0 && o.left < box.right - 1 && o.right > box.left + 1 && o.top < box.bottom - 1 && o.bottom > box.top + 1) over.push(node.id || node.className);
+    }
+    const canvas = document.querySelector('#dial');
+    if (canvas) {
+      const k = canvas.width / innerWidth, x = Math.ceil(box.left * k), y = Math.ceil(box.top * k);
+      const { data } = canvas.getContext('2d').getImageData(x, y, Math.max(1, Math.floor(box.right * k) - x), Math.max(1, Math.floor(box.bottom * k) - y));
+      for (let i = 3; i < data.length; i += 4) if (data[i]) { over.push('the dial'); break; }
+    }
+    return over;
   };
   window.__yt = []; window.__advances = new Map();
   const timeout = window.setTimeout.bind(window), clear = window.clearTimeout.bind(window);
@@ -37,7 +54,7 @@
       queueMicrotask(() => this.events.onReady({ target: this }));
     }
     // What the visitor sees of the player when playback is asked for, below the sticky header.
-    playVideo() { this.plays++; this.shown = { ...__view(this.host), hidden: document.hidden }; }
+    playVideo() { this.plays++; this.shown = { ...__view(this.host), hidden: document.hidden, front: __front(this.host) }; }
     pauseVideo() { this.pauses++; this.state = 2; this.events.onStateChange({ target: this, data: 2 }); }
     stopVideo() {}
     destroy() { this.destroyed = true; this.frame.remove(); }

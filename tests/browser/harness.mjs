@@ -14,10 +14,10 @@ const SETUP = await readFile(new URL('./page-setup.js', import.meta.url), 'utf8'
 const PICTURES = ['i.ytimg.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
 
 export const SIDES = [
-  { id: 'kpop', storage: 'kpop', deck: 'idols', label: 'K-pop', stats: ['Spotify streams', 'MV views', 'Score'] },
-  { id: 'pop', storage: 'encore', deck: 'all', label: 'Pop & Latin', stats: ['Spotify streams', 'MV views', 'Score'] },
-  { id: 'anime', storage: 'anime', deck: 'shows', label: 'Anime', stats: ['MV views', 'Year'] },
-  { id: 'bollywood', storage: 'bolly', deck: 'stars', label: 'Bollywood', stats: ['MV views'] },
+  { id: 'kpop', storage: 'kpop', noun: 'idol', label: 'K-pop', stats: ['Spotify streams', 'MV views', 'Score'] },
+  { id: 'pop', storage: 'encore', noun: 'artist', label: 'Pop & Latin', stats: ['Spotify streams', 'MV views', 'Score'] },
+  { id: 'anime', storage: 'anime', noun: 'title', label: 'Anime', stats: ['MV views', 'Year'] },
+  { id: 'bollywood', storage: 'bolly', noun: 'star', label: 'Bollywood', stats: ['MV views'] },
 ];
 /** The three window sizes at which the player rules are measured. */
 export const SIZES = [[1440, 900], [390, 844], [844, 390]];
@@ -173,7 +173,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
     for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount, ...point });
   };
   const key = async (name) => {
-    const [code, text] = { Tab: [9], Enter: [13, '\r'], Escape: [27], ' ': [32, ' '], PageUp: [33], PageDown: [34], End: [35], Home: [36], ArrowUp: [38], ArrowDown: [40] }[name];
+    const [code, text] = { Tab: [9], Enter: [13, '\r'], Escape: [27], ' ': [32, ' '], PageUp: [33], PageDown: [34], End: [35], Home: [36], ArrowLeft: [37], ArrowUp: [38], ArrowRight: [39], ArrowDown: [40] }[name];
     const params = { key: name, code: name === ' ' ? 'Space' : name, windowsVirtualKeyCode: code };
     await cdp('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...params });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
@@ -193,7 +193,8 @@ export async function openPage(chrome, { origin, shots, live = false }) {
         const node = document.querySelector(${JSON.stringify(selector)});
         node.scrollIntoView({ block: 'center' });
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const rect = node.getBoundingClientRect();
+        // The hub is a circle that is larger than the window: its word is where a visitor presses.
+        const rect = (node.id === 'hub' ? node.firstElementChild : node).getBoundingClientRect();
         return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
       })()`));
     },
@@ -205,6 +206,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
       assert.ok(shown.width >= 200 && shown.height >= 200, `${name}: player at least 200 x 200, got ${JSON.stringify(shown)}`);
       assert.ok(shown.part > 0.5 && !shown.hidden, `${name}: more than half of the player visible, got ${JSON.stringify(shown)}`);
       assert.ok(shown.covered < 1, `${name}: no header over the player, got ${JSON.stringify(shown)}`);
+      assert.deepEqual(shown.front, [], `${name}: nothing over the player, nothing touches it`);
       return `${Math.round(shown.width)}x${Math.round(shown.height)}, ${Math.round(shown.part * 100)} % visible`;
     },
     /** How many pixels in and around the focused element change when it loses the focus. */

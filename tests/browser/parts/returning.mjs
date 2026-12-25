@@ -13,22 +13,25 @@ export default SIDES.map((side) => ({
     await navigate('?restore');
     await until('location.search === "?restore" && document.readyState === "complete"');
     await evaluate(`localStorage.clear(); for (const [k, v] of Object.entries(${JSON.stringify(keys)})) localStorage.setItem(k, v)`);
-    const deck = `#deck-${side.deck}`;
     await navigate(`${side.id}/#roulette`);
-    await until(`document.querySelector("${deck} .spin")`);
+    await until('document.querySelector(".hint")?.textContent');
     const saved = JSON.parse(keys[`${side.storage}.collection.v1`]);
-    assert.equal(await text('#binderCount'), String(saved.a.length + saved.s.length), `${side.id}: same card count`);
     assert.deepEqual(await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.collection.v1'))`), saved, `${side.id}: same cards`);
-    assert.equal(await text(`${deck} .tally`), '0 / 5', `${side.id}: keeps Full rounds`);
-    assert.equal(await evaluate('document.querySelector("#sound").dataset.on'), String(keys[`${side.storage}.sound`] !== 'off'), `${side.id}: sound setting`);
-    // A collected song opens with the keyboard, plays, and Escape goes back to it.
-    await evaluate('document.querySelector("#openBinder").focus()');
+    // One spin is the round for everybody now. What an earlier version stored stays as it is.
+    assert.equal(await evaluate('document.querySelector("#settings [name=round]:checked").value'), 'one');
+    assert.equal(await evaluate('localStorage.getItem("bias-roulette.round")'), keys['bias-roulette.round'] ?? null);
+    assert.equal(await evaluate('document.querySelector("#settings [name=sound]").checked'), keys[`${side.storage}.sound`] !== 'off', `${side.id}: sound setting`);
+    const keep = JSON.parse(keys[`${side.storage}.autoplay`] ?? '{}');
+    assert.deepEqual(await evaluate('["keep", "same"].map((n) => document.querySelector(`#settings [name=${n}]`).checked)'), [!!keep.on, !!keep.same], `${side.id}: keep playing`);
+    // The Collection has every card. A collected song opens with the keyboard, plays, and Escape goes back to it.
+    await evaluate('document.querySelector("#tab-collection").focus()');
     await key('Enter');
-    assert.equal(await evaluate('[...document.querySelectorAll("#binderGrid > .face-down")].every(card => card.getAttribute("aria-hidden") === "true")'), true, `${side.id}: backs are not read out`);
-    await evaluate('document.querySelector("[data-bt=s]").focus()'); await key(' ');
-    await evaluate('document.querySelector("#binderOwned").focus()'); await key(' ');
-    assert.equal(await evaluate('document.querySelectorAll("#binderGrid .card-open").length'), saved.s.length, `${side.id}: every song is there`);
-    await key('Tab');
+    assert.equal(await text('#colCount'), String(saved.a.length), `${side.id}: same number of ${side.noun}s`);
+    assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.a.length);
+    await evaluate('document.querySelector("[data-show=s]").focus()'); await key(' ');
+    assert.equal(await text('#colCount'), String(saved.s.length), `${side.id}: same number of songs`);
+    assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.s.length, `${side.id}: every song is there`);
+    await key('Tab'); await key('Tab'); // past the search
     const opened = await evaluate('document.activeElement.dataset.open');
     const ring = await focusRing();
     assert.ok(ring > 400, `${side.id}: the focus on a collected card can be seen, ${ring} pixels change`);
@@ -37,24 +40,29 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
     await checkShown(`${side.id} Collection`);
     await key('Escape');
-    assert.deepEqual(await evaluate('[document.querySelector("#binder").open, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
-    await evaluate('document.querySelector("[data-bt=a]").focus()'); await key(' ');
-    await click('#binderGrid .card-open');
-    assert.match(await text('#binderNote'), /songs? collected|No songs by/);
-    await key('Escape'); await key('Escape');
-    assert.equal(await evaluate('document.querySelector("#binder").open'), false);
-    // A whole round with Space and Enter only.
-    await evaluate(`document.querySelector('${deck} .spin').focus()`);
-    for (let n = 0; n < 60 && await text(`${deck} .spin`) !== 'AGAIN'; n++) {
+    assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
+    await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
+    await click('#colWon .card-open');
+    assert.match(await text('#colItem .by'), /^(\d+ of \d+ songs?|None of their songs yet)$/);
+    await key('Escape');
+    // A whole showdown with Space and Enter only: choose it in Settings, then the hub until the video is there.
+    await evaluate('document.querySelector("#tab-roulette").focus()'); await key('Enter');
+    await evaluate('document.querySelector("#settingsOpen").focus()'); await key('Enter');
+    await evaluate('document.querySelector("#settings [value=quick]").focus()'); await key(' ');
+    assert.equal(await evaluate('localStorage.getItem("bias-roulette.spin")'), 'quick');
+    await key('Escape');
+    assert.equal(await evaluate('document.activeElement.id'), 'settingsOpen', `${side.id}: the keyboard is back on Settings`);
+    await evaluate(`document.querySelector('#hub').focus()`);
+    for (let n = 0; n < 60 && await evaluate('__yt.length') < 2; n++) {
       await key(n % 2 ? 'Enter' : ' ');
-      await until(`document.querySelector('${deck} .spin').getAttribute('aria-disabled') !== 'true' && ['SPIN', 'AGAIN'].includes(document.querySelector('${deck} .spin').textContent)`);
-      await delay(260);
-      assert.equal(await evaluate('document.activeElement.className'), 'spin', `${side.id}: the keyboard stays on Spin`);
+      await delay(500); // two presses that close together are one double press
+      assert.equal(await evaluate('document.activeElement.id'), 'hub', `${side.id}: the keyboard stays on the main button`);
     }
     await until('__yt.length === 2 && __yt[1].plays === 1');
-    assert.ok(await evaluate('+document.querySelector("#binderCount").textContent') >= saved.a.length + saved.s.length);
+    const now = await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.collection.v1'))`);
+    assert.ok(saved.a.every((x) => now.a.includes(x)) && saved.s.every((x) => now.s.includes(x)), `${side.id}: nothing was lost`);
     await click('#tab-top100');
-    assert.equal(await evaluate(`document.querySelector('.range [aria-pressed=true]').id`), 'r' + (keys[`${side.storage}.range`] ?? 100), `${side.id}: chart range`);
-    // Top 100 Auto is switched off by this script's own page setup, so it is not compared here.
+    assert.equal(await evaluate(`document.querySelector('#top100 .range [aria-pressed=true]').id`), 'r' + (keys[`${side.storage}.range`] ?? 100), `${side.id}: chart range`);
+    // Keep playing in Top 100 is switched off by this script's own page setup, so it is not compared here.
   },
 }));

@@ -123,8 +123,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   Object.assign(desk.on, {
     tick(index, speed) {
       if (phase === 'watch') return;
-      setName(band.full(index), speed);
-      if (band.kind === 'songs') picture.light(speed > UNREADABLE ? -1 : index);
+      // Without a photo the titles stand in the picture, and it is there that one after the other lights up.
+      if (band.kind === 'songs' && picture.words) picture.light(index); else setName(band.full(index), speed);
     },
     flick(speed) {
       if (desk.busy || !['idle', 'watch', 'next'].includes(phase)) return false;
@@ -268,8 +268,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     if (list.length > 1) {
       await engrave(bandOf.songs(list), Math.max(0, list.indexOf(not)), { soft: true });
       if (mine !== turn) return;
-      over.textContent = bare(artist.name);
-      setName(band.full(desk.index));
+      if (!picture.words) { over.textContent = bare(artist.name); setName(band.full(desk.index)); }
       if (!await spin(list.indexOf(any(open)), mine, { least: 16, seconds: 2.4 })) return;
     }
     await finish(list.length > 1 ? list[desk.index] : list[0], mine);
@@ -277,12 +276,13 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
 
   async function finish(winner, mine) {
     song = winner;
-    const isNew = win('song', song.id), model = (config.songModel ?? songModel)(song, {});
-    over.textContent = bare(artist.name);
-    setName(song.t);
-    if (band.kind === 'songs') picture.light(desk.index);
-    if (!away()) { desk.flood(); sound.chime(); }
-    await look(LOOK_SONG);
+    try { localStorage.setItem(config.storage + '.last', JSON.stringify({ song: bare(song.t), artist: bare(artist.name) })); } catch { /* the home page says how many there are instead */ }
+    const isNew = win('song', song.id), list = songsOf(artist).length, model = (config.songModel ?? songModel)(song, {});
+    if (picture.words) picture.only(song); else { over.textContent = bare(artist.name); setName(song.t); }
+    if (list > 1 || !picture.words) { // a poster of one title has been there for a while
+      if (!away()) { desk.flood(); sound.chime(); }
+      await look(LOOK_SONG);
+    }
     if (mine !== turn) return;
     phase = 'watch';
     screen(true);

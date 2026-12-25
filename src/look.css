@@ -130,8 +130,8 @@ img { display: block; }
 .picture figcaption:empty { display: none; }
 .picture figcaption a, .credit a { text-decoration: underline 1px var(--rule); text-underline-offset: 3px; }
 .words .picture-box { padding: 20px; color: var(--on-sleeve); }
-.poster { display: flex; flex-direction: column; justify-content: space-between; height: 100%; font-weight: 700; font-stretch: 75%; letter-spacing: -.03em; line-height: .9; white-space: nowrap; }
-.poster li { transition: color .12s; }
+.poster { display: flex; flex-direction: column; justify-content: space-between; height: 100%; font-weight: 700; font-stretch: 75%; line-height: .9; white-space: nowrap; text-align: left; }
+.poster li { letter-spacing: -.03em; transition: color .12s; }
 .poster.running { display: block; height: auto; line-height: 1.02; white-space: normal; }
 .poster.running li { display: inline; }
 .poster.running li:nth-child(even), .poster.picking li { color: var(--dim); }

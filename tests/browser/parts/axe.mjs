@@ -28,38 +28,59 @@ export default [{
   async run(page) {
     const { until, navigate, click } = page;
     await navigate('');
-    await until('document.querySelectorAll(".stat:not([hidden])").length === 4');
+    await until('[...document.querySelectorAll(".band small")].every((node) => node.textContent)');
     await scan(page, 'home page');
     await click('#help');
     await scan(page, 'how to play');
-    await click('#guide button');
+    await click('#guide [data-close]');
     await click('#passportBar');
-    await until('!!document.querySelector("dialog[open]")');
+    await until('document.querySelectorAll("#setsList li").length > 0');
     await scan(page, 'Passport');
   },
 }, ...SIDES.map((side) => ({
   name: `axe: ${side.id}`,
-  seconds: 20, skip,
+  seconds: 25, skip,
   async run(page) {
-    const { until, navigate, click } = page;
-    const deck = `#deck-${side.deck}`;
+    const { evaluate, until, navigate, click, key } = page;
     await navigate(`${side.id}/#roulette`);
-    await until(`document.querySelector('${deck} .spin')`);
-    await scan(page, 'Roulette');
-    await click(`${deck} .auto`);
+    await until('document.querySelector(".hint")?.textContent');
+    await scan(page, 'Spin');
+    await click('#musicOpen');
+    await scan(page, 'the music sheet');
+    await key('Escape');
+    await click('#settingsOpen');
+    await evaluate('document.querySelector("#credits").open = true');
+    await scan(page, 'Settings');
+    await key('Escape');
+    // The dial turned to a name, and that artist with a photo or the titles. The result waits: __stay holds its timer.
+    await evaluate('document.querySelector("#tuner").focus()');
+    await key('ArrowRight');
+    await scan(page, 'a name on the dial');
+    await evaluate(`window.__timeout = window.setTimeout; window.setTimeout = (fn, ms, ...more) => (ms === 700 ? (window.__stay = fn, 0) : __timeout(fn, ms, ...more)); 0`);
+    await click('.take');
+    await until('window.__stay');
+    await scan(page, 'an artist');
+    await evaluate('window.setTimeout = __timeout; __stay()');
     await until('__yt.length === 1 && __yt[0].plays === 1');
-    await scan(page, 'Roulette result');
+    await scan(page, 'a video');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90 && !document.querySelector("#pull").disabled');
+    await until('document.querySelectorAll("#chart li").length >= 90');
     await scan(page, 'Top 100');
-    await click('#pull');
+    await click('#hub');
     await until('__yt.length === 2 && __yt[1].plays === 1');
-    await click('#tJump');
     await scan(page, 'Top 100 result and chart');
-    await click('#openBinder');
+    await click('#tab-collection');
     await scan(page, 'Collection');
-    await click('#binderOwned');
-    await click('#binderGrid .card-open');
-    await scan(page, 'an artist in the Collection');
+    await click('[data-show=s]');
+    await click('#colWon .card-open');
+    await until('__yt.length === 3');
+    await scan(page, 'a song in the Collection');
+    // A showdown, with the first finalist drawn.
+    await evaluate('localStorage.setItem("bias-roulette.spin", "quick")');
+    await navigate(`${side.id}/?showdown#roulette`);
+    await until('location.search === "?showdown" && document.querySelector(".hint")?.textContent');
+    await click('#hub');
+    await until('document.querySelectorAll(".finalists li:not(.empty)").length === 1 && document.querySelector("#hubLabel").textContent === "Spin"');
+    await scan(page, 'a showdown');
   },
 }))];

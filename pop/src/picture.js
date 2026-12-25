@@ -11,7 +11,7 @@ export function createPicture() {
   const box = el('div', 'picture-box'), caption = el('figcaption');
   const node = el('figure', 'picture', box, caption);
   node.hidden = true;
-  let titles = null, lit = -1;
+  let titles = null, lit = -1; // titles: what the poster says, or null when there is a photo
 
   function poster() {
     const w = box.clientWidth, h = box.clientHeight;
@@ -31,6 +31,7 @@ export function createPicture() {
   }
   function words(songs) {
     titles = songs.map((song) => bare(song.t).toUpperCase());
+    lit = -1;
     node.className = 'picture words';
     caption.replaceChildren();
     poster();
@@ -61,6 +62,9 @@ export function createPicture() {
       list?.classList.toggle('picking', index >= 0);
       [...list?.children ?? []].forEach((li, i) => li.classList.toggle('lit', i === index));
     },
+    get words() { return !!titles; },
+    /** The one that was picked, as large as it goes. */
+    only(song) { words([song]); },
     hide() { node.hidden = true; box.replaceChildren(); titles = null; },
     /** The box has another size now. */
     refit() { if (!node.hidden && titles) poster(); },
