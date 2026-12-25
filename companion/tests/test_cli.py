@@ -1,7 +1,9 @@
 import json
 import socket
 import sqlite3
+import sys
 import threading
+from pathlib import Path
 
 import pytest
 
@@ -45,6 +47,36 @@ def test_get_saves_and_list_finds_it(run, tmp_path):
     listed = json.loads(run("list", "--json")[1])
     assert {(job["status"], job["path"]) for job in listed} == {("done", str(file)), ("failed", None)}
     assert run("get", "quick______")[0] == 0  # saved before: nothing to do, and no error
+
+
+def test_get_takes_ids_that_start_with_a_dash(run):
+    code, out, _ = run("get", "-quick_____", "--audio", "opus")
+    assert code == 0 and [job["video_id"] for job in json.loads(run("list", "--json")[1])] == ["-quick_____"]
+    with pytest.raises(SystemExit):  # a mistyped option is still one
+        run("get", "quick______", "--audoi", "mp3")
+
+
+@pytest.mark.parametrize("command", [["serve", "--no-open"], ["get", "quick______"], ["doctor"]])
+@pytest.mark.parametrize("where", ["file", "file/in/it", "drive"])
+def test_a_folder_that_cannot_be_used_is_said_plainly(run, capsys, tmp_path, command, where):
+    (tmp_path / "file").write_text("text")
+    drive = next((f"{letter}:/" for letter in "QXYWVUT" if not Path(f"{letter}:/").exists()), None) if sys.platform == "win32" else None
+    if where == "drive" and not drive:
+        pytest.skip("no free drive letter")
+    folder = f"{drive}songs" if where == "drive" else tmp_path / where
+    code = cli.main([*command, "--library", str(folder)])
+    out, err = capsys.readouterr()
+    said = out if command == ["doctor"] else err
+    assert code == 1 and ("is not there. Connect that drive" if where == "drive" else f"{tmp_path / 'file'} is a file, not a folder.") in said
+    assert "Traceback" not in out + err and (tmp_path / "file").read_text() == "text"
+
+
+def test_a_folder_that_windows_refuses_is_said_plainly(run, monkeypatch):
+    def refused(*args, **more):
+        raise PermissionError(13, "Access is denied", "D:/songs")
+    monkeypatch.setattr(cli, "Queue", refused)
+    code, _, err = run("get", "quick______")
+    assert code == 1 and err == "D:/songs cannot be used: Access is denied.\n"
 
 
 def test_get_refuses_what_is_not_youtube(run):
