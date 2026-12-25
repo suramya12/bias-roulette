@@ -11,8 +11,8 @@ const ICONS = {
 };
 // From roomy to tight: which words, and how far the game's own buttons move together for them (companion.css).
 // While nothing is being saved, the control shows its icon rather than take their names away.
-const FITS = [['full', 0], ['full', 1], ['short', 0], ['short', 1], ['short', 2], ['none', 2]];
-const IDLE = [['full', 0], ['none', 0], ['none', 1], ['none', 2]];
+const FITS = [['full', 0], ['full', 1], ['full', 2], ['short', 1], ['short', 2], ['short', 3], ['none', 3]];
+const IDLE = [['full', 0], ['full', 1], ['none', 0], ['none', 1], ['none', 2], ['none', 3]];
 
 /** What the header says: { look, full, short, share }. `share` is how much of the batch is saved, 0 to 1. */
 export function describe(state, { lost = false, seen = null } = {}) {
@@ -35,6 +35,19 @@ export function describe(state, { lost = false, seen = null } = {}) {
   return { look: 'idle', full: 'Saved songs', short: '' };
 }
 
+/** Is there a name in the header that runs to a second line? A squeezed button breaks its words without getting any bigger. */
+function broken(header) {
+  const line = document.createRange(), texts = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (!text.data.trim() || text.parentElement.closest('details > :not(summary)')) continue; // the open list of music is not in the row
+    line.selectNodeContents(text);
+    const boxes = line.getClientRects(); // none when it is hidden
+    if (boxes.length > 1 && boxes[boxes.length - 1].top > boxes[0].top + boxes[0].height / 2) return true;
+  }
+  return false;
+}
+
 export function createStatus(onOpen) {
   const picture = el('span', { className: 'co-picture' }), words = el('span', { className: 'co-words' });
   const node = el('button', { type: 'button', className: 'co-status', id: 'openSaved' }, picture, words);
@@ -49,14 +62,16 @@ export function createStatus(onOpen) {
     words.textContent = now[form] ?? '';
     words.hidden = !words.textContent;
   }
-  /** Is the control beside the other buttons, with everything inside the header, and the header no higher than without it? */
+  /** Is the control beside the other buttons, with everything inside the header and on one line, and the header no higher than without it? */
   function fits(height) {
-    if (header.offsetHeight > height) return false;
+    if (header.offsetHeight > height || broken(header)) return false;
     const room = header.getBoundingClientRect(), mine = node.getBoundingClientRect();
+    const { paddingLeft, paddingRight } = getComputedStyle(header), zoom = room.width / header.offsetWidth;
+    const left = room.left + parseFloat(paddingLeft) * zoom, right = room.right - parseFloat(paddingRight) * zoom;
     return [...header.children].every((one) => {
       const box = one.getBoundingClientRect();
       if (!box.width) return true;
-      if (box.left < room.left - 1 || box.right > room.right + 1) return false;
+      if (box.left < left - 1 || box.right > right + 1) return false;
       return one === node || box.right + 4 <= mine.left || mine.right + 4 <= box.left || box.bottom <= mine.top || mine.bottom <= box.top;
     });
   }
@@ -68,7 +83,7 @@ export function createStatus(onOpen) {
     node.style.position = '';
     for (const [words, room] of now.look === 'idle' ? IDLE : FITS) {
       form = words;
-      header.dataset.coRoom = '12'.slice(0, room);
+      header.dataset.coRoom = '012'.slice(0, room);
       write();
       if (fits(height)) return;
     }

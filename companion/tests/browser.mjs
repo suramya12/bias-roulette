@@ -72,6 +72,16 @@ async function startChrome() {
   return chrome;
 }
 
+/** For the page: does a name in this button run to a second line? No box shows it, a squeezed button only breaks its words. */
+const twoLines = `(button) => {
+  const texts = document.createTreeWalker(button, NodeFilter.SHOW_TEXT), line = document.createRange();
+  while (texts.nextNode()) {
+    line.selectNodeContents(texts.currentNode);
+    const tops = [...line.getClientRects()].filter((box) => box.width > 1).map((box) => box.top);
+    if (Math.max(...tops) - Math.min(...tops) > 4) return true;
+  }
+  return false;
+}`;
 const READY = '!!document.querySelector("#openSaved")?.dataset.look';
 async function openPage() {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', newWindow: true }); // a tab behind another one is never drawn
@@ -122,7 +132,8 @@ async function openPage() {
   const text = (selector) => ev(`document.querySelector(${q(selector)})?.textContent`);
   const fits = async (name) => assert.deepEqual(await ev(`[
     ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
-    ...[...document.querySelectorAll('.co-panel *, .co-now *, .co-bulk *, .co-top > *')].filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > innerWidth + 1).map((node) => node.outerHTML.slice(0, 120))]`), [], `${name}: something sticks out`);
+    ...[...document.querySelectorAll('.co-panel *, .co-now *, .co-bulk *, .co-top > *')].filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > innerWidth + 1).map((node) => node.outerHTML.slice(0, 120)),
+    ...[...document.querySelectorAll('.co-panel button, .co-panel label, .co-now button, .co-bulk button')].filter((node) => node.checkVisibility() && (${twoLines})(node)).map((node) => 'on two lines: ' + node.textContent)]`), [], `${name}: something sticks out or breaks`);
   const axe = async (name) => {
     if (!AXE) return;
     await ev(await readFile(AXE, 'utf8') + ';0');
@@ -136,45 +147,55 @@ async function openPage() {
   const focused = (pattern, name) => wait(`${pattern}.test(document.activeElement.textContent.trim())`, 4000).catch(async () => assert.fail(`${name}: the focus is on ${await ev('document.activeElement.outerHTML.slice(0, 160)')}`));
   const sheet = async () => { if (!await ev('document.querySelector("#saved").open')) await enter('#openSaved'); await wait('document.querySelector("#saved").open'); };
   const refused = (yes) => { if (yes) refusals.add(sessionId); else refusals.delete(sessionId); };
-  return { refused, cdp, ev, wait, go, width, press, enter, click, frame, shot, text, fits, axe, sizes, focused, sheet };
+  const close = () => send('Target.closeTarget', { targetId });
+  return { close, refused, cdp, ev, wait, go, width, press, enter, click, frame, shot, text, fits, axe, sizes, focused, sheet };
 }
 
 const HOLD = '#saved .co-notice:has(.co-main)', SAY = '#saved .co-body > .co-say', SEARCH = '#saved input[type=search]';
 const button = (label) => `[...document.querySelectorAll('#saved .co-btn')].find((one) => one.textContent.startsWith(${q(label)}) && one.checkVisibility())`;
 
 /** Does the control share the header's row with the game's own buttons, on every side and at every width? */
-async function checkHeader(page, home, state, words) {
-  for (const place of ['/', '/kpop/', '/pop/', '/anime/', '/bollywood/']) {
-    await page.width(390);
-    await page.go(home + place);
-    for (const tabs of place === '/' ? [0] : [2, 3]) {
-      // The Bias Cup brings a third mode, and a large Collection a longer number.
-      if (tabs === 3) await page.ev(`(() => { const box = document.querySelector('.top .toggle'); if (box.children.length < 3) { const tab = box.children[0].cloneNode(); tab.removeAttribute('id'); tab.setAttribute('aria-selected', 'false'); tab.textContent = 'Bias Cup'; box.children[0].after(tab); } document.querySelector('#binderCount').textContent = '1284'; })()`);
-      for (const [w, h] of [[320, 700], [360, 740], [390, 844], [600, 900], [768, 1024], [821, 1000], [1050, 800], [1440, 900], [844, 390]]) {
-        await page.width(w, h);
-        await page.frame(); await page.frame(); // the game sets its zoom, then the control measures
-        const found = await page.ev(`(() => {
-          const control = document.querySelector('#openSaved'), header = control.parentNode, mine = control.getBoundingClientRect(), wrong = [];
-          for (const one of header.children) {
-            const box = one.getBoundingClientRect();
-            if (!box.width) continue;
-            if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className);
-            if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
-          }
-          if (Math.min(mine.width, mine.height) < 38) wrong.push('too small to touch: ' + mine.width + ' x ' + mine.height);
-          if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page scrolls sideways');
-          const high = header.offsetHeight;
-          control.style.display = 'none';
-          if (header.offsetHeight < high) wrong.push('the header grew from ' + header.offsetHeight + ' to ' + high);
-          control.style.display = '';
-          return { wrong, words: control.querySelector('.co-words').textContent, name: control.getAttribute('aria-label') };
-        })()`);
-        const where = `${state}, ${place} at ${w} with ${tabs} modes`;
-        assert.deepEqual(found.wrong, [], where);
-        assert.match(found.name, words, where);
-        if (state !== 'idle') assert.ok(found.words, `${where}: the control says nothing`);
-        if (state !== 'idle' && w === 1440) assert.match(found.words, words, where);
-      }
+async function checkHeader(home, state, words) {
+  // Three pages at a time: each keeps a connection open, and a browser opens at most six to one server.
+  await Promise.all([['/', '/kpop/'], ['/pop/'], ['/anime/', '/bollywood/']].map(async (places) => {
+    const page = await openPage();
+    for (const place of places) await checkPlace(page, home, place, state, words);
+    await page.close();
+  }));
+}
+async function checkPlace(page, home, place, state, words) {
+  await page.width(390);
+  await page.go(home + place);
+  await page.ev('document.fonts.ready.then(() => 0)');
+  for (const tabs of place === '/' ? [0] : [2, 3]) {
+    // The Bias Cup brings a third mode, and a large Collection a longer number.
+    if (tabs === 3) await page.ev(`(() => { const box = document.querySelector('.top .toggle'); if (box.children.length < 3) { const tab = box.children[0].cloneNode(); tab.removeAttribute('id'); tab.setAttribute('aria-selected', 'false'); tab.textContent = 'Bias Cup'; box.children[0].after(tab); } document.querySelector('#binderCount').textContent = '1284'; })()`);
+    for (const [w, h] of [[320, 700], [360, 740], [390, 844], [600, 900], [768, 1024], [821, 1000], [824, 800], [1050, 800], [1056, 800], [1080, 800], [1120, 800], [1440, 900], [844, 390], [667, 375], [568, 320]]) {
+      await page.width(w, h);
+      await page.frame(); await page.frame(); // the game sets its zoom, then the control measures
+      const found = await page.ev(`(() => {
+        const control = document.querySelector('#openSaved'), header = control.parentNode, mine = control.getBoundingClientRect(), wrong = [];
+        for (const one of header.children) {
+          const box = one.getBoundingClientRect();
+          if (!box.width) continue;
+          if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className);
+          if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
+        }
+        for (const button of header.querySelectorAll('button, a, summary')) if (!button.closest('.genre-menu') && (${twoLines})(button)) wrong.push('on two lines: ' + button.textContent.trim());
+        if (Math.min(mine.width, mine.height) < 38) wrong.push('too small to touch: ' + mine.width + ' x ' + mine.height);
+        if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page scrolls sideways');
+        const high = header.offsetHeight;
+        control.style.display = 'none';
+        if (header.offsetHeight < high) wrong.push('the header grew from ' + header.offsetHeight + ' to ' + high);
+        control.style.display = '';
+        return { wrong, words: control.querySelector('.co-words').textContent, name: control.getAttribute('aria-label') };
+      })()`);
+      const where = `${state}, ${place} at ${w} with ${tabs} modes`;
+      assert.deepEqual(found.wrong, [], where);
+      assert.match(found.name, words, where);
+      // On the smallest phone, held sideways, three modes leave room for the icon and its filling only.
+      if (state !== 'idle' && !(w === 568 && tabs === 3)) assert.ok(found.words, `${where}: the control says nothing`);
+      if (state !== 'idle' && w === 1440) assert.match(found.words, words, where);
     }
   }
 }
@@ -183,7 +204,7 @@ async function checkHeader(page, home, state, words) {
 async function controls(companion) {
   const page = await openPage(), { ev, wait, go, width, press, enter, click, frame, shot, text, axe, sizes, focused, sheet, cdp } = page, HOME = companion.home;
   const look = (name) => `document.querySelector("#openSaved").dataset.look === ${q(name)}`;
-  const idle = async (name) => { for (const w of [390, 1440]) { await width(w, w === 390 ? 844 : 900); await shot(`${name}-${w}`); } };
+  const idle = async (name) => { for (const [w, h] of [[390, 844], [844, 390], [1080, 800], [1440, 900]]) { await width(w, h); await shot(`${name}-${w}`); } };
 
   // The progress section appears only when the public site can give a progress file.
   const importShown = async (order) => {
@@ -200,7 +221,7 @@ async function controls(companion) {
   await width(390);
   await go(companion.link);
   assert.equal(await ev('location.href'), `${HOME}/`);
-  await checkHeader(page, HOME, 'idle', /^Saved songs$/);
+  await checkHeader(HOME, 'idle', /^Saved songs$/);
   await go(`${HOME}/`); await idle('control-home-idle');
   await sheet(); await sizes('sheet-empty'); await axe('home');
   await press('Escape');
@@ -305,7 +326,7 @@ async function controls(companion) {
   await sizes('sheet-hold'); await axe('hold');
   await press('Escape');
   assert.match(await ev('document.querySelector("#openSaved").title'), /^On hold · \d+ left$/);
-  await checkHeader(page, HOME, 'on hold', /^On hold · \d+ left/);
+  await checkHeader(HOME, 'on hold', /^On hold · \d+ left/);
   await go(`${HOME}/`); await idle('control-home-hold');
   await go(`${HOME}/kpop/#top100`); await idle('control-hold'); await axe('control on hold');
   await sheet();
@@ -390,9 +411,10 @@ async function controls(companion) {
   await sizes('collection', '#saved .co-body > section:nth-last-of-type(3)');
   await pick(file);
   await says(/No new songs in it/);
-  assert.equal(await text('#saved .co-bulk .co-main'), 'Save all 201 songs', 'the same file twice changes nothing');
+  await wait('document.querySelector("#saved .co-bulk .co-main")?.textContent === "Save all 201 songs"'); // the same file twice changes nothing
   await go(`${HOME}/kpop/#roulette`);
-  await ev('document.querySelector("#openBinder").click()');
+  // The game listens to this button once its songs are read, which can be later than the companion's control.
+  await wait('(() => { const box = document.querySelector("#binder"); if (!box.open) document.querySelector("#openBinder").click(); return box.open; })()');
   await wait('document.querySelector("#binderBody .co-bulk .co-main")?.textContent === "Save your 200 songs"');
   await sizes('binder'); await axe('the Collection');
   // A card's player gets its own bar, and it leaves with the player.
@@ -455,7 +477,7 @@ async function longQueue(companion) {
   step('a long queue: Show more and Cancel all keep the keyboard\'s place');
 
   assert.equal(await add(0, 200), 200);
-  await checkHeader(page, companion.home, 'saving', /^Saving \d+ of 200/);
+  await checkHeader(companion.home, 'saving', /^Saving \d+ of 200/);
   step('the control fits with long numbers too');
   await width(1440, 900);
   await go(`${companion.home}/kpop/#top100`);
@@ -486,7 +508,8 @@ async function longQueue(companion) {
 
 let chrome;
 try {
-  const [first, second] = await Promise.all([startCompanion('songs', 0.08), startCompanion('many', 0.02)]);
+  // The long queue is slow until its page says "fast": no song may be saved before Cancel all, however slow the browser is.
+  const [first, second] = await Promise.all([startCompanion('songs', 0.08), startCompanion('many', 0.2)]);
   chrome = await startChrome();
   await Promise.all([controls(first), longQueue(second)]);
   assert.deepEqual(bad, []);

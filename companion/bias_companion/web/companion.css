@@ -45,8 +45,12 @@
   .top .co-status { margin-left: 0; }
 }
 @media (min-width: 1050px) { .top .co-status:not(:has(.co-words[hidden])) { min-width: 182px; } }
-/* Making room. status.js goes through these steps only as far as the words need: first the game's own names go, as they
-   do in the game when the window is narrow, then everything moves together. */
+/* Making room. status.js goes through these steps only as far as the words need: first the buttons stand closer, then
+   the game's own names go, as they do in the game when the window is narrow, then everything moves together. */
+@media (min-width: 821px) {
+  .top[data-co-room*="0"] { column-gap: 8px; }
+  .top[data-co-room*="0"] .toggle button { padding-inline: 14px; }
+}
 .top[data-co-room*="1"] :is(.home-link, .binder-btn) .long, .top[data-co-room*="1"] #sound span { display: none; }
 .top[data-co-room*="1"] #sound { min-width: 42px; padding: 0; }
 .top[data-co-room*="2"] { column-gap: 5px; }
@@ -60,13 +64,17 @@
   .top .co-status + .binder-btn { margin-left: auto; }
   .top:has(.co-status) .toggle { flex: 1 1 60%; }
   .top[data-co-room*="1"] .toggle button { padding-inline: 4px; }
-  .top[data-co-room*="2"] :is(.toggle button, .co-status) { padding-inline: 5px; font-size: .82rem; }
-  .top[data-co-room*="2"] .co-status { padding-inline: 8px; gap: 4px; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .top .co-status { order: 0; min-height: 38px; }
   .top .co-status + .binder-btn { margin-left: 0; }
   .top:has(.co-status) .toggle { flex: 0 1 auto; }
+  .top:has(.co-status) .toggle button { flex: none; } /* equal shares would break the longer names */
+}
+@media (max-width: 820px) {
+  .top[data-co-room*="2"] :is(.toggle button, .co-status) { padding-inline: 5px; font-size: .82rem; }
+  .top[data-co-room*="2"] .co-status { padding-inline: 8px; gap: 4px; }
+  .top[data-co-room*="2"] :is(.binder-btn, .genre summary) { padding-inline: 9px; }
 }
 .co-status:has(.co-words[hidden]), .top .co-status:has(.co-words[hidden]) { padding: 0; }
 /* The home page's header scrolls away. With the control in it, it stays, over the whole width. */
