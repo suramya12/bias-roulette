@@ -141,8 +141,9 @@ const checks = {
       }
       const span = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { ...span, get() { note('offsetWidth'); return span.get.call(this); } });
+      // Not the page zoom: it reads the window before there is a page, and again when the window changes.
       const wide = Object.getOwnPropertyDescriptor(window, 'innerWidth');
-      Object.defineProperty(window, 'innerWidth', { ...wide, get() { if (document.querySelector('.top')) note('innerWidth'); return wide.get.call(window); } });
+      Object.defineProperty(window, 'innerWidth', { ...wide, get() { if (document.querySelector('.top') && !/display-scale/.test(new Error().stack)) note('innerWidth'); return wide.get.call(window); } });
       const compare = String.prototype.localeCompare;
       String.prototype.localeCompare = function (...args) { if (!early.includes('localeCompare')) early.push('localeCompare'); return compare.apply(this, args); };
     })()` });
@@ -180,9 +181,10 @@ const checks = {
       await page.go(site.url + at);
       await page.until('!!document.querySelector("#openBinder") && !document.querySelector("#openBinder").disabled');
       assert.equal(await page.eval('window.fontThere'), 'Outfit loaded', `${at}: the font is there before the text`);
+      // The names of the songs in the ring are drawn by lot, and a few hold a sign that needs another font.
       const { root: doc } = await page.cdp('DOM.getDocument');
       const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
-      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '.top *, .mode:not([hidden]) *, .title *, .credits *' });
+      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: ':is(.top, .mode:not([hidden]), .title, .credits) :not(#ring *)' });
       const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }) => fonts);
       assert.ok(used.length > 10, `${at}: text was looked at`);
       assert.deepEqual([...new Set(used.filter((font) => !font.isCustomFont).map((font) => font.familyName))], [], at);
