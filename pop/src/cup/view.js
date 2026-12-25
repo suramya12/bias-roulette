@@ -32,7 +32,8 @@ export function createView(section, context) {
   const disc = createDisc({ onPress: cannotChoose });
   const undoButton = button('ghost cup-undo', '', takeBack);
   undoButton.append(icon(ICONS.undo), 'Undo');
-  const freshButton = button('ghost cup-fresh', '', () => { const { kind, cup } = store.current(); start(kind, cup.entrants.length); });
+  const again = () => { const { kind, cup } = store.current(); start(kind, cup.entrants.length); };
+  const freshButton = button('ghost cup-fresh', '', again);
   freshButton.append(icon(ICONS.fresh), 'New draw');
   const video = el('div', 'cup-video');
   video.hidden = true;
@@ -42,8 +43,8 @@ export function createView(section, context) {
   const tree = el('details', 'chart-box cup-tree', el('summary', '', el('span', '', 'Bracket')));
   const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count), rail.node, ask, pair, chips, tree);
   const result = createResult({
-    context, deck, onUndo: takeBack, onFresh: () => { const { kind, cup } = store.current(); start(kind, cup.entrants.length); },
-    onPlay: () => { peek = false; render({ enter: true, focus: true }); },
+    context, deck, onUndo: takeBack, onFresh: again,
+    onPlay: () => { peek = false; render({ enter: true, focus: true }); announce(); },
   });
   section.replaceChildren(live, note, stage, result.node);
   section.classList.add('cup');
@@ -75,9 +76,11 @@ export function createView(section, context) {
 
   // ---------- one match ----------
   const say = (text) => { live.textContent = text; };
-  const question = (kind, last) => (kind === 'song' ? (last ? 'The last two. Which one is yours?' : 'Tap the one that stays')
-    : config.noun === 'title' ? 'Which one next?' : 'Whose video next?');
   const now = () => match(game().cup);
+  function question() {
+    ask.textContent = game().kind === 'song' ? (now().of === 1 ? 'The last two. Which one is yours?' : 'Tap the one that stays')
+      : config.noun === 'title' ? 'Which one next?' : 'Whose video next?';
+  }
   const place = ({ index, of }) => (of === 1 ? '' : `Match ${index + 1} of ${of}`);
 
   function dropPlayer() {
@@ -88,19 +91,27 @@ export function createView(section, context) {
     pair.classList.remove('has-video');
   }
 
+  /** What is on screen, to see whether a cup has changed since. */
+  const stateOf = ({ kind, cup, friend }) => [keyOf({ kind, cup }), cup.picks.join(''), friend?.picks.join('')].join();
+  let drawn = '';
+
+  /** focus: the button that was pressed goes away with the screen it was on. */
   function render({ enter = false, focus = false } = {}) {
+    const wasOver = stage.hidden, held = !away() && section.contains(document.activeElement);
+    const lost = () => document.activeElement === document.body || !!document.activeElement?.closest('[hidden]');
+    drawn = stateOf(game());
     clearTimeout(busy);
     busy = null;
     dropPlayer();
-    const { kind, cup, friend } = game();
+    const { kind, cup, by, friend } = game();
     const over = isDone(cup) || peek;
     stage.hidden = over;
     result.node.hidden = !over;
     section.classList.toggle('is-over', over);
     if (over) {
       disc.rest();
-      result.render({ kind, cup: peek ? friend : cup, friend: peek ? null : friend, entrants, peek });
-      if (focus) result.focus();
+      result.render({ kind, cup: peek ? friend : cup, by, friend: peek ? null : friend, entrants, peek });
+      if (focus || (held && lost())) result.focus();
       return;
     }
     result.clear();
@@ -108,7 +119,7 @@ export function createView(section, context) {
     heading.textContent = roundName(m.size);
     count.textContent = place(m);
     stage.classList.toggle('is-final', last);
-    ask.textContent = question(kind, last);
+    question();
     rail.render(cup);
     const gone = m.pair.map((slot) => entrants[slot].gone);
     sides.forEach(({ node, sleeve, play, under }, side) => {
@@ -119,17 +130,39 @@ export function createView(section, context) {
       sleeve.setAttribute('aria-disabled', String(!!who.gone && !gone[1 - side]));
       play.hidden = !!who.gone;
       play.setAttribute('aria-label', `Play ${spoken(who)}`);
-      under.replaceChildren(play, ...[creditOf(who)].filter(Boolean));
+      under.querySelector('.credit')?.remove(); // Play itself stays where it is, or it would lose the focus
+      const credit = creditOf(who);
+      if (credit) under.append(credit);
     });
     disc.rest(gone[0] !== gone[1]);
-    const back = store.waiting();
     undoButton.setAttribute('aria-disabled', String(!cup.picks.length));
     renderChips();
     if (tree.open) renderTree();
     if (enter && !reduced.matches && !document.hidden) meet(last);
     openAt = performance.now() + (enter ? GUARD : 0);
-    if (!cup.picks.length && back && !note.childElementCount) offerBack(back);
+    if (!cup.picks.length) offerBack();
+    if (focus || (held && lost())) toFirstSleeve(wasOver);
   }
+  function toFirstSleeve(fromTop = false) {
+    sides[0].sleeve.focus({ preventScroll: true });
+    if (fromTop) scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /** Another tab played this cup. Show where it is now; the longer game is never replaced by an older screen. */
+  function catchUp() {
+    const focus = note.contains(document.activeElement);
+    tell('This cup went on in another tab. This is where it is now.');
+    render({ focus });
+    if (now() && decodeCup(location.hash.slice(5)).by === game().by) history.replaceState(null, '', '#cup'); // my finished cup, reopened over there
+    share();
+    announce();
+  }
+  addEventListener('storage', ({ key }) => {
+    if (key !== null && key !== store.key) return;
+    // An answer or a video on screen stays. The next tap finds out (store.update).
+    if (busy || player || peek || result.hasPlayer || !entrants.length || away()) return;
+    if (store.refresh()) catchUp();
+  });
 
   /** The two sleeves come in from their sides and meet. */
   function meet(last) {
@@ -157,10 +190,10 @@ export function createView(section, context) {
     if (who.gone && !other.gone) { ask.textContent = 'This one is no longer in the deck, so the other one stays.'; return; }
     sound.unlock();
     disc.cancel(); // a tap on a sleeve while the wheel turns: the visitor knew after all
+    const cup = choose(game().cup, side), last = isDone(cup);
+    if (!store.update({ cup })) { catchUp(); return; }
     clearNote();
     dropPlayer();
-    const cup = choose(game().cup, side), last = isDone(cup);
-    store.update({ cup });
     let isNew = false;
     if (last && !who.gone) isNew = win(who.kind, who.id);
     sides.forEach(({ node }, i) => { node.classList.remove('lit'); node.classList.add(i === side ? 'won' : 'lost'); });
@@ -170,10 +203,9 @@ export function createView(section, context) {
     if (!last) hear('chime');
     if (!reduced.matches && !away()) navigator.vibrate?.(last ? [30, 40, 70] : 12);
     const next = () => {
-      const inside = stage.contains(document.activeElement);
       render({ enter: true, focus: last && !away() });
       if (last) finish(isNew);
-      else { if (inside && document.activeElement === document.body) sides[side].sleeve.focus({ preventScroll: true }); announce(`${who.title} stays. `); }
+      else announce(`${who.title} stays. `);
     };
     finishAnswer = next;
     busy = setTimeout(next, reduced.matches ? HOLD_CALM : last ? HOLD_FINAL : byWheel ? HOLD_WHEEL : HOLD);
@@ -186,8 +218,8 @@ export function createView(section, context) {
   }
   /** The address of a finished cup is its link, so that copying the address works too. */
   function share() {
-    const { kind, cup } = game();
-    if (isDone(cup) && !away()) history.replaceState(null, '', `#cup=${encodeCup(kind, cup)}`);
+    const { kind, cup, by } = game();
+    if (isDone(cup) && !away()) history.replaceState(null, '', `#cup=${encodeCup(kind, cup, by)}`);
   }
 
   async function cannotChoose() {
@@ -201,7 +233,11 @@ export function createView(section, context) {
       onSide: (at) => sides.forEach(({ node }, i) => node.classList.toggle('lit', i === at)),
       onPeg: () => hear('tick'),
     });
-    if (side === null) { sides.forEach(({ node }) => node.classList.remove('lit')); return; }
+    if (side === null) { // called off, by a tap on a sleeve, by Play, or by a new screen
+      sides.forEach(({ node }) => node.classList.remove('lit'));
+      if (!busy && now()) question();
+      return;
+    }
     if (away()) { disc.rest(); return; }
     pick(side, true);
   }
@@ -210,11 +246,10 @@ export function createView(section, context) {
     if (busy || !game().cup.picks.length) return;
     disc.cancel();
     peek = false;
-    store.update({ cup: undo(game().cup) });
+    if (!store.update({ cup: undo(game().cup) })) { catchUp(); return; }
     if (location.hash.length > 5) history.replaceState(null, '', '#cup');
     clearNote();
-    render({ focus: false });
-    if (!stage.contains(document.activeElement)) sides[0].sleeve.focus({ preventScroll: true });
+    render({ focus: stage.hidden });
     announce('Taken back. ');
   }
 
@@ -246,14 +281,14 @@ export function createView(section, context) {
     store.open({ kind, cup: createCup(deck.draw(kind, size)), friend: null });
     load();
     if (location.hash.length > 5) history.replaceState(null, '', '#cup');
-    render({ enter: true });
+    render({ enter: true, focus: stage.hidden });
     announce('New cup. ');
     whenPhotos();
   }
   function renderChips() {
     const { kind, cup } = game(), size = cup.entrants.length;
     const chip = (text, on, act) => {
-      const node = button('chip-btn', text, () => { if (!on) { const at = [...chips.querySelectorAll('button')].indexOf(node); act(); chips.querySelectorAll('button')[at].focus({ preventScroll: true }); } });
+      const node = button('chip-btn', text, () => { if (!on) act(); });
       node.setAttribute('aria-pressed', String(on));
       return node;
     };
@@ -263,29 +298,36 @@ export function createView(section, context) {
       node.setAttribute('aria-label', label);
       return node;
     };
+    const at = [...chips.querySelectorAll('button')].indexOf(document.activeElement);
     chips.replaceChildren(
       group('Cup size', el('span', '', 'Cup of'), ...SIZE_CHOICES.map((n) => chip(String(n), n === size, () => start(kind, n)))),
       group('Cup of what', ...['song', 'artist'].map((k) => chip(deck.label(k), k === kind, () => start(k, size)))),
     );
+    if (at >= 0) chips.querySelectorAll('button')[at].focus({ preventScroll: true });
   }
   function renderTree() {
-    const { cup } = game();
-    tree.replaceChildren(tree.firstElementChild, drawBracket(cup, entrants));
+    tree.querySelector('.cup-bracket')?.remove();
+    tree.append(drawBracket(game().cup, entrants));
   }
   tree.addEventListener('toggle', () => { if (tree.open) renderTree(); });
 
   // ---------- messages above the match ----------
   function clearNote() { note.replaceChildren(); }
   function tell(text, ...actions) { note.replaceChildren(el('p', '', text), ...actions); }
-  function offerBack(waiting) {
+  /** The way back to a cup that was begun, below whatever the note says already. */
+  function offerBack() {
+    const waiting = store.waiting();
+    if (!waiting || note.querySelector('.cup-back')) return;
     const { cup } = waiting;
-    tell(`Your last cup is still open, at match ${cup.picks.length + 1} of ${matchCount(cup)}.`, button('ghost', 'Go on with it', () => {
+    note.append(el('p', 'cup-back', `Your last cup is still open, at match ${cup.picks.length + 1} of ${matchCount(cup)}.`), button('ghost', 'Go on with it', () => {
       clearNote();
-      store.open(waiting);
+      peek = false;
+      store.open(store.find(waiting) ?? waiting);
       load();
-      render({ enter: true });
+      if (location.hash.length > 5) history.replaceState(null, '', '#cup');
+      render({ enter: true, focus: true });
+      share();
       announce();
-      sides[0].sleeve.focus({ preventScroll: true });
       whenPhotos();
     }));
   }
@@ -303,7 +345,7 @@ export function createView(section, context) {
   }
 
   // ---------- links ----------
-  /** A link in the address: the cup it names, or a sentence that says why not. */
+  /** A link in the address: open the cup it names. -> a sentence when there is something to say about it, or null. */
   function openLink(payload) {
     const link = decodeCup(payload);
     const refuse = (reason) => { history.replaceState(null, '', '#cup'); return reason; };
@@ -312,31 +354,34 @@ export function createView(section, context) {
       return refuse(`None of these ${deck.plural(link.kind)} are in the ${config.label} deck. The link may be for another genre.`);
     }
     const mine = store.find(link);
-    const own = mine && encodeCup(mine.kind, mine.cup) === payload;
+    // Equal choices do not make it mine: a friend can answer with the same ones. The mark does (link.js).
+    const own = !!mine && isDone(link.cup) && (link.by ?? null) === mine.by;
     const friend = !own && isDone(link.cup) ? link.cup : mine?.friend ?? null;
-    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), friend });
-    return null;
+    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, friend });
+    return own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : null;
   }
 
   return {
     resume(payload) {
-      const showing = game() && entrants.length ? keyOf(game()) + game().cup.picks.length + !!game().friend : '';
-      let problem = null;
-      if (payload) { peek = false; problem = openLink(payload); }
+      let message = null;
+      if (payload) {
+        if (peek) { peek = false; drawn = ''; }
+        message = openLink(payload);
+      } else store.refresh();
       if (!game()) store.open({ kind: 'song', cup: createCup(deck.draw('song', 16)), friend: null });
       const { cup, friend } = game();
-      const same = showing === keyOf(game()) + cup.picks.length + !!friend;
-      if (!same) {
+      if (drawn !== stateOf(game())) {
         load();
         clearNote();
-        if (problem) tell(problem);
+        if (message) tell(message);
         else if (friend && !isDone(cup)) {
           tell(cup.picks.length ? 'A friend’s cup. Go on, then see where you agree.' : 'A friend sent you this cup. Choose for yourself, then see where you agree.',
             button('ghost', 'Just show their result', () => { clearNote(); peek = true; render({ focus: true }); }));
         }
         render({ enter: !isDone(cup) });
+        if (payload) offerBack();
         announce();
-      } else if (problem) tell(problem);
+      } else if (message) tell(message);
       if (!payload || isDone(cup)) share();
       whenPhotos();
     },

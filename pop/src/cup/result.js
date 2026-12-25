@@ -31,7 +31,7 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
     node.replaceChildren();
   }
 
-  function render({ kind, cup, friend, entrants, peek }) {
+  function render({ kind, cup, by, friend, entrants, peek }) {
     clear();
     const end = resultOf(cup), champion = entrants[end.champion], size = cup.entrants.length, things = deck.plural(kind);
     const title = el('h2', '', el('small', '', peek ? 'Your friend’s champion' : `Your ${config.label} champion`), ' ', el('span', '', champion.title));
@@ -40,7 +40,7 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
     said.setAttribute('role', 'status');
     const actions = el('div', 'cup-actions'), video = el('div', 'cup-video');
     video.hidden = true;
-    shown = { title, said, kind, cup, entrants, champion, end };
+    shown = { title, said, kind, cup, by, entrants, champion, end };
 
     const hero = el('div', 'cup-hero',
       el('div', `cup-winner${champion.photo ? ' square' : ''}`, el('div', 'cup-cover', record(), el('div', 'cup-sleeve', picture(champion))), creditOf(champion)),
@@ -78,8 +78,8 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
 
   // ---------- link and picture ----------
   function sending(said, friend) {
-    const { kind, cup } = shown;
-    const url = linkTo(encodeCup(kind, cup), { page: location, published: document.querySelector('meta[property="og:url"]')?.content });
+    const { kind, cup, by } = shown;
+    const url = linkTo(encodeCup(kind, cup, by), { page: location, published: document.querySelector('meta[property="og:url"]')?.content });
     const field = Object.assign(el('input', 'cup-link'), { type: 'text', readOnly: true, value: url });
     field.setAttribute('aria-label', 'Link to this cup');
     field.addEventListener('focus', () => field.select());
@@ -164,5 +164,6 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
       if (layer && box) confetti(layer, box.left + box.width / 2, box.top + box.height * 0.45, getComputedStyle(node).getPropertyValue('--tint').trim(), 1.6);
     },
     stop() { player?.pause(); },
+    get hasPlayer() { return !!player; },
   };
 }

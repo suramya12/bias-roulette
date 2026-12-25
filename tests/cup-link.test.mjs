@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { codeOf, decodeCup, encodeCup, linkTo } from '../pop/src/cup/link.js';
+import { codeOf, decodeCup, encodeCup, isBy, linkTo, newBy } from '../pop/src/cup/link.js';
 import { SIZES, createCup } from '../pop/src/cup/rules.js';
 
 const codes = (n) => Array.from({ length: n }, (_, i) => codeOf(`song ${i}`));
@@ -15,7 +15,16 @@ test('a link gives back the same cup, for every size, with and without choices',
     const half = createCup(codes(size), picks(size).slice(0, 3));
     assert.equal(encodeCup(kind, half), encodeCup(kind, blank), 'an unfinished cup gives no choices away');
   }
-  assert.equal(encodeCup('song', createCup(codes(16), picks(16))).length, 88);
+  assert.equal(encodeCup('song', createCup(codes(16), picks(16)), newBy()).length, 92);
+});
+
+test('a finished cup says in its link who made it, and an unfinished one does not', () => {
+  const done = createCup(codes(32), picks(32)), blank = createCup(codes(32));
+  assert.deepEqual(decodeCup(encodeCup('song', done, 'a_9')), { ok: true, kind: 'song', cup: done, by: 'a_9' });
+  assert.equal(encodeCup('song', blank, 'a_9'), encodeCup('song', blank));
+  const marks = Array.from({ length: 200 }, newBy);
+  assert.ok(marks.every(isBy));
+  assert.ok(new Set(marks).size > 190, 'made at random');
 });
 
 test('no two songs and no two artists of a side have the same code', () => {
@@ -33,7 +42,7 @@ test('every damaged, foreign or oversized link is refused with a sentence, and n
   const good = encodeCup('song', createCup(codes(16), picks(16)));
   const [, , body, choices] = good.split('.');
   const bad = [
-    null, undefined, 5, {}, [], '', ' ', '1', '1.', '1.s', '1.s.', '1.s..', good.slice(0, -1), good.slice(0, 40), good + 'A', good + '.A',
+    null, undefined, 5, {}, [], '', ' ', '1', '1.', '1.s', '1.s.', '1.s..', good.slice(0, -1), good.slice(0, 40), good + 'A', good + '.A', good + '.AAAA', good + '.<b>', good + '.', good + '.AAA.AAA',
     `1.x.${body}.${choices}`, `2.s.${body}.${choices}`, `999.s.${body}`, `1.s.${body.slice(0, 5)}${body.slice(0, 5)}${body.slice(10)}`,
     `1.s.${body.slice(0, -1)}!`, `1.s.${body}.${'_'.repeat(3)}`, `1.s.${body}\n`, `<img src=x onerror=alert(1)>`, `1.s.${encodeURIComponent('<script>')}`,
     'A'.repeat(1e6), `1.s.${'A'.repeat(1e6)}`, '%', '__proto__', '1.s.constructor',
