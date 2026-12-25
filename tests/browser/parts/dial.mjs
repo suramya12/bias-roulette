@@ -31,22 +31,23 @@ export default [{
     await motion('no-preference');
     const names = await evaluate(`(async () => (await (await fetch('/pop/data/data.json')).json()).artists.map((a) => a.name))()`);
     for (const stop of [false, true]) {
-      await evaluate('localStorage.removeItem("encore.collection.v1"); dispatchEvent(new StorageEvent("storage", { key: "encore.collection.v1" }))');
+      const had = await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1")) ?? { a: [], s: [] }');
       await click('#hub');
       await until(`${label} === "Stop"`);
       if (stop) { await later(500, '0'); await brakes(page, () => click('#hub')); } // sooner it is the second half of a double click
       else assert.equal(await later(1500, label), 'Stop', 'it is still turning');
       await until(`${label} === "Skip"`);
       const shown = await evaluate('document.querySelector(".name").textContent');
-      const [won] = await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1")).a');
-      assert.equal(await evaluate(pointer), won, 'the name at the pointer is the one that was drawn');
+      const at = await evaluate(pointer), fresh = async (kind) => (await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1"))'))[kind].filter((id) => !had[kind].includes(id));
+      const [won = had.a.find((name) => name === at)] = await fresh('a'); // the same artist twice is possible, and no new card
+      assert.equal(at, won, 'the name at the pointer is the one that was drawn');
       assert.equal(shown.replace(/\s/g, ''), won.replace(/\s/g, ''), 'and the one written large');
       assert.ok(names.includes(won));
       const before = await evaluate('__yt.length');
       await until(`__yt.length === ${before + 1} && __yt.at(-1).plays === 1`);
       assert.equal(await evaluate(label), 'Spin again');
-      const [song] = await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1")).s');
-      assert.equal(await evaluate('__yt.at(-1).videoId'), song, 'the drawn song plays');
+      const plays = await evaluate('__yt.at(-1).videoId'), [song = had.s.find((id) => id === plays)] = await fresh('s');
+      assert.equal(plays, song, 'the drawn song plays');
     }
   },
 }, {

@@ -46,11 +46,10 @@ img { display: block; }
 .pairs { display: flex; flex-wrap: wrap; column-gap: 24px; }
 
 /* ---------- one of a few: a word, the chosen one underlined in the colour ---------- */
-.choice-btn { position: relative; min-width: 24px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--mid); }
-.choice-btn::before { content: ""; position: absolute; inset: 0 -10px; }
+.choice-btn { position: relative; min-width: 44px; margin: 0 -10px; padding: 0 10px; text-align: left; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--mid); }
 .choice-btn:hover { color: var(--ink); }
 .choice-btn[aria-pressed=true] { color: var(--ink); font-weight: 600; }
-.choice-btn[aria-pressed=true]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--accent); }
+.choice-btn[aria-pressed=true]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 3px; background: var(--accent); }
 .range { display: flex; gap: 20px; }
 
 /* ---------- header ---------- */
