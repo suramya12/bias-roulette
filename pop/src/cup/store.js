@@ -1,0 +1,117 @@
+// The cups of one side in localStorage, newest first: { v: 1, cups: [{ cup, picks, by, friend? }] }.
+//   cup     The entrants, as in a link without choices (link.js).
+//   picks   What was chosen so far: '0110…'. Shorter than the cup while it is being played.
+//   by      Who plays it: the mark in the links this browser makes of this cup (link.js).
+//   friend  The link that brought this cup here, with the friend's choices. For the comparison.
+// Finished cups stay in the list: a friend who sends the same cup back is compared at once.
+// Whatever is stored goes through the same reader as a link, so a damaged value is dropped, never used.
+import { decodeCup, encodeCup, isBy, newBy } from './link.js';
+import { createCup, isDone } from './rules.js';
+
+export const KEEP = 40;
+
+function read(entry) {
+  const blank = decodeCup(entry?.cup);
+  if (!blank.ok || blank.cup.picks.length) return null;
+  if (typeof entry.picks !== 'string' || !/^[01]*$/.test(entry.picks)) return null; // a pattern alone lets the number 1 through
+  if (entry.picks.length >= blank.cup.entrants.length) return null;
+  const theirs = decodeCup(entry.friend);
+  const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
+  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend };
+}
+
+/** Text -> [{ kind, cup, friend }], newest first. Anything unusable is left out. */
+export function readCups(text) {
+  let saved;
+  try { saved = JSON.parse(text); } catch { return []; }
+  if (saved?.v !== 1 || !Array.isArray(saved.cups)) return [];
+  const seen = new Set();
+  return saved.cups.slice(0, KEEP).map(read).filter((game) => game && !seen.has(keyOf(game)) && seen.add(keyOf(game)));
+}
+
+/** Which cup this is, whoever plays it: the same for you and your friend. */
+export const keyOf = ({ kind, cup }) => encodeCup(kind, createCup(cup.entrants));
+
+export function writeCups(cups) {
+  return JSON.stringify({ v: 1, cups: cups.slice(0, KEEP).map((game) => ({
+    cup: keyOf(game), picks: game.cup.picks.join(''), ...(game.by ? { by: game.by } : {}), ...(game.friend ? { friend: encodeCup(game.kind, game.friend) } : {}),
+  })) });
+}
+
+const same = (a) => (b) => keyOf(a) === keyOf(b);
+
+/** The same cup from two places: the longer game, and whatever only one of them knows. */
+function longer(here, there) {
+  if (!there) return here;
+  const [game, other] = there.cup.picks.length > here.cup.picks.length ? [there, here] : [here, there];
+  return { ...game, by: game.by ?? other.by, friend: here.friend ?? there.friend };
+}
+
+/**
+ * The cups in this tab. The first one is on screen here; other tabs may be at another one, or further in the
+ * same one. So storage is read again before every change, and a change is made to what is there now.
+ */
+export function createStore(key) {
+  let cups = [];
+  let unsaved = false; // storage is full or blocked: what is in memory is ahead of it
+  const stored = () => { try { return readCups(localStorage.getItem(key)); } catch { return []; } };
+  const refresh = () => {
+    const all = stored(), [mine] = cups;
+    if (unsaved) {
+      cups = [...cups.map((game) => longer(game, all.find(same(game)))), ...all.filter((game) => !cups.some(same(game)))];
+    } else cups = mine ? [all.find(same(mine)) ?? mine, ...all.filter((game) => !same(mine)(game))] : all;
+  };
+  /** Only the cup on screen is kept when nothing happened in it. */
+  const save = () => {
+    cups = cups.filter((game, i) => i === 0 || game.cup.picks.length || game.friend).slice(0, KEEP);
+    try { localStorage.setItem(key, writeCups(cups)); unsaved = false; } catch { unsaved = true; }
+  };
+  const picksOf = (game) => game?.cup.picks.join('');
+  refresh();
+  return {
+    key,
+    current: () => cups[0] ?? null,
+    /** The newest cup that was begun and not finished, other than the one on screen. */
+    waiting: () => cups.slice(1).find(({ cup }) => cup.picks.length && !isDone(cup)) ?? null,
+    find(wanted) { refresh(); return cups.find(same(wanted)) ?? null; },
+    /** Take over what other tabs did. -> true when the cup on screen moved on, or back, in one of them. */
+    refresh() { const was = picksOf(cups[0]); refresh(); return picksOf(cups[0]) !== was; },
+    /** Make this the current cup. The one it replaces stays, unless nothing happened in it. */
+    open(game) {
+      refresh();
+      cups = [{ ...game, by: game.by ?? newBy() }, ...cups.filter((old) => !same(game)(old))];
+      save();
+    },
+    /**
+     * The current cup moved on. -> false, and nothing is written, when another tab played it in the meantime:
+     * the change belongs to a match that is no longer the current one.
+     */
+    update(change) {
+      if (this.refresh()) return false;
+      cups[0] = { ...cups[0], ...change, by: cups[0].by ?? newBy() };
+      save();
+      return true;
+    },
+  };
+}
+
+/**
+ * How two such lists become one, in the shape that src/progress.js uses for a backup: { read, merge }.
+ * A cup that is in both keeps the longer game; nothing that is here is lost.
+ */
+export const cupsRule = {
+  read(text) {
+    const cups = readCups(text);
+    return cups.length ? JSON.parse(writeCups(cups)) : undefined;
+  },
+  merge(here, file) {
+    const mine = readCups(JSON.stringify(here ?? null)), theirs = readCups(JSON.stringify(file));
+    const other = new Map(theirs.map((game) => [keyOf(game), game]));
+    const joined = mine.map((game) => {
+      const twin = other.get(keyOf(game));
+      other.delete(keyOf(game));
+      return longer(game, twin);
+    });
+    return JSON.parse(writeCups([...joined, ...other.values()]));
+  },
+};

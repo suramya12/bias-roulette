@@ -285,7 +285,7 @@ try {
     assert.equal(await text('h1'), `${side.label} Roulette`, `${side.id}: Roulette heading`);
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".genre-menu a")].map(a => a.textContent + "|" + a.getAttribute("href") + "|" + a.hasAttribute("aria-current"))'),
       menu('roulette', side.id), `${side.id}: genre menu links all four sides`);
-    assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.textContent)'), ['Roulette', 'Top 100']);
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.textContent)'), ['Roulette', 'Top 100', 'Bias Cup']);
     assert.equal(await evaluate('document.querySelector("#openBinder").getAttribute("aria-label")'), 'Collection 0 cards');
     assert.equal(await evaluate('document.querySelector("#dailyDropBtn, #unseenBtn, #quickBtn, [data-deck]") === null && !/Today.s drop|Unseen pull|Just play one|Duplicate/.test(document.body.innerText)'), true, `${side.id}: no removed features`);
     // Roulette: Choose for me runs the whole round and ends with the MV playing. A few rounds on Anime, so single-song shows are met too.
@@ -382,13 +382,15 @@ try {
   await until('document.querySelector("#deck-all .spin") && !document.querySelector("#openBinder").disabled');
   await press('#tab-roulette', 'ArrowRight');
   await until('document.activeElement.id === "tab-top100" && !document.querySelector("#top100").hidden');
-  assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.tabIndex)'), [-1, 0]);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.tabIndex)'), [-1, 0, -1]);
   await press('#tab-top100', 'Home');
   assert.equal(await evaluate('document.activeElement.id'), 'tab-roulette');
   await press('#tab-roulette', 'ArrowLeft');
-  assert.equal(await evaluate('document.activeElement.id'), 'tab-top100');
-  await press('#tab-top100', 'Home');
+  assert.equal(await evaluate('document.activeElement.id'), 'tab-cup');
+  await press('#tab-cup', 'Home');
   await press('#tab-roulette', 'End');
+  assert.equal(await evaluate('document.activeElement.id'), 'tab-cup');
+  await press('#tab-cup', 'ArrowLeft');
   assert.equal(await evaluate('document.activeElement.id'), 'tab-top100');
   await evaluate('document.querySelector("#credits").open = true; __releasePortraits()');
   await until('document.querySelector("#creditList").children.length > 0');
