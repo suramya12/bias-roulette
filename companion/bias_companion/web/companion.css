@@ -10,7 +10,7 @@
 .co-main { border-color: var(--lime); color: var(--lime); min-height: 44px; padding-inline: 18px; }
 .co-btn[aria-pressed=true] { border-color: var(--tint, var(--lime)); color: var(--tint, var(--lime)); }
 .co-icon { width: 40px; padding: 0; }
-.co-link { border-color: transparent; background: none; color: var(--muted); }
+.co-link { border-color: transparent; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .co-format { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--menu-bg); color: var(--ink); font: 600 .9rem var(--body); }
 .co-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .co-about, .co-note { color: var(--muted); font-size: .9rem; }
@@ -120,4 +120,9 @@ html:has(.co-panel[open]) { overflow: hidden; } /* the page behind it stays wher
 @media (max-width: 620px) {
   .co-row { grid-template-columns: minmax(0, 1fr); }
   .co-actions { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
+}
+@media (max-width: 360px) { /* the five buttons of a waiting song in one line */
+  .co-actions { gap: 5px; }
+  .co-actions .co-btn:not(.co-icon) { padding-inline: 9px; }
+  .co-head h3 { flex: 1 0 100%; }
 }

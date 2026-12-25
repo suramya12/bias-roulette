@@ -43,9 +43,10 @@ async function freePort() {
 }
 
 const running = [];
-async function startCompanion(name) {
+/** `pace` is the length of one step of the stand-in's download, in seconds; a song has 40. */
+async function startCompanion(name, pace) {
   const port = await freePort();
-  const child = spawn(python, [path.join(here, 'serve_fake.py'), String(port), path.join(temp, name)], { windowsHide: true });
+  const child = spawn(python, [path.join(here, 'serve_fake.py'), String(port), path.join(temp, name)], { windowsHide: true, env: { ...process.env, FAKE_STEP: String(pace) } });
   running.push(child);
   child.stderr.pipe(process.stderr);
   const it = { child, home: `http://localhost:${port}`, said: '', order: (line) => child.stdin.write(`${line}\n`) };
@@ -485,7 +486,7 @@ async function longQueue(companion) {
 
 let chrome;
 try {
-  const [first, second] = await Promise.all([startCompanion('songs'), startCompanion('many')]);
+  const [first, second] = await Promise.all([startCompanion('songs', 0.08), startCompanion('many', 0.02)]);
   chrome = await startChrome();
   await Promise.all([controls(first), longQueue(second)]);
   assert.deepEqual(bad, []);
