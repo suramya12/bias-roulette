@@ -5,7 +5,7 @@ import { artistModel, button, el, makeCard, setCardImage, songModel } from './ca
 import { createPlayer } from './player.js';
 import { getMode, listModes, parseHash } from './modes.js';
 import { renderShell, showMode } from './shell.js';
-import { createStage } from './stage.js';
+import { createStage, measure } from './stage.js';
 import { buildSettings, createSettings } from './settings.js';
 import { collectible } from './deck.js';
 import { createSavedCards } from './saved-cards.js';
@@ -22,12 +22,15 @@ const portraits = Object.create(null);
 export async function start(options) {
   config = options;
   try { localStorage.setItem('bias-roulette.lastSide', config.side); } catch {}
+  await ownFont();
+  await pause(); // the shell and its first layout are a task of their own, apart from the scripts
+  const view = measure();
   renderShell(config);
   settings = createSettings(config);
   sound = new Sound(settings.sound);
   settings.on('sound', (on) => { sound.enabled = on; if (on) sound.unlock(); });
   buildSettings($('#settingsBody'), { config, settings, portraits });
-  stage = createStage({ canvas: $('#dial'), hub: $('#hub'), tuner: $('#tuner') }, { sound });
+  stage = createStage({ canvas: $('#dial'), hub: $('#hub'), tuner: $('#tuner') }, { sound, view });
   // The dial stands where the mode wants it, before there is anything to put on it.
   for (const { id, level = 'list', hub = '' } of listModes()) { const desk = stage.desk({ id }); desk.level(level); desk.hub(hub, null, { off: true }); }
   stage.show({ id: parseHash(location.hash).id });
@@ -62,12 +65,26 @@ async function boot() {
     $('main').append(notice);
     return;
   }
+  await pause();
   loading.remove();
-  init(data);
+  await init(data);
   tabs.forEach((tab) => { tab.disabled = false; });
 }
 
-function init(data) {
+/** Let the browser draw and answer: the start is several short tasks, not one long one. */
+const pause = () => new Promise((resolve) => { setTimeout(resolve); });
+
+/**
+ * Wait for the site's font, but not for long. Text laid out before it is there makes the browser open a system font
+ * for every weight on the page, all inside the first layout, and then lay the page out again.
+ */
+const FONT_WAIT = 300;
+const ownFont = () => Promise.race([
+  Promise.resolve(document.fonts?.load('1rem "Instrument Sans"')).catch(() => {}),
+  new Promise((resolve) => { setTimeout(resolve, FONT_WAIT); }),
+]);
+
+async function init(data) {
   const songsById = new Map(data.songs.map((s) => [s.id, s]));
   const songsOf = (a) => G.wheelSongs(a, songsById, 99);
   // What can be won here (deck.js): the artists on the dial and every song a mode can award.
@@ -107,6 +124,7 @@ function init(data) {
   const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], songsOf(a)));
   const songCard = (s, o = {}) => makeCard((config.songModel ?? songModel)(s, o));
 
+  await pause();
   // ---------- modes ----------
   reportPassport();
   const context = Object.freeze({
@@ -155,6 +173,7 @@ function init(data) {
   });
 
   // ---------- start ----------
+  await pause(); // nothing below may be cut in two: a listener that is there needs a mode that is there
   addEventListener('hashchange', () => setMode(parseHash(location.hash)));
   addEventListener('pagehide', () => getMode(current).stop());
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });

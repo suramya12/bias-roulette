@@ -80,6 +80,8 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
     assert.equal(desk.spins, spins + 1);
     for (let i = 0; i < 3; i++) {
       p.callbacks.onFail(p.plays.at(-1).token);
+      assert.match(get('#topAnnounce').textContent, /^No\. \d, Song \d by Artist/);
+      assert.doesNotMatch(get('#topAnnounce').textContent, /playing/i, 'a video that failed is not said to play');
       if (i < 2) { assert.equal(await fire(), 4000); await look(); }
     }
     assert.equal(typeof p.resume, 'function', 'three in a row that do not play: it stops');

@@ -70,8 +70,18 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   };
 }
 
-/** nodes: { canvas, hub, tuner }. sound: the shared Sound. */
-export function createStage({ canvas, hub, tuner }, { sound }) {
+/**
+ * What the layout starts from: the window, what the device or the line about the connection keeps for itself, and the
+ * colours. Asking for these makes the browser lay out a page that has changed, which takes a phone 50 ms or more. So it
+ * is asked once before there is a page (app.js), and then only when one of them changes.
+ */
+export function measure() {
+  const css = getComputedStyle(document.documentElement), length = (name) => parseFloat(css.getPropertyValue(name)) || 0;
+  return { W: innerWidth, H: innerHeight, top: length('--safe-top'), left: length('--safe-left'), colors: readColors() };
+}
+
+/** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
+export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
   let current = null, area = null, text = [0, 0], pressed = -Infinity;
   const quiet = () => reduced.matches || document.hidden;
@@ -117,8 +127,7 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
   }
 
   function place(ms = 0) {
-    const W = innerWidth, H = innerHeight, { level } = current.state, css = getComputedStyle(root);
-    const { geo, area: box } = layout(level, W, H, { top: parseFloat(css.getPropertyValue('--safe-top')) || 0, left: parseFloat(css.getPropertyValue('--safe-left')) || 0 });
+    const { W, H } = view, { level } = current.state, { geo, area: box } = layout(level, W, H, view);
     area = box; text = geo.text;
     for (const name of ['side', 'short', 'tight']) root.classList.toggle(name, box[name]);
     root.classList.toggle('up', !box.side);
@@ -223,9 +232,9 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
     return desk;
   }
 
-  addEventListener('resize', () => { if (current) place(); });
+  addEventListener('resize', () => { view = measure(); if (current) place(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) dial.land(); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { dial.colors = null; dial.wake(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { view = measure(); dial.colors = view.colors; dial.wake(); });
   // The canvas does not wait for a font: draw the names again when it is there.
   document.fonts?.load(`500 20px "Instrument Sans"`).then(() => { dial.names = null; dial.wake(); if (current) current.on.place?.(area); });
 
@@ -243,7 +252,7 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
       if (next === current) return;
       if (current) { dial.land(); current.state.at = dial.turning.index; }
       current = next;
-      dial.colors ??= readColors();
+      dial.colors ??= view.colors;
       if (next.state.band) dial.engrave(next.state.band, next.state.at); else dial.band = null;
       showHub();
       place(first ? 0 : 420);

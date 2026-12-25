@@ -13,9 +13,10 @@ const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } ca
 /** Each ring shows the same width of the page, so all four names stand on one line. */
 function place() {
   const W = innerWidth, H = innerHeight, side = W > H * 1.05, short = side && H < 520;
+  const top = parseFloat(getComputedStyle(root).getPropertyValue('--safe-top')) || 0;
   root.classList.toggle('side', side); root.classList.toggle('up', !side);
   root.classList.toggle('short', short); root.classList.toggle('tight', !side && H < 720);
-  const first = side ? W * (short ? 0.38 : 0.4) : Math.max(208, H * 0.27), gap = ((side ? W : H) - first) / 4;
+  const first = side ? W * (short ? 0.38 : 0.4) : Math.max(208, H * 0.27) + top, gap = ((side ? W : H) - first) / 4;
   const centre = first + gap * 3 + (side ? Math.max(H * 0.72, 380) : Math.max(W * 0.85, 330)), tick = 14;
   root.style.setProperty('--home-w', `${first - (short ? 40 : 104)}px`);
   root.style.setProperty('--band-size', `${Math.min(40, side ? (gap - (short ? 46 : 60)) / 5.3 : gap * 0.3)}px`);

@@ -190,7 +190,7 @@ export class Dial {
   draw(now = performance.now()) {
     const { ctx, geo, band, w, h, dpr } = this;
     if (!w || !geo) return;
-    const colors = this.colors ??= readColors(), { cx, cy, R, hub, up, pitch } = geo;
+    const { colors } = this, { cx, cy, R, hub, up, pitch } = geo;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     if (up ? cy - R > h : cx - R > w) return; // out of sight

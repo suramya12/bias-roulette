@@ -1,0 +1,205 @@
+import assert from 'node:assert/strict';
+import { access, readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import test from 'node:test';
+import { DECKS, collectible } from '../../pop/src/deck.js';
+import { copySource, root, temporary } from './copy-source.mjs';
+import { kind, mapRefs, target } from './refs.mjs';
+import { buildFiles, buildSite } from './site.mjs';
+import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
+
+const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+const site = await buildFiles({ root });
+const text = (file, from = site) => from.files.get(file).toString();
+const hashed = (file, from = site) => [...from.files.keys()].find((name) => name.replace(/\.[0-9a-f]{10}(\.\w+)$/, '$1') === file && name !== file);
+const pages = ['index.html', ...Object.keys(DECKS).map((side) => `${side}/index.html`)];
+
+const quoted = (name) => `'${name}'`; // file names in made-up code, so that no search takes them for real ones
+async function changed(t, changes) {
+  const { folder, remove } = await temporary();
+  t.after(remove);
+  return copySource(folder, changes);
+}
+
+test('the published data gives the same wheel, Collection and Top 100, without the songs nobody can win', async () => {
+  for (const [side, { pool }] of Object.entries(DECKS)) {
+    const full = await json(`${side}/data/data.json`), slim = JSON.parse(text(`${side}/data/data.json`));
+    assert.deepEqual(collectible(slim, pool), collectible(full, pool), side);
+    assert.equal(slim.songs.length, collectible(full, pool).songs.length, side);
+    assert.equal(slim.updated, full.updated);
+    const photos = await json(`${side}/data/portraits.json`), kept = JSON.parse(text(`${side}/data/portraits.json`));
+    for (const { name } of slim.artists) assert.deepEqual(kept[name], photos[name], name);
+    assert.ok(Object.keys(kept).every((name) => slim.artists.some((artist) => artist.name === name)), side);
+  }
+});
+
+test('slim data keeps the order and drops only what cannot be won', () => {
+  const data = { updated: 'x', artists: [{ name: 'A', songs: ['1'] }, { name: 'B', songs: ['2'] }], songs: [{ id: '2' }, { id: '1' }] };
+  const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[1]] });
+  assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1'] }], songs: [{ id: '1' }] });
+  assert.deepEqual(slimPortraits({ B: 1, A: 2 }, slim), { A: 2 });
+});
+
+test('comments are found, and look-alikes in strings, templates and expressions are not', () => {
+  const found = (code) => comments(code).map(([start, end]) => code.slice(start, end));
+  assert.deepEqual(found('a(); // one\n/* two */ b();'), ['// one', '/* two */']);
+  assert.deepEqual(found(`const a = 'http://x', b = "/* no */", c = \`// no \${1 /* yes */ + \`// no\`} // no\`;`), ['/* yes */']);
+  assert.deepEqual(found('x = /[/*]\\/\\/ "/.test(y); // yes'), ['// yes']);
+  assert.deepEqual(found('return /\'/.test(z); // yes'), ['// yes']);
+  assert.deepEqual(found('const r = (a + b) / 2; // yes\nconst q = c / d; // too'), ['// yes', '// too']);
+  assert.deepEqual(found('`${{ a: 1 }.a}//no`; // yes'), ['// yes']);
+});
+
+test('only comments with their own lines are taken out', () => {
+  assert.equal(dropComments('// a\nx(); // b\n  /* c\n  d */\ny();\n/* e */ z();\n'), 'x(); // b\ny();\n/* e */ z();\n');
+  assert.equal(dropComments('const t = `\n// text\n`;\n'), 'const t = `\n// text\n`;\n');
+  assert.equal(dropComments('/* a */\np { } /* b */\n', true), 'p { } /* b */\n');
+});
+
+test('every line taken out of a published script or style was a comment', async () => {
+  let taken = 0;
+  for (const file of site.files.keys()) {
+    if (!/^(?:src|pop|landing)[^]*(?<!\.[0-9a-f]{10})\.(?:js|css)$/.test(file)) continue;
+    const source = await readFile(path.join(root, file), 'utf8');
+    const left = dropComments(source, kind(file) === 'css').split('\n');
+    let at = 0, block = false;
+    for (const line of source.split('\n')) {
+      const start = line.trim();
+      if (!block && line === left[at]) { at++; continue; }
+      assert.ok(block || /^(?:\/\/|\/\*)/.test(start), `${file}: ${line}`);
+      if (block || start.startsWith('/*')) block = !start.endsWith('*/');
+      taken++;
+    }
+    assert.equal(at, left.length, file);
+  }
+  assert.ok(taken > 100);
+});
+
+test('same input, same bytes, also from a checkout with Windows line ends', async (t) => {
+  const again = await buildFiles({ root });
+  const folder = await changed(t, {});
+  for (const file of ['index.html', 'landing.js', 'landing.css', 'pop/src/app.js', 'pop/styles.css', 'favicon.svg', 'manifest.webmanifest', 'data/sets.json']) {
+    const at = path.join(folder, file);
+    await writeFile(at, (await readFile(at, 'utf8')).replace(/\r?\n/g, '\r\n'));
+  }
+  const windows = await buildFiles({ root: folder });
+  for (const other of [again, windows]) {
+    assert.deepEqual([...other.files.keys()], [...site.files.keys()]);
+    for (const [file, body] of site.files) assert.ok(Buffer.from(body).equals(Buffer.from(other.files.get(file))), file);
+  }
+});
+
+test('a changed file gets a new name, and so does everything that leads to it; the rest keeps its name', async (t) => {
+  const next = await buildFiles({ root: await changed(t, { 'src/strikes.js': (code) => `${code}\nexport const added = 1;\n` }) });
+  for (const file of ['src/strikes.js', 'pop/src/app.js', 'kpop/entry.js']) assert.notEqual(hashed(file, next), hashed(file), file);
+  for (const file of ['src/fonts/InstrumentSans.woff2', 'pop/styles.css', 'src/sound.js', 'pop/src/game.js']) {
+    assert.ok(hashed(file), file);
+    assert.equal(hashed(file, next), hashed(file), file);
+  }
+  assert.notEqual(next.build, site.build);
+  assert.ok(text('kpop/index.html', next).includes(path.basename(hashed('kpop/entry.js', next))));
+});
+
+test('every address in a published page, script and style leads to a published file', () => {
+  for (const [file, body] of site.files) {
+    if (typeof body !== 'string') continue;
+    mapRefs(file, body, (to, name) => {
+      const at = /(?:^|\/)(?:#.*)?$/.test(name) ? path.posix.join(to, 'index.html') : to;
+      assert.ok(site.files.has(at), `${file} -> ${name}`);
+    });
+  }
+  for (const address of Object.keys(site.copies)) assert.ok(site.files.has(/(?:^|\/)$/.test(address) ? `${address}index.html` : address), address);
+});
+
+test('a page asks early for its data and its scripts, once each', () => {
+  for (const page of pages) {
+    const early = [...text(page).matchAll(/<link rel="(preload|modulepreload)" href="([^"]+)"/g)].map((m) => target(page, m[2]));
+    assert.equal(new Set(early).size, early.length, page);
+    assert.ok(early.every((file) => site.files.has(file)), page);
+    if (page !== 'index.html') for (const name of ['data', 'portraits']) assert.ok(early.includes(page.replace('index.html', `data/${name}.json`)), page);
+  }
+});
+
+test('a new folder is published, named by content and kept for offline use without a change to the build', async (t) => {
+  const next = await buildFiles({ root: await changed(t, {
+    'pop/src/later/view.js': `const link = new URL(${quoted('./later.css')}, import.meta.url);\nexport const load = () => import(${quoted('./rules.js')});\nexport default link;\n`,
+    'pop/src/later/rules.js': 'export const rules = 1;\n',
+    'pop/src/later/later.css': '.later { color: red }\n',
+    'pop/src/later/named.css': '.named { color: red }\n',
+    'pop/src/modes.js': (code) => `import later from ${quoted('./later/view.js')};\n${code}\nexport const styles = [later, '../pop/src/later/named.css'];\n`,
+  }) });
+  for (const name of ['view.js', 'rules.js', 'later.css']) assert.ok(hashed(`pop/src/later/${name}`, next) in next.copies, name);
+  assert.ok('pop/src/later/named.css' in next.copies, 'a style named only by its address from the page');
+  for (const side of Object.keys(DECKS)) assert.ok(next.offline[`${side}/`].files.includes(hashed('pop/src/later/rules.js', next)), side);
+  assert.match(text('pop/index.html', next), /modulepreload" href="src\/later\/view\./);
+  assert.doesNotMatch(text('pop/index.html', next), /later\/rules/, 'what is loaded on demand is not asked for early');
+});
+
+test('the build stops at an import it cannot follow', async (t) => {
+  await assert.rejects(buildFiles({ root: await changed(t, { 'src/strikes.js': (code) => `import ${quoted('./gone.js')};\n${code}` }) }), /src\/strikes\.js imports \.\/gone\.js/);
+  await assert.rejects(buildFiles({ root: await changed(t, { 'src/strikes.js': (code) => `${code}\nexport const load = (name) => import(name);\n` }) }), /src\/strikes\.js: import\(\)/);
+});
+
+test('the public site has no word about programs that belong to this repository only', () => {
+  for (const [file, body] of site.files) {
+    if (typeof body === 'string') assert.doesNotMatch(body, /companion|yt-dlp/i, file);
+  }
+});
+
+test('the manifest and its icons', async () => {
+  const manifest = JSON.parse(text('manifest.webmanifest'));
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  for (const icon of manifest.icons) {
+    const png = site.files.get(icon.src);
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes, icon.src);
+  }
+  assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
+  for (const { url } of manifest.shortcuts) assert.ok(site.files.has(`${url}index.html`), url);
+  for (const page of pages) {
+    assert.match(text(page), /<link rel="manifest" href="(?:\.\.\/)?manifest\.webmanifest">/, page);
+    assert.match(text(page), /Content-Security-Policy" content="[^"]*manifest-src 'self'; worker-src 'self'/, page);
+  }
+});
+
+test('the offline copy of a page holds all it needs and nothing of the other sides', () => {
+  assert.deepEqual(Object.keys(site.offline).sort(), ['', 'anime/', 'bollywood/', 'kpop/', 'pop/']);
+  for (const [address, { name, files, seen }] of Object.entries(site.offline)) {
+    assert.ok(name, address);
+    for (const file of [address, ...files, ...seen]) assert.ok(file in site.copies, `${address}: ${file}`);
+    if (!address) continue;
+    const others = Object.keys(DECKS).map((side) => `${side}/`).filter((side) => side !== address);
+    for (const file of files) assert.ok(!others.some((side) => file.startsWith(side)) || /^pop\/(?:src\/|styles\.)/.test(file), `${address}: ${file}`);
+    for (const need of [`${address}data/data.json`, `${address}data/portraits.json`, hashed('pop/styles.css'), hashed('src/look.css'), hashed('src/fonts/InstrumentSans.woff2'), hashed('pop/src/dial.js'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
+      assert.ok(files.includes(need), `${address}: ${need}`);
+    }
+    assert.deepEqual(seen, [], address);
+  }
+});
+
+test('a picture that only a style names is kept once seen, not copied ahead', async (t) => {
+  const next = await buildFiles({ root: await changed(t, { 'pop/styles.css': (code) => `${code}\n.later { background: url(../icons/icon-192.png) }\n` }) });
+  const picture = hashed('icons/icon-192.png', next);
+  assert.ok(picture in next.copies);
+  for (const side of Object.keys(DECKS)) {
+    const { files, seen } = next.offline[`${side}/`];
+    assert.deepEqual(seen, [picture], side);
+    assert.ok(!files.includes(picture), side);
+  }
+});
+
+test('a folder with other files is left alone; an earlier build is replaced as a whole', async (t) => {
+  const { folder, remove } = await temporary();
+  t.after(remove);
+  const output = path.join(folder, 'site');
+  await buildSite({ root, output });
+  await writeFile(path.join(output, 'src/left-over.js'), '');
+  await buildSite({ root, output, worker: false });
+  await assert.rejects(access(path.join(output, 'src/left-over.js')));
+  assert.match(await readFile(path.join(output, 'sw.js'), 'utf8'), /unregister\(\)/);
+  assert.doesNotMatch(await readFile(path.join(output, 'pop/index.html'), 'utf8'), /pwa\/client/);
+
+  await writeFile(path.join(folder, 'notes.txt'), 'mine');
+  await assert.rejects(buildSite({ root, output: folder }), /other files/);
+  assert.deepEqual((await readdir(folder)).sort(), ['notes.txt', 'site']);
+});
