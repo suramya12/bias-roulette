@@ -146,6 +146,41 @@ const checks = {
     }
   },
 
+  async 'the first layout of a side opens no system font, and a font that never comes does not keep the page away'({ site, visitor }) {
+    // On a phone each system font took 50 ms or more of the first layout: one per weight, one for a sign the site's font lacks.
+    const page = await visitor.tab({ before: `(() => {
+      const later = window.setTimeout;
+      window.setTimeout = (fn, ms, ...rest) => later(fn, ms >= 100 ? ms * 100 : ms, ...rest); // a slow machine is no slow font
+      new MutationObserver((_, watch) => {
+        if (!document.querySelector('.top')) return;
+        watch.disconnect();
+        window.fontThere = document.fonts.check('1rem Outfit');
+      }).observe(document, { childList: true, subtree: true });
+    })()` });
+    await alone(page);
+    await page.cdp('DOM.enable');
+    await page.cdp('CSS.enable');
+    for (const at of [...SIDES.map((side) => `${side}/#roulette`), TOP]) {
+      await page.go(site.url + at);
+      await page.until('!!document.querySelector("#openBinder") && !document.querySelector("#openBinder").disabled');
+      assert.equal(await page.eval('window.fontThere'), true, `${at}: the font is there before the text`);
+      const { root: doc } = await page.cdp('DOM.getDocument');
+      const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
+      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '.top *, .mode:not([hidden]) *, .title *, .credits *' });
+      const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }) => fonts);
+      assert.ok(used.length > 10, `${at}: text was looked at`);
+      assert.deepEqual([...new Set(used.filter((font) => !font.isCustomFont).map((font) => font.familyName))], [], at);
+    }
+    const slow = await visitor.tab();
+    await alone(slow);
+    site.reply = (rel) => /outfit.*woff2/.test(rel);
+    await slow.cdp('Network.setCacheDisabled', { cacheDisabled: true });
+    await slow.cdp('Network.setBypassServiceWorker', { bypass: true });
+    slow.go(`${site.url}pop/`).catch(() => {}); // the page never counts as loaded
+    await slow.until('location.pathname.endsWith("/pop/") && document.querySelector("#openBinder")?.disabled === false');
+    assert.equal(await slow.eval('document.fonts.check("1rem Outfit")'), false, 'the font is not there');
+  },
+
   async 'without a connection every side opens, spins, pulls and shows the Collection'({ site, visitor, stop, start }) {
     const page = await visitor.tab();
     await alone(page);

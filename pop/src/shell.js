@@ -15,7 +15,7 @@ const markup = (config) => `
   <header class="top">
     <a class="brand home-link" href="../" aria-label="Bias Roulette home"><img width="32" height="32" src="../favicon.svg" alt=""><span class="long">Bias Roulette</span></a>
     <details class="genre" id="genre">
-      <summary id="genreSummary"><span id="genreFirst"></span><span class="long" id="genreRest"></span> <span aria-hidden="true">▾</span></summary>
+      <summary id="genreSummary"><span id="genreFirst"></span><span class="long" id="genreRest"></span> <svg class="caret" width="9" height="7" viewBox="0 0 9 7" aria-hidden="true"><path d="M0 0h9L4.5 7Z" fill="currentColor"/></svg></summary>
       <div class="genre-menu">${SIDES.map((side) => (side.id === config.side
         ? `<a aria-current="page" href="#" data-side="${side.id}"></a>`
         : `<a data-mode-link="${side.id}" href="../${side.id}/" data-side="${side.id}"></a>`)).join('')}</div>

@@ -19,6 +19,8 @@ let config;
 export async function start(options) {
   config = options;
   try { localStorage.setItem('bias-roulette.lastSide', config.side); } catch {}
+  await ownFont();
+  await pause(); // the shell and its first layout are a task of their own, apart from the scripts
   renderShell(config);
   setupGenreMenu();
   await boot();
@@ -72,6 +74,16 @@ async function boot() {
 
 /** Let the browser draw and answer: the start is several short tasks, not one long one. */
 const pause = () => new Promise((resolve) => { setTimeout(resolve); });
+
+/**
+ * Wait for the site's font, but not for long. Text laid out before it is there makes the browser open a system font
+ * for every weight on the page, all inside the first layout, and then lay the page out again.
+ */
+const FONT_WAIT = 300;
+const ownFont = () => Promise.race([
+  Promise.resolve(document.fonts?.load('1rem Outfit')).catch(() => {}),
+  new Promise((resolve) => { setTimeout(resolve, FONT_WAIT); }),
+]);
 
 async function init(data) {
   const portraits = Object.create(null);
