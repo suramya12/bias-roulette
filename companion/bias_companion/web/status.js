@@ -99,7 +99,7 @@ export function createStatus(onOpen) {
     mount(place) {
       header = place;
       header.classList.add('co-top');
-      const before = header.querySelector('#openBinder, #help');
+      const before = header.querySelector('#settingsOpen, #help');
       if (before) before.before(node); else header.append(node);
       // The game's buttons change width too: the card count grows, the font arrives, the window turns.
       let asked = 0;

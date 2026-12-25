@@ -79,7 +79,7 @@ document.addEventListener('bias:songs', (event) => {
   event.target.append(cup.node);
 });
 
-// ---------- the Collection of this side, in its dialog ----------
+// ---------- the Collection of this side ----------
 const side = document.body.dataset.side;
 const collection = createBulk(() => collected(side), (n) => (n === 1 ? 'your song' : `your ${songs(n)}`), queueLink());
 
@@ -112,8 +112,8 @@ function mount() {
   document.body.append(status.spoken);
   status.mount(document.querySelector('.top, body > header'));
   panel.mount();
-  document.querySelector('#binderBody')?.prepend(collection.node); // inside the part that scrolls
-  document.querySelector('#openBinder')?.addEventListener('click', () => { collection.reset(); collection.render(state); });
+  document.querySelector('.col-tools')?.after(collection.node); // goes with the list when one card is open
+  document.querySelector('#tab-collection')?.addEventListener('click', () => { collection.reset(); collection.render(state); });
   listen();
   // A browser allows six open connections to one address, so pages nobody looks at give theirs back.
   document.addEventListener('visibilitychange', () => { if (document.hidden) events.close(); else listen(); });

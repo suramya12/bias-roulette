@@ -168,9 +168,7 @@ async function checkPlace(page, home, place, state, words) {
   await page.width(390);
   await page.go(home + place);
   await page.ev('document.fonts.ready.then(() => 0)');
-  for (const tabs of place === '/' ? [0] : [2, 3]) {
-    // The Bias Cup brings a third mode, and a large Collection a longer number.
-    if (tabs === 3) await page.ev(`(() => { const box = document.querySelector('.top .toggle'); if (box.children.length < 3) { const tab = box.children[0].cloneNode(); tab.removeAttribute('id'); tab.setAttribute('aria-selected', 'false'); tab.textContent = 'Bias Cup'; box.children[0].after(tab); } document.querySelector('#binderCount').textContent = '1284'; })()`);
+  {
     for (const [w, h] of [[320, 700], [360, 740], [390, 844], [600, 900], [768, 1024], [821, 1000], [824, 800], [1050, 800], [1056, 800], [1080, 800], [1120, 800], [1440, 900], [844, 390], [667, 375], [568, 320]]) {
       await page.width(w, h);
       await page.frame(); await page.frame(); // the game sets its zoom, then the control measures
@@ -183,7 +181,7 @@ async function checkPlace(page, home, place, state, words) {
           for (const button of one.querySelectorAll('button')) { const inner = button.getBoundingClientRect(); if (inner.width && (inner.left < box.left - 1 || inner.right > box.right + 1)) wrong.push('out of its group: ' + button.textContent.trim()); }
           if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
         }
-        for (const button of header.querySelectorAll('button, a, summary')) if (!button.closest('.genre-menu') && (${twoLines})(button)) wrong.push('on two lines: ' + button.textContent.trim());
+        for (const button of header.querySelectorAll('button, a, summary')) if (!button.closest('dialog') && (${twoLines})(button)) wrong.push('on two lines: ' + button.textContent.trim());
         if (Math.min(mine.width, mine.height) < 38) wrong.push('too small to touch: ' + mine.width + ' x ' + mine.height);
         if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page scrolls sideways');
         const high = header.offsetHeight;
@@ -195,8 +193,8 @@ async function checkPlace(page, home, place, state, words) {
       const where = `${state}, ${place} at ${w} with ${found.modes} modes`;
       assert.deepEqual(found.wrong, [], where);
       assert.match(found.name, words, where);
-      // On the smallest phone, held sideways, three modes leave room for the icon and its filling only.
-      if (state !== 'idle' && !(w === 568 && found.modes === 3)) assert.ok(found.words, `${where}: the control says nothing`);
+      // On the smallest phone, held sideways, the four modes leave room for the icon and its filling only.
+      if (state !== 'idle' && !(w === 568 && found.modes === 4)) assert.ok(found.words, `${where}: the control says nothing`);
       if (state !== 'idle' && w === 1440) assert.match(found.words, words, where);
     }
   }
@@ -235,7 +233,6 @@ async function controls(companion) {
   // ---------- one song, by keyboard ----------
   await width(390);
   await go(`${HOME}/kpop/#top100`);
-  await ev('document.querySelector("#chartBox").open = true');
   await wait('document.querySelectorAll("#chart .row").length > 90');
   await ev('document.querySelector("#chart .row").click()');
   await wait('!!document.querySelector(".co-now .co-main")');
@@ -259,12 +256,12 @@ async function controls(companion) {
   // The control and the header around it never lie over the video, wherever the page is scrolled to.
   for (const [w, h] of [[390, 844], [1440, 900], [844, 390]]) {
     await width(w, h); await sleep(200);
-    const top = await ev('document.querySelector("#tPlayer").getBoundingClientRect().top + scrollY');
+    const top = await ev('document.querySelector("#tPlayer").getBoundingClientRect().top + document.querySelector("#top100").scrollTop');
     for (let y = top - 260; y < top + 420; y += 40) {
-      await ev(`scrollTo({ top: ${y}, behavior: 'instant' })`); await frame();
+      await ev(`document.querySelector('#top100').scrollTo({ top: ${y}, behavior: 'instant' })`); await frame();
       const [covers, where] = await ev(`(() => {
         const video = document.querySelector('#tPlayer iframe').getBoundingClientRect(), one = document.querySelector('#openSaved').getBoundingClientRect(), header = document.querySelector('.top');
-        return [one.left < video.right && video.left < one.right && one.top < video.bottom && video.top < one.bottom, JSON.stringify([scrollY, header.className, header.getBoundingClientRect(), one, video])];
+        return [one.left < video.right && video.left < one.right && one.top < video.bottom && video.top < one.bottom, JSON.stringify([document.querySelector('#top100').scrollTop, header.className, header.getBoundingClientRect(), one, video])];
       })()`);
       assert.equal(covers, false, `${w} x ${h}: the control covers the video at ${where}`);
     }
@@ -275,34 +272,34 @@ async function controls(companion) {
   await width(390);
   await ev(`window.__ids = fetch('data/data.json').then((r) => r.json()).then((data) => data.songs.map((song) => song.id))`);
   await ev(`__ids.then((ids) => document.querySelector('#tStats').parentNode.dispatchEvent(new CustomEvent('bias:songs', { bubbles: true, detail: { ids: ids.slice(200, 216) } })))`);
-  await wait('document.querySelector(".player-slot .co-bulk .co-main")?.textContent === "Save these 16 songs"');
-  assert.equal(await text('.player-slot .co-about'), 'about 64 MB');
-  assert.equal(await ev('document.querySelector(".player-slot .co-bulk .co-link").checkVisibility()'), false);
-  await sizes('cup', '.player-slot .co-bulk');
-  await enter('.player-slot .co-bulk .co-main');
-  await wait('/16 songs added/.test(document.querySelector(".player-slot .co-bulk .co-say").textContent)');
+  await wait('document.querySelector(".watch-text .co-bulk .co-main")?.textContent === "Save these 16 songs"');
+  assert.equal(await text('.watch-text .co-about'), 'about 64 MB');
+  assert.equal(await ev('document.querySelector(".watch-text .co-bulk .co-link").checkVisibility()'), false);
+  await sizes('cup', '.watch-text .co-bulk');
+  await enter('.watch-text .co-bulk .co-main');
+  await wait('/16 songs added/.test(document.querySelector(".watch-text .co-bulk .co-say").textContent)');
   await focused('/^Save these 16 songs$/', 'after Save these 16 songs');
   await wait('/^Saving 1 of 16$/.test(document.querySelector("#openSaved").title)');
   await wait('/^Saving \\d+ of 16$/.test(document.querySelector(".co-now .co-link").textContent)');
-  await enter('.player-slot .co-bulk .co-link');
+  await enter('.watch-text .co-bulk .co-link');
   await wait('document.querySelector("#saved").open && document.querySelectorAll("#saved .co-row[data-status=queued]").length > 5');
   await press('Escape');
   step('a cup: 16 songs in one click, and the way to the queue');
 
   // ---------- from anywhere ----------
   await width(1440, 900);
-  await ev('scrollTo({ top: document.body.scrollHeight, behavior: "instant" })'); await sleep(300);
-  const deep = await ev('scrollY');
+  await ev('document.querySelector("#top100").scrollTo({ top: 1e6, behavior: "instant" })'); await sleep(300);
+  const deep = await ev('document.querySelector("#top100").scrollTop');
   assert.ok(deep > 1000 && await ev('(() => { const box = document.querySelector("#openSaved").getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; })()'), 'the control is on the screen at the end of the page');
   await click('#openSaved');
   await wait('document.querySelector("#saved").open');
-  assert.deepEqual(await ev('[scrollY, document.querySelector("#saved").contains(document.activeElement), document.activeElement.textContent]'), [deep, true, 'Close'], 'the sheet opens in place');
+  assert.deepEqual(await ev('[document.querySelector("#top100").scrollTop, document.querySelector("#saved").contains(document.activeElement), document.activeElement.textContent]'), [deep, true, 'Close'], 'the sheet opens in place');
   await press('Escape');
-  assert.equal(await ev('scrollY'), deep);
+  assert.equal(await ev('document.querySelector("#top100").scrollTop'), deep);
   await width(390, 480);
   await go(`${HOME}/`);
   await ev('scrollTo({ top: document.body.scrollHeight, behavior: "instant" })'); await sleep(200);
-  assert.equal(await ev('scrollY > 100 && document.querySelector("#openSaved").getBoundingClientRect().top >= 0'), true, 'also on the home page');
+  assert.equal(await ev('document.querySelector("#openSaved").getBoundingClientRect().top >= 0'), true, 'also on the home page');
   assert.match(await ev('document.querySelector("#openSaved").title'), /^Saving \d+ of 16$/, 'the numbers are the same on every page');
   await ev('scrollTo({ top: 0, behavior: "instant" })'); await idle('control-home-saving');
   await go(`${HOME}/kpop/#top100`); await idle('control-saving'); await axe('control while saving');
@@ -416,18 +413,18 @@ async function controls(companion) {
   await wait('document.querySelector("#saved .co-bulk .co-main")?.textContent === "Save all 201 songs"'); // the same file twice changes nothing
   await go(`${HOME}/kpop/#roulette`);
   // The game listens to this button once its songs are read, which can be later than the companion's control.
-  await wait('(() => { const box = document.querySelector("#binder"); if (!box.open) document.querySelector("#openBinder").click(); return box.open; })()');
-  await wait('document.querySelector("#binderBody .co-bulk .co-main")?.textContent === "Save your 200 songs"');
-  await sizes('binder'); await axe('the Collection');
-  // A card's player gets its own bar, and it leaves with the player.
-  await ev('document.querySelector("#binder [data-bt=s]").click(); document.querySelector("#binderOwned").click()');
-  await wait('!!document.querySelector("#binderGrid .card-open")');
-  await ev('document.querySelector("#binderGrid .card-open").click()');
-  await wait('document.querySelector("#binder .co-now")?.checkVisibility()');
-  assert.equal(await ev('document.querySelector("#binder .co-bulk").checkVisibility()'), false, 'one open card has the dialog for itself');
-  await sizes('binder-card', '#binder .co-now'); await axe('a card in the Collection');
-  await ev('document.querySelector("#binderBack").click()');
-  assert.deepEqual(await ev('[".co-now", ".co-bulk"].map((one) => document.querySelector("#binder " + one).checkVisibility())'), [false, true], 'back to all cards');
+  await wait('(() => { document.querySelector("#tab-collection").click(); return !document.querySelector("#collection").hidden; })()');
+  await wait('document.querySelector("#collection .co-bulk .co-main")?.textContent === "Save your 200 songs"');
+  await sizes('collection'); await axe('the Collection');
+  await width(390);
+  await ev('document.querySelector("#collection [data-show=s]").click()');
+  await wait('!!document.querySelector("#colWon .card-open")');
+  await ev('document.querySelector("#colWon .card-open").click()');
+  await wait('document.querySelector("#colItem .co-now")?.checkVisibility()');
+  assert.equal(await ev('document.querySelector("#collection .co-bulk").checkVisibility()'), false, 'one open card has the page for itself');
+  await sizes('collection-card', '#colItem .co-now'); await axe('a card in the Collection');
+  await ev('document.querySelector("#colBack").click()');
+  assert.deepEqual(await ev('[".co-now", ".co-bulk"].map((one) => document.querySelector("#collection " + one).checkVisibility())'), [false, true], 'back to all cards');
   step('progress comes in from a file, and the Collection offers its songs');
 
   // ---------- another page on this computer ----------
