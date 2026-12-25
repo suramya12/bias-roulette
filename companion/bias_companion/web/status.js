@@ -62,7 +62,7 @@ export function createStatus(onOpen) {
     words.textContent = now[form] ?? '';
     words.hidden = !words.textContent;
   }
-  /** Is the control beside the other buttons, with everything inside the header and on one line, and the header no higher than without it? */
+  /** Is the control beside the other buttons, with everything inside the header, inside its group and on one line, and the header no higher than without it? */
   function fits(height) {
     if (header.offsetHeight > height || broken(header)) return false;
     const room = header.getBoundingClientRect(), mine = node.getBoundingClientRect();
@@ -72,6 +72,11 @@ export function createStatus(onOpen) {
       const box = one.getBoundingClientRect();
       if (!box.width) return true;
       if (box.left < left - 1 || box.right > right + 1) return false;
+      // A group can get narrower than its buttons: the last one then lies under what comes next.
+      for (const button of one.querySelectorAll('button')) {
+        const inner = button.getBoundingClientRect();
+        if (inner.width && (inner.left < box.left - 1 || inner.right > box.right + 1)) return false;
+      }
       return one === node || box.right + 4 <= mine.left || mine.right + 4 <= box.left || box.bottom <= mine.top || mine.bottom <= box.top;
     });
   }

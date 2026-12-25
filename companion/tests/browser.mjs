@@ -133,7 +133,8 @@ async function openPage() {
   const fits = async (name) => assert.deepEqual(await ev(`[
     ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
     ...[...document.querySelectorAll('.co-panel *, .co-now *, .co-bulk *, .co-top > *')].filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > innerWidth + 1).map((node) => node.outerHTML.slice(0, 120)),
-    ...[...document.querySelectorAll('.co-panel button, .co-panel label, .co-now button, .co-bulk button')].filter((node) => node.checkVisibility() && (${twoLines})(node)).map((node) => 'on two lines: ' + node.textContent)]`), [], `${name}: something sticks out or breaks`);
+    ...[...document.querySelectorAll('.co-panel button, .co-panel label, .co-now button, .co-bulk button')].filter((node) => node.checkVisibility() && (${twoLines})(node)).map((node) => 'on two lines: ' + node.textContent),
+    ...[...document.querySelectorAll('.co-panel button, .co-now button, .co-bulk button')].filter((node) => node.checkVisibility() && [...node.parentNode.children].some((other) => { if (other === node || !other.checkVisibility()) return false; const a = node.getBoundingClientRect(), b = other.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; })).map((node) => 'covered: ' + node.textContent)]`), [], `${name}: something sticks out, breaks or is covered`);
   const axe = async (name) => {
     if (!AXE) return;
     await ev(await readFile(AXE, 'utf8') + ';0');
@@ -179,6 +180,7 @@ async function checkPlace(page, home, place, state, words) {
           const box = one.getBoundingClientRect();
           if (!box.width) continue;
           if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className);
+          for (const button of one.querySelectorAll('button')) { const inner = button.getBoundingClientRect(); if (inner.width && (inner.left < box.left - 1 || inner.right > box.right + 1)) wrong.push('out of its group: ' + button.textContent.trim()); }
           if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
         }
         for (const button of header.querySelectorAll('button, a, summary')) if (!button.closest('.genre-menu') && (${twoLines})(button)) wrong.push('on two lines: ' + button.textContent.trim());

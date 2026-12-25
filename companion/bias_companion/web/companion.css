@@ -68,8 +68,7 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .top .co-status { order: 0; min-height: 38px; }
   .top .co-status + .binder-btn { margin-left: 0; }
-  .top:has(.co-status) .toggle { flex: 0 1 auto; }
-  .top:has(.co-status) .toggle button { flex: none; } /* equal shares would break the longer names */
+  .top:has(.co-status) :is(.toggle, .toggle button) { flex: none; } /* equal shares would break the longer names, and a narrower group lets the last one out */
 }
 @media (max-width: 820px) {
   .top[data-co-room*="2"] :is(.toggle button, .co-status) { padding-inline: 5px; font-size: .82rem; }
