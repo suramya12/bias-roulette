@@ -37,7 +37,7 @@ python3 -m venv .venv
 ## In the game
 
 - **Save song** is under the player, with the format beside it.
-- **Saved songs**, at the end of every page, holds the queue and the history. Change the order, pause, cancel or retry there, search what you saved, and open a file's folder.
+- **Saved songs** is in the header of every page. While songs are being saved it says how far they are, for example "Saving 2 of 12". It opens the queue and the history over the page: change the order, pause, cancel or retry, search what you saved, and open a file's folder.
 - **Collection** offers to save the songs you collected.
 - Your cards here are separate from those on the public site. There is no way to bring those here yet.
 
@@ -73,9 +73,10 @@ The companion never updates anything by itself. `doctor` prints this command for
 | YouTube refused the download | Update yt-dlp. |
 | Only for signed-in adults, only for paying members, copy-protected, blocked in your country | These cannot be saved. The companion does not work around them. |
 | The drive is full | Free some space, then press **Continue**. |
+| ... is not there. Connect that drive | The folder given with `--library` is on a drive that is not connected. Nothing was changed. |
 | Another program holds the companion's list of songs | A backup or sync program may be reading your library folder. Close it, or wait until it is done, then press **Continue**. Finished songs are not lost. |
 
-After three songs in a row fail because of the connection, the queue stops and waits for you. The two YouTube messages also hold the queue when you close the companion and open it again: for one hour, or three hours when YouTube wants proof of a person. **Continue** ends the wait at once.
+When three songs that follow each other fail because of the connection, the queue stops and waits for you. The two YouTube messages also hold the queue when you close the companion and open it again: for one hour, or three hours when YouTube wants proof of a person. **Continue** ends the wait at once.
 
 ## What it does not do
 

@@ -4,12 +4,13 @@ import socket
 import sqlite3
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
-from bias_companion import desktop
+from bias_companion import desktop, space
 from bias_companion.server import Companion
-from bias_companion.sitefiles import Site, find_site
+from bias_companion.sitefiles import NEVER, TYPES, Site, find_site
 
 SONG = "quick______"
 MORE = ["quick1_____", "quick2_____", "private____"]
@@ -79,6 +80,30 @@ def test_only_published_files_are_served(server, path):
     assert ask(server, path)[0] == 404
 
 
+@pytest.mark.parametrize("path", [
+    "/%5C%5Chost%5Cshare%5Cf.js", "/pop/%5C%5Chost%5Cshare%5Cf.js", "/%5C%5C%3F%5CUNC%5Chost%5Cshare%5Cf.js", "/%5C%5C.%5Cpipe%5Cx",
+    "/pop/..%5C..%5Cf.js", "/pop/data/../../../f.js", "/C:/f.js", "/pop/C%3Af.js", "/pop/data/data.json:x", "/secret.json",
+])
+def test_a_path_outside_the_list_never_reaches_the_file_system(server, monkeypatch, path):
+    # Only to look whether \\host\share exists would make Windows contact that host, with the name of the user.
+    asked = []
+
+    def look(self, *args, **more):
+        asked.append(self)
+        raise FileNotFoundError(self)  # so that this test never contacts it either
+    for name in ("resolve", "is_file", "exists", "stat"):
+        monkeypatch.setattr(Path, name, look)
+    assert ask(server, path)[0] == 404
+    assert asked == []
+
+
+def test_every_published_file_is_served():
+    site = Site(find_site())
+    files = [file for entry in site.public for file in ((site.root / entry).rglob("*") if entry.endswith("/") else [site.root / entry])]
+    names = [file.relative_to(site.root).as_posix() for file in files if file.suffix in TYPES and file.name not in NEVER]
+    assert len(names) > 50 and [name for name in names if not site.read(f"/{name}")] == []
+
+
 @pytest.mark.parametrize("change, status", [
     ({"Host": "evil.example"}, 421), ({"Host": "127.0.0.1:1"}, 421), ({"Cookie": None}, 401), ({"Cookie": "x=y"}, 401),
     ({"Origin": None}, 403), ({"Origin": "null"}, 403), ({"Origin": "http://evil.example"}, 403), ({"Origin": "http://127.0.0.1:1"}, 403),
@@ -105,9 +130,21 @@ def test_other_pages_cannot_read_the_queue(server):
 
 
 def test_only_songs_of_the_game(server):
-    for ids in ([], ["AAAAAAAAAAA"], ["https://x"], "quick", [SONG] * 5001):
+    for ids in ([], ["AAAAAAAAAAA"], ["https://x"], "quick"):
         assert ask(server, "/_companion/jobs", "POST", {"ids": ids})[0] == 409
     assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG], "quality": "wav"})[0] == 409
+
+
+def test_a_collection_of_the_whole_game_can_be_queued(server, monkeypatch):
+    monkeypatch.setattr(space, "free", lambda folder: 10**12)
+    server.queue.pause_all()
+    server.site.songs = Site(find_site()).songs
+    everything = list(server.site.songs)
+    assert len(everything) > 5000
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": everything})
+    assert status == 200 and json.loads(body)["added"] == len(everything)
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": everything[:1] * 20_001})
+    assert status == 409 and json.loads(body)["error"] == "At most 20,000 songs can be added at once."
 
 
 def test_a_song_goes_from_click_to_file(server, until):

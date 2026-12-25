@@ -8,8 +8,9 @@ slots are busy it lets YouTube be asked about the next songs, which takes 6 to 1
 answer waits in the job's folder, so those songs start at once.
 
 When going on would only make things worse (YouTube limits this connection, the drive is full, song
-after song fails, the list of songs cannot be written) the queue goes on hold and says why. The songs
-stay queued until the user continues.
+after song fails, the list of songs cannot be written) the queue goes on hold and says why. A song that
+is being downloaded ends as it can; every other one goes back in line, and all stay queued until the
+user continues.
 """
 
 from __future__ import annotations
@@ -121,7 +122,7 @@ class Queue:
         self.early: dict[int, dict] = {}  # what that look found, when it was an error
         self.looked: set[int] = set()     # jobs that had their look
         self.hold: dict | None = None
-        self.strikes = 0
+        self.strikes: set[int] = set()  # the songs that failed that way since one was saved
         self.paced = 0.0
         self.closing = False
         self.db = sqlite3.connect(self.private / "library.sqlite3", timeout=BUSY, check_same_thread=False, isolation_level=None)
@@ -132,6 +133,7 @@ class Queue:
         self.db.executescript(SCHEMA)
         if workers:
             self.db.execute("UPDATE jobs SET status = 'queued' WHERE status = 'running'")
+            self._sweep()
         if not own_only:  # songs named on the command line are asked for now, whatever holds the game's queue
             self.hold = self._kept_hold()
         self.threads = [threading.Thread(target=self._loop, name=f"save-{n}", daemon=True) for n in range(workers)]
@@ -150,6 +152,14 @@ class Queue:
         except (KeyError, TypeError, ValueError):
             pass
         return dict(PAUSED) if "paused" in kept else None
+
+    def _sweep(self) -> None:
+        """Remove half-finished data that no song can go on with. Only our own folders, which have a job's number as their name."""
+        partial = self.private / "partial"
+        kept = {str(row["id"]) for row in self.db.execute("SELECT id FROM jobs WHERE status IN ('queued', 'paused', 'failed')")}
+        for folder in partial.iterdir() if partial.is_dir() else ():
+            if folder.name.isdecimal() and folder.name not in kept:
+                shutil.rmtree(folder, ignore_errors=True)
 
     # ---- reading ----
     def _public(self, row: sqlite3.Row) -> dict:
@@ -214,9 +224,22 @@ class Queue:
                 "saved": counts.get("done", 0),
                 "unsaved": counts.get("failed", 0) + counts.get("cancelled", 0),
                 "failed": counts.get("failed", 0),
+                "batch": self._batch(),
                 "sizes": {f"{kind}:{quality}": round(count) for (kind, quality), count in self._sizes().items()},
                 "free": space.free(self.library),
             }
+
+    def _batch(self) -> dict:
+        """How the songs ended that were queued since the queue was last empty: "Saving 5 of 12" counts these."""
+        row = self.db.execute("SELECT value FROM settings WHERE name = 'batch'").fetchone()
+        since = float(row["value"]) if row else None
+        ended = dict(self.db.execute("SELECT status, COUNT(*) FROM jobs WHERE status IN ('done', 'failed') AND finished_at > ? GROUP BY status", (since,)).fetchall())
+        return {"since": since, "saved": ended.get("done", 0), "failed": ended.get("failed", 0)}
+
+    def _queueing(self) -> None:
+        """Call before a song joins the queue: in an empty one it starts a new batch."""
+        if not self._count(IS_OPEN):
+            self.db.execute("INSERT OR REPLACE INTO settings VALUES ('batch', ?)", (repr(time.time()),))
 
     def _sizes(self) -> dict[tuple[str, str], float]:
         """How large one song gets, by form: the average of what was saved here, or a typical value."""
@@ -270,7 +293,7 @@ class Queue:
             raise BadRequest("That is not a YouTube video id.")
         if kind not in ("audio", "video") or quality not in (AUDIO if kind == "audio" else map(str, HEIGHTS)):
             raise BadRequest("That format is not offered.")
-        answers, added = [], []
+        answers, added, replaced = [], [], []
         with self.changed:
             known: dict[str, sqlite3.Row] = {}
             for song in {song["video_id"]: song for song in songs}.values():
@@ -280,8 +303,11 @@ class Queue:
                     known[song["video_id"]] = there
                 else:
                     added.append(song)
+                    replaced += [row["id"] for row in rows]
             self._need_room(len(added), kind, quality)
             with self._together():
+                if added:
+                    self._queueing()
                 position = self.db.execute("SELECT COALESCE(MAX(position), 0) FROM jobs").fetchone()[0]
                 for song in {song["video_id"]: song for song in songs}.values():
                     row = known.get(song["video_id"])
@@ -298,6 +324,8 @@ class Queue:
                         self.own.add(job_id)
                     if len(answers) < 20:
                         answers.append((job_id, bool(row)))
+            for job_id in replaced:
+                shutil.rmtree(self._folder(job_id), ignore_errors=True)
             self._touch()
             return {"added": len(added), "already": len(known),
                     "jobs": [{**self.get(job_id), **({"already": True} if already else {})} for job_id, already in answers]}
@@ -381,7 +409,8 @@ class Queue:
             with self._together():  # when the list still cannot be written, this fails and the hold stays
                 self.db.execute("DELETE FROM settings WHERE name IN ('paused', 'hold')")
             self.db.execute(f"PRAGMA busy_timeout = {int(BUSY * 1000)}")
-            self.hold, self.strikes = None, 0
+            self.hold = None
+            self.strikes.clear()
             self.looked.clear()
             self._touch()
             return {"hold": None}
@@ -429,6 +458,7 @@ class Queue:
             self.early.pop(job_id, None)
             if self.own is not None:
                 self.own.add(job_id)
+            self._queueing()
             self._set(job_id, status="queued", error=None, error_code=None, detail=None, finished_at=None)
             return self.get(job_id)
 
@@ -497,7 +527,9 @@ class Queue:
                     break
                 self.live[job["id"]] = {**IDLE, "stage": "waiting"}
                 self._touch()
-                self.changed.wait_for(lambda: job["id"] in self.wanted, RETRY_WAITS[attempt])
+                self.changed.wait_for(lambda: job["id"] in self.wanted or self.hold, RETRY_WAITS[attempt])
+                if self.hold:
+                    return STOPPED
         return result
 
     def _settle(self, job: dict, result: dict) -> None:
@@ -548,10 +580,10 @@ class Queue:
             return explain(str(error) or repr(error))
 
     def _my_turn(self, job: dict) -> bool:
-        """Keep the pace YouTube accepts. False when the job was stopped meanwhile."""
+        """Keep the pace YouTube accepts. False when the job or the whole queue was stopped meanwhile."""
         def off() -> bool:
             row = self._row(job["id"])
-            return self.closing or job["id"] in self.wanted or not row or row["status"] not in ("queued", "running")
+            return self.closing or bool(self.hold) or job["id"] in self.wanted or not row or row["status"] not in ("queued", "running")
 
         def silent() -> bool:  # a slot took this song while it was waiting for its look
             return self.live.get(job["id"], {}).get("stage", "pacing") != "pacing"
@@ -576,8 +608,8 @@ class Queue:
         folder = self._folder(job["id"])
         folder.mkdir(parents=True, exist_ok=True)
         with self.changed:
-            if job["id"] in self.wanted or self.closing:
-                return {"type": "stopped"}
+            if job["id"] in self.wanted or self.hold or self.closing:
+                return STOPPED
             child = children.start({**job, "folder": str(folder), "check": check}, self.command)
             self.children[job["id"]] = child
         last = children.CRASHED
@@ -620,6 +652,8 @@ class Queue:
         result = self._ask(job, check=True)
         with self.changed:
             self.checking.discard(job["id"])
+            if result["type"] == "stopped":
+                self.looked.discard(job["id"])  # YouTube was not asked: look again when the queue goes on
             self.changed.notify_all()  # a slot may wait for this song; it goes on when this block ends
             row = self._row(job["id"])
             status = row["status"] if row else "cancelled"
@@ -659,7 +693,7 @@ class Queue:
             raise
         shutil.rmtree(self._folder(job["id"]), ignore_errors=True)
         self.live.pop(job["id"], None)
-        self.strikes = 0
+        self.strikes.clear()
 
     def _fail(self, job_id: int, result: dict) -> None:
         with self._together():
@@ -671,8 +705,11 @@ class Queue:
                 self._set(job_id, status="failed", error=result["message"], error_code=result["code"], detail=result.get("detail"), finished_at=time.time())
         self.live.pop(job_id, None)
         if result["code"] in REPEATS:
-            self.strikes += 1
-            if self.strikes >= STRIKES and self._count("status = 'queued'"):
+            self.strikes.add(job_id)
+            # In a row means beside each other in the list, as the user sees it: a private video between them breaks the
+            # row, also when it was found early.
+            row = self.db.execute("SELECT id FROM jobs WHERE status IN ('done', 'failed') AND position <= (SELECT position FROM jobs WHERE id = ?) ORDER BY position DESC LIMIT ?", (job_id, STRIKES))
+            if sum(one["id"] in self.strikes for one in row) == STRIKES and self._count("status = 'queued'"):
                 self._hold({"code": result["code"], "message": f"{STRIKES} songs in a row failed. The last one: {result['message']}"})
 
     def close(self) -> None:

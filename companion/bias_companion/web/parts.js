@@ -51,6 +51,19 @@ export function createSay() {
   return { node, say, attempt: (work) => { say(''); return Promise.resolve().then(work).catch((error) => say(error.message)); } };
 }
 
+// ---------- the keyboard's place ----------
+/** Do `work`. If that takes away the control in `box` that had the focus, focus the first of `next(control)` that is there. */
+export function keepFocus(box, work, next) {
+  const had = box.contains(document.activeElement) ? document.activeElement : null;
+  work();
+  const now = document.activeElement;
+  if (!had || now && now !== document.body && now.checkVisibility()) return;
+  next(had).find((one) => one?.checkVisibility())?.focus();
+}
+/** A button that has nothing to do right now. It keeps the focus, which `disabled` would drop. */
+export const rest = (button, resting) => button.setAttribute('aria-disabled', String(resting));
+export const rests = (button) => button.getAttribute('aria-disabled') === 'true';
+
 // ---------- the format: one choice, shown in several places ----------
 const selects = new Set();
 const formatListeners = new Set();
@@ -147,7 +160,8 @@ export function createList(attempt, options) {
   const rows = new Map();
   return {
     node,
-    get length() { return rows.size; },
+    /** The first button of a row that is not about its place, or nothing. */
+    button: (index) => node.children[index]?.querySelector('.co-btn:not(.co-icon)'),
     update(jobs, hold) {
       const focus = node.contains(document.activeElement) ? document.activeElement : null;
       const place = focus ? [...node.children].indexOf(focus.closest('.co-row')) : -1;
@@ -162,7 +176,7 @@ export function createList(attempt, options) {
       if (!focus || document.activeElement === focus) return;
       // The focused row moved (then the same button keeps the focus) or left (then its neighbour gets it).
       const next = focus.isConnected ? focus : node.children[Math.min(place, node.children.length - 1)]?.querySelector('.co-btn:not(.co-icon)');
-      (next ?? node.closest('details')?.querySelector('summary'))?.focus({ preventScroll: !!focus.isConnected });
+      next?.focus({ preventScroll: focus.isConnected }); // an empty list leaves it to keepFocus()
     },
     /** Progress only: change the rows that are there. */
     progress(jobs, hold) { for (const job of jobs) rows.get(job.id)?.update(job, hold); },
@@ -170,12 +184,16 @@ export function createList(attempt, options) {
 }
 
 // ---------- save several songs at once ----------
-/** "Save 16 songs", a format and what it will take. `getIds` is asked again whenever something changes. */
-export function createBulk(getIds, label = songs) {
+/** "Save 16 songs", a format and what it will take. `getIds` is asked again whenever something changes.
+    `toQueue`, when given, is a button that opens the queue; it shows after the songs were added. */
+export function createBulk(getIds, label = songs, toQueue = null) {
   const button = el('button', { type: 'button', className: 'co-btn co-main' });
   const about = el('span', { className: 'co-about' });
   const { node: said, say, attempt } = createSay();
-  const node = el('div', { className: 'co-bulk' }, el('div', { className: 'co-line' }, button, createFormat(), about), said);
+  const node = el('div', { className: 'co-bulk' }, el('div', { className: 'co-line' }, button, createFormat(), about),
+    el('div', { className: 'co-line co-after' }, said, ...(toQueue ? [toQueue] : [])));
+  const reset = () => { say(''); if (toQueue) toQueue.hidden = true; };
+  reset();
   let sizes = {};
   function render(state) {
     if (state) sizes = state.sizes;
@@ -184,15 +202,16 @@ export function createBulk(getIds, label = songs) {
     button.textContent = `Save ${label(count)}`;
     about.textContent = `about ${size(count * (sizes[format().key] ?? 0))}`;
   }
-  button.addEventListener('click', () => attempt(async () => {
+  button.addEventListener('click', () => rests(button) || attempt(async () => {
     const { kind, quality } = format();
-    button.disabled = true;
+    rest(button, true);
     try {
       const { added, already, unknown } = await post('jobs', { ids: getIds(), kind, quality });
       say([added ? `${songs(added)} added to the queue.` : '', already ? `${songs(already)} already saved or in the queue.` : '',
         unknown ? `${songs(unknown)} left the game and cannot be saved.` : ''].filter(Boolean).join(' '), true);
-    } finally { button.disabled = false; }
+      if (toQueue) toQueue.hidden = false;
+    } finally { rest(button, false); }
   }));
   onFormat(() => render());
-  return { node, render };
+  return { node, render, /** Another list of songs: the last answer is old. */ reset };
 }

@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import __version__, children, space
 from .jobs import BadRequest, Busy, Queue, trouble
-from .names import video_id
+from .names import is_video_id, video_id
 from .server import Companion
 from .sitefiles import Site, find_site
 from .toolcheck import check
@@ -41,6 +41,21 @@ def _tools(quiet: bool = False) -> tuple[dict, bool]:
     for problem in report["problems"]:
         print(f"{'Problem' if problem['blocking'] else 'Note'}: {problem['text']}\n  {problem['fix']}", file=sys.stderr if quiet else sys.stdout)
     return report, any(problem["blocking"] for problem in report["problems"])
+
+
+def _no_library(folder: Path) -> str | None:
+    """Why nothing can be saved in this folder, when a look is enough to tell. Creates nothing."""
+    there = next((one for one in (folder, *folder.parents) if one.exists()), None)
+    if not there:
+        return f"{folder.anchor} is not there. Connect that drive, or pass another --library."
+    return None if there.is_dir() else f"{there} is a file, not a folder. Pass another --library."
+
+
+def _dash_ids(argv: list[str]) -> list[str]:
+    """Some video ids start with "-", which would be read as an option: `get` receives them as links."""
+    if argv[:1] != ["get"]:
+        return argv
+    return [f"https://www.youtube.com/watch?v={one}" if one.startswith("-") and is_video_id(one) else one for one in argv]
 
 
 def serve(args) -> int:
@@ -189,8 +204,12 @@ def _ask_youtube() -> dict:
 def doctor(args) -> int:
     print(f"bias-companion {__version__}, Python {sys.version.split()[0]}")
     report, blocked = _tools()
-    where = next(folder for folder in (args.library, *args.library.parents) if folder.is_dir())
-    print(f"  {'folder':<11} {args.library}, {space.size(space.free(where))} free")
+    refused = _no_library(args.library)
+    if refused:
+        print(f"Problem: {refused}")
+    else:
+        where = next(folder for folder in (args.library, *args.library.parents) if folder.is_dir())
+        print(f"  {'folder':<11} {args.library}, {space.size(space.free(where))} free")
     if args.online and not blocked:
         newest = _newest()
         if newest and _number(newest) > _number(report["yt_dlp"]):
@@ -202,8 +221,8 @@ def doctor(args) -> int:
         answer = _ask_youtube()
         blocked = answer["type"] != "checked"
         print(f"Problem: {answer['message']}\n  {answer['detail']}\n  To update yt-dlp: {report['update']}" if blocked else "  YouTube answers, and offers a file to save")
-    print("Not ready." if blocked else "Ready.")
-    return int(blocked)
+    print("Not ready." if blocked or refused else "Ready.")
+    return int(bool(blocked or refused))
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -258,16 +277,23 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")  # a console that cannot show a letter must not end the program
     parser = _parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_dash_ids(sys.argv[1:] if argv is None else argv))
     if not args.command:
         parser.print_help()
         return 0
     args.library = args.library.expanduser().absolute()
     try:
+        refused = args.run in (serve, get) and _no_library(args.library)
+        if refused:
+            print(refused, file=sys.stderr)
+            return 1
         return args.run(args)
     except sqlite3.Error as error:
         print(trouble(error), file=sys.stderr)
         return 1
-    except (FileNotFoundError, Busy, PermissionError) as error:
+    except Busy as error:
         print(error, file=sys.stderr)
+        return 1
+    except OSError as error:  # one of our own, in words, or the system's about a file or folder
+        print(f"{error.filename or args.library} cannot be used: {error.strerror}." if error.strerror else error, file=sys.stderr)
         return 1

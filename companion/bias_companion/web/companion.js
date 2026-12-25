@@ -1,82 +1,98 @@
 // Added to the game's pages by the local companion only. The public site never loads this file.
 // The game says what plays with a "bias:video" event on the player's element. This file also listens
-// for "bias:songs", with the songs of a finished cup, on the cup's result: the game has no cups yet,
-// and until it sends that event no cup button appears. Everything else is here.
-import { ask, createBulk, createFormat, createRow, createSay, el, format, onFormat, OPEN, post, songs } from './parts.js';
+// for "bias:songs", with { ids } of the songs of a finished cup, on the cup's result: until the game
+// sends that event no cup button appears. Everything else is here.
+import { ask, createBulk, createFormat, createRow, createSay, el, format, keepFocus, onFormat, OPEN, post, rest, rests, songs } from './parts.js';
 import { collected, createPanel } from './panel.js';
+import { createStatus, describe } from './status.js';
 
-const panel = createPanel();
+const status = createStatus(() => panel.open());
+const panel = createPanel((now) => { status.look(now); status.update(now); });
 let state = null;
+const queueLink = (textContent = 'Show the queue') => {
+  const node = el('button', { type: 'button', className: 'co-btn co-link', textContent });
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.addEventListener('click', panel.open);
+  return node;
+};
 
-// ---------- beside the player: save what plays now ----------
-let song = null;      // the video the game plays now
-let known = [];       // its jobs, also those from long ago
-const { node: said, say, attempt } = createSay();
-const save = el('button', { type: 'button', className: 'co-btn co-main co-save', textContent: 'Save song' });
-const toQueue = el('button', { type: 'button', className: 'co-btn co-link', hidden: true });
-toQueue.addEventListener('click', panel.open);
-const row = createRow(attempt);
-const rowList = el('ul', { className: 'co-list', hidden: true }, row.node);
-const now = el('div', { className: 'co-now' }, el('div', { className: 'co-line' }, save, createFormat(), toQueue), rowList, said);
-save.addEventListener('click', () => attempt(async () => {
-  const { kind, quality } = format();
-  save.disabled = true;
-  try { known = (await post('jobs', { ids: [song.id], kind, quality })).jobs; } finally { renderNow(); }
-}));
-
-function renderNow() {
-  if (!song || !state) return;
-  const { kind, quality } = format();
-  const job = [...state.jobs, ...known].find((one) => one.video_id === song.id && one.kind === kind && one.quality === quality && one.status !== 'cancelled');
-  rowList.hidden = !job;
-  if (job) row.update(job, state.hold);
-  const waits = !!job && OPEN.includes(job.status), saved = job?.status === 'done' && !job.missing;
-  save.disabled = waits || saved;
-  save.textContent = saved ? 'Saved' : waits ? 'In the queue' : 'Save song';
-  toQueue.hidden = !state.open;
-  toQueue.textContent = state.hold ? `Queue on hold · ${state.open}` : `Queue · ${state.open}`;
-}
-async function readSong() {
-  const asked = song;
-  try {
-    const { jobs } = await ask(`song?id=${encodeURIComponent(asked.id)}`);
-    if (song === asked) { known = jobs; renderNow(); }
-  } catch { /* the panel already says that the companion is gone */ }
+// ---------- under each player: save what it plays ----------
+const bars = new WeakMap(); // player's element -> its bar, so that every player keeps its own
+const shown = new Set();
+function createBar() {
+  let song = null;      // the video the game plays here now
+  let known = [];       // its jobs, also those from long ago
+  const { node: said, say, attempt } = createSay();
+  const save = el('button', { type: 'button', className: 'co-btn co-main co-save', textContent: 'Save song' });
+  const toQueue = queueLink('');
+  toQueue.hidden = true;
+  const row = createRow(attempt);
+  const rowList = el('ul', { className: 'co-list', hidden: true }, row.node);
+  const node = el('div', { className: 'co-now' }, el('div', { className: 'co-line' }, save, createFormat(), toQueue), rowList, said);
+  save.addEventListener('click', () => rests(save) || attempt(async () => {
+    const { kind, quality } = format();
+    rest(save, true);
+    try { known = (await post('jobs', { ids: [song.id], kind, quality })).jobs; } finally { render(); }
+  }));
+  const draw = () => {
+    const { kind, quality } = format();
+    const job = [...state.jobs, ...known].find((one) => one.video_id === song.id && one.kind === kind && one.quality === quality && one.status !== 'cancelled');
+    rowList.hidden = !job;
+    if (job) row.update(job, state.hold);
+    const waits = !!job && OPEN.includes(job.status), saved = job?.status === 'done' && !job.missing;
+    rest(save, waits || saved);
+    save.textContent = saved ? 'Saved' : waits ? 'In the queue' : 'Save song';
+    toQueue.hidden = !state.open;
+    if (state.open) toQueue.textContent = describe(state).full;
+  };
+  const render = () => { if (state) keepFocus(node, draw, () => [save]); };
+  async function read() {
+    const asked = song;
+    try {
+      const { jobs } = await ask(`song?id=${encodeURIComponent(asked.id)}`);
+      if (song === asked) { known = jobs; render(); }
+    } catch { /* the header already says that the companion is gone */ }
+  }
+  onFormat(() => { say(''); render(); });
+  return { node, render, read, play(next) { song = next; known = []; say(''); render(); read(); } };
 }
 document.addEventListener('bias:video', (event) => {
-  song = event.detail;
-  known = [];
-  say('');
-  event.target.after(now); // under the player, never over it
-  renderNow();
-  readSong();
+  const host = event.target;
+  if (!bars.has(host)) bars.set(host, createBar());
+  const bar = bars.get(host);
+  shown.add(bar);
+  host.after(bar.node); // under the player, never over it
+  bar.play(event.detail);
 });
-onFormat(() => { say(''); renderNow(); });
+function eachBar(work) {
+  for (const bar of shown) if (bar.node.isConnected) work(bar); else shown.delete(bar);
+}
 
 // ---------- a finished cup ----------
 let cupIds = [];
-const cup = createBulk(() => cupIds, (n) => `these ${songs(n)}`);
+const cup = createBulk(() => cupIds, (n) => `these ${songs(n)}`, queueLink());
 document.addEventListener('bias:songs', (event) => {
   const ids = Array.isArray(event.detail?.ids) ? event.detail.ids : [];
   cupIds = [...new Set(ids.filter((id) => typeof id === 'string' && /^[\w-]{11}$/.test(id)))];
+  cup.reset();
   cup.render(state);
   event.target.append(cup.node);
 });
 
 // ---------- the Collection of this side, in its dialog ----------
 const side = document.body.dataset.side;
-const collection = createBulk(() => collected(side), (n) => (n === 1 ? 'your song' : `your ${songs(n)}`));
+const collection = createBulk(() => collected(side), (n) => (n === 1 ? 'your song' : `your ${songs(n)}`), queueLink());
 
 // ---------- news from the companion ----------
 let events = null;
 function update(next) {
   const finished = state && (state.saved !== next.saved || state.unsaved !== next.unsaved);
   state = next;
+  status.update(state);
   panel.update(state);
-  renderNow();
   cup.render(state);
   collection.render(state);
-  if (finished && song) readSong();
+  eachBar((bar) => { bar.render(); if (finished) bar.read(); });
 }
 function listen() {
   events?.close();
@@ -85,18 +101,19 @@ function listen() {
   events.addEventListener('progress', (event) => {
     const { jobs } = JSON.parse(event.data);
     state.jobs = state.jobs.map((job) => jobs.find((one) => one.id === job.id) ?? job);
+    status.update(state);
     panel.progress(jobs);
-    renderNow();
+    eachBar((bar) => bar.render());
   });
-  events.addEventListener('error', () => panel.lost());
+  events.addEventListener('error', () => { status.update(state, true); panel.lost(); });
 }
 
 function mount() {
-  const main = document.querySelector('main');
-  const footer = main.querySelector(':scope > footer');
-  if (footer) footer.before(panel.node); else main.append(panel.node);
-  document.querySelector('#binder .binder-head')?.after(collection.node);
-  document.querySelector('#openBinder')?.addEventListener('click', () => collection.render(state));
+  document.body.append(status.spoken);
+  status.mount(document.querySelector('.top, body > header'));
+  panel.mount();
+  document.querySelector('#binderBody')?.prepend(collection.node); // inside the part that scrolls
+  document.querySelector('#openBinder')?.addEventListener('click', () => { collection.reset(); collection.render(state); });
   listen();
   // A browser allows six open connections to one address, so pages nobody looks at give theirs back.
   document.addEventListener('visibilitychange', () => { if (document.hidden) events.close(); else listen(); });

@@ -18,9 +18,11 @@ def emit(**event):
 
 
 def note(what):
-    """A diary of all workers, for tests about their order."""
-    with open(folder.parents[1] / "diary", "a", encoding="utf-8") as diary:
-        diary.write(f"{time.time()} {what} {behaviour}\n")
+    """A diary of all workers, for tests about their order. Each has its own file: on Windows two that append to one file overwrite each other."""
+    diary = folder.parents[1] / "diary"
+    diary.mkdir(exist_ok=True)
+    with open(diary / str(os.getpid()), "a", encoding="utf-8") as mine:
+        mine.write(f"{time.perf_counter()} {what} {behaviour}\n")  # one clock for the whole machine
 
 
 def fail(code, message, retry=False):
