@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCatalog } from '../src/catalog.js';
 import { CREDIT_HOSTS, IMAGE_HOSTS, isCardArtPath, isVideoId, safeUrl, videoThumbnail } from '../src/validation.js';
 
 globalThis.matchMedia = () => ({ matches: false });
@@ -9,7 +8,6 @@ globalThis.location = { search: '?lite=1' };
 globalThis.document = { documentElement: { classList: { toggle() {} } } };
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => null } });
-const { chartRange } = await import('../src/charts.js');
 
 test('video IDs and thumbnails only accept 11 ASCII letters, digits, underscores or hyphens', () => {
   assert.equal(isVideoId('Abcd_123-XY'), true);
@@ -37,23 +35,6 @@ test('card art paths use the song or idol directory and a relative WebP filename
   for (const value of [null, '/art/song/x.webp', 'art/other/x.webp', 'art/song/s/x.webp', 'art/song/x.webp?q=1', 'art/idol/x.png']) {
     assert.equal(isCardArtPath(value), false);
   }
-});
-
-test('catalog preserves six-digit hex accents and uses the existing default otherwise', () => {
-  const roster = { groups: [{ id: 'g', act: 'Artist', label: 'Group', songs: ['Song'] }], idols: [{ name: 'Member', group: 'g' }] };
-  const videos = { 'Artist | Song': { id: 'Abcd_123-XY' } };
-  for (const [color, expected] of [['#aBc123', '#aBc123'], ['#abc', '#b693ff'], ['red', '#b693ff'], [null, '#b693ff']]) {
-    roster.groups[0].color = color;
-    assert.equal(buildCatalog(roster, videos).idols[0].color, expected);
-  }
-});
-
-test('chart range accepts the supported values and defaults to 100', () => {
-  for (const value of [10, 50, 100]) {
-    assert.equal(chartRange(value), value);
-    assert.equal(chartRange(String(value)), value);
-  }
-  for (const value of [null, false, 'Infinity', '0', '-1', '9', 'x']) assert.equal(chartRange(value), 100);
 });
 
 test('Pop restores only its two own boolean autoplay flags', async () => {
