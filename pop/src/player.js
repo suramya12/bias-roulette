@@ -2,7 +2,7 @@
 import { loadApi } from '../../src/youtube-api.js';
 import { isVideoId, videoThumbnail } from '../../src/validation.js';
 
-export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
+export function createPlayer(host, { onLoad, onEnd, onFail, onPlay, onBlocked } = {}) {
   let player = null, generation = 0, pauseMessage = null;
   function clearAutoPaused() { pauseMessage?.remove(); pauseMessage = null; }
   function stop() {
@@ -15,6 +15,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     const mine = generation;
     let failed = false;
     const playable = isVideoId(id);
+    if (playable) onLoad?.(id);
     const valid = () => mine === generation;
     const fail = (code) => {
       if (!valid() || failed) return;

@@ -8,6 +8,7 @@ import { reveal, creditLine, reduced } from './cards.js';
 import { createWheel } from './wheel.js';
 import { createPlayer } from './player.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
+import { announceVideo } from '../../src/events.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reduced.matches ? Math.min(ms, 60) : ms));
 // A wheel stays readable up to about 24 slices (15° each). Bigger decks still draw from every
@@ -63,6 +64,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
   }
   const wheel = createWheel($('.wheel-canvas'));
   const player = createPlayer($('.player'), {
+    onLoad: (id) => announceVideo($('.player'), id),
     onEnd: (token) => autoplay.end(token),
     onFail: (token) => autoplay.fail(token),
     onPlay: (token) => autoplay.play(token),

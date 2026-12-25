@@ -10,6 +10,7 @@ import { CREDIT_HOSTS, IMAGE_HOSTS, isVideoId, safeUrl, videoThumbnail } from '.
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 import { collectible } from './deck.js';
+import { announceVideo } from '../../src/events.js';
 
 const $ = (s) => document.querySelector(s);
 const RANGES = [10, 50, 100];
@@ -211,6 +212,7 @@ function init(data) {
 
   // ---------- Mode 2: Top 100 ----------
   const tPlayer = createPlayer($('#tPlayer'), {
+    onLoad: (id) => announceVideo($('#tPlayer'), id),
     onEnd: (token) => topAuto.end(token), onFail: (token) => topAuto.fail(token),
     onPlay: (token) => topAuto.play(token), onBlocked: (token) => topAuto.blocked(token),
   });
