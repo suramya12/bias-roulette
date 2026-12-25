@@ -44,6 +44,7 @@
 // A mode may keep its own state in the address with history.replaceState(null, '', '#id=payload').
 import { rouletteMode } from './roulette.js';
 import { top100Mode } from './top100.js';
+import { cupMode } from './cup/mode.js';
 
 const modes = new Map();
 
@@ -74,3 +75,4 @@ export function parseHash(hash) {
 
 register(rouletteMode);
 register(top100Mode);
+register(cupMode);
