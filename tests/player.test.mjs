@@ -19,6 +19,8 @@ class Element {
   setAttribute(k, v) { this.attrs[k] = v; }
   removeAttribute(k) { delete this.attrs[k]; delete this[k]; }
   addEventListener(k, fn) { this.listeners[k] = fn; }
+  dispatchEvent() {}
+  closest() { return null; }
 }
 let instances, timers, serial, box;
 beforeEach(() => {
@@ -27,7 +29,9 @@ beforeEach(() => {
   globalThis.clearTimeout = (id) => timers.delete(id);
   globalThis.location = { protocol: 'http:', origin: 'http://localhost' };
   globalThis.document = { createElement: () => new Element(),
-    getElementById: (id) => box?.children.find((el) => el.id === id) };
+    getElementById: (id) => box?.children.find((el) => el.id === id), addEventListener() {}, querySelector: () => null };
+  globalThis.MutationObserver = class { observe() {} };
+  globalThis.IntersectionObserver = class { observe() {} disconnect() {} };
   globalThis.window = { YT: { Player: class {
     constructor(mount, options) { this.events = options.events; this.state = -1; this.plays = 0; instances.push(this); }
     playVideo() { this.plays++; }
@@ -61,7 +65,7 @@ test('both players share an 8-second API timeout and show their watch links befo
   assert.equal(document.head.children.length, 0);
   assert.equal(kpop.fallback.hidden, false);
   assert.match(kpop.message.textContent, /could not load/);
-  assert.equal(host.children[0].children[0].href, 'https://www.youtube.com/watch?v=pop-video00');
+  assert.equal(host.children[0].children[1].href, 'https://www.youtube.com/watch?v=pop-video00');
   assert.deepEqual(failures, [[2, 'api']]);
 
   const retry = pop.play('pop-video00', 3);
@@ -104,8 +108,8 @@ test('invalid video IDs take the failure path without an embed, thumbnail, or wa
   const host = new Element(), failures = [];
   const pop = createPlayer(host, { onFail: (token, error) => failures.push([token, error.code]) });
   await pop.play('bad-id', 3);
-  assert.match(host.children[0].textContent, /link looks broken/);
-  assert.deepEqual(host.children[0].children, []);
+  assert.match(host.children[0].children[0].textContent, /link looks broken/);
+  assert.equal(host.children[0].children.length, 1);
   assert.deepEqual(failures, [[3, 2]]);
   assert.equal(instances.length, 1);
 });
