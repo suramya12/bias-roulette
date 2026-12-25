@@ -328,6 +328,22 @@ try {
       clean(late, 'gone');
     },
 
+    async 'a damaged cup in storage does not take the cup in progress with it'() {
+      const page = await cupOn('kpop');
+      for (let i = 0; i < 3; i++) await page.choose(i % 2);
+      const [game] = await page.saved('kpop'), was = await page.pair();
+      for (const picks of [1, { toString: 1, valueOf: 1 }]) {
+        await page.ev(`localStorage.setItem('kpop.cup',${JSON.stringify(JSON.stringify({ v: 1, cups: [{ ...game, picks }, game] }))})`);
+        await page.go('kpop/#cup'); await page.ready();
+        assert.equal(await page.played(), 3, 'the same match after a reload');
+        assert.deepEqual(await page.pair(), was);
+      }
+      await page.choose(1);
+      assert.deepEqual((await page.saved('kpop')).map((entry) => entry.picks), ['0101'], 'and only the good one is saved again');
+      await page.shot('damaged-storage-390');
+      clean(page, 'damaged storage');
+    },
+
     async 'the result can be saved as a picture and copied as a link'() {
       const page = await cupOn('pop', { width: 1440, height: 900 });
       await page.finish((i) => i % 2);

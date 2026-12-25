@@ -12,7 +12,8 @@ export const KEEP = 40;
 
 function read(entry) {
   const blank = decodeCup(entry?.cup);
-  if (!blank.ok || blank.cup.picks.length || !/^[01]*$/.test(entry.picks ?? 'x')) return null;
+  if (!blank.ok || blank.cup.picks.length) return null;
+  if (typeof entry.picks !== 'string' || !/^[01]*$/.test(entry.picks)) return null; // a pattern alone lets the number 1 through
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;

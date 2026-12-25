@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { KEEP, createStore, cupsRule, keyOf, readCups, writeCups } from '../pop/src/cup/store.js';
 import { codeOf, encodeCup } from '../pop/src/cup/link.js';
 import { choose, createCup, undo } from '../pop/src/cup/rules.js';
+import { exportAll, importAll } from '../src/progress.js';
 
 const saved = new Map();
 globalThis.localStorage = { getItem: (k) => saved.get(k) ?? null, setItem: (k, v) => { saved.set(k, String(v)); } };
@@ -10,6 +11,8 @@ beforeEach(() => saved.clear());
 
 const cup = (name, picks = [], size = 8) => createCup(Array.from({ length: size }, (_, i) => codeOf(`${name} ${i}`)), picks);
 const game = (name, picks, friend = null, by = 'me_') => ({ kind: 'song', cup: cup(name, picks), by, friend });
+// Not text, though some of it looks like text to a pattern: String([1]) is '1'.
+const ODD = [0, 1, 10, true, [], [1], ['01'], [''], [null], {}, { length: 1 }, { toString: 1, valueOf: 1 }];
 const FULL = [0, 1, 0, 1, 1, 0, 1];
 
 test('a cup in progress is there again after a reload, at the same match', () => {
@@ -130,9 +133,29 @@ test('damaged storage is read as far as it is good, and never throws', () => {
   const good = JSON.parse(writeCups([game('a', [1])])).cups[0];
   for (const text of [null, '', 'x', '5', 'null', '[]', '{}', '{"v":1}', '{"v":2,"cups":[]}', '{"v":1,"cups":{}}']) assert.deepEqual(readCups(text), []);
   const other = encodeCup('song', cup('z', FULL));
-  const bad = [null, 5, {}, { cup: good.cup }, { ...good, picks: '2' }, { ...good, picks: 7 }, { ...good, picks: '0'.repeat(8) }, { cup: 'nonsense', picks: '' }, { cup: other, picks: '' }];
+  const bad = [null, 5, {}, { cup: good.cup }, { ...good, picks: '2' }, { ...good, picks: '0'.repeat(8) }, { cup: 'nonsense', picks: '' }, { cup: other, picks: '' }, ...ODD.map((picks) => ({ ...good, picks }))];
+  for (const entry of bad) assert.deepEqual(readCups(JSON.stringify({ v: 1, cups: [entry] })), [], JSON.stringify(entry));
   assert.equal(readCups(JSON.stringify({ v: 1, cups: [...bad, good, good] })).length, 1, 'only the good one, once');
   assert.equal(readCups(JSON.stringify({ v: 1, cups: [{ ...good, friend: other }] }))[0].friend, null, 'choices for another cup are not a friend');
+  for (const odd of [...ODD, null]) {
+    const text = JSON.stringify({ v: 1, cups: [{ ...good, cup: odd }, { ...good, by: odd, friend: odd }] });
+    assert.deepEqual(readCups(text), [game('a', [1], null, null)], `mark and friend are dropped, the cup is not: ${text}`);
+  }
+});
+
+test('one damaged cup costs neither the other cups, nor the backup, nor an import', () => {
+  const good = JSON.parse(writeCups([game('a', [1])])).cups[0], cards = { a: ['Somebody'], s: [] };
+  for (const picks of ODD) {
+    const cups = { v: 1, cups: [{ ...good, picks }, good] };
+    saved.clear();
+    saved.set('encore.cup', JSON.stringify(cups)).set('encore.collection.v1', JSON.stringify(cards));
+    assert.deepEqual(createStore('encore.cup').current(), game('a', [1]));
+    const { keys } = JSON.parse(exportAll());
+    assert.deepEqual([keys['encore.cup'].cups, keys['encore.collection.v1']], [[good], cards], JSON.stringify(picks));
+    saved.clear();
+    assert.deepEqual(importAll({ app: 'bias-roulette', format: 1, keys: { 'encore.cup': cups, 'encore.collection.v1': cards } }), { ok: true, added: 1 });
+    assert.deepEqual(readCups(saved.get('encore.cup')), [game('a', [1])]);
+  }
 });
 
 test('the list has an end, and blocked storage still lets you play', () => {
