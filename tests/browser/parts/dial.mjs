@@ -113,7 +113,7 @@ export default [{
     // Also when the page is still busy with the first click while the second waits: what counts is when it was pressed.
     await evaluate(`document.addEventListener('click', () => { for (const end = performance.now() + 700; performance.now() < end;); }, { once: true })`);
     await doubleClick(hub);
-    assert.equal(await later(1200, label), 'Stop', 'a double click does not stop the dial');
+    assert.equal(await later(1100, label), 'Stop', 'a double click does not stop the dial');
     await brakes(page, () => mouse(hub));
     // The length of a round. It counts for the next one, and at once when nothing has begun.
     await evaluate('localStorage.setItem("bias-roulette.round", "full")');
