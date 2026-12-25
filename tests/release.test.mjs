@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkVersion, notesFor } from '../scripts/release.mjs';
+import { spawnSync } from 'node:child_process';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkVersion, earlierRelease, notesFor } from '../scripts/release.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
 
 const files = (version, shown = version) => ({ packageJson: JSON.stringify({ version }), versionJs: `export const VERSION = '${shown}';\n` });
 
@@ -17,4 +24,41 @@ test('release notes are the text under the version in the changelog, and nothing
   assert.equal(notesFor(changelog, '2.0.0'), '### New\n- Cups.\n');
   assert.equal(notesFor(changelog, '1.2.0'), '- Older.\n');
   for (const version of ['2.0', '3.0.0', '1.1.1']) assert.throws(() => notesFor(changelog, version), /has no text under/);
+});
+
+/** A folder with these files (path -> text), removed after the test. */
+async function folderWith(t, files) {
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'bias-release-test-'));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  for (const [name, text] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(folder, name)), { recursive: true });
+    await writeFile(path.join(folder, name), text);
+  }
+  return folder;
+}
+const RELEASE = {
+  'SHA256SUMS.txt': ['companion', 'site'].map((part) => `${'0a'.repeat(32)}  bias-roulette-1.1.0-${part}.zip\n`).join(''),
+  'notes.md': 'Old.\n', 'bias-roulette-1.1.0-companion.zip': 'c', 'bias-roulette-1.1.0-site.zip': 's',
+};
+
+test('npm run release refuses a folder with other files in it and deletes nothing', async (t) => {
+  const mine = await folderWith(t, { 'notes.txt': 'mine', 'photos/mine.txt': 'mine too' });
+  const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  const run = spawnSync(process.execPath, ['scripts/release.mjs', `v${version}`, mine], { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /holds files that are not from an earlier release\. Nothing was changed/);
+  assert.deepEqual((await readdir(mine)).sort(), ['notes.txt', 'photos']);
+  assert.equal(await readFile(path.join(mine, 'photos/mine.txt'), 'utf8'), 'mine too');
+});
+
+test('only a new, empty or earlier release folder may be written to', async (t) => {
+  const empty = await folderWith(t, {});
+  assert.deepEqual(await earlierRelease(empty), []);
+  assert.deepEqual(await earlierRelease(path.join(empty, 'new')), []);
+  assert.deepEqual((await earlierRelease(await folderWith(t, RELEASE))).sort(), Object.keys(RELEASE).sort());
+  const refused = [root, path.join(root, '..'), ...await Promise.all([
+    { ...RELEASE, 'photo.jpg': 'mine' }, { ...RELEASE, 'bias-roulette-0.9.0-site.zip': 'not in the sums' },
+    { 'notes.md': 'my own notes' }, { 'SHA256SUMS.txt': `${'0a'.repeat(32)}  other.iso\n`, 'other.iso': 'mine' },
+  ].map((files) => folderWith(t, files)))];
+  for (const folder of refused) await assert.rejects(earlierRelease(folder), /not from an earlier release/, folder);
 });

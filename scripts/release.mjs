@@ -6,9 +6,11 @@
 //   bias-roulette-2.0.0-companion.zip   the companion's source; unpack it in the same place as the site
 //   SHA256SUMS.txt                      check with: sha256sum -c SHA256SUMS.txt
 //   notes.md                            this version's part of CHANGELOG.md
+//
+// OUTPUT_FOLDER is new, empty, or holds an earlier release, which is replaced. Any other folder is refused and left as it is.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -33,20 +35,34 @@ export function checkVersion(tag, { packageJson, versionJs }) {
   return version;
 }
 
-const git = (args, env) => execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'core.safecrlf=false', ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
+/** The files of an earlier release in this folder, none when it is empty or new. An error when it holds anything else. */
+export async function earlierRelease(folder) {
+  const names = await readdir(folder).catch((error) => { if (error.code === 'ENOENT') return []; throw error; });
+  if (!names.length) return names;
+  const sums = await readFile(path.join(folder, 'SHA256SUMS.txt'), 'utf8').catch(() => '');
+  const ours = new Set(['SHA256SUMS.txt', 'notes.md', ...[...sums.matchAll(/^[0-9a-f]{64}  (bias-roulette-[\w.-]+\.zip)$/gm)].map((match) => match[1])]);
+  if (ours.size === 2 || names.some((name) => !ours.has(name))) {
+    throw new Error(`${folder} holds files that are not from an earlier release. Nothing was changed. Choose a new or empty folder.`);
+  }
+  return names;
+}
+
+const git = (args, env, input) => execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'core.safecrlf=false', ...args], { cwd: root, encoding: 'utf8', input, env: { ...process.env, ...env } }).trim();
 
 async function main([tag, target = '.cache/release']) {
   const read = (file) => readFile(path.join(root, file), 'utf8');
   const version = checkVersion(tag, { packageJson: await read('package.json'), versionJs: await read('src/version.js') });
   const notes = notesFor(await read('CHANGELOG.md'), version);
-  if (git(['status', '--porcelain', '--untracked-files=no'])) throw new Error('There are changes that are not committed. A release holds only what is in the commit.');
   const output = path.resolve(root, target);
-  await rm(output, { recursive: true, force: true });
-  await mkdir(output, { recursive: true });
+  await earlierRelease(output); // before the build, so that a wrong folder is refused at once
+  if (git(['status', '--porcelain', '--untracked-files=no'])) throw new Error('There are changes that are not committed. A release holds only what is in the commit.');
   const temp = await mkdtemp(path.join(os.tmpdir(), 'bias-release-'));
   try {
-    const site = path.join(temp, 'site');
+    const site = path.join(temp, 'site'), made = path.join(temp, 'made');
+    await mkdir(made);
     execFileSync(process.execPath, ['scripts/build-static.mjs', site], { cwd: root, stdio: 'inherit' });
+    const published = (await readdir(site, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile())
+      .map((entry) => path.relative(site, path.join(entry.parentPath, entry.name)).split(path.sep).join('/')).sort();
     await copyFile(path.join(root, 'LICENSE'), path.join(site, 'LICENSE'));
 
     // git writes the archives, from a throwaway index and object store: the same commit gives the same archive again.
@@ -54,30 +70,41 @@ async function main([tag, target = '.cache/release']) {
     const index = { GIT_INDEX_FILE: path.join(temp, 'index'), GIT_OBJECT_DIRECTORY: path.join(temp, 'objects'), GIT_ALTERNATE_OBJECT_DIRECTORIES: objects, TZ: 'UTC' };
     await mkdir(index.GIT_OBJECT_DIRECTORY);
     const date = git(['log', '-1', '--format=%cI']);
-    const archive = (name, tree) => git(['archive', '--format=zip', `--mtime=${date}`, `--prefix=bias-roulette-${version}/`, '-o', path.join(output, name), tree], index);
+    const archive = (name, tree) => git(['archive', '--format=zip', `--mtime=${date}`, `--prefix=bias-roulette-${version}/`, '-o', path.join(made, name), tree], index);
     git(['--work-tree', site, 'add', '--all', '--force', '--', ':/'], index);
     archive(`bias-roulette-${version}-site.zip`, git(['write-tree'], index));
 
-    // The companion needs to know which files of the game it may serve; its own licence copy keeps the two archives apart.
+    // The companion serves only what site-files.json names. The build gives files names of its own, so this list is the
+    // list of the built files, not the one in the repository. Its own licence copy keeps the two archives apart.
+    const list = git(['hash-object', '-w', '--stdin'], index, JSON.stringify(published, null, 2) + '\n');
     git(['read-tree', '--empty'], index);
-    for (const line of git(['ls-tree', '-r', 'HEAD', '--', 'companion', 'site-files.json']).split('\n')) {
-      const [, mode, id, file] = line.match(/^(\d+) blob (\w+)\t(.+)$/);
-      git(['update-index', '--add', '--cacheinfo', `${mode},${id},${file}`], index);
-    }
-    git(['update-index', '--add', '--cacheinfo', `100644,${git(['rev-parse', 'HEAD:LICENSE'])},companion/LICENSE`], index);
+    git(['update-index', '--add', '--index-info'], index, [
+      git(['ls-tree', '-r', 'HEAD', '--', 'companion']),
+      `100644 blob ${list}\tsite-files.json`,
+      `100644 blob ${git(['rev-parse', 'HEAD:LICENSE'])}\tcompanion/LICENSE`,
+    ].join('\n') + '\n');
     archive(`bias-roulette-${version}-companion.zip`, git(['write-tree'], index));
+    await publish(made, output, [`bias-roulette-${version}-companion.zip`, `bias-roulette-${version}-site.zip`], notes);
   } finally {
     await rm(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
+  console.log(`In ${output}`);
+}
+
+/** Put the finished archives in place of an earlier release. Only files of that release are deleted, by name. */
+async function publish(made, output, archives, notes) {
   const sums = [];
-  for (const name of [`bias-roulette-${version}-companion.zip`, `bias-roulette-${version}-site.zip`]) {
-    const data = await readFile(path.join(output, name));
+  for (const name of archives) {
+    const data = await readFile(path.join(made, name));
     sums.push(`${createHash('sha256').update(data).digest('hex')}  ${name}\n`);
     console.log(`${name}  ${(data.length / 1e6).toFixed(1)} MB`);
   }
+  for (const name of await earlierRelease(output)) await rm(path.join(output, name));
+  await mkdir(output, { recursive: true });
+  // The sums first: they say which files are ours, also when this is interrupted.
   await writeFile(path.join(output, 'SHA256SUMS.txt'), sums.join(''));
   await writeFile(path.join(output, 'notes.md'), notes);
-  console.log(`In ${output}`);
+  for (const name of archives) await copyFile(path.join(made, name), path.join(output, name));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
