@@ -46,7 +46,7 @@ export function createTabGate() {
   };
 }
 
-export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
+export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart } = {}) {
   let player = null, generation = 0, pauseMessage = null, tapButton = null, observer = null;
   let ready = false;
   let share = 0;       // how much of the player is on screen, 0 to 1
@@ -69,6 +69,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     wanted = held = false;
     asked = true;
     for (const other of players) if (other !== self) other.pause();
+    onStart?.();
     player.playVideo();
   }
   function check() {

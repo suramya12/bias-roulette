@@ -167,7 +167,10 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   };
   /** What the expression gives this many milliseconds from now. The page keeps the time: an answer may be on its way much longer. */
   const later = (ms, expression) => evaluate(`new Promise((done) => setTimeout(done, ${ms})).then(() => (${expression}))`);
-  const size = ([width, height], mobile = height !== 900 && width < 1000) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  const size = async ([width, height], mobile = height !== 900 && width < 1000) => {
+    await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    await evaluate('new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(0))))'); // the page hears of it with the next picture
+  };
   const motion = (value) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
   const mouse = async (point, clickCount = 1) => {
     for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount, ...point });

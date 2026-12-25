@@ -85,11 +85,20 @@ export class Dial {
   /** The hub's colour runs over the face for a moment. */
   flood() { if (!reduced.matches && !document.hidden) { this.flooded = performance.now(); this.wake(); } }
 
+  /** At its new place now. */
+  arrive() {
+    if (!this.tween) return;
+    this.geo = this.tween.to;
+    this.tween = null;
+    this.hooks.geo?.(this.geo);
+    this.draw();
+  }
+
   /** Everything at rest now, on its result. For a page that goes out of sight. */
   land() {
     this.turning.land();
     this.flush();
-    if (this.tween) { this.geo = this.tween.to; this.tween = null; this.hooks.geo?.(this.geo); }
+    this.arrive();
     if (this.fading) { this.fade = this.fading.to; const { done } = this.fading; this.fading = null; done(); }
     this.flooded = null;
     this.wake();

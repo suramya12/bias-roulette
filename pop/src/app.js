@@ -112,7 +112,7 @@ function init(data) {
   const context = Object.freeze({
     side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
-    sound, songCard, artistCard, createPlayer, desk: (section) => stage.desk(section),
+    sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear() }), desk: (section) => stage.desk(section),
   });
   const mounted = new Set();
   let current = null;

@@ -230,6 +230,8 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
   document.fonts?.load(`500 20px "Instrument Sans"`).then(() => { dial.names = null; dial.wake(); if (current) current.on.place?.(area); });
 
   return {
+    /** A video starts: the dial does not take its time any more to get out of the way. */
+    clear() { dial.arrive(); },
     /** The desk of a mode: the same one every time. */
     desk({ id }) {
       if (!desks.has(id)) desks.set(id, createDesk());

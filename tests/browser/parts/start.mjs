@@ -14,7 +14,7 @@ const checkHitAreas = async ({ evaluate }, selector) => {
 };
 
 const side = ['document.querySelector(".hint")?.textContent', '.top button, #hubLabel'];
-const pages = [['', '[...document.querySelectorAll(".band small")].every((node) => node.textContent)', 'header button, main button, .band-text'], ['kpop/', ...side], ['pop/', ...side], ['anime/', ...side], ['bollywood/', ...side]];
+const pages = [['', 'document.querySelectorAll(".band small").length === 4 && [...document.querySelectorAll(".band small")].every((node) => node.textContent)', 'header button, main button, .band-text'], ['kpop/', ...side], ['pop/', ...side], ['anime/', ...side], ['bollywood/', ...side]];
 
 export default pages.map(([at, ready, targetSelector]) => ({
   name: `start: ${at || 'home page'}`,

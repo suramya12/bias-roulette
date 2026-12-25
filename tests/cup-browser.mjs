@@ -74,8 +74,9 @@ try {
     await cdp('Fetch.enable', { patterns: ['https://i.ytimg.com/*', 'https://*.wikimedia.org/*', 'https://www.youtube.com/*'].map((urlPattern) => ({ urlPattern })) });
     await cdp('Emulation.setFocusEmulationEnabled', { enabled: true });
     if (calm) await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    const size = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 900 });
-    await size(width, height);
+    const measure = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 900 });
+    const size = async (w, h) => { await measure(w, h); await ev('new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(0))))'); }; // the page hears of it with the next picture
+    await measure(width, height);
     await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__songs=[];document.addEventListener('bias:songs',e=>__songs.push(e.detail.ids));
       window.$=(s)=>document.querySelector(s);window.$$=(s)=>[...document.querySelectorAll(s)];window.__shown=(n)=>!!n&&n.getClientRects().length>0;window.__rolling=()=>$('#hubLabel').textContent==='Stop';${before}` });
     const ev = async (expression) => {

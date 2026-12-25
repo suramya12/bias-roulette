@@ -74,7 +74,8 @@ img { display: block; }
 #dial { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
 #dial.over { cursor: grab; }
 #dial.held { cursor: grabbing; }
-#hub { position: fixed; z-index: 3; border-radius: 50%; background: var(--accent); color: var(--on-accent); user-select: none; -webkit-user-select: none; transition: background .3s; }
+#hub { position: fixed; z-index: 3; border-radius: 50%; background: var(--accent); color: var(--on-accent); user-select: none; -webkit-user-select: none; transition: background .3s, color .3s; }
+@media (prefers-reduced-motion: reduce) { #hub { transition: none; } }
 #hub:hover { background: color-mix(in srgb, var(--accent) 90%, var(--press)); }
 #hub:active { background: color-mix(in srgb, var(--accent) 80%, var(--press)); transition-duration: 0s; }
 #hub:focus-visible { outline: 3px solid var(--on-accent); outline-offset: -10px; }
@@ -128,7 +129,7 @@ img { display: block; }
 .picture-box { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--sleeve); }
 .photo .picture-box { background: var(--rule); }
 .picture img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
-.picture figcaption, .credit { color: var(--mid); font-size: 14px; line-height: 1.3; }
+.picture figcaption, .credit { overflow-wrap: anywhere; color: var(--mid); font-size: 14px; line-height: 1.3; }
 .picture figcaption:empty { display: none; }
 .picture figcaption a, .credit a { text-decoration: underline 1px var(--rule); text-underline-offset: 3px; }
 .words .picture-box { padding: 20px; color: var(--on-sleeve); }
