@@ -47,13 +47,14 @@ if not (folder / "youtube.json").exists():
     if behaviour == "deaf":
         time.sleep(60)
     (folder / "youtube.json").write_text("{}")
+    note("checked")
 if job.get("check"):
     emit(type="checked")
     sys.exit(0)
 emit(type="stage", stage="downloading")
 note("download")
 part = folder / "media.part"
-for step in range(int(part.read_text()) if part.exists() else 0, 1 if behaviour.startswith("quick") else 40):
+for step in range(int(part.read_text()) if part.exists() else 0, 1 if behaviour.startswith("quick") else 200 if behaviour == "long" else 40):
     if stop.wait(float(os.environ.get("FAKE_STEP", 0.02))):
         emit(type="stopped")
         sys.exit(0)

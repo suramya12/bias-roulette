@@ -2,6 +2,7 @@ import http.client
 import json
 import socket
 import threading
+import time
 
 import pytest
 
@@ -74,6 +75,16 @@ def test_only_published_files_are_served(server, path):
 def test_other_pages_cannot_queue_anything(server, change, status):
     assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG]}, **change)[0] == status
     assert not server.queue.list()
+
+
+def test_a_refusal_arrives_even_when_the_body_is_slow(server):
+    with socket.create_connection(("127.0.0.1", server.guard.port), timeout=5) as line:
+        line.sendall(f"POST /_companion/jobs HTTP/1.1\r\nHost: {server.guard.host}\r\nContent-Length: 20\r\n\r\n".encode())
+        for _ in range(4):
+            time.sleep(0.1)
+            line.sendall(b"12345")
+        answer = b"".join(iter(lambda: line.recv(4096), b""))
+    assert answer.startswith(b"HTTP/1.1 401") and b"Open the link" in answer
 
 
 def test_other_pages_cannot_read_the_queue(server):

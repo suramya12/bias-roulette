@@ -215,6 +215,10 @@ class Handler(BaseHTTPRequestHandler):
             pass  # the page was closed, or the companion is stopping
 
     def do_POST(self) -> None:
+        # Read first, judge then: closing on an unread body would throw our answer away with it.
+        length = self.headers.get("Content-Length", "")
+        fits = length.isdigit() and int(length) <= MAX_BODY
+        sent = self.rfile.read(int(length)) if fits else b""
         guard = self.server.guard
         if not guard.host_ok(self.headers):
             return self._refuse(421, "Wrong host.")
@@ -222,11 +226,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._refuse(401, "Open the link that the companion printed.")
         if not guard.write_ok(self.headers):
             return self._refuse(403, "Not from this page.")
-        length = self.headers.get("Content-Length", "")
-        if not length.isdigit() or int(length) > MAX_BODY:
+        if not fits:
             return self._refuse(413, "The request is too large.")
         try:
-            body = json.loads(self.rfile.read(int(length)) or b"{}")
+            body = json.loads(sent or b"{}")
             if not isinstance(body, dict):
                 raise ValueError
         except ValueError:

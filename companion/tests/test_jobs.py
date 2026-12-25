@@ -119,13 +119,12 @@ def diary(queue):
 
 def test_the_next_song_is_checked_while_the_current_one_saves(make_queue, until):
     queue = make_queue(1)
-    jobs = [queue.add(song(name)) for name in ("slow", "wait-a", "wait-b")]
+    jobs = [queue.add(song(name)) for name in ("long", "wait-a", "wait-b")]
     until(lambda: all(status(queue, job) == "done" for job in jobs))
     book = diary(queue)
     at = {(what, name): when for when, what, name in book}
-    assert at["check", "wait-a"] < at["done", "slow"]
-    assert at["download", "wait-a"] - at["done", "slow"] < 0.6  # its own check takes that long
-    assert sorted(name for _, what, name in book if what == "check") == ["slow", "wait-a", "wait-b"]  # each one once
+    assert at["checked", "wait-a"] < at["done", "long"] < at["download", "wait-a"]
+    assert sorted(name for _, what, name in book if what == "check") == ["long", "wait-a", "wait-b"]  # each one once
 
 
 def test_a_song_that_cannot_be_saved_is_found_early(make_queue, until):
@@ -146,7 +145,7 @@ def test_resuming_does_not_ask_youtube_again(make_queue, until):
     stages = []
     until(lambda: stages.append(queue.get(job["id"]).get("stage")) or status(queue, job) == "done")
     assert "checking" not in stages, "and the page does not say so either"
-    assert [what for _, what, _ in diary(queue)] == ["check", "download", "download", "done"]
+    assert [what for _, what, _ in diary(queue)] == ["check", "checked", "download", "download", "done"]
 
 
 def test_cancelling_a_song_during_its_early_check_leaves_nothing(make_queue, until):
