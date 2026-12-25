@@ -58,6 +58,6 @@ test('any single changed character is either refused or still a valid cup', () =
 test('the link to send works for a friend, also when the page runs on your own computer', () => {
   const published = 'https://example.org/bias/kpop/';
   assert.equal(linkTo('X', { page: { href: 'https://example.org/bias/kpop/index.html?a=1#cup' }, published }), 'https://example.org/bias/kpop/index.html#cup=X');
-  for (const host of ['localhost:5174', '127.0.0.1:80', '[::1]:9']) assert.equal(linkTo('X', { page: { href: `http://${host}/kpop/` }, published }), `${published}#cup=X`);
+  for (const host of ['localhost:5174', '127.0.0.1:80', '[::1]:9', '192.168.0.7:5173']) assert.equal(linkTo('X', { page: { href: `http://${host}/kpop/` }, published }), `${published}#cup=X`);
   assert.equal(linkTo('X', { page: { href: 'http://localhost:5174/kpop/' }, published: undefined }), 'http://localhost:5174/kpop/#cup=X');
 });

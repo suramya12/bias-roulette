@@ -58,10 +58,13 @@ export function decodeCup(payload) {
   return { ok: true, kind: KINDS[letter], cup: createCup(entrants, bits.slice(0, matches)) };
 }
 
-/** The address a friend can open. On your own computer the page has an address nobody else can reach, so take the public one. */
+/**
+ * The address a friend can open. A copy of the game on your own computer or network runs without https and
+ * has an address that nobody else can reach, so there the link leads to the published page.
+ */
 export function linkTo(payload, { page, published }) {
   const url = new URL(page.href);
-  if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+  if (url.protocol !== 'https:') {
     try { return `${new URL(published).href}#cup=${payload}`; } catch { /* no public address known */ }
   }
   return `${url.origin}${url.pathname}#cup=${payload}`;
