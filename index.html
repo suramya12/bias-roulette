@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Spin for K-pop, Pop &amp; Latin, Anime, or Bollywood, and discover music videos.">
@@ -45,7 +45,7 @@
       <div class="record" aria-hidden="true">
         <div class="vinyl"><i></i></div>
         <div class="sleeve">
-          <div class="artwork"><img class="scene" src="landing-art/kpop-bg.webp" alt="" decoding="async"><img class="figure" src="landing-art/kpop-fg.webp" alt="" decoding="async"></div>
+          <div class="artwork"><picture><source media="(max-width: 760px)" srcset="landing-art/s/kpop-bg.webp"><img class="scene" src="landing-art/kpop-bg.webp" alt="" decoding="async"></picture><picture><source media="(max-width: 760px)" srcset="landing-art/s/kpop-fg.webp"><img class="figure" src="landing-art/kpop-fg.webp" alt="" decoding="async"></picture></div>
           <img class="mark" width="32" height="32" alt="" src="favicon.svg">
           <div class="barcode"></div>
         </div>

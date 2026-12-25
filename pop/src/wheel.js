@@ -3,11 +3,13 @@ import { spinPath, brakePath } from './spin-motion.js';
 import * as G from './game.js';
 import { reduced } from './cards.js';
 
+const FONT = '620 16px Outfit';
+
 export function createWheel(canvas) {
   const ctx = canvas.getContext('2d');
-  const theme = getComputedStyle(canvas);
-  const tint = theme.getPropertyValue('--tint').trim();
-  const wash = theme.getPropertyValue('--wash').trim();
+  // Styles and sizes are read once the browser has laid out the page by itself. To ask earlier makes it do that work
+  // twice, and on a phone each time is a tenth of a second in which nothing answers.
+  let wash, fontAsked = false, drawn = false;
   let labels = [], taken = [], rotation = 0, lastSize = 0;
   const wrap = canvas.parentElement;
   const pin = wrap.querySelector('.pointer');
@@ -15,7 +17,7 @@ export function createWheel(canvas) {
   const peek = wrap.querySelector('.wheel-peek');
   const button = wrap.querySelector('.spin');
   let finish = () => {}, brake = null, landed = -1;
-  let pinMotion, hoverFrame;
+  let pinMotion, hoverFrame, nameFrame;
 
   function illuminate(index, angle) {
     sector.hidden = index < 0;
@@ -50,8 +52,13 @@ export function createWheel(canvas) {
     const size = canvas.clientWidth;
     const n = labels.length;
     const px = Math.round(size * Math.min(devicePixelRatio || 1, 2.5));
+    if (!size) lastSize = 0; // off screen: draw again when it is back, the names may have changed
     if (!size || !n || (!force && px === lastSize)) return;
     lastSize = px;
+    cancelAnimationFrame(nameFrame);
+    wash ??= getComputedStyle(canvas).getPropertyValue('--wash').trim();
+    if (!fontAsked && !document.fonts.check(FONT)) document.fonts.load(FONT).then(() => requestAnimationFrame(() => draw(true)), () => {});
+    fontAsked = true;
     if (canvas.width !== px) canvas.width = canvas.height = px;
     const r = size / 2;
     const step = 2 * Math.PI / n;
@@ -69,7 +76,6 @@ export function createWheel(canvas) {
     ctx.fill();
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    const base = Math.min(18, r * .075, r * step * .37);
     for (let i = 0; i < n; i++) {
       ctx.save();
       ctx.rotate(-Math.PI / 2 + (i + .5) * step);
@@ -83,7 +89,6 @@ export function createWheel(canvas) {
       ctx.strokeStyle = '#ffffff35';
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = tint;
       ctx.save();
       ctx.rotate(-step / 2);
       ctx.beginPath();
@@ -91,6 +96,20 @@ export function createWheel(canvas) {
       ctx.fillStyle = '#fff6e0';
       ctx.fill();
       ctx.restore();
+      ctx.restore();
+    }
+    // The first time the names come one frame after the slices: both at once keep a phone busy for too long.
+    if (drawn) drawNames(r, step);
+    else nameFrame = requestAnimationFrame(() => drawNames(r, step));
+    drawn = true;
+  }
+
+  function drawNames(r, step) {
+    const base = Math.min(18, r * .075, r * step * .37);
+    for (let i = 0; i < labels.length; i++) {
+      ctx.save();
+      ctx.rotate(-Math.PI / 2 + (i + .5) * step);
+      ctx.globalAlpha = taken[i] ? .32 : 1;
       let text = labels[i];
       const width = r * .59;
       ctx.font = '620 ' + base + 'px Outfit, system-ui, sans-serif';
@@ -108,9 +127,10 @@ export function createWheel(canvas) {
     }
   }
 
-  new ResizeObserver(() => draw()).observe(canvas);
-  addEventListener('resize', () => draw());
-  document.fonts.ready.then(() => draw(true));
+  // The first drawing gets a frame of its own: together with the first layout it keeps a phone busy for too long.
+  const seen = new ResizeObserver(() => { if (lastSize) draw(); else requestAnimationFrame(() => draw()); });
+  seen.observe(canvas);
+  addEventListener('resize', () => { if (lastSize) draw(); }); // zoom: other pixels, same size on the page
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
 
   reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
@@ -124,7 +144,8 @@ export function createWheel(canvas) {
       wrap.classList.remove('landed');
       clearPeek();
       sector.style.setProperty('--arc', 360 / labels.length + 'deg');
-      draw(true);
+      if (lastSize) draw(true);
+      else { seen.unobserve(canvas); seen.observe(canvas); } // the first time: called after the next layout
       canvas.setAttribute('aria-label', name);
     },
     finish: () => finish(),

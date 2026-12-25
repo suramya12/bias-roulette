@@ -14,7 +14,8 @@ export function createCollection({ context, cards }) {
   const { config, deck, songsById, portraits, artistCard, songCard, createPlayer } = context;
   const $ = (s) => document.querySelector(s);
   const dialog = $('#binder'), body = $('#binderBody'), grid = $('#binderGrid'), more = $('#moreCards'), search = $('#binderSearch');
-  const artists = [...deck.artists].sort((a, b) => b.power - a.power || a.name.localeCompare(b.name));
+  let sorted; // made when the dialog first opens: the first comparison of names alone takes a phone 60 ms
+  const byStrength = () => (sorted ??= [...deck.artists].sort((a, b) => b.power - a.power || a.name.localeCompare(b.name)));
   const player = createPlayer($('#binderPlayer'));
   let tab = 'a', ownedOnly = false, opened = null; // opened: the id of the card on show, else null
 
@@ -24,7 +25,7 @@ export function createCollection({ context, cards }) {
 
   function render() {
     const { a, s } = cards();
-    const have = new Set(tab === 'a' ? a : s);
+    const have = new Set(tab === 'a' ? a : s), artists = byStrength();
     const all = tab === 'a' ? artists : deck.songs;
     $('#bA').textContent = `${artists.filter((x) => a.includes(x.name)).length}/${artists.length}`;
     $('#bS').textContent = `${deck.songs.filter((x) => s.includes(x.id)).length}/${deck.songs.length}`;

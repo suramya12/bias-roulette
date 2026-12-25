@@ -4,6 +4,8 @@
   "landing.js",
   "favicon.svg",
   "og.png",
+  "manifest.webmanifest",
+  "icons/",
   "landing-art/",
   "data/landing.json",
   "data/sets.json",

@@ -1,0 +1,207 @@
+// The public site, built from the files in site-files.json:
+//   - scripts, styles, pictures and the font get their content hash in the name, so a browser may keep them for good
+//     and a new build can never meet an old file; every file is also there under its own name, for older links
+//   - each side's data holds only the songs that can be won
+//   - pages say up front what they will need (preload)
+//   - sw.js keeps a copy of the pages a visitor opened, for use without a connection (worker.js explains how)
+// Same input, same bytes: nothing here depends on the time, the computer or the order of a folder listing.
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { kind, mapRefs, namesIn, relative, target } from './refs.mjs';
+import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
+
+/** Written here, not in site-files.json: the build puts them together, and no page of the repository uses them. */
+const PARTS = {
+  'pwa/client.js': new URL('./client.js', import.meta.url),
+  'pwa/client.css': new URL('./client.css', import.meta.url),
+};
+const WORKER = new URL('./worker.js', import.meta.url);
+const NO_WORKER = new URL('./remove-worker.js', import.meta.url);
+const TEXT = new Set(['html', 'js', 'css', 'json', 'svg', 'txt', 'webmanifest']);
+const PICTURE = new Set(['svg', 'png', 'webp']);
+const HASHED = new Set(['js', 'css', 'woff2', ...PICTURE]);
+const sha = (content) => createHash('sha256').update(content).digest('hex');
+const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The published files by path: text with \n line ends whatever git did to them, everything else as bytes. */
+async function readFiles(root) {
+  const files = new Map();
+  const add = async (rel, from = path.join(root, rel)) => {
+    if ((await stat(from)).isDirectory()) {
+      for (const name of await readdir(from)) await add(path.posix.join(rel, name));
+      return;
+    }
+    const body = await readFile(from);
+    files.set(rel, TEXT.has(kind(rel)) ? body.toString('utf8').replace(/\r\n/g, '\n') : body);
+  };
+  for (const rel of JSON.parse(await readFile(path.join(root, 'site-files.json'), 'utf8'))) await add(rel);
+  for (const [rel, from] of Object.entries(PARTS)) await add(rel, fileURLToPath(from));
+  return new Map([...files].sort(([a], [b]) => byName(a, b)));
+}
+
+async function trim(root, files) {
+  const { DECKS, collectible } = await import(pathToFileURL(path.join(root, 'pop/src/deck.js')));
+  for (const [side, { pool }] of Object.entries(DECKS)) {
+    const name = `${side}/data/data.json`, photos = `${side}/data/portraits.json`;
+    const data = JSON.parse(files.get(name));
+    const slim = slimData(data, collectible(data, pool));
+    files.set(name, JSON.stringify(slim));
+    files.set(photos, JSON.stringify(slimPortraits(JSON.parse(files.get(photos)), slim)));
+  }
+  for (const [file, text] of files) {
+    if (kind(file) === 'js' || kind(file) === 'css') files.set(file, dropComments(text, kind(file) === 'css'));
+  }
+}
+
+/** Direct references of a file to other published files. Stops the build when one leads nowhere. */
+function references(file, files) {
+  const found = new Set(), text = files.get(file);
+  if (typeof text !== 'string') return found;
+  if (kind(file) === 'js') {
+    const spans = comments(text);
+    const inComment = (at) => spans.some(([start, end]) => at >= start && at < end);
+    for (const m of text.matchAll(/\bimport\(\s*(?!['"]|new URL\(\s*['"])/g)) {
+      if (!inComment(m.index)) throw new Error(`${file}: import() needs a plain './file.js', so that the build can follow it`);
+    }
+    for (const m of text.matchAll(/(?:^|\n)[^\n]*?\b(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"\n]+)['"]/g)) {
+      const at = m.index + m[0].length - 1;
+      if (!inComment(at) && !files.has(target(file, m[1]))) throw new Error(`${file} imports ${m[1]}, which is not published (site-files.json)`);
+    }
+  }
+  mapRefs(file, text, (to) => { if (files.has(to)) found.add(to); });
+  return found;
+}
+
+/** Everything reachable from `start` through `next(file)`, `start` included, sorted. */
+function closure(start, next) {
+  const seen = new Set(), queue = [start].flat();
+  while (queue.length) {
+    const file = queue.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    queue.push(...next(file));
+  }
+  return [...seen].sort(byName);
+}
+
+const staticImports = (file, text) => {
+  const found = [];
+  const code = text.replace(/\bimport\s*\(/g, 'later(');
+  mapRefs(file, code.replace(/\bnew URL\(/g, 'later('), (to) => { found.push(to); });
+  return found;
+};
+
+/**
+ * copies: what the offline copy may hold, name -> start of its SHA-256. offline: what each page needs of that.
+ * @returns {Promise<{ files: Map<string, string | Buffer>, build: string, copies: Record<string, string>, offline: Record<string, { name: string, files: string[], seen: string[] }> }>}
+ */
+export async function buildFiles({ root, worker = true }) {
+  const files = await readFiles(root);
+  await trim(root, files);
+  const pages = [...files.keys()].filter((file) => kind(file) === 'html');
+
+  // A name changes when the file changes, or anything it refers to: old and new files never mix.
+  const refs = new Map([...files.keys()].map((file) => [file, references(file, files)]));
+  const sums = new Map([...files].map(([file, body]) => [file, sha(body)]));
+  const deps = (file) => [...refs.get(file)].filter((to) => HASHED.has(kind(to)));
+  const hashedName = (file) => {
+    const id = sha(closure(file, deps).map((f) => `${f} ${sums.get(f)}\n`).join('')).slice(0, 10);
+    return file.replace(/(\.\w+)$/, `.${id}$1`);
+  };
+  const names = new Map([...files.keys()].filter((file) => HASHED.has(kind(file))).map((file) => [file, hashedName(file)]));
+
+  const out = new Map();
+  const used = new Set(closure([...pages, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => names.has(file)));
+  for (const [file, body] of files) {
+    if (file.startsWith('pwa/') && !worker) continue;
+    const text = typeof body !== 'string' ? body : mapRefs(file, body, (to) => names.has(to) && relative(file, names.get(to)));
+    if (used.has(file)) out.set(names.get(file), text);
+    if (!file.startsWith('pwa/')) out.set(file, text);
+  }
+
+  // What a script names in some other way (fetch('data/data.json'), a picture in its markup) keeps its plain name.
+  const plain = new Map(pages.map((page) => [page, new Set()]));
+  const early = new Map(pages.map((page) => [page, new Set()]));
+  for (const page of pages) {
+    for (const file of closure([page], deps).filter((f) => kind(f) === 'js')) {
+      for (const name of namesIn(files.get(file))) {
+        const fromPage = target(page, name), fromFile = target(file, name);
+        if (refs.get(file).has(fromFile) && names.has(fromFile)) continue; // already points at the hashed file
+        for (const to of [fromPage, fromFile]) if (to && files.has(to)) plain.get(page).add(to);
+        // Data named from the page's own folder is fetched at once: ask for it with the page.
+        if (kind(name) === 'json' && fromPage.startsWith(`${path.posix.dirname(page)}/data/`) && files.has(fromPage)) early.get(page).add(fromPage);
+      }
+    }
+  }
+
+  for (const page of pages) {
+    const at = (file) => relative(page, names.get(file) ?? file);
+    const entries = [...refs.get(page)].filter((file) => kind(file) === 'js');
+    const modules = closure(entries, (file) => staticImports(file, files.get(file)).filter((to) => files.has(to)));
+    const lines = [
+      ...[...early.get(page)].sort(byName).map((file) => `<link rel="preload" href="${at(file)}" as="fetch" crossorigin>`),
+      ...modules.filter((file) => !entries.includes(file)).map((file) => `<link rel="modulepreload" href="${at(file)}">`),
+      `<link rel="manifest" href="${relative(page, 'manifest.webmanifest')}">`,
+      `<link rel="apple-touch-icon" href="${relative(page, 'icons/apple-touch-icon.png')}">`,
+      ...(worker ? [`<script type="module" src="${at('pwa/client.js')}"></script>`] : []),
+    ];
+    const html = out.get(page);
+    if (!html.includes('</head>')) throw new Error(`${page} has no </head>`);
+    out.set(page, html.replace('</head>', () => lines.map((line) => `  ${line}\n`).join('') + '</head>'));
+  }
+
+  // The copy for use without a connection, page by page: a visitor gets a copy of what they opened, and nothing else.
+  //   files  what the page cannot do without. The visit has just loaded it, so keeping it moves next to nothing.
+  //   seen   pictures that only a style names, for another side or another screen: kept if this browser showed them.
+  // A large sleeve picture is kept once it was shown; until then the small one stands in.
+  const small = {}, kept = new Map(), offline = {};
+  const address = (page) => page.replace(/(^|\/)index\.html$/, '$1');
+  const manifest = JSON.parse(files.get('manifest.webmanifest'));
+  for (const file of used) {
+    const thumb = path.posix.join(path.posix.dirname(file), 's', path.posix.basename(file));
+    if (names.has(thumb) && used.has(thumb)) small[names.get(file)] = names.get(thumb);
+  }
+  for (const page of pages) {
+    const all = closure([page, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => file !== page);
+    const named = new Set(all.concat(page).filter((file) => kind(file) !== 'css').flatMap((file) => [...refs.get(file)]));
+    const parts = { files: [...plain.get(page)], seen: [] };
+    for (const file of all) {
+      const name = names.get(file);
+      if (!(name in small)) parts[PICTURE.has(kind(file)) && !named.has(file) ? 'seen' : 'files'].push(name);
+    }
+    for (const file of [...parts.files, ...parts.seen]) kept.set(file, out.get(file));
+    kept.set(address(page), out.get(page));
+    const name = manifest.shortcuts.find(({ url }) => url === address(page))?.name ?? manifest.name;
+    offline[address(page)] = { name, files: parts.files.sort(byName), seen: parts.seen.sort(byName) };
+  }
+  const copies = Object.fromEntries([...kept].sort(([a], [b]) => byName(a, b)).map(([file, body]) => [file, sha(body).slice(0, 16)]));
+  const code = (await readFile(worker ? WORKER : NO_WORKER, 'utf8')).replace(/\r\n/g, '\n');
+  const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code).slice(0, 12);
+  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline, __SMALL__: small };
+  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES|SMALL)__/g, (key) => JSON.stringify(fill[key], null, 1)));
+  const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  out.set('build.json', `${JSON.stringify({ name: 'bias-roulette', version, build })}\n`);
+  return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {} };
+}
+
+/** Is this folder ours to empty: missing, empty, an earlier build, or the default place for one? */
+async function clear(output, always) {
+  const there = await readdir(output).catch(() => []);
+  const mark = await readFile(path.join(output, 'build.json'), 'utf8').then(JSON.parse, () => null);
+  if (there.length && !always && mark?.name !== 'bias-roulette') {
+    throw new Error(`${output} has other files in it. Choose an empty folder, or one that holds an earlier build.`);
+  }
+  await Promise.all(there.map((name) => rm(path.join(output, name), { recursive: true, force: true })));
+}
+
+export async function buildSite({ root, output, worker = true }) {
+  const result = await buildFiles({ root, worker });
+  await clear(output, path.resolve(output) === path.resolve(root, '.cache/site'));
+  for (const [file, body] of result.files) {
+    await mkdir(path.dirname(path.join(output, file)), { recursive: true });
+    await writeFile(path.join(output, file), body);
+  }
+  return result;
+}

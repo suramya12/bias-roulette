@@ -96,8 +96,10 @@ test('Top 100 Auto skips stale timers, resumes after three failures, waits for a
     assert.deepEqual(m.pulls.at(-1), { short: true });
     setTab(true); setTab(false);
     assert.equal(m.pulls.length, pulls + 1);
+    assert.match(get('#topAnnounce').textContent, /^Now playing #1/);
     for (let i = 0; i < 3; i++) {
       p.callbacks.onFail(p.plays.at(-1).token);
+      assert.equal(get('#topAnnounce').textContent, '#1: Song 1 by Artist.', 'a video that failed is not playing');
       if (i < 2) assert.equal(fire(), 4000);
     }
     assert.equal(autoInput.nextElementSibling.textContent, 'paused');

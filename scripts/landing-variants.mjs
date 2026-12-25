@@ -1,4 +1,4 @@
-// Generates 512w WebP (quality 0.84) variants under landing-art/s/ from landing-art/*.webp
+// Generates 512w WebP (quality 0.7) variants under landing-art/s/ from landing-art/*.webp
 // using headless Chrome over CDP.
 //
 //   node scripts/landing-variants.mjs           skip existing files
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WIDTH = 512;
-const QUALITY = 0.84;
+const QUALITY = 0.7;
 const DEFAULT_CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
