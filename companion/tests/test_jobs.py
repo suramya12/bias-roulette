@@ -117,7 +117,8 @@ def names(queue, open_only=True):
 
 
 def diary(queue):
-    return [(float(when), what, name) for when, what, name in map(str.split, (queue.private / "diary").read_text().splitlines())]
+    lines = [line.split() for part in (queue.private / "diary").iterdir() for line in part.read_text().splitlines()]
+    return sorted(((float(when), what, name) for when, what, name in lines), key=lambda entry: entry[0])
 
 
 def test_the_next_song_is_checked_while_the_current_one_saves(make_queue, until):
