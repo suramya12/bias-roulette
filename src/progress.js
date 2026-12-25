@@ -16,7 +16,7 @@
 //
 //   KEYS -> Map(storage key -> { read, merge })
 //     A new storage key gets one line in KEYS. A test fails when the game uses a key that is not here.
-//     A new shape for an old key keeps the name, and gets a migration with a test (tests/returning.test.mjs).
+//     A new shape for an old key keeps the name, and gets a migration with a test.
 //
 // Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one) and
 // `bias-roulette.companion.format` (belongs to the companion, not to the player's progress).

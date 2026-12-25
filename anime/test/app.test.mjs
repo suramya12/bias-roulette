@@ -36,6 +36,7 @@ class Element {
   querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   getBoundingClientRect() { return { left: 0, top: 0, width: 375, height: 300 }; }
   scrollIntoView() {}
+  dispatchEvent() {}
 }
 
 let serial = 0, now, timers, frames, instances, refs, store, root, globalEvents;
@@ -72,6 +73,9 @@ async function setup(saved = {}, { songs = fixture, failFetch = false, blockedSt
     innerWidth: 375, matchMedia: media, location: { search },
     addEventListener: (...args) => globalEvents.addEventListener(...args),
     ResizeObserver: class { observe() {} disconnect() {} },
+    MutationObserver: class { observe() {} },
+    // The player is fully on screen as soon as it is watched.
+    IntersectionObserver: class { constructor(fn) { this.fn = fn; } observe() { this.fn([{ intersectionRatio: 1 }]); } disconnect() {} },
     getComputedStyle: () => ({ getPropertyValue: () => '#ff2d55' }),
     fetch: async (path) => ({ ok: !failFetch, json: async () => path.endsWith('kinds.json') ? kinds : { songs } }),
     localStorage: { getItem(key) { if (blockedStorage) throw new Error('storage denied'); return store.get(key) ?? null; },
@@ -137,7 +141,7 @@ test('ignores an invalid forced ID and skips an unplayable catalog copy', async 
 test('all copies fail once each; Auto counts songs, waits four seconds and pauses on the third with Resume', async () => {
   await setup({ 'anime.auto': 'on' }); await pull();
   await failAll(); assert.deepEqual(JSON.parse(store.get('anime.strikes')), { a1000000000: 1, a2000000000: 1, a3000000000: 1 });
-  assert.equal(root.querySelector('.fallback').children[0].href, 'https://www.youtube.com/watch?v=a3000000000');
+  assert.equal(root.querySelector('.fallback').children[1].href, 'https://www.youtube.com/watch?v=a3000000000');
   assert.equal([...timers.values()].filter((t) => t.delay === 4000).length, 1);
   await time(3999); assert.equal(latest().id, 'a3000000000');
   await time(1); frame(); await settle(); assert.equal(latest().id, 'b1000000000');
@@ -152,7 +156,7 @@ test('all copies fail once each; Auto counts songs, waits four seconds and pause
 test('error 153 and autoplay blocking never strike or schedule a skip', async () => {
   await setup({ 'anime.auto': 'on' }); await pull();
   const first = latest(); emit(first, 'onAutoplayBlocked');
-  const tap = refs.player.querySelector('.tap-to-play'); assert.ok(tap); tap.fire('click'); assert.equal(first.plays, 1);
+  const tap = root.querySelector('.tap-to-play'); assert.ok(tap); tap.fire('click'); assert.equal(first.plays, 1);
   emit(first, 'onError', 153); await settle();
   assert.equal(store.has('anime.strikes'), false); assert.equal(instances.length, 1);
   assert.match(refs.playStatus.textContent, /153/); assert.equal(refs.autoState.textContent, 'on');
