@@ -4,7 +4,8 @@
 //   - A dialog or menu that opens over the player pauses it; closing it goes on where it was.
 //   - pause() keeps the video (for leaving a mode). Only stop() and the next video remove it.
 //   - One player at a time: a video that starts pauses the others.
-//   - Nothing is ever drawn over the player. Its messages and buttons go under it.
+//   - Nothing is ever drawn over the player. Its messages and buttons go under it, and the page header
+//     stops being sticky while a video passes its place. (The Collection scrolls below its own header.)
 // Each attempt owns its iframe and callbacks, so late YouTube events cannot affect its replacement.
 import { loadApi } from '../../src/youtube-api.js';
 import { isVideoId } from '../../src/validation.js';
@@ -13,7 +14,18 @@ import { announceVideo } from '../../src/events.js';
 const VISIBLE = 0.6; // YouTube asks for more than half
 const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
 const players = new Set();
-const recheck = () => { for (const player of players) player.check(); };
+const recheck = () => { freeHeader(); for (const player of players) player.check(); };
+
+/**
+ * The page header stays on top while the page scrolls, except where it would lie over a video:
+ * there it scrolls with the page, and it is back as soon as the video is past it. No layout moves.
+ */
+function freeHeader() {
+  const header = document.querySelector('.top');
+  if (!header) return;
+  const { height } = header.getBoundingClientRect();
+  header.classList.toggle('yield', [...players].some((player) => player.reaches(height)));
+}
 
 let watching = false;
 /** Dialogs and menus say that they opened or closed through their `open` attribute, whoever made them. */
@@ -21,6 +33,8 @@ function watchPage() {
   if (watching) return;
   watching = true;
   document.addEventListener('visibilitychange', recheck);
+  document.addEventListener('scroll', recheck, { capture: true, passive: true });
+  document.addEventListener('focusin', followFocus);
   new MutationObserver(recheck).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 }
 
@@ -32,6 +46,15 @@ function covered(host) {
   const box = host.getBoundingClientRect();
   return [...document.querySelectorAll('details[open] > .genre-menu, details[open] > .auto-menu')]
     .some((menu) => overlaps(menu.getBoundingClientRect(), box));
+}
+
+/**
+ * The keyboard reaches the header. The browser scrolls a little for that, which can bring a video to the
+ * header's place, and then the header leaves with the focus. Go to its own place at the top of the page.
+ */
+function followFocus({ target }) {
+  if (!target.closest?.('.top')) return;
+  requestAnimationFrame(() => { if (target.closest('.top').matches('.yield')) scrollTo({ top: 0, behavior: 'instant' }); });
 }
 
 /**
@@ -82,16 +105,22 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     if (asked && covered(host)) { hush(); held = true; return; }
     if ((wanted || held) && visible() && !covered(host)) start();
   }
-  const self = { check, pause() { held = false; hush(); } };
+  /** Is there a video in the top `height` pixels of the window? A player in a dialog is never under the page header. */
+  function reaches(height) {
+    if (!player || host.closest('dialog')) return false;
+    const box = host.getBoundingClientRect();
+    return box.height > 0 && box.top < height && box.bottom > 0;
+  }
+  const self = { check, reaches, pause() { held = false; hush(); } };
   players.add(self);
   watchPage();
 
   function observe() {
     observer?.disconnect();
     share = 0;
-    // The header stays on top while scrolling, so what is under it does not count as visible.
+    // The place of the header does not count as visible, although it makes room. A dialog clips its own content.
     const header = host.closest('dialog') ? 0 : document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
-    observer = new IntersectionObserver((entries) => { share = entries.at(-1).intersectionRatio; check(); },
+    observer = new IntersectionObserver((entries) => { share = entries.at(-1).intersectionRatio; freeHeader(); check(); },
       { rootMargin: `-${Math.ceil(header)}px 0px 0px 0px`, threshold: [0, 0.25, 0.5, VISIBLE, 0.75, 1] });
     observer.observe(host);
   }
@@ -103,6 +132,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     clearTap();
     try { player?.destroy?.(); } catch {}
     player = null;
+    freeHeader();
   }
   async function load(id, token, autoplay) {
     stop(); clearAutoPaused();

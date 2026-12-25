@@ -9,7 +9,6 @@ import { createCollection } from './collection.js';
 import { collectible } from './deck.js';
 import { Sound } from '../../src/sound.js';
 import { CREDIT_HOSTS, IMAGE_HOSTS, isVideoId, safeUrl } from '../../src/validation.js';
-import { playerRects } from '../../src/fx.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
@@ -89,7 +88,7 @@ function init(data) {
   function reportPassport() {
     passport.report(config.side, { owned: count(), total: deck.artists.length + deck.songs.length, ids: col.s.filter(isVideoId) });
     passport.loadSets().then((sets) => {
-      for (const set of passport.checkSets(sets).completed) toast(`Set complete: ${set.name}`);
+      for (const set of passport.checkSets(sets).completed) showToast(`Set complete: ${set.name}`);
     });
   }
   function win(kind, id) {
@@ -202,24 +201,4 @@ function init(data) {
   addEventListener('pagehide', () => { getMode(current).stop(); collection.stop(); });
   addEventListener('pageshow', (e) => { if (e.persisted) setMode(parseHash(location.hash)); });
   setMode(parseHash(location.hash));
-}
-
-/**
- * A message at the bottom of the window, or under the header when a video is at the bottom:
- * nothing may lie over a player.
- */
-function toast(text) {
-  showToast(text);
-  const stack = $('#toastStack');
-  const place = () => {
-    if (!stack.childElementCount) return;
-    const hit = (at) => {
-      stack.dataset.at = at;
-      const box = stack.getBoundingClientRect();
-      return playerRects().some((r) => box.left < r.right && r.left < box.right && box.top < r.bottom && r.top < box.bottom);
-    };
-    if (hit('bottom')) hit('top');
-    requestAnimationFrame(place);
-  };
-  place();
 }

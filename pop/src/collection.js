@@ -12,7 +12,7 @@ const fold = (s) => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toL
 export function createCollection({ context, cards }) {
   const { config, deck, songsById, portraits, artistCard, songCard, createPlayer } = context;
   const $ = (s) => document.querySelector(s);
-  const dialog = $('#binder'), grid = $('#binderGrid'), more = $('#moreCards'), search = $('#binderSearch');
+  const dialog = $('#binder'), body = $('#binderBody'), grid = $('#binderGrid'), more = $('#moreCards'), search = $('#binderSearch');
   const artists = [...deck.artists].sort((a, b) => b.power - a.power || a.name.localeCompare(b.name));
   const player = createPlayer($('#binderPlayer'));
   let tab = 'a', ownedOnly = false, opened = null; // opened: the id of the card on show, else null
@@ -74,12 +74,12 @@ export function createCollection({ context, cards }) {
   // ---------- one card ----------
   let scrolled = 0;
   function show(id, card, extra) {
-    if (opened == null) scrolled = dialog.scrollTop;
+    if (opened == null) scrolled = body.scrollTop;
     opened = id;
     dialog.classList.add('item-open');
     $('#binderItem').hidden = false;
     $('#binderCard').replaceChildren(card, ...extra);
-    dialog.scrollTop = 0;
+    body.scrollTop = 0;
     reveal(card);
     $('#binderBack').focus({ preventScroll: true });
   }
@@ -88,6 +88,11 @@ export function createCollection({ context, cards }) {
     $('#binderNow').replaceChildren(Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
     for (const row of $('#binderSongs').children) row.classList.toggle('playing', row.dataset.id === song.id);
     player.play(song.id);
+  }
+  /** After a tap far down the list: bring the player back, its top first when it does not fit whole. */
+  function showSlot() {
+    const slot = $('#binderSlot'), at = slot.getBoundingClientRect(), view = body.getBoundingClientRect();
+    if (at.top < view.top || at.bottom > view.bottom) slot.scrollIntoView({ block: 'start' });
   }
   function openSong(song) {
     $('#binderSongs').hidden = true;
@@ -116,7 +121,7 @@ export function createCollection({ context, cards }) {
       const text = Object.assign(document.createElement('span'), { className: 'row-text' });
       text.append(Object.assign(document.createElement('b'), { textContent: song.t }), Object.assign(document.createElement('span'), { textContent: song.by }));
       button.append(rank, text);
-      button.addEventListener('click', () => { play(song); $('#binderSlot').scrollIntoView({ block: 'nearest' }); });
+      button.addEventListener('click', () => { play(song); showSlot(); });
       li.append(button);
       return li;
     }));
@@ -131,7 +136,7 @@ export function createCollection({ context, cards }) {
     dialog.classList.remove('item-open');
     $('#binderItem').hidden = true;
     $('#binderCard').replaceChildren();
-    dialog.scrollTop = scrolled;
+    body.scrollTop = scrolled;
     [...grid.querySelectorAll('.card-open')].find((button) => button.dataset.open === id)?.focus({ preventScroll: true });
   }
   $('#binderBack').addEventListener('click', closeItem);

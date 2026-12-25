@@ -55,20 +55,22 @@ const markup = (config) => `
         <button class="chip-btn" id="binderOwned" type="button" aria-pressed="false">Collected only</button>
       </div>
     </div>
-    <div class="result" id="binderItem" hidden>
-      <div class="big-slot" id="binderCard"></div>
-      <div class="player-slot">
-        <div id="binderSlot">
-          <div class="player" id="binderPlayer"></div>
-          <p class="now" id="binderNow" role="status"></p>
+    <div id="binderBody">
+      <div class="result" id="binderItem" hidden>
+        <div class="big-slot" id="binderCard"></div>
+        <div class="player-slot">
+          <div id="binderSlot">
+            <div class="player" id="binderPlayer"></div>
+            <p class="now" id="binderNow" role="status"></p>
+          </div>
+          <p class="binder-note" id="binderNote"></p>
+          <ul class="chart" id="binderSongs"></ul>
         </div>
-        <p class="binder-note" id="binderNote"></p>
-        <ul class="chart" id="binderSongs"></ul>
       </div>
+      <p class="binder-empty" id="binderEmpty" role="status" hidden></p>
+      <div class="grid" id="binderGrid"></div>
+      <button class="ghost" id="moreCards" type="button" hidden>Show more cards</button>
     </div>
-    <p class="binder-empty" id="binderEmpty" role="status" hidden></p>
-    <div class="grid" id="binderGrid"></div>
-    <button class="ghost" id="moreCards" type="button" hidden>Show more cards</button>
   </dialog>
 
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>

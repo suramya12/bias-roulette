@@ -174,7 +174,7 @@ function createTop100(section, { config, data, win, songCard, sound, createPlaye
   /** Auto leaves the page where it is while the player can be seen. YouTube allows no start off screen. */
   function playerInView() {
     const r = $('#tPlayer').getBoundingClientRect();
-    const top = document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0;
+    const top = Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0); // it may have scrolled away
     return Math.min(r.bottom, innerHeight) - Math.max(r.top, top) > r.height * 0.7;
   }
 

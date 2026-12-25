@@ -81,6 +81,10 @@ a { color: var(--cyan); }
   box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
 }
 .toast-stack[data-at=top] { bottom: auto; top: 72px; }
+/* Over the card beside the player, on a phone held sideways. */
+.toast-stack:is([data-at=right], [data-at=left]) { left: auto; right: calc(16px + env(safe-area-inset-right)); transform: none; justify-items: end; width: min(calc(100vw - 32px), 236px); }
+.toast-stack[data-at=left] { left: calc(16px + env(safe-area-inset-left)); right: auto; justify-items: start; }
+.toast-stack:is([data-at=right], [data-at=left]) .toast { border-radius: 18px; }
 
 /* Auto: a menu of two switches next to Start over */
 /* The menu hangs off the whole button row, so it never runs off screen wherever Auto wraps to. */
@@ -239,12 +243,14 @@ a { color: var(--cyan); }
 .row-score small { font-size: .75rem; color: var(--muted); white-space: nowrap; }
 
 /* ---------- binder ---------- */
-dialog#binder { width: min(1100px, (100vw - 16px) / var(--z, 1)); max-height: calc((100vh - 32px) / var(--z, 1)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--dialog-bg); color: var(--ink); overflow-x: hidden;
-  overscroll-behavior: contain; scrollbar-color: rgba(255, 255, 255, .28) transparent; scrollbar-width: thin; }
+dialog#binder { width: min(1100px, (100vw - 16px) / var(--z, 1)); max-height: calc((100vh - 32px) / var(--z, 1)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--dialog-bg); color: var(--ink); overflow: hidden; }
+/* The header is beside the part that scrolls, not on top of it: nothing may lie over a player, or over a focused card. */
+dialog#binder[open] { display: flex; flex-direction: column; }
+#binderBody { flex: 0 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-color: rgba(255, 255, 255, .28) transparent; scrollbar-width: thin; }
 /* One scrollbar while a dialog is open: the page behind it stays put. */
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
-.binder-head { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px; background: var(--dialog-bg); border-bottom: 1px solid var(--line); }
+.binder-head { flex: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px; background: var(--dialog-bg); border-bottom: 1px solid var(--line); }
 .binder-tools { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .binder-tools input { flex: 1 1 200px; min-width: 0; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--ink); font: 500 .9rem/1 var(--body); }
 .binder-tools input::placeholder { color: var(--muted); }
@@ -264,6 +270,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 .item-open #binderBack { display: block; }
 @media (max-width: 350px) { .item-open .binder-head h2 { position: absolute; clip-path: inset(50%); } } /* still names the dialog */
 #binderItem { margin: 0; padding: 20px 16px; }
+#binderSlot { scroll-margin-top: 12px; }
 .binder-note { margin: 0 2px 10px; color: var(--muted); }
 #binderSlot:not([hidden]) + .binder-note { margin-top: 14px; }
 #binderSongs { padding: 0; }
@@ -401,6 +408,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
   padding: 14px max(4vw, calc((100% - 1180px) / 2));
   border-bottom: 1px solid var(--line); background: #0c0c10fa;
 }
+.top.yield { position: relative; } /* a video is passing: player.js */
 .top .toggle { position: absolute; left: 50%; transform: translateX(-50%); }
 .top .toggle button { min-height: 36px; padding: 0 22px; }
 .toggle button:is([aria-selected=true], [aria-pressed=true]) { background: var(--ink); color: var(--bg); box-shadow: none; }
