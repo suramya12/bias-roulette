@@ -470,11 +470,21 @@ async function longQueue(companion) {
   await wait('document.querySelectorAll("#saved .co-row[data-status=queued], #saved .co-row[data-status=running]").length === 30');
   await ev(`${button('Show more')}.focus()`); await press('Enter');
   await focused('/^(Pause|Cancel)$/', 'after Show more');
-  await ev(`${button('Cancel all')}.focus()`); await press('Enter');
-  await focused('/^Really cancel \\d+ songs\\?$/', 'after the first Cancel all');
-  await press('Enter');
-  await wait(`!${button('Queue')} && !${button('Really')}`);
-  await focused('/^Not saved \\d+$/', 'after Cancel all');
+  const cancelAll = async (when) => {
+    await ev(`${button('Cancel all')}.focus()`); await press('Enter');
+    await focused('/^Really cancel \\d+ songs\\?$/', `after the first Cancel all ${when}`);
+    await press('Enter');
+    await wait(`!${button('Queue')} && !${button('Really')}`);
+    await focused('/^Not saved \\d+$/', `after Cancel all ${when}`);
+  };
+  // On hold no song has to stop first, so the whole queue leaves in one update, before the page has read any history.
+  await ev(`${button('Pause all')}.focus()`); await press('Enter');
+  await wait('!!document.querySelector("#saved .co-row") && !document.querySelector("#saved .co-row[data-status=running]")');
+  await cancelAll('on hold');
+  assert.equal(await add(300, 340), 200);
+  await ev(`fetch('/_companion/queue/continue', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1' }, body: '{}' }).then((r) => r.status)`);
+  await wait('document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
+  await cancelAll('while two songs are saved');
   await press('Escape');
   step('a long queue: Show more and Cancel all keep the keyboard\'s place');
 

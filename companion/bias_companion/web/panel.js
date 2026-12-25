@@ -98,9 +98,6 @@ export function createPanel(onLook) {
   function renderHistory() {
     history.update(shown.jobs);
     moreHistory.hidden = !shown.more;
-    // Nothing to search or choose from before the first song.
-    const empty = !state.saved && !state.unsaved;
-    for (const node of [search, ...groups]) node.hidden = empty;
     for (const node of groups) node.setAttribute('aria-pressed', String(node.dataset.group === shown.group));
     retryAll.hidden = shown.group !== 'unsaved' || !state.failed;
     nothing.hidden = shown.jobs.length > 0;
@@ -170,6 +167,8 @@ export function createPanel(onLook) {
     renderQueue();
     groups[0].textContent = `Saved ${state.saved.toLocaleString()}`;
     groups[1].textContent = `Not saved ${state.unsaved.toLocaleString()}`;
+    // Nothing to search or choose from before the first song. This does not wait for the history: Cancel all gives its focus to a group.
+    for (const node of [search, ...groups]) node.hidden = !state.saved && !state.unsaved;
     problems.replaceChildren(...state.tools.problems.map((problem) => el('li', {}, problem.text + ' ', el('code', { textContent: problem.fix }))));
     all.render(state);
     allBox.hidden = all.node.hidden;
