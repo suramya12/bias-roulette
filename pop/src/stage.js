@@ -66,7 +66,7 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   return {
     geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, names: level === 'idle' ? 1 : 0, out: names ? rim - nameX : 16,
       label: short ? 14 : 17, mark: short ? 14 : 17, text: [W - hubW / 2 + (short ? 4 : 8), line] },
-    area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - 24, h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
+    area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - (short ? 34 : 42), /* the letters stand outside the rim */ h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
   };
 }
 
@@ -198,6 +198,7 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
           desk.on.tick?.(index, 0);
           return Promise.resolve(index);
         }
+        dial.flush();
         const { turning } = dial, motion = flick ? turning.flick(flick, index) : turning.spinTo(index, { least, seconds });
         dial.wake();
         return motion;

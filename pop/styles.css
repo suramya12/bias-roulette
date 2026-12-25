@@ -37,6 +37,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .up .landed .picture figcaption { padding: 6px 24px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .up .landed :is(.over, .name) { flex: none; }
 .up .landed .name { padding: 0 20px; }
+/* From the artist to the end of their songs the picture keeps its size, so the name keeps the height of the artist's. */
+.up .landed:not(.duel) .name { display: flex; flex-direction: column; justify-content: flex-end; height: var(--text); }
+.up .landed .photo ~ .over:empty { display: block; min-height: 28px; }
 .tight .landed .picture { margin-bottom: 8px; }
 .tight .landed .over { font-size: 17px; }
 .side .landed .picture { position: absolute; right: calc(100% + 40px); bottom: calc(var(--line) - var(--head) - var(--h) + 40px); width: var(--picture); }
@@ -89,7 +92,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding: 0 24px 4px; }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
 .tick input { width: 18px; height: 18px; accent-color: var(--accent); }
-.chart .row { grid-template-columns: 52px 96px minmax(0, 1fr); height: 72px; padding: 0 24px 0 20px; }
+.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); height: 72px; padding: 0 24px; }
+.tight .chart .row { grid-template-columns: 36px 80px minmax(0, 1fr); }
+.tight .chart img { width: 80px; height: 45px; }
 .chart img { width: 96px; height: 54px; object-fit: cover; background: #000; }
 .chart .row-score { display: none; }
 .chart .outside { opacity: .45; }
@@ -116,7 +121,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .col-tools input { flex: 1 1 160px; min-width: 0; min-height: 40px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-size: 17px; }
 .col-tools input::placeholder { color: var(--mid); opacity: 1; }
 .col-list .hint { position: static; margin-top: 16px; text-align: left; }
-.won { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 16px; margin-top: 24px; }
+.won-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 16px; margin-top: 24px; }
 .card-open { display: block; width: 100%; }
 .card-open:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }
 .col-list h2 { margin-top: 40px; font-size: 20px; }
@@ -124,7 +129,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side .col-list { display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr); column-gap: 64px; max-width: 1400px; padding: 0 64px 40px var(--x); }
 .side .col-dial { grid-column: 1; grid-row: 1 / 20; position: sticky; top: 8px; margin: 8px 0; align-self: start; }
 .side .col-list > :not(.col-dial) { grid-column: 2; }
-.side .won { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.side .won-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 .side .col-item { display: block; max-width: 900px; padding-left: 0; }
 .short .col-dial b { font-size: 40px; }
 .up .col-item { padding: 0; }

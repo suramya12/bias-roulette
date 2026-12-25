@@ -93,11 +93,13 @@ const collection = SIZES.map((at) => ({
     await evaluate(`(async () => {
       const { artists } = await (await fetch('/kpop/data/data.json')).json();
       const star = artists.filter((a) => a.main).sort((a, b) => b.songs.length - a.songs.length)[0];
-      localStorage.setItem('kpop.collection.v1', JSON.stringify({ a: [star.name], s: star.songs }));
+      const others = artists.filter((a) => a.main && a !== star).slice(0, 40).map((a) => a.name); // enough to scroll on every window
+      localStorage.setItem('kpop.collection.v1', JSON.stringify({ a: [star.name, ...others], s: star.songs }));
+      sessionStorage.setItem('star', star.name);
     })()`);
     await navigate(`kpop/?list=${at[0]}#collection`);
     await until('document.querySelector("#colWon .card-open")');
-    await click('#colWon .card-open');
+    await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
     assert.ok(await evaluate('document.querySelectorAll("#colSongs .row").length') > 20);
     await click('#colSongs li:last-child .row');
     await until('__yt.length === 1 && __yt[0].plays === 1');
@@ -147,7 +149,7 @@ const collection = SIZES.map((at) => ({
     await click('#colMissingTitle');
     await scrolls('after a press on a title');
     await click('[data-show=a]');
-    await click('#colWon .card-open');
+    await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
     assert.equal(await evaluate('document.activeElement.id'), 'colBack');
     await scrolls('the songs of an artist');
     await key('Escape');

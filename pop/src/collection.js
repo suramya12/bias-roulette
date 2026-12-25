@@ -18,7 +18,7 @@ const markup = () => `
       <input type="search" id="colSearch" placeholder="Search" aria-label="Search the collection" autocomplete="off" spellcheck="false">
     </div>
     <p class="hint" id="colNote" role="status" hidden></p>
-    <ul class="won" id="colWon"></ul>
+    <ul class="won-cards" id="colWon"></ul>
     <button class="text-btn" id="colMore" type="button" hidden>Show more</button>
     <h2 id="colMissingTitle">Not yet</h2>
     <p class="missing" id="colMissing"></p>

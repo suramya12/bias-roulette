@@ -37,7 +37,7 @@ export default [{
       if (stop) await brakes(page, () => click('#hub'));
       else assert.equal(await later(1500, label), 'Stop', 'it is still turning');
       await until(`${label} === "Skip"`);
-      const shown = await evaluate('[...document.querySelector(".name").childNodes].map((n) => n.textContent).join(" ")');
+      const shown = await evaluate('document.querySelector(".name").textContent');
       const [won] = await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1")).a');
       assert.equal(await evaluate(pointer), won, 'the name at the pointer is the one that was drawn');
       assert.equal(shown.replace(/\s/g, ''), won.replace(/\s/g, ''), 'and the one written large');

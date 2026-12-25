@@ -80,13 +80,13 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   settings.on('round', () => { if (phase === 'idle') idle(); });
 
   // ---------- what is written large ----------
-  let shown = { text: '', at: 0 };
+  let shown = { text: '', at: 0 }, block = 0; // block: on a phone, the height that the name has under the picture
   function room() {
-    const { side, short, wide, head, nameW, nameB } = desk.area;
+    const { side, short, tight, wide, head, nameW, nameB } = desk.area;
     if (!side) {
       const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60;
       if (list) return { w: nameW, h: nameB - head - list - 40, top: 100 };
-      return landed ? { w: nameW, h: Math.max(56, Math.min(150, innerHeight * 0.17)), top: wide ? 144 : 120 } : { w: nameW, h: nameB - head - 60, top: wide ? 200 : 144 };
+      return landed ? { w: nameW, h: block || Math.max(56, Math.min(150, innerHeight * 0.17)), top: wide ? 144 : tight ? 72 : 120 } : { w: nameW, h: nameB - head - 60, top: wide ? 200 : 144 };
     }
     return { w: nameW, h: nameB - head - (short ? 36 : 56), top: short ? 88 : 200 };
   }
@@ -97,7 +97,15 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     const { size, lines, long, note } = fitName(fast && stage === 'artist' ? initial(text) : text, room());
     nameNode.className = `name${fast ? ' fast' : ''}${long ? ' long' : ''}`;
     nameNode.style.fontSize = `${size}px`;
-    nameNode.replaceChildren(...lines.map((line) => el('span', '', line)), ...(note ? [el('span', 'note', note)] : []));
+    nameNode.replaceChildren(...lines.flatMap((line, i) => [i ? ' ' : '', el('span', '', line)]), ...(note ? [' ', el('span', 'note', note)] : [])); // the spaces are for a reader
+  }
+  /** The name of the artist who was landed on. It sets the size of the picture until the video is there. */
+  function setArtist() {
+    block = 0;
+    setName(artist.name);
+    const { size, lines, long, note } = fitName(artist.name, room());
+    block = Math.round(Math.max(desk.area.tight ? 64 : 92, lines.length * size * (long ? 1.02 : 0.98) + (note ? 44 : 0)));
+    readout.style.setProperty('--text', `${block}px`);
   }
   const say = (text) => { $('.said').textContent = text; };
   const setHint = (text) => { hint.textContent = text; };
@@ -131,7 +139,14 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
       go(speed);
       return true;
     },
-    place() { if (shown.text) { shown.at = 0; setName(shown.text); } picture.refit(); },
+    place() {
+      const { text } = shown;
+      if (!text) return;
+      if (artist && readout.classList.contains('landed') && !readout.classList.contains('duel')) setArtist();
+      shown.at = 0;
+      setName(text);
+      picture.refit();
+    },
   });
   /** By hand to a name: it can be chosen. */
   function turned(index) {
@@ -250,7 +265,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     readout.classList.add('landed');
     over.textContent = subtitle(artist);
     desk.level('landed', 460);
-    setName(artist.name);
+    setArtist();
     if (!away()) {
       picture.show(artist, portraits[artist.name], songsOf(artist));
       if (won) { desk.flood(); sound.chime(); }
@@ -322,6 +337,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     readout.classList.add('landed');
     desk.level('landed');
     if (settings.round === 'one') {
+      setArtist();
       picture.show(artist, portraits[artist.name], songsOf(artist));
       await songSpin(mine, before);
       return;

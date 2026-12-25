@@ -29,7 +29,7 @@ export class Dial {
    * drop(speed, moved, first), the hand lets go; first: where it took the dial. tap(by), a tap on the name `by` ticks away. geo(geometry), it moved or grew.
    */
   constructor(canvas, hooks = {}) {
-    Object.assign(this, { canvas, hooks, ctx: canvas.getContext('2d'), band: null, geo: null, tween: null, fade: 1, fading: null, flooded: null, colors: null, names: null });
+    Object.assign(this, { canvas, hooks, ctx: canvas.getContext('2d'), band: null, geo: null, tween: null, fade: 1, fading: null, flooded: null, colors: null, names: null, pending: null });
     this.turning = new Turning({ onTick: (index, speed) => hooks.tick?.(index, speed) });
     this.frame = this.frame.bind(this);
     this.#listen();
@@ -55,15 +55,23 @@ export class Dial {
    * the left. hub: radius of the hub. pitch: pixels between ticks. names: 0 or 1. out: how far the pointer sticks out.
    */
   place(geo, ms = 0) {
-    this.names = null;
-    if (ms && this.geo?.up === geo.up && !reduced.matches && !document.hidden) this.tween = { from: { ...this.geo }, to: geo, t0: performance.now(), ms };
+    this.names = null; // the pointer draws back at once: where it was there may be a video now
+    if (ms && this.geo?.up === geo.up && !reduced.matches && !document.hidden) this.tween = { from: { ...this.geo, out: Math.min(this.geo.out, geo.out) }, to: geo, t0: performance.now(), ms };
     else { this.tween = null; this.geo = geo; this.hooks.geo?.(geo); }
     this.wake();
   }
 
   /** Take the names off, change them, bring them back: `change` runs while nothing can be read. */
   async swap(change) {
+    this.pending = change;
     if (this.band && !reduced.matches && !document.hidden) await this.#fadeTo(0, 120);
+    if (this.pending === change) this.flush();
+  }
+  /** The names that are on their way are there now: before a turn over them begins. */
+  flush() {
+    const change = this.pending;
+    if (!change) return;
+    this.pending = null;
     change();
     this.fade = 0;
     this.#fadeTo(1, 200);
@@ -80,6 +88,7 @@ export class Dial {
   /** Everything at rest now, on its result. For a page that goes out of sight. */
   land() {
     this.turning.land();
+    this.flush();
     if (this.tween) { this.geo = this.tween.to; this.tween = null; this.hooks.geo?.(this.geo); }
     if (this.fading) { this.fade = this.fading.to; const { done } = this.fading; this.fading = null; done(); }
     this.flooded = null;
