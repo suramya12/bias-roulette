@@ -1,6 +1,6 @@
 import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { KEEP, createStore, keyOf, readCups, writeCups } from '../pop/src/cup/store.js';
+import { KEEP, createStore, cupsRule, keyOf, readCups, writeCups } from '../pop/src/cup/store.js';
 import { codeOf, encodeCup } from '../pop/src/cup/link.js';
 import { choose, createCup } from '../pop/src/cup/rules.js';
 
@@ -70,4 +70,14 @@ test('the list has an end, and blocked storage still lets you play', () => {
     blocked.update({ cup: choose(blocked.current().cup, 0) });
     assert.deepEqual(blocked.current().cup.picks, [1, 0]);
   } finally { globalThis.localStorage = real; }
+});
+
+test('two lists become one for a backup: the longer game wins, nothing is lost, twice changes nothing', () => {
+  const here = cupsRule.read(writeCups([game('a', [1]), game('b', FULL)]));
+  const file = cupsRule.read(writeCups([game('a', [1, 0, 1], cup('a', FULL)), game('b', []), game('c', [0])]));
+  const joined = cupsRule.merge(here, file);
+  assert.deepEqual(readCups(JSON.stringify(joined)), [game('a', [1, 0, 1], cup('a', FULL)), game('b', FULL), game('c', [0])]);
+  assert.deepEqual(cupsRule.merge(joined, file), joined);
+  assert.deepEqual(cupsRule.merge(undefined, file), file);
+  assert.equal(cupsRule.read('{"v":1,"cups":[{"cup":"<b>"}]}'), undefined);
 });

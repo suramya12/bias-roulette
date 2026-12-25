@@ -63,3 +63,24 @@ export function createStore(key) {
     update(change) { cups[0] = { ...cups[0], ...change }; save(); },
   };
 }
+
+/**
+ * How two such lists become one, in the shape that src/progress.js uses for a backup: { read, merge }.
+ * A cup that is in both keeps the longer game; nothing that is here is lost.
+ */
+export const cupsRule = {
+  read(text) {
+    const cups = readCups(text);
+    return cups.length ? JSON.parse(writeCups(cups)) : undefined;
+  },
+  merge(here, file) {
+    const mine = readCups(JSON.stringify(here ?? null)), theirs = readCups(JSON.stringify(file));
+    const other = new Map(theirs.map((game) => [keyOf(game), game]));
+    const joined = mine.map((game) => {
+      const twin = other.get(keyOf(game));
+      other.delete(keyOf(game));
+      return { ...(twin && twin.cup.picks.length > game.cup.picks.length ? twin : game), friend: game.friend ?? twin?.friend ?? null };
+    });
+    return JSON.parse(writeCups([...joined, ...other.values()]));
+  },
+};
