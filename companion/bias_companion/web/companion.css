@@ -5,8 +5,8 @@
   border: 1px solid var(--line); border-radius: 999px; background: #ffffff0f; color: var(--ink); font: 600 .9rem/1.1 var(--body); cursor: pointer; text-align: center;
 }
 .co-btn:hover { background: #ffffff1f; }
-.co-btn:disabled { opacity: .5; cursor: default; }
-.co-btn:focus-visible, .co-format:focus-visible, .co-panel :is(input, summary):focus-visible, .co-file:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
+.co-btn[aria-disabled=true] { opacity: .5; cursor: default; }
+.co-btn:focus-visible, .co-format:focus-visible, .co-panel input:focus-visible, .co-status:focus-visible, .co-file:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
 .co-main { border-color: var(--lime); color: var(--lime); min-height: 44px; padding-inline: 18px; }
 .co-btn[aria-pressed=true] { border-color: var(--tint, var(--lime)); color: var(--tint, var(--lime)); }
 .co-icon { width: 40px; padding: 0; }
@@ -20,15 +20,68 @@
 .co-say:empty, .co-problems:empty { display: none; }
 .co-now { margin-top: 12px; }
 .co-bulk { padding-top: 14px; }
+.co-after:not(:has(> :not(:empty, [hidden]))) { display: none; }
 #binder .co-bulk { padding: 14px 16px 0; }
+#binder.item-open .co-bulk { display: none; } /* one card is open: its player comes first */
 
+/* ---------- the control in the page header ---------- */
+.co-status {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; min-height: 42px; margin: 0 0 0 auto; padding: 0 13px; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: 24px; background: #ffffff0f; color: var(--ink); font: 550 .95rem/1 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;
+}
+.co-status + .binder-btn { margin-left: 0; }
+.co-status:hover { background-color: #ffffff1f; }
+.co-picture { display: flex; }
+/* The filled part is the share of these songs that is saved. */
+.co-status:is([data-look=busy], [data-look=hold]) { background-image: linear-gradient(to right, var(--co-fill) var(--co-share), transparent var(--co-share)); }
+.co-status[data-look=busy] { --co-fill: #c3fa6738; border-color: var(--lime); }
+.co-status[data-look=busy] .co-picture, .co-status[data-look=saved] { color: var(--lime); }
+.co-status:is([data-look=hold], [data-look=alert]) { --co-fill: #ffda822e; border-color: #ffda82; color: #ffda82; }
+.co-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+/* The mode buttons are no longer in the middle of the row: there is a control more on one side. On a wide window the
+   control has one width for most of what it says, so that they do not move while songs are being saved. */
+@media (min-width: 821px) {
+  .top:has(.co-status) .toggle { position: relative; left: auto; transform: none; margin: -4px auto; } /* the header gets no higher */
+  .top .co-status { margin-left: 0; }
+}
+@media (min-width: 1050px) { .top .co-status:not(:has(.co-words[hidden])) { min-width: 182px; } }
+/* Making room. status.js goes through these steps only as far as the words need: first the game's own names go, as they
+   do in the game when the window is narrow, then everything moves together. */
+.top[data-co-room*="1"] :is(.home-link, .binder-btn) .long, .top[data-co-room*="1"] #sound span { display: none; }
+.top[data-co-room*="1"] #sound { min-width: 42px; padding: 0; }
+.top[data-co-room*="2"] { column-gap: 5px; }
+.top[data-co-room*="2"] .genre .long { display: none; }
+.top[data-co-room*="2"] .toggle button { padding-inline: 10px; }
+.co-top[data-co-room*="2"]:not(.top) .brand { gap: 0; font-size: 0; }
+@media (max-width: 820px) { .top .co-status { margin-left: 0; } }
+@media (max-width: 600px) {
+  /* The first row is full, so the control stands beside the mode buttons in the second one. */
+  .top .co-status { order: 6; min-height: 40px; margin-block: -4px; padding-inline: 11px; font-size: .9rem; }
+  .top .co-status + .binder-btn { margin-left: auto; }
+  .top:has(.co-status) .toggle { flex: 1 1 60%; }
+  .top[data-co-room*="1"] .toggle button { padding-inline: 4px; }
+  .top[data-co-room*="2"] :is(.toggle button, .co-status) { padding-inline: 5px; font-size: .82rem; }
+  .top[data-co-room*="2"] .co-status { padding-inline: 8px; gap: 4px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .top .co-status { order: 0; min-height: 38px; }
+  .top .co-status + .binder-btn { margin-left: 0; }
+  .top:has(.co-status) .toggle { flex: 0 1 auto; }
+}
+.co-status:has(.co-words[hidden]), .top .co-status:has(.co-words[hidden]) { padding: 0; }
+/* The home page's header scrolls away. With the control in it, it stays, over the whole width. */
+.co-top:not(.top) { position: sticky; top: 0; z-index: 30; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+html:has(.co-top:not(.top)) { scroll-padding-top: 90px; }
+
+/* ---------- rows ---------- */
 .co-list { list-style: none; margin: 0; padding: 0; }
+.co-list:empty { display: none; }
 .co-now .co-list { margin-top: 12px; }
 .co-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-.co-name { min-width: 0; overflow-wrap: anywhere; }
+.co-name { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
 .co-by { margin-left: 8px; color: var(--muted); }
 .co-text { grid-column: 1; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.co-actions { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.co-actions { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .co-row progress { grid-column: 1; width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: var(--line); }
 .co-row progress::-webkit-progress-bar { background: var(--line); }
 .co-row progress::-webkit-progress-value { background: var(--lime); transition: width .25s linear; }
@@ -36,20 +89,24 @@
 .co-row progress:indeterminate::-moz-progress-bar { background: transparent; }
 .co-row:is([data-status=failed], [data-status=missing]) .co-text { color: var(--gold); }
 
-.co-panel { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); text-align: left; scroll-margin-top: 90px; }
-.co-panel summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 16px 40px 16px 18px; list-style: none; cursor: pointer; border-radius: 20px; font: 800 1.2rem/1.2 var(--display); }
-.co-panel summary::-webkit-details-marker { display: none; }
-.co-panel summary::after { content: "›"; position: absolute; right: 16px; top: calc(50% - .6em); color: var(--muted); transition: rotate .25s; }
-.co-panel[open] summary::after { rotate: 90deg; }
-.co-panel summary small { color: var(--muted); font: 400 .9rem var(--body); }
-.co-body { display: grid; gap: 28px; padding: 4px 18px 20px; }
+/* ---------- the sheet: beside the page, or all of a phone ---------- */
+.co-panel {
+  position: fixed; inset: 0 0 0 auto; box-sizing: border-box; width: min(540px, 100%); height: auto; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain;
+  border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--dialog-bg); color: var(--ink); text-align: left; font: 1rem/1.45 var(--body);
+  scroll-padding: 84px 0 20px; scrollbar-color: #ffffff47 transparent; scrollbar-width: thin;
+}
+.co-panel::backdrop { background: #000000b3; backdrop-filter: blur(4px); }
+html:has(.co-panel[open]) { overflow: hidden; } /* the page behind it stays where it is */
+.co-title { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--dialog-bg); }
+.co-title h2 { margin: 0; font: 800 1.35rem/1.2 var(--display); letter-spacing: -.02em; }
+.co-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 20px 20px calc(28px + env(safe-area-inset-bottom)); }
 .co-body > .co-say { margin: 0; }
-.co-body section { display: grid; gap: 12px; justify-items: start; }
+.co-body section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
 .co-body section > .co-list { width: 100%; }
-.co-body h2 { margin: 0; font: 700 1.05rem/1.3 var(--display); letter-spacing: normal; }
+.co-body h3 { margin: 0; font: 700 1.05rem/1.3 var(--display); letter-spacing: normal; }
 .co-body .co-bulk { padding: 0; }
 .co-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
-.co-head h2 { margin-right: auto; }
+.co-head h3 { margin-right: auto; }
 .co-panel input[type=search] { box-sizing: border-box; width: 100%; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: #ffffff0f; color: var(--ink); font: 500 1rem var(--body); }
 .co-panel input::placeholder { color: var(--muted); opacity: 1; }
 .co-notice { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--gold); border-radius: 14px; }
@@ -57,11 +114,10 @@
 .co-problems { margin: 0; padding-left: 20px; color: var(--gold); }
 .co-problems code { color: var(--ink); overflow-wrap: anywhere; }
 .co-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
-:is(.co-panel, .co-now, .co-bulk) [hidden], .co-bulk[hidden] { display: none; }
+:is(.co-panel, .co-now, .co-bulk, .co-status) [hidden], .co-bulk[hidden] { display: none; }
 
+@media (min-width: 621px) { .co-row:has(> progress[hidden]) .co-text { grid-row: 2 / span 2; } }
 @media (max-width: 620px) {
   .co-row { grid-template-columns: minmax(0, 1fr); }
   .co-actions { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
-  .co-name { display: grid; }
-  .co-by { margin: 0; }
 }

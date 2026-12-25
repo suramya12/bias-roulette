@@ -1,10 +1,11 @@
-// "Saved songs", at the end of every page: the queue, the history, the whole Collection, and the
-// player's progress from the public site.
-import { ask, createBulk, createList, createSay, el, OPEN, post, size, songs } from './parts.js';
+// "Saved songs", a sheet over the page that the control in the header opens: the queue, the history,
+// the whole Collection, the player's progress from the public site, and the folder.
+import { ask, createBulk, createList, createSay, el, keepFocus, OPEN, post, size, songs } from './parts.js';
 
 const PASSPORT = 'bias-roulette.passport.v1';
 const JUST_ADDED = 'bias-roulette.companion.added';
 const PAGE = 30, FIRST = 10; // rows shown at first, in the queue and in the history
+const GONE = 'The companion does not answer. It was stopped, or it was started again after this page was opened. Start it if it is not running, then open the link that it prints.';
 const TERMS = "YouTube's terms do not allow downloads unless the video's licence or its owner does. You are responsible for what you save.";
 
 /** The ids of the songs collected on one side, or on all of them. The game keeps them in its Passport. */
@@ -22,23 +23,32 @@ const button = (textContent, onClick, className = 'co-btn') => {
   node.addEventListener('click', onClick);
   return node;
 };
+const title = (textContent) => el('h3', { textContent });
+const note = (textContent = '') => el('p', { className: 'co-note', textContent });
 
-export function createPanel() {
+/** `onLook` is called when the user opens the sheet, and at every change while it is open. */
+export function createPanel(onLook) {
   const { node: said, say, attempt } = createSay();
   const act = (path) => () => attempt(() => post(path));
-  const count = el('small');
+  let state = null;
 
-  // ---------- hold and missing programs ----------
+  // ---------- what needs the user: no companion, a hold, a missing program ----------
+  const gone = el('div', { className: 'co-notice', role: 'status', hidden: true }, el('p', { textContent: GONE }));
   const holdText = el('p');
-  const hold = el('div', { className: 'co-notice', role: 'status', hidden: true }, holdText, button('Continue', act('queue/continue'), 'co-btn co-main'));
+  const goOn = button('Continue', act('queue/continue'), 'co-btn co-main');
+  const hold = el('div', { className: 'co-notice', role: 'status', hidden: true }, holdText, goOn);
   const problems = el('ul', { className: 'co-problems' });
 
   // ---------- the queue ----------
   const queue = createList(attempt, { order: true });
-  const queueTitle = el('h2');
+  const queueTitle = title();
   const pauseAll = button('Pause all', act('queue/pause'));
-  const more = el('p', { className: 'co-note' });
-  const moreQueue = button('Show more', () => { page += PAGE; renderQueue(); });
+  const more = note();
+  const moreQueue = button('Show more', () => {
+    const from = page;
+    page += PAGE;
+    stay(renderQueue, () => queue.button(from));
+  });
   let page = PAGE; // drawing hundreds of rows at once would make the wheel stutter
   function renderQueue() {
     const open = state.jobs.filter((job) => OPEN.includes(job.status));
@@ -68,9 +78,9 @@ export function createPanel() {
     return node;
   });
   const retryAll = button('Retry all', act('queue/retry'));
-  const nothing = el('p', { className: 'co-note' });
+  const nothing = note();
   const moreHistory = button('Show more', () => load(shown.jobs.length, 50));
-  const historyBox = el('section', {}, el('div', { className: 'co-head' }, el('h2', { textContent: 'History' }), ...groups, retryAll),
+  const historyBox = el('section', {}, el('div', { className: 'co-head' }, title('History'), ...groups, retryAll),
     search, history.node, nothing, moreHistory);
   const shown = { group: 'saved', jobs: [], more: false };
   let turn = 0;
@@ -83,7 +93,7 @@ export function createPanel() {
       shown.jobs = skip ? [...shown.jobs, ...found.jobs] : found.jobs;
       shown.more = found.more;
     } catch (error) { say(error.message); return; }
-    renderHistory();
+    stay(renderHistory, () => history.button(skip));
   }
   function renderHistory() {
     history.update(shown.jobs);
@@ -98,11 +108,11 @@ export function createPanel() {
       : shown.group === 'saved' ? 'Nothing saved yet. Play a song, then use Save song under the player.' : 'Nothing went wrong so far.';
   }
   let typing = 0;
-  search.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(load, 150); });
+  search.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => load(), 150); });
 
   // ---------- the Collection, on all sides ----------
   const all = createBulk(() => collected(), (n) => `all ${songs(n)}`);
-  const allBox = el('section', {}, el('h2', { textContent: 'Your Collection' }), el('p', { className: 'co-note', textContent: 'Every song card you have, from all four genres.' }), all.node);
+  const allBox = el('section', {}, title('Your Collection'), note('Every song card you have, from all four genres.'), all.node);
 
   // ---------- progress from the public site ----------
   const file = el('input', { type: 'file', accept: '.json,application/json', className: 'co-file', id: 'coProgress' });
@@ -119,51 +129,75 @@ export function createPanel() {
     try { sessionStorage.setItem(JUST_ADDED, more > 0 ? `Your progress was added, with ${songs(more)} new here.` : 'Your progress was added. No new songs in it.'); } catch { /* no message then */ }
     location.reload(); // the game reads its progress when it starts
   }));
-  const progressBox = el('section', { hidden: true }, el('h2', { textContent: 'Progress from the public site' }),
-    el('p', { className: 'co-note', textContent: 'Your cards there and here are separate. Export your progress there, then add the file here. Nothing you have here is lost.' }),
+  const progressBox = el('section', { hidden: true }, title('Progress from the public site'),
+    note('Your cards there and here are separate. Export your progress there, then add the file here. Nothing you have here is lost.'),
     el('div', { className: 'co-line' }, file, el('label', { className: 'co-btn', htmlFor: 'coProgress', textContent: 'Add a progress file' })));
 
   // ---------- where it all goes ----------
-  const place = el('p', { className: 'co-note' });
-  const placeBox = el('section', {}, el('h2', { textContent: 'Folder' }), place, button('Open folder', act('library/show')), el('p', { className: 'co-note', textContent: TERMS }));
+  const place = note();
+  const placeBox = el('section', {}, title('Folder'), place, button('Open folder', act('library/show')), note(TERMS));
 
-  const node = el('details', { className: 'co-panel', id: 'saved' }, el('summary', {}, 'Saved songs ', count),
-    el('div', { className: 'co-body' }, hold, problems, said, queueBox, historyBox, allBox, progressBox, placeBox));
-  let state = { open: 0, failed: 0 };
+  // ---------- the sheet ----------
+  const close = button('Close', () => node.close());
+  const node = el('dialog', { className: 'co-panel', id: 'saved', 'aria-labelledby': 'savedTitle' },
+    el('div', { className: 'co-title' }, el('h2', { id: 'savedTitle', textContent: 'Saved songs' }), close),
+    el('div', { className: 'co-body' }, gone, hold, problems, said, queueBox, historyBox, allBox, progressBox, placeBox));
+  node.addEventListener('click', (event) => { if (event.target === node) node.close(); }); // beside the sheet
+  node.addEventListener('close', () => { calm(); say(''); });
+  function open() {
+    if (node.open) return;
+    node.showModal(); // a video that is covered pauses, and goes on afterwards: the game sees to both
+    node.scrollTop = 0;
+    if (state) { load(); onLook(state); }
+  }
+
+  /** What took the place of a button that left when it was pressed. */
+  const instead = new Map([[pauseAll, goOn], [goOn, pauseAll], [cancelAll, groups[1]], [retryAll, pauseAll]]);
+  /** Change the lists and keep the keyboard's place. `added` gives the first button that "Show more" brought. */
+  const stay = (work, added) => keepFocus(node, work, (had) => [
+    had === moreQueue || had === moreHistory ? added?.() : instead.get(had), ...groups, close]);
+
+  function render() {
+    const { hold: held, open } = state;
+    gone.hidden = true;
+    hold.hidden = !held || !open;
+    // "In about an hour" needs a start, also after the companion was closed and opened again.
+    holdText.textContent = [held?.message, held?.since && `On hold since ${clock.format(held.since * 1000)}.`].filter(Boolean).join(' ');
+    pauseAll.hidden = !!held;
+    if (!open) { calm(); page = PAGE; }
+    queueBox.hidden = !open;
+    queueTitle.textContent = `Queue · ${songs(open)}`;
+    renderQueue();
+    groups[0].textContent = `Saved ${state.saved.toLocaleString()}`;
+    groups[1].textContent = `Not saved ${state.unsaved.toLocaleString()}`;
+    problems.replaceChildren(...state.tools.problems.map((problem) => el('li', {}, problem.text + ' ', el('code', { textContent: problem.fix }))));
+    all.render(state);
+    allBox.hidden = all.node.hidden;
+    progressBox.hidden = !state.progress; // only when the public site has a way to export it
+    place.textContent = `${state.library} · ${size(state.free)} free`;
+  }
+
   let finished = '';
-  node.addEventListener('toggle', () => { if (node.open) load(); });
-  try {
-    const added = sessionStorage.getItem(JUST_ADDED);
-    if (added) { sessionStorage.removeItem(JUST_ADDED); node.open = true; say(added, true); requestAnimationFrame(() => node.scrollIntoView({ block: 'start' })); }
-  } catch { /* no message then */ }
-
   return {
-    node,
-    open() { node.open = true; node.scrollIntoView({ block: 'start' }); node.querySelector('summary').focus({ preventScroll: true }); },
-    lost() { count.textContent = 'The companion is not running'; },
+    open,
+    mount() {
+      document.body.append(node);
+      try {
+        const added = sessionStorage.getItem(JUST_ADDED);
+        if (added) { sessionStorage.removeItem(JUST_ADDED); open(); say(added, true); }
+      } catch { /* no message then */ }
+    },
+    lost() { gone.hidden = false; },
     progress(jobs) { queue.progress(jobs, state.hold); },
     update(next) {
+      const first = !state;
       state = next;
-      count.textContent = [next.hold && next.open ? 'on hold' : '', next.open ? `${next.open} in the queue` : '', `${next.saved} saved`].filter(Boolean).join(' · ');
-      hold.hidden = !next.hold || !next.open;
-      // "In about an hour" needs a start, also after the companion was closed and opened again.
-      holdText.textContent = [next.hold?.message, next.hold?.since && `On hold since ${clock.format(next.hold.since * 1000)}.`].filter(Boolean).join(' ');
-      pauseAll.hidden = !!next.hold;
-      if (!next.open) calm();
-      queueBox.hidden = !next.open;
-      queueTitle.textContent = `Queue · ${songs(next.open)}`;
-      if (!next.open) page = PAGE;
-      renderQueue();
-      groups[0].textContent = `Saved ${next.saved}`;
-      groups[1].textContent = `Not saved ${next.unsaved}`;
-      problems.replaceChildren(...next.tools.problems.map((problem) => el('li', {}, problem.text + ' ', el('code', { textContent: problem.fix }))));
-      all.render(next);
-      allBox.hidden = all.node.hidden;
-      progressBox.hidden = !next.progress; // only when the public site has a way to export it
-      place.textContent = `${next.library} · ${size(next.free)} free`;
+      stay(render);
       const last = next.jobs.find((job) => !OPEN.includes(job.status));
       const mark = [next.saved, next.unsaved, last?.id, last?.finished_at].join();
-      if (mark !== finished) { finished = mark; if (node.open) load(0, Math.max(FIRST, shown.jobs.length)); }
+      if (node.open && (first || mark !== finished)) load(0, Math.max(FIRST, shown.jobs.length));
+      finished = mark;
+      if (node.open) onLook(next);
     },
   };
 }
