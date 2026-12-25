@@ -114,12 +114,13 @@ const checks = {
     await page.until('document.querySelector("#openBinder")?.disabled === false'); // it opens by itself
   },
 
-  async 'the start of a side makes the browser lay out the page once, and compares no names'({ site, visitor }) {
+  async 'the start of a side lays out the page once, draws the wheel in two frames, and compares no names'({ site, visitor }) {
     // Each of these took a phone 60 to 160 ms in one piece with the rest of the start.
     const page = await visitor.tab({ before: `(() => {
       window.early = [];
-      let frame = 0;
-      const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
+      let frame = 0, turn = 0;
+      window.wheel = {}; // the frame in which each kind of drawing was first done
+      const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; turn++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
       const note = (what) => { if (!frame) early.push(what + new Error().stack.split('\\n').slice(2, 5).join('')); };
       for (const name of ['ResizeObserver', 'IntersectionObserver']) {
         const Old = window[name];
@@ -133,6 +134,11 @@ const checks = {
       Element.prototype.getBoundingClientRect = function () { note('getBoundingClientRect'); return box.call(this); };
       const width = Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth');
       Object.defineProperty(Element.prototype, 'clientWidth', { ...width, get() { note('clientWidth'); return width.get.call(this); } });
+      const pen = CanvasRenderingContext2D.prototype;
+      for (const name of ['clearRect', 'fillText']) {
+        const old = pen[name];
+        pen[name] = function (...args) { window.wheel[name] ??= turn; return old.apply(this, args); };
+      }
       const compare = String.prototype.localeCompare;
       String.prototype.localeCompare = function (...args) { if (!early.includes('localeCompare')) early.push('localeCompare'); return compare.apply(this, args); };
     })()` });
@@ -143,6 +149,8 @@ const checks = {
       assert.deepEqual(await page.eval('early'), [], side);
       await page.until(`(() => { const wheel = document.querySelector('.wheel-canvas'), at = wheel.width >> 1;
         return wheel.getContext('2d').getImageData(at, at >> 1, 1, 1).data[3] === 255; })()`);
+      await page.until('wheel.fillText');
+      assert.ok(await page.eval('wheel.fillText > wheel.clearRect'), `${side}: the names have a frame of their own`);
     }
   },
 
