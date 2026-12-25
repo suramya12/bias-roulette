@@ -98,8 +98,8 @@ test('when the site has another build by now, the copy stops at the page and sta
   assert.deepEqual(new Set(asked), new Set([`${HOST}pop/`]));
   // Cut short halfway: files without their page are not a copy.
   await start({ caches: store, network: async (request) => { await new Promise(setImmediate); return /portraits/.test(request) ? down() : published(request); } }).keep('pop/');
-  await new Promise((resolve) => { setTimeout(resolve, 50); });
-  assert.ok(store.kept.size > 0 && !store.kept.has(`${HOST}pop/`));
+  while (!store.kept.size) await new Promise(setImmediate); // the other files are still on their way
+  assert.ok(!store.kept.has(`${HOST}pop/`));
 });
 
 test('a side that was never visited says so without a connection, and leads to those that were', async () => {
