@@ -53,8 +53,8 @@ try {
   });
 
   /** A tab in a clean profile. */
-  async function open(address, { width = 390, height = 844, calm = true } = {}) {
-    const { browserContextId } = await send('Target.createBrowserContext');
+  async function open(address, { width = 390, height = 844, calm = true, beside = null, before = '' } = {}) {
+    const browserContextId = beside ?? (await send('Target.createBrowserContext')).browserContextId; // beside: the profile of another tab
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const cdp = (method, params) => send(method, params, sessionId), errors = [];
@@ -76,7 +76,7 @@ try {
     const size = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 900 });
     await size(width, height);
     await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__songs=[];document.addEventListener('bias:songs',e=>__songs.push(e.detail.ids));
-      window.$=(s)=>document.querySelector(s);window.$$=(s)=>[...document.querySelectorAll(s)];window.__shown=(n)=>!!n&&n.getClientRects().length>0;` });
+      window.$=(s)=>document.querySelector(s);window.$$=(s)=>[...document.querySelectorAll(s)];window.__shown=(n)=>!!n&&n.getClientRects().length>0;${before}` });
     const ev = async (expression) => {
       const { result: value, exceptionDetails } = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
       if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description ?? exceptionDetails.text}\n  in ${expression}`);
@@ -93,7 +93,7 @@ try {
       if (!repeat) await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
     };
     const page = {
-      cdp, ev, until, press, size, errors,
+      cdp, ev, until, press, size, errors, profile: browserContextId,
       go: async (to) => { await cdp('Page.navigate', { url: 'about:blank' }); await until('location.href==="about:blank"'); await cdp('Page.navigate', { url: base + to }); },
       ready: () => until(`__shown($('.cup-pair .cup-sleeve strong'))||__shown($('.cup-result h2'))`, 'the cup is on screen'),
       played: () => ev(`$$('.cup-stage .cup-rail .done').length`),
@@ -101,6 +101,8 @@ try {
       tap: (selector, i = 0) => ev(`$$(${JSON.stringify(selector)})[${i}].click()`),
       saved: (side) => ev(`JSON.parse(localStorage.getItem(${JSON.stringify(`${side}.cup`)}))?.cups??[]`),
       shot: async (name) => { if (shots) await writeFile(path.join(shots, `${name}.png`), Buffer.from((await cdp('Page.captureScreenshot')).data, 'base64')); },
+      /** Look at this tab. Chrome tells a tab in the background about storage late, on a busy computer by many seconds. */
+      front: () => cdp('Page.bringToFront'),
       close: () => send('Target.disposeBrowserContext', { browserContextId }),
       /** Choose a side and wait until the next match, or the result, takes a tap. */
       async choose(side) {
@@ -161,9 +163,9 @@ try {
         if (i < 14) { await page.until(`!$('.won')`); assert.ok(await page.ev(`document.activeElement.matches('.cup-sleeve')`), 'the focus stays on the sleeves'); }
       }
       await page.until(`__shown($('.cup-result'))`);
-      const mine = encodeCup('song', cup);
+      const mine = (await page.ev('location.hash')).slice('#cup='.length);
       assert.ok(isDone(cup));
-      assert.equal(await page.ev('location.hash'), `#cup=${mine}`, 'the address is the link');
+      assert.deepEqual(decodeCup(mine).cup, cup, 'the address is the link');
       const link = await page.ev(`$('.cup-link').value`);
       assert.ok(link.endsWith(`/kpop/#cup=${mine}`) && !link.includes('localhost'), link);
       assert.ok(await page.ev(`document.activeElement.matches('.cup-result h2')`), 'the focus goes to the champion');
@@ -355,6 +357,231 @@ try {
       assert.equal(await moving(), 0);
       assert.equal(await page.ev(`$('#fx')?.childElementCount??0`), 0, 'no confetti');
       clean(page, 'less motion');
+    },
+
+    async 'two tabs with the same cup: the longer game stays, whichever tab is touched'() {
+      const page = await cupOn('kpop');
+      await page.choose(0);
+      const twin = await cupOn('kpop', { beside: page.profile });
+      const picks = async () => (await page.saved('kpop'))[0].picks;
+      const played = await page.played();
+      assert.equal(await twin.played(), played, 'the second tab opens the same match');
+      for (let i = 0; i < 8; i++) await twin.choose(1);
+      await page.front();
+      await page.until(`$$('.cup-stage .cup-rail .done').length===9`, 'the first tab follows');
+      assert.deepEqual(await page.pair(), await twin.pair());
+      assert.match(await page.ev(`$('.cup-note').textContent`), /went on in another tab/);
+      await page.choose(0);
+      assert.equal(await picks(), '0111111110');
+      await twin.front();
+      await twin.until(`$$('.cup-stage .cup-rail .done').length===10`, 'and the other way round');
+      await twin.tap('.cup-undo');
+      await page.front();
+      await page.until(`$$('.cup-stage .cup-rail .done').length===9`, 'a choice taken back is taken back in both');
+      assert.equal(await picks(), '011111111');
+
+      // A tab that was asleep and has not heard of anything.
+      const deaf = await cupOn('kpop', { beside: page.profile, before: `addEventListener('storage',e=>e.stopImmediatePropagation(),true);` });
+      await twin.front();
+      await twin.choose(0); await twin.choose(1);
+      const long = await picks();
+      assert.equal(long.length, 11);
+      assert.equal(await deaf.played(), 9, 'it still shows the old match');
+      await deaf.front();
+      await sleep(300);
+      await deaf.tap('.cup-pair .cup-sleeve', 0);
+      assert.equal(await picks(), long, 'a tap on the old match changes nothing');
+      assert.deepEqual([await deaf.played(), await deaf.pair()], [11, await twin.pair()], 'it shows the match of now');
+      assert.match(await deaf.ev(`$('.cup-note').textContent`), /went on in another tab/);
+      await twin.front();
+      await twin.choose(0);
+      await deaf.front();
+      await deaf.tap('.cup-undo');
+      assert.equal(await picks(), `${long}0`, 'an undo of an old match changes nothing either');
+      await sleep(300);
+      await deaf.choose(1);
+      assert.equal(await picks(), `${long}01`, 'and the next tap counts');
+      // The other tab ends the cup.
+      await twin.front();
+      await twin.until(`$$('.cup-stage .cup-rail .done').length===${long.length + 2}`, 'the second tab follows too');
+      await twin.finish();
+      await page.front();
+      await page.until(`__shown($('.cup-result'))`, 'the result is in the first tab too');
+      assert.match(await page.ev('location.hash'), /^#cup=1\.s\./);
+      await twin.front();
+      await twin.tap('.cup-after button', 1);
+      await page.front();
+      await page.until(`__shown($('.cup-pair'))&&$('.cup-round').textContent==='Final'`, 'and so is the final, when it is taken back');
+      assert.equal(await page.ev('location.hash'), '#cup', 'without the old result in the address');
+      await sleep(300);
+      await twin.front();
+      await twin.choose(0);
+      await page.front();
+      await page.until(`__shown($('.cup-result'))`);
+      // Another cup in the other tab leaves this one alone.
+      await twin.front();
+      await twin.tap('.cup-after button', 0);
+      await twin.choose(0);
+      assert.ok(await page.ev(`__shown($('.cup-result'))`));
+      assert.deepEqual((await page.saved('kpop')).map((c) => c.picks.length), [1, 15]);
+      for (const p of [page, twin, deaf]) clean(p, 'two tabs');
+    },
+
+    async 'an unfinished cup can always be found again, also after a friend\'s link and a new draw'() {
+      const page = await cupOn('kpop');
+      for (let i = 0; i < 9; i++) await page.choose(i % 2);
+      const at = await page.pair();
+      const entrants = decodeCup((await page.saved('kpop'))[0].cup).cup.entrants;
+      const link = encodeCup('song', createCup([...entrants.slice(8), ...entrants.slice(0, 8)], Array.from({ length: 15 }, (_, i) => i % 2)));
+      const back = `$$('.cup-note button').find(b=>b.textContent==='Go on with it')`;
+      await page.go(`kpop/#cup=${link}`); await page.ready();
+      assert.match(await page.ev(`$('.cup-note').textContent`), /A friend sent you this cup.*Just show their result.*still open, at match 10 of 15.*Go on with it/);
+      for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) { await page.size(w, h); await noOverflow(page, `friend and own cup ${w}`); await noCutText(page, `friend and own cup ${w}`); await page.shot(`friend-and-own-${w}`); }
+      await page.size(390, 844);
+      await scan(page, 'friend and own cup');
+      await page.ev(`${back}.click()`);
+      assert.deepEqual([await page.pair(), await page.played()], [at, 9], 'straight back');
+      await page.go((await page.ev('location.href')).slice(base.length)); await page.ready();
+      assert.deepEqual([await page.pair(), await page.played()], [at, 9], 'and a reload does not lead to the friend again');
+      await page.go(`kpop/#cup=${link}`); await page.ready();
+      await page.tap('.cup-fresh');
+      assert.match(await page.ev(`$('.cup-note').textContent`), /at match 10 of 15/, 'after a new draw');
+      await page.ev(`${back}.click()`);
+      assert.deepEqual([await page.pair(), await page.played()], [at, 9]);
+      // A friend's cup that was played already opens as a result. The way back is there too.
+      await page.go(`kpop/#cup=${link}`); await page.ready(); await page.finish();
+      await page.ev(`$$('.cup-after button')[0].click()`);
+      assert.match(await page.ev(`$('.cup-note').textContent`), /at match 10 of 15/, 'after the result');
+      await page.go(`kpop/#cup=${link}`); await page.ready();
+      assert.ok(await page.ev(`__shown($('.cup-result'))&&!!${back}`), 'beside the result');
+      await page.ev(`${back}.click()`);
+      assert.deepEqual([await page.pair(), await page.played()], [at, 9]);
+      clean(page, 'way back');
+    },
+
+    async 'an answer with my own choices is compared, and my own link never is'() {
+      const link = (p) => p.ev(`$('.cup-link').value.split('#cup=')[1]`);
+      const a = await cupOn('kpop');
+      await a.tap('.cup-chips .chip-btn', 0);
+      await a.finish((i) => i % 2);
+      const first = await link(a);
+      assert.ok(!(await a.ev(`$('.cup-agree')`)));
+      const b = await cupOn('kpop', {}, `#cup=${first}`);
+      await b.finish((i) => i % 2);
+      assert.equal(await b.ev(`$('.cup-score b').textContent`), '4 of 4');
+      const answer = await link(b);
+      await b.go(`kpop/#cup=${answer}`); await b.ready();
+      assert.equal(await b.ev(`$('.cup-score b').textContent`), '4 of 4', 'the friend keeps the comparison');
+
+      await a.go(`kpop/#cup=${first}`); await a.ready();
+      assert.deepEqual(await a.ev(`[!!$('.cup-agree'),$('.cup-note').textContent]`), [false, ''], 'my own link is my result');
+      await a.go(`kpop/#cup=${answer}`); await a.ready();
+      assert.equal(await a.ev(`$('.cup-score b')?.textContent`), '4 of 4', 'the same choices from a friend are an answer');
+      assert.match(await a.ev(`$('.cup-agree').textContent`), /You and your friend have the same champion/);
+      // A second friend, while the page is open.
+      const c = await cupOn('kpop', {}, `#cup=${first}`);
+      await c.finish((i) => (i < 3 ? 1 - i % 2 : i % 2));
+      await a.ev(`location.hash='#cup='+${JSON.stringify(await link(c))}`);
+      await a.until(`$('.cup-score b')?.textContent==='1 of 4'`, 'the second friend is compared too');
+
+      // My earlier link after I changed the cup.
+      const d = await cupOn('kpop');
+      await d.tap('.cup-chips .chip-btn', 0);
+      await d.finish((i) => i % 2);
+      const old = await link(d);
+      await d.ev(`$$('.cup-after button')[1].click()`);
+      await sleep(300);
+      await d.choose(1);
+      const champion = await d.ev(`$('.cup-result h2 span').textContent`);
+      assert.notEqual(await link(d), old);
+      await d.go(`kpop/#cup=${old}`); await d.ready();
+      assert.deepEqual(await d.ev(`[!!$('.cup-agree'),!!$('.cup-score'),$('.cup-result h2 span').textContent]`), [false, false, champion], 'nobody is called a friend');
+      assert.match(await d.ev(`$('.cup-note').textContent`), /your own link/);
+      await d.shot('own-old-link-390');
+      for (const p of [a, b, c, d]) clean(p, 'own and returned links');
+    },
+
+    async 'the bracket keeps its rows on a desktop'() {
+      const page = await cupOn('pop', { width: 1440, height: 900 });
+      for (const side of [1, 0, 1]) await page.choose(side);
+      await page.ev(`$('.cup-tree summary').focus()`);
+      await page.press('Enter');
+      await page.until(`$$('.cup-tree li').length===31`);
+      assert.ok(await page.ev(`document.activeElement.matches('.cup-tree summary')`), 'the focus stays on "Bracket"');
+      const rows = await page.ev(`$$('.cup-bracket li').map(n=>({h:n.getBoundingClientRect().height,pic:n.querySelector('.cup-pic').getBoundingClientRect().height,before:getComputedStyle(n,'::before').content,first:!!n.closest('.cup-column:first-child')}))`);
+      assert.ok(rows.filter((r) => r.first).every((r) => r.h >= 34 && r.h <= 48), `first column: ${rows.filter((r) => r.first).map((r) => r.h)}`);
+      assert.ok(rows.every((r) => r.pic <= 34 && r.before === 'none'), 'a slot is a small box and nothing else');
+      await page.ev(`$('.cup-tree').scrollIntoView()`);
+      await page.shot('bracket-1440');
+      for (const [w, h] of [[768, 1024], [390, 844]]) { await page.size(w, h); await noOverflow(page, `bracket ${w}`); await page.ev(`$('.cup-tree').scrollIntoView()`); await page.shot(`bracket-${w}`); }
+      clean(page, 'bracket');
+    },
+
+    async 'Play while the wheel turns: the wheel is at rest and the question is open'() {
+      const page = await cupOn('kpop', { width: 1440, height: 900, calm: false });
+      await sleep(400);
+      const rest = `[$('.cup-hub').textContent,$('.cup-platter').style.transform,!!$('.rolling'),!!$('.lit')]`;
+      const atRest = await page.ev(rest), question = await page.ev(`$('.cup-ask').textContent`);
+      for (const brake of [false, true]) {
+        await page.tap('.cup-hub'); await page.until(`$('.rolling')&&$('.lit')`);
+        if (brake) await page.tap('.cup-hub');
+        await page.tap('.cup-play', 1);
+        await page.until(`__players.some(p=>p.playing)`);
+        assert.deepEqual(await page.ev(rest), atRest, 'the wheel shows no answer');
+        assert.equal(await page.ev(`$('.cup-ask').textContent`), question);
+        assert.equal((await page.saved('kpop'))[0].picks, '');
+        if (!brake) await page.shot('play-during-wheel-1440');
+      }
+      // A tap on a sleeve during the spin: the record does not show another answer beside it.
+      await page.tap('.cup-hub'); await page.until(`$('.rolling')`);
+      await page.tap('.cup-pair .cup-sleeve', 0);
+      assert.deepEqual(await page.ev(rest), atRest);
+      assert.match(await page.ev(`$('.cup-ask').textContent`), / stays$/);
+      await page.until(`!$('.won')`); await sleep(400);
+      await page.tap('.cup-hub'); await page.until(`$('.won')`, 'the wheel still works');
+      clean(page, 'play during the wheel');
+    },
+
+    async 'the keyboard keeps its place when the screen changes'() {
+      const page = await cupOn('bollywood');
+      const sleeve = `document.activeElement===$('.cup-a .cup-sleeve')`;
+      await page.finish((i) => i % 2);
+      await page.ev(`$$('.cup-after button')[0].focus()`);
+      await page.press('Enter');
+      await page.until(`__shown($('.cup-pair'))`);
+      assert.ok(await page.ev(sleeve), '"New cup" on the result leads to the first sleeve');
+      assert.equal(await page.ev(`scrollY`), 0, 'and to the top of the page');
+      await page.shot('after-new-cup-390');
+      await page.press('Tab');
+      assert.ok(await page.ev(`!!document.activeElement.closest('.cup-pair')`), 'and goes on from there');
+      const size = `$$('.cup-chips .chip-btn')`;
+      await page.ev(`${size}[0].focus()`);
+      await page.press('Enter');
+      await page.until(`$('.cup-round').textContent==='Quarter-final'`);
+      assert.ok(await page.ev(`document.activeElement===${size}[0]`), 'a chip keeps the focus');
+
+      const done = createCup(decodeCup((await page.saved('bolly'))[0].cup).cup.entrants, [0, 1, 0, 1, 0, 1, 0]);
+      const friend = await cupOn('bollywood', {}, `#cup=${encodeCup('song', done)}`);
+      await friend.ev(`$('.cup-note button').focus()`);
+      await friend.press('Enter');
+      assert.ok(await friend.ev(`document.activeElement.matches('.cup-result h2')`));
+      await friend.ev(`$('.cup-actions .pull').focus()`);
+      await friend.press('Enter');
+      assert.ok(await friend.ev(sleeve), '"Play it yourself" leads to the first sleeve');
+      assert.equal(await friend.ev(`scrollY`), 0);
+
+      // Photos that arrive late draw the match again under the visitor's hands.
+      const late = await open('bollywood/#cup', { before: `const real=window.fetch;window.fetch=async(u,...r)=>{if(/portrait/.test(String(u?.url??u)))await new Promise(go=>{window.__photos=go});return real(u,...r)};` });
+      late.store = STORE.bollywood;
+      await late.ready();
+      await late.tap('.cup-chips .chip-btn', 4);
+      await late.ev(`$('.cup-play').focus()`);
+      assert.equal(await late.ev(`!!$('.cup-pair .photo')`), false, 'no photos yet');
+      await late.until(`window.__photos`);
+      await late.ev(`__photos()`);
+      await late.until(`$('.cup-pair .photo')`, 'the photos are there');
+      assert.ok(await late.ev(`document.activeElement===$('.cup-play')`), 'the focus is still on Play');
+      for (const p of [page, friend, late]) clean(p, 'focus');
     },
   };
   for (const side of Object.keys(STORE)) {
