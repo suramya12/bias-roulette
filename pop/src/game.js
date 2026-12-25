@@ -188,18 +188,19 @@ export function wheelSongs(artist, songsById, max = 12) {
 
 /**
  * One roulette stage, the same rules as the K-pop side:
- * the wheel holds every item; spin to draw up to 5 finalists (each can be drawn once),
+ * the wheel holds every item; spin to draw up to `finalists` of them (each can be drawn once),
  * then the wheel holds only the finalists (each twice) and the first to `target` hits wins.
+ * round.js has the two lengths the page offers.
  */
 export const FINALISTS = 5;
 export class Duel {
-  constructor(n, { target = 3, rand = Math.random } = {}) {
+  constructor(n, { finalists = FINALISTS, target = 3, rand = Math.random } = {}) {
     if (n < 1) throw new Error('Nothing to spin');
-    Object.assign(this, { n, target, rand, fin: [], hits: [], winner: null, phase: 'draw' });
+    Object.assign(this, { n, finalists, target, rand, fin: [], hits: [], winner: null, phase: 'draw' });
     if (n === 1) { this.fin = [0]; this.hits = [0]; this.winner = 0; this.phase = 'done'; }
   }
 
-  get needed() { return Math.min(FINALISTS, this.n); }
+  get needed() { return Math.min(this.finalists, this.n); }
 
   /** Wheel slots. draw: every item, `taken` if already a finalist. duel: each finalist twice. */
   wheel() {
