@@ -198,9 +198,9 @@ try {
   // ---------- progress from the public site, then the Collection ----------
   const ids = await ev('__ids');
   assert.equal(await importShown('no export'), false, 'no progress section while no visitor can get the file');
-  await sizes('no-export', '#saved'); await axe('no export');
+  await sizes('no-export', '#saved .co-body > section:last-of-type'); await axe('no export');
   assert.equal(await importShown('export'), true, 'the progress section is there when the public site exports');
-  await sizes('export', '#saved'); await axe('export');
+  await sizes('export', '#saved .co-body > section:nth-last-of-type(2)'); await axe('export');
   const file = path.join(temp, 'progress.json');
   // Written by the game's own export, from what a visitor of the public site has in the browser.
   const there = { 'kpop.collection.v1': JSON.stringify({ a: ['IU'], s: ids.slice(0, 200) }), 'encore.collection.v1': JSON.stringify({ a: [], s: ['kJQP7kiw5Fk'] }) };
