@@ -21,6 +21,7 @@
 // Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one).
 import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
 import { isVideoId } from './validation.js';
+import { cupsRule } from '../pop/src/cup/store.js';
 
 export const APP = 'bias-roulette';
 export const FORMAT = 1;
@@ -92,6 +93,7 @@ export const KEYS = new Map([
     [`${side}.sound`, oneOf('on', 'off')],
     [`${side}.chartAuto`, oneOf('on', 'off')],
     [`${side}.range`, oneOf('10', '50', '100')],
+    [`${side}.cup`, cupsRule],
   ]),
 ]);
 
