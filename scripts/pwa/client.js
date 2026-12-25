@@ -1,6 +1,6 @@
 // On every page of the public site: keeps the offline copy, and says so when there is no connection.
 // The build adds this file; `npm start` serves the pages without it.
-const root = document.documentElement;
+const site = new URL('../', import.meta.url);
 let note, again;
 
 function show(on) {
@@ -25,19 +25,19 @@ function show(on) {
 async function check() {
   if (!navigator.onLine) return show(true);
   try {
-    await fetch(new URL('../build.json', import.meta.url), { cache: 'no-store' });
+    await fetch(new URL('build.json', site), { cache: 'no-store' });
     show(false);
   } catch { show(true); }
 }
 
 addEventListener('offline', () => show(true));
 addEventListener('online', check);
-if (!navigator.onLine || 'offline' in root.dataset) check();
+if (!navigator.onLine || 'offline' in document.documentElement.dataset) check();
 
 // The copy waits until the page is done, and is not made for visitors who asked their browser to save data.
 if ('serviceWorker' in navigator && !navigator.connection?.saveData) {
   const start = () => navigator.serviceWorker
-    .register(new URL('../sw.js', import.meta.url), { updateViaCache: 'none' })
+    .register(new URL('sw.js', site), { updateViaCache: 'none' })
     .catch(() => {}); // blocked storage, private windows: the site works without a copy
   const whenQuiet = () => ('requestIdleCallback' in globalThis ? requestIdleCallback(start, { timeout: 5000 }) : setTimeout(start, 2000));
   if (document.readyState === 'complete') whenQuiet(); else addEventListener('load', whenQuiet, { once: true });
