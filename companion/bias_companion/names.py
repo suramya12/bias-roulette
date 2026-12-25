@@ -36,11 +36,20 @@ def video_id(text: str) -> str | None:
     return found if is_video_id(found) else None
 
 
-def safe_name(text: str, limit: int = 120) -> str:
-    """A name every desktop file system accepts, with letters of any language kept."""
+def fold(text) -> str:
+    """For searching: "Beyoncé" is found by "beyonce"."""
+    text = unicodedata.normalize("NFKD", str(text or ""))
+    return unicodedata.normalize("NFC", "".join(ch for ch in text if not unicodedata.combining(ch))).casefold()
+
+
+def safe_name(text: str, limit: int = 120, limit_bytes: int = 200) -> str:
+    """A name every desktop file system accepts, with letters of any language kept.
+
+    Windows counts characters and Linux counts bytes (255 at most), where one Korean letter is three.
+    """
     text = unicodedata.normalize("NFC", text)
     text = re.sub(r"\s*:\s+", " - ", text)
     text = re.sub(r"[/\\|:]", "-", re.sub(r'[<>"?*]', "", text))
     text = "".join(ch for ch in text if unicodedata.category(ch)[0] != "C")
-    text = re.sub(r"\s+", " ", text)[:limit].strip(" .")
+    text = re.sub(r"\s+", " ", text)[:limit].encode()[:limit_bytes].decode(errors="ignore").strip(" .")
     return f"_{text}" if not text or _RESERVED.fullmatch(text) else text

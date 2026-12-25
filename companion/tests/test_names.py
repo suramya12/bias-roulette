@@ -1,6 +1,6 @@
 import pytest
 
-from bias_companion.names import safe_name, video_id
+from bias_companion.names import fold, safe_name, video_id
 
 ID = "SkVqJ1SGeL0"
 
@@ -28,3 +28,13 @@ def test_refuses_everything_else(text):
 ])
 def test_file_names_are_safe(text, name):
     assert safe_name(text) == name
+
+
+def test_long_names_fit_where_letters_are_counted_in_bytes():
+    name = safe_name("봄" * 200)
+    assert set(name) == {"봄"} and len(f"{name} [{ID}] 99.jpeg".encode()) <= 255
+
+
+def test_search_ignores_case_and_accents():
+    assert fold("BEYONCÉ Straße") == "beyonce strasse"
+    assert fold("봄날") == "봄날" and fold(None) == ""

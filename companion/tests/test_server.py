@@ -1,13 +1,16 @@
 import http.client
 import json
+import socket
 import threading
 
 import pytest
 
+from bias_companion import desktop
 from bias_companion.server import Companion
 from bias_companion.sitefiles import Site, find_site
 
 SONG = "quick______"
+MORE = ["quick1_____", "quick2_____", "private____"]
 
 
 @pytest.fixture
@@ -17,7 +20,7 @@ def server(tmp_path, make_queue):
     (root / "index.html").write_text("<html><head></head><body></body></html>")
     (root / "secret.json").write_text("{}")
     (root / "site-files.json").write_text(json.dumps(["index.html", "pop/data/data.json"]))
-    (root / "pop/data/data.json").write_text(json.dumps({"songs": [{"id": SONG, "t": "Song", "by": "Artist"}]}))
+    (root / "pop/data/data.json").write_text(json.dumps({"songs": [{"id": SONG, "t": "Song", "by": "Artist"}, *({"id": one, "t": one, "by": "B"} for one in MORE)]}))
     server = Companion(0, Site(root), make_queue(), {"problems": []})
     threading.Thread(target=server.serve_forever, args=[0.02], daemon=True).start()
     yield server
@@ -26,13 +29,13 @@ def server(tmp_path, make_queue):
     server.server_close()
 
 
-def ask(server, path, method="GET", body=None, **headers):
+def ask(server, path, method="GET", body=None, address="127.0.0.1", **headers):
     port = server.guard.port
     base = {"Host": f"localhost:{port}", "Cookie": f"{server.guard.cookie}={server.guard.session}"}
     if method == "POST":
         base |= {"Origin": f"http://localhost:{port}", "Content-Type": "application/json", "X-Bias-Companion": "1"}
     base |= {name.replace("_", "-"): value for name, value in headers.items()}
-    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    connection = http.client.HTTPConnection(address, port, timeout=10)
     connection.request(method, path, None if body is None else json.dumps(body), {k: v for k, v in base.items() if v is not None})
     response = connection.getresponse()
     result = response.status, response.read(), response.headers
@@ -79,7 +82,7 @@ def test_other_pages_cannot_read_the_queue(server):
 
 
 def test_only_songs_of_the_game(server):
-    for ids in ([], ["AAAAAAAAAAA"], ["https://x"], "quick", [SONG] * 201):
+    for ids in ([], ["AAAAAAAAAAA"], ["https://x"], "quick", [SONG] * 5001):
         assert ask(server, "/_companion/jobs", "POST", {"ids": ids})[0] == 409
     assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG], "quality": "wav"})[0] == 409
 
@@ -114,3 +117,83 @@ def test_reads_the_real_game():
     assert len(site.songs) > 5000
     assert site.read("/kpop/")[1].count(b"/_companion/companion.js") == 1
     assert site.read("/scripts/serve.mjs") is None and site.read("/companion/pyproject.toml") is None
+
+
+def test_no_other_program_can_answer_for_localhost(server):
+    if not server.second:
+        pytest.skip("no IPv6 on this computer")
+    assert ask(server, "/", address="::1")[0] == 200
+    assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG]}, address="::1", Origin="http://evil.example")[0] == 403
+    with socket.socket(socket.AF_INET6) as other, pytest.raises(OSError):
+        other.bind(("::1", server.guard.port))
+
+
+def test_does_not_start_when_another_program_has_the_ipv6_side(server, tmp_path, make_queue):
+    with socket.socket(socket.AF_INET6) as other:
+        try:
+            other.bind(("::1", 0))
+        except OSError:
+            pytest.skip("no IPv6 on this computer")
+        other.listen()
+        with pytest.raises(OSError):
+            Companion(other.getsockname()[1], server.site, server.queue, {"problems": []})
+
+
+def test_the_offline_worker_is_never_served(server):
+    (server.site.root / "sw.js").write_text("x")
+    server.site.public += ("sw.js",)
+    assert ask(server, "/sw.js")[0] == 404
+
+
+def test_a_whole_collection_with_a_song_that_left_the_game(server, until):
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": [SONG, *MORE, "AAAAAAAAAAA"]})
+    answer = json.loads(body)
+    assert (status, answer["added"], answer["already"], answer["unknown"]) == (200, 4, 0, 1)
+    until(lambda: server.queue.overview()["open"] == 0)
+    history = json.loads(ask(server, "/_companion/history?group=saved&search=artist")[1])
+    assert [job["title"] for job in history["jobs"]] == ["Song"] and not history["more"]
+    assert [job["status"] for job in json.loads(ask(server, "/_companion/song?id=private____")[1])["jobs"]] == ["failed"]
+    assert ask(server, "/_companion/history?group=x")[0] == 409
+    assert ask(server, "/_companion/history?skip=-1")[0] == 200
+
+
+def test_the_whole_queue_can_be_held(server):
+    assert json.loads(ask(server, "/_companion/queue/pause", "POST", {})[1])["hold"]["code"] == "paused"
+    ask(server, "/_companion/jobs", "POST", {"ids": [SONG, *MORE]})
+    first, second, *_ = json.loads(ask(server, "/_companion/state")[1])["jobs"]
+    assert ask(server, f"/_companion/jobs/{second['id']}/move", "POST", {"to": "first"})[0] == 200
+    assert [job["id"] for job in server.queue.list()][:2] == [second["id"], first["id"]]
+    assert ask(server, f"/_companion/jobs/{second['id']}/move", "POST", {})[0] == 409
+    assert json.loads(ask(server, "/_companion/queue/cancel", "POST", {})[1]) == {"cancelled": 4}
+    assert ask(server, "/_companion/queue/explode", "POST", {})[0] == 404
+
+
+def test_show_in_folder(server, until, monkeypatch):
+    shown = []
+    monkeypatch.setattr(desktop, "show", lambda path: shown.append(path) or True)
+    job = json.loads(ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})[1])["jobs"][0]
+    until(lambda: server.queue.get(job["id"])["status"] == "done")
+    assert ask(server, f"/_companion/jobs/{job['id']}/show", "POST", {})[0] == 200
+    assert ask(server, "/_companion/library/show", "POST", {})[0] == 200
+    assert shown == [server.queue.path(job["id"]), server.queue.library]
+    server.queue.path(job["id"]).unlink()
+    status, body, _ = ask(server, f"/_companion/jobs/{job['id']}/show", "POST", {})
+    assert status == 409 and b"no longer there" in body
+
+
+def test_the_file_manager_command(tmp_path):
+    file = tmp_path / "A, B - C.m4a"
+    file.write_text("")
+    assert desktop.command(file, "win32").endswith(f'explorer.exe" /select,"{file}"')
+    assert desktop.command(tmp_path, "win32").endswith(f'explorer.exe" "{tmp_path}"')
+    assert desktop.command(file, "darwin") == ["open", "-R", str(file)]
+
+
+def test_nothing_is_queued_while_a_program_is_missing(server, monkeypatch):
+    problem = {"blocking": True, "text": "ffmpeg was not found.", "fix": "Install it."}
+    server.tools = {"problems": [problem]}
+    monkeypatch.setattr("bias_companion.server.check", lambda: {"problems": [problem]})
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})
+    assert status == 409 and b"ffmpeg was not found. Install it." in body and not server.queue.list()
+    monkeypatch.setattr("bias_companion.server.check", lambda: {"problems": []})
+    assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})[0] == 200

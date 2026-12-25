@@ -1,5 +1,9 @@
+import time
+
 import pytest
 
+from bias_companion import jobs as jobs_module
+from bias_companion import space
 from bias_companion.jobs import BadRequest, Busy
 
 
@@ -103,3 +107,231 @@ def test_one_library_has_one_companion(make_queue):
 def test_unknown_formats_are_refused(make_queue, bad):
     with pytest.raises(BadRequest):
         make_queue().add(song("quick"), *bad)
+
+
+def names(queue, open_only=True):
+    return [job["title"].removeprefix("T ") for job in queue.list(0 if open_only else 99)]
+
+
+def diary(queue):
+    return [(float(when), what, name) for when, what, name in map(str.split, (queue.private / "diary").read_text().splitlines())]
+
+
+def test_the_next_song_is_checked_while_the_current_one_saves(make_queue, until):
+    queue = make_queue(1)
+    jobs = [queue.add(song(name)) for name in ("slow", "wait-a", "wait-b")]
+    until(lambda: all(status(queue, job) == "done" for job in jobs))
+    book = diary(queue)
+    at = {(what, name): when for when, what, name in book}
+    assert at["check", "wait-a"] < at["done", "slow"]
+    assert at["download", "wait-a"] - at["done", "slow"] < 0.6  # its own check takes that long
+    assert sorted(name for _, what, name in book if what == "check") == ["slow", "wait-a", "wait-b"]  # each one once
+
+
+def test_a_song_that_cannot_be_saved_is_found_early(make_queue, until):
+    queue = make_queue(1)
+    slow, private = queue.add(song("slow")), queue.add(song("private"))
+    until(lambda: status(queue, private) == "failed")
+    assert status(queue, slow) == "running"
+    assert queue.get(private["id"])["error"] == "This video is private."
+
+
+def test_resuming_does_not_ask_youtube_again(make_queue, until):
+    queue = make_queue()
+    job = queue.add(song("slow"))
+    until(lambda: queue.get(job["id"])["downloaded"])
+    queue.pause(job["id"])
+    until(lambda: status(queue, job) == "paused")
+    queue.resume(job["id"])
+    until(lambda: status(queue, job) == "done")
+    assert [what for _, what, _ in diary(queue)] == ["check", "download", "download", "done"]
+
+
+def test_cancelling_a_song_during_its_early_check_leaves_nothing(make_queue, until):
+    queue = make_queue(1)
+    queue.add(song("slow"))
+    ahead = queue.add(song("wait"))
+    until(lambda: ahead["id"] in queue.children)
+    queue.cancel(ahead["id"])
+    assert status(queue, ahead) == "cancelled"
+    until(lambda: not queue.checking and not (queue.private / "partial" / str(ahead["id"])).exists())
+
+
+def test_the_order_can_change(make_queue):
+    queue = make_queue(0)
+    jobs = {name: queue.add(song(name))["id"] for name in "abcd"}
+    for name, to, order in [("c", "first", "cabd"), ("c", "up", "cabd"), ("a", "down", "cbad"), ("d", "up", "cbda"), ("c", "last", "bdac"), ("c", "down", "bdac"), ("b", "first", "bdac")]:
+        queue.move(jobs[name], to)
+        assert "".join(names(queue)) == order
+    with pytest.raises(BadRequest):
+        queue.move(jobs["a"], "sideways")
+
+
+def test_a_moved_song_is_saved_first(make_queue, until):
+    queue = make_queue(1)
+    first = queue.add(song("slow"))
+    until(lambda: status(queue, first) == "running")
+    jobs = [queue.add(song(name)) for name in ("quick1", "quick2", "quick3")]
+    queue.move(jobs[2]["id"], "first")
+    with pytest.raises(BadRequest):
+        queue.move(first["id"], "last")
+    until(lambda: all(status(queue, job) == "done" for job in jobs))
+    assert [name for _, what, name in diary(queue) if what == "done"] == ["slow", "quick3", "quick1", "quick2"]
+
+
+def test_when_youtube_limits_the_connection_the_queue_waits_for_the_user(make_queue, until):
+    queue = make_queue(1)
+    limited, others = queue.add(song("limit")), [queue.add(song(f"quick{n}")) for n in range(3)]
+    until(lambda: queue.hold)
+    assert queue.hold["code"] == "limit" and queue.hold["message"]
+    until(lambda: not queue.checking)
+    assert [status(queue, job) for job in (limited, *others)] == ["queued"] * 4
+    queue.go_on()
+    until(lambda: all(status(queue, job) == "done" for job in (limited, *others)))
+
+
+def test_three_failures_in_a_row_stop_the_queue(make_queue, until):
+    queue = make_queue(1)
+    lost = [queue.add(song(f"offline{n}")) for n in range(3)]
+    rest = queue.add(song("quick"))
+    until(lambda: queue.hold, 30)
+    assert "3 songs in a row" in queue.hold["message"]
+    assert [status(queue, job) for job in lost] == ["failed"] * 3 and status(queue, rest) == "queued"
+    assert queue.go_on() == {"hold": None}
+    until(lambda: status(queue, rest) == "done")
+    assert queue.retry_all() == {"queued": 3}
+    assert names(queue)[-1] == "offline2"
+
+
+def test_private_videos_do_not_stop_the_queue(make_queue, until):
+    queue = make_queue(1)
+    jobs = [queue.add(song(f"private{n}")) for n in range(4)] + [queue.add(song("quick"))]
+    until(lambda: status(queue, jobs[-1]) == "done")
+    assert not queue.hold
+
+
+def test_pausing_the_queue_survives_a_restart(make_queue, until):
+    queue = make_queue(1)
+    job, later = queue.add(song("slow")), queue.add(song("quick"))
+    until(lambda: queue.get(job["id"])["downloaded"] > 3)
+    queue.pause_all()
+    until(lambda: status(queue, job) == "queued")
+    assert names(queue) == ["slow", "quick"]
+    queue.close()
+    again = make_queue(1)
+    assert again.hold["code"] == "paused" and status(again, job) == "queued"
+    again.go_on()
+    until(lambda: status(again, job) == status(again, later) == "done")
+    again.close()
+    assert make_queue(1).hold is None
+
+
+def test_cancelling_everything(make_queue, until):
+    queue = make_queue(1)
+    jobs = [queue.add(song(name)) for name in ("slow", "quick1", "quick2")]
+    until(lambda: status(queue, jobs[0]) == "running")
+    assert queue.cancel_all() == {"cancelled": 3}
+    until(lambda: all(status(queue, job) == "cancelled" for job in jobs))
+    until(lambda: not list((queue.private / "partial").iterdir()))
+
+
+def test_a_full_drive_is_noticed_before_anything_is_queued(make_queue, monkeypatch):
+    queue = make_queue(0)
+    monkeypatch.setattr(space, "free", lambda folder: 700_000_000)
+    with pytest.raises(BadRequest, match="200 songs need about 800 MB, and only 700 MB is free"):
+        queue.add_many([song(f"s{n}") for n in range(200)])
+    assert not queue.list()
+    assert queue.add_many([song(f"s{n}") for n in range(50)])["added"] == 50
+    with pytest.raises(BadRequest, match="with what is already queued"):
+        queue.add_many([song(f"t{n}") for n in range(60)])
+
+
+def test_estimates_learn_from_what_was_saved(make_queue, until):
+    queue = make_queue()
+    assert queue.overview()["sizes"]["audio:m4a"] == 4_000_000
+    jobs = [queue.add(song(f"quick{n}")) for n in range(3)]
+    until(lambda: all(status(queue, job) == "done" for job in jobs))
+    assert queue.overview()["sizes"]["audio:m4a"] == len(b"sound")
+
+
+def test_adding_many_counts_new_and_known_songs(make_queue, until):
+    queue = make_queue()
+    until(lambda: status(queue, queue.add(song("quick1"))) == "done")
+    answer = queue.add_many([song("quick2"), song("quick1"), song("quick2"), song("quick3")])
+    assert (answer["added"], answer["already"]) == (2, 1)
+    assert [job["title"] for job in answer["jobs"]] == ["T quick2", "T quick1", "T quick3"]
+    assert [job.get("already") for job in answer["jobs"]] == [None, True, None]
+
+
+def test_the_history_can_be_searched(make_queue, until):
+    queue = make_queue()
+    jobs = [queue.add(song("quick1", title="Déjà Vu", artist="Beyoncé", year="2006")), queue.add(song("quick2", title="봄날", artist="방탄소년단")),
+            queue.add(song("private", title="Hidden", artist="Beyoncé"))]
+    until(lambda: all(status(queue, job) in ("done", "failed") for job in jobs))
+
+    def found(*args):
+        return sorted(job["title"] for job in queue.history(*args)["jobs"])
+    assert found("beyonce") == ["Déjà Vu", "Hidden"]
+    assert found("DEJA beyonce 2006") == found("beyonce", "saved") == ["Déjà Vu"]
+    assert found("봄날") == ["봄날"]
+    assert found("100%") == found("' OR 1") == []
+    assert found("", "unsaved") == ["Hidden"]
+    page = queue.history("", "all", 1, 1)
+    assert len(page["jobs"]) == 1 and page["more"]
+    with pytest.raises(BadRequest):
+        queue.history("", "nothing")
+
+
+def test_a_deleted_file_can_be_saved_again_and_a_dead_entry_removed(make_queue, until):
+    queue = make_queue()
+    job, private = queue.add(song("quick")), queue.add(song("private"))
+    until(lambda: status(queue, job) == "done" and status(queue, private) == "failed")
+    for refuse in (queue.retry, queue.forget):
+        with pytest.raises(BadRequest):
+            refuse(job["id"])
+    queue.path(job["id"]).unlink()
+    assert queue.get(job["id"])["missing"]
+    queue.retry(job["id"])
+    until(lambda: status(queue, job) == "done")
+    assert not queue.get(job["id"])["missing"]
+    queue.forget(private["id"])
+    assert queue.get(private["id"]) is None
+
+
+def test_the_command_line_leaves_the_games_queue_alone(make_queue, until):
+    game = make_queue(1)
+    game.pause_all()
+    waiting = game.add(song("quick1"))
+    game.close()
+    queue = make_queue(1, own_only=True)
+    mine = queue.add(song("quick2"))
+    until(lambda: status(queue, mine) == "done")
+    assert status(queue, waiting) == "queued"
+
+
+def test_one_song_in_many_forms_never_overwrites_a_file(make_queue, until):
+    queue = make_queue(2)
+    jobs = [queue.add(song("quick"), "audio", "m4a"), *(queue.add(song("quick"), "video", height) for height in ("480", "720", "1080"))]
+    until(lambda: all(status(queue, job) == "done" for job in jobs))
+    assert len({queue.path(job["id"]) for job in jobs}) == 4
+
+
+def test_the_pace_stays_below_what_youtube_refuses(make_queue, until, monkeypatch):
+    monkeypatch.setattr(jobs_module, "PACE", 0.4)
+    monkeypatch.setattr(jobs_module, "BURST", 2)
+    queue = make_queue(2)
+    added = [queue.add(song(f"quick{n}")) for n in range(5)]
+    until(lambda: any(job["stage"] == "pacing" for job in queue.running()))
+    until(lambda: all(status(queue, job) == "done" for job in added))
+    checks = [when for when, what, _ in diary(queue) if what == "check"]
+    assert len(checks) == 5 and checks[-1] - checks[0] > 0.9  # two at once, then one every 0.4 s
+
+
+def test_two_hundred_songs(make_queue, until):
+    queue = make_queue(3)
+    start = time.monotonic()
+    assert queue.add_many([song(f"quick{n}") for n in range(200)])["added"] == 200
+    assert time.monotonic() - start < 2
+    until(lambda: queue.overview()["saved"] == 200, 120)
+    assert len(list((queue.library / "Pop").iterdir())) == 200
+    assert queue.overview()["open"] == 0 and not list((queue.private / "partial").iterdir())

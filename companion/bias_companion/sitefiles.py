@@ -13,8 +13,10 @@ TYPES = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
     ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2",
-    ".txt": "text/plain; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json",
 }
+# The public site's offline worker would go on answering with its own copies of the pages, without the companion.
+NEVER = {"sw.js"}
 SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
 INJECT = (
     b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
@@ -23,8 +25,9 @@ INJECT = (
 
 
 def find_site(explicit: str | None = None) -> Path:
+    """The folder with the game: the clone this file is in, or the copy inside an installed package."""
     here = Path(__file__).resolve().parent
-    for root in [Path(explicit)] if explicit else [here / "site", here.parents[1]]:
+    for root in [Path(explicit)] if explicit else [here.parents[1], here / "site"]:
         if (root / "site-files.json").is_file() and (root / "index.html").is_file():
             return root.resolve()
     raise FileNotFoundError("Could not find the game files. Pass --site with the bias-roulette folder.")
@@ -49,7 +52,7 @@ class Site:
             real = file.relative_to(self.root).as_posix()
         except (OSError, ValueError):
             return None
-        if not self._allowed(real) or not file.is_file() or file.suffix not in TYPES:
+        if real in NEVER or not self._allowed(real) or not file.is_file() or file.suffix not in TYPES:
             return None
         body = file.read_bytes()
         if file.suffix == ".html":
