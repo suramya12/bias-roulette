@@ -62,7 +62,8 @@ def explain(text: str) -> dict:
 def checked(folder: Path) -> bool:
     """Is YouTube's answer for this job here, and still good?"""
     try:
-        return 0 <= time.time() - (folder / ANSWER).stat().st_mtime < ANSWER_AGE
+        # The file system's clock can be a moment ahead of ours.
+        return -60 < time.time() - (folder / ANSWER).stat().st_mtime < ANSWER_AGE
     except OSError:
         return False
 

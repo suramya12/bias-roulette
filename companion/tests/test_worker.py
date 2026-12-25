@@ -1,7 +1,10 @@
+import json
 import os
+import threading
 import time
 
 import pytest
+import yt_dlp
 
 from bias_companion import space, worker
 from bias_companion.worker import NoRoom, checked, explain, need_room, options, tags
@@ -63,6 +66,27 @@ def test_youtubes_answer_is_used_for_three_hours(tmp_path):
     assert not checked(tmp_path)
     answer = tmp_path / worker.ANSWER
     answer.write_text("{}")
-    assert checked(tmp_path)
+    os.utime(answer, (time.time() + 1,) * 2)
+    assert checked(tmp_path), "written this moment, by a clock slightly ahead"
     os.utime(answer, (time.time() - worker.ANSWER_AGE - 5,) * 2)
     assert not checked(tmp_path)
+
+
+def test_the_bar_of_a_video_never_goes_back(tmp_path, monkeypatch, capsys):
+    """A video comes as two files. Without their sum from the start, the bar is full after the first one."""
+    class TwoFiles(yt_dlp.YoutubeDL):
+        def process_ie_result(self, info, download):
+            info = self.run_all_pps("before_dl", self.pre_process(info)[0])
+            for part in info["requested_formats"]:
+                for done in (0, part["filesize"] // 2, part["filesize"]):
+                    self.params["progress_hooks"][0]({"info_dict": part, "downloaded_bytes": done, "total_bytes": part["filesize"]})
+            (tmp_path / "media.mp4").write_bytes(b"film")
+            return {"requested_downloads": [{"filepath": str(tmp_path / "media.mp4")}]}
+
+    monkeypatch.setattr(yt_dlp, "YoutubeDL", TwoFiles)
+    (tmp_path / worker.ANSWER).write_text(json.dumps({"id": "x", "title": "T", "ext": "mp4", "requested_formats": [
+        {"format_id": "137", "filesize": 900, "url": "x", "ext": "mp4"}, {"format_id": "140", "filesize": 100, "url": "x", "ext": "m4a"}]}))
+    worker.run({"video_id": "x" * 11, "kind": "video", "quality": "720", "folder": str(tmp_path)}, threading.Event())
+    events = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    shares = [event["downloaded"] / event["total"] for event in events if event["type"] == "progress"]
+    assert shares == sorted(shares) and shares[2] == 0.9 and shares[-1] == 1
