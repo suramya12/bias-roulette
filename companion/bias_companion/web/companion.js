@@ -1,6 +1,7 @@
 // Added to the game's pages by the local companion only. The public site never loads this file.
-// The game says what plays with a "bias:video" event on the player's element, and which songs a
-// finished cup had with a "bias:songs" event on its result. Everything else is here.
+// The game says what plays with a "bias:video" event on the player's element. This file also listens
+// for "bias:songs", with the songs of a finished cup, on the cup's result: the game has no cups yet,
+// and until it sends that event no cup button appears. Everything else is here.
 import { ask, createBulk, createFormat, createRow, createSay, el, format, onFormat, OPEN, post, songs } from './parts.js';
 import { collected, createPanel } from './panel.js';
 

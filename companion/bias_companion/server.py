@@ -171,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
     def _state(self) -> dict:
         server = self.server
         return {"version": __version__, "library": str(server.queue.library), "tools": server.tools,
-                "progress": server.site.read("/src/progress.js") is not None, **server.queue.overview()}
+                "progress": server.site.exports, **server.queue.overview()}
 
     def _api_get(self, name: str, query: dict) -> None:
         if name in WEB_FILES:

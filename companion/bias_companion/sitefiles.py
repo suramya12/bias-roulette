@@ -7,6 +7,7 @@ download controls exist only in the page this module hands out: the public site 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 TYPES = {
@@ -17,6 +18,7 @@ TYPES = {
 }
 # The public site's offline worker would go on answering with its own copies of the pages, without the companion.
 NEVER = {"sw.js"}
+PROGRESS = "src/progress.js"
 SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
 INJECT = (
     b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
@@ -38,6 +40,7 @@ class Site:
         self.root = root
         self.public = tuple(json.loads((root / "site-files.json").read_text(encoding="utf-8")))
         self.songs = self._catalogue()
+        self.exports = self._exports()
 
     def _allowed(self, rel: str) -> bool:
         return any(rel == entry or (entry.endswith("/") and rel.startswith(entry)) for entry in self.public)
@@ -58,6 +61,16 @@ class Site:
         if file.suffix == ".html":
             body = body.replace(b"</head>", INJECT, 1)
         return TYPES[file.suffix], body
+
+    def scripts(self) -> dict[str, str]:
+        """The text of every published script, by its path in the game."""
+        files = (file for entry in self.public for file in ((self.root / entry).rglob("*.js") if entry.endswith("/") else [self.root / entry]))
+        return {file.relative_to(self.root).as_posix(): file.read_text(encoding="utf-8") for file in files if file.suffix == ".js" and file.is_file()}
+
+    def _exports(self) -> bool:
+        """Can a visitor of the public site get a progress file? progress.js alone gives none: a page must call it."""
+        scripts = self.scripts()
+        return PROGRESS in scripts and any(re.search(r"\bexportAll\b", text) for name, text in scripts.items() if name != PROGRESS)
 
     def _catalogue(self) -> dict[str, dict]:
         """Every song of the game by video id, with the names used for tags and file names."""

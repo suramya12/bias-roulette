@@ -159,7 +159,7 @@ export function createPanel() {
       problems.replaceChildren(...next.tools.problems.map((problem) => el('li', {}, problem.text + ' ', el('code', { textContent: problem.fix }))));
       all.render(next);
       allBox.hidden = all.node.hidden;
-      progressBox.hidden = !next.progress;
+      progressBox.hidden = !next.progress; // only when the public site has a way to export it
       place.textContent = `${next.library} · ${size(next.free)} free`;
       const last = next.jobs.find((job) => !OPEN.includes(job.status));
       const mark = [next.saved, next.unsaved, last?.id, last?.finished_at].join();

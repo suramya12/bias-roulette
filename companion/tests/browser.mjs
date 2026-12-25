@@ -100,6 +100,17 @@ try {
   const sizes = async (name, selector) => { for (const [w, h] of [[320, 700], [390, 844], [768, 1024], [1440, 900]]) { await width(w, h); await sleep(100); await fits(`${name} at ${w}`); if (w !== 768) await shot(`${name}-${w}`, selector); } };
   const step = (name) => console.log('ok  ', name);
 
+  // The progress section appears only when the public site can give a progress file.
+  const importShown = async (order) => {
+    said = '';
+    companion.stdin.write(`${order}\n`);
+    for (let tries = 0; !/exports (True|False)/.test(said); tries++) { assert.ok(tries < 200, `no answer to ${order}`); await sleep(50); }
+    await go(`${HOME}/kpop/#top100`);
+    await ev('document.querySelector("#saved").open = true');
+    await wait('/saved/.test(document.querySelector("#saved small").textContent)');
+    return ev('document.querySelector("label[for=coProgress]").checkVisibility() || /progress/i.test(document.querySelector("#saved").innerText)');
+  };
+
   // ---------- the home page ----------
   await width(390);
   await go(link);
@@ -132,7 +143,7 @@ try {
   await sizes('player-saved', '.co-now'); await axe('player');
   step('one song: save, pause, resume, show in folder, with the keyboard only');
 
-  // ---------- a cup (a stand-in event until the game has cups) ----------
+  // ---------- a cup (a stand-in event: the game has no cups yet, see test_a_cup_of_the_game_names_its_songs) ----------
   await ev(`window.__ids = fetch('data/data.json').then((r) => r.json()).then((data) => data.songs.map((song) => song.id))`);
   await ev(`__ids.then((ids) => document.querySelector('#tStats').parentNode.dispatchEvent(new CustomEvent('bias:songs', { bubbles: true, detail: { ids: ids.slice(200, 216) } })))`);
   await wait('document.querySelector(".player-slot .co-bulk .co-main")?.textContent === "Save these 16 songs"');
@@ -185,8 +196,12 @@ try {
   step('the history is searched');
 
   // ---------- progress from the public site, then the Collection ----------
-  const file = path.join(temp, 'progress.json');
   const ids = await ev('__ids');
+  assert.equal(await importShown('no export'), false, 'no progress section while no visitor can get the file');
+  await sizes('no-export', '#saved'); await axe('no export');
+  assert.equal(await importShown('export'), true, 'the progress section is there when the public site exports');
+  await sizes('export', '#saved'); await axe('export');
+  const file = path.join(temp, 'progress.json');
   // Written by the game's own export, from what a visitor of the public site has in the browser.
   const there = { 'kpop.collection.v1': JSON.stringify({ a: ['IU'], s: ids.slice(0, 200) }), 'encore.collection.v1': JSON.stringify({ a: [], s: ['kJQP7kiw5Fk'] }) };
   const exported = exportAll({ storage: { getItem: (key) => there[key] ?? null } });

@@ -142,6 +142,54 @@ def test_reads_the_real_game():
     assert site.read("/scripts/serve.mjs") is None and site.read("/companion/pyproject.toml") is None
 
 
+def make_site(root, **scripts):
+    """A small game with these published scripts."""
+    (root / "src").mkdir(parents=True)
+    (root / "pop/src/cup").mkdir(parents=True)
+    (root / "site-files.json").write_text(json.dumps(["src/progress.js", "src/passport.js", "pop/src/"]))
+    for name, text in {"src/progress.js": "export function exportAll() {}", **scripts}.items():
+        (root / name).write_text(text, encoding="utf-8")
+    return Site(root)
+
+
+@pytest.mark.parametrize("scripts, exports", [
+    ({}, False),
+    ({"src/passport.js": "import { importAll } from './progress.js';"}, False),
+    ({"src/unpublished.js": "import { exportAll } from './progress.js';"}, False),
+    ({"src/passport.js": "import { exportAll } from './progress.js';"}, True),
+    ({"pop/src/cup/view.js": "(await import('../../../src/progress.js')).exportAll();"}, True),
+])
+def test_progress_is_offered_only_when_a_visitor_can_export_it(tmp_path, make_queue, scripts, exports):
+    server = Companion(0, make_site(tmp_path / "site", **scripts), make_queue(), {"problems": []})
+    threading.Thread(target=server.serve_forever, args=[0.02], daemon=True).start()
+    try:
+        assert json.loads(ask(server, "/_companion/state")[1])["progress"] is exports
+    finally:
+        server.queue.close()
+        server.shutdown()
+        server.server_close()
+
+
+def test_the_readme_promises_a_progress_file_only_when_there_is_one():
+    site = Site(find_site())
+    readme = (site.root / "companion/README.md").read_text(encoding="utf-8")
+    assert ("Add a progress file" in readme) == site.exports, "Say in companion/README.md, under 'In the game', what the public site can do now."
+    assert ("no way to bring those here yet" in readme) != site.exports
+
+
+def silent_cups(site):
+    """The game has cups, but no script tells the companion which songs a finished cup had."""
+    scripts = site.scripts()
+    return any("/cup/" in name for name in scripts) and not any("bias:songs" in text for text in scripts.values())
+
+
+def test_a_cup_of_the_game_names_its_songs(tmp_path):
+    """Holds now because the game has no cups. A cup that never sends bias:songs would leave its button missing."""
+    assert not silent_cups(Site(find_site())), "The result of a finished cup must send bias:songs: see companion.js."
+    assert silent_cups(make_site(tmp_path / "silent", **{"pop/src/cup/result.js": "export function result() {}"}))
+    assert not silent_cups(make_site(tmp_path / "speaks", **{"pop/src/cup/result.js": "new CustomEvent('bias:songs')"}))
+
+
 def test_the_public_site_has_no_trace_of_the_companion():
     root = find_site()
     listed = [root / entry for entry in json.loads((root / "site-files.json").read_text(encoding="utf-8"))]

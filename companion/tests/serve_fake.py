@@ -2,7 +2,8 @@
 
 Usage: serve_fake.py PORT LIBRARY. Prints the link, and "shown PATH" instead of opening the file manager.
 On stdin, "limit" puts the queue on hold the way YouTube's limit does, "fast" shortens the stand-in's downloads,
-and between "lock" and "unlock" another program holds the list of songs.
+and between "lock" and "unlock" another program holds the list of songs. "export" and "no export" say whether the
+public site can give a progress file; test_server.py checks how the companion finds that out.
 """
 
 import os
@@ -34,6 +35,9 @@ for line in sys.stdin:
         other.execute("BEGIN IMMEDIATE")
     if line.strip() == "unlock":
         other.close()
+    if line.strip() in ("export", "no export"):
+        server.site.exports = line.strip() == "export"
+        print("exports", server.site.exports, flush=True)
     if line.strip() == "limit":
         with queue.changed:
             queue._hold({"code": "limit", "message": "YouTube is limiting this connection because it asked for many videos. Continue in about an hour."})
