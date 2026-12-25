@@ -8,6 +8,7 @@ const FORMATS = [
 const STAGES = {
   starting: 'Starting', checking: 'Asking YouTube', downloading: 'Saving', converting: 'Converting', tagging: 'Adding tags and cover',
   waiting: 'No luck, trying again soon', pacing: 'Waiting a moment, so that YouTube does not limit this connection',
+  storing: 'Waiting for the list of songs',
 };
 const FORMAT_KEY = 'bias-roulette.companion.format';
 const ICONS = {

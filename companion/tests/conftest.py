@@ -17,6 +17,8 @@ def make_queue(tmp_path, monkeypatch):
     monkeypatch.setattr(jobs, "RETRY_WAITS", (0.05, 0.05))
     monkeypatch.setattr(children, "STOP_GRACE", 0.5)
     monkeypatch.setattr(jobs, "PACE", 0)
+    monkeypatch.setattr(jobs, "BUSY", 0.2)
+    monkeypatch.setattr(jobs, "STORE_AGAIN", 0.1)
     opened = []
 
     def make(workers=2, library=tmp_path / "library", **more):

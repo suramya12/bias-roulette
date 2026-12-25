@@ -1,4 +1,7 @@
+import json
+import sqlite3
 import time
+from contextlib import contextmanager
 
 import pytest
 
@@ -225,6 +228,148 @@ def test_pausing_the_queue_survives_a_restart(make_queue, until):
     until(lambda: status(again, job) == status(again, later) == "done")
     again.close()
     assert make_queue(1).hold is None
+
+
+@pytest.mark.parametrize("code", ["limit", "bot-check"])
+def test_a_hold_by_youtube_survives_a_restart(make_queue, until, code):
+    queue = make_queue(1)
+    limited, later = queue.add(song(code)), queue.add(song("quick"))
+    until(lambda: queue.hold)
+    queue.pause_all()  # the reason that matters more stays
+    queue.close()
+    again = make_queue(1)
+    assert again.hold["code"] == code and again.hold["message"] == queue.hold["message"]
+    assert abs(time.time() - again.hold["since"]) < 60
+    asked = len(diary(again))
+    time.sleep(0.5)
+    assert [status(again, job) for job in (limited, later)] == ["queued"] * 2 and len(diary(again)) == asked, "YouTube is left alone"
+    again.go_on()
+    until(lambda: status(again, limited) == status(again, later) == "done")
+    again.close()
+    assert make_queue(1).hold is None
+
+
+def test_a_hold_by_youtube_ends_with_its_time(make_queue, until):
+    queue = make_queue(1)
+    limited = queue.add(song("limit"))
+    until(lambda: queue.hold)
+    queue.close()
+    file = sqlite3.connect(queue.private / "library.sqlite3")
+    hold = json.loads(file.execute("SELECT value FROM settings WHERE name = 'hold'").fetchone()[0])
+    file.execute("UPDATE settings SET value = ? WHERE name = 'hold'", (json.dumps(hold | {"since": hold["since"] - 3700}),))
+    file.commit()
+    file.close()
+    again = make_queue(1)
+    assert again.hold is None
+    until(lambda: status(again, limited) == "done")
+
+
+@contextmanager
+def locked(queue):
+    """Another program writes to the list of songs and takes its time."""
+    other = sqlite3.connect(queue.private / "library.sqlite3", isolation_level=None)
+    other.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+    finally:
+        other.close()
+
+
+class Broken:
+    """The queue's database, refusing every statement that holds one of these words."""
+
+    def __init__(self, db, *words):
+        self.db, self.words, self.refused = db, words, 0
+
+    def execute(self, sql, *args):
+        if any(word in sql for word in self.words):
+            self.refused += 1
+            raise sqlite3.OperationalError("database or disk is full")
+        return self.db.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self.db, name)
+
+
+def files(queue):
+    return sorted(file.name for file in (queue.library / "Pop").glob("*"))
+
+
+def test_a_list_that_cannot_be_written_holds_the_queue(make_queue, until):
+    queue = make_queue(2)
+    jobs = [queue.add(song(name)) for name in ("slow1", "slow2", "quick1", "quick2")]
+    until(lambda: all(queue.get(job["id"])["downloaded"] for job in jobs[:2]))
+    with locked(queue):
+        until(lambda: queue.hold and all(job["stage"] == "storing" for job in queue.running()))
+        assert queue.hold["code"] == "database" and "Another program holds" in queue.hold["message"]
+        assert not files(queue), "nothing the list does not know about"
+        with pytest.raises(sqlite3.OperationalError):
+            queue.go_on()
+        assert queue.hold and all(thread.is_alive() for thread in queue.threads)
+    until(lambda: status(queue, jobs[0]) == status(queue, jobs[1]) == "done")  # stored without a click
+    assert status(queue, jobs[2]) == "queued" and queue.hold
+    queue.go_on()
+    until(lambda: all(status(queue, job) == "done" for job in jobs))
+    assert len(files(queue)) == 4
+
+
+def test_cancel_works_while_the_list_cannot_be_written(make_queue, until):
+    queue = make_queue(1)
+    job = queue.add(song("slow"))
+    until(lambda: queue.get(job["id"])["downloaded"])
+    with locked(queue):
+        until(lambda: queue.get(job["id"])["stage"] == "storing")
+        queue.cancel(job["id"])
+    until(lambda: status(queue, job) == "cancelled")
+    assert not files(queue) and not list((queue.private / "partial").iterdir())
+
+
+@pytest.mark.parametrize("words", [["BEGIN"], ["COMMIT"], ["UPDATE jobs"], ["status = 'queued'"], ["SELECT * FROM jobs WHERE id"], ["COUNT(*)"]], ids=str)
+def test_no_database_error_ends_a_thread(make_queue, until, words):
+    queue = make_queue(1)
+    queue.pause_all()
+    jobs = [queue.add(song(name)) for name in ("slow", "private", "quick")]
+    queue.db = Broken(queue.db, *words)
+    with queue.changed:  # as if the user had continued just before
+        queue.hold = None
+        queue.changed.notify_all()
+    until(lambda: queue.db.refused and queue.hold)
+    assert queue.hold["code"] == "database" and "The drive is full" in queue.hold["message"]
+    time.sleep(0.3)
+    assert all(thread.is_alive() for thread in queue.threads)
+    assert queue.db.refused < 20, "it does not spin"
+    assert not files(queue)
+    queue.db.words = ()
+    queue.go_on()
+    until(lambda: [status(queue, job) for job in jobs] == ["done", "failed", "done"])
+    assert len(files(queue)) == 2
+
+
+def test_a_drive_that_fills_up_at_the_last_moment_does_not_double_a_song(make_queue, until):
+    queue = make_queue(1)
+    job = queue.add(song("slow"))
+    until(lambda: queue.get(job["id"])["downloaded"])
+    queue.db = Broken(queue.db, "COMMIT")  # the file is in its place by then
+    until(lambda: queue.hold)
+    assert not files(queue)
+    queue.close()
+    again = make_queue(1)
+    until(lambda: status(again, job) == "done")
+    assert files(again) == ["A-B - T slow.m4a"]
+
+
+def test_an_early_look_that_cannot_be_stored_keeps_the_thread(make_queue, until):
+    queue = make_queue(1)
+    slow = queue.add(song("long"))
+    until(lambda: status(queue, slow) == "running")
+    queue.db = Broken(queue.db, "error_code = ?")
+    private = queue.add(song("private"))
+    until(lambda: queue.hold)
+    assert queue.hold["code"] == "database" and status(queue, private) == "queued"
+    assert all(thread.is_alive() for thread in queue.threads) and not queue.checking
+    queue.db.words = ()
+    queue.go_on()
+    until(lambda: status(queue, private) == "failed" and status(queue, slow) == "done")
 
 
 def test_cancelling_everything(make_queue, until):

@@ -8,11 +8,13 @@ slots are busy it lets YouTube be asked about the next songs, which takes 6 to 1
 answer waits in the job's folder, so those songs start at once.
 
 When going on would only make things worse (YouTube limits this connection, the drive is full, song
-after song fails) the queue goes on hold and says why. The songs stay queued until the user continues.
+after song fails, the list of songs cannot be written) the queue goes on hold and says why. The songs
+stay queued until the user continues.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import sqlite3
@@ -55,6 +57,11 @@ IDLE = {"stage": None, "downloaded": 0, "total": None, "speed": None, "eta": Non
 PAUSED = {"code": "paused", "message": "The queue is paused."}
 HOLDS = ("limit", "bot-check", "space")   # the job goes back in the queue, and the queue stops
 REPEATS = ("network", "refused", "crash")  # these count as strikes
+# YouTube's own limits outlive a restart, for as long as their message says: asking sooner makes them last longer.
+KEPT = {"limit": 3600, "bot-check": 3 * 3600}
+BUSY = 5          # seconds to wait for another program that holds the list of songs
+STORE_AGAIN = 3   # seconds between attempts to store how a song ended, after that failed
+STOPPED = {"type": "stopped"}
 
 
 class BadRequest(ValueError):
@@ -63,6 +70,16 @@ class BadRequest(ValueError):
 
 class Busy(RuntimeError):
     """Another companion already works on this library."""
+
+
+def trouble(error: sqlite3.Error, again: str = "try again") -> str:
+    """What the user reads when the list of songs (the SQLite file) cannot be used."""
+    text = str(error)
+    if "locked" in text or "busy" in text:
+        return f"Another program holds the companion's list of songs. Close that program, then {again}."
+    if "full" in text:
+        return f"The drive is full, so the companion cannot write to its list of songs. Free some space, then {again}."
+    return f"The companion cannot use its list of songs, the file library.sqlite3 in the folder .bias-companion ({text}). Check that folder, then {again}."
 
 
 def _lock(file: Path):
@@ -107,7 +124,7 @@ class Queue:
         self.strikes = 0
         self.paced = 0.0
         self.closing = False
-        self.db = sqlite3.connect(self.private / "library.sqlite3", check_same_thread=False, isolation_level=None)
+        self.db = sqlite3.connect(self.private / "library.sqlite3", timeout=BUSY, check_same_thread=False, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.create_function("fold", 1, fold, deterministic=True)
         self.db.execute("PRAGMA journal_mode=WAL")
@@ -115,13 +132,24 @@ class Queue:
         self.db.executescript(SCHEMA)
         if workers:
             self.db.execute("UPDATE jobs SET status = 'queued' WHERE status = 'running'")
-        if not own_only and self.db.execute("SELECT 1 FROM settings WHERE name = 'paused'").fetchone():
-            self.hold = dict(PAUSED)
+        if not own_only:  # songs named on the command line are asked for now, whatever holds the game's queue
+            self.hold = self._kept_hold()
         self.threads = [threading.Thread(target=self._loop, name=f"save-{n}", daemon=True) for n in range(workers)]
         if workers:
             self.threads.append(threading.Thread(target=self._look_ahead, name="look-ahead", daemon=True))
         for thread in self.threads:
             thread.start()
+
+    def _kept_hold(self) -> dict | None:
+        """The hold that was on when the companion was closed."""
+        kept = dict(self.db.execute("SELECT name, value FROM settings").fetchall())
+        try:
+            hold = json.loads(kept["hold"])
+            if time.time() - hold["since"] < KEPT[hold["code"]]:
+                return hold
+        except (KeyError, TypeError, ValueError):
+            pass
+        return dict(PAUSED) if "paused" in kept else None
 
     # ---- reading ----
     def _public(self, row: sqlite3.Row) -> dict:
@@ -216,15 +244,19 @@ class Queue:
 
     @contextmanager
     def _together(self):
-        """Many changes in one transaction."""
+        """Many changes in one transaction: all or none. Inside another one, they join it."""
         with self.changed:
-            self.db.execute("BEGIN")
+            if self.db.in_transaction:
+                yield
+                return
+            self.db.execute("BEGIN IMMEDIATE")  # a list that cannot be written says so before anything is done
             try:
                 yield
+                self.db.execute("COMMIT")
             except BaseException:
-                self.db.execute("ROLLBACK")
+                if self.db.in_transaction:  # SQLite may have ended it already, for example on a full drive
+                    self.db.execute("ROLLBACK")
                 raise
-            self.db.execute("COMMIT")
 
     # ---- commands ----
     def add(self, song: dict, kind: str = "audio", quality: str = "m4a") -> dict:
@@ -298,8 +330,9 @@ class Queue:
             if row["status"] == "done" and self._file_there(row):
                 raise BadRequest("This song is already saved.")
             last = self.db.execute("SELECT MAX(position) FROM jobs").fetchone()[0]
-            self._set(job_id, path=None, bytes=None, position=last + 1)
-            return self._requeue(job_id, ("failed", "cancelled", "done"))
+            with self._together():
+                self._set(job_id, path=None, bytes=None, position=last + 1)
+                return self._requeue(job_id, ("failed", "cancelled", "done"))
 
     def forget(self, job_id: int) -> dict:
         """Take an entry without a file out of the history."""
@@ -336,16 +369,18 @@ class Queue:
         """Hold the queue. What is being saved stops, keeps its data and stays at the front."""
         with self.changed:
             self._hold(dict(PAUSED))
-            self.db.execute("INSERT OR REPLACE INTO settings VALUES ('paused', '1')")
             for row in self.db.execute("SELECT id FROM jobs WHERE status = 'running'").fetchall():
                 self.wanted.setdefault(row["id"], "queued")
                 self._ask_to_stop(row["id"])
+            self.db.execute("INSERT OR REPLACE INTO settings VALUES ('paused', '1')")  # last: everything stops even if this fails
             return {"hold": self.hold}
 
     def go_on(self) -> dict:
         """Take the queue off hold."""
         with self.changed:
-            self.db.execute("DELETE FROM settings WHERE name = 'paused'")
+            with self._together():  # when the list still cannot be written, this fails and the hold stays
+                self.db.execute("DELETE FROM settings WHERE name IN ('paused', 'hold')")
+            self.db.execute(f"PRAGMA busy_timeout = {int(BUSY * 1000)}")
             self.hold, self.strikes = None, 0
             self.looked.clear()
             self._touch()
@@ -399,15 +434,26 @@ class Queue:
 
     def _leave(self, job_id: int, status: str) -> None:
         """Settle a job that is no longer running."""
-        self.live.pop(job_id, None)
         self._set(job_id, status=status, finished_at=time.time() if status == "cancelled" else None)
+        self.live.pop(job_id, None)
         if status == "cancelled":
             shutil.rmtree(self._folder(job_id), ignore_errors=True)
 
     def _hold(self, reason: dict) -> None:
-        if not self.hold or reason["code"] == "paused":
-            self.hold = reason
+        """Stop taking songs. YouTube's own limits outrank the user's pause, and that outranks the rest."""
+        kept = reason["code"] in KEPT
+        if kept or not self.hold or reason["code"] == "paused" and self.hold["code"] not in KEPT:
+            self.hold = {**reason, "since": time.time()} if kept else reason
             self._touch()
+        if kept:
+            self.db.execute("INSERT OR REPLACE INTO settings VALUES ('hold', ?)", (json.dumps(self.hold),))
+
+    def _unusable(self, error: sqlite3.Error) -> None:
+        """The list of songs cannot be read or written: hold the queue, and say why."""
+        with self.changed:
+            if not self.closing:
+                self._hold({"code": "database", "message": trouble(error, "continue")})
+                self.db.execute("PRAGMA busy_timeout = 0")  # until the user continues, no click waits for it again
 
     # ---- running ----
     def _folder(self, job_id: int) -> Path:
@@ -421,38 +467,67 @@ class Queue:
         return [row for row in rows if self.own is None or row["id"] in self.own][:limit]
 
     def _loop(self) -> None:
-        """One save slot."""
-        while True:
-            with self.changed:
-                self.changed.wait_for(lambda: self.closing or self._waiting(1))
-                if self.closing:
-                    return
-                row = self._waiting(1)[0]
-                self.live[row["id"]] = {**IDLE, "stage": "starting" if checked(self._folder(row["id"])) else "checking"}
-                self._set(row["id"], status="running")
+        """One save slot. It must outlive every error, or the songs behind it would wait for ever."""
+        while not self.closing:
             try:
-                self._run(dict(row))
-            except Exception as error:  # a broken job must not take the queue down
-                self._fail(row["id"], explain(str(error) or repr(error)))
+                job = self._take()
+            except sqlite3.Error as error:
+                self._unusable(error)
+                continue
+            if job:
+                self._settle(job, self._run(job))
 
-    def _run(self, job: dict) -> None:
+    def _take(self) -> dict | None:
+        """Wait for the next song and mark it as running. None when the companion stops."""
+        with self.changed:
+            rows = self.changed.wait_for(lambda: self.closing or self._waiting(1))
+            if self.closing:
+                return None
+            job = dict(rows[0])
+            self._set(job["id"], status="running")
+            self.live[job["id"]] = {**IDLE, "stage": "starting" if checked(self._folder(job["id"])) else "checking"}
+            return job
+
+    def _run(self, job: dict) -> dict:
+        """Work on a song until there is nothing more to try, and return how it ended."""
         for attempt in range(len(RETRY_WAITS) + 1):
             result = self._attempt(job)
             with self.changed:
-                wanted = self.wanted.pop(job["id"], "queued" if result["type"] == "stopped" else None)
-                if wanted and result["type"] != "done":
-                    self._leave(job["id"], wanted)
-                    return
-            if result["type"] == "done":
-                self._finish(job, result)
-                return
-            if not result.get("retry") or attempt == len(RETRY_WAITS):
-                self._fail(job["id"], result)
-                return
-            with self.changed:
+                if not result.get("retry") or attempt == len(RETRY_WAITS) or job["id"] in self.wanted:
+                    break
                 self.live[job["id"]] = {**IDLE, "stage": "waiting"}
                 self._touch()
                 self.changed.wait_for(lambda: job["id"] in self.wanted, RETRY_WAITS[attempt])
+        return result
+
+    def _settle(self, job: dict, result: dict) -> None:
+        """Store how a song ended. While the list of songs cannot be written, the queue is on hold and this
+        slot tries again every few seconds, so a finished song is neither lost nor saved twice."""
+        late = False
+        with self.changed:
+            while True:
+                asked = self.wanted.get(job["id"])
+                status = asked or ("queued" if result["type"] == "stopped" else None)
+                try:
+                    # A file that is ready is kept, unless the user cancelled it while it could not be stored.
+                    if status and (result["type"] != "done" or late and status == "cancelled"):
+                        self._leave(job["id"], status)
+                    elif result["type"] == "done":
+                        self._finish(job, result)
+                    else:
+                        self._fail(job["id"], result)
+                    self.wanted.pop(job["id"], None)
+                    return
+                except sqlite3.Error as error:
+                    if self.closing:
+                        return  # the next start puts it back in the queue
+                    self._unusable(error)
+                    self.live[job["id"]] = {**IDLE, "stage": "storing"}
+                    self._touch()
+                    late = True
+                    self.changed.wait_for(lambda: self.closing or self.wanted.get(job["id"]) != asked, STORE_AGAIN)
+                except Exception as error:  # the file could not be moved to its place
+                    result = explain(str(error) or repr(error))
 
     def _attempt(self, job: dict) -> dict:
         """Run the worker once and return its last word."""
@@ -460,9 +535,17 @@ class Queue:
             # It may be this song that is being looked at ahead of its turn: use that answer.
             self.changed.wait_for(lambda: job["id"] not in self.checking)
             early = self.early.pop(job["id"], None)
-        if early:
-            return early
-        return self._talk(job) if self._my_turn(job) else {"type": "stopped"}
+        return early or self._ask(job)
+
+    def _ask(self, job: dict, check: bool = False) -> dict:
+        """Start a worker when it is this song's turn. Whatever goes wrong becomes its last word."""
+        try:
+            return self._talk(job, check) if self._my_turn(job) else STOPPED
+        except sqlite3.Error as error:
+            self._unusable(error)
+            return STOPPED
+        except Exception as error:  # a broken job must not take the queue down
+            return explain(str(error) or repr(error))
 
     def _my_turn(self, job: dict) -> bool:
         """Keep the pace YouTube accepts. False when the job was stopped meanwhile."""
@@ -514,34 +597,38 @@ class Queue:
         return last
 
     def _next_to_check(self) -> sqlite3.Row | None:
-        if self._count("status = 'running'") < self.slots:
+        if self.hold or self._count("status = 'running'") < self.slots:
             return None  # a free slot takes the next song itself
         return next((row for row in self._waiting(AHEAD) if row["id"] not in self.looked and not checked(self._folder(row["id"]))), None)
 
     def _look_ahead(self) -> None:
-        while True:
-            with self.changed:
-                self.changed.wait_for(lambda: self.closing or self._next_to_check())
-                if self.closing:
-                    return
-                job = dict(self._next_to_check())
-                self.looked.add(job["id"])
-                self.checking.add(job["id"])
+        while not self.closing:
             try:
-                result = self._talk(job, check=True) if self._my_turn(job) else {"type": "stopped"}
-            except Exception as error:
-                result = explain(str(error) or repr(error))
-            with self.changed:
-                self.checking.discard(job["id"])
-                row = self._row(job["id"])
-                status = row["status"] if row else "cancelled"
-                if status == "cancelled":
-                    shutil.rmtree(self._folder(job["id"]), ignore_errors=True)
-                elif result["type"] == "error" and status == "running":
-                    self.early[job["id"]] = result
-                elif result["type"] == "error" and status == "queued" and not result["retry"]:
-                    self._fail(job["id"], result)
-                self.changed.notify_all()
+                self._look()
+            except sqlite3.Error as error:
+                self._unusable(error)
+
+    def _look(self) -> None:
+        """Ask YouTube about one song before its turn."""
+        with self.changed:
+            row = self.changed.wait_for(lambda: self.closing or self._next_to_check())
+            if self.closing:
+                return
+            job = dict(row)
+            self.looked.add(job["id"])
+            self.checking.add(job["id"])
+        result = self._ask(job, check=True)
+        with self.changed:
+            self.checking.discard(job["id"])
+            self.changed.notify_all()  # a slot may wait for this song; it goes on when this block ends
+            row = self._row(job["id"])
+            status = row["status"] if row else "cancelled"
+            if status == "cancelled":
+                shutil.rmtree(self._folder(job["id"]), ignore_errors=True)
+            elif result["type"] == "error" and status == "running":
+                self.early[job["id"]] = result
+            elif result["type"] == "error" and status == "queued" and not result["retry"]:
+                self._fail(job["id"], result)
 
     def _ask_to_stop(self, job_id: int) -> None:
         child = self.children.get(job_id)
@@ -553,31 +640,40 @@ class Queue:
         artist, title = job["artist"] or result["artist"], job["title"] or result["title"]
         shelf = self.library / safe_name(job["genre"] or "Other")
         stem = safe_name(" - ".join(filter(None, [artist, title])))
-        with self.changed:  # two songs may want the same name at the same moment
-            shelf.mkdir(exist_ok=True)
-            names = [stem, *([f"{stem} ({job['quality']}p)"] if job["kind"] == "video" else []), f"{stem} [{job['video_id']}]", *(f"{stem} [{job['video_id']}] {n}" for n in range(2, 100))]
-            target = next(file for name in names if not (file := shelf / f"{name}{source.suffix}").exists())
-            os.replace(source, target)
-            shutil.rmtree(self._folder(job["id"]), ignore_errors=True)
-            self.live.pop(job["id"], None)
-            self.strikes = 0
-            self._set(job["id"], status="done", path=str(target), bytes=target.stat().st_size, artist=artist, title=title,
-                      error=None, error_code=None, detail=None, finished_at=time.time())
+        moved = False
+        try:
+            with self._together():  # two songs may want the same name at the same moment
+                shelf.mkdir(exist_ok=True)
+                names = [stem, *([f"{stem} ({job['quality']}p)"] if job["kind"] == "video" else []), f"{stem} [{job['video_id']}]", *(f"{stem} [{job['video_id']}] {n}" for n in range(2, 100))]
+                target = next(file for name in names if not (file := shelf / f"{name}{source.suffix}").exists())
+                self._set(job["id"], status="done", path=str(target), bytes=source.stat().st_size, artist=artist, title=title,
+                          error=None, error_code=None, detail=None, finished_at=time.time())
+                os.replace(source, target)
+                moved = True
+        except sqlite3.Error:
+            if moved:  # a file that the list does not know would be saved a second time after a restart
+                try:
+                    os.replace(target, source)
+                except OSError:
+                    result["path"] = str(target)
+            raise
+        shutil.rmtree(self._folder(job["id"]), ignore_errors=True)
+        self.live.pop(job["id"], None)
+        self.strikes = 0
 
     def _fail(self, job_id: int, result: dict) -> None:
-        with self.changed:
-            self.live.pop(job_id, None)
-            self.wanted.pop(job_id, None)
+        with self._together():
             if result["code"] in HOLDS:
                 self.looked.discard(job_id)
                 self._set(job_id, status="queued")
                 self._hold({"code": result["code"], "message": result["message"]})
-                return
-            self._set(job_id, status="failed", error=result["message"], error_code=result["code"], detail=result.get("detail"), finished_at=time.time())
-            if result["code"] in REPEATS:
-                self.strikes += 1
-                if self.strikes >= STRIKES and self._count("status = 'queued'"):
-                    self._hold({"code": result["code"], "message": f"{STRIKES} songs in a row failed. The last one: {result['message']}"})
+            else:
+                self._set(job_id, status="failed", error=result["message"], error_code=result["code"], detail=result.get("detail"), finished_at=time.time())
+        self.live.pop(job_id, None)
+        if result["code"] in REPEATS:
+            self.strikes += 1
+            if self.strikes >= STRIKES and self._count("status = 'queued'"):
+                self._hold({"code": result["code"], "message": f"{STRIKES} songs in a row failed. The last one: {result['message']}"})
 
     def close(self) -> None:
         """Stop everything. Running jobs go back in the queue and continue at the next start."""

@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import errno
 import json
+import sqlite3
 import sys
 import threading
 import time
@@ -14,7 +15,7 @@ import webbrowser
 from pathlib import Path
 
 from . import __version__, children, space
-from .jobs import BadRequest, Busy, Queue
+from .jobs import BadRequest, Busy, Queue, trouble
 from .names import video_id
 from .server import Companion
 from .sitefiles import Site, find_site
@@ -28,7 +29,8 @@ NOTICE = ("YouTube's terms do not allow downloads unless the video's licence or 
 # "Caminandes 3: Llamigos" by the Blender Foundation, under a Creative Commons Attribution licence.
 OPEN_FILM = "SkVqJ1SGeL0"
 STAGES = {"starting": "starting", "checking": "checking", "downloading": "saving", "converting": "converting", "tagging": "tagging",
-          "waiting": "trying again", "pacing": "waiting so that YouTube does not limit this connection"}
+          "waiting": "trying again", "pacing": "waiting so that YouTube does not limit this connection",
+          "storing": "waiting for the list of songs"}
 
 
 def _tools(quiet: bool = False) -> tuple[dict, bool]:
@@ -118,8 +120,8 @@ def get(args) -> int:
                         print(_line(job), flush=True)
             if not any(job["status"] in ("queued", "running") for job in jobs):
                 break
-            if hold and not any(job["status"] == "running" for job in jobs):
-                left = sum(job["status"] == "queued" for job in jobs)
+            if hold and not any(job["status"] == "running" and job["stage"] != "storing" for job in jobs):
+                left = sum(job["status"] in ("queued", "running") for job in jobs)
                 print(f"{hold['message']}\n{left} not saved yet. Run the same command again to continue.", file=sys.stderr)
                 return 1
             time.sleep(0.1)
@@ -263,6 +265,9 @@ def main(argv: list[str] | None = None) -> int:
     args.library = args.library.expanduser().absolute()
     try:
         return args.run(args)
+    except sqlite3.Error as error:
+        print(trouble(error), file=sys.stderr)
+        return 1
     except (FileNotFoundError, Busy, PermissionError) as error:
         print(error, file=sys.stderr)
         return 1

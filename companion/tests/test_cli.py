@@ -1,9 +1,11 @@
 import json
 import socket
+import sqlite3
+import threading
 
 import pytest
 
-from bias_companion import children, cli
+from bias_companion import children, cli, jobs
 from bias_companion.jobs import Queue
 
 
@@ -54,6 +56,25 @@ def test_get_ends_when_youtube_limits_the_connection(run):
     code, _, err = run("get", "limit______", "quick______", "--at-once", "1")
     assert code == 1 and "YouTube is limiting this connection." in err and "2 not saved yet" in err
     assert run("get", "limit______", "quick______")[0] == 0  # the same command continues
+
+
+def test_a_list_of_songs_in_use_is_said_plainly(run, tmp_path, until, monkeypatch):
+    monkeypatch.setattr(jobs, "BUSY", 0.2)
+    monkeypatch.setattr(jobs, "STORE_AGAIN", 0.1)
+    file, answers = tmp_path / "songs" / ".bias-companion" / "library.sqlite3", []
+    work = threading.Thread(target=lambda: answers.append(run("get", "slow_______")), daemon=True)
+    work.start()
+    until(lambda: list(file.parent.glob("partial/*/media.part")))
+    other = sqlite3.connect(file, isolation_level=None)
+    other.execute("BEGIN IMMEDIATE")
+    work.join(15)
+    code, _, err = answers[0]
+    assert code == 1 and "Another program holds" in err and "1 not saved yet" in err
+    code, _, err = run("get", "slow_______")
+    assert code == 1 and "Another program holds" in err
+    other.close()
+    assert run("get", "slow_______")[0] == 0
+    assert len(list((tmp_path / "songs" / "Other").iterdir())) == 1
 
 
 def test_list_creates_nothing(run, tmp_path):

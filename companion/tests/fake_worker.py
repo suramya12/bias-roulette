@@ -44,6 +44,8 @@ if not (folder / "youtube.json").exists():
         fail("network", "The connection to YouTube failed.", retry=True)
     if behaviour == "limit" and tries.read_text() == "1":
         fail("limit", "YouTube is limiting this connection.")
+    if behaviour == "bot-check" and tries.read_text() == "1":
+        fail("bot-check", "YouTube wants proof that a person is asking.")
     if behaviour == "deaf":
         time.sleep(60)
     (folder / "youtube.json").write_text("{}")

@@ -17,7 +17,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from . import __version__, desktop
 from .guard import Guard
-from .jobs import BadRequest, Queue
+from .jobs import BadRequest, Queue, trouble
 from .names import is_video_id
 from .sitefiles import TYPES, Site
 from .toolcheck import check
@@ -154,13 +154,19 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/_companion/"):
             if not guard.same_site(self.headers):
                 return self._refuse(403, "Not from this page.")
-            return self._api_get(path.removeprefix("/_companion/"), parse_qs(url.query))
+            try:
+                return self._api_get(path.removeprefix("/_companion/"), parse_qs(url.query))
+            except sqlite3.Error as error:
+                return self._refuse(503, self._why(error))
         if path in ("/kpop", "/pop", "/anime", "/bollywood"):
             return self._reply(301, "text/plain", b"", {"Location": path + "/"})
         found = self.server.site.read(path)
         return self._reply(200, *found) if found else self._reply(404, "text/plain", b"Not found")
 
     do_HEAD = do_GET
+
+    def _why(self, error: sqlite3.Error) -> str:
+        return "The companion is stopping." if self.server.queue.closing else trouble(error)
 
     def _state(self) -> dict:
         server = self.server
@@ -211,8 +217,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(body.encode())
                 self.wfile.flush()
                 time.sleep(0.25)
-        except (OSError, sqlite3.ProgrammingError):
-            pass  # the page was closed, or the companion is stopping
+        except (OSError, sqlite3.Error):
+            pass  # the page was closed (if not, it asks again by itself), or the companion is stopping
 
     def do_POST(self) -> None:
         # Read first, judge then: closing on an unread body would throw our answer away with it.
@@ -238,8 +244,8 @@ class Handler(BaseHTTPRequestHandler):
             result = self._api_post(urlsplit(self.path).path, body)
         except BadRequest as error:
             return self._refuse(409, str(error))
-        except sqlite3.ProgrammingError:
-            return self._refuse(503, "The companion is stopping.")
+        except sqlite3.Error as error:
+            return self._refuse(503, self._why(error))
         return self._json(200, result) if result is not None else self._refuse(404, "Not found.")
 
     def _api_post(self, path: str, body: dict):
