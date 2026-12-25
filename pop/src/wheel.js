@@ -9,7 +9,7 @@ export function createWheel(canvas) {
   const ctx = canvas.getContext('2d');
   // Styles and sizes are read once the browser has laid out the page by itself. To ask earlier makes it do that work
   // twice, and on a phone each time is a tenth of a second in which nothing answers.
-  let laidOut = false, tint, wash, fontAsked = false;
+  let tint, wash, fontAsked = false;
   let labels = [], taken = [], rotation = 0, lastSize = 0;
   const wrap = canvas.parentElement;
   const pin = wrap.querySelector('.pointer');
@@ -60,7 +60,7 @@ export function createWheel(canvas) {
       tint = theme.getPropertyValue('--tint').trim();
       wash = theme.getPropertyValue('--wash').trim();
     }
-    if (!fontAsked && !document.fonts.check(FONT)) document.fonts.load(FONT).then(() => draw(true), () => {});
+    if (!fontAsked && !document.fonts.check(FONT)) document.fonts.load(FONT).then(() => requestAnimationFrame(() => draw(true)), () => {});
     fontAsked = true;
     if (canvas.width !== px) canvas.width = canvas.height = px;
     const r = size / 2;
@@ -118,8 +118,10 @@ export function createWheel(canvas) {
     }
   }
 
-  new ResizeObserver(() => { laidOut = true; draw(); }).observe(canvas); // also called once at the start
-  addEventListener('resize', () => draw());
+  // The first drawing gets a frame of its own: together with the first layout it keeps a phone busy for too long.
+  const seen = new ResizeObserver(() => { if (lastSize) draw(); else requestAnimationFrame(() => draw()); });
+  seen.observe(canvas);
+  addEventListener('resize', () => { if (lastSize) draw(); }); // zoom: other pixels, same size on the page
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
 
   reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
@@ -133,7 +135,8 @@ export function createWheel(canvas) {
       wrap.classList.remove('landed');
       clearPeek();
       sector.style.setProperty('--arc', 360 / labels.length + 'deg');
-      if (laidOut) draw(true);
+      if (lastSize) draw(true);
+      else { seen.unobserve(canvas); seen.observe(canvas); } // the first time: called after the next layout
       canvas.setAttribute('aria-label', name);
     },
     finish: () => finish(),
