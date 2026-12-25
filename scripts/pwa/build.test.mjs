@@ -127,6 +127,7 @@ test('a new folder is published, named by content and kept for offline use witho
   }) });
   for (const name of ['view.js', 'rules.js', 'later.css']) assert.ok(hashed(`pop/src/later/${name}`, next) in next.copies, name);
   assert.ok('pop/src/later/named.css' in next.copies, 'a style named only by its address from the page');
+  for (const side of Object.keys(DECKS)) assert.ok(next.offline[`${side}/`].files.includes(hashed('pop/src/later/rules.js', next)), side);
   assert.match(text('pop/index.html', next), /modulepreload" href="src\/later\/view\./);
   assert.doesNotMatch(text('pop/index.html', next), /later\/rules/, 'what is loaded on demand is not asked for early');
 });
@@ -155,6 +156,22 @@ test('the manifest and its icons', async () => {
   for (const page of pages) {
     assert.match(text(page), /<link rel="manifest" href="(?:\.\.\/)?manifest\.webmanifest">/, page);
     assert.match(text(page), /Content-Security-Policy" content="[^"]*manifest-src 'self'; worker-src 'self'/, page);
+  }
+});
+
+test('the offline copy of a page holds all it needs and nothing of the other sides', () => {
+  assert.deepEqual(Object.keys(site.offline).sort(), ['', 'anime/', 'bollywood/', 'kpop/', 'pop/']);
+  for (const [address, { name, files, seen }] of Object.entries(site.offline)) {
+    assert.ok(name, address);
+    for (const file of [address, ...files, ...seen]) assert.ok(file in site.copies, `${address}: ${file}`);
+    if (!address) continue;
+    const others = Object.keys(DECKS).map((side) => `${side}/`).filter((side) => side !== address);
+    for (const file of files) assert.ok(!others.some((side) => file.startsWith(side)) || /^pop\/(?:src\/|styles\.)/.test(file), `${address}: ${file}`);
+    for (const need of [`${address}data/data.json`, `${address}data/portraits.json`, hashed('pop/styles.css'), hashed('src/outfit.woff2'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
+      assert.ok(files.includes(need), `${address}: ${need}`);
+    }
+    assert.ok(files.every((file) => !file.startsWith('landing-art/')), `${address}: pictures that only a style names are kept once seen`);
+    assert.equal(seen.length, 4, address);
   }
 });
 

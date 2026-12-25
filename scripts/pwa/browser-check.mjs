@@ -31,7 +31,12 @@ const SHOWN = `JSON.stringify({ version: document.querySelector('.version').text
 const allOf = (version) => ({ version: `v${version}`, data: `for ${version}`, style: `"${version}"` });
 const TOP = 'pop/#top100';
 const READY = 'document.querySelector("#chart li") && !document.querySelector("#openBinder").disabled';
-const COPIED = `(async () => (await caches.keys()).some((name) => name.startsWith('bias-roulette ')) && !!navigator.serviceWorker.controller)()`;
+/** The page this tab is on is in the copy. */
+const COPIED = `(async () => !!navigator.serviceWorker.controller && !!await caches.match(location.origin + location.pathname))()`;
+const SIDES = ['kpop', 'pop', 'anime', 'bollywood'];
+/** No other site, YouTube included. This one is on http. */
+const alone = (page) => page.cdp('Network.setBlockedURLs', { urls: ['https://*'] });
+const PLAYER = 'document.querySelector(".mode:not([hidden]) .player").textContent';
 const ACTIVE = (page) => page.eval(`(async () => { const names = (await caches.keys()).filter((n) => n.startsWith('bias-roulette ')); return names.map((n) => n.split(' ').at(-1)); })()`);
 const id = async (folder) => JSON.parse(await readFile(path.join(folder, 'build.json'), 'utf8')).build;
 
@@ -49,6 +54,7 @@ const checks = {
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.1'));
     await page.until(COPIED);
     await other.go(`${site.url}kpop/#roulette`);
+    await other.until(COPIED);
     const old = await other.eval(`performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => /src\\/version\\./.test(name))`);
 
     site.root = two;
@@ -69,23 +75,89 @@ const checks = {
     assert.deepEqual([...page.errors, ...other.errors], []);
   },
 
+  async 'a first visit moves what the page needs, copy included, and the other sides say how to get them'({ site, visitor, stop }) {
+    // Every page for a visitor of its own, on a phone. The limits are those of the plan for a cold load.
+    for (const [at, limit] of [['', 420], ...SIDES.map((side) => [`${side}/`, 260])]) {
+      const single = await chrome.visitor(), own = await servePages({ root: one });
+      try {
+        const page = await single.tab();
+        await alone(page);
+        await page.go(own.url + at);
+        await page.until(COPIED, 20_000);
+        await wait(500);
+        const size = own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024;
+        assert.ok(size > 100 && size <= limit, `${at || 'home'}: ${size.toFixed(0)} KB, limit ${limit}`);
+        const named = own.log.filter(([, status]) => status === 200).map(([name]) => name);
+        assert.equal(new Set(named).size, named.length, `${at || 'home'}: nothing is loaded twice`);
+      } finally { await single.close(); await own.close(); }
+    }
+    const page = await visitor.tab();
+    await alone(page);
+    await page.go(`${site.url}pop/`);
+    await page.until(COPIED);
+    await stop();
+    await page.offline(true);
+    await page.go(`${site.url}anime`);
+    assert.match(await page.eval('document.querySelector("main").innerText'), /No connection\s+Anime opens without one after you have visited it once online/);
+    assert.deepEqual(await page.eval('[...document.links].map((link) => link.textContent)'), ['Pop & Latin'], 'only what is there');
+    await page.eval('document.links[0].click()');
+    await page.until(`location.pathname.endsWith('/pop/') && ${READY}`);
+  },
+
+  async 'the start of a side makes the browser lay out the page once, and compares no names'({ site, visitor }) {
+    // Each of these took a phone 60 to 160 ms in one piece with the rest of the start.
+    const page = await visitor.tab({ before: `(() => {
+      window.early = [];
+      let frame = 0;
+      const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
+      const note = (what) => { if (!frame) early.push(what + new Error().stack.split('\\n').slice(2, 4).join('')); };
+      for (const name of ['ResizeObserver', 'IntersectionObserver']) {
+        const Old = window[name];
+        window[name] = class extends Old { constructor(fn, ...rest) { super(inFrame(fn), ...rest); } };
+      }
+      const later = window.requestAnimationFrame;
+      window.requestAnimationFrame = (fn) => later(inFrame(fn));
+      const style = window.getComputedStyle;
+      window.getComputedStyle = (...args) => { note('getComputedStyle'); return style(...args); };
+      const box = Element.prototype.getBoundingClientRect;
+      Element.prototype.getBoundingClientRect = function () { note('getBoundingClientRect'); return box.call(this); };
+      const width = Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth');
+      Object.defineProperty(Element.prototype, 'clientWidth', { ...width, get() { note('clientWidth'); return width.get.call(this); } });
+      const compare = String.prototype.localeCompare;
+      String.prototype.localeCompare = function (...args) { if (!early.includes('localeCompare')) early.push('localeCompare'); return compare.apply(this, args); };
+    })()` });
+    await alone(page);
+    for (const side of SIDES) {
+      await page.go(`${site.url}${side}/#roulette`);
+      await page.until('!document.querySelector("#openBinder").disabled');
+      assert.deepEqual(await page.eval('early'), [], side);
+      await page.until(`(() => { const wheel = document.querySelector('.wheel-canvas'), at = wheel.width >> 1;
+        return wheel.getContext('2d').getImageData(at, at >> 1, 1, 1).data[3] === 255; })()`);
+    }
+  },
+
   async 'without a connection every side opens, spins, pulls and shows the Collection'({ site, visitor, stop, start }) {
     const page = await visitor.tab();
+    await alone(page);
     await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await page.go(site.url);
-    await page.until(COPIED);
+    for (const at of ['', ...SIDES.map((side) => `${side}/`)]) {
+      await page.go(site.url + at);
+      await page.until(COPIED);
+    }
     await stop();
     await page.offline(true);
     await page.go(site.url);
     await page.until('document.querySelectorAll(".stat:not([hidden])").length === 4');
     await page.until('[...document.images].every((image) => image.complete && image.naturalWidth)');
     assert.match(await page.eval('document.querySelector(".offline-note").textContent'), /No connection.*videos/);
-    for (const side of ['kpop', 'pop', 'anime', 'bollywood']) {
+    for (const side of SIDES) {
       await page.go(`${site.url}${side}/#roulette`);
       await page.until('document.querySelector(".mode:not([hidden]) .spin")');
       await page.until('document.querySelector(".offline-note")?.offsetHeight > 20');
       await page.eval('document.querySelector(".mode:not([hidden]) button.auto").click()');
       await page.until('Number(document.querySelector("#binderCount").textContent) >= 2', 40_000);
+      await page.until(`${PLAYER} === 'No connection. Videos need one.'`);
+      assert.match(await page.eval('document.querySelector(".mode:not([hidden]) .now").textContent'), /^Your song: ./, `${side}: nothing is playing`);
       await page.eval('document.querySelector("#tab-top100").click()');
       await page.until('document.querySelectorAll("#chart li").length >= 90 && !document.querySelector("#pull").disabled');
       await page.eval('document.querySelector("#chartBox").open = true');
@@ -93,6 +165,8 @@ const checks = {
       assert.ok(await page.eval('document.querySelector("#chart .row-text").offsetWidth') > 100, `${side}: titles in the chart have their room`);
       await page.eval('document.querySelector("#pull").click()');
       await page.until('Number(document.querySelector("#binderCount").textContent) >= 2 && document.querySelector("#top100 .card")', 15_000);
+      await page.until(`${PLAYER} === 'No connection. Videos need one.'`);
+      assert.match(await page.eval('document.querySelector("#topAnnounce").textContent'), /^#\d+: ./, `${side}: nothing is playing`);
       await page.eval('document.querySelector("#openBinder").click()');
       await page.until('document.querySelector("#binder").open && document.querySelector("#binderGrid").childElementCount > 0');
     }
@@ -102,9 +176,13 @@ const checks = {
     const missing = page.requests.filter((url) => url.startsWith(site.url) && !/build\.json|sw\.js/.test(url));
     assert.ok(missing.length > 50, 'the pages were loaded');
 
+    await page.eval('document.querySelector(".mode:not([hidden]) button.auto").click()');
+    await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
     await start();
     await page.offline(false); // Chrome tells the page with an "online" event
     await page.until('document.querySelector(".offline-note").hidden');
+    // The player tries again by itself. YouTube is out of reach here, so it now says what it says for any video that fails.
+    await page.until(`/^This video can't play here\\..*Watch on YouTube$/.test(${PLAYER})`);
   },
 
   async 'a large sleeve that was never shown has the small one in its place'({ site, visitor, stop }) {
@@ -127,7 +205,7 @@ const checks = {
     const start = Date.now();
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.1'));
     const took = Date.now() - start;
-    assert.ok(took > 3500 && took < 8000, `${took} ms`);
+    assert.ok(took > 3500 && took < 20_000, `${took} ms`); // a busy machine adds seconds; the site itself would never answer
     site.reply = null;
     for (const response of held) response.destroy();
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.2'));

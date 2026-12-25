@@ -3,7 +3,7 @@
 //     and a new build can never meet an old file; every file is also there under its own name, for older links
 //   - each side's data holds only the songs that can be won
 //   - pages say up front what they will need (preload)
-//   - sw.js keeps a copy of the build for use without a connection (worker.js explains how it is replaced)
+//   - sw.js keeps a copy of the pages a visitor opened, for use without a connection (worker.js explains how)
 // Same input, same bytes: nothing here depends on the time, the computer or the order of a folder listing.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
@@ -20,7 +20,8 @@ const PARTS = {
 const WORKER = new URL('./worker.js', import.meta.url);
 const NO_WORKER = new URL('./remove-worker.js', import.meta.url);
 const TEXT = new Set(['html', 'js', 'css', 'json', 'svg', 'txt', 'webmanifest']);
-const HASHED = new Set(['js', 'css', 'svg', 'png', 'webp', 'woff2']);
+const PICTURE = new Set(['svg', 'png', 'webp']);
+const HASHED = new Set(['js', 'css', 'woff2', ...PICTURE]);
 const sha = (content) => createHash('sha256').update(content).digest('hex');
 const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -92,7 +93,10 @@ const staticImports = (file, text) => {
   return found;
 };
 
-/** @returns {Promise<{ files: Map<string, string | Buffer>, build: string, copies: Record<string, string> }>} */
+/**
+ * copies: what the offline copy may hold, name -> start of its SHA-256. offline: what each page needs of that.
+ * @returns {Promise<{ files: Map<string, string | Buffer>, build: string, copies: Record<string, string>, offline: Record<string, { name: string, files: string[], seen: string[] }> }>}
+ */
 export async function buildFiles({ root, worker = true }) {
   const files = await readFiles(root);
   await trim(root, files);
@@ -148,27 +152,38 @@ export async function buildFiles({ root, worker = true }) {
     out.set(page, html.replace('</head>', () => lines.map((line) => `  ${line}\n`).join('') + '</head>'));
   }
 
-  // The copy for use without a connection: all pages and what they use. A large sleeve picture is kept once it was
-  // shown; until then the small one stands in.
-  const small = {}, kept = new Map();
+  // The copy for use without a connection, page by page: a visitor gets a copy of what they opened, and nothing else.
+  //   files  what the page cannot do without. The visit has just loaded it, so keeping it moves next to nothing.
+  //   seen   pictures that only a style names, for another side or another screen: kept if this browser showed them.
+  // A large sleeve picture is kept once it was shown; until then the small one stands in.
+  const small = {}, kept = new Map(), offline = {};
   const address = (page) => page.replace(/(^|\/)index\.html$/, '$1');
+  const manifest = JSON.parse(files.get('manifest.webmanifest'));
   for (const file of used) {
     const thumb = path.posix.join(path.posix.dirname(file), 's', path.posix.basename(file));
     if (names.has(thumb) && used.has(thumb)) small[names.get(file)] = names.get(thumb);
-    else kept.set(names.get(file), out.get(names.get(file)));
   }
   for (const page of pages) {
+    const all = closure([page, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => file !== page);
+    const named = new Set(all.concat(page).filter((file) => kind(file) !== 'css').flatMap((file) => [...refs.get(file)]));
+    const parts = { files: [...plain.get(page)], seen: [] };
+    for (const file of all) {
+      const name = names.get(file);
+      if (!(name in small)) parts[PICTURE.has(kind(file)) && !named.has(file) ? 'seen' : 'files'].push(name);
+    }
+    for (const file of [...parts.files, ...parts.seen]) kept.set(file, out.get(file));
     kept.set(address(page), out.get(page));
-    for (const file of plain.get(page)) kept.set(file, out.get(file));
+    const name = manifest.shortcuts.find(({ url }) => url === address(page))?.name ?? manifest.name;
+    offline[address(page)] = { name, files: parts.files.sort(byName), seen: parts.seen.sort(byName) };
   }
   const copies = Object.fromEntries([...kept].sort(([a], [b]) => byName(a, b)).map(([file, body]) => [file, sha(body).slice(0, 16)]));
   const code = (await readFile(worker ? WORKER : NO_WORKER, 'utf8')).replace(/\r\n/g, '\n');
   const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code).slice(0, 12);
-  const fill = { __BUILD__: build, __COPIES__: copies, __SMALL__: small };
-  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|SMALL)__/g, (key) => JSON.stringify(fill[key], null, 1)));
+  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline, __SMALL__: small };
+  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES|SMALL)__/g, (key) => JSON.stringify(fill[key], null, 1)));
   const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   out.set('build.json', `${JSON.stringify({ name: 'bias-roulette', version, build })}\n`);
-  return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {} };
+  return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {} };
 }
 
 /** Is this folder ours to empty: missing, empty, an earlier build, or the default place for one? */

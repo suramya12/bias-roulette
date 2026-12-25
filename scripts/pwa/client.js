@@ -36,9 +36,13 @@ if (!navigator.onLine || 'offline' in document.documentElement.dataset) check();
 
 // The copy waits until the page is done, and is not made for visitors who asked their browser to save data.
 if ('serviceWorker' in navigator && !navigator.connection?.saveData) {
-  const start = () => navigator.serviceWorker
-    .register(new URL('sw.js', site), { updateViaCache: 'none' })
-    .catch(() => {}); // blocked storage, private windows: the site works without a copy
+  // Asks the worker to keep the page this visitor is on. It answers for the first time once it has taken over the page.
+  const keep = () => navigator.serviceWorker.controller?.postMessage('keep this page');
+  const start = () => {
+    navigator.serviceWorker.addEventListener('controllerchange', keep);
+    return navigator.serviceWorker.register(new URL('sw.js', site), { updateViaCache: 'none' })
+      .then(keep).catch(() => {}); // blocked storage, private windows: the site works without a copy
+  };
   const whenQuiet = () => ('requestIdleCallback' in globalThis ? requestIdleCallback(start, { timeout: 5000 }) : setTimeout(start, 2000));
   if (document.readyState === 'complete') whenQuiet(); else addEventListener('load', whenQuiet, { once: true });
 }

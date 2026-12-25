@@ -9,7 +9,10 @@ const { files } = await buildFiles({ root });
 const HOST = 'https://example.org/bias-roulette/';
 const style = [...files.keys()].find((file) => /^landing\.[0-9a-f]{10}\.css$/.test(file));
 
-/** Start sw.js. `ask(address, mode)` is a request of a page: the text of the answer, or null when the worker keeps out of it. */
+/**
+ * Start sw.js. `ask(address, mode)` is a request of a page: the text of the answer, or null when the worker keeps out of it.
+ * `ask.keep(address)` is the message of a page that wants to be in the copy.
+ */
 function start({ caches, network }) {
   const listeners = {};
   vm.runInNewContext(files.get('sw.js'), {
@@ -18,12 +21,28 @@ function start({ caches, network }) {
     Request: class { constructor(request, init) { Object.assign(this, request, init); } },
     fetch: async (request) => network(request),
   });
-  return async (address, { mode = 'no-cors', method = 'GET' } = {}) => {
+  const ask = async (address, { mode = 'no-cors', method = 'GET' } = {}) => {
     let answer = null;
     listeners.fetch({ request: { url: new URL(address, HOST).href, mode, method }, clientId: 'a', resultingClientId: 'b', waitUntil() {}, respondWith: (promise) => { answer = promise; } });
     return answer && (await answer).text();
   };
+  ask.keep = async (address) => {
+    let done;
+    listeners.message({ source: { url: new URL(address, HOST).href }, waitUntil: (promise) => { done = promise; } });
+    await done;
+  };
+  return ask;
 }
+/** Working storage: `kept` is what is in it. */
+function storage(kept = new Map()) {
+  const cache = { match: async (url) => kept.get(url)?.clone(), put: async (url, response) => { kept.set(url, response); } };
+  return { kept, keys: async () => [], open: async () => cache };
+}
+/** The published site. */
+const published = (request) => {
+  const path = (request.url ?? request).slice(HOST.length).replace(/(^|\/)$/, '$1index.html');
+  return files.has(path) ? new Response(files.get(path)) : new Response('', { status: 404 });
+};
 const holding = (copies) => ({ keys: async () => [], open: async () => ({ match: async (url) => (copies[url] == null ? undefined : new Response(copies[url])) }) });
 const broken = { keys: async () => { throw new Error('storage'); }, open: async () => { throw new Error('storage'); } };
 const online = () => new Response('from the site');
@@ -54,6 +73,41 @@ test('a large picture is kept once shown, a login page in its place is not', asy
     await new Promise(setImmediate);
     assert.deepEqual(put, kept, type);
   }
+});
+
+test('a page that asks for it is copied with its own data, and no other side is touched', async () => {
+  const store = storage(), asked = [];
+  const ask = start({ caches: store, network: (request) => { asked.push(request); return published(request); } });
+  await ask.keep('pop/#top100');
+  const kept = [...store.kept.keys()].map((url) => url.slice(HOST.length));
+  assert.ok(kept.includes('pop/data/data.json') && kept.some((file) => /^pop\/src\/app\./.test(file)));
+  assert.equal(kept.at(-1), 'pop/', 'the page goes in last, so a copy that was cut short is never shown');
+  assert.ok(![...kept, ...asked.map((url) => url.slice(HOST.length))].some((file) => /^(?:kpop|anime|bollywood)\//.test(file)));
+  asked.length = 0;
+  await ask.keep('pop/');
+  assert.deepEqual(asked, [], 'the next visit asks for nothing');
+  await ask.keep('build.json');
+  assert.deepEqual(asked, []);
+});
+
+test('when the site has another build by now, the copy stops at the page and stays out of use', async () => {
+  const store = storage(), asked = [];
+  const newer = (request) => { asked.push(request); return new Response('<html>of another build'); };
+  await start({ caches: store, network: newer }).keep('pop/');
+  assert.equal(store.kept.size, 0);
+  assert.deepEqual(new Set(asked), new Set([`${HOST}pop/`]));
+  // Cut short halfway: files without their page are not a copy.
+  await start({ caches: store, network: async (request) => { await new Promise(setImmediate); return /portraits/.test(request) ? down() : published(request); } }).keep('pop/');
+  await new Promise((resolve) => { setTimeout(resolve, 50); });
+  assert.ok(store.kept.size > 0 && !store.kept.has(`${HOST}pop/`));
+});
+
+test('a side that was never visited says so without a connection, and leads to those that were', async () => {
+  const store = storage();
+  await start({ caches: store, network: published }).keep('pop/');
+  const text = await start({ caches: store, network: down })('kpop/', { mode: 'navigate' });
+  assert.match(text, /K-pop opens without one after you have visited it once online/);
+  assert.deepEqual([...text.matchAll(/<a href="([^"]+)">([^<]+)/g)].map((m) => m.slice(1)), [['/bias-roulette/pop/', 'Pop &amp; Latin']]);
 });
 
 test('damaged storage never stands between a visitor and the site', async () => {
