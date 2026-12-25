@@ -355,7 +355,7 @@ function createRoulette(section, template, { config, deck, songsById, portraits,
   let spunAt = -Infinity;
   /** The Spin button and the wheel face do the same thing. A press during a spin stops it early. */
   function press(event) {
-    const now = performance.now();
+    const now = event.timeStamp; // when it was pressed: a slow computer may get here much later
     if (busy) {
       const second = event.detail !== 1 || event.pointerType === 'touch';
       if (!second || now - spunAt > DOUBLE) wheel.brake();

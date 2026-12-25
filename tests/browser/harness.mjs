@@ -59,12 +59,13 @@ async function findChrome() {
 }
 
 /**
- * Two clicks on what is at this point, in one call to the page. The game tells a double click by the time between the two;
- * as two messages from here they can be further apart than that on a busy computer, and then they are not a double click.
+ * Two clicks on what is at this point, made in one call to the page. The game tells a double click by the time between
+ * the two; as two messages from here they can be further apart than that on a busy computer.
  */
 export const doubleClick = (evaluate, { x, y }) => evaluate(`(() => {
   const node = document.elementFromPoint(${x}, ${y});
-  for (const detail of [1, 2]) node.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, composed: true, pointerType: 'mouse', clientX: ${x}, clientY: ${y}, detail }));
+  const clicks = [1, 2].map((detail) => new PointerEvent('click', { bubbles: true, cancelable: true, composed: true, pointerType: 'mouse', clientX: ${x}, clientY: ${y}, detail }));
+  for (const click of clicks) node.dispatchEvent(click);
 })()`);
 
 /** One Chrome for all parts. Each page lives in its own browser context, so no part sees another's storage. */

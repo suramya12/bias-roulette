@@ -39,6 +39,8 @@ export default [{
     await navigate('pop/?face#roulette');
     await until('document.querySelector("#deck-all .spin")');
     const face = await evaluate(`(() => { const r = document.querySelector('.wheel-canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .8 }; })()`);
+    // Also when the page is still busy with the first click while the second waits: what counts is when it was pressed.
+    await evaluate(`document.addEventListener('click', () => { for (const end = performance.now() + 700; performance.now() < end;); }, { once: true })`);
     await doubleClick(face);
     assert.equal(await later(1800, 'document.querySelector(".spin").textContent'), 'STOP', 'a double click on the wheel does not brake it');
     await mouse(face);
