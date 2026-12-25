@@ -1,0 +1,74 @@
+"""The game itself, served from this computer with the companion's own script added.
+
+Only files listed in site-files.json (the same list `npm run build` publishes) can be read. The
+download controls exist only in the page this module hands out: the public site has no trace of them.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+TYPES = {
+    ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2",
+    ".txt": "text/plain; charset=utf-8",
+}
+SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
+INJECT = (
+    b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
+    b'  <script type="module" src="/_companion/companion.js"></script>\n</head>'
+)
+
+
+def find_site(explicit: str | None = None) -> Path:
+    here = Path(__file__).resolve().parent
+    for root in [Path(explicit)] if explicit else [here / "site", here.parents[1]]:
+        if (root / "site-files.json").is_file() and (root / "index.html").is_file():
+            return root.resolve()
+    raise FileNotFoundError("Could not find the game files. Pass --site with the bias-roulette folder.")
+
+
+class Site:
+    def __init__(self, root: Path):
+        self.root = root
+        self.public = tuple(json.loads((root / "site-files.json").read_text(encoding="utf-8")))
+        self.songs = self._catalogue()
+
+    def _allowed(self, rel: str) -> bool:
+        return any(rel == entry or (entry.endswith("/") and rel.startswith(entry)) for entry in self.public)
+
+    def read(self, path: str) -> tuple[str, bytes] | None:
+        """(content type, body) for a URL path, or None when it is not a published file."""
+        rel = path.lstrip("/")
+        if not rel or rel.endswith("/"):
+            rel += "index.html"
+        try:
+            file = (self.root / rel).resolve(strict=True)
+            real = file.relative_to(self.root).as_posix()
+        except (OSError, ValueError):
+            return None
+        if not self._allowed(real) or not file.is_file() or file.suffix not in TYPES:
+            return None
+        body = file.read_bytes()
+        if file.suffix == ".html":
+            body = body.replace(b"</head>", INJECT, 1)
+        return TYPES[file.suffix], body
+
+    def _catalogue(self) -> dict[str, dict]:
+        """Every song of the game by video id, with the names used for tags and file names."""
+        songs = {}
+        for side, genre in SIDES.items():
+            file = self.root / side / "data" / "data.json"
+            if not file.is_file():
+                continue
+            for song in json.loads(file.read_text(encoding="utf-8"))["songs"]:
+                singers = song.get("singers") or []
+                songs.setdefault(song["id"], {
+                    "video_id": song["id"], "side": side, "genre": genre, "title": song["t"],
+                    "artist": ", ".join(singers) if singers else song.get("by") or "",
+                    "album": song.get("film") or song.get("show") or "",
+                    "year": str(song.get("year") or ""),
+                })
+        return songs
