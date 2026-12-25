@@ -137,7 +137,7 @@ try {
       await page.until(`__shown($('a[href*="kpop"]'))`);
       await page.ev(`$('#start,.continue').click()`);
       await page.until(`location.pathname==='/kpop/'&&__shown($('[role=tab]:last-child'))`, 'one tap opens the genre');
-      await page.until(`$$('[role=tab]').some(t=>t.getAttribute('aria-selected')==='true')`);
+      await page.until(`$('[role=tab][aria-selected=true]:enabled')`, 'the tabs can be used: the game data is there');
       // From here on only keys.
       await page.ev(`$('[role=tab][aria-selected=true]').focus()`);
       for (let i = 0; i < 6 && !(await page.ev(`document.activeElement.textContent==='Bias Cup'`)); i++) await page.press('ArrowRight');
