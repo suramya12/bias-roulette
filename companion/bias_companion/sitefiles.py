@@ -18,6 +18,9 @@ TYPES = {
 }
 # The public site's offline worker would go on answering with its own copies of the pages, without the companion.
 NEVER = {"sw.js"}
+# What a published file can be called. Any other path is refused before the file system hears of it: on Windows,
+# to look whether \\host\share\file exists is already to contact that host.
+PLAIN = re.compile(r"[\w-][\w.-]*(/[\w-][\w.-]*)*")
 PROGRESS = "src/progress.js"
 SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
 INJECT = (
@@ -50,6 +53,8 @@ class Site:
         rel = path.lstrip("/")
         if not rel or rel.endswith("/"):
             rel += "index.html"
+        if not PLAIN.fullmatch(rel) or not self._allowed(rel):
+            return None
         try:
             file = (self.root / rel).resolve(strict=True)
             real = file.relative_to(self.root).as_posix()
