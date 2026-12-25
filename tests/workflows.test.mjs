@@ -43,6 +43,13 @@ test('every check of the repository runs before anything is published', () => {
   assert.ok(scripts['test:offline'], 'the browser check goes around the offline worker, so the worker needs its own');
   const run = [...ci.matchAll(/npm (?:run )?(test[\w:-]*)/g)].map((match) => match[1]);
   assert.deepEqual(Object.keys(scripts).filter((name) => /^test\b/.test(name) && !run.includes(name)), [], 'never run by ci.yml');
+  // A check is a program with assertions. node --test finds *.test.mjs, tests/browser/ belongs to test:browser; any other needs a command.
+  const commands = [ci, ...run.map((name) => scripts[name])].join('\n');
+  const checks = readdirSync(root, { recursive: true }).map((file) => file.replaceAll('\\', '/'))
+    .filter((file) => file.endsWith('.mjs') && !/\.test\.mjs$|^tests\/browser\/|(^|\/)(node_modules|\.\w+)\//.test(file))
+    .filter((file) => /from 'node:assert/.test(readFileSync(new URL(file, root), 'utf8')));
+  assert.ok(checks.includes('tests/browser-hangout.mjs'));
+  assert.deepEqual(checks.filter((file) => !commands.includes(file)), [], 'a check that ci.yml never runs');
 });
 
 test('every command in a workflow exists', () => {
