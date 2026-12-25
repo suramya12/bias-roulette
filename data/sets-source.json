@@ -1,0 +1,432 @@
+{
+  "sets": [
+    {
+      "id": "kpop-2nd-gen-royalty",
+      "side": "kpop",
+      "name": "2nd Gen Royalty",
+      "blurb": "The 2007-2012 viral hooks that built modern K-pop.",
+      "songs": [
+        { "side": "kpop", "artist": "Girls' Generation", "song": "Gee", "id": "U7mPqycQ0tQ" },
+        { "side": "kpop", "artist": "BIGBANG", "song": "Fantastic Baby", "id": "AAbokV76tkU" },
+        { "side": "kpop", "artist": "SHINee", "song": "Lucifer", "id": "Dww9UjJ4Dt8" },
+        { "side": "kpop", "artist": "SUPER JUNIOR", "song": "Sorry, Sorry", "id": "x6QA3m58DQw" },
+        { "side": "kpop", "artist": "2NE1", "song": "I AM THE BEST", "id": "j7_lSP8Vc3o" },
+        { "side": "kpop", "artist": "Wonder Girls", "song": "Nobody", "id": "QZBn1e9pr2Q" }
+      ]
+    },
+    {
+      "id": "kpop-3rd-gen-queens",
+      "side": "kpop",
+      "name": "3rd Gen Queens",
+      "blurb": "Iconic girl group anthems from K-pop's 2016-2019 peak.",
+      "songs": [
+        { "side": "kpop", "artist": "TWICE", "song": "FANCY", "id": "kOHB85vDuow" },
+        { "side": "kpop", "artist": "BLACKPINK", "song": "WHISTLE", "id": "dISNgvVpWlo" },
+        { "side": "kpop", "artist": "Red Velvet", "song": "Bad Boy", "id": "J_CFBjAyPWE" },
+        { "side": "kpop", "artist": "MAMAMOO", "song": "HIP", "id": "KhTeiaCezwM" },
+        { "side": "kpop", "artist": "GFRIEND", "song": "Rough", "id": "r_6q_-d-7Sk" },
+        { "side": "kpop", "artist": "OH MY GIRL", "song": "Nonstop", "id": "iDjQSdN_ig8" }
+      ]
+    },
+    {
+      "id": "kpop-3rd-gen-titans",
+      "side": "kpop",
+      "name": "3rd Gen Titans",
+      "blurb": "Stadium-filling boy group classics of the 2010s.",
+      "songs": [
+        { "side": "kpop", "artist": "BTS", "song": "Blood Sweat & Tears", "id": "hmE9f-TEutc" },
+        { "side": "kpop", "artist": "EXO", "song": "Growl", "id": "I3dezFzsNss" },
+        { "side": "kpop", "artist": "SEVENTEEN", "song": "Very NICE", "id": "J-wFp43XOrA" },
+        { "side": "kpop", "artist": "GOT7", "song": "Just Right", "id": "vrdk3IGcau8" },
+        { "side": "kpop", "artist": "MONSTA X", "song": "HERO", "id": "FZ9lJ5ctd0s" },
+        { "side": "kpop", "artist": "iKON", "song": "LOVE SCENARIO", "id": "vecSVX1QYbQ" }
+      ]
+    },
+    {
+      "id": "kpop-solo-sovereigns",
+      "side": "kpop",
+      "name": "Solo Sovereigns",
+      "blurb": "Unstoppable soloists commanding the stage alone.",
+      "songs": [
+        { "side": "kpop", "artist": "IU", "song": "Palette", "id": "d9IxdwEFk1c" },
+        { "side": "kpop", "artist": "TAEMIN", "song": "MOVE", "id": "rcEyUNeZqmY" },
+        { "side": "kpop", "artist": "TAEYEON", "song": "INVU", "id": "AbZH7XWDW_k" },
+        { "side": "kpop", "artist": "SUNMI", "song": "Gashina", "id": "ur0hCdne2-s" },
+        { "side": "kpop", "artist": "G-DRAGON", "song": "CROOKED", "id": "RKhsHGfrFmY" },
+        { "side": "kpop", "artist": "CHUNG HA", "song": "Gotta Go", "id": "HlN2BXNJzxA" }
+      ]
+    },
+    {
+      "id": "kpop-seoul-after-dark",
+      "side": "kpop",
+      "name": "Seoul After Dark",
+      "blurb": "Late-night K-R&B and hip-hop essentials.",
+      "songs": [
+        { "side": "kpop", "artist": "DEAN", "song": "Instagram", "id": "wKyMIrBClYw" },
+        { "side": "kpop", "artist": "Crush", "song": "Oasis", "id": "_1SX7W1IfJw" },
+        { "side": "kpop", "artist": "Heize", "song": "You, Clouds, Rain", "id": "afxLaQiLu-o" },
+        { "side": "kpop", "artist": "Zion.T", "song": "Yanghwa BRDG", "id": "uLUvHUzd4UA" },
+        { "side": "kpop", "artist": "Jay Park", "song": "All I Wanna Do", "id": "kqckfuUnC1U" },
+        { "side": "kpop", "artist": "DPR IAN", "song": "So Beautiful", "id": "7QQzDQceGgU" }
+      ]
+    },
+    {
+      "id": "kpop-idol-band-room",
+      "side": "kpop",
+      "name": "Idol Band Room",
+      "blurb": "Live guitars, soaring choruses, and festival anthems.",
+      "songs": [
+        { "side": "kpop", "artist": "DAY6", "song": "You Were Beautiful", "id": "BS7tz2rAOSA" },
+        { "side": "kpop", "artist": "DAY6", "song": "Time of Our Life", "id": "vnS_jn2uibs" },
+        { "side": "kpop", "artist": "The Rose", "song": "Sorry", "id": "B-cKxO0m8g4" },
+        { "side": "kpop", "artist": "N.Flying", "song": "Rooftop", "id": "VpaUh_BGqE0" },
+        { "side": "kpop", "artist": "CNBLUE", "song": "I'm a Loner", "id": "7arOrCfvumQ" },
+        { "side": "kpop", "artist": "QWER", "song": "T.B.H", "id": "ImuWa3SJulY" }
+      ]
+    },
+    {
+      "id": "kpop-dark-theatrical",
+      "side": "kpop",
+      "name": "Dark & Theatrical",
+      "blurb": "Rock riffs, gothic drama, and sinister concepts.",
+      "songs": [
+        { "side": "kpop", "artist": "Dreamcatcher", "song": "Scream", "id": "FKlGHHhTOsQ" },
+        { "side": "kpop", "artist": "VIXX", "song": "Voodoo Doll", "id": "MOG7BexjPjM" },
+        { "side": "kpop", "artist": "EXO", "song": "Monster", "id": "KSH-FVVtTf0" },
+        { "side": "kpop", "artist": "TAEMIN", "song": "Criminal", "id": "hFQL7BS6lrs" },
+        { "side": "kpop", "artist": "Red Velvet", "song": "Psycho", "id": "uR8Mrt1IpXg" }
+      ]
+    },
+    {
+      "id": "kpop-viral-resurrection",
+      "side": "kpop",
+      "name": "Viral Resurrection",
+      "blurb": "Sleeper hits and cult hooks that broke the internet.",
+      "songs": [
+        { "side": "kpop", "artist": "Brave Girls", "song": "Rollin'", "id": "-Axm4IYHVYk" },
+        { "side": "kpop", "artist": "EXID", "song": "Up & Down", "id": "hfXZ6ydgZyo" },
+        { "side": "kpop", "artist": "PENTAGON", "song": "Shine", "id": "Nu2yQ1zYDYU" },
+        { "side": "kpop", "artist": "Orange Caramel", "song": "Catallena", "id": "Med2XipHJJM" },
+        { "side": "kpop", "artist": "Brown Eyed Girls", "song": "Abracadabra", "id": "o4wJGWcHzVA" },
+        { "side": "kpop", "artist": "ZICO", "song": "Any song", "id": "UuV2BmJ1p_I" }
+      ]
+    },
+    {
+      "id": "kpop-sm-sound-lab",
+      "side": "kpop",
+      "name": "SM Sound Lab",
+      "blurb": "Bold genre-bending production and vocal flexes.",
+      "songs": [
+        { "side": "kpop", "artist": "TVXQ!", "song": "MIROTIC", "id": "HtJS32n6LNQ" },
+        { "side": "kpop", "artist": "f(x)", "song": "4 Walls", "id": "4j7Umwfx60Q" },
+        { "side": "kpop", "artist": "NCT U", "song": "The 7th Sense", "id": "3UGMDJ9kZCA" },
+        { "side": "kpop", "artist": "SHINee", "song": "Sherlock", "id": "8kyG5tTZ1iE" },
+        { "side": "kpop", "artist": "EXO", "song": "Tempo", "id": "iwd8N6K-sLk" },
+        { "side": "kpop", "artist": "aespa", "song": "Supernova", "id": "phuiiNCxRMg" }
+      ]
+    },
+    {
+      "id": "kpop-2024-2025-wave",
+      "side": "kpop",
+      "name": "2024-2025 K-Wave",
+      "blurb": "The freshest hooks dominating charts right now.",
+      "songs": [
+        { "side": "kpop", "artist": "aespa", "song": "Whiplash", "id": "jWQx2f-CErU" },
+        { "side": "kpop", "artist": "ILLIT", "song": "Magnetic", "id": "Vk5-c_v4gMU" },
+        { "side": "kpop", "artist": "KISS OF LIFE", "song": "Sticky", "id": "IajeQM00yfE" },
+        { "side": "kpop", "artist": "LE SSERAFIM", "song": "CRAZY", "id": "n6B5gQXlB-0" },
+        { "side": "kpop", "artist": "ROSÉ", "song": "APT.", "id": "ekr2nIex040" },
+        { "side": "kpop", "artist": "JENNIE", "song": "like JENNIE", "id": "JSFG-IE8n_c" }
+      ]
+    },
+    {
+      "id": "pop-urbano-reggaeton",
+      "side": "pop",
+      "name": "Urbano & Reggaeton",
+      "blurb": "Global Spanish-language club juggernauts.",
+      "songs": [
+        { "side": "pop", "artist": "Bad Bunny", "song": "Tití Me Preguntó", "id": "Cr8K88UcO0s" },
+        { "side": "pop", "artist": "Daddy Yankee", "song": "Gasolina", "id": "CCF1_jI8Prk" },
+        { "side": "pop", "artist": "Luis Fonsi", "song": "Despacito", "id": "kJQP7kiw5Fk" },
+        { "side": "pop", "artist": "J Balvin", "song": "Mi Gente", "id": "wnJ6LuUFpMo" },
+        { "side": "pop", "artist": "KAROL G", "song": "PROVENZA", "id": "ca48oMV59LU" },
+        { "side": "pop", "artist": "Rauw Alejandro", "song": "Todo De Ti", "id": "CFPLIaMpGrY" }
+      ]
+    },
+    {
+      "id": "pop-rock-alt-latino",
+      "side": "pop",
+      "name": "Rock & Alt Latino",
+      "blurb": "Guitars, poetry, and avant-garde Latin anthems.",
+      "songs": [
+        { "side": "pop", "artist": "Soda Stereo", "song": "De Música Ligera", "id": "OX-us7PEfkc" },
+        { "side": "pop", "artist": "Juanes", "song": "La Camisa Negra", "id": "kRt2sRyup6A" },
+        { "side": "pop", "artist": "Maná", "song": "Rayando el Sol", "id": "bE3ABNHDnAc" },
+        { "side": "pop", "artist": "Mon Laferte", "song": "Tu Falta De Querer", "id": "WT-VE9OyAJk" },
+        { "side": "pop", "artist": "ROSALÍA", "song": "MALAMENTE", "id": "Rht7rBHuXW8" },
+        { "side": "pop", "artist": "Soda Stereo", "song": "En La Ciudad De La Furia", "id": "VoGwvVoaoCw" }
+      ]
+    },
+    {
+      "id": "pop-2000s-club-royalty",
+      "side": "pop",
+      "name": "2000s Club Royalty",
+      "blurb": "Club beats, Y2K gloss, and R&B-pop peaks.",
+      "songs": [
+        { "side": "pop", "artist": "Britney Spears", "song": "Toxic", "id": "LOZuxwVk7TU" },
+        { "side": "pop", "artist": "Black Eyed Peas", "song": "Pump It", "id": "ZaI2IlHwmgQ" },
+        { "side": "pop", "artist": "Usher", "song": "Yeah!", "id": "GxBSyx85Kp8" },
+        { "side": "pop", "artist": "Rihanna", "song": "Umbrella", "id": "CvBfHwUxHIk" },
+        { "side": "pop", "artist": "Shakira", "song": "Hips Don't Lie", "id": "DUT5rEU6pqM" },
+        { "side": "pop", "artist": "Beyoncé", "song": "Crazy In Love", "id": "ViwtNLUqkMY" }
+      ]
+    },
+    {
+      "id": "pop-2010s-electropop",
+      "side": "pop",
+      "name": "2010s Electropop",
+      "blurb": "Neon synth-pop and maximalist dancefloor bangers.",
+      "songs": [
+        { "side": "pop", "artist": "Carly Rae Jepsen", "song": "Run Away With Me", "id": "TeccAtqd5K8" },
+        { "side": "pop", "artist": "Robyn", "song": "Dancing On My Own", "id": "CcNo07Xp8aQ" },
+        { "side": "pop", "artist": "Lorde", "song": "Green Light", "id": "dMK_npDG12Q" },
+        { "side": "pop", "artist": "M83", "song": "Midnight City", "id": "dX3k_QDnzHE" },
+        { "side": "pop", "artist": "Kesha", "song": "TiK ToK", "id": "iP6XpLQM2Cs" },
+        { "side": "pop", "artist": "Lady Gaga", "song": "Bad Romance", "id": "qrO4YZeyl0I" }
+      ]
+    },
+    {
+      "id": "pop-spanglish-brazil",
+      "side": "pop",
+      "name": "Spanglish & Brazil",
+      "blurb": "Borderless hits blending English, Spanish, and funk.",
+      "songs": [
+        { "side": "pop", "artist": "Black Eyed Peas", "song": "RITMO (Bad Boys For Life)", "id": "EzKkl64rRbM" },
+        { "side": "pop", "artist": "Anitta", "song": "Envolver", "id": "hFCjGiawJi4" },
+        { "side": "pop", "artist": "Shakira", "song": "Waka Waka (This Time for Africa)", "id": "pRpeEdMmmQ0" },
+        { "side": "pop", "artist": "Camila Cabello", "song": "Havana", "id": "BQ0mxQXmLsk" },
+        { "side": "pop", "artist": "Jennifer Lopez", "song": "On The Floor", "id": "t4H_Zoh7G5A" },
+        { "side": "pop", "artist": "Enrique Iglesias", "song": "Bailando", "id": "NUsoVlDFqZg" }
+      ]
+    },
+    {
+      "id": "pop-modern-rnb-groove",
+      "side": "pop",
+      "name": "Modern R&B Groove",
+      "blurb": "Silky vocals, retro funk, and crisp choreography.",
+      "songs": [
+        { "side": "pop", "artist": "SZA", "song": "Kill Bill", "id": "MSRcC626prw" },
+        { "side": "pop", "artist": "The Weeknd", "song": "Blinding Lights", "id": "4NRXx6U8ABQ" },
+        { "side": "pop", "artist": "Victoria Monét", "song": "On My Mama", "id": "KdJ-Qwu3y4Y" },
+        { "side": "pop", "artist": "Tinashe", "song": "Nasty", "id": "jrjESdPsLxE" },
+        { "side": "pop", "artist": "Bruno Mars", "song": "Leave The Door Open", "id": "adLGHcj_fmA" }
+      ]
+    },
+    {
+      "id": "pop-euro-global-pop",
+      "side": "pop",
+      "name": "Euro & Global Pop",
+      "blurb": "High-gloss European dance hooks that went worldwide.",
+      "songs": [
+        { "side": "pop", "artist": "Stromae", "song": "Alors on danse", "id": "VHoT4N43jK8" },
+        { "side": "pop", "artist": "Zara Larsson", "song": "Lush Life", "id": "tD4HCZe-tew" },
+        { "side": "pop", "artist": "Dua Lipa", "song": "Levitating", "id": "TUVcZfQe-Kw" },
+        { "side": "pop", "artist": "RAYE", "song": "Escapism.", "id": "Dll6VJ2C7wo" },
+        { "side": "pop", "artist": "PinkPantheress", "song": "Boy's a liar Pt. 2", "id": "oftolPu9qp4" }
+      ]
+    },
+    {
+      "id": "anime-2000s-shonen",
+      "side": "anime",
+      "name": "2000s Shonen Peak",
+      "blurb": "The Big Three and golden-era battle openings.",
+      "songs": [
+        { "side": "anime", "artist": "Naruto", "song": "Haruka Kanata", "id": "RiQrbSuLrsU" },
+        { "side": "anime", "artist": "Bleach", "song": "Asterisk", "id": "iqCu1cnJTjU" },
+        { "side": "anime", "artist": "One Piece", "song": "We Are!", "id": "73jx8_D-35k" },
+        { "side": "anime", "artist": "Fullmetal Alchemist: Brotherhood", "song": "again", "id": "zWqiVM4ma-k" },
+        { "side": "anime", "artist": "Code Geass: Lelouch of the Rebellion", "song": "COLORS", "id": "G8CFuZ9MseQ" }
+      ]
+    },
+    {
+      "id": "anime-god-tier-eds",
+      "side": "anime",
+      "name": "God-Tier Endings",
+      "blurb": "Never-skip ending themes that hit harder than the OP.",
+      "songs": [
+        { "side": "anime", "artist": "Jujutsu Kaisen", "song": "LOST IN PARADISE", "id": "AWEm4tA2hMc" },
+        { "side": "anime", "artist": "Hunter x Hunter (2011)", "song": "HUNTING FOR YOUR DREAM", "id": "5snpK8At5AM" },
+        { "side": "anime", "artist": "Cowboy Bebop", "song": "The Real Folk Blues", "id": "zG-Izk2dvy0" },
+        { "side": "anime", "artist": "Samurai Champloo", "song": "Shiki no Uta", "id": "mQAfG3DgG7M" },
+        { "side": "anime", "artist": "Bakemonogatari", "song": "Kimi no Shiranai Monogatari", "id": "rZZzlY8vUf8" }
+      ]
+    },
+    {
+      "id": "anime-dark-shonen",
+      "side": "anime",
+      "name": "Modern Dark Shonen",
+      "blurb": "Curses, devils, titans, and explosive rock hooks.",
+      "songs": [
+        { "side": "anime", "artist": "Attack on Titan", "song": "Guren no Yumiya", "id": "8OkpRK2_gVs" },
+        { "side": "anime", "artist": "Jujutsu Kaisen", "song": "Kaikai Kitan", "id": "v8bZVdTgXoY" },
+        { "side": "anime", "artist": "Jujutsu Kaisen", "song": "SPECIALZ", "id": "5yb2N3pnztU" },
+        { "side": "anime", "artist": "Chainsaw Man", "song": "KICK BACK", "id": "dFlDRhvM4L0" },
+        { "side": "anime", "artist": "Demon Slayer: Kimetsu no Yaiba", "song": "Gurenge", "id": "pmanD_s7G3U" },
+        { "side": "anime", "artist": "Tokyo Ghoul", "song": "unravel", "id": "7aMOurgDB-o" }
+      ]
+    },
+    {
+      "id": "anime-sports-hype",
+      "side": "anime",
+      "name": "Sports & Adrenaline",
+      "blurb": "Match-point rallies, drift racing, and pure hype.",
+      "songs": [
+        { "side": "anime", "artist": "Haikyu!!", "song": "Imagination", "id": "SF7r61u_cQg" },
+        { "side": "anime", "artist": "Haikyu!! Second Season", "song": "Fly High!!", "id": "kDfqdmrRRSA" },
+        { "side": "anime", "artist": "Yuri!!! on Ice", "song": "History Maker", "id": "5u3RGhznctE" },
+        { "side": "anime", "artist": "Blue Lock", "song": "Chaos ga Kiwamaru", "id": "5Iv3Fi8eb7w" },
+        { "side": "anime", "artist": "Initial D", "song": "around the world", "id": "DDNHHQlzxwc" }
+      ]
+    },
+    {
+      "id": "anime-romance-sol",
+      "side": "anime",
+      "name": "Heart & Slice of Life",
+      "blurb": "School-band jams, confessions, and cozy nostalgia.",
+      "songs": [
+        { "side": "anime", "artist": "Bocchi the Rock!", "song": "Seishun Complex", "id": "dlSbEP4V-gI" },
+        { "side": "anime", "artist": "Your Lie in April", "song": "Hikaru Nara", "id": "fWRPihlt2ho" },
+        { "side": "anime", "artist": "Horimiya", "song": "Iro Kousui", "id": "12-Am8NVTfg" },
+        { "side": "anime", "artist": "K-On!", "song": "Cagayake! GIRLS", "id": "MvRqOXfRApk" },
+        { "side": "anime", "artist": "Toradora!", "song": "Pre-Parade", "id": "ZW2WDW7yumw" }
+      ]
+    },
+    {
+      "id": "anime-isekai-scifi",
+      "side": "anime",
+      "name": "Isekai & Sci-Fi",
+      "blurb": "Another-world portals, time loops, and synth drops.",
+      "songs": [
+        { "side": "anime", "artist": "Sword Art Online", "song": "crossing field", "id": "Y4kfe8R1Iqs" },
+        { "side": "anime", "artist": "No Game No Life", "song": "This Game", "id": "mG-cSP19QQE" },
+        { "side": "anime", "artist": "Re:Zero − Starting Life in Another World", "song": "STYX HELIX", "id": "uU5SoIjlk3s" },
+        { "side": "anime", "artist": "KonoSuba", "song": "fantastic dreamer", "id": "fpG3BPNQepY" },
+        { "side": "anime", "artist": "Gurren Lagann", "song": "Sorairo Days", "id": "93YiJx4Sj7k" }
+      ]
+    },
+    {
+      "id": "bolly-king-khan",
+      "side": "bollywood",
+      "name": "King Khan Classics",
+      "blurb": "Open arms, chiffon sarees, and peak SRK romance.",
+      "songs": [
+        { "side": "bollywood", "artist": "Dilwale Dulhania Le Jayenge", "song": "Tujhe Dekha Toh", "id": "cNV5hLSa9H8" },
+        { "side": "bollywood", "artist": "Kal Ho Naa Ho", "song": "Kal Ho Naa Ho", "id": "g0eO74UmRBs" },
+        { "side": "bollywood", "artist": "Kabhi Khushi Kabhie Gham", "song": "Suraj Hua Maddham", "id": "L0zKs8i7Nc8" },
+        { "side": "bollywood", "artist": "Om Shanti Om", "song": "Aankhon Mein Teri", "id": "2drIKUOCZxU" },
+        { "side": "bollywood", "artist": "Jawan", "song": "Chaleya", "id": "VAdGW7QDJiU" }
+      ]
+    },
+    {
+      "id": "bolly-pritam-party-pain",
+      "side": "bollywood",
+      "name": "Pritam Party & Pain",
+      "blurb": "The 2007-2022 Pritam soundtrack to every road trip.",
+      "songs": [
+        { "side": "bollywood", "artist": "Yeh Jawaani Hai Deewani", "song": "Badtameez Dil", "id": "II2EO3Nw4m0" },
+        { "side": "bollywood", "artist": "Ae Dil Hai Mushkil", "song": "Channa Mereya", "id": "284Ov7ysmfA" },
+        { "side": "bollywood", "artist": "Jab We Met", "song": "Tum Se Hi", "id": "Cb6wuzOurPc" },
+        { "side": "bollywood", "artist": "Yeh Jawaani Hai Deewani", "song": "Balam Pichkari", "id": "0WtRNGubWGA" },
+        { "side": "bollywood", "artist": "Brahmastra: Part One - Shiva", "song": "Kesariya", "id": "BddP6PYo2gs" },
+        { "side": "bollywood", "artist": "Jab We Met", "song": "Mauja Hi Mauja", "id": "PaDaoNnOQaM" }
+      ]
+    },
+    {
+      "id": "bolly-big-fat-sangeet",
+      "side": "bollywood",
+      "name": "Big Fat Sangeet",
+      "blurb": "Guaranteed wedding-floor bangers across generations.",
+      "songs": [
+        { "side": "bollywood", "artist": "Kabhi Khushi Kabhie Gham", "song": "Bole Chudiyan", "id": "IBvg3WeqP1U" },
+        { "side": "bollywood", "artist": "Baar Baar Dekho", "song": "Kala Chashma", "id": "k4yXQkG2s1E" },
+        { "side": "bollywood", "artist": "Dostana", "song": "Desi Girl", "id": "wDIrpvH8MzE" },
+        { "side": "bollywood", "artist": "Queen", "song": "London Thumakda", "id": "udra3Mfw2oo" },
+        { "side": "bollywood", "artist": "Simmba", "song": "Aankh Marey", "id": "_KhQT-LGb-4" },
+        { "side": "bollywood", "artist": "Bad Newz", "song": "Tauba Tauba", "id": "LK7-_dgAVQE" }
+      ]
+    },
+    {
+      "id": "bridge-billion-view-club",
+      "side": "bridge",
+      "name": "Billion-View Club",
+      "blurb": "Planetary juggernauts past one billion YouTube views.",
+      "songs": [
+        { "side": "kpop", "artist": "ROSÉ", "song": "APT.", "id": "ekr2nIex040" },
+        { "side": "kpop", "artist": "BTS", "song": "Dynamite", "id": "gdZLi9oWNZg" },
+        { "side": "kpop", "artist": "BLACKPINK", "song": "DDU-DU DDU-DU", "id": "IHNzOHi8sJs" },
+        { "side": "pop", "artist": "Luis Fonsi", "song": "Despacito", "id": "kJQP7kiw5Fk" },
+        { "side": "pop", "artist": "Shakira", "song": "Waka Waka (This Time for Africa)", "id": "pRpeEdMmmQ0" },
+        { "side": "bollywood", "artist": "Baar Baar Dekho", "song": "Kala Chashma", "id": "k4yXQkG2s1E" },
+        { "side": "bollywood", "artist": "Simmba", "song": "Aankh Marey", "id": "_KhQT-LGb-4" }
+      ]
+    },
+    {
+      "id": "bridge-endless-summer",
+      "side": "bridge",
+      "name": "Endless Summer",
+      "blurb": "Windows down, sun up, pure warm-weather dopamine.",
+      "songs": [
+        { "side": "kpop", "artist": "Red Velvet", "song": "Red Flavor", "id": "WyiIGEHQP8o" },
+        { "side": "kpop", "artist": "SISTAR", "song": "Touch My Body", "id": "9txzvu6eQuw" },
+        { "side": "kpop", "artist": "KISS OF LIFE", "song": "Sticky", "id": "IajeQM00yfE" },
+        { "side": "pop", "artist": "Sabrina Carpenter", "song": "Espresso", "id": "eVli-tstM5E" },
+        { "side": "pop", "artist": "Rauw Alejandro", "song": "Todo De Ti", "id": "CFPLIaMpGrY" },
+        { "side": "pop", "artist": "Dua Lipa", "song": "Levitating", "id": "TUVcZfQe-Kw" },
+        { "side": "bollywood", "artist": "Yeh Jawaani Hai Deewani", "song": "Balam Pichkari", "id": "0WtRNGubWGA" }
+      ]
+    },
+    {
+      "id": "bridge-dark-concepts",
+      "side": "bridge",
+      "name": "Dark Concepts",
+      "blurb": "Anti-heroes, curses, and razor-sharp dark anthems.",
+      "songs": [
+        { "side": "kpop", "artist": "EXO", "song": "Monster", "id": "KSH-FVVtTf0" },
+        { "side": "kpop", "artist": "Dreamcatcher", "song": "Scream", "id": "FKlGHHhTOsQ" },
+        { "side": "pop", "artist": "Billie Eilish", "song": "bad guy", "id": "DyDfgMOUjCI" },
+        { "side": "pop", "artist": "ROSALÍA", "song": "MALAMENTE", "id": "Rht7rBHuXW8" },
+        { "side": "anime", "artist": "Death Note", "song": "the WORLD", "id": "lnVDIA0QIvY" },
+        { "side": "anime", "artist": "Jujutsu Kaisen", "song": "SPECIALZ", "id": "5yb2N3pnztU" }
+      ]
+    },
+    {
+      "id": "bridge-2016-capsule",
+      "side": "bridge",
+      "name": "2016 Time Capsule",
+      "blurb": "What the whole world was replaying back in 2016.",
+      "songs": [
+        { "side": "kpop", "artist": "BTS", "song": "Blood Sweat & Tears", "id": "hmE9f-TEutc" },
+        { "side": "kpop", "artist": "SEVENTEEN", "song": "Very NICE", "id": "J-wFp43XOrA" },
+        { "side": "kpop", "artist": "TWICE", "song": "CHEER UP", "id": "c7rCyll5AeY" },
+        { "side": "bollywood", "artist": "Baar Baar Dekho", "song": "Kala Chashma", "id": "k4yXQkG2s1E" },
+        { "side": "bollywood", "artist": "Ae Dil Hai Mushkil", "song": "Channa Mereya", "id": "284Ov7ysmfA" },
+        { "side": "pop", "artist": "The Weeknd", "song": "Starboy", "id": "34Na4j8AVgA" }
+      ]
+    },
+    {
+      "id": "bridge-iconic-debuts",
+      "side": "bridge",
+      "name": "Iconic Debuts",
+      "blurb": "First impressions that immediately changed the game.",
+      "songs": [
+        { "side": "kpop", "artist": "Girls' Generation", "song": "Into the New World", "id": "0k2Zzkw_-0I" },
+        { "side": "kpop", "artist": "SHINee", "song": "Replay", "id": "VTASffPQGhY" },
+        { "side": "kpop", "artist": "BLACKPINK", "song": "WHISTLE", "id": "dISNgvVpWlo" },
+        { "side": "pop", "artist": "Lorde", "song": "Royals", "id": "nlcIKh6sBtc" },
+        { "side": "pop", "artist": "Olivia Rodrigo", "song": "drivers license", "id": "ZmDBbnmKpqQ" },
+        { "side": "pop", "artist": "Britney Spears", "song": "...Baby One More Time", "id": "C-u5WLJ9Yk4" },
+        { "side": "bollywood", "artist": "Kaho Naa... Pyaar Hai", "song": "Kaho Naa Pyaar Hai", "id": "-LESbtPT8uw" }
+      ]
+    }
+  ]
+}
