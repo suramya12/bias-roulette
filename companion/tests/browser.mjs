@@ -1,9 +1,11 @@
 // The companion's controls in a real browser, with the real game and a stand-in for the download:
 //   node companion/tests/browser.mjs
+// Two companions and two pages work side by side: one goes through every control, the other saves 200 songs.
 // PYTHON and CHROME_PATH choose the programs, SHOTS=DIR keeps screenshots, AXE=path/to/axe.min.js adds an accessibility scan.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,10 +16,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const { SHOTS, AXE } = process.env;
 const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const chromePath = process.env.CHROME_PATH || { win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe', darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }[process.platform] || 'google-chrome';
-const PORT = 5197, OTHER = 5198, HOME = `http://localhost:${PORT}`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const temp = await mkdtemp(path.join(os.tmpdir(), 'companion-check-'));
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
+const step = (name) => console.log('ok  ', name);
+const q = JSON.stringify;
 
 function until(child, stream, pattern) {
   return new Promise((resolve, reject) => {
@@ -29,28 +32,48 @@ function until(child, stream, pattern) {
   });
 }
 
-let companion, chrome, other;
-try {
-  // ---------- start ----------
-  companion = spawn(python, [path.join(here, 'serve_fake.py'), String(PORT), path.join(temp, 'songs')], { windowsHide: true });
-  companion.stderr.pipe(process.stderr);
-  let said = '';
-  companion.stdout.on('data', (data) => { said += data; });
-  const link = await until(companion, 'stdout', /http:\S+/);
-  chrome = spawn(chromePath, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${path.join(temp, 'profile')}`, 'about:blank'], { windowsHide: true });
-  const socket = new WebSocket((await until(chrome, 'stderr', /ws:\/\/\S+/)));
+
+/** A port nobody uses now. */
+async function freePort() {
+  const server = createServer().listen(0, 'localhost');
+  await once(server, 'listening');
+  const { port } = server.address();
+  await new Promise((resolve) => server.close(resolve));
+  return port;
+}
+
+const running = [];
+async function startCompanion(name) {
+  const port = await freePort();
+  const child = spawn(python, [path.join(here, 'serve_fake.py'), String(port), path.join(temp, name)], { windowsHide: true });
+  running.push(child);
+  child.stderr.pipe(process.stderr);
+  const it = { child, home: `http://localhost:${port}`, said: '', order: (line) => child.stdin.write(`${line}\n`) };
+  child.stdout.on('data', (data) => { it.said += data; });
+  it.link = await until(child, 'stdout', /http:\S+/);
+  return it;
+}
+
+let serial = 0, socket;
+const waiting = new Map(), bad = [];
+const refusals = new Set(); // the pages where some requests are meant to be refused just now
+const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { waiting.set(++serial, { resolve, reject }); socket.send(JSON.stringify({ id: serial, method, params, sessionId })); });
+async function startChrome() {
+  const chrome = spawn(chromePath, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--mute-audio', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${path.join(temp, 'profile')}`, 'about:blank'], { windowsHide: true });
+  socket = new WebSocket((await until(chrome, 'stderr', /ws:\/\/\S+/)));
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
-  let serial = 0;
-  const waiting = new Map(), bad = [];
-  let expected = false; // some requests are meant to be refused
   socket.onmessage = ({ data }) => {
-    const { id, result, error, method, params } = JSON.parse(data);
+    const { id, result, error, method, params, sessionId } = JSON.parse(data);
     if (id) { const task = waiting.get(id); waiting.delete(id); if (error) task.reject(new Error(error.message)); else task.resolve(result); }
     if (method === 'Runtime.exceptionThrown') bad.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
-    if (method === 'Log.entryAdded' && params.entry.level === 'error' && !expected && !/ytimg|wikimedia/.test(params.entry.url ?? '')) bad.push(`${params.entry.text} ${params.entry.url ?? ''}`);
+    if (method === 'Log.entryAdded' && params.entry.level === 'error' && !refusals.has(sessionId) && !/ytimg|wikimedia/.test(params.entry.url ?? '')) bad.push(`${params.entry.text} ${params.entry.url ?? ''}`);
   };
-  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { waiting.set(++serial, { resolve, reject }); socket.send(JSON.stringify({ id: serial, method, params, sessionId })); });
-  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  return chrome;
+}
+
+const READY = '!!document.querySelector("#openSaved")?.dataset.look';
+async function openPage() {
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank', newWindow: true }); // a tab behind another one is never drawn
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const cdp = (method, params) => send(method, params, sessionId);
   for (const domain of ['Page', 'Runtime', 'Log', 'DOM']) await cdp(`${domain}.enable`);
@@ -70,54 +93,120 @@ try {
     if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description ?? exceptionDetails.text}\n  in ${expression}`);
     return result.value;
   };
-  const wait = async (expression, ms = 15000) => {
+  const wait = async (expression, ms = 20000) => {
     for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) if (await ev(expression).catch(() => false)) return;
-    throw new Error(`Waited in vain for ${expression}`);
+    throw new Error(`Waited in vain for ${expression}\n  the focus is on ${await ev('document.activeElement?.outerHTML.slice(0, 160)')}, the control says ${await ev('document.querySelector("#openSaved")?.title')}`);
   };
-  const go = async (url, ready = '!!document.querySelector("#saved small")?.textContent') => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url }); await wait(ready); };
+  const go = async (url, ready = READY) => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url }); await wait(ready); };
   const width = (w, h = 844) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });
   const press = async (key, code = key) => {
     const text = { Enter: '\r', Space: ' ' }[code];
-    const vk = { Enter: 13, Space: 32, Tab: 9 }[code];
+    const vk = { Enter: 13, Space: 32, Tab: 9, Escape: 27 }[code];
     for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk, ...(type === 'keyDown' && text ? { text } : {}) });
   };
-  const enter = async (selector) => { await ev(`document.querySelector(${JSON.stringify(selector)}).focus()`); await press('Enter'); };
+  const enter = async (selector) => { await ev(`document.querySelector(${q(selector)}).focus()`); await press('Enter'); };
+  const click = async (selector) => {
+    const [x, y] = await ev(`(() => { const box = document.querySelector(${q(selector)}).getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2]; })()`);
+    for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  /** What the page shows next is drawn: the game has heard of the last scrolling. */
+  const frame = () => ev('new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))');
   const shot = async (name, selector) => {
     if (!SHOTS) return;
-    if (selector) await ev(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'start', behavior: 'instant' })`);
+    if (selector) await ev(`document.querySelector(${q(selector)}).scrollIntoView({ block: 'start', behavior: 'instant' })`);
     await sleep(250);
     const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
     await writeFile(path.join(SHOTS, `${name}.png`), Buffer.from(data, 'base64'));
   };
-  const text = (selector) => ev(`document.querySelector(${JSON.stringify(selector)})?.textContent`);
-  const fits = async (name) => assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll(".co-panel *, .co-now *, .co-bulk *")].every((node) => node.getBoundingClientRect().right <= innerWidth + 1)'), true, `${name}: something sticks out`);
+  const text = (selector) => ev(`document.querySelector(${q(selector)})?.textContent`);
+  const fits = async (name) => assert.deepEqual(await ev(`[
+    ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
+    ...[...document.querySelectorAll('.co-panel *, .co-now *, .co-bulk *, .co-top > *')].filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > innerWidth + 1).map((node) => node.outerHTML.slice(0, 120))]`), [], `${name}: something sticks out`);
   const axe = async (name) => {
     if (!AXE) return;
     await ev(await readFile(AXE, 'utf8') + ';0');
-    const found = await ev(`axe.run('.co-panel').then(async (a) => [...a.violations, ...(document.querySelector('.co-now') ? (await axe.run('.co-now')).violations : [])].map((one) => one.impact + ' ' + one.id + ' ' + one.nodes[0].html.slice(0, 160)))`);
+    const found = await ev(`(async () => {
+      const include = ['.co-panel[open]', '.co-now', '.co-status', '.co-bulk'].filter((one) => document.querySelector(one)?.checkVisibility());
+      return (await axe.run({ include: include.map((one) => [one]) })).violations.map((one) => one.impact + ' ' + one.id + ' ' + one.nodes[0].html.slice(0, 160));
+    })()`);
     assert.deepEqual(found, [], `${name}: axe`);
   };
-  const sizes = async (name, selector) => { for (const [w, h] of [[320, 700], [390, 844], [768, 1024], [1440, 900]]) { await width(w, h); await sleep(100); await fits(`${name} at ${w}`); if (w !== 768) await shot(`${name}-${w}`, selector); } };
-  const step = (name) => console.log('ok  ', name);
+  const sizes = async (name, selector) => { for (const [w, h] of [[320, 700], [390, 844], [768, 1024], [1440, 900]]) { await width(w, h); await sleep(150); await fits(`${name} at ${w}`); if (w !== 768) await shot(`${name}-${w}`, selector); } };
+  const focused = (pattern, name) => wait(`${pattern}.test(document.activeElement.textContent.trim())`, 4000).catch(async () => assert.fail(`${name}: the focus is on ${await ev('document.activeElement.outerHTML.slice(0, 160)')}`));
+  const sheet = async () => { if (!await ev('document.querySelector("#saved").open')) await enter('#openSaved'); await wait('document.querySelector("#saved").open'); };
+  const refused = (yes) => { if (yes) refusals.add(sessionId); else refusals.delete(sessionId); };
+  return { refused, cdp, ev, wait, go, width, press, enter, click, frame, shot, text, fits, axe, sizes, focused, sheet };
+}
+
+const HOLD = '#saved .co-notice:has(.co-main)', SAY = '#saved .co-body > .co-say', SEARCH = '#saved input[type=search]';
+const button = (label) => `[...document.querySelectorAll('#saved .co-btn')].find((one) => one.textContent.startsWith(${q(label)}) && one.checkVisibility())`;
+
+/** Does the control share the header's row with the game's own buttons, on every side and at every width? */
+async function checkHeader(page, home, state, words) {
+  for (const place of ['/', '/kpop/', '/pop/', '/anime/', '/bollywood/']) {
+    await page.width(390);
+    await page.go(home + place);
+    for (const tabs of place === '/' ? [0] : [2, 3]) {
+      // The Bias Cup brings a third mode, and a large Collection a longer number.
+      if (tabs === 3) await page.ev(`(() => { const box = document.querySelector('.top .toggle'); if (box.children.length < 3) { const tab = box.children[0].cloneNode(); tab.removeAttribute('id'); tab.setAttribute('aria-selected', 'false'); tab.textContent = 'Bias Cup'; box.children[0].after(tab); } document.querySelector('#binderCount').textContent = '1284'; })()`);
+      for (const [w, h] of [[320, 700], [360, 740], [390, 844], [600, 900], [768, 1024], [821, 1000], [1050, 800], [1440, 900], [844, 390]]) {
+        await page.width(w, h);
+        await page.frame(); await page.frame(); // the game sets its zoom, then the control measures
+        const found = await page.ev(`(() => {
+          const control = document.querySelector('#openSaved'), header = control.parentNode, mine = control.getBoundingClientRect(), wrong = [];
+          for (const one of header.children) {
+            const box = one.getBoundingClientRect();
+            if (!box.width) continue;
+            if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className);
+            if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
+          }
+          if (Math.min(mine.width, mine.height) < 38) wrong.push('too small to touch: ' + mine.width + ' x ' + mine.height);
+          if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page scrolls sideways');
+          const high = header.offsetHeight;
+          control.style.display = 'none';
+          if (header.offsetHeight < high) wrong.push('the header grew from ' + header.offsetHeight + ' to ' + high);
+          control.style.display = '';
+          return { wrong, words: control.querySelector('.co-words').textContent, name: control.getAttribute('aria-label') };
+        })()`);
+        const where = `${state}, ${place} at ${w} with ${tabs} modes`;
+        assert.deepEqual(found.wrong, [], where);
+        assert.match(found.name, words, where);
+        if (state !== 'idle') assert.ok(found.words, `${where}: the control says nothing`);
+        if (state !== 'idle' && w === 1440) assert.match(found.words, words, where);
+      }
+    }
+  }
+}
+
+// ---------- every control ----------
+async function controls(companion) {
+  const page = await openPage(), { ev, wait, go, width, press, enter, click, frame, shot, text, axe, sizes, focused, sheet, cdp } = page, HOME = companion.home;
+  const look = (name) => `document.querySelector("#openSaved").dataset.look === ${q(name)}`;
+  const idle = async (name) => { for (const w of [390, 1440]) { await width(w, w === 390 ? 844 : 900); await shot(`${name}-${w}`); } };
 
   // The progress section appears only when the public site can give a progress file.
   const importShown = async (order) => {
-    said = '';
-    companion.stdin.write(`${order}\n`);
-    for (let tries = 0; !/exports (True|False)/.test(said); tries++) { assert.ok(tries < 200, `no answer to ${order}`); await sleep(50); }
+    companion.said = '';
+    companion.order(order);
+    for (let tries = 0; !/exports (True|False)/.test(companion.said); tries++) { assert.ok(tries < 200, `no answer to ${order}`); await sleep(50); }
     await go(`${HOME}/kpop/#top100`);
-    await ev('document.querySelector("#saved").open = true');
-    await wait('/saved/.test(document.querySelector("#saved small").textContent)');
+    await sheet();
+    await wait(`${button('Saved ')} !== undefined`);
     return ev('document.querySelector("label[for=coProgress]").checkVisibility() || /progress/i.test(document.querySelector("#saved").innerText)');
   };
 
-  // ---------- the home page ----------
+  // ---------- the control, before anything is saved ----------
   await width(390);
-  await go(link);
+  await go(companion.link);
   assert.equal(await ev('location.href'), `${HOME}/`);
-  await ev('document.querySelector("#saved").open = true');
-  await sizes('home', '#saved'); await axe('home');
-  step('home page: the panel is there and fits at 320, 390, 768 and 1440 px');
+  await checkHeader(page, HOME, 'idle', /^Saved songs$/);
+  await go(`${HOME}/`); await idle('control-home-idle');
+  await sheet(); await sizes('sheet-empty'); await axe('home');
+  await press('Escape');
+  assert.equal(await ev('document.querySelector("#saved").open'), false);
+  assert.equal(await ev('document.activeElement.id'), 'openSaved', 'closing gives the focus back to the control');
+  await go(`${HOME}/kpop/`); await idle('control-idle'); await axe('control');
+  step('the control fits beside the game\'s buttons on all five pages, 320 to 1440 px, and opens the sheet');
 
   // ---------- one song, by keyboard ----------
   await width(390);
@@ -128,75 +217,143 @@ try {
   await wait('!!document.querySelector(".co-now .co-main")');
   assert.equal(await ev('(() => { const a = document.querySelector("#tPlayer").getBoundingClientRect(), b = document.querySelector(".co-now").getBoundingClientRect(); return b.top >= a.bottom; })()'), true, 'the controls are under the player');
   await enter('.co-now .co-main');
+  await focused('/^(Save song|In the queue)$/', 'after Save song');
   await wait('document.querySelector(".co-now .co-row")?.dataset.status === "running"');
   await enter('.co-now .co-actions .co-btn');
   await wait('document.querySelector(".co-now .co-row").dataset.status === "paused"');
-  assert.match(await ev('document.activeElement.textContent'), /Resume/, 'the focus stays on the button that took the place of Pause');
+  await focused('/^Resume$/', 'after Pause');
+  assert.equal(await ev('document.querySelector("#openSaved").title'), 'Paused · 1 left');
   await sizes('player-paused', '.co-now');
   await press('Enter');
   await wait('document.querySelector(".co-now .co-row").dataset.status === "done"');
   assert.equal(await text('.co-now .co-save'), 'Saved');
   assert.match(await text('.co-now .co-text'), /^Saved · M4A · /);
   await enter('.co-now .co-actions .co-btn');
-  await wait('true'); await sleep(200);
-  assert.match(said, /shown .*\.m4a/);
+  await sleep(300);
+  assert.match(companion.said, /shown .*\.m4a/);
   await sizes('player-saved', '.co-now'); await axe('player');
-  step('one song: save, pause, resume, show in folder, with the keyboard only');
+  // The control and the header around it never lie over the video, wherever the page is scrolled to.
+  for (const [w, h] of [[390, 844], [1440, 900], [844, 390]]) {
+    await width(w, h); await sleep(200);
+    const top = await ev('document.querySelector("#tPlayer").getBoundingClientRect().top + scrollY');
+    for (let y = top - 260; y < top + 420; y += 40) {
+      await ev(`scrollTo({ top: ${y}, behavior: 'instant' })`); await frame();
+      const [covers, where] = await ev(`(() => {
+        const video = document.querySelector('#tPlayer iframe').getBoundingClientRect(), one = document.querySelector('#openSaved').getBoundingClientRect(), header = document.querySelector('.top');
+        return [one.left < video.right && video.left < one.right && one.top < video.bottom && video.top < one.bottom, JSON.stringify([scrollY, header.className, header.getBoundingClientRect(), one, video])];
+      })()`);
+      assert.equal(covers, false, `${w} x ${h}: the control covers the video at ${where}`);
+    }
+  }
+  step('one song: save, pause, resume, show in folder, with the keyboard only, and nothing lies over the video');
 
-  // ---------- a cup (a stand-in event: the game has no cups yet, see test_a_cup_of_the_game_names_its_songs) ----------
+  // ---------- a cup (a stand-in event, with the same detail as the game's) ----------
+  await width(390);
   await ev(`window.__ids = fetch('data/data.json').then((r) => r.json()).then((data) => data.songs.map((song) => song.id))`);
   await ev(`__ids.then((ids) => document.querySelector('#tStats').parentNode.dispatchEvent(new CustomEvent('bias:songs', { bubbles: true, detail: { ids: ids.slice(200, 216) } })))`);
   await wait('document.querySelector(".player-slot .co-bulk .co-main")?.textContent === "Save these 16 songs"');
   assert.equal(await text('.player-slot .co-about'), 'about 64 MB');
+  assert.equal(await ev('document.querySelector(".player-slot .co-bulk .co-link").checkVisibility()'), false);
   await sizes('cup', '.player-slot .co-bulk');
   await enter('.player-slot .co-bulk .co-main');
   await wait('/16 songs added/.test(document.querySelector(".player-slot .co-bulk .co-say").textContent)');
-  await wait('document.querySelector(".co-now .co-link").checkVisibility()'); // it comes with the next news from the companion
-  await enter('.co-now .co-link');
+  await focused('/^Save these 16 songs$/', 'after Save these 16 songs');
+  await wait('/^Saving 1 of 16$/.test(document.querySelector("#openSaved").title)');
+  await wait('/^Saving \\d+ of 16$/.test(document.querySelector(".co-now .co-link").textContent)');
+  await enter('.player-slot .co-bulk .co-link');
   await wait('document.querySelector("#saved").open && document.querySelectorAll("#saved .co-row[data-status=queued]").length > 5');
-  step('a cup: 16 songs in one click');
+  await press('Escape');
+  step('a cup: 16 songs in one click, and the way to the queue');
+
+  // ---------- from anywhere ----------
+  await width(1440, 900);
+  await ev('scrollTo({ top: document.body.scrollHeight, behavior: "instant" })'); await sleep(300);
+  const deep = await ev('scrollY');
+  assert.ok(deep > 1000 && await ev('(() => { const box = document.querySelector("#openSaved").getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; })()'), 'the control is on the screen at the end of the page');
+  await click('#openSaved');
+  await wait('document.querySelector("#saved").open');
+  assert.deepEqual(await ev('[scrollY, document.querySelector("#saved").contains(document.activeElement), document.activeElement.textContent]'), [deep, true, 'Close'], 'the sheet opens in place');
+  await press('Escape');
+  assert.equal(await ev('scrollY'), deep);
+  await width(390, 480);
+  await go(`${HOME}/`);
+  await ev('scrollTo({ top: document.body.scrollHeight, behavior: "instant" })'); await sleep(200);
+  assert.equal(await ev('scrollY > 100 && document.querySelector("#openSaved").getBoundingClientRect().top >= 0'), true, 'also on the home page');
+  assert.match(await ev('document.querySelector("#openSaved").title'), /^Saving \d+ of 16$/, 'the numbers are the same on every page');
+  await ev('scrollTo({ top: 0, behavior: "instant" })'); await idle('control-home-saving');
+  await go(`${HOME}/kpop/#top100`); await idle('control-saving'); await axe('control while saving');
+  step('the queue opens in place, from the end of a long page and from the home page');
 
   // ---------- order, hold ----------
+  await sheet();
   const queued = (n) => `[...document.querySelectorAll("#saved .co-row[data-status=queued]")].at(${n})`;
   await ev(`window.__moved = ${queued(-1)}; window.__name = __moved.querySelector('b').textContent; __moved.querySelector('.co-icon').focus()`);
   await press('Enter');
   await wait('__moved === document.querySelector("#saved .co-row[data-status=queued]")');
   assert.equal(await ev('__moved.contains(document.activeElement)'), true, 'the focus moves with the song');
-  companion.stdin.write('limit\n');
-  await wait('!document.querySelector(".co-notice").hidden');
+  await ev(`${button('Pause all')}.focus()`); await press('Enter');
+  await wait(`document.querySelector(${q(HOLD)})?.checkVisibility()`);
+  await focused('/^Continue$/', 'after Pause all');
+  await press('Enter');
+  await wait(`!document.querySelector(${q(HOLD)}).checkVisibility()`);
+  await focused('/^Pause all$/', 'after Continue');
+  companion.order('limit');
+  await wait(`document.querySelector(${q(HOLD)}).checkVisibility()`);
   await wait('!document.querySelector("#saved .co-row[data-status=running]")');
-  assert.match(await text('.co-notice p'), /in about an hour\. On hold since \d+[:.]\d\d/);
-  await sizes('hold', '#saved'); await axe('hold');
-  await enter('.co-notice .co-btn');
-  await wait('document.querySelector(".co-notice").hidden && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
-  await sizes('queue', '#saved');
-  companion.stdin.write('lock\n');
-  await wait('/Another program holds/.test(document.querySelector(".co-notice p").textContent) && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
+  assert.match(await text(`${HOLD} p`), /in about an hour\. On hold since \d+[:.]\d\d/);
+  await sizes('sheet-hold'); await axe('hold');
+  await press('Escape');
+  assert.match(await ev('document.querySelector("#openSaved").title'), /^On hold · \d+ left$/);
+  await checkHeader(page, HOME, 'on hold', /^On hold · \d+ left/);
+  await go(`${HOME}/`); await idle('control-home-hold');
+  await go(`${HOME}/kpop/#top100`); await idle('control-hold'); await axe('control on hold');
+  await sheet();
+  await wait(`document.querySelector(${q(HOLD)}).checkVisibility()`);
+  await enter(`${HOLD} .co-btn`);
+  await wait(`!document.querySelector(${q(HOLD)}).checkVisibility() && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2`);
+  await sizes('sheet-queue');
+  companion.order('lock');
+  await wait(`/Another program holds/.test(document.querySelector(${q(`${HOLD} p`)}).textContent) && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2`);
   await wait('[...document.querySelectorAll("#saved .co-row[data-status=running] .co-text")].every((node) => node.textContent === "Waiting for the list of songs")');
-  expected = true;
-  await enter('.co-notice .co-btn');
-  await wait('/Another program holds.*then try again/.test(document.querySelector(".co-body > .co-say").textContent)');
-  await sizes('locked', '#saved'); await axe('locked');
-  companion.stdin.write('unlock\n');
+  page.refused(true);
+  await enter(`${HOLD} .co-btn`);
+  await wait(`/Another program holds.*then try again/.test(document.querySelector(${q(SAY)}).textContent)`);
+  await sizes('locked'); await axe('locked');
+  companion.order('unlock');
   await wait('!document.querySelector("#saved .co-row[data-status=running]")');
-  assert.equal(await ev('document.querySelector(".co-notice").hidden'), false, 'the queue waits for the user');
-  expected = false;
-  await enter('.co-notice .co-btn');
-  await wait('document.querySelector(".co-notice").hidden');
-  await wait('/^17 saved$/.test(document.querySelector("#saved small").textContent)', 40000);
-  step('order changes, YouTube\'s limit or a locked list holds the queue, Continue goes on');
+  assert.equal(await ev(`document.querySelector(${q(HOLD)}).checkVisibility()`), true, 'the queue waits for the user');
+  page.refused(false);
+  await enter(`${HOLD} .co-btn`);
+  await wait(`!document.querySelector(${q(HOLD)}).checkVisibility()`);
+  await press('Escape');
+  await go(`${HOME}/kpop/#top100`);
+  await wait(look('saved'), 60000);
+  assert.equal(await ev('document.querySelector("#openSaved").title'), '16 saved', 'the result stays until the user looked at it');
+  assert.equal(await text('.co-spoken'), 'Saved songs: 16 saved');
+  await idle('control-saved');
+  await sheet();
+  await wait(`${button('Saved 17')} !== undefined`);
+  await wait(look('idle'));
+  await go(`${HOME}/pop/`);
+  assert.equal(await ev(look('idle')), true, 'and it was seen on every page');
+  step('order changes, YouTube\'s limit or a locked list holds the queue, Continue goes on, the focus stays');
 
   // ---------- history ----------
+  await go(`${HOME}/kpop/#top100`);
+  await sheet();
   await wait('document.querySelectorAll("#saved .co-row[data-status=done]").length === 10');
-  await ev('[...document.querySelectorAll("#saved .co-btn")].filter((one) => one.textContent === "Show more" && one.checkVisibility())[0].click()');
+  await ev(`${button('Show more')}.focus()`); await press('Enter');
   await wait('document.querySelectorAll("#saved .co-row[data-status=done]").length === 17');
-  await ev(`(() => { const box = document.querySelector('#saved input[type=search]'); box.value = __name.toUpperCase(); box.dispatchEvent(new Event('input')); })()`);
-  await wait('document.querySelectorAll("#saved .co-row").length < 17 && [...document.querySelectorAll("#saved .co-row b")].some((b) => b.textContent === __name)');
-  await sizes('history', '#saved');
+  await focused('/^Show in folder$/', 'after Show more');
+  assert.equal(await ev('[...document.querySelectorAll("#saved .co-row")].indexOf(document.activeElement.closest(".co-row"))'), 10, 'the first new song has the focus');
+  const NAME = await ev(`__ids = fetch('data/data.json').then((r) => r.json()).then((data) => data.songs), __ids.then((all) => all[205].t)`);
+  await ev(`(() => { const box = document.querySelector(${q(SEARCH)}); box.value = ${q(NAME.toUpperCase())}; box.dispatchEvent(new Event('input')); })()`);
+  await wait(`document.querySelectorAll("#saved .co-row").length < 17 && [...document.querySelectorAll("#saved .co-row b")].some((b) => b.textContent === ${q(NAME)})`);
+  await sizes('history');
   step('the history is searched');
 
   // ---------- progress from the public site, then the Collection ----------
-  const ids = await ev('__ids');
+  const ids = await ev('__ids.then((all) => all.map((song) => song.id))');
   assert.equal(await importShown('no export'), false, 'no progress section while no visitor can get the file');
   await sizes('no-export', '#saved .co-body > section:last-of-type'); await axe('no export');
   assert.equal(await importShown('export'), true, 'the progress section is there when the public site exports');
@@ -214,18 +371,20 @@ try {
     await cdp('DOM.setFileInputFiles', { nodeId, files: [name] });
   };
   // A refusal gives the game's own reason.
-  const says = (pattern) => wait(`${pattern}.test(document.querySelector(".co-body > .co-say")?.textContent)`);
+  const says = (pattern) => wait(`${pattern}.test(document.querySelector(${q(SAY)})?.textContent)`);
   await pick(path.join(temp, 'other.json'));
   await says(/This is not a Bias Roulette backup/);
   await pick(path.join(temp, 'newer.json'));
   await says(/comes from a newer version of the game\. Update this one first/);
-  await sizes('refused', '#saved');
+  await sizes('refused');
   await ev('Storage.prototype.setItem = () => { throw new Error("full"); }');
   await pick(file);
   await says(/not enough space in this browser/);
   await go(`${HOME}/kpop/#top100`);
+  await sheet();
   await pick(file);
-  await wait('/Your progress was added, with \\d+ songs new here/.test(document.querySelector(".co-body > .co-say")?.textContent)');
+  await says(/Your progress was added, with \d+ songs new here/);
+  assert.equal(await ev('document.querySelector("#saved").open'), true, 'the sheet is open again to say so');
   await wait('document.querySelector("#saved .co-bulk .co-main")?.textContent === "Save all 201 songs"');
   await sizes('collection', '#saved .co-body > section:nth-last-of-type(3)');
   await pick(file);
@@ -233,34 +392,28 @@ try {
   assert.equal(await text('#saved .co-bulk .co-main'), 'Save all 201 songs', 'the same file twice changes nothing');
   await go(`${HOME}/kpop/#roulette`);
   await ev('document.querySelector("#openBinder").click()');
-  await wait('document.querySelector("#binder .co-bulk .co-main")?.textContent === "Save your 200 songs"');
-  await sizes('binder');
+  await wait('document.querySelector("#binderBody .co-bulk .co-main")?.textContent === "Save your 200 songs"');
+  await sizes('binder'); await axe('the Collection');
+  // A card's player gets its own bar, and it leaves with the player.
+  await ev('document.querySelector("#binder [data-bt=s]").click(); document.querySelector("#binderOwned").click()');
+  await wait('!!document.querySelector("#binderGrid .card-open")');
+  await ev('document.querySelector("#binderGrid .card-open").click()');
+  await wait('document.querySelector("#binder .co-now")?.checkVisibility()');
+  assert.equal(await ev('document.querySelector("#binder .co-bulk").checkVisibility()'), false, 'one open card has the dialog for itself');
+  await sizes('binder-card', '#binder .co-now'); await axe('a card in the Collection');
+  await ev('document.querySelector("#binderBack").click()');
+  assert.deepEqual(await ev('[".co-now", ".co-bulk"].map((one) => document.querySelector("#binder " + one).checkVisibility())'), [false, true], 'back to all cards');
   step('progress comes in from a file, and the Collection offers its songs');
 
-  // ---------- 200 songs, and how long each update takes ----------
-  await width(1440, 900);
-  companion.stdin.write('fast\n');
-  await enter('#binder .co-bulk .co-main');
-  await wait('/added to the queue/.test(document.querySelector("#binder .co-say").textContent)');
-  await ev('document.querySelector("#binder").close(); document.querySelector("#saved").open = true; __updates.length = 0');
-  const started = Date.now();
-  await sleep(1500);
-  await shot('queue-long-1440', '#saved'); await axe('long queue');
-  await wait('!/queue/.test(document.querySelector("#saved small").textContent)', 240000);
-  const updates = (await ev('__updates')).sort((a, b) => a - b);
-  console.log(`     ${updates.length} updates in ${Math.round((Date.now() - started) / 1000)} s: median ${updates[updates.length >> 1].toFixed(1)} ms, slowest ${updates.at(-1).toFixed(1)} ms`);
-  assert.ok(updates.at(-1) < 100, 'an update takes less than 100 ms');
-  const { saved, unsaved } = await ev(`fetch('/_companion/state').then((r) => r.json())`);
-  assert.ok(saved >= 200 && !unsaved, `${saved} saved, ${unsaved} not saved`);
-  step('200 songs are saved, each update takes under 100 ms');
-
   // ---------- another page on this computer ----------
-  const before = await text('#saved small');
+  const queue = () => ev(`fetch('/_companion/state').then((r) => r.json()).then(({ open, saved, unsaved }) => ({ open, saved, unsaved }))`);
+  const before = await queue();
   assert.deepEqual(await ev('__csp'), []);
   assert.deepEqual(bad, []);
-  expected = true;
-  other = createServer((request, response) => { response.setHeader('Content-Type', 'text/html'); response.setHeader('Set-Cookie', 'prefs={"theme":"dark"}; Path=/'); response.end('<!doctype html><title>Another page</title>'); }).listen(OTHER, 'localhost');
-  await go(`http://localhost:${OTHER}/`, 'document.title === "Another page"');
+  page.refused(true);
+  const other = createServer((request, response) => { response.setHeader('Content-Type', 'text/html'); response.setHeader('Set-Cookie', 'prefs={"theme":"dark"}; Path=/'); response.end('<!doctype html><title>Another page</title>'); }).listen(0, 'localhost');
+  await once(other, 'listening');
+  await go(`http://localhost:${other.address().port}/`, 'document.title === "Another page"');
   const tries = await ev(`(async () => {
     const jobs = '${HOME}/_companion/jobs', body = JSON.stringify({ ids: ${JSON.stringify(ids.slice(300, 302))} }), out = [];
     const attempt = async (options, url = jobs) => { try { const r = await fetch(url, options); out.push(r.type + ' ' + r.status); } catch { out.push('refused'); } };
@@ -272,19 +425,76 @@ try {
     try { out.push(frame.contentDocument ? 'readable' : 'closed'); } catch { out.push('closed'); }
     return out;
   })()`);
-  console.log('     from another port:', tries.join(', '));
+  other.close();
   assert.deepEqual(tries, ['refused', 'refused', 'refused', 'closed']);
-  expected = false;
+  page.refused(false);
   await go(`${HOME}/`);
-  assert.equal(await text('#saved small'), before, 'nothing was queued');
+  assert.deepEqual(await queue(), before, 'nothing was queued');
   step('a page on another port can neither queue nor read anything, and its cookies do not lock the user out');
+}
+
+// ---------- a long queue ----------
+async function longQueue(companion) {
+  const page = await openPage(), { ev, wait, go, width, press, shot, axe, focused, sheet } = page;
+  await width(1440, 900);
+  await go(companion.link);
+  await go(`${companion.home}/kpop/#top100`);
+  const add = (from, to) => ev(`fetch('data/data.json').then((r) => r.json()).then((data) => fetch('/_companion/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1' }, body: JSON.stringify({ ids: data.songs.slice(${from}, ${to}).map((song) => song.id) }) })).then((r) => r.status)`);
+  assert.equal(await add(300, 340), 200);
+  await sheet();
+  await wait('document.querySelectorAll("#saved .co-row[data-status=queued], #saved .co-row[data-status=running]").length === 30');
+  await ev(`${button('Show more')}.focus()`); await press('Enter');
+  await focused('/^(Pause|Cancel)$/', 'after Show more');
+  await ev(`${button('Cancel all')}.focus()`); await press('Enter');
+  await focused('/^Really cancel \\d+ songs\\?$/', 'after the first Cancel all');
+  await press('Enter');
+  await wait(`!${button('Queue')} && !${button('Really')}`);
+  await focused('/^Not saved \\d+$/', 'after Cancel all');
+  await press('Escape');
+  step('a long queue: Show more and Cancel all keep the keyboard\'s place');
+
+  assert.equal(await add(0, 200), 200);
+  await checkHeader(page, companion.home, 'saving', /^Saving \d+ of 200/);
+  step('the control fits with long numbers too');
+  await width(1440, 900);
+  await go(`${companion.home}/kpop/#top100`);
+  companion.order('fast');
+  await sheet();
+  await ev('__updates.length = 0');
+  const started = Date.now();
+  await sleep(1500);
+  await shot('sheet-long-1440'); await axe('long queue');
+  await wait('fetch("/_companion/state").then((r) => r.json()).then((state) => !state.open)', 300000);
+  const updates = (await ev('__updates')).sort((a, b) => a - b);
+  console.log(`     ${updates.length} updates in ${Math.round((Date.now() - started) / 1000)} s: median ${updates[updates.length >> 1].toFixed(1)} ms, slowest ${updates.at(-1).toFixed(1)} ms`);
+  assert.ok(updates.at(-1) < 100, `an update takes less than 100 ms, not ${updates.at(-1)}`);
+  const { saved, failed } = await ev(`fetch('/_companion/state').then((r) => r.json())`);
+  assert.deepEqual([saved, failed], [200, 0]);
+  step('200 songs are saved, each update takes under 100 ms');
+
+  // ---------- the companion stops ----------
+  page.refused(true);
+  await press('Escape');
+  companion.child.stdin.end();
+  await wait('document.querySelector("#openSaved").title === "Not running"');
+  await sheet();
+  await wait('[...document.querySelectorAll("#saved .co-notice p")].some((one) => one.checkVisibility() && /does not answer/.test(one.textContent))');
+  await shot('stopped-1440');
+  step('a page whose companion stopped says so, and how to go on');
+}
+
+let chrome;
+try {
+  const [first, second] = await Promise.all([startCompanion('songs'), startCompanion('many')]);
+  chrome = await startChrome();
+  await Promise.all([controls(first), longQueue(second)]);
+  assert.deepEqual(bad, []);
   console.log('Companion browser check passed.');
 } finally {
-  other?.close();
   chrome?.kill();
-  companion?.stdin.end();
+  for (const child of running) child.stdin.end();
   await sleep(1500);
-  companion?.kill();
+  for (const child of running) child.kill();
   await rm(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }).catch(() => {});
 }
 process.exit(process.exitCode ?? 0);

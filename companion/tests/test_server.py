@@ -85,7 +85,7 @@ def test_only_published_files_are_served(server, path):
     "/pop/..%5C..%5Cf.js", "/pop/data/../../../f.js", "/C:/f.js", "/pop/C%3Af.js", "/pop/data/data.json:x", "/secret.json",
 ])
 def test_a_path_outside_the_list_never_reaches_the_file_system(server, monkeypatch, path):
-    # Only to look whether \\\\host\\share exists would make Windows contact that host, with the user's name.
+    # Only to look whether \\host\share exists would make Windows contact that host, with the name of the user.
     asked = []
 
     def look(self, *args, **more):
