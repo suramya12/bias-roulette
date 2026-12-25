@@ -207,6 +207,43 @@ def test_three_failures_in_a_row_stop_the_queue(make_queue, until):
     assert names(queue)[-1] == "offline2"
 
 
+def test_failures_that_are_not_in_a_row_do_not_stop_the_queue(make_queue, until):
+    queue = make_queue(1)
+    jobs = [queue.add(song(name)) for name in ("offline0", "private0", "offline1", "private1", "offline2", "quick")]
+    until(lambda: status(queue, jobs[-1]) == "done", 30)
+    assert not queue.hold and [status(queue, job) for job in jobs[:-1]] == ["failed"] * 5
+
+
+def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until, monkeypatch):
+    monkeypatch.setattr(jobs_module, "PACE", 1)
+    monkeypatch.setattr(jobs_module, "BURST", 1)
+    queue = make_queue(2)
+    first, second = queue.add(song("slow")), queue.add(song("quick"))
+    until(lambda: queue.get(second["id"]).get("stage") == "pacing" and queue.get(first["id"])["downloaded"])
+    with queue.changed:
+        queue._hold({"code": "limit", "message": "YouTube is limiting this connection."})
+    until(lambda: status(queue, second) == "queued")
+    until(lambda: status(queue, first) == "done")  # what is being downloaded already ends as usual
+    time.sleep(1.2)  # the turn it waited for has passed
+    assert not [name for _, _, name in diary(queue) if name == "quick"], "YouTube is left alone"
+    queue.go_on()
+    until(lambda: status(queue, second) == "done")
+
+
+def test_a_hold_reaches_a_song_that_waits_for_its_next_try(make_queue, until, monkeypatch):
+    monkeypatch.setattr(jobs_module, "RETRY_WAITS", (1, 1))
+    queue = make_queue(2)
+    job = queue.add(song("flaky"))
+    until(lambda: queue.get(job["id"]).get("stage") == "waiting")
+    with queue.changed:
+        queue._hold({"code": "space", "message": "The drive is full."})
+    until(lambda: status(queue, job) == "queued")
+    time.sleep(1.2)
+    assert len(diary(queue)) == 1 and status(queue, job) == "queued"
+    queue.go_on()
+    until(lambda: status(queue, job) == "done")
+
+
 def test_private_videos_do_not_stop_the_queue(make_queue, until):
     queue = make_queue(1)
     jobs = [queue.add(song(f"private{n}")) for n in range(4)] + [queue.add(song("quick"))]
@@ -398,6 +435,42 @@ def test_estimates_learn_from_what_was_saved(make_queue, until):
     jobs = [queue.add(song(f"quick{n}")) for n in range(3)]
     until(lambda: all(status(queue, job) == "done" for job in jobs))
     assert queue.overview()["sizes"]["audio:m4a"] == len(b"sound")
+
+
+def test_a_failed_song_leaves_one_folder_however_often_it_is_tried(make_queue, until):
+    queue = make_queue(1)
+    folders = lambda: sorted(folder.name for folder in (queue.private / "partial").iterdir())  # noqa: E731
+    for _ in range(3):
+        job = queue.add(song("offline"))
+        until(lambda: status(queue, job) == "failed")
+    assert folders() == [str(job["id"])]
+    done = queue.add(song("quick"))
+    until(lambda: status(queue, done) == "done")
+    queue.close()
+    partial = queue.private / "partial"
+    for name in (str(done["id"]), "999", "notes"):  # left behind by an older version, by a crash, and by somebody else
+        (partial / name).mkdir()
+    queue = make_queue(1)
+    assert folders() == [str(job["id"]), "notes"]
+
+
+def test_a_batch_is_what_was_queued_since_the_queue_was_empty(make_queue, until):
+    queue = make_queue(1)
+    batch = lambda: {key: value for key, value in queue.overview()["batch"].items() if key != "since"}  # noqa: E731
+    assert queue.overview()["batch"] == {"since": None, "saved": 0, "failed": 0}
+    queue.add_many([song(name) for name in ("quick0", "private", "slow")])
+    until(lambda: batch() == {"saved": 1, "failed": 1})
+    since = queue.overview()["batch"]["since"]
+    late = queue.add(song("quick1"))  # joins the batch that is on its way
+    until(lambda: status(queue, late) == "done")
+    assert queue.overview()["batch"] == {"since": since, "saved": 3, "failed": 1}
+    queue.add(song("quick1"))  # saved already: nothing begins
+    assert queue.overview()["batch"]["since"] == since
+    queue.close()
+    queue = make_queue(1)
+    assert queue.overview()["batch"] == {"since": since, "saved": 3, "failed": 1}
+    queue.add(song("slow2"))
+    assert batch() == {"saved": 0, "failed": 0} and queue.overview()["batch"]["since"] > since
 
 
 def test_adding_many_counts_new_and_known_songs(make_queue, until):
