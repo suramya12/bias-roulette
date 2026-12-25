@@ -1,11 +1,11 @@
 // The video player. One rule set for every mode, so no mode can break YouTube's rules by accident:
 //   - play() asks for playback. It starts only when the tab is on screen, more than half of the player is
-//     visible below the header, and nothing is open over it. Until then the video waits, ready.
+//     visible, and nothing is open over it. Until then the video waits, ready.
 //   - A dialog or menu that opens over the player pauses it; closing it goes on where it was.
 //   - pause() keeps the video (for leaving a mode). Only stop() and the next video remove it.
 //   - One player at a time: a video that starts pauses the others.
-//   - Nothing is ever drawn over the player. Its messages and buttons go under it, and the page header
-//     stops being sticky while a video passes its place. (The Collection scrolls below its own header.)
+//   - Nothing is ever drawn over the player. Its messages and buttons go under it, and the dial, the hub and the
+//     header stand beside the box a mode scrolls in, never over it (stage.js).
 // Each attempt owns its iframe and callbacks, so late YouTube events cannot affect its replacement.
 import { loadApi } from '../../src/youtube-api.js';
 import { isVideoId } from '../../src/validation.js';
@@ -14,48 +14,19 @@ import { announceVideo } from '../../src/events.js';
 const VISIBLE = 0.6; // YouTube asks for more than half
 const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
 const players = new Set();
-const recheck = () => { freeHeader(); for (const player of players) player.check(); };
-
-/**
- * The page header stays on top while the page scrolls, except where it would lie over a video:
- * there it scrolls with the page, and it is back as soon as the video is past it. No layout moves.
- */
-function freeHeader() {
-  const header = document.querySelector('.top');
-  if (!header) return;
-  const { height } = header.getBoundingClientRect();
-  header.classList.toggle('yield', [...players].some((player) => player.reaches(height)));
-}
+const recheck = () => { for (const player of players) player.check(); };
 
 let watching = false;
-/** Dialogs and menus say that they opened or closed through their `open` attribute, whoever made them. */
+/** Dialogs say that they opened or closed through their `open` attribute, whoever made them. */
 function watchPage() {
   if (watching) return;
   watching = true;
   document.addEventListener('visibilitychange', recheck);
-  document.addEventListener('scroll', recheck, { capture: true, passive: true });
-  document.addEventListener('focusin', followFocus);
   new MutationObserver(recheck).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 }
 
-function overlaps(a, b) {
-  return a.width > 0 && b.width > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-}
-function covered(host) {
-  for (const dialog of document.querySelectorAll('dialog[open]')) if (!dialog.contains(host)) return true;
-  const box = host.getBoundingClientRect();
-  return [...document.querySelectorAll('details[open] > .genre-menu, details[open] > .auto-menu')]
-    .some((menu) => overlaps(menu.getBoundingClientRect(), box));
-}
-
-/**
- * The keyboard reaches the header. The browser scrolls a little for that, which can bring a video to the
- * header's place, and then the header leaves with the focus. Go to its own place at the top of the page.
- */
-function followFocus({ target }) {
-  if (!target.closest?.('.top')) return;
-  requestAnimationFrame(() => { if (target.closest('.top').matches('.yield')) scrollTo({ top: 0, behavior: 'instant' }); });
-}
+/** An open dialog covers every player but its own. */
+const covered = (host) => [...document.querySelectorAll('dialog[open]')].some((dialog) => !dialog.contains(host));
 
 /**
  * Run fn now, or when the tab is on screen again. The newest call replaces one that still waits.
@@ -105,23 +76,15 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     if (asked && covered(host)) { hush(); held = true; return; }
     if ((wanted || held) && visible() && !covered(host)) start();
   }
-  /** Is there a video in the top `height` pixels of the window? A player in a dialog is never under the page header. */
-  function reaches(height) {
-    if (!player || host.closest('dialog')) return false;
-    const box = host.getBoundingClientRect();
-    return box.height > 0 && box.top < height && box.bottom > 0;
-  }
-  const self = { check, reaches, pause() { held = false; hush(); } };
+  const self = { check, pause() { held = false; hush(); } };
   players.add(self);
   watchPage();
 
   function observe() {
     observer?.disconnect();
     share = 0;
-    // The place of the header does not count as visible, although it makes room. A dialog clips its own content.
-    const header = host.closest('dialog') ? 0 : document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
-    observer = new IntersectionObserver((entries) => { share = entries.at(-1).intersectionRatio; freeHeader(); check(); },
-      { rootMargin: `-${Math.ceil(header)}px 0px 0px 0px`, threshold: [0, 0.25, 0.5, VISIBLE, 0.75, 1] });
+    // The box the player scrolls in cuts it off, so its edges count like those of the window.
+    observer = new IntersectionObserver((entries) => { share = entries.at(-1).intersectionRatio; check(); }, { threshold: [0, 0.25, 0.5, VISIBLE, 0.75, 1] });
     observer.observe(host);
   }
 
@@ -132,7 +95,6 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
     clearTap();
     try { player?.destroy?.(); } catch {}
     player = null;
-    freeHeader();
   }
   async function load(id, token, autoplay) {
     stop(); clearAutoPaused();
@@ -154,7 +116,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
       if (playable) {
         const link = document.createElement('a');
         link.href = `https://www.youtube.com/watch?v=${id}`;
-        link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = '▶ Watch on YouTube';
+        link.className = 'text-btn'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Watch on YouTube';
         box.append(link);
       }
       host.replaceChildren(box);
@@ -198,7 +160,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
             clearTap();
             asked = false;
             tapButton = document.createElement('button');
-            tapButton.className = 'tap-to-play'; tapButton.type = 'button'; tapButton.textContent = 'Tap to play';
+            tapButton.className = 'text-btn tap-to-play'; tapButton.type = 'button'; tapButton.textContent = 'Tap to play';
             tapButton.addEventListener('click', () => { if (valid()) { asked = true; e.target.playVideo(); } });
             host.after(tapButton); onBlocked?.(token);
           },
@@ -221,8 +183,8 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
       clearAutoPaused();
       pauseMessage = document.createElement('p'); pauseMessage.className = 'auto-paused';
       pauseMessage.setAttribute('role', 'status');
-      pauseMessage.append("3 videos in a row wouldn't play here. Auto paused. ");
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Resume';
+      pauseMessage.append("Three videos in a row would not play here, so it stopped going on by itself. ");
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'text-btn'; button.textContent = 'Resume';
       button.addEventListener('click', resume); pauseMessage.append(button);
       host.after(pauseMessage);
     },

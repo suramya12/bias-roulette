@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-// A window of 844 x 390 with the toast stack of pop/styles.css: 240 x 36 messages in one of four places.
+// A window of 844 x 390 with the toast stack of src/look.css: 240 x 36 messages in one of four places.
 const SPOTS = { bottom: [302, 336], top: [302, 72], right: [588, 336], left: [16, 336] };
 let players, frames, timers, now, host;
 class Node {
@@ -12,14 +12,8 @@ class Node {
   }
 }
 const rect = ([left, top, right, bottom]) => ({ left, top, right, bottom, width: right - left, height: bottom - top });
-globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
-globalThis.window = globalThis;
-globalThis.location = { search: '?lite=0' };
-globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-globalThis.addEventListener ??= () => {};
 globalThis.innerWidth = 844; globalThis.innerHeight = 390;
 globalThis.document = {
-  documentElement: { classList: { toggle() {} } },
   getElementById: (id) => (id === 'toastStack' ? host : null),
   createElement: () => new Node(),
   querySelectorAll: (s) => (s === '.player' ? players.map((box) => ({ getBoundingClientRect: () => rect(box) })) : []),

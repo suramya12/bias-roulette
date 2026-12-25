@@ -3,7 +3,7 @@
 import { spoken } from './parts.js';
 
 const W = 1080, H = 1350, PAD = 80;
-const SCENES = { kpop: 'kpop', pop: 'poplatin', anime: 'anime', bollywood: 'bollywood' };
+const GROUND = '#e6e8ea', FACE = '#f8f9f9', INK = '#14171a', MID = '#53595f', SLEEVE = '#14171a';
 
 /** The picture at this address, or null when it does not come in time. Read with CORS, so the canvas stays readable. */
 function fetchImage(src, { smallest = 1, timeout = 6000 } = {}) {
@@ -50,7 +50,7 @@ export function wrapText(text, width, measure) {
 function painter(ctx, font) {
   const face = (size, weight) => { ctx.font = `${weight} ${size}px ${font}`; ctx.letterSpacing = weight > 650 ? `${-size * 0.035}px` : '0px'; };
   /** Text in at most `most` lines, as large as fits between the two sizes. Returns the y below it. */
-  const text = (value, x, y, { width, size, least = size, weight = 500, color = '#f5f2fb', lead = 1.1, most = 1, align = 'left' }) => {
+  const text = (value, x, y, { width, size, least = size, weight = 500, color = INK, lead = 1.1, most = 1, align = 'left' }) => {
     let lines;
     for (; ; size -= 2) {
       face(size, weight);
@@ -64,101 +64,55 @@ function painter(ctx, font) {
     lines.forEach((line, i) => ctx.fillText(line, x, y + size * 0.82 + i * size * lead, width));
     return y + lines.length * size * lead;
   };
-  const box = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
   /** Fill a box with a picture, cut to its shape. Not for video stills. */
-  const cover = (img, x, y, w, h, fy = 0.5) => {
+  const cover = (img, x, y, w, h, fy = 0.08) => {
     const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / k, sh = h / k;
     ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * fy, sw, sh, x, y, w, h);
   };
-  return { text, box, cover };
+  return { text, cover };
 }
 
-function drawRecord(ctx, x, y, r, tint) {
-  ctx.save();
-  ctx.shadowColor = '#000a';
-  ctx.shadowBlur = 40;
-  ctx.shadowOffsetY = 16;
-  const shine = ctx.createConicGradient(0.2, x, y);
-  [[0, '#0c0c10'], [0.09, '#555461'], [0.15, '#18181b'], [0.3, '#030305'], [0.42, '#35333f'], [0.49, '#13131a'], [0.72, '#08080c'], [0.86, '#484654'], [1, '#0c0c10']].forEach((stop) => shine.addColorStop(...stop));
-  ctx.fillStyle = shine;
-  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-  ctx.restore();
-  ctx.lineWidth = 1;
-  for (let ring = r * 0.42; ring < r; ring += 5) { ctx.strokeStyle = '#ffffff14'; ctx.beginPath(); ctx.arc(x, y, ring, 0, 7); ctx.stroke(); }
-  ctx.strokeStyle = '#ffffff50'; ctx.beginPath(); ctx.arc(x, y, r - 2, 0, 7); ctx.stroke();
-  for (const [size, color] of [[0.37, '#09080d'], [0.33, tint], [0.03, '#09080d']]) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r * size, 0, 7); ctx.fill(); }
-}
-
-/** A sleeve with its picture; without one it is a plain sleeve, never a broken one. Returns its height. */
-function drawSleeve(ctx, { box, cover }, { who, img, scene, x, y, w, edge, r }) {
-  const square = !who.still && !!img, pw = w - edge * 2, ph = square ? pw : (pw * 9) / 16, h = ph + edge * 2;
-  ctx.save();
-  ctx.shadowColor = '#000b'; ctx.shadowBlur = edge * 2; ctx.shadowOffsetY = edge * 0.7;
-  ctx.fillStyle = '#191722'; box(x, y, w, h, r); ctx.fill();
-  ctx.restore();
-  ctx.save();
-  box(x, y, w, h, r); ctx.clip();
-  if (scene) cover(scene, x, y, w, h);
-  ctx.fillStyle = '#09090c55'; ctx.fillRect(x, y, w, h);
-  ctx.restore();
-  if (img) {
-    ctx.save();
-    box(x + edge, y + edge, pw, ph, r * 0.5); ctx.clip();
-    if (square) cover(img, x + edge, y + edge, pw, ph, 0.22); else ctx.drawImage(img, x + edge, y + edge, pw, ph);
-    ctx.restore();
-  }
-  ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 2; box(x + 1, y + 1, w - 2, h - 2, r); ctx.stroke();
+/** The picture of an entrant, w wide: a still whole, a photo cut to 4 by 5, and a black sleeve where there is none. Returns its height. */
+function drawEntrant(ctx, { text, cover }, { who, img, x, y, w }) {
+  const h = who.still || !img ? (w * 9) / 16 : (w * 5) / 4;
+  ctx.fillStyle = SLEEVE; ctx.fillRect(x, y, w, h);
+  if (img && who.still) ctx.drawImage(img, x, y, w, h); else if (img) cover(img, x, y, w, h);
+  else text(who.title, x + w * 0.06, y + w * 0.05, { width: w * 0.88, size: Math.round(w * 0.16), least: 20, weight: 700, color: FACE, lead: 0.95, most: 3 });
   return h;
 }
 
 export async function drawPicture({ champion, four, label, size, things, side, address }) {
-  const look = getComputedStyle(document.querySelector('.cup') ?? document.body);
-  const tint = look.getPropertyValue('--tint').trim() || '#b693ff', wash = look.getPropertyValue('--wash').trim() || '#2a1c4a';
-  const [scene, main, ...small] = await Promise.all([
-    fetchImage(new URL(`../../../landing-art/s/${SCENES[side]}-bg.webp`, import.meta.url).href),
-    pictureOf(champion, true), ...four.map(({ who }) => pictureOf(who, false)),
-    document.fonts?.ready,
-  ]);
+  const look = getComputedStyle(document.body);
+  const accent = { kpop: '#d81e62', pop: '#cf4206', anime: '#1f57e0', bollywood: '#06805a' }[side]; // as in look.css, for light pages
+  const [main, ...small] = await Promise.all([pictureOf(champion, true), ...four.map(({ who }) => pictureOf(who, false)), document.fonts?.ready]);
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const ctx = canvas.getContext('2d'), paint = painter(ctx, look.fontFamily);
   ctx.imageSmoothingQuality = 'high';
-  ctx.fillStyle = '#0c0b11'; ctx.fillRect(0, 0, W, H);
-  if (scene) { ctx.globalAlpha = 0.6; paint.cover(scene, 0, 0, W, 900); ctx.globalAlpha = 1; }
-  const glow = ctx.createRadialGradient(W * 0.42, 420, 60, W * 0.42, 420, 760);
-  glow.addColorStop(0, wash); glow.addColorStop(1, 'transparent');
-  ctx.globalAlpha = 0.75; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-  const shade = ctx.createLinearGradient(0, 480, 0, 900);
-  shade.addColorStop(0, '#0c0b1100'); shade.addColorStop(1, '#0c0b11');
-  ctx.fillStyle = shade; ctx.fillRect(0, 480, W, H - 480);
+  ctx.fillStyle = GROUND; ctx.fillRect(0, 0, W, H);
 
-  paint.text(`My ${label} champion`, PAD, 70, { width: 640, size: 46, least: 32, weight: 650, color: tint });
-  paint.text(`Cup of ${size} ${things}`, W - PAD, 76, { width: 300, size: 32, weight: 500, color: '#d5d3de', align: 'right' });
-
-  const portrait = !champion.still && !!main;
-  const w = portrait ? 520 : 720, edge = 26, h = (portrait ? w - edge * 2 : ((w - edge * 2) * 9) / 16) + edge * 2, top = 156, r = h * 0.5 - 6;
-  drawRecord(ctx, PAD + w + r * (portrait ? 0.42 : 0.24), top + h / 2, r, tint);
-  drawSleeve(ctx, paint, { who: champion, img: main, scene, x: PAD, y: top, w, edge, r: 18 });
-
-  let y = top + h + 44;
-  const room = portrait ? 1 : 2;
-  y = paint.text(champion.title, PAD - 3, y, { width: W - PAD * 2, size: 104, least: 54, weight: 800, lead: 1.02, most: room });
-  if (champion.by) y = paint.text(champion.by, PAD, y + 12, { width: W - PAD * 2, size: 40, least: 30, weight: 500, color: '#d5d3de', most: 2 });
+  paint.text(`My ${label} champion`, PAD, 70, { width: 600, size: 44, least: 32, weight: 600 });
+  paint.text(`Cup of ${size} ${things}`, W - PAD, 78, { width: 320, size: 32, color: MID, align: 'right' });
+  const portrait = !champion.still && !!main, top = 156, w = portrait ? 392 : 760, h = drawEntrant(ctx, paint, { who: champion, img: main, x: PAD, y: top, w });
+  // The line under the name is the pointer of the dial.
+  let y = portrait ? top : top + h + 32;
+  const x = portrait ? PAD + w + 40 : PAD, width = W - PAD - x;
+  y = paint.text(champion.title, x - 3, y, { width, size: 104, least: 54, weight: 600, lead: 1.0, most: portrait ? 4 : 2 });
+  ctx.fillStyle = accent; ctx.fillRect(x, y + 14, W - x, 6);
+  if (champion.by) paint.text(champion.by, x, y + 36, { width, size: 36, least: 28, color: MID, most: 2 });
 
   const tile = 290, gap = (W - PAD * 2 - tile * 3) / 2, bottom = 936;
-  ctx.fillStyle = '#ffffff24'; ctx.fillRect(PAD, bottom - 30, W - PAD * 2, 2);
-  paint.text('Also in the final four', PAD, bottom, { width: 600, size: 32, weight: 650 });
+  paint.text('Also in the final four', PAD, bottom, { width: 600, size: 32, weight: 600 });
   four.forEach(({ who }, i) => {
-    const x = PAD + i * (tile + gap), img = small[i], still = !!who.still;
-    const tw = still || !img ? tile : 178;
-    const height = drawSleeve(ctx, paint, { who, img, scene, x, y: bottom + 54, w: tw, edge: 10, r: 10 });
-    paint.text(who.title, x, bottom + 54 + height + 16, { width: tile, size: 28, least: 24, weight: 650, most: 2 });
+    const left = PAD + i * (tile + gap), img = small[i], tw = who.still || !img ? tile : 150;
+    const height = drawEntrant(ctx, paint, { who, img, x: left, y: bottom + 54, w: tw });
+    if (img) paint.text(who.title, left, bottom + 54 + height + 16, { width: tile, size: 28, least: 24, weight: 600, most: 2 });
   });
   const credits = [champion, ...four.map(({ who }) => who)];
   const photos = [...new Set(credits.filter((who) => who.photo && who.portrait?.author).map((who) => `${who.portrait.author} (${who.portrait.license})`))];
   const credit = photos.length ? `Photos, cropped, Wikimedia Commons: ${photos.join(', ')}` : credits.some((who) => who.still) ? 'Video stills from YouTube' : '';
-  paint.text(address, PAD, H - 78 - (photos.length ? 26 : 0), { width: photos.length ? W - PAD * 2 : 620, size: 30, least: 22, weight: 650, color: '#beff4d' });
-  if (photos.length) paint.text(credit, PAD, H - 62, { width: W - PAD * 2, size: 20, least: 16, color: '#a9a5b8', most: 2 });
-  else paint.text(credit, W - PAD, H - 73, { width: 320, size: 22, color: '#a9a5b8', align: 'right' });
+  paint.text(address, PAD, H - 78 - (photos.length ? 26 : 0), { width: photos.length ? W - PAD * 2 : 620, size: 30, least: 22, weight: 600 });
+  if (photos.length) paint.text(credit, PAD, H - 62, { width: W - PAD * 2, size: 20, least: 16, color: MID, most: 2 });
+  else paint.text(credit, W - PAD, H - 73, { width: 320, size: 22, color: MID, align: 'right' });
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No picture'))), 'image/png'));
 }
 

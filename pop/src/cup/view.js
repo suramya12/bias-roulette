@@ -1,21 +1,21 @@
-// The cup on screen: one match at a time, the wheel for "Can't choose", undo, and the way to the result.
+// The cup on screen: one match at a time, the dial for "Can't choose", undo, and the way to the result.
 // The rules are in rules.js. A choice counts and is saved the moment it is made; what follows is only motion,
 // so a reload or another mode in the middle of it loses nothing.
 import { reduced } from '../cards.js';
 import { bracket, choose, createCup, isDone, match, matchCount, roundName, undo } from './rules.js';
 import { decodeCup, encodeCup } from './link.js';
 import { createStore, keyOf } from './store.js';
-import { createDisc } from './disc.js';
+import { createWheel } from './wheel.js';
 import { createRail, drawBracket } from './bracket.js';
 import { createResult } from './result.js';
-import { ICONS, button, createDeck, creditOf, el, icon, record, sleeveFace, spoken } from './parts.js';
+import { button, createDeck, creditOf, el, sleeveFace, spoken } from './parts.js';
 
 const SIZE_CHOICES = [8, 16, 32];
 const HOLD = 640, HOLD_WHEEL = 1100, HOLD_FINAL = 1100, HOLD_CALM = 420; // how long an answer stays on screen
 const GUARD = 220; // a second tap meant for the last pair must not choose from the new one
 
 export function createView(section, context) {
-  const { config, sound, win, createPlayer } = context;
+  const { config, sound, win, createPlayer } = context, desk = context.desk(section);
   const deck = createDeck(context);
   const store = createStore(config.storage + '.cup');
   const away = () => !!section.closest('[hidden]');
@@ -29,21 +29,20 @@ export function createView(section, context) {
   live.setAttribute('role', 'status');
   const rail = createRail();
   const sides = [0, 1].map(createSide);
-  const disc = createDisc({ onPress: cannotChoose });
-  const undoButton = button('ghost cup-undo', '', takeBack);
-  undoButton.append(icon(ICONS.undo), 'Undo');
+  const wheel = createWheel(desk, { names: () => now().pair.map((slot) => entrants[slot].title), onPress: cannotChoose });
+  desk.on.tick = (index) => wheel.tick(index);
+  const undoButton = button('text-btn cup-undo', 'Undo', takeBack);
   const again = () => { const { kind, cup } = store.current(); start(kind, cup.entrants.length); };
-  const freshButton = button('ghost cup-fresh', '', again);
-  freshButton.append(icon(ICONS.fresh), 'New draw');
+  const freshButton = button('text-btn cup-fresh', 'New draw', again);
   const video = el('div', 'cup-video');
   video.hidden = true;
-  const middle = el('div', 'cup-middle', video, el('div', 'cup-desk', undoButton, disc.node, freshButton));
-  const pair = el('div', 'cup-pair', sides[0].node, middle, sides[1].node);
+  const pair = el('div', 'cup-pair', sides[0].node, sides[1].node);
   const chips = el('div', 'cup-set');
-  const tree = el('details', 'chart-box cup-tree', el('summary', '', el('span', '', 'Bracket')));
-  const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count), rail.node, ask, pair, chips, tree);
+  const tree = el('details', 'cup-tree', el('summary', '', 'Bracket'));
+  const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count), rail.node, ask, video, pair, el('div', 'cup-desk', undoButton, freshButton), chips, tree);
   const result = createResult({
-    context, deck, onUndo: takeBack, onFresh: again,
+    section, context, deck, onUndo: takeBack,
+    onWatch: () => desk.hub('New cup', again, { dark: true }),
     onPlay: () => { peek = false; render({ enter: true, focus: true }); announce(); },
   });
   section.replaceChildren(live, note, stage, result.node);
@@ -67,10 +66,9 @@ export function createView(section, context) {
       event.preventDefault();
       sides[other].sleeve.focus();
     });
-    const play = button('ghost cup-play', '', () => watch(side));
-    play.append(icon(ICONS.play), 'Play');
+    const play = button('text-btn cup-play', 'Play', () => watch(side));
     const under = el('div', 'cup-under', play);
-    const node = el('div', `cup-side ${side ? 'cup-b' : 'cup-a'}`, record(), sleeve, under);
+    const node = el('div', `cup-side ${side ? 'cup-b' : 'cup-a'}`, sleeve, under);
     return { node, sleeve, play, under };
   }
 
@@ -88,7 +86,7 @@ export function createView(section, context) {
     player = null;
     video.hidden = true;
     video.replaceChildren();
-    pair.classList.remove('has-video');
+    stage.classList.remove('has-video');
   }
 
   /** What is on screen, to see whether a cup has changed since. */
@@ -109,7 +107,8 @@ export function createView(section, context) {
     result.node.hidden = !over;
     section.classList.toggle('is-over', over);
     if (over) {
-      disc.rest();
+      wheel.cancel();
+      desk.hub('New cup', again);
       result.render({ kind, cup: peek ? friend : cup, by, friend: peek ? null : friend, entrants, peek });
       if (focus || (held && lost())) result.focus();
       return;
@@ -126,7 +125,7 @@ export function createView(section, context) {
       const who = entrants[m.pair[side]];
       node.classList.remove('won', 'lost', 'lit');
       node.classList.toggle('gone', !!who.gone);
-      sleeve.replaceChildren(...sleeveFace(who), Object.assign(el('span', 'cup-letter', 'AB'[side]), { ariaHidden: 'true' }));
+      sleeve.replaceChildren(...sleeveFace(who));
       sleeve.setAttribute('aria-disabled', String(!!who.gone && !gone[1 - side]));
       play.hidden = !!who.gone;
       play.setAttribute('aria-label', `Play ${spoken(who)}`);
@@ -134,7 +133,8 @@ export function createView(section, context) {
       const credit = creditOf(who);
       if (credit) under.append(credit);
     });
-    disc.rest(gone[0] !== gone[1]);
+    wheel.engrave();
+    wheel.rest(gone[0] !== gone[1]);
     undoButton.setAttribute('aria-disabled', String(!cup.picks.length));
     renderChips();
     if (tree.open) renderTree();
@@ -145,7 +145,7 @@ export function createView(section, context) {
   }
   function toFirstSleeve(fromTop = false) {
     sides[0].sleeve.focus({ preventScroll: true });
-    if (fromTop) scrollTo({ top: 0, behavior: 'instant' });
+    if (fromTop) section.scrollTop = 0;
   }
 
   /** Another tab played this cup. Show where it is now; the longer game is never replaced by an older screen. */
@@ -164,17 +164,9 @@ export function createView(section, context) {
     if (store.refresh()) catchUp();
   });
 
-  /** The two sleeves come in from their sides and meet. */
+  /** The next two come in from their sides. */
   function meet(last) {
-    sides.forEach(({ node }, side) => {
-      const from = side ? 1 : -1;
-      node.animate([
-        { transform: `translateX(${from * (last ? 90 : 56)}px) rotate(${from * 5}deg)`, opacity: 0 },
-        { transform: `translateX(${from * -5}px) rotate(0deg)`, opacity: 1, offset: 0.7 },
-        { transform: 'none', opacity: 1 },
-      ], { duration: last ? 620 : 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
-    });
-    disc.node.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)', offset: 0.75 }, { transform: 'scale(1)' }], { duration: last ? 760 : 480, easing: 'ease-out' });
+    sides.forEach(({ node }, side) => node.animate([{ transform: `translateX(${side ? 32 : -32}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: last ? 420 : 260, easing: 'cubic-bezier(.2,.8,.3,1)' }));
   }
 
   function announce(before = '') {
@@ -189,7 +181,7 @@ export function createView(section, context) {
     const m = now(), who = entrants[m.pair[side]], other = entrants[m.pair[1 - side]];
     if (who.gone && !other.gone) { ask.textContent = 'This one is no longer in the deck, so the other one stays.'; return; }
     sound.unlock();
-    disc.cancel(); // a tap on a sleeve while the wheel turns: the visitor knew after all
+    wheel.cancel(); // a tap on a sleeve while the dial turns: the visitor knew after all
     const cup = choose(game().cup, side), last = isDone(cup);
     if (!store.update({ cup })) { catchUp(); return; }
     clearNote();
@@ -197,10 +189,10 @@ export function createView(section, context) {
     let isNew = false;
     if (last && !who.gone) isNew = win(who.kind, who.id);
     sides.forEach(({ node }, i) => { node.classList.remove('lit'); node.classList.add(i === side ? 'won' : 'lost'); });
-    ask.textContent = last ? `${who.title} wins the cup` : byWheel ? `The wheel says ${who.title}` : `${who.title} stays`;
+    ask.textContent = last ? `${who.title} wins the cup` : byWheel ? `The dial says ${who.title}` : `${who.title} stays`;
     rail.render(cup);
-    hear(last ? 'fanfare' : 'clack', 'legendary');
-    if (!last) hear('chime');
+    hear(last ? 'chime' : 'clack');
+    if (last) desk.flood();
     if (!reduced.matches && !away()) navigator.vibrate?.(last ? [30, 40, 70] : 12);
     const next = () => {
       render({ enter: true, focus: last && !away() });
@@ -223,28 +215,25 @@ export function createView(section, context) {
   }
 
   async function cannotChoose() {
-    if (busy || disc.rolling) return;
+    if (busy || wheel.rolling) return;
     sound.unlock();
     dropPlayer();
     clearNote();
-    ask.textContent = 'The wheel decides…';
-    say('The wheel turns. Choose a side yourself to stop it.');
-    const side = await disc.spin({
-      onSide: (at) => sides.forEach(({ node }, i) => node.classList.toggle('lit', i === at)),
-      onPeg: () => hear('tick'),
-    });
+    ask.textContent = 'The dial decides';
+    say('The dial turns. Choose one yourself to stop it.');
+    const side = await wheel.spin({ onSide: (at) => sides.forEach(({ node }, i) => node.classList.toggle('lit', i === at)) });
     if (side === null) { // called off, by a tap on a sleeve, by Play, or by a new screen
       sides.forEach(({ node }) => node.classList.remove('lit'));
       if (!busy && now()) question();
       return;
     }
-    if (away()) { disc.rest(); return; }
+    if (away()) { wheel.rest(); return; }
     pick(side, true);
   }
 
   function takeBack() {
     if (busy || !game().cup.picks.length) return;
-    disc.cancel();
+    wheel.cancel();
     peek = false;
     if (!store.update({ cup: undo(game().cup) })) { catchUp(); return; }
     if (location.hash.length > 5) history.replaceState(null, '', '#cup');
@@ -256,21 +245,22 @@ export function createView(section, context) {
   // ---------- the video: one player for a match, and only after a tap ----------
   function watch(side) {
     if (busy) return;
-    disc.cancel();
+    wheel.cancel();
     const who = entrants[now().pair[side]];
     if (!player) {
       const host = el('div', 'player');
       video.replaceChildren(host, el('p', 'now'));
       video.hidden = false;
-      pair.classList.add('has-video');
+      stage.classList.add('has-video');
       player = createPlayer(host);
     }
     const title = el('b', '', who.kind === 'song' ? who.title : who.song.t);
     video.querySelector('.now').replaceChildren('Playing ', title, ` · ${who.kind === 'song' ? who.by : who.title}`);
     player.play(who.video);
+    desk.hub('Can’t choose', cannotChoose, { dark: true, off: desk.state.off });
     requestAnimationFrame(() => {
-      const r = video.getBoundingClientRect(), top = Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0);
-      if (r.top < top || r.bottom > innerHeight) video.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+      const r = video.getBoundingClientRect(), box = section.getBoundingClientRect();
+      if (r.top < box.top || r.bottom > box.bottom) video.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
     });
   }
 
@@ -288,7 +278,7 @@ export function createView(section, context) {
   function renderChips() {
     const { kind, cup } = game(), size = cup.entrants.length;
     const chip = (text, on, act) => {
-      const node = button('chip-btn', text, () => { if (!on) act(); });
+      const node = button('choice-btn', text, () => { if (!on) act(); });
       node.setAttribute('aria-pressed', String(on));
       return node;
     };
@@ -319,7 +309,7 @@ export function createView(section, context) {
     const waiting = store.waiting();
     if (!waiting || note.querySelector('.cup-back')) return;
     const { cup } = waiting;
-    note.append(el('p', 'cup-back', `Your last cup is still open, at match ${cup.picks.length + 1} of ${matchCount(cup)}.`), button('ghost', 'Go on with it', () => {
+    note.append(el('p', 'cup-back', `Your last cup is still open, at match ${cup.picks.length + 1} of ${matchCount(cup)}.`), button('text-btn', 'Go on with it', () => {
       clearNote();
       peek = false;
       store.open(store.find(waiting) ?? waiting);
@@ -340,7 +330,7 @@ export function createView(section, context) {
     photoTimer = setTimeout(() => {
       if (deck.waitsForPhotos()) { whenPhotos(tries - 1); return; }
       load();
-      if (!busy && !disc.rolling && !player) render();
+      if (!busy && !wheel.rolling && !player) render();
     }, 250);
   }
 
@@ -376,7 +366,7 @@ export function createView(section, context) {
         if (message) tell(message);
         else if (friend && !isDone(cup)) {
           tell(cup.picks.length ? 'A friend’s cup. Go on, then see where you agree.' : 'A friend sent you this cup. Choose for yourself, then see where you agree.',
-            button('ghost', 'Just show their result', () => { clearNote(); peek = true; render({ focus: true }); }));
+            button('text-btn', 'Just show their result', () => { clearNote(); peek = true; render({ focus: true }); }));
         }
         render({ enter: !isDone(cup) });
         if (payload) offerBack();
@@ -385,10 +375,10 @@ export function createView(section, context) {
       if (!payload || isDone(cup)) share();
       whenPhotos();
     },
-    /** Off screen. An answer on screen is finished at once; a wheel that turns is called off, nothing is chosen. */
+    /** Off screen. An answer on screen is finished at once; a dial that turns is called off, nothing is chosen. */
     stop() {
       if (busy) { clearTimeout(busy); finishAnswer(); }
-      if (disc.rolling) { disc.cancel(); render(); }
+      if (wheel.rolling) { wheel.cancel(); render(); }
       clearTimeout(photoTimer);
       player?.pause();
       result.stop();

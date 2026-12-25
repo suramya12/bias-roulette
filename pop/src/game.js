@@ -10,14 +10,6 @@ export const TIERS = [
 /** Rarity of a song from its overall rank (1 = biggest song of the genre). */
 export const songRarity = (overall) => TIERS.find((t) => overall <= t.max);
 
-/** Rarity of an artist from Power (1–10). */
-export function artistRarity(power) {
-  if (power >= 9) return TIERS[0];
-  if (power >= 7) return TIERS[1];
-  if (power >= 5) return TIERS[2];
-  return TIERS[3];
-}
-
 /** Average of the streams and views that exist; a missing stat is skipped, never NaN. */
 export function score(s) {
   const have = [s?.s, s?.v].filter((n) => Number.isFinite(n) && n > 0);
@@ -41,66 +33,12 @@ export function top100(songs) {
     .filter((s) => !seen.has(s.id) && seen.add(s.id));
 }
 
-/** Stat stones for an artist card: [band songs, solo songs]. A soloist is 0 / N. */
-export function artistStats(a) {
-  if (a.kind === 'group') return { band: a.nBand, solo: 0 };
-  return { band: a.bands.length ? a.nBand : 0, solo: a.nSolo };
-}
-
-const SOUNDTRACK = /spider|frozen|fifty shades|barbie|top gun|furious|arcane|encanto|trolls|wicked|moana|lion king|bodyguard|titanic|greatest showman|a star is born|suicide squad/i;
-export function songKeywords(s, soundtrackTitle = '') {
-  const k = [];
-  if (s.o <= 10) k.push('Hall of Fame');
-  if (s.s >= 2.5e9) k.push('Streaming Giant');
-  else if (s.s >= 1e9) k.push('Billion Club');
-  if (s.v >= 3e9) k.push('MV Monster');
-  else if (s.v >= 1e9) k.push('Viral MV');
-  if (SOUNDTRACK.test(soundtrackTitle)) k.push('Soundtrack');
-  if (s.latin) k.push('Latin Heat');
-  if (s.band) k.push('Band Era');
-  return k.slice(0, 3);
-}
-
-export function artistKeywords(a, songs) {
-  const k = [];
-  const billion = songs.filter((s) => s.s >= 1e9).length;
-  if (a.power >= 10) k.push('Icon');
-  if (billion >= 5) k.push('Hitmaker');
-  else if (billion >= 1) k.push('Billion Club');
-  if (a.kind === 'person' && a.bands.length && a.nSolo) k.push('Solo Era');
-  if (a.kind === 'group') k.push('Band');
-  if (a.latin) k.push('Latin Heat');
-  if (songs.some((s) => s.v >= 1e9)) k.push('Viral MV');
-  return k.slice(0, 3);
-}
-
-/** Small deterministic hash so flavour text stays the same for a card. */
+/** A small number for a text, the same every time. The links of the cup are made of it. */
 export function hash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
   return h >>> 0;
 }
-
-const SONG_FLAVOUR = [
-  'Every stadium knows the first note.',
-  'Played somewhere on Earth right now.',
-  'The chorus that refuses to leave.',
-  'Car windows down, volume up.',
-  'One hook, a billion replays.',
-  'Built for the encore.',
-  'Lights out. Phones up.',
-  'The song the crowd sings back.',
-];
-const ARTIST_FLAVOUR = [
-  'Walks on stage, the roof comes off.',
-  'Every era a new headline.',
-  'Charts bend around this name.',
-  'From first single to sold-out tours.',
-  'The voice you know in two seconds.',
-  'Fans in every time zone.',
-];
-export const songFlavour = (s) => SONG_FLAVOUR[hash(typeof s.id === 'string' ? s.id : s.t) % SONG_FLAVOUR.length];
-export const artistFlavour = (a) => ARTIST_FLAVOUR[hash(a.name) % ARTIST_FLAVOUR.length];
 
 /** Seeded RNG (mulberry32) so tests are repeatable; the app passes Math.random. */
 export function rng(seed) {
@@ -124,49 +62,11 @@ export function shuffle(list, rand = Math.random) {
 /** Pick `n` distinct items. */
 export const sample = (list, n, rand = Math.random) => shuffle(list, rand).slice(0, n);
 
-/**
- * Wheel spin: where to stop so segment `index` of `n` sits under the pointer at the top.
- * Returns the final rotation in degrees (always ahead of `from` by at least `turns` turns).
- */
-export function spinAngle(from, index, n, turns = 5, jitter = 0) {
-  const seg = 360 / n;
-  const target = 360 - (index * seg + seg / 2) + jitter * seg * 0.35;
-  const base = from - (from % 360) + turns * 360;
-  return base + ((target % 360) + 360) % 360;
-}
-
-/** The segment under the pointer for a rotation. */
-export function segmentAt(rotation, n) {
-  const seg = 360 / n;
-  const a = ((360 - (rotation % 360)) + 360) % 360;
-  return Math.floor(a / seg) % n;
-}
-
-/** Showdown finalists: the landed segment and its two neighbours, in wheel order. */
-export function finalists(items, landed) {
-  const n = items.length;
-  if (n <= 3) return items.map((_, i) => i);
-  return [(landed - 1 + n) % n, landed, (landed + 1) % n];
-}
-
-/**
- * Deal a ring of cards with no song shown twice. `pool` is the Top 100, `shown` the ids
- * already pulled this session (they come back only once the pool runs dry).
- */
-export function dealRing(pool, size, shown = new Set(), rand = Math.random) {
+/** Draw `size` songs from `pool` that are not in `shown` yet. When too few are left, all of them come back. */
+export function deal(pool, size, shown = new Set(), rand = Math.random) {
   let fresh = pool.filter((s) => !shown.has(s.id));
   if (fresh.length < size) { shown.clear(); fresh = pool; }
   return sample(fresh, Math.min(size, fresh.length), rand);
-}
-
-/** Replace a pulled card in the ring with one not already in the ring or shown. */
-export function refillRing(ring, pulledIdx, pool, shown, rand = Math.random) {
-  const inRing = new Set(ring.map((s) => s.id));
-  let options = pool.filter((s) => !inRing.has(s.id) && !shown.has(s.id));
-  if (!options.length) { shown.clear(); options = pool.filter((s) => !inRing.has(s.id)); }
-  const next = [...ring];
-  if (options.length) next[pulledIdx] = options[Math.floor(rand() * options.length)];
-  return next;
 }
 
 /** Collection stored as { a: [artist names], s: [song ids] }. */
@@ -177,7 +77,7 @@ export function collect(col, kind, id) {
   return { col: { ...col, [key]: isNew ? [...list, id] : list }, isNew };
 }
 
-/** Songs on an artist's wheel: their best-known songs, never the same song twice. */
+/** The songs of an artist, best-known first, never the same song twice. */
 export function wheelSongs(artist, songsById, max = 12) {
   const seen = new Set();
   return artist.songs
@@ -187,9 +87,9 @@ export function wheelSongs(artist, songsById, max = 12) {
 }
 
 /**
- * One roulette stage, the same rules as the K-pop side:
- * the wheel holds every item; spin to draw up to `finalists` of them (each can be drawn once),
- * then the wheel holds only the finalists (each twice) and the first to `target` hits wins.
+ * One roulette stage, the rules of a showdown:
+ * the dial holds every item; spin to draw up to `finalists` of them (each can be drawn once),
+ * then the dial holds only the finalists (each twice) and the first to `target` hits wins.
  * round.js has the two lengths the page offers.
  */
 export const FINALISTS = 5;
@@ -202,7 +102,7 @@ export class Duel {
 
   get needed() { return Math.min(this.finalists, this.n); }
 
-  /** Wheel slots. draw: every item, `taken` if already a finalist. duel: each finalist twice. */
+  /** What stands on the dial. draw: every item, `taken` if already a finalist. duel: each finalist twice. */
   wheel() {
     if (this.phase === 'draw') return Array.from({ length: this.n }, (_, i) => ({ index: i, taken: this.fin.includes(i) }));
     const once = this.fin.map((index, finalist) => ({ index, finalist, taken: false }));

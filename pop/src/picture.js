@@ -1,0 +1,68 @@
+// What stands for an artist: a large photo or, where there is none, their song titles set as a poster.
+// The dial picks one of exactly these titles next, so light(i) can follow it.
+import { IMAGE_HOSTS, safeUrl } from '../../src/validation.js';
+import { creditLine, el } from './cards.js';
+import { bare, fitPoster } from './type.js';
+
+/** A photo of the artist. A still from a video (mv) is not one: it may not be cropped, and half of them show no face. */
+export const photoOf = (portrait) => (portrait?.mv ? null : safeUrl(portrait?.img, IMAGE_HOSTS));
+
+export function createPicture() {
+  const box = el('div', 'picture-box'), caption = el('figcaption');
+  const node = el('figure', 'picture', box, caption);
+  node.hidden = true;
+  let titles = null, lit = -1;
+
+  function poster() {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    const style = getComputedStyle(box), pad = parseFloat(style.paddingLeft);
+    const { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
+    const list = el('ul', size ? 'poster running' : 'poster');
+    if (size) list.style.fontSize = `${size}px`;
+    list.append(...blocks.flatMap(({ at, size: own, lines }) => {
+      const li = el('li', '', ...lines.flatMap((line, i) => (i && !size ? [el('br'), line] : [line])));
+      if (own) li.style.fontSize = `${own}px`;
+      li.classList.toggle('lit', at === lit);
+      return size ? [li, ' '] : [li];
+    }));
+    list.classList.toggle('picking', lit >= 0);
+    box.replaceChildren(list);
+  }
+  function words(songs) {
+    titles = songs.map((song) => bare(song.t).toUpperCase());
+    node.className = 'picture words';
+    caption.replaceChildren();
+    poster();
+  }
+  return {
+    node,
+    /** Show the artist. The element must be on screen and have its size. */
+    show(artist, portrait, songs) {
+      const src = photoOf(portrait);
+      node.hidden = false;
+      lit = -1;
+      titles = null;
+      if (!src) { words(songs); return; }
+      node.className = 'picture photo';
+      const img = el('img');
+      Object.assign(img, { alt: `Photo of ${artist.name}`, decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
+      img.addEventListener('error', () => { if (img.isConnected) words(songs); }, { once: true });
+      img.addEventListener('load', () => img.classList.add('ready'), { once: true });
+      img.src = src;
+      box.replaceChildren(img);
+      caption.replaceChildren(...creditLine(portrait).childNodes);
+    },
+    /** The title at the pointer, by its place in the songs. -1: all of them again. */
+    light(index) {
+      if (!titles || lit === index) return;
+      lit = index;
+      const list = box.firstElementChild;
+      list?.classList.toggle('picking', index >= 0);
+      [...list?.children ?? []].forEach((li, i) => li.classList.toggle('lit', i === index));
+    },
+    hide() { node.hidden = true; box.replaceChildren(); titles = null; },
+    /** The box has another size now. */
+    refit() { if (!node.hidden && titles) poster(); },
+  };
+}

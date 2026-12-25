@@ -19,41 +19,9 @@ test('number formatting', () => {
   assert.equal(G.fmt(45_300_000), '45.3M');
 });
 
-test('soloist shows 0 / N, group shows N / 0, member shows both', () => {
-  assert.deepEqual(G.artistStats({ kind: 'person', bands: [], nBand: 0, nSolo: 12 }), { band: 0, solo: 12 });
-  assert.deepEqual(G.artistStats({ kind: 'group', bands: [], nBand: 30, nSolo: 0 }), { band: 30, solo: 0 });
-  assert.deepEqual(G.artistStats({ kind: 'person', bands: ['X'], nBand: 20, nSolo: 8 }), { band: 20, solo: 8 });
-});
-
 test('top100 is ordered and unique', () => {
   const songs = [{ id: 'b', o: 2 }, { id: 'a', o: 1 }, { id: 'a', o: 1 }, { id: 'c', o: 101 }];
   assert.deepEqual(G.top100(songs).map((s) => s.id), ['a', 'b']);
-});
-
-test('wheel lands on the chosen segment', () => {
-  for (const n of [3, 7, 12]) for (let i = 0; i < n; i++) {
-    const r = G.spinAngle(1234, i, n, 5, 0.8);
-    assert.equal(G.segmentAt(r, n), i, `n=${n} i=${i}`);
-    assert.ok(r - 1234 >= 4 * 360);
-  }
-});
-
-test('finalists are the landed segment and its neighbours', () => {
-  assert.deepEqual(G.finalists([1, 2, 3, 4, 5], 0), [4, 0, 1]);
-  assert.deepEqual(G.finalists([1, 2], 1), [0, 1]);
-});
-
-test('ring never shows the same song twice', () => {
-  const pool = Array.from({ length: 100 }, (_, i) => ({ id: 'v' + i }));
-  const rand = G.rng(7);
-  const shown = new Set();
-  let ring = G.dealRing(pool, 12, shown, rand);
-  for (let k = 0; k < 60; k++) {
-    assert.equal(new Set(ring.map((s) => s.id)).size, ring.length);
-    const idx = k % ring.length;
-    shown.add(ring[idx].id);
-    ring = G.refillRing(ring, idx, pool, shown, rand);
-  }
 });
 
 test('collect marks new cards once', () => {
@@ -69,23 +37,20 @@ test('wheelSongs dedupes and caps', () => {
   assert.deepEqual(G.wheelSongs({ songs: ['a', 'a', 'b', 'zz'] }, byId).map((s) => s.id), ['a', 'b']);
 });
 
-test('keywords and flavour are deterministic', () => {
-  const s = { id: 'abc', o: 5, s: 3e9, v: 4e9, latin: true };
-  assert.deepEqual(G.songKeywords(s), ['Hall of Fame', 'Streaming Giant', 'MV Monster']);
-  assert.equal(G.songFlavour(s), G.songFlavour({ ...s }));
-});
-
-test('the ring keeps changing after every song has been shown', () => {
-  const pool = Array.from({ length: 20 }, (_, i) => ({ id: 's' + i }));
-  const shown = new Set();
-  let ring = G.dealRing(pool, 6, shown);
-  for (let k = 0; k < 150; k++) {
-    const before = ring[k % 6].id;
-    shown.add(before);
-    ring = G.refillRing(ring, k % 6, pool, shown);
-    assert.notEqual(ring[k % 6].id, before);
-    assert.equal(new Set(ring.map((s) => s.id)).size, 6);
+test('no song is dealt twice before all had their turn, and then they come back', () => {
+  const pool = Array.from({ length: 20 }, (_, i) => ({ id: 's' + i })), rand = G.rng(7), shown = new Set();
+  let last = null;
+  for (let round = 0; round < 3; round++) {
+    const seen = new Set();
+    for (let k = 0; k < pool.length; k++) {
+      const [song] = G.deal(pool, 1, shown, rand);
+      shown.add(song.id); seen.add(song.id);
+      last = song;
+    }
+    assert.equal(seen.size, 20);
   }
+  assert.ok(last);
+  assert.equal(new Set(G.deal(pool, 12, new Set(), rand)).size, 12);
 });
 
 test('Duel: draw 5 distinct finalists, then first to 3 wins', () => {
@@ -123,4 +88,16 @@ test('score averages the stats that exist and never returns NaN', () => {
   assert.equal(G.score({ v: 2 }), 2);
   assert.equal(G.score({ s: 6, v: 0 }), 6);
   assert.equal(G.score({}), 0);
+});
+
+test('Duel: every name has the same chance in a draw, and every finalist in the showdown', () => {
+  const N = 30000, first = new Array(10).fill(0), hits = new Array(3).fill(0), rand = G.rng(3);
+  for (let i = 0; i < N; i++) {
+    const d = new G.Duel(10, { finalists: 3, target: 2, rand });
+    first[d.spin().index]++;
+    d.spin(); d.spin();
+    hits[d.spin().finalist]++;
+  }
+  for (const n of first) assert.ok(Math.abs(n - N / 10) < N / 10 * 0.08, `drawn ${n} times`);
+  for (const n of hits) assert.ok(Math.abs(n - N / 3) < N / 3 * 0.08, `hit ${n} times`);
 });

@@ -1,7 +1,6 @@
-// The page shell every music page shares: header, one section per mode (modes.js), credits, collection dialog.
+// The page every side shares: header, dial, hub, one section for each mode (modes.js), and the two sheets.
 // Static markup is a template string; everything that comes from the side's config goes in with textContent.
 // No inline scripts or handlers: the pages have a strict CSP.
-import { VERSION } from '../../src/version.js';
 import { listModes, parseHash } from './modes.js';
 
 const SIDES = [
@@ -11,112 +10,52 @@ const SIDES = [
   { id: 'bollywood', label: 'Bollywood' },
 ];
 
+const sheet = (id, title, body) => `
+  <dialog class="sheet" id="${id}" aria-labelledby="${id}Title">
+    <div class="sheet-head"><h2 id="${id}Title">${title}</h2><button class="text-btn" type="button" data-close>Close</button></div>
+    ${body}
+  </dialog>`;
+
+// The canvas comes first and the sections after it: they lie over the part of the page the dial leaves free.
 const markup = (config) => `
+  <canvas id="dial" aria-hidden="true"></canvas>
   <header class="top">
-    <a class="brand home-link" href="../" aria-label="Bias Roulette home"><img width="32" height="32" src="../favicon.svg" alt=""><span class="long">Bias Roulette</span></a>
-    <details class="genre" id="genre">
-      <summary id="genreSummary"><span id="genreFirst"></span><span class="long" id="genreRest"></span> <span aria-hidden="true">▾</span></summary>
-      <div class="genre-menu">${SIDES.map((side) => (side.id === config.side
-        ? `<a aria-current="page" href="#" data-side="${side.id}"></a>`
-        : `<a data-mode-link="${side.id}" href="../${side.id}/" data-side="${side.id}"></a>`)).join('')}</div>
-    </details>
-    <div class="toggle" role="tablist" aria-label="Game mode">
+    <button class="side-switch" id="musicOpen" type="button" aria-haspopup="dialog"><span id="sideName"></span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="toggle" role="tablist" aria-label="Main">
       ${listModes().map(({ id, label }) => `<button role="tab" type="button" id="tab-${id}" aria-selected="false" aria-controls="${id}" tabindex="-1" data-mode="${id}">${label}</button>`).join('')}
     </div>
-    <button class="binder-btn" id="openBinder" type="button" aria-haspopup="dialog" aria-label="Collection 0 cards"><span class="long">Collection</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="4" width="13" height="17" rx="2"/><path d="M5 19 2 5l3-1"/></svg> <b id="binderCount">0</b></button>
-    <button class="ghost sound-btn" id="sound" type="button" data-on="true" aria-label="Sound on"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button>
+    <button class="settings-open" id="settingsOpen" type="button" aria-haspopup="dialog">Settings</button>
   </header>
 
   <main>
-    <h1 class="title" id="title"><span id="titleLabel"></span> <span class="title-accent" id="titleAccent"></span></h1>
-
+    <h1 class="sr-only" id="title"><span id="titleLabel"></span> <span id="titleAccent"></span></h1>
     ${listModes().map(({ id, markup: content }) => `<section id="${id}" class="mode" role="tabpanel" aria-labelledby="tab-${id}" hidden>${content?.(config) ?? ''}</section>`).join('\n    ')}
-
-    <footer class="credits">
-      <p id="creditText"></p>
-      <details id="credits">
-        <summary>Photo credits</summary>
-        <ul id="creditList"></ul>
-      </details>
-    </footer>
+    <div id="tuner" role="slider" tabindex="0" aria-label="Dial" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" hidden></div>
+    <button id="hub" type="button"><span id="hubLabel"></span></button>
   </main>
-
-  <dialog id="binder" aria-labelledby="binderTitle">
-    <div class="binder-head">
-      <h2 id="binderTitle">Collection</h2>
-      <button class="ghost" id="binderBack" type="button"><span aria-hidden="true">‹</span> All cards</button>
-      <div class="toggle small" role="group" aria-label="Show">
-        <button type="button" aria-pressed="true" data-bt="a"><span id="bAName"></span> <b id="bA"></b></button>
-        <button type="button" aria-pressed="false" data-bt="s">Songs <b id="bS"></b></button>
-      </div>
-      <button class="close" id="closeBinder" type="button">Close <span aria-hidden="true">✕</span></button>
-      <div class="binder-tools">
-        <input type="search" id="binderSearch" placeholder="Search collected cards" aria-label="Search your collection" autocomplete="off" spellcheck="false">
-        <button class="chip-btn" id="binderOwned" type="button" aria-pressed="false">Collected only</button>
-      </div>
-    </div>
-    <div id="binderBody">
-      <div class="result" id="binderItem" hidden>
-        <div class="big-slot" id="binderCard"></div>
-        <div class="player-slot">
-          <div id="binderSlot">
-            <div class="player" id="binderPlayer"></div>
-            <p class="now" id="binderNow" role="status"></p>
-          </div>
-          <p class="binder-note" id="binderNote"></p>
-          <ul class="chart" id="binderSongs"></ul>
-        </div>
-      </div>
-      <p class="binder-empty" id="binderEmpty" role="status" hidden></p>
-      <div class="grid" id="binderGrid"></div>
-      <button class="ghost" id="moreCards" type="button" hidden>Show more cards</button>
-    </div>
-  </dialog>
-
-  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
-  <div id="fx" aria-hidden="true"></div>`;
+  ${sheet('music', 'Music', `<nav class="sides" aria-label="Music">${SIDES.map((side) => (side.id === config.side
+    ? `<a aria-current="page" href="#" data-side="${side.id}"></a>`
+    : `<a data-mode-link="${side.id}" href="../${side.id}/" data-side="${side.id}"></a>`)).join('')}</nav><a class="text-btn" href="../">All music on one page</a>`)}
+  ${sheet('settings', 'Settings', '<div id="settingsBody"></div>')}
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>`;
 
 export function renderShell(config) {
-  document.querySelector('.stage-bg').insertAdjacentHTML('afterend', markup(config));
+  document.body.insertAdjacentHTML('afterbegin', markup(config));
   const $ = (selector) => document.querySelector(selector);
-  const [first, ...rest] = config.label.split(' ');
-  $('#genreFirst').textContent = first;
-  $('#genreRest').textContent = rest.length ? ' ' + rest.join(' ') : '';
-  $('#genreSummary').setAttribute('aria-label', `Music: ${config.label}. Switch music`);
-  for (const link of document.querySelectorAll('.genre-menu a')) {
-    link.textContent = SIDES.find((side) => side.id === link.dataset.side).label;
+  $('#sideName').textContent = $('#titleLabel').textContent = config.label;
+  $('#musicOpen').setAttribute('aria-label', `Music: ${config.label}. Change`);
+  for (const link of document.querySelectorAll('.sides a')) link.textContent = SIDES.find((side) => side.id === link.dataset.side).label;
+  for (const [button, dialog] of [['#musicOpen', '#music'], ['#settingsOpen', '#settings']]) {
+    const node = $(dialog);
+    $(button).addEventListener('click', () => { node.showModal(); node.scrollTop = 0; });
+    node.addEventListener('click', (event) => { if (event.target === node || event.target.closest('[data-close]')) node.close(); });
   }
-  $('#titleLabel').textContent = config.label;
-  const noun = config.noun[0].toUpperCase() + config.noun.slice(1);
-  $('#bAName').textContent = `${noun}s`;
-  const credit = $('#creditText');
-  credit.append('Fan project, not affiliated with any artist or label. ');
-  if (config.source) {
-    const link = Object.assign(document.createElement('a'), {
-      href: config.source.href, target: '_blank', rel: 'noopener noreferrer', textContent: config.source.name,
-    });
-    credit.append('Stream and view counts: ', link, '. ');
-  }
-  const photos = config.photos !== false; // anime cards use video stills, so no photo credits
-  credit.append(`Videos play from YouTube.${photos ? ` ${noun} photos: Wikimedia Commons, each under its own licence.` : ''}`);
-  credit.append(Object.assign(document.createElement('span'), { className: 'version', textContent: ` v${VERSION}` }));
-  $('#credits').hidden = !photos;
-  paintInitialState(config);
+  // The side you are on: close the sheet and stay in this mode.
+  $('.sides [aria-current=page]').addEventListener('click', (event) => { event.preventDefault(); $('#music').close(); });
+  showMode(parseHash(location.hash).id); // before the data is there: nothing flashes from Spin to the real mode
 }
 
-/**
- * Before the data loads, show the mode the address asks for and the saved card count,
- * so nothing flashes from Roulette / 0 to the real state once the game starts.
- */
-function paintInitialState(config) {
-  showMode(parseHash(location.hash).id);
-  try {
-    const saved = JSON.parse(localStorage.getItem(config.storage + '.collection.v1')) || {};
-    showCount((Array.isArray(saved.a) ? saved.a.length : 0) + (Array.isArray(saved.s) ? saved.s.length : 0));
-  } catch { /* private mode or a damaged value: the game fixes the count once it loads */ }
-}
-
-/** Put one mode on screen: its section, its tab, the title, and the same mode behind the genre links. */
+/** Put one mode on screen: its section, its tab, the title, and the same mode behind the links to other music. */
 export function showMode(id) {
   for (const mode of listModes()) {
     const selected = mode.id === id;
@@ -127,9 +66,4 @@ export function showMode(id) {
     if (selected) document.getElementById('titleAccent').textContent = mode.label;
   }
   for (const link of document.querySelectorAll('[data-mode-link]')) link.href = `../${link.dataset.modeLink}/#${id}`;
-}
-
-export function showCount(n) {
-  document.getElementById('binderCount').textContent = String(n);
-  document.getElementById('openBinder').setAttribute('aria-label', `Collection ${n} ${n === 1 ? 'card' : 'cards'}`);
 }

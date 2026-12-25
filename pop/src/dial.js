@@ -26,7 +26,7 @@ export function readColors(node = document.body) {
 export class Dial {
   /**
    * hooks: tick(index, speed), a name passes the pointer. grab() -> false when the dial may not be taken now.
-   * drop(speed, moved), the hand lets go. tap(by), a tap on the name `by` ticks away. geo(geometry), it moved or grew.
+   * drop(speed, moved, first), the hand lets go; first: where it took the dial. tap(by), a tap on the name `by` ticks away. geo(geometry), it moved or grew.
    */
   constructor(canvas, hooks = {}) {
     Object.assign(this, { canvas, hooks, ctx: canvas.getContext('2d'), band: null, geo: null, tween: null, fade: 1, fading: null, flooded: null, colors: null, names: null });
@@ -133,7 +133,7 @@ export class Dial {
     });
     const drop = (e) => {
       if (!grab) return;
-      const { trail, moved } = grab, [t0, p0] = trail[0], [, p1] = trail.at(-1), gone = (e.timeStamp - t0) / 1000;
+      const { trail, moved, first } = grab, [t0, p0] = trail[0], [, p1] = trail.at(-1), gone = (e.timeStamp - t0) / 1000;
       grab = null;
       node.classList.remove('held');
       turning.speed = 0;
@@ -143,7 +143,7 @@ export class Dial {
         const by = Math.round(turnOf(angle(e) - (up ? -Math.PI / 2 : Math.PI)) * R / pitch) * (up ? 1 : -1);
         if (e.type === 'pointerup' && far < R && far > hub && by) { this.hooks.tap?.(by); return; }
       }
-      this.hooks.drop?.(moved && gone > 0.005 && gone < 0.25 ? (p1 - p0) / gone : 0, moved);
+      this.hooks.drop?.(moved && gone > 0.005 && gone < 0.25 ? (p1 - p0) / gone : 0, moved, first);
     };
     node.addEventListener('pointerup', drop);
     node.addEventListener('pointercancel', drop);

@@ -1,35 +1,11 @@
 // Pieces that the match, the bracket and the result share. All text from the data goes in with textContent.
 import * as G from '../game.js';
-import { artistModel, creditLine, songModel } from '../cards.js';
+import { artistModel, button, creditLine, el, songModel } from '../cards.js';
 import { IMAGE_HOSTS, safeUrl, videoThumbnail } from '../../../src/validation.js';
 import { codeOf } from './link.js';
 import { drawEntrants } from './rules.js';
 
-export function el(tag, className = '', ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children.filter((child) => child != null));
-  return node;
-}
-export function button(className, text, onClick) {
-  const node = el('button', className, text);
-  node.type = 'button';
-  node.addEventListener('click', onClick);
-  return node;
-}
-export const icon = (path) => {
-  const span = el('span', 'cup-icon');
-  span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
-  return span;
-};
-export const ICONS = {
-  play: '<path fill="currentColor" d="M7 4.5v15l12-7.5Z"/>',
-  undo: '<path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>',
-  fresh: '<path d="M4 7h4c5 0 6 10 11 10h1m-3-3 3 3-3 3M4 17h4c1.6 0 2.8-1 3.8-2.4M14 9.3C15.2 8 16.6 7 19 7h1m-3-3 3 3-3 3"/>',
-  link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1m2 5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4M15.5 8.5h.01"/>',
-};
+export { button, el };
 
 const TOP_ARTISTS = 80;
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
@@ -96,12 +72,6 @@ export function sleeveFace(who, options) {
   return [picture(who, options), text];
 }
 export const creditOf = (who) => (who.photo && who.portrait ? creditLine(who.portrait) : null);
-
-export function record() {
-  const node = el('span', 'cup-record');
-  node.setAttribute('aria-hidden', 'true');
-  return node;
-}
 
 /** "Dynamite by BTS", for screen readers and labels. */
 export const spoken = (who) => (who.by && who.kind === 'song' ? `${who.title} by ${who.by}` : who.title);

@@ -20,9 +20,11 @@
 //   spinTo(index, { least, seconds, flick })  Turn to a drawn result. flick: the speed of a hand, instead of a push.
 //   brake()                          At rest within a second, on the same result.
 //   land(), cancel()                 At rest now: on the result, or where it is (the spin gives null).
-//   turn(by)                         A few names on or back.
+//   turn(by), goTo(index)            A few names on or back, or to one name, without a draw.
 //   flood()                          The hub's colour runs over the face: something was won.
 //   index, moving
+//   focusHub()                       The hub takes the keyboard, when the button that had it goes away.
+//   busy                             Set it while a round runs: then a press on the dial is a press on the hub.
 //   on.tick(index, speed)            A name passes the pointer. speed in names a second: over 26 nobody can read it.
 //   on.flick(speed) -> boolean       The hand threw the dial. Draw a result and spinTo() it, or return false.
 //   on.turned(index)                 The visitor turned the dial to a name: by hand, by a tap on a name, by keys.
@@ -32,21 +34,22 @@
 // Under the dial a mode has the space that the dial leaves free. Its section is exactly that box, and scrolls in itself,
 // so nothing of a mode is ever behind the dial, the hub or the header. That is also what keeps them off a video.
 import { Dial, readColors, reduced } from './dial.js';
+import { mod } from './spin-motion.js';
 
 const LEVELS = ['idle', 'landed', 'watch', 'list', 'away'];
-const DOUBLE = 450; // ms: the second half of a double click is not a wish to stop the dial
+const DOUBLE = 450; // ms: so far apart are two presses that both count
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
 /**
  * Where everything stands in a window of W x H. Phones and upright tablets: the dial rises from the bottom.
- * Wider windows: it comes in from the right. Every number the layout needs is made here and nowhere else.
+ * Wider windows: it comes in from the right. top, left: what the device keeps for itself, such as a notch. Every number the layout needs is made here and nowhere else.
  * -> { geo, area }. area: { side, short, tight, head, x, w, h: the box of the section, and for the roulette
  *    nameX, nameW, nameB (where the name ends below), line (the height of the pointer) and pictureW }
  */
-export function layout(level, W, H) {
+export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const side = W > H * 1.05, short = side && H < 520, names = level === 'idle' || level === 'landed' ? 1 : 0;
   if (!side) {
-    const wide = W >= 600, tight = H < 720, head = 104, hubTop = H - clamp(H * 0.2, 112, 184), R = Math.max(W * 1.25, 440);
+    const wide = W >= 600, tight = H < 720, head = 104 + top, hubTop = H - clamp(H * 0.2, 112, 184), R = Math.max(W * 1.25, 440);
     const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), away: H + 60 }[level] ?? hubTop - 54;
     const out = names ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
     return {
@@ -54,8 +57,8 @@ export function layout(level, W, H) {
       area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 40, 720), nameB: rim - out - 12, line: rim, pictureW: Math.min(W, 500) },
     };
   }
-  const head = short ? 56 : 88, hubW = short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
-  const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = short ? 24 : 64, edge = hubX - (short ? 44 : 72);
+  const head = (short ? 56 : 88) + top, hubW = short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
+  const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = (short ? 24 : 64) + left, edge = hubX - (short ? 44 : 72);
   const rim = { idle: W * 0.61, away: W + 60 }[level] ?? edge;
   // A photo is 500 pixels wide, so it is never shown larger.
   const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 20 : 40)) * 0.8);
@@ -82,12 +85,13 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
     },
     grab(event) {
       if (!current || current.state.off) return false;
-      if (dial.turning.moving && !current.byHand) { press(event); return false; } // a press on a turning dial stops it, like the hub
+      if ((dial.turning.moving && !current.byHand) || current.busy) { press(event); return false; } // a press on a turning dial stops it, like the hub
       return !!(current.on.turned || current.on.flick);
     },
-    async drop(speed, moved) {
+    async drop(speed, moved, first) {
       const desk = current;
       if (moved && Math.abs(speed) > 9 && desk.on.flick?.(speed)) return;
+      if (moved && !desk.on.turned) { moving(desk, dial.turning.glide(first - Math.round(dial.turning.p))); return; } // not a throw, and no name to choose: back it goes
       if (await moving(desk, dial.turning.settle()) !== null && moved) desk.on.turned?.(dial.turning.index);
     },
     tap(by) { if (current.on.turned) current.turn(by); else dial.turning.settle(); },
@@ -113,7 +117,8 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
   }
 
   function place(ms = 0) {
-    const W = innerWidth, H = innerHeight, { level } = current.state, { geo, area: box } = layout(level, W, H);
+    const W = innerWidth, H = innerHeight, { level } = current.state, css = getComputedStyle(root);
+    const { geo, area: box } = layout(level, W, H, { top: parseFloat(css.getPropertyValue('--safe-top')) || 0, left: parseFloat(css.getPropertyValue('--safe-left')) || 0 });
     area = box; text = geo.text;
     for (const name of ['side', 'short', 'tight']) root.classList.toggle(name, box[name]);
     root.classList.toggle('up', !box.side);
@@ -137,7 +142,7 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
   function press(event) {
     if (!current || current.state.off) return;
     const now = event.timeStamp; // when it was pressed: a slow computer may get here much later
-    if (now - pressed < DOUBLE && (current.moving || current.busy)) return;
+    if (now - pressed < DOUBLE && (current.moving || current.busy)) return; // the second half of a double click
     pressed = now;
     sound.unlock();
     current.state.press?.(event);
@@ -165,7 +170,7 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
   function createDesk() {
     const desk = {
       on: {}, byHand: false,
-      busy: false, // set by a mode while something runs that a double click must not end
+      busy: false,
       state: { band: null, at: 0, level: 'idle', label: '', press: null, off: false, dark: false },
       get area() { return area; },
       get index() { return desk === current ? dial.turning.index : desk.state.at; },
@@ -203,10 +208,16 @@ export function createStage({ canvas, hub, tuner }, { sound }) {
         if (still || quiet()) { turning.cancel(); turning.hold(Math.round(turning.p) + by); dial.wake(); desk.on.turned?.(turning.index); return; }
         moving(desk, turning.glide(by)).then((at) => { if (at !== null) desk.on.turned?.(at); });
       },
+      goTo(index) {
+        const { count } = desk.state.band, way = mod(index - desk.index, count), by = way > count / 2 ? way - count : way;
+        if (desk !== current || quiet() || !by) { desk.state.at = index; if (desk === current) { dial.engrave(desk.state.band, index); describe(); } return; }
+        moving(desk, dial.turning.glide(by));
+      },
       brake() { if (desk.moving) dial.turning.brake(); },
       land() { if (desk === current) dial.land(); },
       cancel() { if (desk === current) dial.turning.cancel(); },
       flood() { if (desk === current) dial.flood(); },
+      focusHub() { if (desk === current) hub.focus({ preventScroll: true }); },
     };
     return desk;
   }

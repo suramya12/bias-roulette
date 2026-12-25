@@ -1,43 +1,37 @@
 // Starts a side: loads its data, builds the context every mode gets, and switches between the modes.
-// The modes are in modes.js, with the interface they share. The Collection is in collection.js.
+// The modes are in modes.js, with the interface they share. The dial and the hub they stand on are in stage.js.
 import * as G from './game.js';
-import { makeCard, songModel, artistModel, setCardImage, creditLine } from './cards.js';
+import { artistModel, button, el, makeCard, setCardImage, songModel } from './cards.js';
 import { createPlayer } from './player.js';
-import { getMode, parseHash } from './modes.js';
-import { renderShell, showMode, showCount } from './shell.js';
-import { createCollection } from './collection.js';
+import { getMode, listModes, parseHash } from './modes.js';
+import { renderShell, showMode } from './shell.js';
+import { createStage } from './stage.js';
+import { buildSettings, createSettings } from './settings.js';
 import { collectible } from './deck.js';
 import { createSavedCards } from './saved-cards.js';
-import { loadRound } from './round.js';
+import { scrollFromAround } from './scroll-keys.js';
 import { Sound } from '../../src/sound.js';
-import { CREDIT_HOSTS, IMAGE_HOSTS, isVideoId, safeUrl } from '../../src/validation.js';
+import { isVideoId } from '../../src/validation.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
 const $ = (s) => document.querySelector(s);
-let config;
+let config, stage, sound, settings;
+const portraits = Object.create(null);
+
 export async function start(options) {
   config = options;
   try { localStorage.setItem('bias-roulette.lastSide', config.side); } catch {}
   renderShell(config);
-  setupGenreMenu();
+  settings = createSettings(config);
+  sound = new Sound(settings.sound);
+  settings.on('sound', (on) => { sound.enabled = on; if (on) sound.unlock(); });
+  buildSettings($('#settingsBody'), { config, settings, portraits });
+  stage = createStage({ canvas: $('#dial'), hub: $('#hub'), tuner: $('#tuner') }, { sound });
+  // The dial stands where the mode wants it, before there is anything to put on it.
+  for (const { id, level = 'list', hub = '' } of listModes()) { const desk = stage.desk({ id }); desk.level(level); desk.hub(hub, null, { off: true }); }
+  stage.show({ id: parseHash(location.hash).id });
   await boot();
-}
-
-function setupGenreMenu() {
-  const menu = $('#genre');
-  menu.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('#genre')) menu.open = false; });
-  // The side you are on: close the menu and stay in this mode.
-  menu.querySelector('[aria-current=page]').addEventListener('click', (e) => {
-    e.preventDefault();
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  });
 }
 
 async function loadJson(path) {
@@ -48,9 +42,11 @@ async function loadJson(path) {
 
 let portraitsReady;
 async function boot() {
-  const actions = [...document.querySelectorAll('.top .toggle button'), $('#openBinder')];
+  const tabs = [...document.querySelectorAll('.top .toggle button')];
   portraitsReady = loadJson('data/portraits.json').catch(() => null);
-  actions.forEach((button) => { button.disabled = true; });
+  tabs.forEach((tab) => { tab.disabled = true; });
+  const loading = el('p', 'notice loading', 'Loading');
+  $('main').append(loading);
   let data;
   try {
     data = await loadJson('data/data.json');
@@ -58,23 +54,24 @@ async function boot() {
     config.prepare?.(data);
   } catch (error) {
     console.warn(`Could not load ${config.label ?? 'Pop'} game data.`, error);
-    const p = Object.assign(document.createElement('p'), { className: 'sub', role: 'status' });
-    const retry = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: 'Retry' });
-    retry.addEventListener('click', () => { p.remove(); boot(); });
-    p.append('Could not load the game data. ', retry);
-    $('main').prepend(p);
+    loading.remove();
+    const notice = el('p', 'notice', el('strong', '', 'The names did not load.'), ' Check the connection, then ');
+    notice.setAttribute('role', 'status');
+    const retry = button('text-btn', 'Retry', () => { notice.remove(); boot(); });
+    notice.append(retry);
+    $('main').append(notice);
     return;
   }
+  loading.remove();
   init(data);
-  actions.forEach((button) => { button.disabled = false; });
+  tabs.forEach((tab) => { tab.disabled = false; });
 }
 
 function init(data) {
-  const portraits = Object.create(null);
   const songsById = new Map(data.songs.map((s) => [s.id, s]));
   const songsOf = (a) => G.wheelSongs(a, songsById, 99);
-  // What can be won here (deck.js): the wheel's artists and every song a mode can award.
-  // The Collection, the header count and the Passport all count against this, like the hub does.
+  // What can be won here (deck.js): the artists on the dial and every song a mode can award.
+  // The Collection and the Passport count against this, like the home page does.
   const deck = collectible(data, config.pool);
 
   // ---------- collected cards (localStorage) ----------
@@ -83,82 +80,60 @@ function init(data) {
   // A card whose song or artist left the catalogue stays saved, and is not counted:
   // it comes back when a later data update brings the song back.
   const inDeck = { artist: new Set(deck.artists.map((a) => a.name)), song: new Set(deck.songs.map((s) => s.id)) };
-  const count = () => {
+  const cards = () => {
     const { a, s } = saved.cards();
-    return a.filter((n) => inDeck.artist.has(n)).length + s.filter((id) => inDeck.song.has(id)).length;
+    return { a: a.filter((n) => inDeck.artist.has(n)), s: s.filter((id) => inDeck.song.has(id)) };
   };
   function reportPassport() {
-    passport.report(config.side, { owned: count(), total: deck.artists.length + deck.songs.length, ids: saved.cards().s.filter(isVideoId) });
+    const { a, s } = cards();
+    passport.report(config.side, { owned: a.length + s.length, total: deck.artists.length + deck.songs.length, ids: saved.cards().s.filter(isVideoId) });
     passport.loadSets().then((sets) => {
       for (const set of passport.checkSets(sets).completed) showToast(`Set complete: ${set.name}`);
     });
   }
   function win(kind, id) {
     const isNew = saved.add(kind, id);
-    showCount(count());
     reportPassport();
     return isNew;
   }
   /** Cards from another tab, or from before this page went into the back/forward cache. */
   function refresh() {
     saved.sync();
-    showCount(count());
+    getMode(current).refresh?.();
   }
   addEventListener('storage', (e) => { if (e.key === KEY) refresh(); });
 
   // ---------- cards ----------
-  const artistCard = (a, o) => {
-    const model = config.artistModel ?? artistModel;
-    return makeCard(model(a, portraits[a.name], songsOf(a)), o);
-  };
-  const songCard = (s, o) => makeCard(config.songModel ? config.songModel(s, o) : songModel(s), o);
-
-  // ---------- sound (header button, shared by every mode) ----------
-  let soundOn = true;
-  try { soundOn = localStorage.getItem(config.storage + '.sound') !== 'off'; } catch {}
-  const sound = new Sound(soundOn);
-  function renderSound() {
-    const label = sound.enabled ? 'Sound on' : 'Sound off';
-    $('#sound span').textContent = label;
-    $('#sound').setAttribute('aria-label', label);
-    $('#sound').dataset.on = String(sound.enabled);
-  }
-  $('#sound').addEventListener('click', () => {
-    sound.enabled = !sound.enabled;
-    if (sound.enabled) sound.unlock();
-    try { localStorage.setItem(config.storage + '.sound', sound.enabled ? 'on' : 'off'); } catch {}
-    renderSound();
-  });
-  renderSound();
+  const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], songsOf(a)));
+  const songCard = (s, o = {}) => makeCard((config.songModel ?? songModel)(s, o));
 
   // ---------- modes ----------
-  // Decided before a mode can award the first card: that card must not make a new visitor look like an old one.
   reportPassport();
-  const round = loadRound(passport.summary().totalOwned > 0);
   const context = Object.freeze({
-    side: config.side, config, data, deck, songsById, portraits, round, win,
+    side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
-    sound, songCard, artistCard, createPlayer,
+    sound, songCard, artistCard, createPlayer, desk: (section) => stage.desk(section),
   });
   const mounted = new Set();
   let current = null;
-  function setMode({ id, payload = null }, { scroll = false } = {}) {
+  function setMode({ id, payload = null }) {
     const previous = current;
     current = id;
     showMode(id);
     if (previous && previous !== id) getMode(previous).stop();
-    // A new mode starts at its title, not at the old mode's scroll offset (which hid it under the header).
-    if (scroll && previous !== id && globalThis.scrollY > 0) globalThis.scrollTo?.({ top: 0, behavior: 'instant' });
+    stage.show({ id });
     if (payload == null) history.replaceState(null, '', '#' + id);
     if (!mounted.has(id)) {
       mounted.add(id);
-      getMode(id).mount(document.getElementById(id), context);
+      const section = document.getElementById(id);
+      getMode(id).mount(section, context);
+      scrollFromAround(document, section); // the header and the hub do not scroll: their scrolling keys go to the section
     }
     getMode(id).resume(payload);
   }
   const tabs = [...document.querySelectorAll('.top .toggle button')];
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => { if (tab.dataset.mode !== current) setMode({ id: tab.dataset.mode }, { scroll: true }); });
+    tab.addEventListener('click', () => { if (tab.dataset.mode !== current) setMode({ id: tab.dataset.mode }); });
     tab.addEventListener('keydown', (event) => {
       const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
       if (next == null) return;
@@ -169,44 +144,19 @@ function init(data) {
     });
   });
 
-  const collection = createCollection({ context, cards: saved.sync });
-
-  // ---------- photos and their credits (the list is built when opened) ----------
-  function renderCredits() {
-    if (!$('#credits').open || $('#creditList').children.length) return;
-    const frag = document.createDocumentFragment();
-    for (const [name, p] of Object.entries(portraits).sort(([a], [b]) => a.localeCompare(b))) {
-      const li = document.createElement('li');
-      if (!p) continue;
-      const href = safeUrl(p.page, CREDIT_HOSTS);
-      const text = p.mv ? 'still from an official music video' : `${p.author}, ${p.license}`;
-      const credit = href ? Object.assign(document.createElement('a'), {
-        href, target: '_blank', rel: 'noopener noreferrer', textContent: text,
-      }) : text;
-      li.append(`${name}: `, credit, p.mv ? '' : ' (cropped)');
-      frag.append(li);
-    }
-    $('#creditList').replaceChildren(frag);
-  }
-  $('#credits').addEventListener('toggle', renderCredits);
   portraitsReady.then((index) => {
     if (!index || typeof index !== 'object' || Array.isArray(index)) return;
     Object.assign(portraits, index);
-    // Cards drawn before the photos were there show a video still: give them their photo and its credit.
+    // Cards drawn before the photos were there show a name: give them their photo.
     document.querySelectorAll('.card[data-kind="artist"]').forEach((card) => {
       const portrait = portraits[card.dataset.id];
-      const img = safeUrl(portrait?.img, IMAGE_HOSTS);
-      if (!img || !card.querySelector('.art')) return;
-      setCardImage(card, { kind: 'artist', title: card.dataset.id, img, yt: portrait.mv });
-      if (card.nextElementSibling?.matches('.credit')) card.nextElementSibling.replaceWith(creditLine(portrait));
+      if (portrait?.img && !portrait.mv) setCardImage(card, { kind: 'artist', title: card.dataset.id, img: portrait.img });
     });
-    renderCredits();
   });
 
   // ---------- start ----------
-  showCount(count());
   addEventListener('hashchange', () => setMode(parseHash(location.hash)));
-  addEventListener('pagehide', () => { getMode(current).stop(); collection.stop(); });
+  addEventListener('pagehide', () => getMode(current).stop());
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });
   setMode(parseHash(location.hash));
 }

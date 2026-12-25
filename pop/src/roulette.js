@@ -1,472 +1,416 @@
-// Roulette, in three steps:
-//  1. every artist is on the wheel; spin to draw the finalists,
-//  2. showdown: the wheel holds only the finalists, the first to enough hits wins,
-//  3. the winner's songs go on the wheel, the same way, and the MV plays.
-// round.js has the two round lengths. One deck per side.
+// Spin. One spin picks an artist and then one of their songs, and the video is there. A showdown (settings) takes the
+// same way with finalists: draw them, then spin between them until one has enough hits, for the artist and for the song.
+//
+// One round is a chain of steps, each waiting for the dial or for a short look at a result. `turn` is raised whenever
+// something else begins; a step that finds another turn than its own stops there. What is drawn is drawn before the dial
+// moves (stage.js), so leaving the page or the mode in the middle never changes a result: the round ends unseen, and its
+// video waits, silent, for the visitor to come back.
 import * as G from './game.js';
-import { reveal, creditLine, reduced } from './cards.js';
-import { createWheel } from './wheel.js';
+import { byline, el, reduced, songModel } from './cards.js';
+import { bare, byLetter, fitName, initial, split } from './type.js';
+import { createPicture, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
-import { ROUNDS, saveRound } from './round.js';
+import { ROUNDS } from './round.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
+import { videoThumbnail } from '../../src/validation.js';
 
-const wait = (ms) => new Promise((r) => setTimeout(r, reduced.matches ? Math.min(ms, 60) : ms));
-// A wheel stays readable up to about 24 slices (15° each). Bigger decks still draw from every
-// entry; the wheel shows a fresh random 24 that always includes the one the draw picked.
-export const MAX_SLICES = 24;
-// The second half of a double click or double tap, not a wish to stop the wheel.
-const DOUBLE = 450;
+const LOOK = 1250, LOOK_SONG = 750;  // ms: how long a result stands before it goes on by itself
+const UNREADABLE = 26;               // names a second
 
-// Autoplay, kept in the browser. on: when the MV ends, the next round
-// plays by itself. same: keep the artist and draw another of their songs.
-export function normalizeAutoplay(value) {
-  const saved = value ?? {};
-  return {
-    on: Object.hasOwn(saved, 'on') && saved.on === true,
-    same: Object.hasOwn(saved, 'same') && saved.same === true,
-  };
-}
-function loadAutoplay(key) {
-  try { return normalizeAutoplay(JSON.parse(localStorage.getItem(key))); } catch { return normalizeAutoplay(); }
-}
-
-const markup = (config) => `
-  <p class="deck-note" id="deckNote"></p>
-  <div class="deck" id="deck-${config.deck}"></div>
-  <template id="rouletteTpl">
-    <ol class="steps" aria-label="Progress">
-      <li data-step="artist" class="on">Artist</li>
-      <li data-step="song">Song</li>
-      <li data-step="mv">MV</li>
-    </ol>
-    <div class="wheel-zone">
-      <div class="wheel-wrap">
-        <div class="pointer" aria-hidden="true"></div>
-        <canvas class="wheel-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas>
-        <div class="sector" aria-hidden="true"></div>
-        <div class="wheel-peek" aria-hidden="true" hidden></div>
-        <button class="spin" type="button">SPIN</button>
-      </div>
-      <div class="wheel-side">
-        <p class="readout" aria-hidden="true"></p>
-        <p class="hint" role="status">Loading…</p>
-        <div class="lineup">
-          <span>Finalists <span class="tally"></span></span>
-          <span class="rounds" role="group" aria-label="Round length">
-            <span aria-hidden="true">Round</span>
-            <button class="chip-btn" type="button" data-round="quick" aria-pressed="false"></button>
-            <button class="chip-btn" type="button" data-round="full" aria-pressed="false"></button>
-          </span>
-        </div>
-        <div class="hand"></div>
-        <div class="row-btns">
-          <button class="ghost another" type="button" hidden>Another song</button>
-          <button class="ghost auto" type="button">Choose for me</button>
-          <button class="ghost restart" type="button" hidden>Start over</button>
-          <details class="autoplay">
-            <summary class="ghost">Auto <span class="auto-state">off</span></summary>
-            <div class="auto-menu">
-              <label class="switch"><input type="checkbox" data-auto="on"><span>Autoplay<small>When the MV ends, the next round starts by itself</small></span></label>
-              <label class="switch"><input type="checkbox" data-auto="same"><span>Same artist<small>Keep this artist and draw another of their songs</small></span></label>
-            </div>
-          </details>
-        </div>
-      </div>
+const markup = () => `
+  <div class="readout">
+    <ul class="finalists" hidden></ul>
+    <p class="over"></p>
+    <p class="hint"></p>
+    <button class="text-btn take" type="button" hidden></button>
+    <p class="name"></p>
+    <p class="pairs aside" hidden><button class="text-btn rest" type="button">Choose for me</button><button class="text-btn restart" type="button">Start over</button></p>
+  </div>
+  <div class="watch" hidden>
+    <div class="player-slot"><div class="player"></div></div>
+    <div class="watch-text">
+      <h2></h2>
+      <p class="by"></p>
+      <p class="new" hidden>New in your collection</p>
+      <button class="text-btn another" type="button"></button>
     </div>
-    <div class="result" role="group" tabindex="-1" hidden>
-      <div class="big-slot"></div>
-      <div class="player-slot">
-        <div class="player"></div>
-        <p class="now"></p>
-      </div>
-    </div>
-  </template>`;
+  </div>
+  <p class="sr-only said" role="status"></p>`;
 
 let game;
 export const rouletteMode = {
-  id: 'roulette',
-  label: 'Roulette',
-  markup,
-  mount(section, context) {
-    section.querySelector('#deckNote').textContent = context.config.deckNote;
-    game = createRoulette(section.querySelector('.deck'), section.querySelector('template'), context);
-  },
+  id: 'roulette', label: 'Spin', level: 'idle', hub: 'Spin', markup,
+  mount(section, context) { game = createRoulette(section, context); },
   stop() { game.stop(); },
   resume() {},
 };
 
-function createRoulette(section, template, { config, deck, songsById, portraits, round, win, artistCard, songCard, sound, createPlayer }) {
-  const pool = deck.artists, noun = config.noun, autoKey = config.storage + '.autoplay';
-  section.append(template.content.cloneNode(true));
-  const $ = (s) => section.querySelector(s);
-  if (noun !== 'artist') {
-    $('[data-step=artist]').textContent = noun[0].toUpperCase() + noun.slice(1);
-    const same = $('[data-auto=same]').parentElement.querySelector('span');
-    same.firstChild.textContent = `Same ${noun}`;
-    same.querySelector('small').textContent = `Keep this ${noun} and draw another of their songs`;
-  }
-  if (!pool.length) {
-    $('.spin').disabled = true;
-    $('.auto').disabled = true;
-    $('.autoplay').hidden = $('.rounds').hidden = true;
-    $('.hint').textContent = `No ${noun}s are available in this deck yet.`;
+const any = (list) => list[Math.floor(Math.random() * list.length)];
+
+function createRoulette(section, { config, deck, songsById, portraits, settings, win, sound, createPlayer, desk: deskOf }) {
+  const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
+  const artists = byLetter(deck.artists, (a) => a.name), songsOf = (artist) => G.wheelSongs(artist, songsById, Infinity);
+  const away = () => !!section.closest('[hidden]'); // another mode is on screen
+  const unseen = () => away() || document.hidden;
+  const readout = $('.readout'), nameNode = $('.name'), hint = $('.hint'), over = $('.over'), take = $('.take');
+  const picture = createPicture();
+  readout.prepend(picture.node);
+  if (!artists.length) {
+    hint.textContent = `There are no ${noun}s here yet.`;
     return { stop() {} };
   }
-  const away = () => !!section.closest('[hidden]'); // another mode is on screen
-  const gate = createTabGate();     // the next Auto round waits for the visitor to look at the tab again
-  const viewGate = createTabGate(); // and so does scrolling to a result
-  const wheel = createWheel($('.wheel-canvas'));
+
+  let turn = 0;           // see above
+  let phase = 'idle';     // idle | spin | look (a result stands) | next (a showdown waits for a press) | watch
+  let skip = null;        // ends a look
+  let artist = null, song = null;
+  let duel = null, items = null, stage = 'artist'; // the showdown: its rules, what it spins over, and which half it is
+  let band = null;
+
+  // ---------- keep playing ----------
+  const gate = createTabGate(); // the next round waits for the visitor to look at the tab again
   const player = createPlayer($('.player'), {
-    onEnd: (token) => autoplay.end(token),
-    onFail: (token) => autoplay.fail(token),
-    onPlay: (token) => autoplay.play(token),
-    onBlocked: (token) => autoplay.blocked(token),
+    onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token), onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
   });
-  const auto = loadAutoplay(autoKey);
-  let roundGeneration = 0;
-  let chain = 0; // raised when a run of automatic spins has to end after the current one
-  const autoplay = createAutoAdvance({
-    enabled: auto.on, isActive: () => !away(),
-    advance: () => gate.run(autoNext),
-    onPause: (paused) => paused ? player.showAutoPaused(() => autoplay.resume()) : player.clearAutoPaused(),
+  const auto = createAutoAdvance({
+    enabled: settings.keep.on, isActive: () => !away(), advance: () => gate.run(playOn),
+    onPause: (paused) => (paused ? player.showAutoPaused(() => auto.resume()) : player.clearAutoPaused()),
   });
-  function invalidate(stopPlayback = true) {
-    roundGeneration++;
-    gate.cancel();
-    viewGate.cancel();
-    autoplay.invalidate();
-    if (stopPlayback) player.stop();
-  }
-  const hear = (name, ...args) => { if (!away()) sound[name](...args); };
-  // stage: 'artist' | 'song' | 'done'. items: what the current stage spins over. duel: its rules.
-  let stage = 'artist', items = [], duel = null, chosen = null, busy = false, slots = [];
+  settings.on('keep', ({ on }) => { if (on !== auto.enabled) auto.setEnabled(on, { start: phase === 'watch' }); });
+  settings.on('round', () => { if (phase === 'idle') idle(); });
 
-  const label = (it) => (stage === 'artist' ? it.name : it.t);
-  const plural = () => (stage === 'artist' ? `${noun}s` : 'songs');
-  const make = (it, opts) => (stage === 'artist' ? artistCard : songCard)(it, opts);
-  const hint = (t) => { $('.hint').textContent = t; };
-  /** Hide or show a control. The keyboard moves on to `next` when it was on a control that goes away. */
-  function setHidden(node, hidden, next = $('.spin')) {
-    const focused = hidden && node.contains(document.activeElement);
+  // ---------- what is written large ----------
+  let shown = { text: '', at: 0 };
+  function room() {
+    const { side, short, wide, head, nameW, nameB } = desk.area;
+    if (!side) {
+      const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60;
+      if (list) return { w: nameW, h: nameB - head - list - 40, top: 100 };
+      return landed ? { w: nameW, h: Math.max(56, Math.min(150, innerHeight * 0.17)), top: wide ? 144 : 120 } : { w: nameW, h: nameB - head - 60, top: wide ? 200 : 144 };
+    }
+    return { w: nameW, h: nameB - head - (short ? 36 : 56), top: short ? 88 : 200 };
+  }
+  function setName(text, speed = 0) {
+    const now = performance.now(), fast = speed > UNREADABLE;
+    if (fast && now - shown.at < 80) return;
+    shown = { text, at: now };
+    const { size, lines, long, note } = fitName(fast && stage === 'artist' ? initial(text) : text, room());
+    nameNode.className = `name${fast ? ' fast' : ''}${long ? ' long' : ''}`;
+    nameNode.style.fontSize = `${size}px`;
+    nameNode.replaceChildren(...lines.map((line) => el('span', '', line)), ...(note ? [el('span', 'note', note)] : []));
+  }
+  const say = (text) => { $('.said').textContent = text; };
+  const setHint = (text) => { hint.textContent = text; };
+  /** Hide a control. The keyboard goes on at the hub when it was on it. */
+  function hide(node, hidden = true) {
+    const held = hidden && node.contains(document.activeElement);
     node.hidden = hidden;
-    if (focused) next.focus({ preventScroll: true });
+    if (held) desk.focusHub();
   }
-  const setBusy = (node, busyNow) => node.setAttribute('aria-disabled', String(busyNow)); // `disabled` would drop the focus
-  const scrollTo = (node, block) => node.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block });
 
-  const steps = (on) => section.querySelectorAll('.steps li').forEach((li, i) => {
-    const idx = ['artist', 'song', 'mv'].indexOf(on);
-    li.classList.toggle('on', i === idx);
-    li.classList.toggle('done', i < idx);
+  // ---------- what is on the dial ----------
+  const bandOf = {
+    artists: () => ({
+      kind: 'artists', count: artists.length, label: (i) => bare(artists[i].name), full: (i) => artists[i].name,
+      mark: (i) => { const letter = initial(artists[i].name); return i === 0 || letter !== initial(artists[i - 1].name) ? letter : null; },
+    }),
+    songs: (list) => ({ kind: 'songs', count: list.length, label: (i) => bare(list[i].t), full: (i) => list[i].t }),
+    few: (list, nameOf) => ({ kind: 'few', count: list.length, label: (i) => bare(nameOf(list[i])), full: (i) => nameOf(list[i]) }),
+  };
+  function engrave(next, at, options) { band = next; return desk.engrave(next, at, options); }
+  const nameOf = (item) => (stage === 'artist' ? item.name : item.t);
+
+  Object.assign(desk.on, {
+    tick(index, speed) {
+      if (phase === 'watch') return;
+      setName(band.full(index), speed);
+      if (band.kind === 'songs') picture.light(speed > UNREADABLE ? -1 : index);
+    },
+    flick(speed) {
+      if (desk.busy || !['idle', 'watch', 'next'].includes(phase)) return false;
+      go(speed);
+      return true;
+    },
+    place() { if (shown.text) { shown.at = 0; setName(shown.text); } picture.refit(); },
   });
-
-  /** Big draw: more open entries than the wheel can show legibly. */
-  const windowed = () => duel.phase === 'draw' && duel.n - duel.fin.length > MAX_SLICES;
-  let view = null; // item indexes on the wheel while windowed, else null
-
-  function drawWheel() {
-    if (windowed()) { showWindow(null); return; }
-    view = null;
-    const w = duel.wheel();
-    wheel.set(w.map((s) => label(items[s.index])), w.map((s) => s.taken), duel.phase === 'duel'
-      ? `Wheel with the ${duel.fin.length} finalists` : `Wheel with ${items.length} ${plural()}`);
+  /** By hand to a name: it can be chosen. */
+  function turned(index) {
+    if (phase !== 'idle') return;
+    setHint('');
+    setName(artists[index].name);
+    take.textContent = `Choose ${bare(artists[index].name)}`;
+    take.hidden = false;
   }
 
-  /** A random MAX_SLICES of the entries not drawn yet, with `target` (the draw's pick) among them. */
-  function showWindow(target) {
-    const open = [];
-    for (let i = 0; i < items.length; i++) if (i !== target && !duel.fin.includes(i)) open.push(i);
-    view = G.shuffle(open).slice(0, MAX_SLICES - (target == null ? 0 : 1));
-    if (target != null) view.splice(Math.floor(Math.random() * (view.length + 1)), 0, target);
-    wheel.set(view.map((i) => label(items[i])), view.map(() => false), `Wheel with ${view.length} of ${items.length} ${plural()}`);
+  // ---------- the screens ----------
+  function screen(watching) {
+    if (watching) hide(readout); else { player.stop(); hide($('.watch')); }
+    (watching ? $('.watch') : readout).hidden = false;
+  }
+  function reset() {
+    hide(take);
+    hide($('.finalists'));
+    hide($('.aside'));
+    picture.hide();
+    over.textContent = '';
+    setHint('');
+    readout.className = 'readout';
+  }
+  const RULES = { quick: 'Three finalists. The first to two wins, then their songs.', full: 'Five finalists. The first to three wins, then their songs.' };
+  function idle() {
+    phase = 'idle';
+    stage = 'artist';
+    duel = artist = song = null;
+    screen(false);
+    reset();
+    if (band?.kind !== 'artists') engrave(bandOf.artists(), 0);
+    desk.on.turned = turned;
+    desk.level('idle');
+    desk.hub('Spin', press);
+    setHint(RULES[settings.round] ?? `Spin picks ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}, then ${noun === 'title' ? 'a song from it' : 'one of their songs'}.`);
+    setName(`${artists.length} ${noun}s`);
   }
 
-  function pips(f) {
-    const n = duel.hits[f];
-    return '●'.repeat(n) + '○'.repeat(Math.max(0, duel.target - n));
-  }
-
-  /** Put a stage's pool on the wheel: every artist, or every song of the chosen artist. */
-  function startStage(next, list) {
-    stage = next; items = list; duel = new G.Duel(list.length, ROUNDS[round]); slots = [];
-    $('.hand').replaceChildren(...Array.from({ length: duel.needed }, () => {
-      const empty = document.createElement('div');
-      empty.className = 'fin empty';
-      empty.setAttribute('aria-hidden', 'true');
-      return empty;
-    }));
-    $('.tally').textContent = '0 / ' + duel.needed;
-    $('.readout').textContent = stage === 'artist' ? 'Draw your finalists' : chosen.name;
-    drawWheel();
-    hint(view
-      ? `Spin to draw ${duel.needed} of ${list.length} ${plural()}. The wheel shows ${MAX_SLICES} at a time.`
-      : `Spin to draw ${duel.needed} finalists from ${list.length} ${plural()}.`);
-  }
-
-  /** keepResult: after a finished round the MV keeps playing below; otherwise clear the old result. */
-  function newGame(keepResult = false) {
-    if (!keepResult) { player.stop(); setHidden($('.result'), true); }
-    chosen = null;
-    $('.spin').textContent = 'SPIN';
-    $('.auto').hidden = false;
-    setHidden($('.another'), true);
-    setHidden($('.restart'), true);
-    steps('artist');
-    startStage('artist', G.shuffle(pool));
-  }
-
-  async function addFinalist(ev, fast) {
-    const box = document.createElement('div');
-    box.className = 'fin';
-    const card = make(items[ev.index], { size: 'mini', faceDown: true });
-    const p = Object.assign(document.createElement('span'), { className: 'pips', textContent: '' });
-    box.append(card, p);
-    $('.hand .empty').replaceWith(box);
-    $('.tally').textContent = ev.count + ' / ' + ev.needed;
-    slots.push({ card, p });
-    if (!fast) await wait(80);
-    reveal(card);
-  }
-
-  function showBig(card, extra = []) {
-    $('.big-slot').replaceChildren(card, ...extra);
-    if (document.hidden) reveal(card); else requestAnimationFrame(() => reveal(card));
-  }
-
-  async function finishArtist(fast = false) {
-    const generation = roundGeneration;
-    chosen = items[duel.winner];
-    $('.result').hidden = false;
-    $('.result').setAttribute('aria-label', `Your ${noun}: ${chosen.name}`);
-    player.stop();
-    $('.player-slot').hidden = true;
-    showBig(artistCard(chosen, { size: 'big' }), [creditLine(portraits[chosen.name])]);
-    const isNew = win('artist', chosen.name);
-    hear('chime');
-    $('.restart').hidden = false;
-    steps('song');
-    const songs = G.wheelSongs(chosen, songsById, Infinity);
-    if (songs.length === 1) {
-      // One song: no wheel to spin. Let the winner's card land, then reveal that song and play it.
-      stage = 'song'; items = songs; duel = new G.Duel(1); slots = [];
-      $('.hand').replaceChildren();
-      $('.readout').textContent = chosen.name;
-      $('.tally').textContent = '1 / 1';
-      hint(`${chosen.name} wins${isNew ? ' and joins your collection' : ''}! Its only song plays next.`);
-      if (!document.hidden) await wait(fast ? 500 : 1100);
-      if (generation !== roundGeneration) return;
-      await finishSong();
-      return;
-    }
-    startStage('song', songs);
-    hint(`${chosen.name} wins${isNew ? ' and joins your collection' : ''}! ${$('.hint').textContent}`);
-  }
-
-  async function finishSong() {
-    const song = items[duel.winner];
-    // The winner of round one stays named next to its song instead of vanishing.
-    const drawnFor = Object.assign(document.createElement('p'), { className: 'drawn-for' });
-    drawnFor.append('♥ Drawn for ', Object.assign(document.createElement('b'), { textContent: chosen.name }));
-    showBig(songCard(song, { size: 'big' }), [drawnFor]);
-    hear('fanfare', song.o <= 10 ? 'legendary' : undefined);
-    const isNew = win('song', song.id);
-    $('.player-slot').hidden = false;
-    // The visitor may have gone to another mode during the spin: never start sound in a hidden section.
-    const token = autoplay.begin();
-    if (away()) player.cue(song.id, token); else player.play(song.id, token);
-    $('.now').replaceChildren('Now playing: ', Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
-    // The hint is a status message, so this is also how a screen reader hears the result.
-    hint(`${song.t} by ${song.by} wins${isNew ? ' and joins your collection' : '. You already have this card'}. Spin again?`);
-    $('.result').setAttribute('aria-label', `Your song: ${song.t} by ${song.by}`);
-    stage = 'done';
-    $('.spin').textContent = 'AGAIN';
-    $('.readout').textContent = song.t;
-    setHidden($('.auto'), true, $('.result'));
-    $('.another').hidden = G.wheelSongs(chosen, songsById, Infinity).length < 2; // one song: nothing to redo
-    $('.another').textContent = `Another ${chosen.name} song`;
-    steps('mv');
-    // Land with the result's top just under the sticky header (html scroll-padding-top), never behind it.
-    viewGate.run(() => { if (!away()) scrollTo($('.result'), 'start'); });
-  }
-
-  /** One spin of the current stage. */
-  async function step(fast = false) {
-    const generation = roundGeneration;
-    const wasWindowed = windowed();
-    const ev = duel.spin();
-    hint(fast ? 'Spinning…' : 'Tap again to stop early.'); // the old result never sits beside a new spin
-    const name = label(items[ev.index]);
-    let segment = ev.segment;
-    if (wasWindowed) { showWindow(ev.index); segment = view.indexOf(ev.index); }
-    const readout = $('.readout');
-    const onTick = (t) => {
-      readout.textContent = t;
-      hear('tick');
-    };
-    // Hidden tab: no animation, but the wheel and title still land on the result so they never disagree with the hint.
-    if (!document.hidden) {
-      if (!fast && !reduced.matches) $('.spin').textContent = 'STOP';
-      await wheel.spin(segment, onTick, fast);
-      if (generation === roundGeneration && !fast) $('.spin').textContent = '…';
-    }
-    else { wheel.spin(segment, null, true); $('.readout').textContent = name; }
-    if (generation !== roundGeneration) return;
-    if (!document.hidden && !reduced.matches) {
-      hear('clack');
-      readout.animate([{ transform: 'translateY(5px)', opacity: .65 }, { transform: 'none', opacity: 1 }],
-        { duration: 240, easing: 'ease-out' });
-      if (!fast) await wait(320);
-      if (generation !== roundGeneration) return;
-    }
-    if (ev.kind === 'draw') {
-      await addFinalist(ev, fast);
-      if (generation !== roundGeneration) return;
-      if (duel.phase === 'duel') {
-        // Keep the last name under the pin through its card reveal.
-        if (!fast && !document.hidden) await wait(460);
-        if (generation !== roundGeneration) return;
-        drawWheel();
-        slots.forEach((s, f) => { s.p.textContent = pips(f); });
-        hint(`Showdown! First to ${duel.target} hits wins.`);
-      } else hint(`${name} drawn (${ev.count} of ${ev.needed}). Spin again.`);
-      return;
-    }
-    slots.forEach((s, f) => { s.card.classList.toggle('lit', f === ev.finalist); s.p.textContent = pips(f); });
-    if (!ev.won) { hint(`${name}: ${ev.hits} of ${ev.target}. Spin again.`); return; }
-    slots.forEach((s, f) => s.card.classList.toggle('lose', f !== ev.finalist));
-    if (!document.hidden) await wait(fast ? 160 : 480);
-    if (generation !== roundGeneration) return;
-    if (stage === 'artist') await finishArtist(fast); else await finishSong();
-  }
-
-  async function run(fn, automatic = true) {
-    if (busy) return;
-    busy = true;
-    sound.unlock();
-    for (const button of ['.auto', '.restart', '.another']) setBusy($(button), true);
-    setBusy($('.spin'), automatic);
-    try { await fn(); } finally {
-      if (stage !== 'done') $('.spin').textContent = 'SPIN';
-      for (const button of ['.spin', '.auto', '.restart', '.another']) setBusy($(button), false);
-      busy = false;
-    }
-  }
-
-  let spunAt = -Infinity;
-  /** The Spin button and the wheel face do the same thing. A press during a spin stops it early. */
-  function press(event) {
-    const now = event.timeStamp; // when it was pressed: a slow computer may get here much later
-    if (busy) {
-      const second = event.detail !== 1 || event.pointerType === 'touch';
-      if (!second || now - spunAt > DOUBLE) wheel.brake();
-      return;
-    }
-    spunAt = now;
-    run(async () => {
-      invalidate(false);
-      if (stage === 'done') { newGame(true); return; }
-      await step();
-    }, false);
-  }
-  $('.spin').addEventListener('click', press);
-  $('.spin').addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); });
-  $('.wheel-canvas').addEventListener('click', press);
-  document.addEventListener('keydown', event => {
-    if (event.code !== 'Space' || event.target !== document.body || away()) return;
-    event.preventDefault();
-    if (!event.repeat) $('.spin').click();
-  });
-  /** Play every remaining spin of the round quickly, until it is done or the visitor leaves. */
-  async function finishRound() {
-    const generation = roundGeneration, mine = ++chain;
-    while (stage !== 'done' && generation === roundGeneration && mine === chain) await step(true);
-  }
-  // Keeps whatever has been drawn so far.
-  $('.auto').addEventListener('click', () => run(async () => { invalidate(false); await finishRound(); }));
-  $('.restart').addEventListener('click', () => { if (!busy) { invalidate(); newGame(); } });
-
-  /** Same artist, new song: redo the song draw and showdown. skipId leaves that song off the wheel. */
-  function againSameArtist(skipId) {
-    $('.spin').textContent = 'SPIN';
-    $('.auto').hidden = false;
-    setHidden($('.another'), true);
-    steps('song');
-    const songs = G.wheelSongs(chosen, songsById, Infinity);
-    startStage('song', skipId ? songs.filter((s) => s.id !== skipId) : songs);
-    hint(`Still ${chosen.name}. ${$('.hint').textContent}`);
-  }
-  // The current MV keeps playing until a new song wins.
-  $('.another').addEventListener('click', () => {
-    if (busy || !chosen) return;
-    invalidate(false);
-    againSameArtist();
-    scrollTo($('.wheel-zone'), 'nearest');
-  });
-
-  /** After the MV ends: play the next round quickly, like Choose for me. Only in the deck on screen. */
-  function autoNext() {
-    if (away()) return;
-    run(async () => {
-      if (stage === 'done' && auto.same && chosen && G.wheelSongs(chosen, songsById, Infinity).length > 1) {
-        againSameArtist(items[duel.winner].id); // never the song that just played
-        if (duel.phase === 'done') { await finishSong(); return; } // one song left: nothing to spin
-      } else if (stage === 'done') newGame(true);
-      await finishRound();
+  /** Let a result stand for a moment. Skip ends it. */
+  function look(ms) {
+    if (unseen()) return Promise.resolve();
+    phase = 'look';
+    desk.hub('Skip', press);
+    return new Promise((done) => {
+      const timer = setTimeout(end, reduced.matches ? Math.min(ms, 700) : ms);
+      function end() { clearTimeout(timer); skip = null; done(); }
+      skip = end;
     });
   }
+  /** Turn to a result. -> false when another turn began meanwhile */
+  async function spin(index, mine, options) {
+    phase = 'spin';
+    desk.hub('Stop', press);
+    const at = await desk.spinTo(index, options);
+    return at !== null && mine === turn;
+  }
 
-  function renderRound() {
-    for (const [id, { label: name, finalists, target }] of Object.entries(ROUNDS)) {
-      const button = $(`[data-round=${id}]`);
-      button.textContent = name;
-      button.title = `${finalists} finalists, first to ${target} hits`;
-      button.setAttribute('aria-pressed', String(id === round));
+  // ---------- one round ----------
+  function press() {
+    if (phase === 'spin') desk.brake();
+    else if (phase === 'look') skip?.();
+    else go();
+  }
+  /** The next step of the round, or a new one. speed: the dial was thrown by hand. */
+  function go(speed = 0) {
+    if (phase === 'next') return run((mine) => step(mine, { flick: speed }));
+    return run((mine) => begin(mine, speed));
+  }
+  async function run(work) {
+    const mine = ++turn;
+    gate.cancel();
+    auto.invalidate();
+    player.clearAutoPaused();
+    desk.busy = true;
+    desk.on.turned = null; // only at rest can a name be chosen by hand
+    try { await work(mine); } finally { if (mine === turn) desk.busy = false; }
+  }
+
+  async function begin(mine, flick = 0, fast = false) {
+    stage = 'artist';
+    song = null;
+    screen(false);
+    reset();
+    if (settings.round !== 'one') {
+      artist = null;
+      startDuel(artists);
+      if (fast) await rest(mine); else await step(mine, { flick });
+      return;
     }
+    duel = null;
+    if (band?.kind !== 'artists') await engrave(bandOf.artists(), Math.max(0, artists.indexOf(artist)), { soft: true });
+    if (mine !== turn) return;
+    desk.level('idle', 420);
+    setName(band.full(desk.index), UNREADABLE + 1);
+    say('Spinning');
+    const next = any(artists);
+    preload(next);
+    if (!await spin(artists.indexOf(next), mine, { least: 60, seconds: 3.4, flick })) return;
+    if (!await meet(next, mine)) return;
+    await songSpin(mine);
   }
-  $('.rounds').addEventListener('click', (event) => {
-    const next = event.target.closest('[data-round]')?.dataset.round;
-    if (!next || next === round) return;
-    round = next;
-    saveRound(round);
-    renderRound();
-    const { label: name, finalists, target } = ROUNDS[round];
-    const rules = `${name} round: ${finalists} finalists, first to ${target} hits.`;
-    // Nothing drawn yet: it counts at once. Otherwise the draw on the table keeps its rules.
-    if (!busy && stage !== 'done' && !duel.fin.length) { startStage(stage, items); hint(`${rules} ${$('.hint').textContent}`); }
-    else hint(`${rules} It starts with the next draw.`);
-  });
 
-  const menu = $('.autoplay');
-  function renderAuto() {
-    const [on, same] = menu.querySelectorAll('input');
-    on.checked = auto.on;
-    same.checked = auto.same;
-    same.disabled = !auto.on;
-    menu.classList.toggle('is-on', auto.on);
-    menu.querySelector('.auto-state').textContent = !auto.on ? 'off' : auto.same ? `same ${noun}` : 'on';
+  const pictures = new Map(); // keeps a picture that is on its way
+  function preload(next) {
+    const src = photoOf(portraits[next.name]);
+    if (!src || pictures.has(src)) return;
+    pictures.set(src, Object.assign(new Image(), { referrerPolicy: 'no-referrer', src }));
   }
-  menu.querySelectorAll('input').forEach((input) => input.addEventListener('change', () => {
-    auto[input.dataset.auto] = input.checked;
-    try { localStorage.setItem(autoKey, JSON.stringify(auto)); } catch {}
-    if (input.dataset.auto === 'on') autoplay.setEnabled(auto.on);
-    renderAuto();
-  }));
-  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  menu.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+
+  /** The artist is there: the photo or the songs, the name, the colour. won: false when the visitor chose the name. */
+  async function meet(next, mine, { won = true } = {}) {
+    artist = next;
+    const isNew = won && win('artist', artist.name);
+    reset();
+    readout.classList.add('landed');
+    over.textContent = subtitle(artist);
+    desk.level('landed', 460);
+    setName(artist.name);
+    if (!away()) {
+      picture.show(artist, portraits[artist.name], songsOf(artist));
+      if (won) { desk.flood(); sound.chime(); }
+    }
+    say(`${artist.name}${isNew ? '. New in your collection' : ''}`);
+    await look(LOOK);
+    return mine === turn;
+  }
+  const subtitle = (a) => (a.group && a.group !== a.name ? a.group : a.bands?.length ? a.bands.join(', ') : '');
+
+  /** One of the artist's songs. not: the song that just played. */
+  async function songSpin(mine, not = null) {
+    stage = 'song';
+    const list = songsOf(artist), open = list.filter((s) => s !== not);
+    if (list.length > 1) {
+      await engrave(bandOf.songs(list), Math.max(0, list.indexOf(not)), { soft: true });
+      if (mine !== turn) return;
+      over.textContent = bare(artist.name);
+      setName(band.full(desk.index));
+      if (!await spin(list.indexOf(any(open)), mine, { least: 16, seconds: 2.4 })) return;
+    }
+    await finish(list.length > 1 ? list[desk.index] : list[0], mine);
+  }
+
+  async function finish(winner, mine) {
+    song = winner;
+    const isNew = win('song', song.id), model = (config.songModel ?? songModel)(song, {});
+    over.textContent = bare(artist.name);
+    setName(song.t);
+    if (band.kind === 'songs') picture.light(desk.index);
+    if (!away()) { desk.flood(); sound.chime(); }
+    await look(LOOK_SONG);
+    if (mine !== turn) return;
+    phase = 'watch';
+    screen(true);
+    const [title, note] = split(song.t), heading = $('.watch h2');
+    heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
+    heading.classList.toggle('long', title.length > 22);
+    $('.watch .by').textContent = byline(model);
+    $('.watch .new').hidden = !isNew;
+    const other = $('.another');
+    other.hidden = songsOf(artist).length < 2;
+    other.textContent = noun === 'title' ? 'Another song from it' : artist.name.length > 16 ? 'Another of their songs' : `Another ${artist.name} song`;
+    desk.hub('Spin again', press, { dark: true });
+    desk.level('watch');
+    section.scrollTop = 0;
+    engrave(bandOf.artists(), artists.indexOf(artist), { soft: true });
+    say(`${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
+    // The visitor may have gone to another mode during the round: never start sound in a hidden section.
+    const token = auto.begin();
+    if (away()) player.cue(song.id, token); else player.play(song.id, token);
+  }
+
+  take.addEventListener('click', () => {
+    const next = artists[desk.index];
+    desk.focusHub();
+    run(async (mine) => { if (await meet(next, mine, { won: false })) await afterArtist(mine); });
   });
-  renderAuto();
-  renderRound();
-  newGame();
+  const afterArtist = (mine) => { if (settings.round === 'one') return songSpin(mine); stage = 'song'; startDuel(songsOf(artist)); return waitOrFinish(mine); };
+  $('.another').addEventListener('click', () => {
+    const before = song;
+    desk.focusHub();
+    run(async (mine) => { await again(mine, before); });
+  });
+  async function again(mine, before, fast = false) {
+    stage = 'song';
+    screen(false);
+    reset();
+    readout.classList.add('landed');
+    desk.level('landed');
+    if (settings.round === 'one') {
+      picture.show(artist, portraits[artist.name], songsOf(artist));
+      await songSpin(mine, before);
+      return;
+    }
+    startDuel(songsOf(artist).filter((s) => s !== before));
+    if (duel.phase === 'done') await finish(items[0], mine);
+    else if (fast) await rest(mine);
+    else await step(mine);
+  }
+
+  // ---------- a showdown ----------
+  function startDuel(list) {
+    items = list;
+    duel = new G.Duel(list.length, ROUNDS[settings.round]);
+    picture.hide();
+    setHint('');
+    readout.classList.add('landed', 'duel');
+    over.textContent = stage === 'song' ? bare(artist.name) : '';
+    $('.finalists').hidden = $('.aside').hidden = duel.phase === 'done';
+    renderDuel();
+    engrave(stage === 'artist' ? bandOf.artists() : bandOf.few(items, nameOf), 0, { soft: true });
+    desk.level('landed', 420);
+    setName(stage === 'artist' ? `${items.length} ${noun}s` : `${items.length} songs`);
+  }
+  function renderDuel() {
+    const best = Math.max(1, ...duel.hits);
+    $('.finalists').replaceChildren(...Array.from({ length: duel.needed }, (_, f) => {
+      if (f >= duel.fin.length) return el('li', 'empty', `Finalist ${f + 1}`);
+      const marks = el('span', 'hits', ...Array.from({ length: duel.target }, (_, k) => el('i', k < duel.hits[f] ? 'on' : '')));
+      marks.setAttribute('role', 'img');
+      marks.setAttribute('aria-label', `${duel.hits[f]} of ${duel.target}`);
+      return el('li', duel.hits[f] === best ? 'lead' : '', el('b', '', bare(nameOf(items[duel.fin[f]]))), marks);
+    }));
+  }
+  /** One spin of the showdown. */
+  async function step(mine, { fast = false, flick = 0 } = {}) {
+    const drawing = duel.phase === 'draw';
+    const event = duel.spin(), at = drawing ? event.index : event.finalist;
+    const pace = fast ? { least: 12, seconds: 0.9 } : drawing ? { least: Math.min(40, items.length * 2), seconds: 2.6, flick } : { least: 12, seconds: 2, flick };
+    if (!await spin(at, mine, pace)) return;
+    const name = nameOf(items[event.index]);
+    setName(name);
+    renderDuel();
+    if (!unseen()) sound.clack();
+    if (event.won) {
+      if (!fast) await look(LOOK_SONG);
+      if (mine !== turn) return;
+      if (stage === 'song') { await finish(items[duel.winner], mine); return; }
+      if (await meet(items[duel.winner], mine)) await afterArtist(mine);
+      return;
+    }
+    if (drawing && duel.phase === 'duel') {
+      say(`${name}. All finalists are there. The first to ${duel.target} wins.`);
+      if (!fast) await look(LOOK_SONG);
+      if (mine !== turn) return;
+      await engrave(bandOf.few(duel.fin.map((i) => items[i]), nameOf), duel.fin.length - 1, { soft: true });
+      if (mine !== turn) return;
+    } else say(drawing ? `${name}, finalist ${event.count} of ${event.needed}` : `${name}, ${event.hits} of ${event.target}`);
+    waitForPress();
+  }
+  function waitForPress() { phase = 'next'; desk.hub('Spin', press); }
+  /** After the artist: their songs. One song needs no showdown. */
+  async function waitOrFinish(mine) {
+    if (duel.phase === 'done') { await finish(items[0], mine); return; }
+    waitForPress();
+  }
+  /** Every spin that is left, quickly, until the video is there or the visitor leaves. */
+  async function rest(mine) {
+    while (mine === turn && phase !== 'watch') { await step(mine, { fast: true }); if (away()) break; }
+  }
+  $('.rest').addEventListener('click', () => { if (phase === 'next') run(rest); });
+  $('.restart').addEventListener('click', () => { turn++; desk.cancel(); skip?.(); desk.busy = false; idle(); desk.focusHub(); });
+
+  /** The video has ended: the next one, without a press. */
+  function playOn() {
+    if (away() || phase !== 'watch') return;
+    const same = settings.keep.same && songsOf(artist).length > 1, before = song;
+    run((mine) => (same ? again(mine, before, true) : begin(mine, 0, true)));
+  }
+
+  idle();
   return {
-    /** Off screen: the spin on the wheel lands, its finalist stays, and nothing else starts. */
+    /** Off screen: the dial is at rest on its result. One spin ends unseen and its video waits; a showdown waits where it is. */
     stop() {
-      chain++;
       gate.cancel();
-      viewGate.cancel();
-      autoplay.setEnabled(auto.on, { start: false }); // drops a pending advance, keeps the video's attempt
+      auto.setEnabled(settings.keep.on, { start: false }); // drops a pending advance, keeps the video's attempt
       player.pause();
-      wheel.finish();
+      desk.land();
+      skip?.();
     },
   };
 }

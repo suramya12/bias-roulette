@@ -1,9 +1,14 @@
 // Short messages. YouTube allows nothing over a player, so a message goes where every player is clear of it:
 // at the bottom, under the header, or in a corner beside the player. When no place is free it waits until one is.
-import { playerRects } from './fx.js';
+
+/** The video players on screen, in window coordinates. */
+function playerRects() {
+  return [...document.querySelectorAll('.player')].map((host) => host.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth);
+}
 
 const SHOW_MS = 3200, RETRY_MS = 250;
-const PLACES = ['bottom', 'top', 'right', 'left']; // styled in pop/styles.css
+const PLACES = ['bottom', 'top', 'right', 'left']; // styled in look.css
 let waiting = [], shown = [], running = false;
 
 /** Move the stack to a place where no message touches a player. The current place wins, so it does not jump. */

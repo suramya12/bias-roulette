@@ -3,9 +3,12 @@
 // FROZEN INTERFACE (pop/modes.test.mjs). To add a mode: write its module, import it here, and add
 // one register() line at the end of this file. app.js, shell.js and the genre menu need no change.
 //
-//   register({ id, label, mount, stop, resume, markup? })
+//   register({ id, label, mount, stop, resume, markup?, level?, hub?, refresh? })
 //     id      The address and the section: #cup, <section id="cup">. Lower-case letters and digits.
 //     label   The tab, and the page title after the genre: "K-pop Cup".
+//     level, hub
+//             Optional. Where the dial stands (LEVELS in stage.js, 'list' without it) and what the hub says
+//             while the data loads.
 //     mount(section, context)
 //             Build the mode in its own <section>. Called once, when the mode is opened for the first
 //             time, with the game data loaded. The section is on screen and its header is drawn.
@@ -22,6 +25,8 @@
 //     markup(config)
 //             Optional. An HTML string for the section, drawn before the data arrives so that nothing
 //             jumps. Only fixed words and ids: put data in with textContent, in mount.
+//     refresh()
+//             Optional. The saved cards have changed in another tab while this mode is on screen.
 //
 //   context (one frozen object, the same for every mode)
 //     side        'kpop' | 'pop' | 'anime' | 'bollywood'
@@ -30,13 +35,16 @@
 //     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
 //     songsById   Map(id -> song), over all of data.songs
 //     portraits   { artist name: portrait }. Empty at first, filled in place when it has loaded.
-//     round       'quick' | 'full': the Roulette round length this visitor has when the page opens.
+//     settings    { round, keep, sound, on(name, fn), set(name, value) }: what the visitor chose (settings.js).
+//     round       'one' | 'quick' | 'full': settings.round when the page opened.
+//     desk(section) -> the dial and the hub of this mode. stage.js describes it.
 //     win(kind, id) -> true if new
 //                 Put a card in the Collection and save it. kind is 'artist' (id: its name) or 'song'.
 //     owns(kind, id) -> boolean
+//     cards() -> { a: [artist names], s: [song ids] }: what is won and still in the deck.
 //     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
 //     songCard(song, options), artistCard(artist, options) -> element
-//                 options: { size: 'big' | 'mini', faceDown, chart }. Turn a card over with reveal() in cards.js.
+//                 Picture and name, as in the Collection.
 //     createPlayer(host, { onPlay, onEnd, onFail, onBlocked }) -> { play, cue, pause, stop, ... }
 //                 The only way to show a video. player.js keeps YouTube's rules for every caller.
 //                 host is an element with the class "player". Never put anything over it.
@@ -45,6 +53,7 @@
 import { rouletteMode } from './roulette.js';
 import { top100Mode } from './top100.js';
 import { cupMode } from './cup/mode.js';
+import { collectionMode } from './collection.js';
 
 const modes = new Map();
 
@@ -74,5 +83,6 @@ export function parseHash(hash) {
 }
 
 register(rouletteMode);
-register(top100Mode);
 register(cupMode);
+register(top100Mode);
+register(collectionMode);
