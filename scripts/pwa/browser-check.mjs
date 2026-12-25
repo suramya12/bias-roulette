@@ -177,6 +177,20 @@ const checks = {
     assert.equal(await page.eval('navigator.serviceWorker.getRegistration().then((r) => !r)'), true);
   },
 
+  async 'Chrome can install it, from every page'({ site, visitor }) {
+    const page = await visitor.tab();
+    for (const at of ['', 'kpop/', 'pop/', 'anime/', 'bollywood/']) {
+      await page.go(site.url + at);
+      const { url, errors, data } = await page.cdp('Page.getAppManifest');
+      assert.equal(url, `${site.url}manifest.webmanifest`);
+      assert.deepEqual(errors, []);
+      assert.equal(new URL(JSON.parse(data).start_url, url).href, site.url);
+      const { installabilityErrors } = await page.cdp('Page.getInstallabilityErrors');
+      // A visitor of this check is a private window, where Chrome never installs anything. That is the only objection.
+      assert.deepEqual(installabilityErrors.map((error) => error.errorId).filter((id) => id !== 'in-incognito'), []);
+    }
+  },
+
   async 'a second visit loads next to nothing'({ site, visitor }) {
     const page = await visitor.tab();
     for (const at of ['', 'pop/', 'kpop/', 'anime/', 'bollywood/']) await page.go(site.url + at);

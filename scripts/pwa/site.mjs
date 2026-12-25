@@ -12,7 +12,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { kind, mapRefs, namesIn, relative, target } from './refs.mjs';
 import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+/** Written here, not in site-files.json: the build puts them together, and no page of the repository uses them. */
+const PARTS = {
+  'pwa/client.js': new URL('./client.js', import.meta.url),
+  'pwa/client.css': new URL('./client.css', import.meta.url),
+};
+const WORKER = new URL('./worker.js', import.meta.url);
+const NO_WORKER = new URL('./remove-worker.js', import.meta.url);
 const TEXT = new Set(['html', 'js', 'css', 'json', 'svg', 'txt', 'webmanifest']);
 const HASHED = new Set(['js', 'css', 'svg', 'png', 'webp', 'woff2']);
 const sha = (content) => createHash('sha256').update(content).digest('hex');
@@ -30,7 +36,7 @@ async function readFiles(root) {
     files.set(rel, TEXT.has(kind(rel)) ? body.toString('utf8').replace(/\r\n/g, '\n') : body);
   };
   for (const rel of JSON.parse(await readFile(path.join(root, 'site-files.json'), 'utf8'))) await add(rel);
-  for (const name of ['client.js', 'client.css']) await add(`pwa/${name}`, path.join(HERE, name));
+  for (const [rel, from] of Object.entries(PARTS)) await add(rel, fileURLToPath(from));
   return new Map([...files].sort(([a], [b]) => byName(a, b)));
 }
 
@@ -156,7 +162,7 @@ export async function buildFiles({ root, worker = true }) {
     for (const file of plain.get(page)) kept.set(file, out.get(file));
   }
   const copies = Object.fromEntries([...kept].sort(([a], [b]) => byName(a, b)).map(([file, body]) => [file, sha(body).slice(0, 16)]));
-  const code = (await readFile(path.join(HERE, worker ? 'worker.js' : 'remove-worker.js'), 'utf8')).replace(/\r\n/g, '\n');
+  const code = (await readFile(worker ? WORKER : NO_WORKER, 'utf8')).replace(/\r\n/g, '\n');
   const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code).slice(0, 12);
   const fill = { __BUILD__: build, __COPIES__: copies, __SMALL__: small };
   out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|SMALL)__/g, (key) => JSON.stringify(fill[key], null, 1)));

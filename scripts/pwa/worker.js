@@ -131,11 +131,10 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(scope.href)) return;
   const path = new URL(request.url).pathname.slice(scope.pathname.length).replace(/(^|\/)index\.html$/, '$1');
-  if (request.mode === 'navigate') {
-    if (path in COPIES || `${path}/` in COPIES) event.respondWith(page(event, path));
-  } else if (hasHash(path)) {
-    event.respondWith(hashedFile(event, path));
-  } else if (path in COPIES) {
-    event.respondWith(latest(event, path));
-  }
+  let answer = null;
+  if (request.mode === 'navigate') answer = path in COPIES || `${path}/` in COPIES ? page : null;
+  else if (hasHash(path)) answer = hashedFile;
+  else if (path in COPIES) answer = latest;
+  // Whatever goes wrong in here (damaged storage, a browser that differs), the visitor gets the site as if there were no worker.
+  if (answer) event.respondWith(answer(event, path).catch(() => fetch(request)));
 });
