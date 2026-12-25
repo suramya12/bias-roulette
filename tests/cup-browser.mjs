@@ -338,7 +338,9 @@ try {
         assert.equal(await page.played(), 3, 'the same match after a reload');
         assert.deepEqual(await page.pair(), was);
       }
-      await page.choose(1);
+      await sleep(300);
+      await page.tap('.cup-pair .cup-sleeve', 1); // not choose(): it reads the first cup in storage, which is the damaged one
+      await page.until(`$$('.cup-stage .cup-rail .done').length===4&&!$('.won')`, 'the next match');
       assert.deepEqual((await page.saved('kpop')).map((entry) => entry.picks), ['0101'], 'and only the good one is saved again');
       await page.shot('damaged-storage-390');
       clean(page, 'damaged storage');
