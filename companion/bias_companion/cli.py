@@ -27,7 +27,7 @@ NOTICE = ("YouTube's terms do not allow downloads unless the video's licence or 
           "You are responsible for what you save.")
 # "Caminandes 3: Llamigos" by the Blender Foundation, under a Creative Commons Attribution licence.
 OPEN_FILM = "SkVqJ1SGeL0"
-STAGES = {"checking": "checking", "downloading": "saving", "converting": "converting", "tagging": "tagging",
+STAGES = {"starting": "starting", "checking": "checking", "downloading": "saving", "converting": "converting", "tagging": "tagging",
           "waiting": "trying again", "pacing": "waiting so that YouTube does not limit this connection"}
 
 

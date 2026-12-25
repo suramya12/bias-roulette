@@ -44,14 +44,14 @@ def test_two_songs_with_one_name_are_both_kept(make_queue, until):
 def test_pause_keeps_the_data_and_resume_continues(make_queue, until):
     queue = make_queue()
     job = queue.add(song("slow"))
-    until(lambda: queue.get(job["id"])["downloaded"] > 5)
+    until(lambda: queue.get(job["id"])["downloaded"] > 500_000)
     queue.pause(job["id"])
     until(lambda: status(queue, job) == "paused")
     kept = int((queue.private / "partial" / str(job["id"]) / "media.part").read_text())
     assert kept > 4
     queue.resume(job["id"])
     until(lambda: queue.get(job["id"])["stage"] == "downloading" and queue.get(job["id"])["downloaded"])
-    assert queue.get(job["id"])["downloaded"] >= kept
+    assert queue.get(job["id"])["downloaded"] >= kept * 100_000
     until(lambda: status(queue, job) == "done")
 
 
@@ -143,7 +143,9 @@ def test_resuming_does_not_ask_youtube_again(make_queue, until):
     queue.pause(job["id"])
     until(lambda: status(queue, job) == "paused")
     queue.resume(job["id"])
-    until(lambda: status(queue, job) == "done")
+    stages = []
+    until(lambda: stages.append(queue.get(job["id"]).get("stage")) or status(queue, job) == "done")
+    assert "checking" not in stages, "and the page does not say so either"
     assert [what for _, what, _ in diary(queue)] == ["check", "download", "download", "done"]
 
 
@@ -213,7 +215,7 @@ def test_private_videos_do_not_stop_the_queue(make_queue, until):
 def test_pausing_the_queue_survives_a_restart(make_queue, until):
     queue = make_queue(1)
     job, later = queue.add(song("slow")), queue.add(song("quick"))
-    until(lambda: queue.get(job["id"])["downloaded"] > 3)
+    until(lambda: queue.get(job["id"])["downloaded"] > 300_000)
     queue.pause_all()
     until(lambda: status(queue, job) == "queued")
     assert names(queue) == ["slow", "quick"]
@@ -314,6 +316,7 @@ def test_one_song_in_many_forms_never_overwrites_a_file(make_queue, until):
     jobs = [queue.add(song("quick"), "audio", "m4a"), *(queue.add(song("quick"), "video", height) for height in ("480", "720", "1080"))]
     until(lambda: all(status(queue, job) == "done" for job in jobs))
     assert len({queue.path(job["id"]) for job in jobs}) == 4
+    assert any(queue.path(job["id"]).stem.endswith("p)") for job in jobs)
 
 
 def test_the_pace_stays_below_what_youtube_refuses(make_queue, until, monkeypatch):

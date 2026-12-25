@@ -1,6 +1,7 @@
 """Stands in for bias_companion.worker: same messages, no network. The video id says how it behaves."""
 
 import json
+import os
 import sys
 import threading
 import time
@@ -53,11 +54,11 @@ emit(type="stage", stage="downloading")
 note("download")
 part = folder / "media.part"
 for step in range(int(part.read_text()) if part.exists() else 0, 1 if behaviour.startswith("quick") else 40):
-    if stop.wait(0.02):
+    if stop.wait(float(os.environ.get("FAKE_STEP", 0.02))):
         emit(type="stopped")
         sys.exit(0)
     part.write_text(str(step))
-    emit(type="progress", downloaded=step, total=40, speed=1.0, eta=1)
+    emit(type="progress", downloaded=step * 100_000, total=4_000_000, speed=5_000_000, eta=1)
 (folder / "media.m4a").write_bytes(b"sound")
 note("done")
 emit(type="done", path=str(folder / "media.m4a"), title="From YouTube", artist="Someone")

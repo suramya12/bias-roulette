@@ -1,4 +1,5 @@
 import json
+import socket
 
 import pytest
 
@@ -77,3 +78,15 @@ def test_doctor(run, monkeypatch):
     monkeypatch.setattr(cli, "_ask_youtube", lambda: {"type": "error", "message": "YouTube refused the download.", "detail": "HTTP Error 403"})
     code, out, _ = run("doctor", "--online")
     assert code == 1 and "yt-dlp 2.0 is out" in out and "UPDATE" in out and out.endswith("Not ready.\n")
+
+
+@pytest.mark.parametrize("family, address", [(socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")])
+def test_serve_says_when_the_port_is_taken(run, family, address):
+    with socket.socket(family) as other:
+        try:
+            other.bind((address, 0))
+        except OSError:
+            pytest.skip("no IPv6 on this computer")
+        other.listen()
+        code, _, err = run("serve", "--no-open", "--port", str(other.getsockname()[1]))
+    assert code == 1 and "Another program uses port" in err

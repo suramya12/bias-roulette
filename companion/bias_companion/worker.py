@@ -124,10 +124,15 @@ class NoRoom(RuntimeError):
     pass
 
 
+def size_of(info: dict) -> int:
+    """How much will be downloaded, over all files, or 0 when YouTube does not say."""
+    parts = info.get("requested_formats") or [info]
+    return sum(int(part.get("filesize") or part.get("filesize_approx") or 0) for part in parts)
+
+
 def need_room(info: dict, folder: Path) -> None:
     """Stop before the first byte when the drive cannot take the file and the copy made while converting it."""
-    parts = info.get("requested_formats") or [info]
-    size = sum(int(part.get("filesize") or part.get("filesize_approx") or 0) for part in parts)
+    size = size_of(info)
     if 2 * size + space.RESERVE > space.free(folder):
         raise NoRoom(f"“{info.get('title')}” needs about {space.size(2 * size)} while it is saved, and only {space.size(space.free(folder))} is free. "
                      "Free some space, or cancel it, then continue.")
@@ -144,7 +149,7 @@ def run(job: dict, stop: threading.Event) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     parts: dict[str, tuple[int, int]] = {}
     named: dict[str, str] = {}
-    stage = None
+    stage, expected = None, 0
 
     def enter(name: str) -> None:
         nonlocal stage
@@ -161,7 +166,6 @@ def run(job: dict, stop: threading.Event) -> None:
         size = event.get("total_bytes") or event.get("total_bytes_estimate") or 0
         parts[str(info.get("format_id"))] = (done, max(done, int(size)))
         # A video arrives as a picture file and a sound file: one bar covers both.
-        expected = sum(int(f.get("filesize") or f.get("filesize_approx") or 0) for f in info.get("requested_formats") or [])
         total = max(expected, sum(size for _, size in parts.values()))
         emit({"type": "progress", "downloaded": sum(done for done, _ in parts.values()), "total": total or None,
               "speed": event.get("speed"), "eta": event.get("eta")})
@@ -177,11 +181,18 @@ def run(job: dict, stop: threading.Event) -> None:
             info.update(named)
             return [], info
 
+    class Sizer(PostProcessor):
+        def run(self, info):
+            nonlocal expected
+            expected = size_of(info)
+            return [], info
+
     answer = folder / ANSWER
     if not checked(folder):
         enter("checking")
     with YoutubeDL(options(job, folder, js_runtimes(), on_progress, on_step)) as ydl:
         ydl.add_post_processor(Tagger(ydl), when="pre_process")
+        ydl.add_post_processor(Sizer(ydl), when="before_dl")
         if checked(folder):
             info = json.loads(answer.read_text(encoding="utf-8"))
         else:

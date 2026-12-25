@@ -428,7 +428,7 @@ class Queue:
                 if self.closing:
                     return
                 row = self._waiting(1)[0]
-                self.live[row["id"]] = {**IDLE, "stage": "checking"}
+                self.live[row["id"]] = {**IDLE, "stage": "starting" if checked(self._folder(row["id"])) else "checking"}
                 self._set(row["id"], status="running")
             try:
                 self._run(dict(row))
@@ -555,7 +555,7 @@ class Queue:
         stem = safe_name(" - ".join(filter(None, [artist, title])))
         with self.changed:  # two songs may want the same name at the same moment
             shelf.mkdir(exist_ok=True)
-            names = [stem, f"{stem} [{job['video_id']}]", *(f"{stem} [{job['video_id']}] {n}" for n in range(2, 100))]
+            names = [stem, *([f"{stem} ({job['quality']}p)"] if job["kind"] == "video" else []), f"{stem} [{job['video_id']}]", *(f"{stem} [{job['video_id']}] {n}" for n in range(2, 100))]
             target = next(file for name in names if not (file := shelf / f"{name}{source.suffix}").exists())
             os.replace(source, target)
             shutil.rmtree(self._folder(job["id"]), ignore_errors=True)

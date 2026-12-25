@@ -67,9 +67,9 @@ class Companion(ThreadingHTTPServer):
 
     def __init__(self, port: int, site: Site, queue: Queue, tools: dict):
         self.site, self.queue, self.tools = site, queue, tools
+        self.second = None
         super().__init__(("127.0.0.1", port), Handler)
         self.guard = Guard(self.server_address[1])
-        self.second = None
         try:
             self.second = _Second(self)
         except OSError as error:
@@ -176,9 +176,9 @@ class Handler(BaseHTTPRequestHandler):
         if name == "song":
             return self._json(200, {"jobs": self.server.queue.of_video(first.get("id", ""))})
         if name == "history":
-            skip = first.get("skip", "0")
+            skip, limit = (int(value) if re.fullmatch(r"[0-9]{1,8}", value := first.get(name, "")) else default for name, default in (("skip", 0), ("limit", 50)))
             try:
-                return self._json(200, self.server.queue.history(first.get("search", "")[:200], first.get("group", "all"), int(skip) if skip.isdigit() and len(skip) < 9 else 0))
+                return self._json(200, self.server.queue.history(first.get("search", "")[:200], first.get("group", "all"), skip, min(limit, 1000)))
             except BadRequest as error:
                 return self._refuse(409, str(error))
         if name == "events" and self.command == "GET":
