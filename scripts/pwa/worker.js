@@ -134,7 +134,10 @@ async function page(event, path) {
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
-/** Instead of the browser's error page: which sides do open without a connection. */
+/**
+ * Instead of the browser's error page: which sides do open without a connection. It loads the page that was asked for
+ * once the connection has held for a second: a shorter one would only cancel a link that was just followed.
+ */
 async function notHere(path) {
   const cache = await caches.open(CACHE), ready = [];
   for (const address of Object.keys(PAGES)) if (await has(cache, address)) ready.push(address);
@@ -161,7 +164,7 @@ async function notHere(path) {
   <p>${path ? name(path) : 'The home page'} opens without one after you have visited it once online.${ready.length ? ' These are ready now:' : ''}</p>
   <ul>${ready.map(link).join('')}</ul>
 </main>
-<script>addEventListener('online', () => location.reload());</script>
+<script>addEventListener('online', () => setTimeout(() => { if (navigator.onLine) location.reload(); }, 1000));</script>
 </html>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 

@@ -1,5 +1,5 @@
 // The offline copy in a real browser:  node scripts/pwa/browser-check.mjs [part of a name]
-// Every check has its own site address and its own visitor, so they run side by side.
+// Every check has its own site address and its own visitor, so they run side by side, four at a time.
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
@@ -75,7 +75,7 @@ const checks = {
     assert.deepEqual([...page.errors, ...other.errors], []);
   },
 
-  async 'a first visit moves what the page needs, copy included, and the other sides say how to get them'({ site, visitor, stop }) {
+  async 'a first visit moves what the page needs, copy included, and the other sides say how to get them'({ site, visitor, stop, start }) {
     // Every page for a visitor of its own, on a phone. The limits are those of the plan for a cold load.
     for (const [at, limit] of [['', 420], ...SIDES.map((side) => [`${side}/`, 260])]) {
       const single = await chrome.visitor(), own = await servePages({ root: one });
@@ -101,7 +101,17 @@ const checks = {
     assert.match(await page.eval('document.querySelector("main").innerText'), /No connection\s+Anime opens without one after you have visited it once online/);
     assert.deepEqual(await page.eval('[...document.links].map((link) => link.textContent)'), ['Pop & Latin'], 'only what is there');
     await page.eval('document.links[0].click()');
-    await page.until(`location.pathname.endsWith('/pop/') && ${READY}`);
+    await page.until(`location.pathname.endsWith('/pop/') && document.querySelector("#openBinder").disabled === false`);
+    await page.go(`${site.url}anime/`);
+    assert.equal(await page.eval('document.title'), 'No connection · Bias Roulette');
+    await page.eval('globalThis.same = true');
+    await page.offline(false);
+    await page.offline(true);
+    await wait(1500);
+    assert.equal(await page.eval('globalThis.same'), true, 'a connection of a moment does not reload the page');
+    await start();
+    await page.offline(false);
+    await page.until('document.querySelector("#openBinder")?.disabled === false'); // it opens by itself
   },
 
   async 'the start of a side makes the browser lay out the page once, and compares no names'({ site, visitor }) {
@@ -110,7 +120,7 @@ const checks = {
       window.early = [];
       let frame = 0;
       const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
-      const note = (what) => { if (!frame) early.push(what + new Error().stack.split('\\n').slice(2, 4).join('')); };
+      const note = (what) => { if (!frame) early.push(what + new Error().stack.split('\\n').slice(2, 5).join('')); };
       for (const name of ['ResizeObserver', 'IntersectionObserver']) {
         const Old = window[name];
         window[name] = class extends Old { constructor(fn, ...rest) { super(inFrame(fn), ...rest); } };
@@ -287,7 +297,7 @@ const checks = {
 let failed = 0;
 try {
   const wanted = Object.entries(checks).filter(([name]) => name.includes(process.argv[2] ?? ''));
-  await Promise.all(wanted.map(async ([name, check]) => {
+  const run = async ([name, check]) => {
     let site = await servePages({ root: one });
     const port = Number(new URL(site.url).port), visitor = await chrome.visitor(), began = Date.now();
     try {
@@ -300,7 +310,8 @@ try {
       await visitor.close().catch(() => {});
       await site.close().catch(() => {});
     }
-  }));
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => { while (wanted.length) await run(wanted.shift()); }));
 } finally {
   await chrome.close();
   await temp.remove();

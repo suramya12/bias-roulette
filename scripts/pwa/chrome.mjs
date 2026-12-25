@@ -72,7 +72,8 @@ export async function launch() {
         if (problem) throw new Error(`${problem.exception?.description ?? problem.text}\n  in ${expression.slice(0, 200)}`);
         return result.value;
       };
-      page.until = async (expression, ms = 10_000) => {
+      // Not a limit on how fast the site must be: a machine with other work can take twenty seconds for one page.
+      page.until = async (expression, ms = 30_000) => {
         for (const end = Date.now() + ms; Date.now() < end; await wait(50)) {
           if (await page.eval(expression).catch(() => false)) return;
         }
