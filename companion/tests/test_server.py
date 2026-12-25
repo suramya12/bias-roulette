@@ -1,6 +1,7 @@
 import http.client
 import json
 import socket
+import sqlite3
 import threading
 import time
 
@@ -53,6 +54,17 @@ def test_the_launch_link_gives_a_session(server):
     status, page, headers = ask(server, "/")
     assert status == 200 and b"/_companion/companion.js" in page
     assert headers["Access-Control-Allow-Origin"] is None
+
+
+@pytest.mark.parametrize("other", ['prefs={"theme":"dark"}', "a[b]=1", "name=John Doe", 'ph={"id":"1","$sesid":[1,2]}', "x:y=1", "=", "", 'q="open', "ä=ö"])
+def test_cookies_of_other_programs_on_localhost_do_no_harm(server, other):
+    ours = f"{server.guard.cookie}={server.guard.session}"
+    for cookie in (f"{other}; {ours}", f"{ours}; {other}", f"{other}; {ours}; {other}"):
+        assert ask(server, "/", Cookie=cookie.encode())[0] == 200
+    name = server.guard.cookie
+    for cookie in (other, f"{other}; {name}=", f"{other}; {name}={server.guard.session}x", f"{other}; x{name}={server.guard.session}",
+                   f"{other}; {name}_2={server.guard.session}", f"{other}; {server.guard.session}"):
+        assert ask(server, "/", Cookie=cookie.encode())[0] == 401
 
 
 def test_the_page_opens_as_localhost_where_youtube_plays(server):
@@ -128,6 +140,26 @@ def test_reads_the_real_game():
     assert len(site.songs) > 5000
     assert site.read("/kpop/")[1].count(b"/_companion/companion.js") == 1
     assert site.read("/scripts/serve.mjs") is None and site.read("/companion/pyproject.toml") is None
+
+
+def test_the_public_site_has_no_trace_of_the_companion():
+    root = find_site()
+    listed = [root / entry for entry in json.loads((root / "site-files.json").read_text(encoding="utf-8"))]
+    files = [file for entry in listed for file in ([entry] if entry.is_file() else entry.rglob("*")) if file.suffix in (".html", ".js", ".css", ".json", ".txt", ".svg")]
+    assert len(files) > 30 and root / "src/progress.js" in files
+    for file in files:
+        text = file.read_text(encoding="utf-8").lower()
+        assert not [word for word in ("companion", "yt-dlp", "127.0.0.1", "localhost") if word in text], file
+
+
+def test_a_list_of_songs_in_use_gets_an_answer(server):
+    other = sqlite3.connect(server.queue.private / "library.sqlite3", isolation_level=None)
+    other.execute("BEGIN IMMEDIATE")
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})
+    assert status == 503 and "Another program holds" in json.loads(body)["error"]
+    assert ask(server, "/_companion/state")[0] == 200  # reading goes on
+    other.close()
+    assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})[0] == 200
 
 
 def test_no_other_program_can_answer_for_localhost(server):

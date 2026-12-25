@@ -16,6 +16,7 @@ export function collected(side) {
   } catch { return []; }
 }
 
+const clock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const button = (textContent, onClick, className = 'co-btn') => {
   const node = el('button', { type: 'button', className, textContent });
   node.addEventListener('click', onClick);
@@ -111,16 +112,9 @@ export function createPanel() {
     if (!picked) return;
     if (picked.size > 5e6) throw new Error('That file is too large to be a copy of your progress.');
     const progress = await import('/src/progress.js');
-    const text = await picked.text();
     const before = collected().length;
-    try {
-      const saved = progress.exportAll();
-      const result = await progress.importAll(typeof saved === 'string' ? text : JSON.parse(text));
-      if (result === false || result?.ok === false) throw new Error(result.error);
-    } catch (error) {
-      console.warn('The progress file was refused.', error);
-      throw new Error('That file is not a copy of your progress. Nothing was changed.');
-    }
+    const result = progress.importAll(await picked.text());
+    if (!result.ok) throw new Error(result.reason); // the game knows why: another file, a newer version, no space
     const more = collected().length - before;
     try { sessionStorage.setItem(JUST_ADDED, more > 0 ? `Your progress was added, with ${songs(more)} new here.` : 'Your progress was added. No new songs in it.'); } catch { /* no message then */ }
     location.reload(); // the game reads its progress when it starts
@@ -152,7 +146,8 @@ export function createPanel() {
       state = next;
       count.textContent = [next.hold && next.open ? 'on hold' : '', next.open ? `${next.open} in the queue` : '', `${next.saved} saved`].filter(Boolean).join(' · ');
       hold.hidden = !next.hold || !next.open;
-      holdText.textContent = next.hold?.message ?? '';
+      // "In about an hour" needs a start, also after the companion was closed and opened again.
+      holdText.textContent = [next.hold?.message, next.hold?.since && `On hold since ${clock.format(next.hold.since * 1000)}.`].filter(Boolean).join(' ');
       pauseAll.hidden = !!next.hold;
       if (!next.open) calm();
       queueBox.hidden = !next.open;

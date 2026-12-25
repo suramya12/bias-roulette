@@ -1,6 +1,6 @@
 // Everything a player keeps in this browser, as one file: exportAll() and importAll().
 //
-// FROZEN INTERFACE (tests/progress.test.mjs). Other parts of the game and the local companion build on it.
+// FROZEN INTERFACE (tests/progress.test.mjs). Other parts of the game build on it.
 //
 //   exportAll() -> string
 //     JSON: { app: 'bias-roulette', format: 1, exported: '2026-12-25T10:00:00.000Z', keys: { <storage key>: value } }
@@ -18,14 +18,13 @@
 //     A new storage key gets one line in KEYS. A test fails when the game uses a key that is not here.
 //     A new shape for an old key keeps the name, and gets a migration with a test.
 //
-// Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one) and
-// `bias-roulette.companion.format` (belongs to the companion, not to the player's progress).
+// Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one).
 import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
 import { isVideoId } from './validation.js';
 
 export const APP = 'bias-roulette';
 export const FORMAT = 1;
-export const DEVICE_KEYS = Object.freeze(['bias-roulette.lite', 'bias-roulette.companion.format']);
+export const DEVICE_KEYS = Object.freeze(['bias-roulette.lite']);
 /** The name each side's keys start with. Pop's is from before the four games were joined. */
 export const SIDE_STORAGE = Object.freeze({ kpop: 'kpop', pop: 'encore', anime: 'anime', bollywood: 'bolly' });
 

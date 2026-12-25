@@ -8,6 +8,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exportAll } from '../../src/progress.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { SHOTS, AXE } = process.env;
@@ -139,6 +140,7 @@ try {
   await sizes('cup', '.player-slot .co-bulk');
   await enter('.player-slot .co-bulk .co-main');
   await wait('/16 songs added/.test(document.querySelector(".player-slot .co-bulk .co-say").textContent)');
+  await wait('document.querySelector(".co-now .co-link").checkVisibility()'); // it comes with the next news from the companion
   await enter('.co-now .co-link');
   await wait('document.querySelector("#saved").open && document.querySelectorAll("#saved .co-row[data-status=queued]").length > 5');
   step('a cup: 16 songs in one click');
@@ -152,12 +154,26 @@ try {
   companion.stdin.write('limit\n');
   await wait('!document.querySelector(".co-notice").hidden');
   await wait('!document.querySelector("#saved .co-row[data-status=running]")');
+  assert.match(await text('.co-notice p'), /in about an hour\. On hold since \d+[:.]\d\d/);
   await sizes('hold', '#saved'); await axe('hold');
   await enter('.co-notice .co-btn');
   await wait('document.querySelector(".co-notice").hidden && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
   await sizes('queue', '#saved');
+  companion.stdin.write('lock\n');
+  await wait('/Another program holds/.test(document.querySelector(".co-notice p").textContent) && document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
+  await wait('[...document.querySelectorAll("#saved .co-row[data-status=running] .co-text")].every((node) => node.textContent === "Waiting for the list of songs")');
+  expected = true;
+  await enter('.co-notice .co-btn');
+  await wait('/Another program holds.*then try again/.test(document.querySelector(".co-body > .co-say").textContent)');
+  await sizes('locked', '#saved'); await axe('locked');
+  companion.stdin.write('unlock\n');
+  await wait('!document.querySelector("#saved .co-row[data-status=running]")');
+  assert.equal(await ev('document.querySelector(".co-notice").hidden'), false, 'the queue waits for the user');
+  expected = false;
+  await enter('.co-notice .co-btn');
+  await wait('document.querySelector(".co-notice").hidden');
   await wait('/^17 saved$/.test(document.querySelector("#saved small").textContent)', 40000);
-  step('order changes, YouTube\'s limit holds the queue, Continue goes on');
+  step('order changes, YouTube\'s limit or a locked list holds the queue, Continue goes on');
 
   // ---------- history ----------
   await wait('document.querySelectorAll("#saved .co-row[data-status=done]").length === 10');
@@ -171,19 +187,35 @@ try {
   // ---------- progress from the public site, then the Collection ----------
   const file = path.join(temp, 'progress.json');
   const ids = await ev('__ids');
-  await writeFile(file, JSON.stringify({ app: 'bias-roulette', version: 1, data: { 'bias-roulette.passport.v1': { ids: { kpop: ids.slice(0, 200), pop: ['kJQP7kiw5Fk'] } }, 'kpop.collection.v1': { a: [], s: ids.slice(0, 200) } } }));
+  // Written by the game's own export, from what a visitor of the public site has in the browser.
+  const there = { 'kpop.collection.v1': JSON.stringify({ a: ['IU'], s: ids.slice(0, 200) }), 'encore.collection.v1': JSON.stringify({ a: [], s: ['kJQP7kiw5Fk'] }) };
+  const exported = exportAll({ storage: { getItem: (key) => there[key] ?? null } });
+  await writeFile(file, exported);
   await writeFile(path.join(temp, 'other.json'), '{"hello": 1}');
+  await writeFile(path.join(temp, 'newer.json'), JSON.stringify({ ...JSON.parse(exported), format: 2 }));
   const pick = async (name) => {
     const { root } = await cdp('DOM.getDocument');
     const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector: '#coProgress' });
     await cdp('DOM.setFileInputFiles', { nodeId, files: [name] });
   };
+  // A refusal gives the game's own reason.
+  const says = (pattern) => wait(`${pattern}.test(document.querySelector(".co-body > .co-say")?.textContent)`);
   await pick(path.join(temp, 'other.json'));
-  await wait('/not a copy of your progress/.test(document.querySelector(".co-body > .co-say").textContent)');
+  await says(/This is not a Bias Roulette backup/);
+  await pick(path.join(temp, 'newer.json'));
+  await says(/comes from a newer version of the game\. Update this one first/);
+  await sizes('refused', '#saved');
+  await ev('Storage.prototype.setItem = () => { throw new Error("full"); }');
+  await pick(file);
+  await says(/not enough space in this browser/);
+  await go(`${HOME}/kpop/#top100`);
   await pick(file);
   await wait('/Your progress was added, with \\d+ songs new here/.test(document.querySelector(".co-body > .co-say")?.textContent)');
   await wait('document.querySelector("#saved .co-bulk .co-main")?.textContent === "Save all 201 songs"');
   await sizes('collection', '#saved .co-body > section:nth-last-of-type(3)');
+  await pick(file);
+  await says(/No new songs in it/);
+  assert.equal(await text('#saved .co-bulk .co-main'), 'Save all 201 songs', 'the same file twice changes nothing');
   await go(`${HOME}/kpop/#roulette`);
   await ev('document.querySelector("#openBinder").click()');
   await wait('document.querySelector("#binder .co-bulk .co-main")?.textContent === "Save your 200 songs"');
@@ -203,6 +235,8 @@ try {
   const updates = (await ev('__updates')).sort((a, b) => a - b);
   console.log(`     ${updates.length} updates in ${Math.round((Date.now() - started) / 1000)} s: median ${updates[updates.length >> 1].toFixed(1)} ms, slowest ${updates.at(-1).toFixed(1)} ms`);
   assert.ok(updates.at(-1) < 100, 'an update takes less than 100 ms');
+  const { saved, unsaved } = await ev(`fetch('/_companion/state').then((r) => r.json())`);
+  assert.ok(saved >= 200 && !unsaved, `${saved} saved, ${unsaved} not saved`);
   step('200 songs are saved, each update takes under 100 ms');
 
   // ---------- another page on this computer ----------
@@ -210,7 +244,7 @@ try {
   assert.deepEqual(await ev('__csp'), []);
   assert.deepEqual(bad, []);
   expected = true;
-  other = createServer((request, response) => { response.setHeader('Content-Type', 'text/html'); response.end('<!doctype html><title>Another page</title>'); }).listen(OTHER, 'localhost');
+  other = createServer((request, response) => { response.setHeader('Content-Type', 'text/html'); response.setHeader('Set-Cookie', 'prefs={"theme":"dark"}; Path=/'); response.end('<!doctype html><title>Another page</title>'); }).listen(OTHER, 'localhost');
   await go(`http://localhost:${OTHER}/`, 'document.title === "Another page"');
   const tries = await ev(`(async () => {
     const jobs = '${HOME}/_companion/jobs', body = JSON.stringify({ ids: ${JSON.stringify(ids.slice(300, 302))} }), out = [];
@@ -228,7 +262,7 @@ try {
   expected = false;
   await go(`${HOME}/`);
   assert.equal(await text('#saved small'), before, 'nothing was queued');
-  step('a page on another port can neither queue nor read anything');
+  step('a page on another port can neither queue nor read anything, and its cookies do not lock the user out');
   console.log('Companion browser check passed.');
 } finally {
   other?.close();

@@ -1,6 +1,6 @@
 # Bias Roulette companion
 
-Optional. It runs the game on your own computer and adds buttons to it: save the song that plays, the songs of a cup, or your whole Collection as audio or video files, with title, artist, year and cover. The public site has none of this.
+Optional. It runs the game on your own computer and adds buttons to it: save the song that plays or your whole Collection as audio or video files, with title, artist, year and cover. The public site has none of this.
 
 **Downloading from YouTube is against YouTube's terms unless the video's licence or its owner allows it. You run this program yourself, and you are responsible for what you save with it.** Most music videos in the game do not allow it. Videos under a Creative Commons licence do.
 
@@ -73,8 +73,9 @@ The companion never updates anything by itself. `doctor` prints this command for
 | YouTube refused the download | Update yt-dlp. |
 | Only for signed-in adults, only for paying members, copy-protected, blocked in your country | These cannot be saved. The companion does not work around them. |
 | The drive is full | Free some space, then press **Continue**. |
+| Another program holds the companion's list of songs | A backup or sync program may be reading your library folder. Close it, or wait until it is done, then press **Continue**. Finished songs are not lost. |
 
-After three songs in a row fail because of the connection, the queue stops and waits for you.
+After three songs in a row fail because of the connection, the queue stops and waits for you. The two YouTube messages also hold the queue when you close the companion and open it again: for one hour, or three hours when YouTube wants proof of a person. **Continue** ends the wait at once.
 
 ## What it does not do
 
