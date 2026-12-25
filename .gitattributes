@@ -1,0 +1,2 @@
+# Every file keeps the bytes it was committed with, on every system: scripts and tests compare them.
+* -text
