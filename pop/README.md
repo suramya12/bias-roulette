@@ -1,16 +1,12 @@
 # Bias Roulette: Pop & Latin
 
-The English-language and Latin pop side of Bias Roulette. It lives in `pop/`; the K-pop side is the site root. The genre menu at the top left of either page switches between them and keeps you in the same mode (Roulette or Top 100). No build step, no dependencies.
+The English-language and Latin pop side of Bias Roulette. It lives in `pop/`; the K-pop side is the site root. The name of the music at the top left of either page switches between them and keeps you in the same mode. No build step, no dependencies.
 
-- **Roulette**: the same rules as the K-pop side. Every artist in the deck is on the wheel: spin to draw 5 finalists, then the wheel holds only those 5 and the first to 3 hits wins. That artist's songs go on the wheel for another draw and showdown, and the winning song's official MV plays in the page. **Choose for me** plays the remaining spins quickly. Two decks, picked with the chip under the header:
-  - **All**: the 138 biggest English and Latin acts (`ROSTER` in `scripts/roster.mjs`).
-  - **Favourites**: a curated 100 on a gold wheel (the `BIAS` list, in its own order). Fifth Harmony counts as a group; members who also had a band (Gwen Stefani, Nicole Scherzinger, Cheryl, Andrea Corr, Anahí, Mette Lindberg, Gloria Estefan) get their band's songs on their wheel too.
-  - **Auto** (next to Start over): with **Autoplay** on, a new round plays by itself when the MV ends (or a few seconds after a video that can't play here). Add **Same artist** to keep the artist and draw another of their songs, never the one that just played. Shared by both decks and remembered in the browser.
-- **Top 100**: a ring of face-down photocards on a concert stage. Pull a card (button, tap the ring, or Enter/Space): the ring spins round to it, tap again to stop early, and its MV plays. Same pull machine as the K-pop side (`../src/pull-machine.js`); **Sound on/off** sits next to Pull. **Auto** next to Pull keeps songs coming: a quick spin and the next card plays when an MV ends. After 3 videos in a row that can't play here, Auto pauses with a Resume button; if the browser blocks autoplay, a Tap to play button appears. The full ranked chart sits below the stage; tap a row to play it.
+The four modes, their rules and Keep playing are the same on every side: see the [main README](../README.md). The dial has the biggest English and Latin acts (`ROSTER` in `scripts/roster.mjs`) and the artists of the curated `BIAS` list. Fifth Harmony counts as a group; members who also had a band (Gwen Stefani, Nicole Scherzinger, Cheryl, Andrea Corr, Anahí, Mette Lindberg, Gloria Estefan) have their band's songs too.
 
-Every artist and song you win is saved in your browser (localStorage) and shown in the **Binder**.
+Every artist and song the dial lands on is saved in your browser (localStorage) and shown in the **Collection**.
 
-Links: `pop/#roulette`, `pop/#roulette/favs`, `pop/#top100`. With no hash the page opens the deck you used last.
+Links: `pop/#roulette`, `pop/#cup`, `pop/#top100`, `pop/#collection`.
 
 ## Run it
 
@@ -43,7 +39,7 @@ Then check the result:
 node scripts/audit.mjs
 ```
 
-It fails if a video is used for two songs, two cards share art, a soloist has band songs, a wheel repeats a song, a Top 100 rank is missing, or a bias artist has no songs.
+It fails if a video is used for two songs, two cards share art, a soloist has band songs, an artist has a song twice, a Top 100 rank is missing, or a bias artist has no songs.
 
 Downloaded pages are cached in `.cache/` (gitignored). Add `--fresh` to either script to download everything again.
 

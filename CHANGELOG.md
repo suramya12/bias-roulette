@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Design
+- A new interface on all four sides. One dial with every artist on it stands at the edge of the window, and one round button does what comes next. There are four places, always in the same order: Spin, Cup, Top 100, Collection. Light and dark follow the device.
+- One press of Spin reaches the video: an artist, then one of their songs. The showdowns with finalists are in Settings. What you chose there before stays saved, but everybody starts with one spin.
+- An artist without a photo is shown by their song titles, and the dial picks one of exactly these.
+- The dial can be thrown, or turned to a name to choose that one. That artist is not added to the collection; the song the dial then picks is.
+- Settings hold the round, sound, Keep playing, photo credits, and saving or restoring the collection.
+- Stage pictures, particles, confetti, the pull machine and foil cards are gone, and with them their files.
+
 ## 1.2.0 (2026-12-13)
 
 ### Design
