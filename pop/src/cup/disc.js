@@ -18,6 +18,7 @@ export function createDisc({ onPress }) {
   const node = el('div', 'cup-disc', platter, pin, hub);
   let run = null; // the spin in progress
 
+  const toRest = () => { platter.style.transform = ''; hub.textContent = 'Can’t choose?'; };
   hub.addEventListener('click', () => { if (run) run.brake(); else if (hub.getAttribute('aria-disabled') !== 'true') onPress(); });
   hub.addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) run?.land(); });
@@ -53,7 +54,7 @@ export function createDisc({ onPress }) {
         motion.onfinish = null;
         motion.cancel();
         node.classList.remove('rolling');
-        if (value !== null) onSide?.(value);
+        if (value === null) toRest(); else onSide?.(value);
         resolve(value);
       };
       run = {
@@ -79,12 +80,12 @@ export function createDisc({ onPress }) {
   return {
     node, hub, spin,
     get rolling() { return !!run; },
+    /** Call the spin off. The record goes back to rest: the draw was made already, and nobody should see it. */
     cancel: () => run?.cancel(),
     /** Back to rest, seam under the pointer. off: there is nothing to decide in this match. */
     rest(off = false) {
       run?.cancel();
-      platter.style.transform = '';
-      hub.textContent = 'Can’t choose?';
+      toRest();
       hub.setAttribute('aria-disabled', String(off));
     },
   };

@@ -25,7 +25,7 @@ export function createRail() {
 export function drawBracket(cup, entrants) {
   const rounds = bracket(cup), now = match(cup), done = result(cup);
   const line = (slot, { out = false, next = false, win = false } = {}) => {
-    const li = el('li', [slot === null && 'empty', out && 'out', next && 'next', win && 'win'].filter(Boolean).join(' '));
+    const li = el('li', [slot === null && 'undecided', out && 'out', next && 'next', win && 'win'].filter(Boolean).join(' '));
     if (slot === null) { li.append(el('span', 'cup-pic'), el('span', 'sr-only', 'Not decided yet')); return li; }
     li.append(picture(entrants[slot], { small: true }), el('span', 'cup-line', entrants[slot].title));
     if (out) li.append(el('span', 'sr-only', ', out'));
