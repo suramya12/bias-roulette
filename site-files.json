@@ -20,6 +20,7 @@
   "src/game.js",
   "src/landing-redirect.js",
   "src/passport.js",
+  "src/progress.js",
   "src/pull-machine.js",
   "src/share-card.js",
   "src/sound.js",

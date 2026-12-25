@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bias_companion import jobs  # noqa: E402
+from bias_companion import children, jobs  # noqa: E402
 
 FAKE = [sys.executable, str(Path(__file__).with_name("fake_worker.py"))]
 
@@ -15,11 +15,14 @@ FAKE = [sys.executable, str(Path(__file__).with_name("fake_worker.py"))]
 def make_queue(tmp_path, monkeypatch):
     """Queues that run the fake worker, retry fast, and are closed after the test."""
     monkeypatch.setattr(jobs, "RETRY_WAITS", (0.05, 0.05))
-    monkeypatch.setattr(jobs, "STOP_GRACE", 0.5)
+    monkeypatch.setattr(children, "STOP_GRACE", 0.5)
+    monkeypatch.setattr(jobs, "PACE", 0)
+    monkeypatch.setattr(jobs, "BUSY", 0.2)
+    monkeypatch.setattr(jobs, "STORE_AGAIN", 0.1)
     opened = []
 
-    def make(workers=2, library=tmp_path / "library"):
-        opened.append(jobs.Queue(library, workers, FAKE))
+    def make(workers=2, library=tmp_path / "library", **more):
+        opened.append(jobs.Queue(library, workers, FAKE, **more))
         return opened[-1]
 
     yield make

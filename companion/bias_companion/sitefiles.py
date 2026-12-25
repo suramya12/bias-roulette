@@ -7,14 +7,18 @@ download controls exist only in the page this module hands out: the public site 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 TYPES = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
     ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2",
-    ".txt": "text/plain; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json",
 }
+# The public site's offline worker would go on answering with its own copies of the pages, without the companion.
+NEVER = {"sw.js"}
+PROGRESS = "src/progress.js"
 SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
 INJECT = (
     b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
@@ -23,8 +27,9 @@ INJECT = (
 
 
 def find_site(explicit: str | None = None) -> Path:
+    """The folder with the game: the clone this file is in, or the copy inside an installed package."""
     here = Path(__file__).resolve().parent
-    for root in [Path(explicit)] if explicit else [here / "site", here.parents[1]]:
+    for root in [Path(explicit)] if explicit else [here.parents[1], here / "site"]:
         if (root / "site-files.json").is_file() and (root / "index.html").is_file():
             return root.resolve()
     raise FileNotFoundError("Could not find the game files. Pass --site with the bias-roulette folder.")
@@ -35,6 +40,7 @@ class Site:
         self.root = root
         self.public = tuple(json.loads((root / "site-files.json").read_text(encoding="utf-8")))
         self.songs = self._catalogue()
+        self.exports = self._exports()
 
     def _allowed(self, rel: str) -> bool:
         return any(rel == entry or (entry.endswith("/") and rel.startswith(entry)) for entry in self.public)
@@ -49,12 +55,22 @@ class Site:
             real = file.relative_to(self.root).as_posix()
         except (OSError, ValueError):
             return None
-        if not self._allowed(real) or not file.is_file() or file.suffix not in TYPES:
+        if real in NEVER or not self._allowed(real) or not file.is_file() or file.suffix not in TYPES:
             return None
         body = file.read_bytes()
         if file.suffix == ".html":
             body = body.replace(b"</head>", INJECT, 1)
         return TYPES[file.suffix], body
+
+    def scripts(self) -> dict[str, str]:
+        """The text of every published script, by its path in the game."""
+        files = (file for entry in self.public for file in ((self.root / entry).rglob("*.js") if entry.endswith("/") else [self.root / entry]))
+        return {file.relative_to(self.root).as_posix(): file.read_text(encoding="utf-8") for file in files if file.suffix == ".js" and file.is_file()}
+
+    def _exports(self) -> bool:
+        """Can a visitor of the public site get a progress file? progress.js alone gives none: a page must call it."""
+        scripts = self.scripts()
+        return PROGRESS in scripts and any(re.search(r"\bexportAll\b", text) for name, text in scripts.items() if name != PROGRESS)
 
     def _catalogue(self) -> dict[str, dict]:
         """Every song of the game by video id, with the names used for tags and file names."""

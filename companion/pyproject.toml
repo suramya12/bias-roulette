@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bias-roulette-companion"
-version = "0.1.0"
+dynamic = ["version"]
+readme = "README.md"
 description = "Runs Bias Roulette on your own computer and saves the songs you win."
 requires-python = ">=3.11"
 license = "MIT"
@@ -19,8 +20,13 @@ bias-companion = "bias_companion.cli:main"
 [tool.setuptools]
 packages = ["bias_companion"]
 
+[tool.setuptools.dynamic]
+version = { attr = "bias_companion.__version__" }
+
 [tool.setuptools.package-data]
-bias_companion = ["web/*"]
+bias_companion = ["web/*", "site/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["real: downloads a Creative Commons film from YouTube; run by hand with -m real"]
+addopts = "-m 'not real'"

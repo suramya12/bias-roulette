@@ -52,10 +52,11 @@ def check(today: dt.date | None = None) -> dict:
         "ffmpeg": shutil.which("ffmpeg"),
         "ffprobe": shutil.which("ffprobe"),
         "js_runtime": next(iter(runtimes), None),
+        "update": f'"{sys.executable}" -m pip install --upgrade "yt-dlp[default]"',
         "problems": [],
     }
     problems = report["problems"]
-    update = f'"{sys.executable}" -m pip install --upgrade "yt-dlp[default]"'
+    update = report["update"]
     if not ytdlp or not report["yt_dlp_ejs"]:
         problems.append({"blocking": True, "text": "yt-dlp or its YouTube helper is missing.", "fix": update})
     else:

@@ -3,11 +3,15 @@
 Reads one JSON job from the first line of stdin, writes one JSON event per line to stdout:
   {"type": "stage", "stage": "checking" | "downloading" | "converting" | "tagging"}
   {"type": "progress", "downloaded": int, "total": int | null, "speed": float | null, "eta": int | null}
+  {"type": "checked"}
   {"type": "done", "path": str, "title": str, "artist": str}
   {"type": "stopped"}
   {"type": "error", "code": str, "message": str, "detail": str, "retry": bool}
 A second line on stdin, or stdin closing, asks it to stop. Half-finished data stays in the job's
 folder, so a paused job carries on where it was.
+
+Asking YouTube about a video is the slow part. The answer is kept in the job's folder: a job with
+"check": true stops there, and the next run of the same job goes straight to the download.
 """
 
 from __future__ import annotations
@@ -16,32 +20,52 @@ import json
 import re
 import sys
 import threading
+import time
 from pathlib import Path
+
+from . import space
 
 AUDIO = {"m4a": "bestaudio[ext=m4a]/bestaudio", "opus": "bestaudio[acodec=opus]/bestaudio", "mp3": "bestaudio"}
 STEPS = {"ExtractAudio": "converting", "Merger": "converting", "Metadata": "tagging", "EmbedThumbnail": "tagging"}
 HEIGHTS = (480, 720, 1080, 1440, 2160)
+ANSWER = "youtube.json"
+ANSWER_AGE = 3 * 3600  # YouTube's download addresses expire after about six hours
 
-# First match wins. (code, pattern in yt-dlp's message, what the user reads, worth trying again)
+# First match wins. (code, pattern in the message of yt-dlp or the system, what the user reads, worth trying again by itself)
 ERRORS = [
-    ("bot-check", r"not a bot|HTTP Error 429", "YouTube is asking this connection to prove it is not a bot. Wait a while, then retry.", False),
+    ("limit", r"rate-limited|try again later|HTTP Error 429", "YouTube is limiting this connection because it asked for many videos. Continue in about an hour.", False),
+    ("bot-check", r"not a bot|captcha", "YouTube wants proof that a person is asking, and the companion cannot give it. Continue in a few hours, or on another network.", False),
     ("private", r"private video", "This video is private.", False),
-    ("age", r"confirm your age|age.restricted", "YouTube only shows this video to signed-in adults.", False),
-    ("region", r"your country|geo.?restrict|not made this video available", "This video is blocked in your region.", False),
+    ("members", r"members.only|join this channel|premium members", "This video is only for paying members.", False),
+    ("age", r"confirm your age|age.restricted|inappropriate for some", "YouTube shows this video only to signed-in adults. The companion does not sign in.", False),
+    ("region", r"your country|geo.?restrict|not made this video available", "This video is blocked in your country.", False),
     ("live", r"live event|premieres? in|is live", "Live streams and premieres cannot be saved.", False),
+    ("drm", r"drm protected", "This video is copy-protected and cannot be saved.", False),
     ("gone", r"video unavailable|video is not available|video is unavailable|has been removed|account.*terminated|no longer available", "This video is no longer on YouTube.", False),
-    ("disk", r"no space left|permission denied|winerror (5|112)\b", "The file could not be written. Check free space and the folder's permissions.", False),
+    ("space", r"no space left|disk full|winerror 112\b", "The drive is full. Free some space, then continue.", False),
+    ("write", r"permission denied|access is denied|winerror (5|32)\b|read-only file system|unable to open for writing", "The file could not be written. Check that you may write to the folder and that no other program holds the file.", False),
     ("format", r"requested format is not available|no video formats", "YouTube offered no usable format. Updating yt-dlp usually fixes this.", False),
     ("refused", r"HTTP Error 403", "YouTube refused the download. Updating yt-dlp usually fixes this.", True),
-    ("network", r"timed? ?out|getaddrinfo|name resolution|connection|network|HTTP Error 5\d\d|incomplete|unable to download", "The connection to YouTube failed.", True),
+    ("convert", r"postprocessing|conversion failed|ffmpeg|ffprobe", "ffmpeg could not finish the file. `bias-companion doctor` checks whether it is installed.", False),
+    ("network", r"timed? ?out|getaddrinfo|name resolution|connection|network|HTTP Error 5\d\d|incomplete|unable to download", "YouTube could not be reached. Check the internet connection.", True),
 ]
 
 
 def explain(text: str) -> dict:
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text)
     for code, pattern, message, retry in ERRORS:
         if re.search(pattern, text, re.I):
             return {"type": "error", "code": code, "message": message, "detail": text[:600], "retry": retry}
     return {"type": "error", "code": "unknown", "message": "The download failed.", "detail": text[:600], "retry": False}
+
+
+def checked(folder: Path) -> bool:
+    """Is YouTube's answer for this job here, and still good?"""
+    try:
+        # The file system's clock can be a moment ahead of ours.
+        return -60 < time.time() - (folder / ANSWER).stat().st_mtime < ANSWER_AGE
+    except OSError:
+        return False
 
 
 def emit(event: dict) -> None:
@@ -97,6 +121,24 @@ def tags(job: dict, info: dict) -> dict:
     }
 
 
+class NoRoom(RuntimeError):
+    pass
+
+
+def size_of(info: dict) -> int:
+    """How much will be downloaded, over all files, or 0 when YouTube does not say."""
+    parts = info.get("requested_formats") or [info]
+    return sum(int(part.get("filesize") or part.get("filesize_approx") or 0) for part in parts)
+
+
+def need_room(info: dict, folder: Path) -> None:
+    """Stop before the first byte when the drive cannot take the file and the copy made while converting it."""
+    size = size_of(info)
+    if 2 * size + space.RESERVE > space.free(folder):
+        raise NoRoom(f"“{info.get('title')}” needs about {space.size(2 * size)} while it is saved, and only {space.size(space.free(folder))} is free. "
+                     "Free some space, or cancel it, then continue.")
+
+
 def run(job: dict, stop: threading.Event) -> None:
     from yt_dlp import YoutubeDL
     from yt_dlp.postprocessor.common import PostProcessor
@@ -108,7 +150,7 @@ def run(job: dict, stop: threading.Event) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     parts: dict[str, tuple[int, int]] = {}
     named: dict[str, str] = {}
-    stage = None
+    stage, expected = None, 0
 
     def enter(name: str) -> None:
         nonlocal stage
@@ -125,7 +167,6 @@ def run(job: dict, stop: threading.Event) -> None:
         size = event.get("total_bytes") or event.get("total_bytes_estimate") or 0
         parts[str(info.get("format_id"))] = (done, max(done, int(size)))
         # A video arrives as a picture file and a sound file: one bar covers both.
-        expected = sum(int(f.get("filesize") or f.get("filesize_approx") or 0) for f in info.get("requested_formats") or [])
         total = max(expected, sum(size for _, size in parts.values()))
         emit({"type": "progress", "downloaded": sum(done for done, _ in parts.values()), "total": total or None,
               "speed": event.get("speed"), "eta": event.get("eta")})
@@ -141,15 +182,39 @@ def run(job: dict, stop: threading.Event) -> None:
             info.update(named)
             return [], info
 
-    enter("checking")
+    class Sizer(PostProcessor):
+        def run(self, info):
+            nonlocal expected
+            expected = size_of(info)
+            return [], info
+
+    answer = folder / ANSWER
+    if not checked(folder):
+        enter("checking")
     with YoutubeDL(options(job, folder, js_runtimes(), on_progress, on_step)) as ydl:
         ydl.add_post_processor(Tagger(ydl), when="pre_process")
-        info = ydl.extract_info(f"https://www.youtube.com/watch?v={job['video_id']}", download=False)
-        if info.get("live_status") in ("is_live", "is_upcoming"):
-            raise RuntimeError("is live")
+        ydl.add_post_processor(Sizer(ydl), when="before_dl")
+        if checked(folder):
+            info = json.loads(answer.read_text(encoding="utf-8"))
+        else:
+            info = ydl.extract_info(f"https://www.youtube.com/watch?v={job['video_id']}", download=False)
+            if info.get("live_status") in ("is_live", "is_upcoming"):
+                raise RuntimeError("is live")
+            need_room(info, folder)
+            fresh = answer.with_suffix(".new")
+            fresh.write_text(json.dumps(ydl.sanitize_info(info, remove_private_keys=True)), encoding="utf-8")
+            fresh.replace(answer)
         if stop.is_set():
             raise DownloadCancelled("stopped")
-        info = ydl.process_ie_result(info, download=True)
+        if job.get("check"):
+            emit({"type": "checked"})
+            return
+        try:
+            info = ydl.process_ie_result(info, download=True)
+        except Exception:
+            if not stop.is_set():
+                answer.unlink(missing_ok=True)  # it may be the answer that is out of date: ask again next time
+            raise
     path = Path(info["requested_downloads"][0]["filepath"])
     if not path.is_file() or not path.stat().st_size:
         raise RuntimeError("no file was written")
@@ -174,7 +239,10 @@ def main() -> int:
         if stop.is_set():
             emit({"type": "stopped"})
             return 0
-        emit(explain(str(error) or type(error).__name__))
+        if isinstance(error, NoRoom):
+            emit({"type": "error", "code": "space", "message": str(error), "detail": "", "retry": False})
+        else:
+            emit(explain(str(error) or type(error).__name__))
         return 1
 
 
