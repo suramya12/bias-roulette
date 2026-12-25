@@ -30,7 +30,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .band i { left: -8px; top: 50%; width: 34px; height: 4px; margin-top: -2px; }
 /* The name stands on the pointer's line, what is under it may be two lines. */
 .side .band-text { left: 44px; top: calc(50% - var(--band-size) / 2); width: var(--band-w); }
-.side .band small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; overflow-wrap: anywhere; }
+.side .band small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; overflow-wrap: break-word; text-wrap: balance; }
 .side .home-text { left: calc(64px + var(--safe-left)); right: auto; top: 50%; width: var(--home-w); transform: translateY(-50%); }
 .side .home-text h1 { font-size: 72px; }
 .side .home-text p { margin-top: 24px; font-size: 20px; }
@@ -40,6 +40,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .short .home-text h1 { font-size: 40px; }
 .short .home-text p { margin-top: 12px; font-size: 17px; }
 .short .band-text { left: 34px; }
+.short .band small { font-size: 14px; }
 .sets li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
 .sets b { font-size: 17px; }
 .set-count { color: var(--mid); }

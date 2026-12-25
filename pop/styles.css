@@ -11,7 +11,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* ---------- spin: the name, as large as it fits ---------- */
 #roulette { scrollbar-width: none; }
-#roulette:has(.watch[hidden]) { overflow: hidden; }
+#roulette:has(.watch[hidden]) { overflow: visible; } /* a g may reach below the box */
 .readout { position: absolute; left: var(--name-x); width: var(--name-w); bottom: calc(var(--h) + var(--head) - var(--name-b)); display: flex; flex-direction: column; }
 .name { font-weight: 600; letter-spacing: -.035em; line-height: .98; white-space: nowrap; }
 .name span { display: block; }
