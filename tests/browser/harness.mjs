@@ -58,6 +58,15 @@ async function findChrome() {
   throw new Error('Google Chrome was not found. Set CHROME_PATH to the browser program.');
 }
 
+/**
+ * Two clicks on what is at this point, in one call to the page. The game tells a double click by the time between the two;
+ * as two messages from here they can be further apart than that on a busy computer, and then they are not a double click.
+ */
+export const doubleClick = (evaluate, { x, y }) => evaluate(`(() => {
+  const node = document.elementFromPoint(${x}, ${y});
+  for (const detail of [1, 2]) node.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, composed: true, pointerType: 'mouse', clientX: ${x}, clientY: ${y}, detail }));
+})()`);
+
 /** One Chrome for all parts. Each page lives in its own browser context, so no part sees another's storage. */
 export async function startChrome(profile) {
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -139,6 +148,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   }
   for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await cdp(`${domain}.enable`);
   // An offline worker of the site would answer from its own store and hide what the page asks for.
+  // The worker has its own check: npm run test:offline.
   await cdp('Network.setBypassServiceWorker', { bypass: true });
   if (!live) await cdp('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
   await cdp('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -170,6 +180,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
 
   Object.assign(page, {
     evaluate, until, size, motion, mouse, key, screenshot,
+    doubleClick: (point) => doubleClick(evaluate, point),
     navigate: (to) => cdp('Page.navigate', { url: origin + to }),
     text: (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent`),
     quietScroll: (expression) => evaluate(`(async () => { ${expression}; await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); })()`),

@@ -33,14 +33,14 @@ export default [{
 }, {
   name: 'wheel: face, round length, genre menu',
   seconds: 10,
-  async run({ evaluate, until, navigate, click, text, motion, size, mouse }) {
+  async run({ evaluate, until, navigate, click, text, motion, size, mouse, doubleClick }) {
     // The wheel face: a double click starts one spin and does not stop it.
     await size([1440, 900]);
     await motion('no-preference');
     await navigate('pop/?face#roulette');
     await until('document.querySelector("#deck-all .spin")');
     const face = await evaluate(`(() => { const r = document.querySelector('.wheel-canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .8 }; })()`);
-    for (const clickCount of [1, 2]) await mouse(face, clickCount);
+    await doubleClick(face);
     await delay(1800);
     assert.equal(await text('.spin'), 'STOP', 'a double click on the wheel does not brake it');
     await mouse(face);
