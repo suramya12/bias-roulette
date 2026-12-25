@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { buildSets, loadCatalogs, matchSong } from '../scripts/sets.mjs';
+
+const read = async (path) => JSON.parse(await readFile(new URL(`../data/${path}`, import.meta.url), 'utf8'));
+const catalogs = await loadCatalogs();
+
+test('every song of every published set can be won on its side', async () => {
+  const { sets } = await read('sets.json');
+  const winnable = Object.fromEntries(Object.entries(catalogs).map(([side, songs]) => [side, new Set(songs.map((s) => s.id))]));
+  const impossible = sets.flatMap((set) => set.items.filter((item) => !winnable[item.side]?.has(item.id)).map((item) => `${set.id} ${item.side}:${item.id}`));
+  assert.deepEqual(impossible, []);
+  assert.ok(sets.length >= 31, 'no set was lost');
+});
+
+test('data/sets.json is what the generator makes from the source', async () => {
+  const { sets, problems } = buildSets(await read('sets-source.json'), catalogs);
+  assert.deepEqual(problems, []);
+  assert.deepEqual({ sets }, await read('sets.json'));
+});
+
+test('the names in the source find the same songs without the pinned id', async () => {
+  const source = await read('sets-source.json');
+  for (const entry of source.sets.flatMap((set) => set.songs)) {
+    const { id, ...names } = entry;
+    assert.equal(matchSong(catalogs[entry.side], names)?.id, id, `${entry.artist} - ${entry.song}`);
+  }
+});
+
+test('a song that cannot be won, a double and a small set are reported', () => {
+  const songs = catalogs.pop.slice(0, 5).map((s) => ({ side: 'pop', artist: s.artists[0], song: s.title, id: s.id }));
+  const build = (list, side = 'pop') => buildSets({ sets: [{ id: 'x', side, name: 'X', blurb: '', songs: list }] }, catalogs).problems;
+  assert.deepEqual(build(songs), []);
+  assert.match(build([...songs, { side: 'pop', artist: 'Kali Uchis', song: 'telepatía', id: 'bn_p95HbHoQ' }]).join(), /Kali Uchis - telepatía \(pop\) cannot be won/);
+  assert.match(build([...songs, songs[0]]).join(), /twice/);
+  assert.match(build(songs.slice(1)).join(), /at least 5/);
+  assert.match(build(songs, 'bridge').join(), /at least 3 sides/);
+});

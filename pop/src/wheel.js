@@ -116,7 +116,8 @@ export function createWheel(canvas) {
   reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
 
   return {
-    set(list, flags = []) {
+    /** name: what a screen reader calls the wheel. The names on it are not read out one by one. */
+    set(list, flags = [], name = 'Wheel') {
       labels = list;
       taken = flags;
       landed = -1;
@@ -124,7 +125,7 @@ export function createWheel(canvas) {
       clearPeek();
       sector.style.setProperty('--arc', 360 / labels.length + 'deg');
       draw(true);
-      canvas.setAttribute('aria-label', 'Wheel: ' + list.join(', '));
+      canvas.setAttribute('aria-label', name);
     },
     finish: () => finish(),
     brake: () => brake?.(),

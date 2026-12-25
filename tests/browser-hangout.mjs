@@ -1,7 +1,7 @@
 // Optional dependency-free Chromium acceptance check: node tests/browser-hangout.mjs
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,11 +88,15 @@ try {
     window.clearTimeout = (id) => { __advances.delete(id); clear(id); };
     window.__due = () => { const pending = [...__advances.values()]; __advances.clear(); pending.forEach(({fn}) => fn()); };
     window.YT = { Player: class {
-      constructor(mount, options) { this.events = options.events; this.videoId = options.videoId; this.plays = 0; this.state = -1; __yt.push(this); queueMicrotask(() => this.events.onReady({target:this})); }
-      playVideo() { this.plays++; }
+      constructor(mount, options) { this.events = options.events; this.videoId = options.videoId; this.plays = 0; this.pauses = 0; this.state = -1; this.host = mount.parentElement; __yt.push(this); queueMicrotask(() => this.events.onReady({target:this})); }
+      // What the visitor sees of the player when playback is asked for, below the sticky header.
+      playVideo() { this.plays++; const r = this.host.getBoundingClientRect(), top = this.host.closest('dialog') ? 0 : document.querySelector('.top').getBoundingClientRect().bottom;
+        this.shown = { width: r.width, height: r.height, part: (Math.min(innerHeight, r.bottom) - Math.max(top, r.top)) / r.height, hidden: document.hidden }; }
+      pauseVideo() { this.pauses++; this.state = 2; this.events.onStateChange({target:this,data:2}); }
       stopVideo() {} destroy() { this.destroyed = true; }
       getPlayerState() { return this.state; }
     }};
+    window.__tab = (hidden) => { Object.defineProperty(document,'hidden',{configurable:true,value:hidden}); document.dispatchEvent(new Event('visibilitychange')); };
     window.__emit = (name, data) => { const p = __yt.at(-1); if (name === 'onStateChange') p.state = data; p.events[name]({target:p,data}); };
     const scenario = new URLSearchParams(location.search).get('scenario');
     if (scenario === 'network-check' || scenario === 'live-youtube') delete window.YT;
@@ -269,7 +273,7 @@ try {
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".genre-menu a")].map(a => a.textContent + "|" + a.getAttribute("href") + "|" + a.hasAttribute("aria-current"))'),
       menu('roulette', side.id), `${side.id}: genre menu links all four sides`);
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.textContent)'), ['Roulette', 'Top 100']);
-    assert.equal(await evaluate('document.querySelector("#openBinder").getAttribute("aria-label")'), 'Collection');
+    assert.equal(await evaluate('document.querySelector("#openBinder").getAttribute("aria-label")'), 'Collection 0 cards');
     assert.equal(await evaluate('document.querySelector("#dailyDropBtn, #unseenBtn, #quickBtn, [data-deck]") === null && !/Today.s drop|Unseen pull|Just play one|Duplicate/.test(document.body.innerText)'), true, `${side.id}: no removed features`);
     // Roulette: Choose for me runs the whole round and ends with the MV playing. A few rounds on Anime, so single-song shows are met too.
     for (let round = 1; round <= (side.id === 'anime' ? 5 : 1); round++) {
@@ -339,14 +343,14 @@ try {
   await delay(3100);
   assert.equal(await evaluate('document.querySelector(".wheel-wrap").classList.contains("rolling")'), true);
   assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 0);
-  await until('document.querySelector(".tally").textContent === "1 / 5"');
+  await until('document.querySelector(".tally").textContent === "1 / 3"');
   await until('document.querySelector(".spin").textContent === "SPIN"');
   assert.equal(await evaluate('document.querySelector(".readout").textContent === document.querySelector(".hand .name").textContent'), true);
   assert.equal(await evaluate('document.querySelectorAll(".sound-wave, .spark-note").length'), 0);
   await click('.spin');
   await until('document.querySelector(".spin").textContent === "STOP"');
   await click('.spin');
-  await until('document.querySelector(".tally").textContent === "2 / 5"', 2500);
+  await until('document.querySelector(".tally").textContent === "2 / 3"', 2500);
   assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 2);
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await cdp('Network.setBlockedURLs', { urls: ['https://*'] });
@@ -378,7 +382,7 @@ try {
 
   console.log('Catalog retries, delayed portraits, tabs and reduced motion passed');
 
-  // Auto, on every side: startup, blocked start, manual Skip race, three strikes and Resume, hidden play, mode-away/back.
+  // Auto, on every side: startup, blocked start, manual Skip race, three strikes and Resume, hidden tab waits, mode-away/back.
   for (const side of SIDES) {
     const name = side.id;
     await cdp('Page.navigate', { url: `http://localhost:5174/${name}/#top100` });
@@ -388,8 +392,8 @@ try {
     await until('__yt.length === 1');
     assert.equal(await evaluate(`document.querySelector('#tCard .stamp') !== null`), false, `${name}: short has no stamp`);
     await evaluate(`__emit('onAutoplayBlocked')`);
-    assert.equal(await evaluate(`document.querySelector('#tPlayer .tap-to-play').hidden`), false);
-    await evaluate(`document.querySelector('#tPlayer .tap-to-play').click(); __emit('onStateChange',1); __emit('onStateChange',0);`);
+    assert.equal(await evaluate(`document.querySelector('#tPlayer + .tap-to-play').hidden`), false);
+    await evaluate(`document.querySelector('#tPlayer + .tap-to-play').click(); __emit('onStateChange',1); __emit('onStateChange',0);`);
     assert.equal(await evaluate('__advances.size'), 1);
     // A manual Skip must beat the old ended callback and retain the full ceremony.
     await evaluate(`window.__staleAdvance = [...__advances.values()][0].fn; document.querySelector('#pull').click(); __staleAdvance();`);
@@ -407,11 +411,14 @@ try {
     await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', unmodifiedText: '\r', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
     await until('__yt.length === 5');
-    // Hidden endings must advance synchronously, without waiting for rAF or scrolling.
-    await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); Object.defineProperty(document,'hidden',{configurable:true,value:true}); window.__scrolls = 0; const scroll = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function(...args) { __scrolls++; return scroll.apply(this, args); }; __due();`);
-    await until('__yt.length === 6');
-    assert.equal(await evaluate('__scrolls'), 0, name + ': hidden advance does not scroll');
-    await evaluate(`Object.defineProperty(document,'hidden',{configurable:true,value:false}); __emit('onStateChange',1); __emit('onStateChange',0); window.__awayAdvance=[...__advances.values()][0].fn; document.querySelector('[data-mode="roulette"]').click(); document.querySelector('[data-mode="top100"]').click(); __awayAdvance();`);
+    // YouTube allows no new video in a hidden tab: Auto waits, and goes on when the visitor returns.
+    await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); __tab(true); window.__scrolls = 0; const scroll = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function(...args) { __scrolls++; return scroll.apply(this, args); }; __due();`);
+    await delay(300);
+    assert.equal(await evaluate('__yt.length'), 5, name + ': no new video in a hidden tab');
+    assert.equal(await evaluate('__scrolls'), 0, name + ': a hidden tab does not scroll');
+    await evaluate('__tab(false)');
+    await until('__yt.length === 6 && __yt[5].plays > 0');
+    await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); window.__awayAdvance=[...__advances.values()][0].fn; document.querySelector('[data-mode="roulette"]').click(); document.querySelector('[data-mode="top100"]').click(); __awayAdvance();`);
     await delay(450);
     assert.equal(await evaluate('__yt.length'), 6, `${name}: returning mode does not revive pending advance`);
     await evaluate(`document.querySelector('#chartAuto').scrollIntoView({block:'center'})`);
@@ -434,16 +441,196 @@ try {
     assert.equal(await evaluate('__advances.size'), 0);
     await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Resume' && !b.closest('[hidden]')).click()`);
     await until('__yt.length === 10');
-    await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); Object.defineProperty(document,'hidden',{configurable:true,value:true}); __due();`);
-    await until('__yt.length === 11');
-    await evaluate(`Object.defineProperty(document,'hidden',{configurable:true,value:false}); __emit('onStateChange',0); window.__rouletteStale=[...__advances.values()][0].fn; document.querySelector('[data-mode="top100"]').click(); document.querySelector('[data-mode="roulette"]').click(); __rouletteStale();`);
+    await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); __tab(true); __due();`);
+    await delay(300);
+    assert.equal(await evaluate('__yt.length'), 10, name + ': Roulette starts nothing in a hidden tab');
+    await evaluate('__tab(false)');
+    await until('__yt.length === 11 && __yt[10].plays > 0');
+    await evaluate(`__emit('onStateChange',0); window.__rouletteStale=[...__advances.values()][0].fn; document.querySelector('[data-mode="top100"]').click(); document.querySelector('[data-mode="roulette"]').click(); __rouletteStale();`);
     await delay(450); assert.equal(await evaluate('__yt.length'), 11);
     await evaluate(`document.querySelector('[data-mode="top100"]').click(); document.querySelector('#chart .row').click();`);
     await until('__yt.length === 12');
     await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); window.__genreStale=[...__advances.values()][0].fn; dispatchEvent(new PageTransitionEvent('pagehide')); dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})); __genreStale();`);
     await delay(450); assert.equal(await evaluate('__yt.length'), 12, `${name}: genre navigation cancels advances across page cache restore`);
-    console.log(`${name}: Auto startup, blocked start, manual Skip race, three strikes/Resume, hidden play, mode-away/back, Roulette Auto and responsive layout passed`);
+    console.log(`${name}: Auto startup, blocked start, manual Skip race, three strikes/Resume, hidden tab waits, mode-away/back, Roulette Auto and responsive layout passed`);
   }
+
+  // ---------- the player rules, and a round that survives a mode switch ----------
+  const LANDSCAPE = [844, 390], SIZES = [[1440, 900], [390, 844], LANDSCAPE];
+  const size = ([width, height]) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: height !== 900 });
+  const motion = (value) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
+  const key = async (name) => {
+    const [code, text] = { Tab: [9], Enter: [13, '\r'], Escape: [27], ' ': [32, ' '] }[name];
+    const params = { key: name, code: name === ' ' ? 'Space' : name, windowsVirtualKeyCode: code };
+    await cdp('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...params });
+    await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
+  };
+  const checkShown = async (name) => {
+    const shown = await evaluate('__yt.at(-1).shown');
+    assert.ok(shown.width >= 200 && shown.height >= 200, `${name}: player at least 200 x 200, got ${JSON.stringify(shown)}`);
+    assert.ok(shown.part > 0.5 && !shown.hidden, `${name}: more than half of the player visible, got ${JSON.stringify(shown)}`);
+  };
+  /** Text, buttons, light or confetti in front of the player. */
+  const inFront = (host) => evaluate(`(() => {
+    const box = document.querySelector('${host}').getBoundingClientRect(), over = [];
+    const hits = (r) => r.width > 0 && r.left < box.right - 1 && r.right > box.left + 1 && r.top < box.bottom - 1 && r.bottom > box.top + 1;
+    for (const layer of document.querySelectorAll('#fx, .feedback')) {
+      if (!layer.childElementCount || getComputedStyle(layer).display === 'none') continue;
+      const hole = getComputedStyle(layer).clipPath.match(/Z ?M ?([\\d.-]+) ([\\d.-]+)/);
+      const z = layer.currentCSSZoom || 1;
+      if (!hole || Math.abs(hole[1] * z - box.left) > 5 || Math.abs(hole[2] * z - box.top) > 5) over.push([layer.id || layer.className, getComputedStyle(layer).clipPath, box.left, box.top].join(' '));
+    }
+    for (const node of document.querySelectorAll('.toast, .tap-to-play, .auto-paused, .pointer-glow')) if (hits(node.getBoundingClientRect())) over.push(node.className);
+    // The card's own sparks, flare and stamp may pass the player, behind it.
+    const slot = document.querySelector('${host}').closest('.player-slot'), card = slot.previousElementSibling;
+    if (getComputedStyle(slot).zIndex !== '1' || getComputedStyle(card).isolation !== 'isolate') over.push('card effects');
+    return over;
+  })()`);
+  for (const side of SIDES) {
+    const deck = `#deck-${side.deck}`;
+    const first = side === SIDES[0];
+    for (const at of SIZES) {
+      const name = `${side.id} ${at.join('x')}`;
+      await size(at);
+      // Real spins, smooth scrolling and effects on one side; the others share its code and check the rules.
+      await motion(first ? 'no-preference' : 'reduce');
+      await navigate(`${side.id}/?rules=${at[0]}#roulette`);
+      await until(`document.querySelector("${deck} .spin")`);
+      const spin = await evaluate(`(() => { const r = document.querySelector('.spin').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; })()`);
+      assert.ok(spin[0] > 0 && spin[1] <= spin[2], `${name}: SPIN is on the first screen`);
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${name}: no overflow`);
+      await evaluate(`document.querySelector('${deck} .auto').focus()`);
+      await key('Enter');
+      await until('__yt.length === 1 && __yt[0].plays === 1', 30000);
+      await checkShown(`${name} Roulette`);
+      assert.equal(await evaluate('document.activeElement.className'), 'result', `${name}: the keyboard is on the result, not on the page`);
+      assert.match(await text(`${deck} .hint`), / by .+(wins and joins your collection|You already have this card)/, `${name}: the result is announced`);
+      await evaluate('__emit("onStateChange", 1)');
+      if (first && at[0] === 1440) {
+        const { x, y } = await evaluate(`(() => { const r = document.querySelector('.result .player').getBoundingClientRect(); return { x: r.left - 12, y: r.top + 80 }; })()`);
+        await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x - 5, y });
+        await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+        await delay(120);
+        await evaluate(`document.querySelector('.result').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: ${x}, clientY: ${y} }))`);
+        await delay(120);
+        assert.equal(await evaluate('document.querySelectorAll(".spark-note").length > 0'), true, 'sparks fly beside the player');
+      }
+      assert.deepEqual(await inFront(`${deck} .player`), [], `${name}: nothing in front of the Roulette player`);
+      // Mode switch: the video is paused and still there.
+      await click('#tab-top100');
+      assert.deepEqual(await evaluate('[__yt[0].pauses, !!__yt[0].destroyed]'), [1, false], `${name}: leaving pauses and keeps the video`);
+      await until('document.querySelector("#ring").childElementCount > 0');
+      await click('#pull');
+      await until('__yt.length === 2 && __yt[1].plays === 1');
+      await checkShown(`${name} Top 100`);
+      assert.deepEqual(await inFront('#tPlayer'), [], `${name}: nothing in front of the Top 100 player`);
+      await click('#tab-roulette');
+      assert.deepEqual(await evaluate(`[__yt[0].plays, !!__yt[0].destroyed, document.querySelector('${deck} .result').hidden]`), [1, false, false], `${name}: back, with the same video, quiet`);
+      assert.equal(await evaluate('__yt[1].pauses'), 1);
+    }
+    if (!first) continue;
+    await size([390, 844]);
+    // Halfway through a round: the finalists stay, and so does the one still on the wheel.
+    await click(`${deck} .spin`);
+    await until(`document.querySelector('${deck} .spin').textContent === 'SPIN'`);
+    await click(`${deck} .spin`);
+    await until(`document.querySelector('${deck} .spin').textContent === 'STOP'`);
+    await click('#tab-top100');
+    await click('#tab-roulette');
+    await until(`document.querySelector('${deck} .tally').textContent === '1 / 3' && document.querySelector('${deck} .spin').textContent === 'SPIN'`);
+    const drawn = await evaluate(`document.querySelector('${deck} .hand .name').textContent`);
+    // The same during "Choose for me": it ends after the spin on the wheel and waits.
+    await click(`${deck} .auto`);
+    await until(`document.querySelectorAll('${deck} .hand .card').length === 2`);
+    await click('#tab-top100');
+    await delay(1500);
+    await click('#tab-roulette');
+    const kept = await evaluate(`[...document.querySelectorAll('${deck} .hand .name')].map(n => n.textContent)`);
+    assert.equal(kept[0], drawn, `${side.id}: the finalists are still there`);
+    assert.ok(kept.length >= 2);
+    assert.equal(await evaluate(`[document.querySelector('${deck} .spin').textContent, __yt.length].join()`), 'SPIN,2', `${side.id}: nothing went on behind the other mode`);
+  }
+  console.log('Player rules at three sizes and a mode switch passed on all four sides, half a round on one');
+
+  // The wheel face: a double click starts one spin and does not stop it.
+  await size([1440, 900]);
+  await motion('no-preference');
+  await navigate('pop/?face#roulette');
+  await until('document.querySelector("#deck-all .spin")');
+  const face = await evaluate(`(() => { const r = document.querySelector('.wheel-canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .8 }; })()`);
+  for (const clickCount of [1, 2]) for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount, ...face });
+  await delay(1800);
+  assert.equal(await text('.spin'), 'STOP', 'a double click on the wheel does not brake it');
+  await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...face });
+  await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...face });
+  await until('document.querySelector(".tally").textContent === "1 / 3" && document.querySelector(".spin").textContent === "SPIN"', 2500);
+  assert.match(await evaluate('document.querySelector(".wheel-canvas").getAttribute("aria-label")'), /^Wheel with 24 of \d+ artists$/);
+  // Round length: Full waits for the next draw when one is on the table.
+  await click('[data-round=full]');
+  assert.equal(await text('.tally'), '1 / 3');
+  assert.match(await text('.hint'), /Full round: 5 finalists, first to 3 hits\. It starts with the next draw\./);
+  await navigate('pop/?round#roulette');
+  await until('document.querySelector(".tally")?.textContent === "0 / 5"');
+  await click('[data-round=quick]');
+  assert.equal(await text('.tally'), '0 / 3', 'before the first draw it counts at once');
+  // The genre you are on closes the menu and stays in the mode.
+  await click('#tab-top100');
+  await click('#genreSummary');
+  await click('.genre-menu [aria-current]');
+  assert.deepEqual(await evaluate('[document.querySelector("#genre").open, location.hash, document.querySelector("#top100").hidden]'), [false, '#top100', false]);
+
+  // ---------- a visitor of 1.2.0 returns, and uses only the keyboard ----------
+  const old = JSON.parse(await readFile(new URL('./fixtures/storage-1.2.0.json', import.meta.url), 'utf8'));
+  const oldKeys = old.keys ?? old;
+  await motion('reduce');
+  await navigate('?restore');
+  await until('document.readyState === "complete"');
+  await evaluate(`localStorage.clear(); for (const [k, v] of Object.entries(${JSON.stringify(oldKeys)})) localStorage.setItem(k, v)`);
+  for (const side of SIDES) {
+    const deck = `#deck-${side.deck}`;
+    await size([390, 844]);
+    await navigate(`${side.id}/#roulette`);
+    await until(`document.querySelector("${deck} .spin")`);
+    const saved = JSON.parse(oldKeys[`${side.storage}.collection.v1`]);
+    assert.equal(await text('#binderCount'), String(saved.a.length + saved.s.length), `${side.id}: same card count`);
+    assert.deepEqual(await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.collection.v1'))`), saved, `${side.id}: same cards`);
+    assert.equal(await text(`${deck} .tally`), '0 / 5', `${side.id}: keeps Full rounds`);
+    assert.equal(await evaluate('document.querySelector("#sound").dataset.on'), String(oldKeys[`${side.storage}.sound`] !== 'off'), `${side.id}: sound setting`);
+    // A collected song opens with the keyboard, plays, and Escape goes back to it.
+    await evaluate('document.querySelector("#openBinder").focus()');
+    await key('Enter');
+    assert.equal(await evaluate('[...document.querySelectorAll("#binderGrid > .face-down")].every(card => card.getAttribute("aria-hidden") === "true")'), true, `${side.id}: backs are not read out`);
+    await evaluate('document.querySelector("[data-bt=s]").focus()'); await key(' ');
+    await evaluate('document.querySelector("#binderOwned").focus()'); await key(' ');
+    assert.equal(await evaluate('document.querySelectorAll("#binderGrid .card-open").length'), saved.s.length, `${side.id}: every song is there`);
+    await key('Tab');
+    const opened = await evaluate('document.activeElement.dataset.open');
+    await key('Enter');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
+    await checkShown(`${side.id} Collection`);
+    await key('Escape');
+    assert.deepEqual(await evaluate('[document.querySelector("#binder").open, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
+    await evaluate('document.querySelector("[data-bt=a]").focus()'); await key(' ');
+    await click('#binderGrid .card-open');
+    assert.match(await text('#binderNote'), /songs? collected|No songs by/);
+    await key('Escape'); await key('Escape');
+    assert.equal(await evaluate('document.querySelector("#binder").open'), false);
+    // A whole round with Space and Enter only.
+    await evaluate(`document.querySelector('${deck} .spin').focus()`);
+    for (let n = 0; n < 60 && await text(`${deck} .spin`) !== 'AGAIN'; n++) {
+      await key(n % 2 ? 'Enter' : ' ');
+      await until(`document.querySelector('${deck} .spin').getAttribute('aria-disabled') !== 'true' && ['SPIN', 'AGAIN'].includes(document.querySelector('${deck} .spin').textContent)`);
+      await delay(260);
+      assert.equal(await evaluate('document.activeElement.className'), 'spin', `${side.id}: the keyboard stays on Spin`);
+    }
+    await until('__yt.length === 2 && __yt[1].plays === 1');
+    assert.ok(await evaluate('+document.querySelector("#binderCount").textContent') >= saved.a.length + saved.s.length);
+    await click('#tab-top100');
+    assert.equal(await evaluate(`document.querySelector('.range [aria-pressed=true]').id`), 'r' + (oldKeys[`${side.storage}.range`] ?? 100), `${side.id}: chart range`);
+    // Top 100 Auto is switched off by this script's own page setup, so it is not compared here.
+  }
+  console.log('Returning visitor: cards, counts and settings of 1.2.0 kept on all four sides; Collection and a full round by keyboard passed');
 
   if (liveBollywood) {
     await cdp('Network.setBlockedURLs', { urls: [] });
@@ -454,7 +641,7 @@ try {
     const playLive = async (button, host) => {
       await click(button);
       const frame = `document.querySelector('${host} iframe')`;
-      const tap = `${host} .tap-to-play`;
+      const tap = `${host} + .tap-to-play`;
       const playing = `${frame} && __playing.has(${frame}.src)`;
       await until(`(${playing}) || document.querySelector('${tap}') || document.querySelector('${host} .fallback')`, 30000);
       if (await evaluate(`document.querySelector('${tap}') !== null`)) await click(tap);

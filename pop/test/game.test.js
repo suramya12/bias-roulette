@@ -100,6 +100,17 @@ test('Duel: draw 5 distinct finalists, then first to 3 wins', () => {
   assert.ok(d.fin.includes(d.winner));
 });
 
+test('Duel: a Quick round draws 3 finalists, then first to 2 wins', () => {
+  const d = new G.Duel(100, { finalists: 3, target: 2, rand: G.rng(7) });
+  assert.equal(d.needed, 3);
+  for (let i = 0; i < 3; i++) assert.equal(d.spin().kind, 'draw');
+  assert.equal(d.phase, 'duel');
+  let last;
+  while (d.phase !== 'done') last = d.spin();
+  assert.equal(last.hits, 2);
+  assert.equal(new G.Duel(2, { finalists: 3, target: 2 }).needed, 2);
+});
+
 test('Duel: small pools draw everything, one item wins at once', () => {
   const d = new G.Duel(3, { rand: G.rng(1) });
   for (let k = 0; k < 3; k++) d.spin();

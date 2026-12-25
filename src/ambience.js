@@ -1,5 +1,6 @@
 // Event-driven pointer effects. Idle motion belongs to CSS, with no canvas loop.
-import { isLite, prefersReducedMotion } from './fx.js';
+// They stay out of the video players: the light shrinks as the pointer comes near one, and the layer has a hole there.
+import { isLite, keepClear, playerRects, prefersReducedMotion } from './fx.js';
 
 function element(cls, parent) {
   const node = document.createElement('div');
@@ -31,6 +32,26 @@ function seed() {
 }
 seed();
 
+const GLOW = 205; // half the size of .pointer-glow
+let lightX = 0, lightY = 0;
+const zoom = () => feedback.currentCSSZoom || 1; // big screens zoom the page: window pixels in, layer pixels out
+const clear = () => keepClear(feedback, () => feedback.childElementCount > 1); // the light is always there
+/** Put the light at the pointer, no larger than the space up to the nearest player. */
+function light() {
+  const z = zoom();
+  let room = GLOW * z;
+  for (const r of playerRects()) {
+    room = Math.min(room, Math.max(r.left - lightX, lightX - r.right, r.top - lightY, lightY - r.bottom, 0));
+  }
+  glow.style.transform = `translate3d(${lightX / z}px,${lightY / z}px,0) scale(${Math.floor(room) / (GLOW * z)})`;
+  clear();
+}
+let relight;
+const pageMoved = () => { relight ??= requestAnimationFrame(() => { relight = null; light(); }); };
+document.addEventListener('scroll', pageMoved, { passive: true, capture: true });
+document.addEventListener('bias:video', pageMoved);
+window.addEventListener('resize', pageMoved);
+
 let frame, hovered, lastTrail = 0;
 function resetHover() {
   if (!hovered) return;
@@ -52,14 +73,15 @@ window.addEventListener('pagehide', reset);
 function spark(x, y, dx, dy, symbol, duration) {
   const note = element('spark-note', feedback);
   note.textContent = symbol;
-  note.style.left = x + 'px';
-  note.style.top = y + 'px';
+  note.style.left = x / zoom() + 'px';
+  note.style.top = y / zoom() + 'px';
   const animation = note.animate([
     { transform: 'scale(.4)', opacity: 0 },
     { opacity: 1, offset: .15 },
     { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + dx + 'deg) scale(1.15)', opacity: 0 },
   ], { duration, easing: 'ease-out' });
   animation.onfinish = () => note.remove();
+  clear();
 }
 
 let pointer;
@@ -82,7 +104,8 @@ document.addEventListener('pointermove', event => {
       card.style.setProperty('--slide-x', (u * 19) + 'px');
       card.style.setProperty('--slide-y', (v * 14) + 'px');
     }
-    glow.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    lightX = x; lightY = y;
+    light();
     glow.style.opacity = '1';
     if (isLite()) return;
     stars.style.transform = 'translate(' + (x / innerWidth - .5) * 50 + 'px,' + (y / innerHeight - .5) * 35 + 'px)';
@@ -97,8 +120,8 @@ document.addEventListener('click', event => {
   if (prefersReducedMotion() || event.detail === 0 || event.target.closest('dialog, input, .player')) return;
   const { clientX: x, clientY: y } = event;
   const ripple = element('sound-wave', feedback);
-  ripple.style.left = x + 'px';
-  ripple.style.top = y + 'px';
+  ripple.style.left = x / zoom() + 'px';
+  ripple.style.top = y / zoom() + 'px';
   ripple.animate([{ transform: 'scale(.08)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }],
     { duration: 510, easing: 'ease-out' }).onfinish = () => ripple.remove();
   const count = isLite() ? 3 : 7;

@@ -132,6 +132,35 @@ export function normalizeState(saved) {
   };
 }
 
+/**
+ * Join two passports (this browser's and one from a backup). Nothing goes down: counts, stardust and the
+ * best streak take the larger value, sets and songs are joined. Taking the larger value instead of adding
+ * keeps a second import of the same backup from changing anything.
+ */
+export function mergeStates(here, file) {
+  const a = normalizeState(here), b = normalizeState(file);
+  const out = normalizeState(a);
+  for (const side of SIDES) {
+    out.owned[side] = Math.max(a.owned[side], b.owned[side]);
+    out.total[side] = a.total[side] || b.total[side]; // this browser counted its own, newer catalogue
+    out.ids[side] = cleanIdList([...a.ids[side], ...b.ids[side]]);
+  }
+  out.dust = Math.max(a.dust, b.dust);
+  const newer = (x, y) => (y ?? '') > (x ?? '');
+  const run = newer(a.streak.last, b.streak.last) ? b.streak : a.streak;
+  out.streak = {
+    last: run.last,
+    count: a.streak.last === b.streak.last ? Math.max(a.streak.count, b.streak.count) : run.count,
+    best: Math.max(a.streak.best, b.streak.best),
+  };
+  if (a.day.date === b.day.date) Object.assign(out.day.sealed, b.day.sealed);
+  else if (newer(a.day.date, b.day.date)) out.day = b.day;
+  if (newer(a.tour, b.tour)) out.tour = b.tour;
+  out.completedSets = cleanIdList([...a.completedSets, ...b.completedSets], 80);
+  out.recent = normalizeState({ recent: [...a.recent, ...b.recent] }).recent;
+  return out;
+}
+
 let memoryState = null;
 let unsaved = false;
 

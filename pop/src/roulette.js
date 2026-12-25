@@ -1,23 +1,25 @@
-// A roulette deck, with the same rules as the K-pop side:
-//  1. every artist is on the wheel; spin to draw 5 finalists,
-//  2. showdown: the wheel holds only the finalists, first to 3 hits wins,
-//  3. the winner's songs go on the wheel; draw 5, showdown, and the MV plays.
-// One deck per side.
+// Roulette, in three steps:
+//  1. every artist is on the wheel; spin to draw the finalists,
+//  2. showdown: the wheel holds only the finalists, the first to enough hits wins,
+//  3. the winner's songs go on the wheel, the same way, and the MV plays.
+// round.js has the two round lengths. One deck per side.
 import * as G from './game.js';
 import { reveal, creditLine, reduced } from './cards.js';
 import { createWheel } from './wheel.js';
-import { createPlayer } from './player.js';
+import { createTabGate } from './player.js';
+import { ROUNDS, loadRound, saveRound } from './round.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
-import { announceVideo } from '../../src/events.js';
+import * as passport from '../../src/passport.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reduced.matches ? Math.min(ms, 60) : ms));
 // A wheel stays readable up to about 24 slices (15° each). Bigger decks still draw from every
 // entry; the wheel shows a fresh random 24 that always includes the one the draw picked.
 export const MAX_SLICES = 24;
+// The second half of a double click or double tap, not a wish to stop the wheel.
+const DOUBLE = 450;
 
 // Autoplay, kept in the browser. on: when the MV ends, the next round
 // plays by itself. same: keep the artist and draw another of their songs.
-let AUTO_KEY = 'encore.autoplay';
 export function normalizeAutoplay(value) {
   const saved = value ?? {};
   return {
@@ -25,30 +27,79 @@ export function normalizeAutoplay(value) {
     same: Object.hasOwn(saved, 'same') && saved.same === true,
   };
 }
-let auto = normalizeAutoplay();
-const controllers = [];
-export function configureAutoplay(key) {
-  AUTO_KEY = key;
-  let savedAuto;
-  try { savedAuto = JSON.parse(localStorage.getItem(AUTO_KEY)); } catch {}
-  auto = normalizeAutoplay(savedAuto);
+function loadAutoplay(key) {
+  try { return normalizeAutoplay(JSON.parse(localStorage.getItem(key))); } catch { return normalizeAutoplay(); }
 }
 
-function renderAuto() {
-  document.querySelectorAll('#roulette .autoplay').forEach((d) => {
-    const [on, same] = d.querySelectorAll('input');
-    on.checked = auto.on;
-    same.checked = auto.same;
-    same.disabled = !auto.on;
-    d.classList.toggle('is-on', auto.on);
-    d.querySelector('.auto-state').textContent = !auto.on ? 'off' : auto.same ? `same ${d.dataset.noun || 'artist'}` : 'on';
-  });
-}
+const markup = (config) => `
+  <p class="deck-note" id="deckNote"></p>
+  <div class="deck" id="deck-${config.deck}"></div>
+  <template id="rouletteTpl">
+    <ol class="steps" aria-label="Progress">
+      <li data-step="artist" class="on">Artist</li>
+      <li data-step="song">Song</li>
+      <li data-step="mv">MV</li>
+    </ol>
+    <div class="wheel-zone">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas class="wheel-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas>
+        <div class="sector" aria-hidden="true"></div>
+        <div class="wheel-peek" aria-hidden="true" hidden></div>
+        <button class="spin" type="button">SPIN</button>
+      </div>
+      <div class="wheel-side">
+        <p class="readout" aria-hidden="true"></p>
+        <p class="hint" role="status">Loading…</p>
+        <div class="lineup">
+          <span>Finalists <span class="tally"></span></span>
+          <span class="rounds" role="group" aria-label="Round length">
+            <span aria-hidden="true">Round</span>
+            <button class="chip-btn" type="button" data-round="quick" aria-pressed="false"></button>
+            <button class="chip-btn" type="button" data-round="full" aria-pressed="false"></button>
+          </span>
+        </div>
+        <div class="hand"></div>
+        <div class="row-btns">
+          <button class="ghost another" type="button" hidden>Another song</button>
+          <button class="ghost auto" type="button">Choose for me</button>
+          <button class="ghost restart" type="button" hidden>Start over</button>
+          <details class="autoplay">
+            <summary class="ghost">Auto <span class="auto-state">off</span></summary>
+            <div class="auto-menu">
+              <label class="switch"><input type="checkbox" data-auto="on"><span>Autoplay<small>When the MV ends, the next round starts by itself</small></span></label>
+              <label class="switch"><input type="checkbox" data-auto="same"><span>Same artist<small>Keep this artist and draw another of their songs</small></span></label>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="result" role="group" tabindex="-1" hidden>
+      <div class="big-slot"></div>
+      <div class="player-slot">
+        <div class="player"></div>
+        <p class="now"></p>
+      </div>
+    </div>
+  </template>`;
 
-export function createRoulette(section, { pool, songsById, portraits, win, artistCard, songCard, noun = 'artist', sound = null }) {
-  section.append(document.querySelector('#rouletteTpl').content.cloneNode(true));
+let game;
+export const rouletteMode = {
+  id: 'roulette',
+  label: 'Roulette',
+  markup,
+  mount(section, context) {
+    section.querySelector('#deckNote').textContent = context.config.deckNote;
+    game = createRoulette(section.querySelector('.deck'), section.querySelector('template'), context);
+  },
+  stop() { game.stop(); },
+  resume() {},
+};
+
+function createRoulette(section, template, { config, deck, songsById, portraits, win, artistCard, songCard, sound, createPlayer }) {
+  const pool = deck.artists, noun = config.noun, autoKey = config.storage + '.autoplay';
+  section.append(template.content.cloneNode(true));
   const $ = (s) => section.querySelector(s);
-  $('.autoplay').dataset.noun = noun;
   if (noun !== 'artist') {
     $('[data-step=artist]').textContent = noun[0].toUpperCase() + noun.slice(1);
     const same = $('[data-auto=same]').parentElement.querySelector('span');
@@ -58,32 +109,52 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
   if (!pool.length) {
     $('.spin').disabled = true;
     $('.auto').disabled = true;
-    $('.autoplay').hidden = true;
+    $('.autoplay').hidden = $('.rounds').hidden = true;
     $('.hint').textContent = `No ${noun}s are available in this deck yet.`;
     return { stop() {} };
   }
+  const away = () => !!section.closest('[hidden]'); // another mode is on screen
+  const gate = createTabGate();     // the next Auto round waits for the visitor to look at the tab again
+  const viewGate = createTabGate(); // and so does scrolling to a result
   const wheel = createWheel($('.wheel-canvas'));
   const player = createPlayer($('.player'), {
-    onLoad: (id) => announceVideo($('.player'), id),
     onEnd: (token) => autoplay.end(token),
     onFail: (token) => autoplay.fail(token),
     onPlay: (token) => autoplay.play(token),
     onBlocked: (token) => autoplay.blocked(token),
   });
+  const auto = loadAutoplay(autoKey);
+  let round = loadRound(passport.summary().totalOwned > 0);
   let roundGeneration = 0;
+  let chain = 0; // raised when a run of automatic spins has to end after the current one
   const autoplay = createAutoAdvance({
-    enabled: auto.on, isActive: () => !section.closest('[hidden]'),
-    advance: () => autoNext(),
+    enabled: auto.on, isActive: () => !away(),
+    advance: () => gate.run(autoNext),
     onPause: (paused) => paused ? player.showAutoPaused(() => autoplay.resume()) : player.clearAutoPaused(),
   });
-  controllers.push(autoplay);
-  function invalidate(stopPlayback = true) { roundGeneration++; autoplay.invalidate(); if (stopPlayback) player.stop(); }
+  function invalidate(stopPlayback = true) {
+    roundGeneration++;
+    gate.cancel();
+    viewGate.cancel();
+    autoplay.invalidate();
+    if (stopPlayback) player.stop();
+  }
+  const hear = (name, ...args) => { if (!away()) sound[name](...args); };
   // stage: 'artist' | 'song' | 'done'. items: what the current stage spins over. duel: its rules.
   let stage = 'artist', items = [], duel = null, chosen = null, busy = false, slots = [];
 
   const label = (it) => (stage === 'artist' ? it.name : it.t);
+  const plural = () => (stage === 'artist' ? `${noun}s` : 'songs');
   const make = (it, opts) => (stage === 'artist' ? artistCard : songCard)(it, opts);
   const hint = (t) => { $('.hint').textContent = t; };
+  /** Hide or show a control. The keyboard moves on to `next` when it was on a control that goes away. */
+  function setHidden(node, hidden, next = $('.spin')) {
+    const focused = hidden && node.contains(document.activeElement);
+    node.hidden = hidden;
+    if (focused) next.focus({ preventScroll: true });
+  }
+  const setBusy = (node, busyNow) => node.setAttribute('aria-disabled', String(busyNow)); // `disabled` would drop the focus
+  const scrollTo = (node, block) => node.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block });
 
   const steps = (on) => section.querySelectorAll('.steps li').forEach((li, i) => {
     const idx = ['artist', 'song', 'mv'].indexOf(on);
@@ -99,7 +170,8 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     if (windowed()) { showWindow(null); return; }
     view = null;
     const w = duel.wheel();
-    wheel.set(w.map((s) => label(items[s.index])), w.map((s) => s.taken));
+    wheel.set(w.map((s) => label(items[s.index])), w.map((s) => s.taken), duel.phase === 'duel'
+      ? `Wheel with the ${duel.fin.length} finalists` : `Wheel with ${items.length} ${plural()}`);
   }
 
   /** A random MAX_SLICES of the entries not drawn yet, with `target` (the draw's pick) among them. */
@@ -108,7 +180,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     for (let i = 0; i < items.length; i++) if (i !== target && !duel.fin.includes(i)) open.push(i);
     view = G.shuffle(open).slice(0, MAX_SLICES - (target == null ? 0 : 1));
     if (target != null) view.splice(Math.floor(Math.random() * (view.length + 1)), 0, target);
-    wheel.set(view.map((i) => label(items[i])), view.map(() => false));
+    wheel.set(view.map((i) => label(items[i])), view.map(() => false), `Wheel with ${view.length} of ${items.length} ${plural()}`);
   }
 
   function pips(f) {
@@ -118,7 +190,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
 
   /** Put a stage's pool on the wheel: every artist, or every song of the chosen artist. */
   function startStage(next, list) {
-    stage = next; items = list; duel = new G.Duel(list.length); slots = [];
+    stage = next; items = list; duel = new G.Duel(list.length, ROUNDS[round]); slots = [];
     $('.hand').replaceChildren(...Array.from({ length: duel.needed }, () => {
       const empty = document.createElement('div');
       empty.className = 'fin empty';
@@ -128,20 +200,19 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     $('.tally').textContent = '0 / ' + duel.needed;
     $('.readout').textContent = stage === 'artist' ? 'Draw your finalists' : chosen.name;
     drawWheel();
-    const what = stage === 'artist' ? `${noun}s` : 'songs';
     hint(view
-      ? `Spin to draw ${duel.needed} of ${list.length} ${what}. The wheel shows ${MAX_SLICES} at a time.`
-      : `Spin to draw ${duel.needed} finalists from ${list.length} ${what}.`);
+      ? `Spin to draw ${duel.needed} of ${list.length} ${plural()}. The wheel shows ${MAX_SLICES} at a time.`
+      : `Spin to draw ${duel.needed} finalists from ${list.length} ${plural()}.`);
   }
 
   /** keepResult: after a finished round the MV keeps playing below; otherwise clear the old result. */
   function newGame(keepResult = false) {
-    if (!keepResult) { player.stop(); $('.result').hidden = true; }
+    if (!keepResult) { player.stop(); setHidden($('.result'), true); }
     chosen = null;
     $('.spin').textContent = 'SPIN';
     $('.auto').hidden = false;
-    $('.another').hidden = true;
-    $('.restart').hidden = true;
+    setHidden($('.another'), true);
+    setHidden($('.restart'), true);
     steps('artist');
     startStage('artist', G.shuffle(pool));
   }
@@ -168,11 +239,12 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const generation = roundGeneration;
     chosen = items[duel.winner];
     $('.result').hidden = false;
+    $('.result').setAttribute('aria-label', `Your ${noun}: ${chosen.name}`);
     player.stop();
     $('.player-slot').hidden = true;
     showBig(artistCard(chosen, { size: 'big' }), [creditLine(portraits[chosen.name])]);
     const isNew = win('artist', chosen.name);
-    sound?.chime();
+    hear('chime');
     $('.restart').hidden = false;
     steps('song');
     const songs = G.wheelSongs(chosen, songsById, Infinity);
@@ -198,23 +270,25 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const drawnFor = Object.assign(document.createElement('p'), { className: 'drawn-for' });
     drawnFor.append('♥ Drawn for ', Object.assign(document.createElement('b'), { textContent: chosen.name }));
     showBig(songCard(song, { size: 'big' }), [drawnFor]);
-    sound?.fanfare(song.o <= 10 ? 'legendary' : undefined);
+    hear('fanfare', song.o <= 10 ? 'legendary' : undefined);
     const isNew = win('song', song.id);
     $('.player-slot').hidden = false;
-    // The user may have switched tabs during the spin: never start sound in a hidden section.
+    // The visitor may have gone to another mode during the spin: never start sound in a hidden section.
     const token = autoplay.begin();
-    if (section.closest('[hidden]')) player.cue(song.id, token); else player.play(song.id, token);
+    if (away()) player.cue(song.id, token); else player.play(song.id, token);
     $('.now').replaceChildren('Now playing: ', Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
-    hint(isNew ? 'New card collected! Spin again?' : 'Already in your collection. Spin again?');
+    // The hint is a status message, so this is also how a screen reader hears the result.
+    hint(`${song.t} by ${song.by} wins${isNew ? ' and joins your collection' : '. You already have this card'}. Spin again?`);
+    $('.result').setAttribute('aria-label', `Your song: ${song.t} by ${song.by}`);
     stage = 'done';
     $('.spin').textContent = 'AGAIN';
     $('.readout').textContent = song.t;
-    $('.auto').hidden = true;
+    setHidden($('.auto'), true, $('.result'));
     $('.another').hidden = G.wheelSongs(chosen, songsById, Infinity).length < 2; // one song: nothing to redo
     $('.another').textContent = `Another ${chosen.name} song`;
     steps('mv');
     // Land with the result's top just under the sticky header (html scroll-padding-top), never behind it.
-    if (!document.hidden) $('.result').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    viewGate.run(() => { if (!away()) scrollTo($('.result'), 'start'); });
   }
 
   /** One spin of the current stage. */
@@ -229,7 +303,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     const readout = $('.readout');
     const onTick = (t) => {
       readout.textContent = t;
-      sound?.tick();
+      hear('tick');
     };
     // Hidden tab: no animation, but the wheel and title still land on the result so they never disagree with the hint.
     if (!document.hidden) {
@@ -240,7 +314,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     else { wheel.spin(segment, null, true); $('.readout').textContent = name; }
     if (generation !== roundGeneration) return;
     if (!document.hidden && !reduced.matches) {
-      sound?.clack();
+      hear('clack');
       readout.animate([{ transform: 'translateY(5px)', opacity: .65 }, { transform: 'none', opacity: 1 }],
         { duration: 240, easing: 'ease-out' });
       if (!fast) await wait(320);
@@ -250,7 +324,7 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
       await addFinalist(ev, fast);
       if (generation !== roundGeneration) return;
       if (duel.phase === 'duel') {
-        // Keep the fifth name under the pin through its card reveal.
+        // Keep the last name under the pin through its card reveal.
         if (!fast && !document.hidden) await wait(460);
         if (generation !== roundGeneration) return;
         drawWheel();
@@ -270,48 +344,54 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
   async function run(fn, automatic = true) {
     if (busy) return;
     busy = true;
-    sound?.unlock();
-    $('.auto').disabled = true;
-    $('.spin').disabled = automatic;
-    $('.restart').disabled = true;
+    sound.unlock();
+    for (const button of ['.auto', '.restart', '.another']) setBusy($(button), true);
+    setBusy($('.spin'), automatic);
     try { await fn(); } finally {
       if (stage !== 'done') $('.spin').textContent = 'SPIN';
-      $('.spin').disabled = $('.auto').disabled = $('.restart').disabled = false;
+      for (const button of ['.spin', '.auto', '.restart', '.another']) setBusy($(button), false);
       busy = false;
     }
   }
 
-  let spunAt = 0;
-  $('.spin').addEventListener('click', (event) => {
+  let spunAt = -Infinity;
+  /** The Spin button and the wheel face do the same thing. A press during a spin stops it early. */
+  function press(event) {
     const now = performance.now();
-    // The second click of a double click on Spin is not a request to stop; a separate tap is.
-    if (busy) { if (event.detail < 2 || now - spunAt > 450) wheel.brake(); return; }
+    if (busy) {
+      const second = event.detail !== 1 || event.pointerType === 'touch';
+      if (!second || now - spunAt > DOUBLE) wheel.brake();
+      return;
+    }
     spunAt = now;
     run(async () => {
       invalidate(false);
       if (stage === 'done') { newGame(true); return; }
       await step();
     }, false);
-  });
-  $('.wheel-canvas').addEventListener('click', () => $('.spin').click());
+  }
+  $('.spin').addEventListener('click', press);
+  $('.spin').addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); });
+  $('.wheel-canvas').addEventListener('click', press);
   document.addEventListener('keydown', event => {
-    if (event.code !== 'Space' || event.target !== document.body || section.closest('[hidden]')) return;
+    if (event.code !== 'Space' || event.target !== document.body || away()) return;
     event.preventDefault();
     if (!event.repeat) $('.spin').click();
   });
-  // Plays every remaining spin quickly, keeping whatever has been drawn so far.
-  $('.auto').addEventListener('click', () => run(async () => {
-    invalidate(false);
-    const generation = roundGeneration;
-    while (stage !== 'done' && generation === roundGeneration) await step(true);
-  }));
+  /** Play every remaining spin of the round quickly, until it is done or the visitor leaves. */
+  async function finishRound() {
+    const generation = roundGeneration, mine = ++chain;
+    while (stage !== 'done' && generation === roundGeneration && mine === chain) await step(true);
+  }
+  // Keeps whatever has been drawn so far.
+  $('.auto').addEventListener('click', () => run(async () => { invalidate(false); await finishRound(); }));
   $('.restart').addEventListener('click', () => { if (!busy) { invalidate(); newGame(); } });
 
   /** Same artist, new song: redo the song draw and showdown. skipId leaves that song off the wheel. */
   function againSameArtist(skipId) {
     $('.spin').textContent = 'SPIN';
     $('.auto').hidden = false;
-    $('.another').hidden = true;
+    setHidden($('.another'), true);
     steps('song');
     const songs = G.wheelSongs(chosen, songsById, Infinity);
     startStage('song', skipId ? songs.filter((s) => s.id !== skipId) : songs);
@@ -322,27 +402,55 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     if (busy || !chosen) return;
     invalidate(false);
     againSameArtist();
-    $('.wheel-zone').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest' });
+    scrollTo($('.wheel-zone'), 'nearest');
   });
 
   /** After the MV ends: play the next round quickly, like Choose for me. Only in the deck on screen. */
   function autoNext() {
-    if (section.closest('[hidden]')) return;
+    if (away()) return;
     run(async () => {
-      const generation = roundGeneration;
       if (stage === 'done' && auto.same && chosen && G.wheelSongs(chosen, songsById, Infinity).length > 1) {
         againSameArtist(items[duel.winner].id); // never the song that just played
         if (duel.phase === 'done') { await finishSong(); return; } // one song left: nothing to spin
       } else if (stage === 'done') newGame(true);
-      while (stage !== 'done' && generation === roundGeneration) await step(true);
+      await finishRound();
     });
   }
 
+  function renderRound() {
+    for (const [id, { label: name, finalists, target }] of Object.entries(ROUNDS)) {
+      const button = $(`[data-round=${id}]`);
+      button.textContent = name;
+      button.title = `${finalists} finalists, first to ${target} hits`;
+      button.setAttribute('aria-pressed', String(id === round));
+    }
+  }
+  $('.rounds').addEventListener('click', (event) => {
+    const next = event.target.closest('[data-round]')?.dataset.round;
+    if (!next || next === round) return;
+    round = next;
+    saveRound(round);
+    renderRound();
+    const { label: name, finalists, target } = ROUNDS[round];
+    const rules = `${name} round: ${finalists} finalists, first to ${target} hits.`;
+    // Nothing drawn yet: it counts at once. Otherwise the draw on the table keeps its rules.
+    if (!busy && stage !== 'done' && !duel.fin.length) { startStage(stage, items); hint(`${rules} ${$('.hint').textContent}`); }
+    else hint(`${rules} It starts with the next draw.`);
+  });
+
   const menu = $('.autoplay');
+  function renderAuto() {
+    const [on, same] = menu.querySelectorAll('input');
+    on.checked = auto.on;
+    same.checked = auto.same;
+    same.disabled = !auto.on;
+    menu.classList.toggle('is-on', auto.on);
+    menu.querySelector('.auto-state').textContent = !auto.on ? 'off' : auto.same ? `same ${noun}` : 'on';
+  }
   menu.querySelectorAll('input').forEach((input) => input.addEventListener('change', () => {
     auto[input.dataset.auto] = input.checked;
-    try { localStorage.setItem(AUTO_KEY, JSON.stringify(auto)); } catch {}
-    if (input.dataset.auto === 'on') controllers.forEach((controller) => controller.setEnabled(auto.on));
+    try { localStorage.setItem(autoKey, JSON.stringify(auto)); } catch {}
+    if (input.dataset.auto === 'on') autoplay.setEnabled(auto.on);
     renderAuto();
   }));
   document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
@@ -350,6 +458,17 @@ export function createRoulette(section, { pool, songsById, portraits, win, artis
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
   renderAuto();
+  renderRound();
   newGame();
-  return { stop: () => { invalidate(); wheel.finish(); if (busy) newGame(); } };
+  return {
+    /** Off screen: the spin on the wheel lands, its finalist stays, and nothing else starts. */
+    stop() {
+      chain++;
+      gate.cancel();
+      viewGate.cancel();
+      autoplay.setEnabled(auto.on, { start: false }); // drops a pending advance, keeps the video's attempt
+      player.pause();
+      wheel.finish();
+    },
+  };
 }

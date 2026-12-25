@@ -1,4 +1,6 @@
 // Collectible card DOM: frame by rarity, art, gem, stat stones, chips, flavour.
+// Two kinds of art. A photo (Wikimedia Commons) fills the top of the card, with the number and the rarity on it.
+// A YouTube still is shown whole, 16:9 and untouched: number, rarity, foil and shine stay on the frame around it.
 // Foil and glare follow the pointer; reveal flips the card in and counts the numbers up.
 import * as G from './game.js';
 import { CREDIT_HOSTS, IMAGE_HOSTS, safeUrl, videoThumbnail } from '../../src/validation.js';
@@ -40,22 +42,27 @@ const fmtStat = (st, v = st.v) => (st.n ? String(Math.round(v)) : st.v ? G.fmt(v
 /** Wikimedia thumbs come at 960px; mini cards only need 330px. Originals are left alone. */
 const smaller = (url) => url.replace(/\/960px-/, '/330px-');
 
-export function setCardImage(art, model, size) {
+/** Give a card its picture, or a better one that arrived later. */
+export function setCardImage(card, model) {
   const src = safeUrl(model.img, IMAGE_HOSTS);
-  if (!art || !src || art.querySelector('img')) return;
-  const img = el('img', model.yt ? 'yt' : '');
+  const art = card.querySelector('.art');
+  if (!art || !src) return;
+  card.classList.toggle('still', !!model.yt);
+  const img = el('img');
   img.alt = model.kind === 'artist' ? `Photo of ${model.title}` : `${model.title} music video still`;
   img.loading = 'lazy';
   img.decoding = 'async';
   img.referrerPolicy = 'no-referrer';
   img.addEventListener('error', () => img.remove(), { once: true });
-  img.src = size === 'mini' ? (model.yt ? src.replace('/hqdefault.', '/mqdefault.') : smaller(src)) : src;
-  art.prepend(img);
+  // mqdefault is the one size that is always the whole 16:9 picture; hqdefault adds black bars.
+  img.src = model.yt ? src.replace(/\/hq(default|\d)\./, '/mq$1.') : card.classList.contains('mini') ? smaller(src) : src;
+  art.replaceChildren(img);
 }
 
 /** Build a card element. size: 'big' | 'mini'. */
 export function makeCard(m, { size = 'big', faceDown = false, locked = false } = {}) {
   const card = el('div', `card ${m.tier.id} ${size}${faceDown ? ' face-down' : ''}`);
+  card.setAttribute('role', 'group');
   card.dataset.kind = m.kind;
   if (typeof m.id === 'string') card.dataset.id = m.id;
   const inner = el('div', 'card-inner');
@@ -69,10 +76,9 @@ export function makeCard(m, { size = 'big', faceDown = false, locked = false } =
   const front = el('div', 'face front');
   const frame = el('div', 'frame');
   const panel = el('div', 'panel');
-  const art = el('div', 'art');
-  setCardImage(art, m, size);
-  art.append(el('div', 'gem', m.gem), el('div', 'tier', m.tier.label));
-  panel.append(art, el('div', 'name', m.title), el('div', 'by', m.by));
+  const badge = el('div', 'badge');
+  badge.append(el('div', 'gem', m.gem), el('div', 'tier', m.tier.label));
+  panel.append(el('div', 'art'), el('div', 'name', m.title), el('div', 'by', m.by));
   if (m.detail) panel.append(el('div', 'by detail', m.detail));
   const chips = el('div', 'chips');
   for (const c of m.chips) chips.append(el('span', '', c));
@@ -90,10 +96,11 @@ export function makeCard(m, { size = 'big', faceDown = false, locked = false } =
     stones.append(s);
   }
   panel.append(chips, stones, el('p', 'flavour', m.flavour));
-  frame.append(panel);
+  frame.append(badge, panel);
   front.append(frame, el('div', 'foil'), el('div', 'glare'));
   inner.append(front, el('div', 'face back'));
   card.append(inner);
+  setCardImage(card, m);
   card.setAttribute('aria-label', faceDown ? 'Face-down card' : `${m.tier.label} card: ${m.title}`);
   if (size === 'big') attachTilt(card);
   return card;

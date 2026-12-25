@@ -1,0 +1,75 @@
+// The list of game modes. The header tabs, the page sections and the address (#roulette) come from it.
+//
+// FROZEN INTERFACE (pop/modes.test.mjs). To add a mode: write its module, import it here, and add
+// one register() line at the end of this file. app.js, shell.js and the genre menu need no change.
+//
+//   register({ id, label, mount, stop, resume, markup? })
+//     id      The address and the section: #cup, <section id="cup">. Lower-case letters and digits.
+//     label   The tab, and the page title after the genre: "K-pop Cup".
+//     mount(section, context)
+//             Build the mode in its own <section>. Called once, when the mode is opened for the first
+//             time, with the game data loaded. The section is on screen and its header is drawn.
+//             mount must not start sound or video.
+//     resume(payload)
+//             The mode is on screen: after mount, on every return to it, and when its address changes.
+//             payload is what follows "=" in the address (#cup=1.s.AbC -> '1.s.AbC'), or null. The address
+//             keeps it until the mode or the next tab click changes it.
+//             Nothing may start by itself here, unless the payload asks for it.
+//     stop()  The visitor goes to another mode or leaves the page. Stop timers, sound and motion.
+//             Keep the round, the result and the video: they must be there on the next resume.
+//             player.pause() does this for a video. The section is hidden already when stop() runs,
+//             except when the page itself is left.
+//     markup(config)
+//             Optional. An HTML string for the section, drawn before the data arrives so that nothing
+//             jumps. Only fixed words and ids: put data in with textContent, in mount.
+//
+//   context (one frozen object, the same for every mode)
+//     side        'kpop' | 'pop' | 'anime' | 'bollywood'
+//     config      What the side's entry file passed to start(): label, noun, storage, statStrip ...
+//     data        The side's data.json: { artists, songs, updated }
+//     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
+//     songsById   Map(id -> song), over all of data.songs
+//     portraits   { artist name: portrait }. Empty at first, filled in place when it has loaded.
+//     win(kind, id) -> true if new
+//                 Put a card in the Collection and save it. kind is 'artist' (id: its name) or 'song'.
+//     owns(kind, id) -> boolean
+//     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
+//     songCard(song, options), artistCard(artist, options) -> element
+//                 options: { size: 'big' | 'mini', faceDown, chart }. Turn a card over with reveal() in cards.js.
+//     createPlayer(host, { onPlay, onEnd, onFail, onBlocked }) -> { play, cue, pause, stop, ... }
+//                 The only way to show a video. player.js keeps YouTube's rules for every caller.
+//                 host is an element with the class "player". Never put anything over it.
+//
+// A mode may keep its own state in the address with history.replaceState(null, '', '#id=payload').
+import { rouletteMode } from './roulette.js';
+import { top100Mode } from './top100.js';
+
+const modes = new Map();
+
+export function register(mode) {
+  const { id, label } = mode ?? {};
+  if (typeof id !== 'string' || !/^[a-z][a-z0-9]*$/.test(id)) throw new Error(`A mode needs a simple id, got ${id}`);
+  if (modes.has(id)) throw new Error(`There is already a mode called ${id}`);
+  if (typeof label !== 'string' || !label) throw new Error(`Mode ${id} needs a label`);
+  for (const name of ['mount', 'stop', 'resume']) {
+    if (typeof mode[name] !== 'function') throw new Error(`Mode ${id} needs ${name}()`);
+  }
+  modes.set(id, mode);
+}
+
+/** Every mode, in the order of the tabs. The first one is where a visitor starts. */
+export const listModes = () => [...modes.values()];
+export const getMode = (id) => modes.get(id);
+
+// Older links that must keep working. #surprise is the landing page's "Surprise me".
+const OLD_LINKS = { top: 'top100', surprise: 'top100=surprise' };
+
+/** '#cup=1.s.AbC' -> { id: 'cup', payload: '1.s.AbC' }. Anything unknown is the first mode. */
+export function parseHash(hash) {
+  const text = String(hash ?? '').replace(/^#/, '');
+  const [, id, payload] = (Object.hasOwn(OLD_LINKS, text) ? OLD_LINKS[text] : text).match(/^([^=]*)(?:=(.*))?$/s) ?? [];
+  return modes.has(id) ? { id, payload: payload || null } : { id: listModes()[0].id, payload: null };
+}
+
+register(rouletteMode);
+register(top100Mode);
