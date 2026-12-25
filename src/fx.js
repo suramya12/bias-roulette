@@ -68,6 +68,35 @@ export function initRimLights(el, count = 24) {
   }
 }
 
+// ---------- nothing in front of a video ----------
+// YouTube allows nothing over any part of a player, and a hole in the effect layer keeps that true
+// however far a piece of confetti flies. Both effect layers cover the window: this one and .feedback.
+
+/** The video players on screen, in window coordinates. */
+export function playerRects() {
+  return [...(document.querySelectorAll?.('.player') ?? [])].map((host) => host.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth);
+}
+
+const clearing = new WeakSet();
+/** Cut the players out of an effect layer, and follow them while the page scrolls, until busy() is false. */
+export function keepClear(layer, busy = () => layer.childElementCount > 0) {
+  const cut = () => {
+    const z = layer.currentCSSZoom || 1;
+    const holes = playerRects().map(({ left, top, width, height }) => {
+      const [x, y, w, h] = [left - 2, top - 2, width + 4, height + 4].map((n) => Math.round(n / z));
+      return `M${x} ${y}h${w}v${h}h${-w}Z`;
+    });
+    const clip = holes.length ? `path(evenodd, "M0 0H${Math.ceil(innerWidth / z)}V${Math.ceil(innerHeight / z)}H0Z${holes.join('')}")` : '';
+    if (layer.style.clipPath !== clip) layer.style.clipPath = clip;
+  };
+  cut();
+  if (clearing.has(layer) || !busy()) return;
+  clearing.add(layer);
+  const follow = () => { cut(); if (busy()) requestAnimationFrame(follow); else clearing.delete(layer); };
+  requestAnimationFrame(follow);
+}
+
 function spray(layer, x, y, { count, spread, size, time, colors }) {
   if (reduced.matches) return;
   if (lite) count = Math.ceil(count / 3);
@@ -83,6 +112,7 @@ function spray(layer, x, y, { count, spread, size, time, colors }) {
     s.addEventListener('animationend', () => s.remove(), { once: true });
     layer.append(s);
   }
+  keepClear(layer);
 }
 
 export function tapBurst(layer, x, y) {
