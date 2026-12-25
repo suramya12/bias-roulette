@@ -38,6 +38,13 @@ test('publishing waits for the checks', () => {
   assert.match(release, /draft:\n    needs: \[checks, build\]/);
 });
 
+test('every check of the repository runs before anything is published', () => {
+  const ci = workflows.find(([file]) => file === 'ci.yml')[1];
+  assert.ok(scripts['test:offline'], 'the browser check goes around the offline worker, so the worker needs its own');
+  const run = [...ci.matchAll(/npm (?:run )?(test[\w:-]*)/g)].map((match) => match[1]);
+  assert.deepEqual(Object.keys(scripts).filter((name) => /^test\b/.test(name) && !run.includes(name)), [], 'never run by ci.yml');
+});
+
 test('every command in a workflow exists', () => {
   for (const [name, text] of workflows) {
     for (const [, script] of text.matchAll(/npm run ([\w:-]+)/g)) assert.ok(scripts[script], `${name}: npm run ${script}`);
