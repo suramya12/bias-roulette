@@ -1,4 +1,4 @@
-// The Bias Cup in a real Chrome: node tests/cup-browser.mjs
+// The Bias Cup in a real Chrome: npm run test:cup
 // Needs Chrome (CHROME_PATH when it is elsewhere) and nothing else. The server takes a free port and the
 // browser a new profile, so several copies can run at once. YouTube and the pictures are stand-ins.
 // AXE_PATH=<path to axe.min.js> adds the accessibility scan. CUP_SHOTS=<folder> saves a picture of each screen.
@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeCup, encodeCup } from '../pop/src/cup/link.js';
 import { choose, createCup, isDone, result } from '../pop/src/cup/rules.js';
+import { findChrome } from './browser/harness.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -29,7 +30,7 @@ const STILL = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180">
 const port = await freePort(), base = `http://localhost:${port}/`;
 const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: String(port) }, windowsHide: true });
 const profile = await mkdtemp(path.join(os.tmpdir(), 'cup-check-'));
-const chrome = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run',
+const chrome = spawn(await findChrome(), ['--headless=new', '--disable-gpu', '--no-first-run',
   '--no-default-browser-check', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true });
 const shots = process.env.CUP_SHOTS, axe = process.env.AXE_PATH ? await readFile(process.env.AXE_PATH, 'utf8') : null;
 if (shots) await mkdir(shots, { recursive: true });

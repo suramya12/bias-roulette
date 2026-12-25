@@ -1,7 +1,6 @@
-// Pure data helpers shared by the app, the tests and the resolver script.
+// Pure helpers for data/roster.json, shared by the data scripts and the tests. No page loads this file.
 
 export const songKey = (artist, title) => `${artist} | ${title}`;
-const DEFAULT_ACCENT = '#b693ff';
 
 /** Every song on an idol's wheel: group songs, shared sets, then solo songs. No duplicates. */
 export function idolSongs(roster, idol) {
@@ -34,28 +33,4 @@ export function allSongs(roster) {
     }
   }
   return map;
-}
-
-const videoIdOf = (entry) => (typeof entry === 'string' ? entry : entry?.id) || '';
-
-/**
- * Join the roster with resolved videos (full records or ID-only map). Songs without a video
- * are left out, and idols left with no songs are left out too (listed in `skipped`).
- */
-export function buildCatalog(roster, videos) {
-  const idols = [];
-  const skipped = [];
-  for (const idol of roster.idols) {
-    const group = roster.groups.find((g) => g.id === idol.group);
-    const songs = idolSongs(roster, idol)
-      .filter((s) => videoIdOf(videos[s.key]))
-      .map((s) => ({ title: s.title, artist: s.artist, key: s.key, videoId: videoIdOf(videos[s.key]) }));
-    if (!songs.length) {
-      skipped.push(idol.name);
-      continue;
-    }
-    const color = typeof group.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(group.color) ? group.color : DEFAULT_ACCENT;
-    idols.push({ name: idol.name, label: group.label, color, groupId: group.id, songs });
-  }
-  return { idols, skipped };
 }

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Game, cryptoInt, FINALISTS } from '../src/game.js';
-import { buildCatalog, idolSongs, allSongs, songKey } from '../src/catalog.js';
+import { idolSongs, allSongs } from '../src/catalog.js';
 
 // Small seeded generator so failures can be replayed.
 function seeded(seed) {
@@ -182,7 +182,7 @@ test('every open item has an equal chance in a draw', () => {
   for (const c of first) assert.ok(Math.abs(c - N / 10) < N / 10 * 0.08);
 });
 
-test('catalog: joins roster with videos and leaves out songs without one', () => {
+test('an idol gets the songs of the group, shared sets and solo acts, each once', () => {
   const roster = {
     groups: [{ id: 'g', act: 'G', label: 'G', color: '#000', songs: ['A', 'B'] }, { id: 'h', act: 'H', label: 'Solo', color: '#111', songs: ['Z'] }],
     sets: { duo: { artist: 'Duo', songs: ['D'] } },
@@ -192,11 +192,7 @@ test('catalog: joins roster with videos and leaves out songs without one', () =>
     ],
   };
   assert.deepEqual(idolSongs(roster, roster.idols[0]).map((s) => s.key), ['G | A', 'G | B', 'Duo | D', 'ONE | S']);
-  const videos = { [songKey('G', 'A')]: { id: 'aaaaaaaaaaa' }, [songKey('ONE', 'S')]: { id: 'sssssssssss' } };
-  const { idols, skipped } = buildCatalog(roster, videos);
-  assert.deepEqual(idols.map((i) => i.name), ['One']);
-  assert.deepEqual(idols[0].songs.map((s) => s.videoId), ['aaaaaaaaaaa', 'sssssssssss']);
-  assert.deepEqual(skipped, ['Two']);
+  assert.deepEqual([...allSongs(roster).keys()], ['G | A', 'G | B', 'Duo | D', 'ONE | S', 'H | Z']);
 });
 
 test('the real roster is well formed', async () => {

@@ -27,6 +27,8 @@ INJECT = (
     b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
     b'  <script type="module" src="/_companion/companion.js"></script>\n</head>'
 )
+# What the build adds to a page for installing the public site and using it offline. Here it would only ask for that worker.
+PUBLIC_ONLY = re.compile(rb'[ \t]*<(?:link rel="manifest"[^>]*|script [^>]*src="[^"]*\bpwa/client\.[^"]*"[^>]*></script)>\n?')
 
 
 def find_site(explicit: str | None = None) -> Path:
@@ -64,7 +66,7 @@ class Site:
             return None
         body = file.read_bytes()
         if file.suffix == ".html":
-            body = body.replace(b"</head>", INJECT, 1)
+            body = PUBLIC_ONLY.sub(b"", body).replace(b"</head>", INJECT, 1)
         return TYPES[file.suffix], body
 
     def scripts(self) -> dict[str, str]:
