@@ -104,7 +104,8 @@ async function hashedFile(event, path) {
   if (copy) return copy;
   try {
     const response = await fetch(event.request);
-    if (response.ok && path in SMALL) {
+    // Only a picture is kept: the login page of a public network also answers with 200.
+    if (response.ok && path in SMALL && response.headers.get('Content-Type')?.startsWith('image/')) {
       const kept = response.clone();
       event.waitUntil(caches.open(CACHE).then((cache) => cache.put(new URL(path, scope).href, kept)));
     }
