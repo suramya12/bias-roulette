@@ -1,0 +1,239 @@
+// The stage: where the dial stands, what the hub says and does, and which mode they belong to.
+//
+// There is one dial and one hub, and every mode uses them. A mode asks for its own desk, once, in mount:
+//
+//   const desk = context.desk(section);
+//   desk.engrave({ count, label: (i) => name, mark: (i) => letter or null }, at);
+//   desk.level('list');
+//   desk.hub('Pick one', () => ...);
+//   const index = await desk.spinTo(drawn, { least: 60, seconds: 3.4 });   // null when it was called off
+//
+// What a desk is told counts at once when its mode is on screen, and else as soon as it is: a mode that comes back finds
+// the dial, the hub and the names as it left them. Off screen, in a hidden tab and with reduced motion nothing travels:
+// spinTo() gives the same result right away.
+//
+// desk
+//   engrave(band, at = 0, { soft })  Put names on the dial (dial.js, "band"). soft: fade from the names that are there.
+//   level(name, ms = 520)            How much of the dial is seen: one of LEVELS below.
+//   hub(label, press, { off, dark }) The main button. press(event) runs on a click, and on a press on a turning dial.
+//                                    off: nothing to do now. dark: a video plays, the lights go down.
+//   spinTo(index, { least, seconds, flick })  Turn to a drawn result. flick: the speed of a hand, instead of a push.
+//   brake()                          At rest within a second, on the same result.
+//   land(), cancel()                 At rest now: on the result, or where it is (the spin gives null).
+//   turn(by)                         A few names on or back.
+//   flood()                          The hub's colour runs over the face: something was won.
+//   index, moving
+//   on.tick(index, speed)            A name passes the pointer. speed in names a second: over 26 nobody can read it.
+//   on.flick(speed) -> boolean       The hand threw the dial. Draw a result and spinTo() it, or return false.
+//   on.turned(index)                 The visitor turned the dial to a name: by hand, by a tap on a name, by keys.
+//                                    Without on.turned and on.flick the dial cannot be taken.
+//   on.place(area)                   The window or the level changed. Also right after level().
+//
+// Under the dial a mode has the space that the dial leaves free. Its section is exactly that box, and scrolls in itself,
+// so nothing of a mode is ever behind the dial, the hub or the header. That is also what keeps them off a video.
+import { Dial, readColors, reduced } from './dial.js';
+
+const LEVELS = ['idle', 'landed', 'watch', 'list', 'away'];
+const DOUBLE = 450; // ms: the second half of a double click is not a wish to stop the dial
+const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
+
+/**
+ * Where everything stands in a window of W x H. Phones and upright tablets: the dial rises from the bottom.
+ * Wider windows: it comes in from the right. Every number the layout needs is made here and nowhere else.
+ * -> { geo, area }. area: { side, short, tight, head, x, w, h: the box of the section, and for the roulette
+ *    nameX, nameW, nameB (where the name ends below), line (the height of the pointer) and pictureW }
+ */
+export function layout(level, W, H) {
+  const side = W > H * 1.05, short = side && H < 520, names = level === 'idle' || level === 'landed' ? 1 : 0;
+  if (!side) {
+    const wide = W >= 600, tight = H < 720, head = 104, hubTop = H - clamp(H * 0.2, 112, 184), R = Math.max(W * 1.25, 440);
+    const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), away: H + 60 }[level] ?? hubTop - 54;
+    const out = names ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
+    return {
+      geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, names, out, label: wide ? 17 : 14, mark: 15, text: [W / 2, (hubTop + H) / 2] },
+      area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 40, 720), nameB: rim - out - 12, line: rim, pictureW: Math.min(W, 500) },
+    };
+  }
+  const head = short ? 56 : 88, hubW = short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
+  const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = short ? 24 : 64, edge = hubX - (short ? 44 : 72);
+  const rim = { idle: W * 0.61, away: W + 60 }[level] ?? edge;
+  // A photo is 500 pixels wide, so it is never shown larger.
+  const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 20 : 40)) * 0.8);
+  const nameX = level === 'landed' ? x + pictureW + (short ? 24 : 40) : x;
+  return {
+    geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, names: level === 'idle' ? 1 : 0, out: names ? rim - nameX : 16,
+      label: short ? 14 : 17, mark: short ? 14 : 17, text: [W - hubW / 2 + (short ? 4 : 8), line] },
+    area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - 24, h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
+  };
+}
+
+/** nodes: { canvas, hub, tuner }. sound: the shared Sound. */
+export function createStage({ canvas, hub, tuner }, { sound }) {
+  const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
+  let current = null, area = null, text = [0, 0], pressed = -Infinity;
+  const quiet = () => reduced.matches || document.hidden;
+
+  const dial = new Dial(canvas, {
+    tick(index, speed) {
+      sound.tick();
+      if (sound.enabled && speed < 30 && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(4);
+      current.on.tick?.(index, speed);
+      describe();
+    },
+    grab(event) {
+      if (!current || current.state.off) return false;
+      if (dial.turning.moving && !current.byHand) { press(event); return false; } // a press on a turning dial stops it, like the hub
+      return !!(current.on.turned || current.on.flick);
+    },
+    async drop(speed, moved) {
+      const desk = current;
+      if (moved && Math.abs(speed) > 9 && desk.on.flick?.(speed)) return;
+      if (await moving(desk, dial.turning.settle()) !== null && moved) desk.on.turned?.(dial.turning.index);
+    },
+    tap(by) { if (current.on.turned) current.turn(by); else dial.turning.settle(); },
+    geo({ cx, cy, R, hub: radius, up }) {
+      Object.assign(hub.style, { left: `${cx - radius}px`, top: `${cy - radius}px`, width: `${radius * 2}px`, height: `${radius * 2}px` });
+      Object.assign(label.style, { left: `${text[0] - cx + radius}px`, top: `${text[1] - cy + radius}px` });
+      Object.assign(tuner.style, { left: `${up ? cx : cx - R + 14}px`, top: `${up ? cy - R + 14 : cy}px` });
+    },
+  });
+
+  /** A motion the visitor's own hand made: the dial may be taken again while it lasts. */
+  async function moving(desk, motion) {
+    desk.byHand = true;
+    dial.wake();
+    try { return await motion; } finally { desk.byHand = false; }
+  }
+
+  /** Say what the pointer is on, for a screen reader on the slider. */
+  function describe() {
+    const { band } = current.state, at = dial.turning.index;
+    if (!band) return;
+    for (const [name, value] of Object.entries({ valuemin: 1, valuemax: band.count, valuenow: at + 1, valuetext: (band.full ?? band.label)(at) })) tuner.setAttribute(`aria-${name}`, value);
+  }
+
+  function place(ms = 0) {
+    const W = innerWidth, H = innerHeight, { level } = current.state, { geo, area: box } = layout(level, W, H);
+    area = box; text = geo.text;
+    for (const name of ['side', 'short', 'tight']) root.classList.toggle(name, box[name]);
+    root.classList.toggle('up', !box.side);
+    for (const [name, value] of Object.entries({ head: box.head, x: box.x, w: box.w, h: box.h, 'name-x': box.nameX, 'name-w': box.nameW, 'name-b': box.nameB, line: box.line, picture: box.pictureW, hub: hub.hidden ? 0 : W - geo.text[0] })) root.style.setProperty(`--${name}`, `${Math.round(value * 10) / 10}px`);
+    tuner.setAttribute('aria-orientation', box.side ? 'vertical' : 'horizontal');
+    dial.resize(W, H);
+    dial.place(geo, ms);
+    hub.hidden = level === 'away';
+    tuner.hidden = hub.hidden || !current.on.turned;
+    current.on.place?.(box);
+  }
+
+  function showHub() {
+    const { label: words = '', off = false, dark = false } = current.state;
+    if (label.textContent !== words) label.textContent = words;
+    hub.classList.toggle('long', words.length > 11);
+    hub.setAttribute('aria-disabled', String(off)); // `disabled` would drop the focus
+    document.body.classList.toggle('dark-hub', dark);
+  }
+
+  function press(event) {
+    if (!current || current.state.off) return;
+    const now = event.timeStamp; // when it was pressed: a slow computer may get here much later
+    if (now - pressed < DOUBLE && (current.moving || current.busy)) return;
+    pressed = now;
+    sound.unlock();
+    current.state.press?.(event);
+  }
+  hub.addEventListener('click', press);
+  hub.addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); }); // a held key is one press
+
+  const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, PageDown: 10, PageUp: -10 };
+  document.addEventListener('keydown', (event) => {
+    const { target } = event;
+    if (!current || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]')) return;
+    if ((event.code === 'Space' && target === document.body) || ([' ', 'Enter'].includes(event.key) && target === tuner)) {
+      event.preventDefault();
+      if (!event.repeat && !hub.hidden) press(event);
+      return;
+    }
+    if (target !== tuner && target !== hub) return;
+    const { band } = current.state;
+    const by = event.key === 'Home' ? -dial.turning.index : event.key === 'End' ? (band?.count ?? 1) - 1 - dial.turning.index : STEPS[event.key];
+    if (!by || !band || !current.on.turned || current.state.off || (dial.turning.moving && !current.byHand)) return;
+    event.preventDefault();
+    current.turn(by, { still: true });
+  });
+
+  function createDesk() {
+    const desk = {
+      on: {}, byHand: false,
+      busy: false, // set by a mode while something runs that a double click must not end
+      state: { band: null, at: 0, level: 'idle', label: '', press: null, off: false, dark: false },
+      get area() { return area; },
+      get index() { return desk === current ? dial.turning.index : desk.state.at; },
+      get moving() { return desk === current && dial.turning.moving && !desk.byHand; },
+      async engrave(band, at = 0, { soft = false } = {}) {
+        Object.assign(desk.state, { band, at });
+        if (desk !== current) return;
+        const change = () => { if (desk === current && desk.state.band === band) { dial.engrave(band, at); describe(); } };
+        if (soft) await dial.swap(change); else change();
+      },
+      level(level, ms = 520) {
+        if (!LEVELS.includes(level)) throw new Error(`There is no level ${level}`);
+        desk.state.level = level;
+        if (desk === current) place(ms);
+      },
+      hub(words, act, { off = false, dark = false } = {}) {
+        Object.assign(desk.state, { label: words, press: act, off, dark });
+        if (desk === current) showHub();
+      },
+      spinTo(index, { least = 60, seconds = 3.4, flick = 0 } = {}) {
+        if (desk !== current || quiet()) {
+          desk.cancel();
+          desk.state.at = index;
+          if (desk === current) { dial.engrave(desk.state.band, index); describe(); }
+          desk.on.tick?.(index, 0);
+          return Promise.resolve(index);
+        }
+        const { turning } = dial, motion = flick ? turning.flick(flick, index) : turning.spinTo(index, { least, seconds });
+        dial.wake();
+        return motion;
+      },
+      turn(by, { still = false } = {}) {
+        if (desk !== current) return;
+        const { turning } = dial;
+        if (still || quiet()) { turning.cancel(); turning.hold(Math.round(turning.p) + by); dial.wake(); desk.on.turned?.(turning.index); return; }
+        moving(desk, turning.glide(by)).then((at) => { if (at !== null) desk.on.turned?.(at); });
+      },
+      brake() { if (desk.moving) dial.turning.brake(); },
+      land() { if (desk === current) dial.land(); },
+      cancel() { if (desk === current) dial.turning.cancel(); },
+      flood() { if (desk === current) dial.flood(); },
+    };
+    return desk;
+  }
+
+  addEventListener('resize', () => { if (current) place(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) dial.land(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { dial.colors = null; dial.wake(); });
+  // The canvas does not wait for a font: draw the names again when it is there.
+  document.fonts?.load(`500 20px "Instrument Sans"`).then(() => { dial.names = null; dial.wake(); if (current) current.on.place?.(area); });
+
+  return {
+    /** The desk of a mode: the same one every time. */
+    desk({ id }) {
+      if (!desks.has(id)) desks.set(id, createDesk());
+      return desks.get(id);
+    },
+    /** This mode is on screen now. The one before it has been told to stop. */
+    show({ id }) {
+      const next = this.desk({ id }), first = !current;
+      if (next === current) return;
+      if (current) { dial.land(); current.state.at = dial.turning.index; }
+      current = next;
+      dial.colors ??= readColors();
+      if (next.state.band) dial.engrave(next.state.band, next.state.at); else dial.band = null;
+      showHub();
+      place(first ? 0 : 420);
+      if (next.state.band) describe();
+    },
+  };
+}
