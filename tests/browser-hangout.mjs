@@ -473,7 +473,7 @@ try {
   const size = ([width, height]) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: height !== 900 });
   const motion = (value) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
   const key = async (name) => {
-    const [code, text] = { Tab: [9], Enter: [13, '\r'], Escape: [27], ' ': [32, ' '] }[name];
+    const [code, text] = { Tab: [9], Enter: [13, '\r'], Escape: [27], ' ': [32, ' '], PageUp: [33], PageDown: [34], End: [35], Home: [36], ArrowUp: [38], ArrowDown: [40] }[name];
     const params = { key: name, code: name === ' ' ? 'Space' : name, windowsVirtualKeyCode: code };
     await cdp('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...params });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
@@ -695,8 +695,42 @@ try {
     }
     assert.ok(covered < 1, `${name}: the Collection header lies ${covered} px over the video`);
     await click('#closeBinder');
+    await until('document.querySelector("#binderItem").hidden');
+
+    // The Collection scrolls from the keyboard, wherever the focus is. It opens with the focus in the header.
+    const place = 'document.querySelector("#binderBody").scrollTop';
+    const settled = () => evaluate(`(async () => { let last, same = 0; while (same < 3) { await new Promise(done => setTimeout(done, 80)); same = last === ${place} ? same + 1 : 0; last = ${place}; } return last; })()`);
+    const scrolls = async (what) => {
+      await quietScroll(`${place} = 0`);
+      const [max, view] = await evaluate('(b => [b.scrollHeight - b.clientHeight, b.clientHeight])(document.querySelector("#binderBody"))');
+      assert.ok(max > 0, `${name}, ${what}: there is something to scroll`);
+      const seen = {};
+      for (const press of ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home']) { await key(press); seen[press] = await settled(); }
+      const near = (a, b) => Math.abs(a - b) < 2;
+      assert.ok(near(seen.PageDown, Math.min(max, view * .875)) && near(seen.ArrowDown, Math.min(max, 40)) && seen.End >= max - 2
+        && !seen.PageUp && !seen.ArrowUp && !seen.Home, `${name}, ${what}: ${JSON.stringify({ max, view, ...seen })}`);
+    };
+    await evaluate('document.querySelector("#openBinder").focus()');
+    await key('Enter');
+    await evaluate('document.querySelector("#binderOwned[aria-pressed=true]")?.click()');
+    assert.equal(await evaluate('!!document.activeElement.closest(".binder-head")'), true, `${name}: the Collection opens with the focus in its header`);
+    await scrolls('focus as it opens');
+    await evaluate('document.querySelector("[data-bt=s]").focus()');
+    await key('Enter');
+    await scrolls('focus on Songs');
+    await evaluate('document.querySelector("#binderSearch").focus()');
+    await key('PageDown');
+    assert.ok(await settled() > 100, `${name}: Page Down scrolls from the search field`);
+    await click('#binderTitle');
+    await scrolls('after a press on the title');
+    await click('[data-bt=a]');
+    await click('#binderGrid .card-open');
+    assert.equal(await evaluate('document.activeElement.id'), 'binderBack');
+    await scrolls('the songs of an artist');
+    await key('Escape'); await key('Escape');
+    assert.equal(await evaluate('document.querySelector("#binder").open'), false);
   }
-  console.log('Headers and messages stay off a playing video at three sizes; a first card from Top 100 keeps Quick');
+  console.log('Headers and messages stay off a playing video at three sizes; a first card from Top 100 keeps Quick; the Collection scrolls from the keyboard');
 
   // Cards from another tab or a restored backup are kept when this page wins one.
   await motion('reduce');
