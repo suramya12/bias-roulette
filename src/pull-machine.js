@@ -43,7 +43,9 @@ export class PullMachine {
       el.addEventListener('keydown', this.key);
     }
     this.resize = () => { if (!this.destroyed) this.#resize(); };
-    this.observer = new ResizeObserver(this.resize);
+    // Sizes are read once the browser has laid out the page by itself: asking earlier makes it do that work twice.
+    this.laidOut = false;
+    this.observer = new ResizeObserver(() => { this.laidOut = true; this.resize(); });
     this.observer.observe(ring.parentElement);
     window.addEventListener('resize', this.resize);
     this.visibility = () => {
@@ -266,14 +268,15 @@ export class PullMachine {
   #layout() {
     const n = this.slots.length;
     if (!n) return;
-    const w = this.slots[0].el.offsetWidth || 110;
+    const w = (this.laidOut && this.slots[0].el.offsetWidth) || 110;
     this.radius = typeof this.radiusOf === 'function' ? this.radiusOf(w, n)
       : this.radiusOf ?? Math.round((w * 1.14) / (2 * Math.tan(Math.PI / n)));
     this.step = 360 / n;
     // CSS pixels, Y is the turn axis; slot zero faces the viewer at angle zero.
     this.slots.forEach((slot, i) => {
       slot.base = `rotateY(${i * this.step}deg) translateZ(${this.radius}px)`;
-      slot.el.style.transform = slot.base + (slot === this.lifted ? lift : '');
+      // Not on a guessed size: the ring opens from its middle to its true size, before the first picture of the page.
+      if (this.laidOut) slot.el.style.transform = slot.base + (slot === this.lifted ? lift : '');
     });
     this.#applyAngle();
   }

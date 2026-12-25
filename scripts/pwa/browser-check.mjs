@@ -139,6 +139,10 @@ const checks = {
         const old = pen[name];
         pen[name] = function (...args) { window.wheel[name] ??= turn; return old.apply(this, args); };
       }
+      const span = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
+      Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { ...span, get() { note('offsetWidth'); return span.get.call(this); } });
+      const wide = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+      Object.defineProperty(window, 'innerWidth', { ...wide, get() { if (document.querySelector('.top')) note('innerWidth'); return wide.get.call(window); } });
       const compare = String.prototype.localeCompare;
       String.prototype.localeCompare = function (...args) { if (!early.includes('localeCompare')) early.push('localeCompare'); return compare.apply(this, args); };
     })()` });
@@ -151,6 +155,9 @@ const checks = {
         return wheel.getContext('2d').getImageData(at, at >> 1, 1, 1).data[3] === 255; })()`);
       await page.until('wheel.fillText');
       assert.ok(await page.eval('wheel.fillText > wheel.clearRect'), `${side}: the names have a frame of their own`);
+      await page.go(`${site.url}${side}/#top100`);
+      await page.until('!document.querySelector("#openBinder").disabled && document.querySelector("#ring .slot").style.transform');
+      assert.deepEqual(await page.eval('early'), [], `${side}, Top 100`);
     }
   },
 
@@ -162,16 +169,17 @@ const checks = {
       new MutationObserver((_, watch) => {
         if (!document.querySelector('.top')) return;
         watch.disconnect();
-        window.fontThere = document.fonts.check('1rem Outfit');
+        window.fontThere = [...document.fonts].map((font) => font.family + ' ' + font.status).join();
       }).observe(document, { childList: true, subtree: true });
     })()` });
     await alone(page);
+    site.reply = async (rel) => { if (/outfit.*woff2/.test(rel)) await wait(500); return false; }; // later than all the scripts
     await page.cdp('DOM.enable');
     await page.cdp('CSS.enable');
-    for (const at of [...SIDES.map((side) => `${side}/#roulette`), TOP]) {
+    for (const at of SIDES.flatMap((side) => [`${side}/#roulette`, `${side}/#top100`])) {
       await page.go(site.url + at);
       await page.until('!!document.querySelector("#openBinder") && !document.querySelector("#openBinder").disabled');
-      assert.equal(await page.eval('window.fontThere'), true, `${at}: the font is there before the text`);
+      assert.equal(await page.eval('window.fontThere'), 'Outfit loaded', `${at}: the font is there before the text`);
       const { root: doc } = await page.cdp('DOM.getDocument');
       const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
       const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '.top *, .mode:not([hidden]) *, .title *, .credits *' });

@@ -110,7 +110,7 @@ function createTop100(section, { config, data, win, songCard, sound, createPlaye
   let quiet = false; // resetting the ring for another reason than a pull must not cancel Auto
   function quietly(fn) { quiet = true; try { fn(); } finally { quiet = false; } }
   const machine = new PullMachine({
-    ring: $('#ring'), hit: $('#ringBtn'), buttons: [$('#pull')], slots: () => (innerWidth < 520 ? 10 : 12),
+    ring: $('#ring'), hit: $('#ringBtn'), buttons: [$('#pull')], slots: () => (matchMedia('(max-width: 519.98px)').matches ? 10 : 12),
     radius: (width, n) => Math.round((width / 2) / Math.tan(Math.PI / n) + 18),
     renderSlot: (slot, song) => {
       slot.classList.add('slot');

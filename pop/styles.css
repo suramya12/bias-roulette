@@ -14,6 +14,7 @@ body { overflow-x: clip; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 button { font: inherit; color: inherit; cursor: pointer; }
+[type=checkbox] { font: inherit; } /* or the browser opens Arial for a box without text */
 button:disabled, .wheel-side button[aria-disabled=true] { opacity: .45; cursor: default; }
 
 /* Extend small targets without enlarging their visible borders. */
