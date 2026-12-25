@@ -36,6 +36,18 @@ function wrap(text, width, measure) {
   return lines;
 }
 
+/** The same number of lines, as even as they can be: no word stands alone below. */
+function balanced(text, width, measure) {
+  let lines = wrap(text, width, measure);
+  if (!lines || lines.length === 1) return lines;
+  let low = width / 2, high = width;
+  for (let i = 0; i < 7; i++) {
+    const mid = (low + high) / 2, next = wrap(text, mid, measure);
+    if (next?.length === lines.length) { high = mid; lines = next; } else low = mid;
+  }
+  return lines;
+}
+
 const fitted = new Map();
 /** Font sizes and lines for a name in a box of w x h: whole, never cut. -> { size, lines, long, note } */
 export function fitName(text, { w, h, top = 200 }) {
@@ -48,7 +60,8 @@ export function fitName(text, { w, h, top = 200 }) {
     for (const size of SIZES) {
       if (size > top || size <= best?.size) continue;
       const pen = penWith(`600 ${long ? 'condensed ' : ''}${size}px ${FAMILY}`);
-      const lines = wrap(main, w, (t) => pen.measureText(t).width - t.length * size * (long ? TIGHT_LONG : TIGHT) + size * 0.05);
+      const measure = (t) => pen.measureText(t).width - t.length * size * (long ? TIGHT_LONG : TIGHT) + size * 0.05;
+      const lines = balanced(main, w, measure);
       if (lines && lines.length <= (size >= 100 ? 2 : 4) && lines.length * size * 1.02 + extra <= h) { best = { size, lines, long, note }; break; }
     }
   }

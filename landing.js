@@ -19,6 +19,7 @@ function place() {
   const centre = first + gap * 3 + (side ? Math.max(H * 0.72, 380) : Math.max(W * 0.85, 330)), tick = 14;
   root.style.setProperty('--home-w', `${first - (short ? 40 : 104)}px`);
   root.style.setProperty('--band-size', `${Math.min(40, side ? (gap - (short ? 46 : 60)) / 5.3 : gap * 0.3)}px`);
+  root.style.setProperty('--band-w', `${gap - (short ? 46 : 64)}px`);
   bands.forEach((band, k) => {
     const R = centre - (first + gap * k), cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, step = 2 * Math.PI * r / counts[band.dataset.side];
     Object.assign(band.style, { left: `${cx - R}px`, top: `${cy - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });

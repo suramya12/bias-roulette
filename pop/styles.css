@@ -10,6 +10,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @keyframes late { from { opacity: 0; } }
 
 /* ---------- spin: the name, as large as it fits ---------- */
+#roulette { scrollbar-width: none; }
 #roulette:has(.watch[hidden]) { overflow: hidden; }
 .readout { position: absolute; left: var(--name-x); width: var(--name-w); bottom: calc(var(--h) + var(--head) - var(--name-b)); display: flex; flex-direction: column; }
 .name { font-weight: 600; letter-spacing: -.035em; line-height: .98; white-space: nowrap; }
@@ -134,6 +135,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .short .col-dial b { font-size: 40px; }
 .up .col-item { padding: 0; }
 .up .col-item > :is(.text-btn, .rows) { margin: 0 24px; }
+.mode .col-item > .text-btn { margin-block: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .watch, .picture { animation: come .22s ease-out; }

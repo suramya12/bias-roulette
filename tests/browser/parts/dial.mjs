@@ -34,7 +34,7 @@ export default [{
       await evaluate('localStorage.removeItem("encore.collection.v1"); dispatchEvent(new StorageEvent("storage", { key: "encore.collection.v1" }))');
       await click('#hub');
       await until(`${label} === "Stop"`);
-      if (stop) await brakes(page, () => click('#hub'));
+      if (stop) { await later(500, '0'); await brakes(page, () => click('#hub')); } // sooner it is the second half of a double click
       else assert.equal(await later(1500, label), 'Stop', 'it is still turning');
       await until(`${label} === "Skip"`);
       const shown = await evaluate('document.querySelector(".name").textContent');
@@ -83,7 +83,8 @@ export default [{
     await drag(8, -12, 60);
     await until('!document.querySelector(".take").hidden');
     const name = await evaluate(pointer);
-    assert.equal(await text('.take'), `Choose ${name.replace(/ \(.*\)$/, '')}`);
+    const short = name.replace(/ \(.*\)$/, '');
+    assert.equal(await text('.take'), short.length > 20 ? 'Choose this one' : `Choose ${short}`);
     assert.equal(await evaluate('localStorage.getItem("kpop.collection.v1")'), null);
     // By keys, one name at a time.
     await evaluate('document.querySelector("#tuner").focus()');

@@ -1,6 +1,6 @@
 /* The cup: two entrants, the question above them, the dial below for "Can't choose". Colours and type: src/look.css.
    The colour marks the one that stays, and what the pointer of the dial is on. */
-.cup { padding: 0 24px 40px; }
+.cup { padding: 8px 24px 40px; }
 .cup [aria-disabled=true] { cursor: default; }
 .cup-note { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; padding-bottom: 8px; }
 .cup-note:empty { display: none; }

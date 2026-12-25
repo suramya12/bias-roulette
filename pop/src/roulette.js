@@ -153,7 +153,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     if (phase !== 'idle') return;
     setHint('');
     setName(artists[index].name);
-    take.textContent = `Choose ${bare(artists[index].name)}`;
+    const name = bare(artists[index].name);
+    take.textContent = name.length > 20 ? 'Choose this one' : `Choose ${name}`;
     take.hidden = false;
   }
 

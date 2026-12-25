@@ -225,7 +225,7 @@ export class Dial {
     // Letters stand outside the rim, like the scale of a receiver. They make room for the pointer.
     ctx.fillStyle = colors.ink; ctx.textAlign = 'center'; ctx.font = `600 ${geo.mark}px ${FONT}`;
     for (const [text, a, far] of marks) {
-      const alpha = smooth(far, 14, 36) * (1 - blur) * this.fade * 0.78;
+      const alpha = smooth(far, 24, 44) * (1 - blur) * this.fade * 0.78;
       if (alpha < 0.02) continue;
       ctx.globalAlpha = alpha;
       write(text, R + geo.mark * (up ? 1 : 1.05), a);
