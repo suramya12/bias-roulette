@@ -117,6 +117,10 @@ export async function openPage(chrome, { origin, shots, live = false }) {
     if (method === 'Runtime.exceptionThrown') page.errors.push(params.exceptionDetails.exception?.description || params.exceptionDetails.text);
     if (method === 'Log.entryAdded' && params.entry.level === 'error') page.consoleErrors.push({ text: params.entry.text, url: params.entry.url });
     if (method === 'Runtime.consoleAPICalled' && params.type === 'error') page.consoleErrors.push({ text: params.args.map((arg) => arg.description ?? arg.value).join(' ') });
+    if (method === 'Network.requestWillBeSent') {
+      const url = new URL(params.request.url);
+      if (/^https?:|^wss?:/.test(url.protocol) && url.origin + '/' !== origin && !PICTURES.includes(url.hostname)) page.strangers.add(url.origin);
+    }
     if (method === 'Network.responseReceived') {
       const { status, url } = params.response;
       if (status >= 400) page.badResponses.push([status, url]);
@@ -127,10 +131,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   // Nothing leaves this computer: pictures are answered here, anything else is refused and counted.
   async function answer({ requestId, request }) {
     const url = new URL(request.url);
-    if (!PICTURES.includes(url.hostname)) {
-      page.strangers.add(url.origin);
-      return cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
-    }
+    if (!PICTURES.includes(url.hostname)) return cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
     return cdp('Fetch.fulfillRequest', {
       requestId, responseCode: 200, body: picture(url).toString('base64'),
       responseHeaders: [{ name: 'Content-Type', value: 'image/png' }, { name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Cache-Control', value: 'max-age=3600' }],
