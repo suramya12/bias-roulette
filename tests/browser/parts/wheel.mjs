@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 
+/** What is left of the spin, in ms, once the next click has reached the page. The wheel's own clock says it, however late we ask. */
+const LEFT = `new Promise((done) => document.addEventListener('click', () => {
+  const [{ effect, currentTime }] = document.querySelector('.wheel-canvas').getAnimations();
+  done(effect.getComputedTiming().endTime - currentTime);
+}, { once: true }))`;
+const brakes = async ({ evaluate }, press) => {
+  await evaluate(`window.__left = ${LEFT}; 0`);
+  await press();
+  const left = await evaluate('__left');
+  assert.ok(left > 0 && left <= 1100, `a press during the spin shortens it to about a second, got ${left}`);
+};
+
 export default [{
   name: 'wheel: real motion',
   seconds: 15,
-  async run({ cdp, evaluate, until, later, navigate, click, motion }) {
+  async run(page) {
+    const { cdp, evaluate, until, later, navigate, click, motion } = page;
     await navigate('kpop/#surprise');
     await until('__yt.length === 1 && location.hash === "#top100"');
     await navigate('pop/#roulette');
@@ -25,14 +38,15 @@ export default [{
     assert.equal(await evaluate('document.querySelectorAll(".sound-wave, .spark-note").length'), 0);
     await click('.spin');
     await until('document.querySelector(".spin").textContent === "STOP"');
-    await click('.spin');
-    await until('document.querySelector(".tally").textContent === "2 / 3"', 2500);
+    await brakes(page, () => click('.spin'));
+    await until('document.querySelector(".tally").textContent === "2 / 3"');
     assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 2);
   },
 }, {
   name: 'wheel: face, round length, genre menu',
   seconds: 10,
-  async run({ evaluate, until, later, navigate, click, text, motion, size, mouse, doubleClick }) {
+  async run(page) {
+    const { evaluate, until, later, navigate, click, text, motion, size, mouse, doubleClick } = page;
     // The wheel face: a double click starts one spin and does not stop it.
     await size([1440, 900]);
     await motion('no-preference');
@@ -43,8 +57,8 @@ export default [{
     await evaluate(`document.addEventListener('click', () => { for (const end = performance.now() + 700; performance.now() < end;); }, { once: true })`);
     await doubleClick(face);
     assert.equal(await later(1800, 'document.querySelector(".spin").textContent'), 'STOP', 'a double click on the wheel does not brake it');
-    await mouse(face);
-    await until('document.querySelector(".tally").textContent === "1 / 3" && document.querySelector(".spin").textContent === "SPIN"', 2500);
+    await brakes(page, () => mouse(face));
+    await until('document.querySelector(".tally").textContent === "1 / 3" && document.querySelector(".spin").textContent === "SPIN"');
     assert.match(await evaluate('document.querySelector(".wheel-canvas").getAttribute("aria-label")'), /^Wheel with 24 of \d+ artists$/);
     // Round length: Full waits for the next draw when one is on the table.
     await click('[data-round=full]');

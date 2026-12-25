@@ -125,13 +125,19 @@ const collection = SIZES.map((at) => ({
     };
     const scrolls = async (what) => {
       await quietScroll(`${place} = 0`);
-      const [max, view] = await evaluate('(b => [b.scrollHeight - b.clientHeight, b.clientHeight])(document.querySelector("#binderBody"))');
+      // Cards that were not on screen yet have an estimated height, so the end is where it is when the scroll gets there.
+      const end = '(b => b.scrollHeight - b.clientHeight)(document.querySelector("#binderBody"))';
+      const max = await evaluate(end), view = await evaluate('document.querySelector("#binderBody").clientHeight');
       assert.ok(max > 0, `${name}, ${what}: there is something to scroll`);
       const seen = {}, near = (a, b) => Math.abs(a - b) < 2;
       const page = Math.min(max, view * .875), line = Math.min(max, 40);
       for (const [press, there] of Object.entries({ PageDown: `Math.abs(top - ${page}) < 2`, PageUp: 'top === 0', ArrowDown: `Math.abs(top - ${line}) < 2`,
-        ArrowUp: 'top === 0', End: `top >= ${max} - 2`, Home: 'top === 0' })) { await key(press); seen[press] = await settled(there); }
-      assert.ok(near(seen.PageDown, page) && near(seen.ArrowDown, line) && seen.End >= max - 2
+        ArrowUp: 'top === 0', End: `top >= ${end} - 2`, Home: 'top === 0' })) {
+        await key(press);
+        seen[press] = await settled(there);
+        if (press === 'End') seen.last = await evaluate(end);
+      }
+      assert.ok(near(seen.PageDown, page) && near(seen.ArrowDown, line) && seen.last > 0 && near(seen.End, seen.last)
         && !seen.PageUp && !seen.ArrowUp && !seen.Home, `${name}, ${what}: ${JSON.stringify({ max, view, ...seen })}`);
     };
     await evaluate('document.querySelector("#openBinder").focus()');
