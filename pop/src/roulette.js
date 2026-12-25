@@ -7,9 +7,8 @@ import * as G from './game.js';
 import { reveal, creditLine, reduced } from './cards.js';
 import { createWheel } from './wheel.js';
 import { createTabGate } from './player.js';
-import { ROUNDS, loadRound, saveRound } from './round.js';
+import { ROUNDS, saveRound } from './round.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
-import * as passport from '../../src/passport.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reduced.matches ? Math.min(ms, 60) : ms));
 // A wheel stays readable up to about 24 slices (15° each). Bigger decks still draw from every
@@ -96,7 +95,7 @@ export const rouletteMode = {
   resume() {},
 };
 
-function createRoulette(section, template, { config, deck, songsById, portraits, win, artistCard, songCard, sound, createPlayer }) {
+function createRoulette(section, template, { config, deck, songsById, portraits, round, win, artistCard, songCard, sound, createPlayer }) {
   const pool = deck.artists, noun = config.noun, autoKey = config.storage + '.autoplay';
   section.append(template.content.cloneNode(true));
   const $ = (s) => section.querySelector(s);
@@ -124,7 +123,6 @@ function createRoulette(section, template, { config, deck, songsById, portraits,
     onBlocked: (token) => autoplay.blocked(token),
   });
   const auto = loadAutoplay(autoKey);
-  let round = loadRound(passport.summary().totalOwned > 0);
   let roundGeneration = 0;
   let chain = 0; // raised when a run of automatic spins has to end after the current one
   const autoplay = createAutoAdvance({

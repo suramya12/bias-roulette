@@ -7,6 +7,8 @@ import { getMode, parseHash } from './modes.js';
 import { renderShell, showMode, showCount } from './shell.js';
 import { createCollection } from './collection.js';
 import { collectible } from './deck.js';
+import { createSavedCards } from './saved-cards.js';
+import { loadRound } from './round.js';
 import { Sound } from '../../src/sound.js';
 import { CREDIT_HOSTS, IMAGE_HOSTS, isVideoId, safeUrl } from '../../src/validation.js';
 import * as passport from '../../src/passport.js';
@@ -77,28 +79,32 @@ function init(data) {
 
   // ---------- collected cards (localStorage) ----------
   const KEY = config.storage + '.collection.v1';
-  let col = {};
-  try { col = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-  // Survive a damaged value. A card whose song or artist left the catalogue stays saved, and is not counted:
+  const saved = createSavedCards(KEY);
+  // A card whose song or artist left the catalogue stays saved, and is not counted:
   // it comes back when a later data update brings the song back.
-  const strings = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
-  col = { a: strings(col?.a), s: strings(col?.s) };
   const inDeck = { artist: new Set(deck.artists.map((a) => a.name)), song: new Set(deck.songs.map((s) => s.id)) };
-  const count = () => col.a.filter((n) => inDeck.artist.has(n)).length + col.s.filter((id) => inDeck.song.has(id)).length;
+  const count = () => {
+    const { a, s } = saved.cards();
+    return a.filter((n) => inDeck.artist.has(n)).length + s.filter((id) => inDeck.song.has(id)).length;
+  };
   function reportPassport() {
-    passport.report(config.side, { owned: count(), total: deck.artists.length + deck.songs.length, ids: col.s.filter(isVideoId) });
+    passport.report(config.side, { owned: count(), total: deck.artists.length + deck.songs.length, ids: saved.cards().s.filter(isVideoId) });
     passport.loadSets().then((sets) => {
       for (const set of passport.checkSets(sets).completed) showToast(`Set complete: ${set.name}`);
     });
   }
   function win(kind, id) {
-    const result = G.collect(col, kind, id);
-    col = result.col;
-    try { localStorage.setItem(KEY, JSON.stringify(col)); } catch {}
+    const isNew = saved.add(kind, id);
     showCount(count());
     reportPassport();
-    return result.isNew;
+    return isNew;
   }
+  /** Cards from another tab, or from before this page went into the back/forward cache. */
+  function refresh() {
+    saved.sync();
+    showCount(count());
+  }
+  addEventListener('storage', (e) => { if (e.key === KEY) refresh(); });
 
   // ---------- cards ----------
   const artistCard = (a, o) => {
@@ -126,9 +132,12 @@ function init(data) {
   renderSound();
 
   // ---------- modes ----------
+  // Decided before a mode can award the first card: that card must not make a new visitor look like an old one.
+  reportPassport();
+  const round = loadRound(passport.summary().totalOwned > 0);
   const context = Object.freeze({
-    side: config.side, config, data, deck, songsById, portraits, win,
-    owns: (kind, id) => col[kind === 'artist' ? 'a' : 's'].includes(id),
+    side: config.side, config, data, deck, songsById, portraits, round, win,
+    owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, createPlayer,
   });
   const mounted = new Set();
@@ -160,7 +169,7 @@ function init(data) {
     });
   });
 
-  const collection = createCollection({ context, cards: () => col });
+  const collection = createCollection({ context, cards: saved.sync });
 
   // ---------- photos and their credits (the list is built when opened) ----------
   function renderCredits() {
@@ -196,9 +205,8 @@ function init(data) {
 
   // ---------- start ----------
   showCount(count());
-  reportPassport();
   addEventListener('hashchange', () => setMode(parseHash(location.hash)));
   addEventListener('pagehide', () => { getMode(current).stop(); collection.stop(); });
-  addEventListener('pageshow', (e) => { if (e.persisted) setMode(parseHash(location.hash)); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });
   setMode(parseHash(location.hash));
 }

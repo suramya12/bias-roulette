@@ -30,6 +30,7 @@
 //     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
 //     songsById   Map(id -> song), over all of data.songs
 //     portraits   { artist name: portrait }. Empty at first, filled in place when it has loaded.
+//     round       'quick' | 'full': the Roulette round length this visitor has when the page opens.
 //     win(kind, id) -> true if new
 //                 Put a card in the Collection and save it. kind is 'artist' (id: its name) or 'song'.
 //     owns(kind, id) -> boolean
