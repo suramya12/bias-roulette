@@ -190,13 +190,13 @@ async function checkPlace(page, home, place, state, words) {
         control.style.display = 'none';
         if (header.offsetHeight < high) wrong.push('the header grew from ' + header.offsetHeight + ' to ' + high);
         control.style.display = '';
-        return { wrong, words: control.querySelector('.co-words').textContent, name: control.getAttribute('aria-label') };
+        return { wrong, modes: header.querySelectorAll('.toggle button').length, words: control.querySelector('.co-words').textContent, name: control.getAttribute('aria-label') };
       })()`);
-      const where = `${state}, ${place} at ${w} with ${tabs} modes`;
+      const where = `${state}, ${place} at ${w} with ${found.modes} modes`;
       assert.deepEqual(found.wrong, [], where);
       assert.match(found.name, words, where);
       // On the smallest phone, held sideways, three modes leave room for the icon and its filling only.
-      if (state !== 'idle' && !(w === 568 && tabs === 3)) assert.ok(found.words, `${where}: the control says nothing`);
+      if (state !== 'idle' && !(w === 568 && found.modes === 3)) assert.ok(found.words, `${where}: the control says nothing`);
       if (state !== 'idle' && w === 1440) assert.match(found.words, words, where);
     }
   }
