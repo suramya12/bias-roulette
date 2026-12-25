@@ -363,7 +363,8 @@ try {
       const page = await cupOn('kpop');
       await page.choose(0);
       const twin = await cupOn('kpop', { beside: page.profile });
-      const picks = async () => (await page.saved('kpop'))[0].picks;
+      const picks = async (tab) => (await tab.saved('kpop'))[0].picks; // tab: the one in front, the others may still have an old copy
+      const has = (tab, moves) => tab.until(`JSON.parse(localStorage.getItem('kpop.cup')).cups[0].picks.length===${moves}`);
       const played = await page.played();
       assert.equal(await twin.played(), played, 'the second tab opens the same match');
       for (let i = 0; i < 8; i++) await twin.choose(1);
@@ -372,35 +373,38 @@ try {
       assert.deepEqual(await page.pair(), await twin.pair());
       assert.match(await page.ev(`$('.cup-note').textContent`), /went on in another tab/);
       await page.choose(0);
-      assert.equal(await picks(), '0111111110');
+      assert.equal(await picks(page), '0111111110');
       await twin.front();
       await twin.until(`$$('.cup-stage .cup-rail .done').length===10`, 'and the other way round');
       await twin.tap('.cup-undo');
       await page.front();
       await page.until(`$$('.cup-stage .cup-rail .done').length===9`, 'a choice taken back is taken back in both');
-      assert.equal(await picks(), '011111111');
+      assert.equal(await picks(page), '011111111');
 
       // A tab that was asleep and has not heard of anything.
       const deaf = await cupOn('kpop', { beside: page.profile, before: `addEventListener('storage',e=>e.stopImmediatePropagation(),true);` });
       await twin.front();
       await twin.choose(0); await twin.choose(1);
-      const long = await picks();
+      const long = await picks(twin);
       assert.equal(long.length, 11);
       assert.equal(await deaf.played(), 9, 'it still shows the old match');
       await deaf.front();
+      await has(deaf, 11);
       await sleep(300);
       await deaf.tap('.cup-pair .cup-sleeve', 0);
-      assert.equal(await picks(), long, 'a tap on the old match changes nothing');
+      assert.equal(await picks(deaf), long, 'a tap on the old match changes nothing');
       assert.deepEqual([await deaf.played(), await deaf.pair()], [11, await twin.pair()], 'it shows the match of now');
       assert.match(await deaf.ev(`$('.cup-note').textContent`), /went on in another tab/);
       await twin.front();
       await twin.choose(0);
       await deaf.front();
+      await has(deaf, 12);
+      assert.equal(await deaf.played(), 11);
       await deaf.tap('.cup-undo');
-      assert.equal(await picks(), `${long}0`, 'an undo of an old match changes nothing either');
+      assert.equal(await picks(deaf), `${long}0`, 'an undo of an old match changes nothing either');
       await sleep(300);
       await deaf.choose(1);
-      assert.equal(await picks(), `${long}01`, 'and the next tap counts');
+      assert.equal(await picks(deaf), `${long}01`, 'and the next tap counts');
       // The other tab ends the cup.
       await twin.front();
       await twin.until(`$$('.cup-stage .cup-rail .done').length===${long.length + 2}`, 'the second tab follows too');
@@ -423,7 +427,7 @@ try {
       await twin.tap('.cup-after button', 0);
       await twin.choose(0);
       assert.ok(await page.ev(`__shown($('.cup-result'))`));
-      assert.deepEqual((await page.saved('kpop')).map((c) => c.picks.length), [1, 15]);
+      assert.deepEqual((await twin.saved('kpop')).map((c) => c.picks.length), [1, 15]);
       for (const p of [page, twin, deaf]) clean(p, 'two tabs');
     },
 
