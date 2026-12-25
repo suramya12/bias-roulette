@@ -78,6 +78,20 @@ try {
     localStorage.setItem('bias-roulette.chart.auto','off'); localStorage.setItem('encore.chartAuto','off'); localStorage.setItem('bolly.chartAuto','off');
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', (event) => __csp.push([event.effectiveDirective, event.blockedURI]));
+    // A player: its size, the part of it on screen, and how many pixels a header lies over it.
+    window.__view = (host) => {
+      const r = host.getBoundingClientRect(), dialog = host.closest('dialog');
+      let top = 0, bottom = innerHeight;
+      for (let n = host.parentElement; n && n !== document.body; n = n.parentElement) {
+        if (getComputedStyle(n).overflowY === 'visible') continue;
+        const clip = n.getBoundingClientRect(); // a scroller cuts the player off at its edges
+        top = Math.max(top, clip.top); bottom = Math.min(bottom, clip.bottom);
+      }
+      top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom);
+      const header = document.querySelector(dialog ? '.binder-head' : '.top').getBoundingClientRect();
+      const covered = Math.max(0, Math.min(bottom, header.bottom) - Math.max(top, header.top));
+      return { width: r.width, height: r.height, part: (bottom - top - covered) / r.height, covered };
+    };
     window.__yt = []; window.__advances = new Map();
     const timeout = window.setTimeout.bind(window), clear = window.clearTimeout.bind(window);
     let serial = -1;
@@ -90,8 +104,7 @@ try {
     window.YT = { Player: class {
       constructor(mount, options) { this.events = options.events; this.videoId = options.videoId; this.plays = 0; this.pauses = 0; this.state = -1; this.host = mount.parentElement; __yt.push(this); queueMicrotask(() => this.events.onReady({target:this})); }
       // What the visitor sees of the player when playback is asked for, below the sticky header.
-      playVideo() { this.plays++; const r = this.host.getBoundingClientRect(), top = this.host.closest('dialog') ? 0 : document.querySelector('.top').getBoundingClientRect().bottom;
-        this.shown = { width: r.width, height: r.height, part: (Math.min(innerHeight, r.bottom) - Math.max(top, r.top)) / r.height, hidden: document.hidden }; }
+      playVideo() { this.plays++; this.shown = { ...__view(this.host), hidden: document.hidden }; }
       pauseVideo() { this.pauses++; this.state = 2; this.events.onStateChange({target:this,data:2}); }
       stopVideo() {} destroy() { this.destroyed = true; }
       getPlayerState() { return this.state; }
@@ -465,10 +478,41 @@ try {
     await cdp('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...params });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
   };
+  /** How many pixels in and around the focused element change when it loses the focus. */
+  const focusRing = async () => {
+    const clip = await evaluate(`(async () => {
+      await new Promise(done => setTimeout(done, 200));
+      const r = document.activeElement.getBoundingClientRect();
+      return { x: r.x + scrollX - 8, y: r.y + scrollY - 8, width: r.width + 16, height: r.height + 16, scale: 1 };
+    })()`);
+    const picture = async () => (await cdp('Page.captureScreenshot', { format: 'png', clip })).data;
+    const on = await picture();
+    await evaluate('window.__focused = document.activeElement; __focused.blur()');
+    const off = await picture();
+    await evaluate('__focused.focus({ focusVisible: true })');
+    // Compared in an empty page: the game's own content policy allows no data: requests.
+    const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+    const { result } = await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
+      const [a, b] = await Promise.all(${JSON.stringify([on, off])}.map(async (data) => {
+        const image = new Image(); image.src = 'data:image/png;base64,' + data; await image.decode();
+        const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+        const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+        return context.getImageData(0, 0, image.width, image.height).data;
+      }));
+      let changed = 0;
+      for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 90) changed++;
+      return changed;
+    })()` }, sessionId);
+    await send('Target.closeTarget', { targetId });
+    await cdp('Page.bringToFront');
+    return result.value;
+  };
   const checkShown = async (name) => {
     const shown = await evaluate('__yt.at(-1).shown');
     assert.ok(shown.width >= 200 && shown.height >= 200, `${name}: player at least 200 x 200, got ${JSON.stringify(shown)}`);
     assert.ok(shown.part > 0.5 && !shown.hidden, `${name}: more than half of the player visible, got ${JSON.stringify(shown)}`);
+    assert.ok(shown.covered < 1, `${name}: no header over the player, got ${JSON.stringify(shown)}`);
   };
   /** Text, buttons, light or confetti in front of the player. */
   const inFront = (host) => evaluate(`(() => {
@@ -552,6 +596,119 @@ try {
   }
   console.log('Player rules at three sizes and a mode switch passed on all four sides, half a round on one');
 
+  // ---------- nothing slides over a video that plays ----------
+  const quietScroll = (expression) => evaluate(`(async () => { ${expression}; await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); })()`);
+  for (const at of SIZES) {
+    const name = at.join('x');
+    await size(at);
+    await motion('no-preference');
+    await navigate(`kpop/?cover=${at[0]}#top100`);
+    await until('document.querySelectorAll("#chart li").length >= 90');
+    // Every song completes a set, so that each pull has something to say. Fetched when the page starts.
+    await evaluate(`localStorage.clear()`);
+    const { identifier } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{
+      const real = window.fetch.bind(window);
+      window.fetch = async (url, options) => {
+        if (!String(url).includes('sets.json')) return real(url, options);
+        const { songs } = await (await real('/kpop/data/data.json')).json();
+        return new Response(JSON.stringify({ sets: songs.filter((s) => s.o <= 100).map((s) => ({ id: 's' + s.o, side: 'kpop', name: 'All of number ' + s.o, items: [{ side: 'kpop', id: s.id }] })) }));
+      };
+    }` });
+    await navigate(`kpop/?sets=${at[0]}#surprise`);
+    await until('document.querySelector("#tPlayer")');
+    // A resize observer runs after every frame callback and before the frame is painted: it sees what the visitor sees.
+    // beside: a message was there while the whole player was on screen.
+    await evaluate(`window.__toast = { beside: 0, over: 0 }; {
+      const ruler = document.body.appendChild(document.createElement('div'));
+      ruler.style.cssText = 'position: fixed; visibility: hidden; height: 1px';
+      new ResizeObserver(() => {
+        const box = document.querySelector('#tPlayer').getBoundingClientRect();
+        for (const node of document.querySelectorAll('.toast')) {
+          const r = node.getBoundingClientRect();
+          if (box.height && box.top >= 0 && box.bottom <= innerHeight) __toast.beside++;
+          if (box.height && r.left < box.right - 1 && r.right > box.left + 1 && r.top < box.bottom - 1 && r.bottom > box.top + 1) __toast.over++;
+        }
+      }).observe(ruler);
+      let wide = 1;
+      (function tick() { ruler.style.width = (wide = 3 - wide) + 'px'; requestAnimationFrame(tick); })();
+    }`);
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    await checkShown(`${name} Top 100`);
+    await evaluate('__emit("onStateChange", 1)');
+    await until('__toast.beside > 5');
+    for (let y = 0; y <= 700; y += 100) await quietScroll(`scrollTo({ top: ${y}, behavior: "instant" })`);
+    assert.equal(await evaluate('__toast.over'), 0, `${name}: no message over the player`);
+    // The first card came from Top 100, and Roulette still starts a new visitor on Quick.
+    await quietScroll('scrollTo({ top: 0, behavior: "instant" })');
+    await click('#tab-roulette');
+    assert.equal(await text('.tally'), '0 / 3', `${name}: a new visitor who starts on Top 100 gets the Quick round`);
+    assert.equal(await evaluate('localStorage.getItem("bias-roulette.round")'), 'quick');
+    await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+
+    // Chart rows are below the player: it comes back from above, past the page header.
+    await click('#tab-top100');
+    await evaluate('document.querySelector("#chartBox").open = true');
+    for (const [n, row] of [[2, 40], [3, 41]]) {
+      await click(`#chart li:nth-child(${row}) .row`);
+      await until(`__yt.length === ${n} && __yt.at(-1).plays === 1`);
+      await checkShown(`${name} chart row ${row}`);
+      await evaluate('__emit("onStateChange", 1)');
+      await delay(700);
+    }
+    let covered = 0;
+    for (let i = 0; i < 24; i++) {
+      await quietScroll('scrollBy({ top: 25, behavior: "instant" })');
+      covered = Math.max(covered, await evaluate('__view(document.querySelector("#tPlayer")).covered'));
+    }
+    assert.ok(covered < 1, `${name}: the page header lies ${covered} px over a video scrolled past it`);
+    await quietScroll('document.querySelector("#chart li:nth-child(60)").scrollIntoView({ block: "center", behavior: "instant" })');
+    assert.equal(await evaluate('Math.round(document.querySelector(".top").getBoundingClientRect().top)'), 0, `${name}: past the video the header is back`);
+    // The keyboard goes back to the header while the video is under its place, just past it, or further away.
+    for (const bottom of [50, 1, -10, -60, -200, -400]) {
+      await quietScroll(`document.activeElement.blur(); scrollBy({ top: document.querySelector('#tPlayer').getBoundingClientRect().bottom - ${bottom}, behavior: 'instant' })`);
+      await quietScroll('document.querySelector(".brand").focus({ focusVisible: true })');
+      await delay(60);
+      const { seen, over } = await evaluate(`(() => { const r = document.activeElement.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { seen: document.activeElement.contains(hit), over: __view(document.querySelector('#tPlayer')).covered }; })()`);
+      assert.ok(seen && over < 1, `${name}: the focused header can be seen, and not over the video (${bottom}, ${over})`);
+    }
+
+    // The Collection: the last song of the longest list, far below the player.
+    await evaluate(`(async () => {
+      const { artists } = await (await fetch('/kpop/data/data.json')).json();
+      const star = artists.filter((a) => a.main).sort((a, b) => b.songs.length - a.songs.length)[0];
+      localStorage.setItem('kpop.collection.v1', JSON.stringify({ a: [star.name], s: star.songs }));
+    })()`);
+    await navigate(`kpop/?list=${at[0]}#roulette`);
+    await until('document.querySelector(".spin")');
+    await click('#openBinder');
+    await click('#binderOwned');
+    await click('#binderGrid .card-open');
+    assert.ok(await evaluate('document.querySelectorAll("#binderSongs .row").length') > 20);
+    await click('#binderSongs li:last-child .row');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    await checkShown(`${name} last song in the Collection`);
+    covered = 0;
+    for (let y = 0; y <= 400; y += 25) {
+      await quietScroll(`document.querySelector('#binderBody').scrollTop = ${y}`);
+      covered = Math.max(covered, await evaluate('__view(document.querySelector("#binderPlayer")).covered'));
+    }
+    assert.ok(covered < 1, `${name}: the Collection header lies ${covered} px over the video`);
+    await click('#closeBinder');
+  }
+  console.log('Headers and messages stay off a playing video at three sizes; a first card from Top 100 keeps Quick');
+
+  // Cards from another tab or a restored backup are kept when this page wins one.
+  await motion('reduce');
+  await navigate('kpop/?tabs#top100');
+  await until('document.querySelectorAll("#chart li").length >= 90');
+  await evaluate('localStorage.setItem("kpop.collection.v1", JSON.stringify({ a: ["IU"], s: ["AAAAAAAAAAA"] }))');
+  await click('#pull');
+  await until('__yt.length === 1');
+  const both = await evaluate('JSON.parse(localStorage.getItem("kpop.collection.v1"))');
+  assert.ok(both.a.includes('IU') && both.s.includes('AAAAAAAAAAA') && both.s.includes(await evaluate('__yt[0].videoId')), 'cards stored since the page loaded are kept: ' + JSON.stringify(both));
+  assert.equal(await evaluate('(p => p.owned.kpop === +document.querySelector("#binderCount").textContent && p.ids.kpop.includes("AAAAAAAAAAA"))(JSON.parse(localStorage.getItem("bias-roulette.passport.v1")))'), true, 'the Passport counts them');
+
   // The wheel face: a double click starts one spin and does not stop it.
   await size([1440, 900]);
   await motion('no-preference');
@@ -605,6 +762,8 @@ try {
     assert.equal(await evaluate('document.querySelectorAll("#binderGrid .card-open").length'), saved.s.length, `${side.id}: every song is there`);
     await key('Tab');
     const opened = await evaluate('document.activeElement.dataset.open');
+    const ring = await focusRing();
+    assert.ok(ring > 400, `${side.id}: the focus on a collected card can be seen, ${ring} pixels change`);
     await key('Enter');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
