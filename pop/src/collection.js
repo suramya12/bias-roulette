@@ -2,6 +2,7 @@
 // Its content lives in <dialog id="binder"> (shell.js).
 import { makeCard, creditLine, reveal } from './cards.js';
 import { wheelSongs } from './game.js';
+import { scrollFromAround } from './scroll-keys.js';
 
 const PAGE = 60; // cards per page: a large catalogue must not block the dialog or search on a slow phone
 
@@ -146,6 +147,7 @@ export function createCollection({ context, cards }) {
   $('#closeBinder').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   dialog.addEventListener('close', closeItem);
+  scrollFromAround(dialog, body);
   // Escape goes back one step: from a card to the grid, from a search to all cards, then out.
   dialog.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
