@@ -18,7 +18,7 @@ function show(on) {
     document.body.prepend(note);
   }
   note.hidden = !on;
-  note.textContent = on ? 'No connection. You can still play; videos and photos need one.' : '';
+  note.textContent = on ? 'No connection. The game works, videos do not.' : '';
 }
 
 /** Is the site itself reachable? navigator.onLine only knows about the network cable. */

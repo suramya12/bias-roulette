@@ -75,6 +75,7 @@ const checks = {
     await page.go(site.url);
     await page.until(COPIED);
     await stop();
+    await page.offline(true);
     await page.go(site.url);
     await page.until('document.querySelectorAll(".stat:not([hidden])").length === 4');
     await page.until('[...document.images].every((image) => image.complete && image.naturalWidth)');
@@ -87,6 +88,9 @@ const checks = {
       await page.until('Number(document.querySelector("#binderCount").textContent) >= 2', 40_000);
       await page.eval('document.querySelector("#tab-top100").click()');
       await page.until('document.querySelectorAll("#chart li").length >= 90 && !document.querySelector("#pull").disabled');
+      await page.eval('document.querySelector("#chartBox").open = true');
+      await page.until('document.querySelector("#chart .row-thumb").hidden'); // its picture did not come
+      assert.ok(await page.eval('document.querySelector("#chart .row-text").offsetWidth') > 100, `${side}: titles in the chart have their room`);
       await page.eval('document.querySelector("#pull").click()');
       await page.until('Number(document.querySelector("#binderCount").textContent) >= 2 && document.querySelector("#top100 .card")', 15_000);
       await page.eval('document.querySelector("#openBinder").click()');
@@ -99,7 +103,7 @@ const checks = {
     assert.ok(missing.length > 50, 'the pages were loaded');
 
     await start();
-    await page.eval('dispatchEvent(new Event("online"))');
+    await page.offline(false); // Chrome tells the page with an "online" event
     await page.until('document.querySelector(".offline-note").hidden');
   },
 

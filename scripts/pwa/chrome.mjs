@@ -86,6 +86,8 @@ export async function launch() {
         if (errorText) throw new Error(`${errorText}: ${url}`);
         await page.until('!globalThis.__before && document.readyState === "complete"', 20_000);
       };
+      /** Cut this tab off from every network, other sites included. */
+      page.offline = (offline) => cdp('Network.emulateNetworkConditions', { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
       page.shot = async () => Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64');
       page.close = async () => { listeners.delete(listen); await send('Target.closeTarget', { targetId }); };
       return page;
