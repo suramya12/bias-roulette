@@ -118,16 +118,20 @@ const collection = SIZES.map((at) => ({
 
     // The Collection scrolls from the keyboard, wherever the focus is. It opens with the focus in the header.
     const place = 'document.querySelector("#binderBody").scrollTop';
-// Settled: no movement during 15 frames. A count of milliseconds would call a scroll finished that has not begun, when the computer is busy.
-    const settled = () => evaluate(`(async () => { let last, same = 0; while (same < 15) { await new Promise(requestAnimationFrame); same = last === ${place} ? same + 1 : 0; last = ${place}; } return last; })()`);
+    // It gets there, and then stays: no movement during 15 frames. On a busy computer a scroll can begin late and stand still on its way.
+    const settled = async (there) => {
+      await until(`((top) => ${there})(${place})`).catch(() => {}); // the place it stays at says what went wrong
+      return evaluate(`(async () => { let last, same = 0; while (same < 15) { await new Promise(requestAnimationFrame); same = last === ${place} ? same + 1 : 0; last = ${place}; } return last; })()`);
+    };
     const scrolls = async (what) => {
       await quietScroll(`${place} = 0`);
       const [max, view] = await evaluate('(b => [b.scrollHeight - b.clientHeight, b.clientHeight])(document.querySelector("#binderBody"))');
       assert.ok(max > 0, `${name}, ${what}: there is something to scroll`);
-      const seen = {};
-      for (const press of ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home']) { await key(press); seen[press] = await settled(); }
-      const near = (a, b) => Math.abs(a - b) < 2;
-      assert.ok(near(seen.PageDown, Math.min(max, view * .875)) && near(seen.ArrowDown, Math.min(max, 40)) && seen.End >= max - 2
+      const seen = {}, near = (a, b) => Math.abs(a - b) < 2;
+      const page = Math.min(max, view * .875), line = Math.min(max, 40);
+      for (const [press, there] of Object.entries({ PageDown: `Math.abs(top - ${page}) < 2`, PageUp: 'top === 0', ArrowDown: `Math.abs(top - ${line}) < 2`,
+        ArrowUp: 'top === 0', End: `top >= ${max} - 2`, Home: 'top === 0' })) { await key(press); seen[press] = await settled(there); }
+      assert.ok(near(seen.PageDown, page) && near(seen.ArrowDown, line) && seen.End >= max - 2
         && !seen.PageUp && !seen.ArrowUp && !seen.Home, `${name}, ${what}: ${JSON.stringify({ max, view, ...seen })}`);
     };
     await evaluate('document.querySelector("#openBinder").focus()');
@@ -140,7 +144,7 @@ const collection = SIZES.map((at) => ({
     await scrolls('focus on Songs');
     await evaluate('document.querySelector("#binderSearch").focus()');
     await key('PageDown');
-    assert.ok(await settled() > 100, `${name}: Page Down scrolls from the search field`);
+    assert.ok(await settled('top > 100') > 100, `${name}: Page Down scrolls from the search field`);
     await click('#binderTitle');
     await scrolls('after a press on the title');
     await click('[data-bt=a]');

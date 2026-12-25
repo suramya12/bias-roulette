@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { delay } from '../harness.mjs';
 
 export default [{
   name: 'wheel: real motion',
   seconds: 15,
-  async run({ cdp, evaluate, until, navigate, click, motion }) {
+  async run({ cdp, evaluate, until, later, navigate, click, motion }) {
     await navigate('kpop/#surprise');
     await until('__yt.length === 1 && location.hash === "#top100"');
     await navigate('pop/#roulette');
@@ -13,13 +12,13 @@ export default [{
     await motion('no-preference');
     await cdp('Input.dispatchMouseEvent', {type: 'mouseMoved', x: 185, y: 275});
     await until('document.querySelector(".wheel-peek:not([hidden])")?.textContent.length > 0');
-    await evaluate('document.body.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: 18, clientY: 200 }))');
-    assert.equal(await evaluate('!!document.querySelector(".sound-wave")'), true);
+    assert.equal(await evaluate(`(() => {
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: 18, clientY: 200 }));
+      return !!document.querySelector('.sound-wave'); // it lasts half a second
+    })()`), true);
     await click('.spin');
     await until('document.querySelector(".spin").textContent === "STOP"');
-    await delay(3100);
-    assert.equal(await evaluate('document.querySelector(".wheel-wrap").classList.contains("rolling")'), true);
-    assert.equal(await evaluate('document.querySelectorAll(".hand .card").length'), 0);
+    assert.deepEqual(await later(3100, '[document.querySelector(".wheel-wrap").classList.contains("rolling"), document.querySelectorAll(".hand .card").length]'), [true, 0]);
     await until('document.querySelector(".tally").textContent === "1 / 3"');
     await until('document.querySelector(".spin").textContent === "SPIN"');
     assert.equal(await evaluate('document.querySelector(".readout").textContent === document.querySelector(".hand .name").textContent'), true);
@@ -33,7 +32,7 @@ export default [{
 }, {
   name: 'wheel: face, round length, genre menu',
   seconds: 10,
-  async run({ evaluate, until, navigate, click, text, motion, size, mouse, doubleClick }) {
+  async run({ evaluate, until, later, navigate, click, text, motion, size, mouse, doubleClick }) {
     // The wheel face: a double click starts one spin and does not stop it.
     await size([1440, 900]);
     await motion('no-preference');
@@ -41,8 +40,7 @@ export default [{
     await until('document.querySelector("#deck-all .spin")');
     const face = await evaluate(`(() => { const r = document.querySelector('.wheel-canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .8 }; })()`);
     await doubleClick(face);
-    await delay(1800);
-    assert.equal(await text('.spin'), 'STOP', 'a double click on the wheel does not brake it');
+    assert.equal(await later(1800, 'document.querySelector(".spin").textContent'), 'STOP', 'a double click on the wheel does not brake it');
     await mouse(face);
     await until('document.querySelector(".tally").textContent === "1 / 3" && document.querySelector(".spin").textContent === "SPIN"', 2500);
     assert.match(await evaluate('document.querySelector(".wheel-canvas").getAttribute("aria-label")'), /^Wheel with 24 of \d+ artists$/);

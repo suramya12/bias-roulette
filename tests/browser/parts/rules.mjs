@@ -4,7 +4,7 @@ import { SIDES, SIZES, delay } from '../harness.mjs';
 // YouTube's rules for the player, and a round that survives a mode switch.
 
 /** Text, buttons, light or confetti in front of the player. */
-const inFront = ({ evaluate }, host) => evaluate(`(() => {
+const front = (host) => `(() => {
   const box = document.querySelector('${host}').getBoundingClientRect(), over = [];
   const hits = (r) => r.width > 0 && r.left < box.right - 1 && r.right > box.left + 1 && r.top < box.bottom - 1 && r.bottom > box.top + 1;
   for (const layer of document.querySelectorAll('#fx, .feedback')) {
@@ -18,7 +18,8 @@ const inFront = ({ evaluate }, host) => evaluate(`(() => {
   const slot = document.querySelector('${host}').closest('.player-slot'), card = slot.previousElementSibling;
   if (getComputedStyle(slot).zIndex !== '1' || getComputedStyle(card).isolation !== 'isolate') over.push('card effects');
   return over;
-})()`);
+})()`;
+const inFront = ({ evaluate }, host) => evaluate(front(host));
 
 const measured = SIDES.flatMap((side) => SIZES.map((at) => ({
   name: `rules: ${side.id} ${at.join('x')}`,
@@ -48,9 +49,14 @@ const measured = SIDES.flatMap((side) => SIZES.map((at) => ({
       await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x - 5, y });
       await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
       await delay(120);
-      await evaluate(`document.querySelector('.result').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: ${x}, clientY: ${y} }))`);
-      await delay(120);
-      assert.equal(await evaluate('document.querySelectorAll(".spark-note").length > 0'), true, 'sparks fly beside the player');
+      // The sparks last 0.7 s, so click and look are one call.
+      const [sparks, over] = await evaluate(`(async () => {
+        document.querySelector('.result').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: ${x}, clientY: ${y} }));
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return [document.querySelectorAll('.spark-note').length, ${front(`${deck} .player`)}];
+      })()`);
+      assert.ok(sparks > 0, 'sparks fly beside the player');
+      assert.deepEqual(over, [], `${name}: no spark in front of the player`);
     }
     assert.deepEqual(await inFront(page, `${deck} .player`), [], `${name}: nothing in front of the Roulette player`);
     // Mode switch: the video is paused and still there.
@@ -95,9 +101,14 @@ const half = {
     await until(`document.querySelector('${deck} .tally').textContent === '1 / 3' && document.querySelector('${deck} .spin').textContent === 'SPIN'`);
     const drawn = await evaluate(`document.querySelector('${deck} .hand .name').textContent`);
     // The same during "Choose for me": it ends after the spin on the wheel and waits.
+    // The page itself leaves when the second card is there: a click from here can come when the round is over.
+    await evaluate(`window.__left = false; new MutationObserver((_, seen) => {
+      if (document.querySelectorAll('${deck} .hand .card').length < 2) return;
+      seen.disconnect(); document.querySelector('#tab-top100').click(); __left = true;
+    }).observe(document.querySelector('${deck} .hand'), { childList: true, subtree: true }); 0`);
     await click(`${deck} .auto`);
-    await until(`document.querySelectorAll('${deck} .hand .card').length === 2`);
-    await click('#tab-top100');
+    await until('__left');
+    assert.equal(await evaluate('location.hash'), '#top100');
     await delay(1500);
     await click('#tab-roulette');
     const kept = await evaluate(`[...document.querySelectorAll('${deck} .hand .name')].map(n => n.textContent)`);

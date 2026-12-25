@@ -159,11 +159,13 @@ export async function openPage(chrome, { origin, shots, live = false }) {
     if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description || exceptionDetails.text}\n  in ${expression}`);
     return result.value;
   };
-  const until = async (expression, timeout = 15000) => {
+  const until = async (expression, timeout = 30000) => {
     const end = Date.now() + timeout;
     do { if (await evaluate(expression)) return; await delay(40); } while (Date.now() < end);
     throw new Error(`Waited ${timeout / 1000} s for ${expression}\n${JSON.stringify(page.errors)}\n${await evaluate('JSON.stringify({ url: location.href, state: document.readyState, text: document.body?.innerText.slice(0, 1200) })')}`);
   };
+  /** What the expression gives this many milliseconds from now. The page keeps the time: an answer may be on its way much longer. */
+  const later = (ms, expression) => evaluate(`new Promise((done) => setTimeout(done, ${ms})).then(() => (${expression}))`);
   const size = ([width, height], mobile = height !== 900 && width < 1000) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   const motion = (value) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
   const mouse = async (point, clickCount = 1) => {
@@ -179,7 +181,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   let compare; // an empty page: the game's own content policy allows no data: requests
 
   Object.assign(page, {
-    evaluate, until, size, motion, mouse, key, screenshot,
+    evaluate, until, later, size, motion, mouse, key, screenshot,
     doubleClick: (point) => doubleClick(evaluate, point),
     navigate: (to) => cdp('Page.navigate', { url: origin + to }),
     text: (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent`),
