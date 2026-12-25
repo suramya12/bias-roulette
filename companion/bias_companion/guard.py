@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import hmac
 import secrets
-from http.cookies import CookieError, SimpleCookie
 
 HEADER = "X-Bias-Companion"
 
@@ -38,11 +37,10 @@ class Guard:
         return f"{self.cookie}={self.session}; Path=/; HttpOnly; SameSite=Strict"
 
     def session_ok(self, headers) -> bool:
-        try:
-            sent = SimpleCookie(headers.get("Cookie", "")).get(self.cookie)
-        except CookieError:
-            return False
-        return bool(sent) and hmac.compare_digest(sent.value.encode(), self.session.encode())
+        """Every program on localhost sees the same cookies, so others stand beside ours, in any form.
+        Python's SimpleCookie gives up on the whole header at the first one it cannot read."""
+        sent = (one.strip().partition("=") for one in headers.get("Cookie", "").split(";"))
+        return any(name == self.cookie and hmac.compare_digest(value.encode(), self.session.encode()) for name, _, value in sent)
 
     def same_site(self, headers) -> bool:
         """Browsers say where a request comes from. 'none' is an address typed by the user."""
