@@ -17,8 +17,10 @@ const files = !cloned ? [] : execFileSync('git', ['ls-files', '-z', '--cached', 
 const PAGES = ['index.html', 'kpop/index.html', 'pop/index.html', 'anime/index.html', 'bollywood/index.html'];
 const published = JSON.parse(read('site-files.json'));
 
-// Run by hand and named in no npm script. Each is a data or picture tool with its use in its first lines.
-const BY_HAND = ['scripts/landing-variants.mjs', 'scripts/latest.mjs', 'pop/scripts/audit.mjs', 'bollywood/scripts/portraits.mjs'];
+// A tool that is run by hand says so in its first lines: "node path/to/tool.mjs". Any other program needs a command in package.json.
+const head = (file) => read(file).split('\n', 12).filter((line) => line.startsWith('//')).join('\n');
+const byHand = files.filter((file) => file.endsWith('.mjs') && head(file).includes(`node ${file}`));
+const forTests = (file) => /\.test\.m?js$/.test(file) || file.startsWith('tests/') || /^\/\/ For the tests\b/.test(head(file));
 
 /** The repository files that a file names: imports, new URL(..., import.meta.url), and in pages and styles src, href and url(). */
 function references(file) {
@@ -62,11 +64,11 @@ test('no code file is unused', { skip }, () => {
   const commands = [read('package.json'), read('tests/browser/harness.mjs'), ...files.filter((file) => file.startsWith('.github/workflows/')).map(read)].join('\n');
   const named = files.filter((file) => CODE.test(file) && commands.includes(file));
   const companion = files.filter((file) => file.startsWith('companion/')); // served by its own program, checked by its own tests
-  const used = reach([...PAGES, ...named, ...BY_HAND, ...files.filter(isTest), ...companion]);
+  const used = reach([...PAGES, ...named, ...byHand, ...files.filter(isTest), ...companion]);
   // A program only its own test imports is still unused.
-  const real = reach([...PAGES, ...named, ...BY_HAND, ...companion]);
+  const real = reach([...PAGES, ...named, ...byHand, ...companion]);
   const unused = files.filter((file) => CODE.test(file) && !used.has(file));
-  const testedOnly = [...used].filter((file) => CODE.test(file) && !real.has(file) && !isTest(file) && !file.startsWith('tests/'));
+  const testedOnly = [...used].filter((file) => CODE.test(file) && !real.has(file) && !forTests(file));
   assert.deepEqual([...unused, ...testedOnly], []);
 });
 
