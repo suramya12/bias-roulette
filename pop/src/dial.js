@@ -228,9 +228,14 @@ export class Dial {
       const L = this.names ??= this.#layout(), near = (up ? Math.min(w * 0.6, 420) : Math.min(h * 0.46, 380)) / pitch;
       const r = R - long - 12 - (up ? geo.label * 0.6 : 0), room = R - hub - long - 28;
       ctx.fillStyle = ink; ctx.font = `500 ${geo.label}px ${FONT}`; ctx.textAlign = up ? 'center' : 'left';
+      // On a phone the name at the pointer is always there, engraved or not: it comes as the dial slows, and those in its way go.
+      const mid = Math.round(p), here = up ? (1 - smooth(Math.abs(mid - p), 0.2, 0.5)) * (1 - smooth(speed, 3, 9)) : 0;
+      const half = (k) => Math.min(L.width[mod(k, count)], 180) / 2 + 9;
       for (let k = Math.ceil(p - near); k <= Math.floor(p + near); k++) {
-        const i = mod(k, count), far = Math.abs(k - p), alpha = show * (1 - far / near) ** 1.25 * (up ? 1 : smooth(far, 0.35, 1));
-        if (alpha < 0.03 || !L.free[mod(k, L.n)]) continue;
+        const i = mod(k, count), far = Math.abs(k - p), free = L.free[mod(k, L.n)] ? 1 : 0;
+        const there = k === mid ? Math.max(free, here) : up && Math.abs(k - mid) * pitch < half(k) + half(mid) ? free * (1 - here) : free;
+        const alpha = show * there * (1 - far / near) ** 1.25 * (up ? 1 : smooth(far, 0.35, 1));
+        if (alpha < 0.03) continue;
         ctx.globalAlpha = alpha;
         write(L.width[i] > (up ? 180 : room) ? this.#cut(L, i, up ? 180 : room) : L.text[i], r, a0 + dir * (k - p) * da);
       }

@@ -20,6 +20,11 @@ export function createPicture() {
     const { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
     const list = el('ul', size ? 'poster running' : 'poster');
     if (size) list.style.fontSize = `${size}px`;
+    else if (blocks.reduce((sum, one) => sum + one.size * one.lines.length, 0) < (h - pad * 2) * 0.72) {
+      // Too few words to fill it: they stand at the bottom, like the title on a sleeve.
+      list.classList.add('low');
+      list.dataset.count = `${blocks.length} ${blocks.length === 1 ? 'song' : 'songs'}`;
+    }
     list.append(...blocks.flatMap(({ at, size: own, lines }) => {
       const li = el('li', '', ...lines.flatMap((line, i) => (i && !size ? [el('br'), line] : [line])));
       if (own) li.style.fontSize = `${own}px`;
