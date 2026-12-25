@@ -65,11 +65,15 @@ async function boot() {
     $('main').prepend(p);
     return;
   }
-  init(data);
+  await pause();
+  await init(data);
   actions.forEach((button) => { button.disabled = false; });
 }
 
-function init(data) {
+/** Let the browser draw and answer: the start is several short tasks, not one long one. */
+const pause = () => new Promise((resolve) => { setTimeout(resolve); });
+
+async function init(data) {
   const portraits = Object.create(null);
   const songsById = new Map(data.songs.map((s) => [s.id, s]));
   const songsOf = (a) => G.wheelSongs(a, songsById, 99);
@@ -131,6 +135,7 @@ function init(data) {
   });
   renderSound();
 
+  await pause();
   // ---------- modes ----------
   // Decided before a mode can award the first card: that card must not make a new visitor look like an old one.
   reportPassport();
@@ -205,6 +210,7 @@ function init(data) {
 
   // ---------- start ----------
   showCount(count());
+  await pause(); // nothing below may be cut in two: a listener that is there needs a mode that is there
   addEventListener('hashchange', () => setMode(parseHash(location.hash)));
   addEventListener('pagehide', () => { getMode(current).stop(); collection.stop(); });
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });

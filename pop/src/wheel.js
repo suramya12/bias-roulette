@@ -3,11 +3,13 @@ import { spinPath, brakePath } from './spin-motion.js';
 import * as G from './game.js';
 import { reduced } from './cards.js';
 
+const FONT = '620 16px Outfit';
+
 export function createWheel(canvas) {
   const ctx = canvas.getContext('2d');
-  const theme = getComputedStyle(canvas);
-  const tint = theme.getPropertyValue('--tint').trim();
-  const wash = theme.getPropertyValue('--wash').trim();
+  // Styles and sizes are read once the browser has laid out the page by itself. To ask earlier makes it do that work
+  // twice, and on a phone each time is a tenth of a second in which nothing answers.
+  let laidOut = false, tint, wash, fontAsked = false;
   let labels = [], taken = [], rotation = 0, lastSize = 0;
   const wrap = canvas.parentElement;
   const pin = wrap.querySelector('.pointer');
@@ -50,8 +52,16 @@ export function createWheel(canvas) {
     const size = canvas.clientWidth;
     const n = labels.length;
     const px = Math.round(size * Math.min(devicePixelRatio || 1, 2.5));
+    if (!size) lastSize = 0; // off screen: draw again when it is back, the names may have changed
     if (!size || !n || (!force && px === lastSize)) return;
     lastSize = px;
+    if (!tint) {
+      const theme = getComputedStyle(canvas);
+      tint = theme.getPropertyValue('--tint').trim();
+      wash = theme.getPropertyValue('--wash').trim();
+    }
+    if (!fontAsked && !document.fonts.check(FONT)) document.fonts.load(FONT).then(() => draw(true), () => {});
+    fontAsked = true;
     if (canvas.width !== px) canvas.width = canvas.height = px;
     const r = size / 2;
     const step = 2 * Math.PI / n;
@@ -108,9 +118,8 @@ export function createWheel(canvas) {
     }
   }
 
-  new ResizeObserver(() => draw()).observe(canvas);
+  new ResizeObserver(() => { laidOut = true; draw(); }).observe(canvas); // also called once at the start
   addEventListener('resize', () => draw());
-  document.fonts.ready.then(() => draw(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
 
   reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
@@ -124,7 +133,7 @@ export function createWheel(canvas) {
       wrap.classList.remove('landed');
       clearPeek();
       sector.style.setProperty('--arc', 360 / labels.length + 'deg');
-      draw(true);
+      if (laidOut) draw(true);
       canvas.setAttribute('aria-label', name);
     },
     finish: () => finish(),
