@@ -81,6 +81,43 @@ test('player handles blocked playback, duplicate errors, and stale attempt callb
   message.children[1].listeners.click(); assert.equal(resumed, true);
 });
 
+/** What the browser says about the network, and the event when that changes. */
+function connection(t) {
+  const own = Object.getOwnPropertyDescriptor(navigator, 'onLine'), listen = globalThis.addEventListener, waiting = [];
+  let onLine = false;
+  Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => onLine });
+  globalThis.addEventListener = (name, fn) => { if (name === 'online') waiting.push(fn); };
+  t.after(() => {
+    if (own) Object.defineProperty(navigator, 'onLine', own); else delete navigator.onLine;
+    globalThis.addEventListener = listen;
+  });
+  return { back() { onLine = true; for (const fn of waiting.splice(0)) fn(); } };
+}
+
+test('without a connection the player says so, offers no way to YouTube, and shows the video when there is one again', async (t) => {
+  const network = connection(t), failed = [];
+  const { host, player } = setup({ onFail: (token, { code }) => failed.push([token, code]) });
+  await player.play('AAAAAAAAAAA', 1);
+  assert.equal(videos.length, 0, 'no frame that would stay empty');
+  assert.deepEqual(host.children[0].children.map((node) => node.textContent), ['No connection. Videos need one.']);
+  assert.deepEqual(failed, [[1, 'offline']]);
+  network.back();
+  await new Promise(setImmediate);
+  assert.deepEqual(videos.map((video) => video.videoId), ['AAAAAAAAAAA']);
+  videos[0].emit('onReady'); intersect(1);
+  assert.equal(videos[0].plays, 0, 'the visitor starts it');
+});
+
+test('the connection comes back after the visitor went on: the old video does not', async (t) => {
+  const network = connection(t);
+  const { player } = setup();
+  await player.play('AAAAAAAAAAA', 1);
+  player.stop();
+  network.back();
+  await new Promise(setImmediate);
+  assert.equal(videos.length, 0);
+});
+
 test('playback waits until more than half of the player is visible', async () => {
   const { player } = setup();
   await player.play('AAAAAAAAAAA');

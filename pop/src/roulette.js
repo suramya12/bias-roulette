@@ -118,8 +118,8 @@ function createRoulette(section, template, { config, deck, songsById, portraits,
   const wheel = createWheel($('.wheel-canvas'));
   const player = createPlayer($('.player'), {
     onEnd: (token) => autoplay.end(token),
-    onFail: (token) => autoplay.fail(token),
-    onPlay: (token) => autoplay.play(token),
+    onFail: (token) => { showNow('Your song: '); autoplay.fail(token); },
+    onPlay: (token) => { showNow('Now playing: '); autoplay.play(token); },
     onBlocked: (token) => autoplay.blocked(token),
   });
   const auto = loadAutoplay(autoKey);
@@ -262,6 +262,13 @@ function createRoulette(section, template, { config, deck, songsById, portraits,
     hint(`${chosen.name} wins${isNew ? ' and joins your collection' : ''}! ${$('.hint').textContent}`);
   }
 
+  /** The line under the player. It says "Now playing" only as long as that can be true. */
+  let shown = null;
+  function showNow(lead, song = shown) {
+    shown = song;
+    $('.now').replaceChildren(lead, Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
+  }
+
   async function finishSong() {
     const song = items[duel.winner];
     // The winner of round one stays named next to its song instead of vanishing.
@@ -274,7 +281,7 @@ function createRoulette(section, template, { config, deck, songsById, portraits,
     // The visitor may have gone to another mode during the spin: never start sound in a hidden section.
     const token = autoplay.begin();
     if (away()) player.cue(song.id, token); else player.play(song.id, token);
-    $('.now').replaceChildren('Now playing: ', Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
+    showNow('Now playing: ', song);
     // The hint is a status message, so this is also how a screen reader hears the result.
     hint(`${song.t} by ${song.by} wins${isNew ? ' and joins your collection' : '. You already have this card'}. Spin again?`);
     $('.result').setAttribute('aria-label', `Your song: ${song.t} by ${song.by}`);

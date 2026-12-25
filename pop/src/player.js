@@ -11,6 +11,8 @@ import { loadApi } from '../../src/youtube-api.js';
 import { isVideoId } from '../../src/validation.js';
 import { announceVideo } from '../../src/events.js';
 
+/** Certainly no connection. `true` promises nothing: a cable is not yet the internet. */
+const offline = () => navigator.onLine === false;
 const VISIBLE = 0.6; // YouTube asks for more than half
 const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
 const players = new Set();
@@ -126,13 +128,14 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
   }
 
   function stop() {
+    const had = !!player;
     generation++;
     ready = wanted = asked = held = false;
     observer?.disconnect(); observer = null;
     clearTap();
     try { player?.destroy?.(); } catch {}
     player = null;
-    freeHeader();
+    if (had) freeHeader();
   }
   async function load(id, token, autoplay) {
     stop(); clearAutoPaused();
@@ -149,9 +152,14 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
       const box = document.createElement('div');
       box.className = 'fallback';
       const text = document.createElement('p');
-      text.textContent = playable ? "This video can't play here." : 'This video link looks broken.';
+      const cut = playable && offline();
+      text.textContent = cut ? 'No connection. Videos need one.'
+        : playable ? "This video can't play here." : 'This video link looks broken.';
       box.append(text);
-      if (playable) {
+      if (cut) {
+        // Once there is a connection, the video takes this place and waits for the visitor to start it.
+        addEventListener('online', () => { if (valid()) load(id, token, false); }, { once: true });
+      } else if (playable) {
         const link = document.createElement('a');
         link.href = `https://www.youtube.com/watch?v=${id}`;
         link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = '▶ Watch on YouTube';
@@ -161,6 +169,7 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked } = {}) {
       onFail?.(token, { code });
     };
     if (!playable) return Promise.resolve().then(() => fail(2));
+    if (offline()) return Promise.resolve().then(() => fail('offline')); // YouTube's frame would stay empty and say nothing
     wanted = autoplay;
     let YT;
     try { YT = await loadApi(); } catch { fail('api'); return; }

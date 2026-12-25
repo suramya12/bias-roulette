@@ -65,8 +65,10 @@ function createTop100(section, { config, data, win, songCard, sound, createPlaye
   $('#chartName').textContent = `The all-time ${config.label} Top 100`;
 
   const player = createPlayer($('#tPlayer'), {
-    onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token),
-    onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
+    onEnd: (token) => auto.end(token),
+    onFail: (token) => { showNow(false); auto.fail(token); },
+    onPlay: (token) => { showNow(true); auto.play(token); },
+    onBlocked: (token) => auto.blocked(token),
   });
   let autoOn = false;
   try { autoOn = localStorage.getItem(config.storage + '.chartAuto') === 'on'; } catch {}
@@ -179,6 +181,14 @@ function createTop100(section, { config, data, win, songCard, sound, createPlaye
   }
 
   let current = null;
+  /** The line above the ring says "Now playing" only as long as that can be true. A pull that is running keeps its own words. */
+  function showNow(playing) {
+    const text = `${playing ? 'Now playing ' : ''}#${current.o}: ${current.t} by ${current.by}.`;
+    if (text === status) return;
+    const free = $('#topAnnounce').textContent === status;
+    status = text;
+    if (free) say(text);
+  }
   function play(song, { pulled = false, isNew = false, short = false, valid = () => true } = {}) {
     current = song;
     const card = songCard(song, { size: 'big', chart: true });
