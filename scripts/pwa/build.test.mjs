@@ -24,7 +24,13 @@ async function changed(t, changes) {
 test('the published data gives the same wheel, Collection and Top 100, without the songs nobody can win', async () => {
   for (const [side, { pool }] of Object.entries(DECKS)) {
     const full = await json(`${side}/data/data.json`), slim = JSON.parse(text(`${side}/data/data.json`));
-    assert.deepEqual(collectible(slim, pool), collectible(full, pool), side);
+    // Every field is there with its value, but for the ones named here. That no page reads those is checked in tests/browser/parts/data.mjs.
+    const { artists, songs } = collectible(full, pool);
+    const expected = {
+      artists: artists.map(({ latin, bias, nBand, nSolo, color, ...rest }) => rest),
+      songs: songs.map(({ latin, band, composer, stars, backups, ...rest }) => { if (rest.o > 100) { delete rest.s; delete rest.v; } return rest; }),
+    };
+    assert.deepEqual(collectible(slim, pool), expected, side);
     assert.equal(slim.songs.length, collectible(full, pool).songs.length, side);
     assert.equal(slim.updated, full.updated);
     const photos = await json(`${side}/data/portraits.json`), kept = JSON.parse(text(`${side}/data/portraits.json`));
@@ -33,10 +39,10 @@ test('the published data gives the same wheel, Collection and Top 100, without t
   }
 });
 
-test('slim data keeps the order and drops only what cannot be won', () => {
-  const data = { updated: 'x', artists: [{ name: 'A', songs: ['1'] }, { name: 'B', songs: ['2'] }], songs: [{ id: '2' }, { id: '1' }] };
-  const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[1]] });
-  assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1'] }], songs: [{ id: '1' }] });
+test('slim data keeps the order and drops only what cannot be won and what no page reads', () => {
+  const data = { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'], color: '#fff' }, { name: 'B', songs: ['2'] }], songs: [{ id: '3', o: 1, s: 8, v: 9, latin: true }, { id: '2', o: 2, v: 7 }, { id: '1', o: 101, s: 6, v: 5, year: 2008, band: true }] };
+  const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[2], data.songs[0]] });
+  assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'] }], songs: [{ id: '3', o: 1, s: 8, v: 9 }, { id: '1', o: 101, year: 2008 }] });
   assert.deepEqual(slimPortraits({ B: 1, A: 2 }, slim), { A: 2 });
 });
 

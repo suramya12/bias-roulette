@@ -78,7 +78,7 @@ export async function loadCatalogs(root = ROOT) {
   for (const [side, deck] of Object.entries(DECKS)) {
     const data = await readJson(resolve(root, side, 'data/data.json'));
     catalogs[side] = collectible(data, deck.pool).songs.map((s) => ({
-      id: s.id, title: s.t, artists: [s.by, s.show, s.film, ...(s.singers ?? []), ...(s.stars ?? [])].filter(Boolean),
+      id: s.id, title: s.t, by: s.by || s.film || s.show, artists: [s.by, s.show, s.film, ...(s.singers ?? []), ...(s.stars ?? [])].filter(Boolean),
     }));
   }
   return catalogs;
@@ -125,13 +125,13 @@ export function matchSong(catalog, entry) {
 export function buildSets(source, catalogs) {
   if (!Array.isArray(source?.sets)) throw new Error('The source must contain a sets[] array');
   const problems = [];
-  const sets = source.sets.map(({ id, side, name, blurb, songs = [] }) => {
-    const items = [];
+  const sets = source.sets.map(({ id, side, name, blurb = '', songs = [] }) => {
+    const items = []; // a side knows its own songs; one from another side brings its title and who it is by
     for (const song of songs) {
       const hit = catalogs[song.side] && matchSong(catalogs[song.side], song);
       if (!hit) problems.push(`${id}: ${song.artist} - ${song.song} (${song.side}) cannot be won`);
       else if (items.some((item) => item.side === song.side && item.id === hit.id)) problems.push(`${id}: ${song.artist} - ${song.song} is in the set twice`);
-      else items.push({ side: song.side, id: hit.id });
+      else items.push({ side: song.side, id: hit.id, ...(side === 'bridge' ? { t: hit.title, by: hit.by } : {}) });
     }
     const sides = new Set(items.map((item) => item.side)).size;
     if (items.length < 5) problems.push(`${id}: ${items.length} songs, a set needs at least 5`);
@@ -145,7 +145,7 @@ async function main() {
   const source = await readJson(resolve(process.argv[2] ?? resolve(ROOT, 'data/sets-source.json')));
   const { sets, problems } = buildSets(source, await loadCatalogs());
   if (problems.length) throw new Error(`data/sets.json was not written:\n  ${problems.join('\n  ')}`);
-  await writeFile(resolve(ROOT, 'data/sets.json'), JSON.stringify({ sets }, null, 2) + '\n', 'utf8');
+  await writeFile(resolve(ROOT, 'data/sets.json'), `{"sets": [\n${sets.map((set) => JSON.stringify(set)).join(',\n')}\n]}\n`, 'utf8');
   console.log(`Wrote ${sets.length} sets, ${sets.reduce((n, set) => n + set.items.length, 0)} songs, to data/sets.json`);
 }
 

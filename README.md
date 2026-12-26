@@ -19,8 +19,8 @@ The home page has one dial for each side, one inside the other, with a tick for 
 
 - **Spin**: the dial picks an artist, then one of their songs, and the video plays. Press again while it turns to stop it within a second. Throw the dial by hand, or turn it to a name and choose that one. In **Settings** a round can be a showdown: three finalists and the first to two hits, or five finalists and the first to three.
 - **Cup**: two songs at a time, you choose the one that stays. The finished cup has a link: a friend plays the same one and sees where you agree.
-- **Top 100**: the chart, with the dial running through it. The dial picks one, or you tap a row.
-- **Collection**: every artist and song the dial landed on, and the names still missing. **Passport** on the home page tracks sets across all four sides.
+- **Top 100**: the chart, with the streams and views behind each rank. The dial runs along the list as you scroll, and turning it scrolls the list. Let it pick one, or tap a row.
+- **Collection**: every artist and song the dial landed on, and the names still missing; a name takes you to Spin with the dial on it. Each artist has a page with their songs. Sets are lists of songs to complete, some of them across all four sides. **Save as a picture** draws your four dials.
 
 ## Run it
 

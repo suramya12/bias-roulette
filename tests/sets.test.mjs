@@ -37,3 +37,17 @@ test('a song that cannot be won, a double and a small set are reported', () => {
   assert.match(build(songs.slice(1)).join(), /at least 5/);
   assert.match(build(songs, 'bridge').join(), /at least 3 sides/);
 });
+
+test('what is said of a set is a short fact', async () => {
+  const { sets } = await read('sets.json');
+  for (const { name, blurb } of sets) {
+    assert.ok(!blurb || blurb.split(/\s+/).length <= 8, `${name}: ${blurb}`);
+    assert.doesNotMatch(blurb ?? '', /iconic|ultimate|legendary|peak|best|anthem|vibes?|!|\.$/i, `${name}: ${blurb}`);
+  }
+});
+
+test('a set of several sides brings the title and the credit of each song, because a side only knows its own', async () => {
+  const { sets } = await read('sets.json');
+  for (const set of sets.filter((one) => one.side === 'bridge')) for (const item of set.items) assert.ok(item.t && item.by, `${set.name}: ${item.id}`);
+  assert.ok(sets.filter((one) => one.side !== 'bridge').every((set) => set.items.every((item) => !item.t)), 'no title is sent twice');
+});

@@ -30,7 +30,7 @@
 //
 //   context (one frozen object, the same for every mode)
 //     side        'kpop' | 'pop' | 'anime' | 'bollywood'
-//     config      What the side's entry file passed to start(): label, noun, storage, statStrip ...
+//     config      What the side's entry file passed to start(): label, noun, storage, chartMethod ...
 //     data        The side's data.json: { artists, songs, updated }
 //     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
 //     songsById   Map(id -> song), over all of data.songs

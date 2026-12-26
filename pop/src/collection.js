@@ -1,33 +1,54 @@
-// The Collection: the whole dial, small, with what you have won in colour; then those, then the names still missing.
-// One card opens in place of the list, with its video or, for an artist, the songs of theirs you have.
-import { button, el } from './cards.js';
+// The Collection. Three lists: the artists, the songs and the sets. First comes the whole dial, small, with what is won in
+// colour, then what is won as pictures, then the names that are not won yet. A name leads to Spin, with the dial on it.
+//
+// Each card and each set has a page and an address of its own, so that Back in the browser returns to the same place:
+//   #collection=songs, =sets      one of the lists
+//   #collection=a.IU              an artist: their picture, their songs
+//   #collection=s.<song id>       a song: the same page, with the video in the place of the picture
+//   #collection=t.<set id>        a set: its songs, whichever side they are from
+import { button, byline, el, inSight, songModel } from './cards.js';
+import { videoThumbnail } from '../../src/validation.js';
 import { createSmallDial } from './dial.js';
-import { songRarity, wheelSongs } from './game.js';
-import { bare, byLetter } from './type.js';
+import { decoded, ownerOf } from './deck.js';
+import { wheelSongs } from './game.js';
+import { createNameList } from './name-list.js';
+import { createPicture } from './picture.js';
+import { bare, byLetter, initial, split } from './type.js';
+import * as passport from '../../src/passport.js';
+import { showToast } from '../../src/toast.js';
 
-const PAGE = 60; // cards at a time: a large collection must not block the page or the search on a slow phone
+// Cards at a time, and how many of the first ones at once: a large collection must not block the page or the search on a slow phone.
+const PAGE = 60, FIRST = 24;
+const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
 
 /** Accent-free, case-free text for searching. */
 const fold = (s) => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+// toLocaleString takes 80 ms on a slow phone the first time.
+const count = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 
 const markup = () => `
   <div class="col-list">
-    <div class="col-dial"><p><b id="colCount"></b> <span id="colOf"></span></p></div>
+    <div class="col-dial"><div class="col-face"><p><b id="colCount"></b> <span id="colOf"></span></p></div><button class="text-btn" id="colPicture" type="button" hidden>Save as a picture</button></div>
     <div class="col-tools">
-      <div class="range" role="group" aria-label="Show"><button class="choice-btn" type="button" data-show="a" aria-pressed="true"></button><button class="choice-btn" type="button" data-show="s" aria-pressed="false">Songs</button></div>
+      <div class="range" role="group" aria-label="Show"><button class="choice-btn" type="button" data-show="a" aria-pressed="true"></button><button class="choice-btn" type="button" data-show="s" aria-pressed="false">Songs</button><button class="choice-btn" type="button" data-show="t" aria-pressed="false">Sets</button></div>
       <input type="search" id="colSearch" placeholder="Search" aria-label="Search the collection" autocomplete="off" spellcheck="false">
     </div>
     <p class="hint" id="colNote" role="status" hidden></p>
     <ul class="won-cards" id="colWon"></ul>
     <button class="text-btn" id="colMore" type="button" hidden>Show more</button>
-    <h2 id="colMissingTitle">Not yet</h2>
-    <p class="missing" id="colMissing"></p>
+    <h2 id="colMissingTitle">Not won yet</h2>
+    <div id="colMissing"></div>
+    <ul class="rows sets" id="colSets" hidden></ul>
   </div>
-  <div class="watch col-item" id="colItem" hidden>
+  <div class="col-item" id="colItem" hidden>
     <button class="text-btn" id="colBack" type="button">Back to the collection</button>
-    <div id="colSlot" class="player-slot"><div class="player" id="colPlayer"></div></div>
-    <div class="watch-text"><h2></h2><p class="by"></p></div>
-    <ol class="rows" id="colSongs"></ol>
+    <div class="col-show"><div class="col-face" id="colSet"><p><b></b> <span></span></p></div><div id="colSlot" class="player-slot"><div class="player" id="colPlayer"></div></div></div>
+    <div class="watch-text">
+      <h2></h2><p class="by"></p>
+      <ol class="rows" id="colSongs"></ol>
+      <h3 id="colRestTitle">Not won yet</h3>
+      <div id="colRest"></div>
+    </div>
   </div>`;
 
 let mode;
@@ -35,111 +56,292 @@ export const collectionMode = {
   id: 'collection', label: 'Collection', level: 'away', markup,
   mount(section, context) { mode = createCollection(section, context); },
   stop() { mode.stop(); },
-  resume() { mode.render(); },
-  refresh() { mode.render(); },
+  resume(payload) { mode.resume(payload && decoded(payload)); },
+  refresh() { mode.refresh(); },
 };
 
-function createCollection(section, { config, deck, songsById, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
+function createCollection(section, { side, config, deck, songsById, portraits, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
-  const artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
-  const player = createPlayer($('#colPlayer')), dial = createSmallDial();
-  $('.col-dial').prepend(dial.node);
-  $('[data-show=a]').textContent = `${config.noun[0].toUpperCase()}${config.noun.slice(1)}s`;
-  desk.level('away');
-  let show = 'a', opened = null; // opened: the id of the card on show
+  const { noun } = config, artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
+  const modelOf = (song) => (config.songModel ?? songModel)(song, {}), songsOf = (artist) => wheelSongs(artist, songsById, Infinity);
+  const player = createPlayer($('#colPlayer')), dial = createSmallDial(), setDial = createSmallDial(), picture = createPicture();
+  $('.col-face').prepend(dial.node);
+  $('#colSet').prepend(setDial.node);
+  $('.col-show').prepend(picture.node);
+  const plural = `${noun[0].toUpperCase()}${noun.slice(1)}s`;
+  $('[data-show=a]').textContent = plural;
+  /** To Spin, with the dial on this name. In the address, so that Back comes here again. */
+  const toSpin = (what) => { location.hash = `roulette=${encodeURIComponent(what)}`; };
+  /** To the Top 100, with the dial and the list on this song. */
+  const toChart = (song) => { location.hash = `top100=${encodeURIComponent(`s.${song.id}`)}`; };
+  /** A name that is not won yet. away: a song of another side is won there. A song of nobody on the dial comes from the Top 100. */
+  const spinFor = ({ artist, song, away }) => {
+    const owner = song && ownerOf(song, artists);
+    if (away) location.assign(away); else if (song && owner && owner === (artist ?? owner)) toSpin(`s.${song.id}`); else if (artist) toSpin(`a.${artist.name}`); else toChart(song);
+  };
+  const missing = createNameList($('#colMissing'), section, spinFor), rest = createNameList($('#colRest'), section, spinFor);
 
-  const idOf = (x) => (show === 'a' ? x.name : x.id), titleOf = (x) => (show === 'a' ? x.name : x.t);
-  const haystack = (x) => fold(show === 'a' ? `${x.name} ${x.group ?? ''}` : [x.t, x.by, x.film, x.show].join(' '));
+  // Which list: a, s or t.
+  let show = 'a';
+  // The address of the page on show: 'a.IU'.
+  let opened = null;
+  // The visitor went to another mode with this page open.
+  let left = false;
+  // What the list shows: nothing is drawn again without a reason.
+  let drawn = null;
+  let sets = [], later = 0;
+  passport.loadSets().then((all) => { sets = all.filter((set) => set.side === side || set.side === 'bridge'); if (show === 't') { drawn = null; refresh(); } });
 
+  // ---------- the lists ----------
+  const haystack = new Map();
+  const found = (kind, x, query) => {
+    if (!haystack.has(x)) haystack.set(x, fold(kind === 'a' ? `${x.name} ${x.group ?? ''}` : [x.t, x.by, x.film, x.show].join(' ')));
+    return haystack.get(x).includes(query);
+  };
   function render() {
-    const have = new Set(cards()[show]), all = show === 'a' ? artists : deck.songs;
-    const query = fold(search.value.trim()), found = query ? all.filter((x) => haystack(x).includes(query)) : all;
-    const won = found.filter((x) => have.has(idOf(x))), missing = found.filter((x) => !have.has(idOf(x)));
-    const what = show === 'a' ? `${config.noun}s` : 'songs';
-    $('#colCount').textContent = have.size.toLocaleString('en');
-    $('#colOf').textContent = `of ${all.length.toLocaleString('en')} ${what}`;
-    dial.draw({ count: all.length, won: (i) => have.has(idOf(all[i])) });
-    for (const node of section.querySelectorAll('[data-show]')) node.setAttribute('aria-pressed', String(node.dataset.show === show));
-    const note = $('#colNote');
-    note.hidden = have.size > 0 && !(query && !found.length);
-    note.textContent = query && !found.length ? `Nothing here is called “${search.value.trim()}”.` : `Every ${show === 'a' ? config.noun : 'song'} you land on is kept here.`;
+    const mine = cards(), have = { a: new Set(mine.a), s: new Set(mine.s) }, query = fold(search.value.trim());
+    const none = !mine.a.length && !mine.s.length, progress = passport.setProgress(sets);
+    // Nothing is won yet: the page is an invitation, and the hub leads to Spin.
+    if (opened === null) hub(none ? { label: 'Spin', press: () => { location.hash = 'roulette'; } } : null);
+    section.classList.toggle('empty', none && opened === null);
+    const now = JSON.stringify([show, query, mine.a.length, mine.s.length, show === 't' && progress.map((set) => set.ownedCount)]);
+    if (now === drawn) return;
+    const same = drawn && JSON.parse(drawn), keep = same?.[0] === show && same[1] === query ? grid.children.length : 0;
+    drawn = now;
+
+    if (none) desk.engrave({ count: artists.length, label: (i) => bare(artists[i].name), mark: (i) => (i && initial(artists[i].name) === initial(artists[i - 1].name) ? null : initial(artists[i].name)) });
+    const all = { a: artists, s: deck.songs, t: progress }[show], own = show === 't' ? (set) => set.complete : show === 'a' ? (x) => have.a.has(x.name) : (x) => have.s.has(x.id);
+    const won = all.filter(own).length;
+    $('#colCount').textContent = count(won);
+    $('#colOf').textContent = `of ${count(all.length)} ${show === 'a' ? `${noun}s` : show === 's' ? 'songs' : 'sets'}`;
+    dial.draw({ count: Math.max(1, all.length), won: (i) => !!all[i] && own(all[i]) });
+    $('#colPicture').hidden = none;
+    for (const node of section.querySelectorAll('[data-show]')) node.setAttribute('aria-pressed', String(!query && node.dataset.show === show));
+
+    // A search goes through artists and songs alike, won or not.
+    const lists = query ? { a: artists.filter((x) => found('a', x, query)), s: deck.songs.filter((x) => found('s', x, query)) }
+      : { a: show === 'a' ? artists : [], s: show === 's' ? deck.songs : [] };
+    const cardsOf = [...lists.a.filter((x) => have.a.has(x.name)).map((artist) => ({ artist })), ...lists.s.filter((x) => have.s.has(x.id)).map((song) => ({ song }))];
+    const names = [
+      ...lists.a.filter((x) => !have.a.has(x.name)).map((artist) => ({ artist, text: bare(artist.name), under: query ? plural : initial(artist.name) })),
+      ...lists.s.filter((x) => !have.s.has(x.id)).map((song) => ({ song, text: bare(song.t), by: modelOf(song).by, under: query ? 'Songs' : null })),
+    ];
+    const isSets = show === 't' && !query, note = $('#colNote');
+    note.hidden = true;
+    const say = (text) => { note.hidden = false; note.textContent = text; };
+    if (query && !cardsOf.length && !names.length) say(`Nothing here is called “${search.value.trim()}”.`);
+    else if (!query && none) say(show === 't' ? 'Win every song of a set to finish it.' : `Each ${noun} and song that Spin lands on is kept here.`);
+    else if (!query && !cardsOf.length && !isSets) say(`No ${show === 'a' ? noun : 'song'} won yet.`);
 
     let cursor = 0;
-    const page = () => {
-      grid.append(...won.slice(cursor, cursor += PAGE).map(openable));
-      more.hidden = cursor >= won.length;
-    };
+    const page = (size) => { grid.append(...cardsOf.slice(cursor, cursor += size).map(openable)); more.hidden = cursor < PAGE || cursor >= cardsOf.length; };
+    clearTimeout(later);
     grid.replaceChildren();
-    grid.hidden = !won.length;
-    more.onclick = () => { const next = cursor; page(); grid.children[next]?.firstElementChild.focus(); };
-    page();
-    $('#colMissingTitle').hidden = $('#colMissing').hidden = !missing.length;
-    $('#colMissing').textContent = missing.map((x) => bare(titleOf(x))).join(', ');
+    grid.hidden = !cardsOf.length;
+    more.onclick = () => { const next = cursor; page(PAGE); grid.children[next]?.firstElementChild.focus(); };
+    if (keep) page(Math.max(PAGE, keep)); else { page(FIRST); later = setTimeout(page, 0, PAGE - FIRST); }
+    $('#colMissingTitle').hidden = $('#colMissing').hidden = !names.length;
+    missing(names);
+    $('#colSets').hidden = !isSets;
+    $('#colSets').replaceChildren(...(isSets ? progress.map(setRow) : []));
+    if (isSets && !sets.length) say('The sets did not load. Check the connection, then open this page again.');
   }
-  function openable(x) {
-    const node = button('card-open', '', () => (show === 'a' ? openArtist(x) : openSong(x)));
-    node.append((show === 'a' ? artistCard : songCard)(x));
-    node.dataset.open = idOf(x);
+  function openable({ artist, song }) {
+    const id = artist ? `a.${artist.name}` : `s.${song.id}`, node = button('card-open', '', () => go(id, node));
+    node.append(artist ? artistCard(artist) : songCard(song));
+    node.dataset.open = artist ? artist.name : song.id;
     return el('li', '', node);
   }
+  function ticks(set) {
+    const node = el('span', 'hits', ...set.items.map((item, i) => el('i', i < set.ownedCount ? 'on' : '')));
+    node.setAttribute('aria-hidden', 'true');
+    return node;
+  }
+  function setRow(set) {
+    const node = button('row', '', () => go(`t.${set.id}`, node));
+    node.dataset.open = set.id;
+    node.append(el('span', 'row-text', el('b', '', set.name), set.blurb ? el('span', '', set.blurb) : null), el('span', 'set-count', `${set.ownedCount} of ${set.totalCount}`), ticks(set));
+    return el('li', set.complete ? 'complete' : '', node);
+  }
 
-  // ---------- one card ----------
-  let scrolled = 0;
-  function open(id, title, by) {
-    scrolled = section.scrollTop;
-    opened = id;
+  // ---------- the page of one artist, song or set ----------
+  const wonNow = () => { const { a, s } = cards(); return a.length + s.length; };
+  // How many cards there were when the page was drawn.
+  let won = 0;
+  // Where the list was, which button opened this page, and how high that stood.
+  let scrolled = 0, height = 0, from = null;
+  const heightOf = (node) => node.getBoundingClientRect().top;
+  function hub(what) {
+    desk.hub(what?.label ?? '', what?.press ?? null, { dark: !!what?.dark });
+    const level = what ? 'list' : 'away';
+    if (desk.state.level !== level) desk.level(level);
+  }
+  /** A step into a page. The list before it stays in the history. */
+  function go(address, node) {
+    from = node;
+    height = heightOf(node);
+    history.pushState({ list: true }, '', `#collection=${encodeURIComponent(address)}`);
+    open(address);
+  }
+  /** again: the page is there, and something was won since. -> false when there is no such page */
+  function open(address, again = false) {
+    const [, kind, id] = /^([ast])\.(.*)$/s.exec(address) ?? [];
+    const what = kind === 'a' ? { artist: artists.find((a) => a.name === id) } : kind === 's' ? { song: deck.songs.find((s) => s.id === id) } : { set: passport.setProgress(sets).find((set) => set.id === id) };
+    if (kind === 's' && what.song) what.artist = ownerOf(what.song, artists);
+    if (!what[{ a: 'artist', s: 'song', t: 'set' }[kind]]) return false;
+    won = wonNow();
+    if (again) { if (what.set) openSet(what.set, true); else openArtist(what, true); return true; }
+    if (opened === null) scrolled = section.scrollTop;
+    opened = address;
+    player.stop();
     $('.col-list').hidden = true;
     $('#colItem').hidden = false;
-    $('#colItem h2').textContent = title;
-    $('#colItem .by').textContent = by;
+    section.classList.remove('empty');
+    if (what.set) openSet(what.set); else openArtist(what);
     section.scrollTop = 0;
-    $('#colBack').focus({ preventScroll: true });
+    if (from) $('#colBack').focus({ preventScroll: true });
+    return true;
   }
+  /** What stands large: a name with what is said of it. */
+  function head(title, by) {
+    const [name, note] = split(title), h2 = $('#colItem h2');
+    h2.replaceChildren(name, ...(note ? [' ', el('small', '', note)] : []));
+    h2.classList.toggle('long', name.length > 22);
+    $('#colItem .by').textContent = by;
+  }
+  // The hub of this page, which goes dark while a video is there.
+  let hubOf = null;
+  let current = null;
+  const markPlaying = () => { for (const li of $('#colSongs').children) li.classList.toggle('playing', li.dataset.id === current.id); };
   function play(song) {
+    current = song;
+    picture.hide();
+    $('#colSet').hidden = true;
     $('#colSlot').hidden = false;
-    for (const li of $('#colSongs').children) li.classList.toggle('playing', li.dataset.id === song.id);
+    head(song.t, `${byline(modelOf(song))}. No. ${count(song.o)}`);
+    markPlaying();
+    if (hubOf) hub({ ...hubOf, dark: true });
+    section.scrollTop = 0;
+    const held = document.activeElement; // the row that was pressed may be far below now
+    if ($('#colSongs').contains(held) && !inSight(held, section)) $('#colBack').focus({ preventScroll: true });
     player.play(song.id);
   }
-  function openSong(song) {
-    $('#colSongs').replaceChildren();
-    open(song.id, song.t, `${song.by}. No. ${song.o}, ${songRarity(song.o).label.toLowerCase()}`);
-    play(song);
-  }
-  function openArtist(artist) {
-    const all = wheelSongs(artist, songsById, Infinity), have = new Set(cards().s), mine = all.filter((song) => have.has(song.id));
-    player.stop();
-    $('#colSlot').hidden = true;
-    open(artist.name, artist.name, mine.length ? `${mine.length} of ${all.length} ${all.length === 1 ? 'song' : 'songs'}` : 'None of their songs yet');
-    $('#colSongs').replaceChildren(...mine.map((song) => {
-      const row = button('row', '', () => { play(song); section.scrollTop = 0; });
-      row.append(el('span', 'row-rank', String(song.o)), el('span', 'row-text', el('b', '', song.t), el('span', '', song.by)));
+  function rows(list) {
+    $('#colSongs').hidden = !list.length;
+    $('#colSongs').replaceChildren(...list.map(({ id, song, title, by, press, href }) => {
+      const row = href ? Object.assign(el('a', 'row'), { href }) : button('row', '', press);
+      const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', src: videoThumbnail(id, 'mqdefault') });
+      img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
+      row.append(img, el('span', 'row-text', el('b', '', bare(title)), by ? el('span', '', by) : null));
       const li = el('li', '', row);
-      li.dataset.id = song.id;
+      if (song) li.dataset.id = song.id;
       return li;
     }));
   }
+  function names(list) {
+    $('#colRestTitle').hidden = $('#colRest').hidden = !list.length;
+    rest(list);
+  }
+  function face(artist, songs) {
+    $('#colSlot').hidden = true;
+    $('#colSet').hidden = !!artist;
+    $('#colItem').classList.toggle('of-set', !artist);
+    if (artist) picture.show(artist, portraits[artist.name], songs); else picture.hide();
+  }
+
+  function openArtist({ artist, song }, again = false) {
+    const all = artist ? songsOf(artist) : [song], have = new Set(cards().s), mine = all.filter((x) => have.has(x.id));
+    const its = noun === 'title' ? 'its' : 'their';
+    hubOf = artist ? { label: all.length === 1 ? `Spin for ${its} song` : `Spin for one of ${its === 'its' ? 'its songs' : 'theirs'}`, press: () => toSpin(`spin.${artist.name}`) }
+      : { label: 'Top 100', press: () => toChart(song) }; // a song of nobody on the dial comes from there
+    desk.engrave({ count: all.length, label: (i) => bare(all[i].t), won: (i) => have.has(all[i].id) }, Math.max(0, all.indexOf(song)));
+    hub({ ...hubOf, dark: again && !$('#colSlot').hidden });
+    rows(mine.map((one) => ({ id: one.id, song: one, title: one.t, by: one.by === artist?.name ? '' : one.by, press: () => play(one) })));
+    names(all.filter((x) => !have.has(x.id)).map((one) => ({ artist, song: one, text: bare(one.t) })));
+    if (again && !$('#colSlot').hidden) { markPlaying(); return; }
+    if (song) { $('#colItem').classList.remove('of-set'); play(song); return; }
+    face(artist, all);
+    head(artist.name, mine.length ? `${mine.length} of ${all.length} ${all.length === 1 ? 'song' : 'songs'}` : `None of ${its} ${all.length === 1 ? '1 song' : `${all.length} songs`} yet`);
+  }
+  function openSet(set, again = false) {
+    hubOf = null;
+    hub(null);
+    const watching = again && !$('#colSlot').hidden;
+    if (!watching) face(null);
+    if (!watching) head(set.name, set.blurb ?? '');
+    $('#colSet b').textContent = set.ownedCount;
+    $('#colSet span').textContent = `of ${set.totalCount} songs`;
+    setDial.draw({ count: set.items.length, won: (i) => i < set.ownedCount });
+    const mixed = set.side === 'bridge', nameOf = (item) => { const song = item.side === side ? songsById.get(item.id) : null; return { song, title: song?.t ?? item.t ?? 'A song', by: [song?.by ?? item.by, mixed ? LABELS[item.side] : ''].filter(Boolean).join(', ') }; };
+    // Songs of another side are there, not here: a link leads to them.
+    rows(set.items.filter((item) => item.owned).map((item) => { const one = nameOf(item); return { ...one, id: item.id, press: () => play(one.song), href: one.song ? null : `../${item.side}/#collection=s.${item.id}` }; }));
+    names(set.items.filter((item) => !item.owned).map((item) => { const one = nameOf(item); return { ...one, text: bare(one.title), away: one.song ? null : `../${item.side}/#roulette=s.${item.id}` }; }));
+    if (watching) markPlaying();
+  }
+
   function close() {
     if (opened === null) return;
-    const id = opened;
+    const id = opened.slice(2);
     opened = null;
     player.stop();
+    picture.hide();
     $('#colItem').hidden = true;
     $('.col-list').hidden = false;
+    render();
     section.scrollTop = scrolled;
-    [...grid.querySelectorAll('.card-open')].find((node) => node.dataset.open === id)?.focus({ preventScroll: true });
+    const back = from?.isConnected ? from : [...section.querySelectorAll('.col-list [data-open]')].find((node) => node.dataset.open === id);
+    // Cards out of sight have an estimated height, so the number alone is not the place.
+    if (from && back) section.scrollTop += heightOf(back) - height;
+    from = null;
+    (back ?? $('[data-show][aria-pressed=true]') ?? search).focus({ preventScroll: true });
   }
-  $('#colBack').addEventListener('click', close);
-  // Escape goes back one step: from a card to the list, from a search to everything.
+  // What has the keyboard then: the browser moves it to the section, because the address names it.
+  let came = null;
+  /** Out of the page: the same as Back in the browser, when that leads to the list. */
+  function back() {
+    const listed = history.state?.list;
+    close();
+    came = document.activeElement;
+    if (listed) history.back(); else history.replaceState(null, '', '#collection');
+  }
+  $('#colBack').addEventListener('click', back);
+  // Escape goes back one step: from a page to the list, from a search to everything.
   section.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (opened !== null) { event.preventDefault(); close(); } else if (event.target === search && search.value) { event.preventDefault(); search.value = ''; render(); }
+    if (opened !== null) { event.preventDefault(); back(); } else if (event.target === search && search.value) { event.preventDefault(); search.value = ''; render(); }
   });
-  for (const node of section.querySelectorAll('[data-show]')) node.addEventListener('click', () => { show = node.dataset.show; render(); });
+  function choose(list) {
+    show = list;
+    search.value = '';
+    render();
+  }
+  for (const node of section.querySelectorAll('[data-show]')) node.addEventListener('click', () => choose(node.dataset.show));
   let timer = 0;
   search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+  $('#colPicture').addEventListener('click', async ({ currentTarget: node }) => {
+    if (node.getAttribute('aria-disabled') === 'true') return;
+    node.setAttribute('aria-disabled', 'true');
+    try { await (await import('../../src/passport-picture.js')).savePassport(); } catch { showToast('The picture could not be made. Check the connection, then try again.'); } finally { node.removeAttribute('aria-disabled'); }
+  });
 
+  function refresh() {
+    if (opened === null) render(); else if (won !== wonNow()) open(opened, true);
+  }
   return {
-    render() { if (opened === null) render(); },
-    stop() { player.pause(); },
+    refresh,
+    resume(payload) {
+      const back = left;
+      left = false;
+      if (came && document.activeElement === section) came.focus({ preventScroll: true });
+      came = null;
+      // From another mode the page is there as it was, with what was won meanwhile.
+      if (!payload && opened !== null && back) { history.replaceState(null, '', `#collection=${encodeURIComponent(opened)}`); refresh(); return; }
+      if (payload && payload === opened) { refresh(); return; }
+      const list = { songs: 's', sets: 't' }[payload];
+      if (payload && !list && open(payload)) return;
+      if (payload && !list && payload.startsWith('t.') && !sets.length) { passport.loadSets().then(() => { if (opened === null && !section.closest('[hidden]')) open(payload); }); }
+      if (opened !== null) close(); else if (list) choose(list); else render();
+    },
+    stop() { left = opened !== null; player.pause(); },
   };
 }
