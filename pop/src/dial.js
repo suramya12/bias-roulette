@@ -7,10 +7,12 @@ import { linesOf } from './type.js';
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const TAU = Math.PI * 2;
 const FONT = '"Instrument Sans", system-ui, sans-serif';
-const FLOOD = 760;                    // ms: the hub's colour runs over the face when a name is won
+// ms: the hub's colour runs over the face when a name is won
+const FLOOD = 760;
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 const smooth = (x, from, to) => { const t = clamp((x - from) / (to - from), 0, 1); return t * t * (3 - 2 * t); };
-const turnOf = (angle) => angle - TAU * Math.round(angle / TAU); // the short way round
+// the short way round
+const turnOf = (angle) => angle - TAU * Math.round(angle / TAU);
 
 // ---------- text in the font that ctx has ----------
 /** The beginning of a text that is wider than `room`, with an ellipsis. */
@@ -69,7 +71,8 @@ export class Dial {
    * the left. hub: radius of the hub. pitch: pixels between ticks. long: a marked tick, in pixels. names: 0 or 1. out: how far the pointer sticks out. wordX, wordY: the middle of the hub's word.
    */
   place(geo, ms = 0) {
-    this.names = null; // the pointer draws back at once: where it was there may be a video now
+    // the pointer draws back at once: where it was there may be a video now
+    this.names = null;
     if (ms && this.geo?.up === geo.up && !reduced.matches && !document.hidden) this.tween = { from: { ...this.geo, out: Math.min(this.geo.out, geo.out) }, to: geo, t0: performance.now(), ms };
     else { this.tween = null; this.geo = geo; this.hooks.geo?.(geo); }
     this.wake();
@@ -154,13 +157,15 @@ export class Dial {
     });
     node.addEventListener('pointermove', (e) => {
       if (!grab) { node.classList.toggle('over', onFace(e)); return; }
-      if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return; // a tap that trembles
+      // a tap that trembles
+      if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return;
       const turn = turnOf(angle(e) - grab.angle);
       Object.assign(grab, { moved: true, angle: grab.angle + turn, at: grab.at + turn * this.geo.R / this.geo.pitch * (this.geo.up ? -1 : 1) });
       grab.trail.push([e.timeStamp, grab.at]);
       while (grab.trail.length > 2 && e.timeStamp - grab.trail[0][0] > 90) grab.trail.shift();
       const [t0, p0] = grab.trail[0], gone = (e.timeStamp - t0) / 1000;
-      turning.hold(grab.at - 0.11 * Math.sin(TAU * grab.at), gone > 0.02 ? (grab.at - p0) / gone : 0); // each tick holds a little
+      // each tick holds a little
+      turning.hold(grab.at - 0.11 * Math.sin(TAU * grab.at), gone > 0.02 ? (grab.at - p0) / gone : 0);
       this.wake();
     });
     const drop = (e) => {
@@ -190,7 +195,8 @@ export class Dial {
     const text = Array.from({ length: band.count }, (_, i) => band.label(i)), width = text.map((t) => ctx.measureText(t).width);
     const free = new Array(n).fill(!geo.up);
     if (geo.up) {
-      let end = -Infinity, first = null, last = null; // a few names come round again and again: never the same one twice in a row
+      // a few names come round again and again: never the same one twice in a row
+      let end = -Infinity, first = null, last = null;
       for (let k = 0; k < n; k++) {
         const half = Math.min(width[k % band.count], 180) / 2 + 9, x = k * geo.pitch;
         if (x - half < end || (times > 1 && band.count > 1 && k % band.count === last) || (first !== null && x + half > n * geo.pitch + first)) continue;
@@ -207,7 +213,8 @@ export class Dial {
     const { colors } = this, { cx, cy, R, hub, up, pitch } = geo;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (up ? cy - R > h : cx - R > w) return; // out of sight
+    // out of sight
+    if (up ? cy - R > h : cx - R > w) return;
     const circle = (radius, color, alpha = 1) => { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, radius, 0, TAU); ctx.fill(); };
     circle(R, colors.face);
 
@@ -350,7 +357,8 @@ export class Dial {
 export function drawWhole(ctx, { x: cx, y: cy, R, colors, count, won }) {
   ctx.fillStyle = colors.face; ctx.globalAlpha = 1;
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-  const width = clamp(TAU * R / count * 0.34, R * 0.002, R * 0.014); // more than a thousand ticks: a fine ring
+  // more than a thousand ticks: a fine ring
+  const width = clamp(TAU * R / count * 0.34, R * 0.002, R * 0.014);
   for (const mine of [false, true]) {
     ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? Math.max(width * 1.7, R * 0.01) : width;
     ctx.beginPath();
