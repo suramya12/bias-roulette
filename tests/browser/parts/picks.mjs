@@ -88,6 +88,14 @@ const marking = {
     const second = artists.find(({ name }) => name !== first).name;
     await navigate(`${side.id}/?two#collection=${encodeURIComponent(`a.${second}`)}`);
     await until('document.querySelector("#colItem .mark")?.checkVisibility()');
+    // It is there on arrival: whole, above the dial, without scrolling.
+    for (const at of [...WINDOWS, [360, 740], [768, 1024]]) {
+      await page.size(at);
+      await delay(150);
+      const [bottom, edge, hit] = await evaluate(`(() => { const node = document.querySelector('#colItem .mark'), r = node.getBoundingClientRect(); return [r.bottom, node.closest('.mode').getBoundingClientRect().bottom, [r.top + 2, r.bottom - 2].every((y) => document.elementFromPoint(r.left + r.width / 2, y) === node)]; })()`);
+      assert.ok(hit && bottom <= edge, `the mark at ${at.join('x')}: down to ${Math.round(bottom)}, the page ends at ${Math.round(edge)}`);
+    }
+    await page.size(WINDOWS[0]);
     await click('#colItem .mark');
     assert.deepEqual((await stored()).names, [first, second]);
     // A name that is not in the catalogue any more.

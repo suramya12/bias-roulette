@@ -228,10 +228,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .col-item .watch-text { width: auto; padding: 16px 0 0; }
 /* How many are won, and beside it, where there is room, the way to the wheel. */
 .col-item .by { display: inline-block; margin-right: 16px; }
-/* The name and how many are won stay in sight under the picture. */
-.up .col-show .picture { height: max(200px, min(125vw, var(--h) - 172px)); }
+/* The name, how many are won and the way to the wheel stay in sight under the picture. */
+.up .col-show .picture { height: max(152px, min(125vw, var(--h) - 200px)); }
 /* With songs won, so does the first of them. */
-.up .col-item:has(#colSongs:not([hidden])) .picture { height: max(200px, min(125vw, var(--h) - 234px)); }
+.up .col-item:has(#colSongs:not([hidden])) .picture { height: max(152px, min(125vw, var(--h) - 290px)); }
 #colBack:focus-visible { outline-offset: -3px; }
 #colSet { width: min(200px, 38vh); }
 #colSet b { font-size: 56px; }
@@ -244,9 +244,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .col-item .playing .row::before { content: ""; position: absolute; inset: 0 auto 0 -16px; width: 4px; background: var(--accent); }
 .up .col-show > :not(#colSet, .photo) { margin: 0 -24px; width: auto; }
 /* A square: a lower box would cut the face at the mouth. */
-.up .col-show .photo { width: min(100%, var(--h) - 198px); }
-.up .col-item:has(#colSongs:not([hidden])) .photo { width: min(100%, max(174px, var(--h) - 260px)); }
+.up .col-show .photo { width: min(100%, var(--h) - 228px); }
+.up .col-item:has(#colSongs:not([hidden])) .photo { width: min(100%, max(120px, var(--h) - 316px)); }
 .col-item .picture figcaption { padding-top: 8px; }
+/* Wider than a small photo: three lines of credit would take the height that the face needs. */
+.up .col-item .photo figcaption { width: max-content; max-width: calc(100vw - 48px); }
 
 .side .col-list { display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr); column-gap: 64px; max-width: 1400px; padding: 0 64px 40px var(--x); }
 .side .col-dial { width: min(100%, 420px, 50vh); grid-column: 1; grid-row: 1 / 20; position: sticky; top: 8px; margin: 8px 0; align-self: start; }
