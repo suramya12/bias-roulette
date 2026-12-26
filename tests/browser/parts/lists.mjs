@@ -1,0 +1,247 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { SIDES, SIZES, delay } from '../harness.mjs';
+
+// The Top 100 and the Collection: the dial and the list are one thing, every page has an address, a name leads to Spin.
+// Counts come from the data, so more artists and songs change nothing here.
+
+const { sets } = JSON.parse(await readFile(new URL('../../../data/sets.json', import.meta.url), 'utf8'));
+const label = 'document.querySelector("#hubLabel").textContent', pointer = 'document.querySelector("#tuner").getAttribute("aria-valuetext")';
+const chartReady = 'document.querySelectorAll("#chart li").length >= 90';
+/** A side with these cards, then a page of it. The query makes it a new page load. */
+let load = 0;
+async function open({ evaluate, navigate, until }, side, hash, cards) {
+  const first = `?lists${++load}`, second = `?lists${++load}`; // the parts run side by side
+  await navigate(first);
+  await until(`location.search === '${first}' && document.readyState === 'complete'`);
+  await evaluate(`localStorage.clear(); ${cards ? `localStorage.setItem('${side.storage}.collection.v1', ${JSON.stringify(JSON.stringify(cards))});` : ''} 0`);
+  await navigate(`${side.id}/${second}${hash}`);
+  await until(`location.search === '${second}' && document.querySelector('#hub') && ${hash === '#roulette' ? 'document.querySelector(".hint")?.textContent' : hash.startsWith('#top') ? chartReady : 'document.querySelector("#colMissing")?.childElementCount + document.querySelector("#colSets")?.childElementCount > 0'}`);
+}
+const data = async (side) => JSON.parse(await readFile(new URL(`../../../${side.id}/data/data.json`, import.meta.url), 'utf8'));
+const [kpop] = SIDES;
+const { artists, songs } = await data(kpop), star = artists.filter((a) => a.main).sort((a, b) => b.songs.length - a.songs.length)[0];
+const some = { a: [star.name, ...artists.filter((a) => a.main && a !== star).slice(0, 40).map((a) => a.name)], s: star.songs.slice(0, 5) };
+const state = `[document.querySelector('#colItem').hidden, location.hash]`;
+/** The row whose middle is nearest to the height of the pointer. */
+const byPointer = `(() => { const p = document.querySelector('#top100').getBoundingClientRect(), all = [...document.querySelectorAll('#chart li')].filter((li) => li.checkVisibility());
+  const t = document.querySelector('#tuner').getAttribute('aria-valuenow'); return { now: +t, last: all.length, rows: all.filter((li) => { const r = li.getBoundingClientRect(); return r.bottom > p.top && r.top < Math.min(p.bottom, innerHeight); }).map((li) => +li.querySelector('.row-rank').textContent) }; })()`;
+
+/** The longest task of each step, in ms. */
+const LONGEST = `(async () => {
+  let most = 0;
+  const seen = new PerformanceObserver((list) => { for (const e of list.getEntries()) most = Math.max(most, e.duration); });
+  seen.observe({ type: 'longtask' });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), $ = (s) => document.querySelector(s), out = {};
+  const step = async (name, act) => { most = 0; await act(); await wait(400); out[name] = Math.round(most); };
+  await step('open', () => $('#tab-collection').click());
+  await step('songs', () => $('[data-show=s]').click());
+  await step('scroll', async () => { for (let i = 0; i < 12; i++) { $('#collection').scrollTop += 900; await wait(60); } $('#collection').scrollTop = 1e6; await wait(200); $('#collection').scrollTop = 1e6; });
+  await step('sets', () => $('[data-show=t]').click());
+  await step('chart', () => $('#tab-top100').click());
+  await step('chart scroll', async () => { for (let i = 0; i < 12; i++) { $('#top100').scrollTop += 700; await wait(60); } });
+  seen.disconnect();
+  return out;
+})()`;
+
+export default [...SIZES.map((at) => ({
+  name: `lists: the dial runs along the Top 100 ${at.join('x')}`, seconds: 12,
+  async run(page) {
+    const { evaluate, until, size, key, click } = page;
+    await size(at);
+    await open(page, kpop, '#top100');
+    // The list scrolls: the dial shows a rank that is in sight.
+    for (const share of [0.3, 0.7, 1, 0]) {
+      await evaluate(`{ const box = document.querySelector('#top100'); box.scrollTo({ top: (box.scrollHeight - box.clientHeight) * ${share}, behavior: 'instant' }); }`);
+      await delay(500);
+      const seen = await evaluate(byPointer);
+      if (share === 0) assert.equal(await evaluate(pointer).then((t) => /^1\b|No\. 1\b/.test(t) || seen.now <= 1), true, `at the top the dial is on the first: ${JSON.stringify(seen)}`);
+      assert.ok(seen.rows.some((rank) => Math.abs(rank - 1 - seen.now) <= 1), `${at.join('x')}, ${share}: ${JSON.stringify(seen)}`);
+    }
+    // The dial turns: the list goes there.
+    await evaluate('document.querySelector("#tuner").focus()');
+    for (let i = 0; i < 3; i++) await key('PageDown');
+    await delay(700);
+    const turned = await evaluate(byPointer);
+    assert.ok(turned.now >= 5, JSON.stringify(turned));
+    assert.ok(turned.rows.some((rank) => Math.abs(rank - 1 - turned.now) <= 1), `the row is in sight: ${JSON.stringify(turned)}`);
+    // Top 10: the dial has ten.
+    await click('#r10');
+    await until(`+document.querySelector('#tuner').getAttribute('aria-valuemax') <= 10`);
+    assert.equal((await evaluate(byPointer)).last, 10);
+  },
+})), {
+  name: 'lists: Back returns to the same place of the Collection', seconds: 12,
+  async run(page) {
+    const { evaluate, until, click, key, size } = page;
+    await size([390, 844]);
+    await open(page, kpop, '#collection', some);
+    const box = 'document.querySelector("#collection")', last = some.a.at(-1);
+    await evaluate(`document.querySelector('[data-open="${last}"]').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+    await delay(100);
+    const height = `document.querySelector('[data-open="${last}"]').getBoundingClientRect().top`, place = await evaluate(height);
+    assert.ok(await evaluate(`${box}.scrollTop`) > 100);
+    await click(`[data-open="${last}"]`);
+    assert.deepEqual(await evaluate(state), [false, `#collection=${encodeURIComponent(`a.${last}`)}`]);
+    assert.equal(await evaluate(`${box}.scrollTop`), 0);
+    const same = async (how) => {
+      await until(`document.querySelector('#colItem').hidden`);
+      await delay(100);
+      const now = await evaluate(height);
+      assert.ok(Math.abs(now - place) < 3, `${how}: ${now}, was ${place}. ${JSON.stringify(await evaluate(`[${box}.scrollTop, [...document.querySelectorAll('#colWon li')].slice(0, 45).filter((_, i) => i % 3 === 0).map((li) => Math.round(li.getBoundingClientRect().height))]`))}`);
+      assert.deepEqual(await evaluate('[document.activeElement.dataset.open, location.hash]'), [last, '#collection'], how);
+    };
+    await evaluate('history.back()');
+    await same('Back in the browser');
+    await evaluate('history.forward()');
+    await until(`!document.querySelector('#colItem').hidden`);
+    await click('#colBack');
+    await same('the button');
+    await key('Enter');
+    await until(`!document.querySelector('#colItem').hidden`);
+    await key('Escape');
+    await same('Escape');
+    // Another mode and back: the page of the artist is still there.
+    await click(`[data-open="${last}"]`);
+    await click('#tab-top100');
+    await click('#tab-collection');
+    assert.deepEqual(await evaluate(state), [false, `#collection=${encodeURIComponent(`a.${last}`)}`]);
+    // An address of a name that is not there shows the list.
+    await open(page, kpop, '#collection=a.Nobody', some);
+    assert.equal(await evaluate('document.querySelector("#colItem").hidden'), true);
+  },
+}, ...SIDES.map((side) => ({
+  name: `lists: from the Collection to Spin ${side.id}`, seconds: 15,
+  async run(page) {
+    const { evaluate, until, click, text, checkShown } = page, all = await data(side);
+    // Nothing won yet: one line, every name, and the hub leads to Spin.
+    await open(page, side, '#collection');
+    assert.equal(await text('#colCount'), '0');
+    assert.ok(await text('#colNote'));
+    assert.equal(await evaluate(label), 'Spin');
+    assert.equal(await evaluate('document.querySelector("#colPicture").checkVisibility()'), false, 'no picture of nothing');
+    await click('#hub');
+    await until('!document.querySelector("#roulette").hidden');
+    // A name that is not won: the dial of Spin stands on it, nothing is won by that.
+    await click('#tab-collection');
+    const name = (await text('#colMissing .name-btn:nth-of-type(3)')).trim();
+    await evaluate('document.querySelector("#colMissing .name-btn:nth-of-type(3)").click()');
+    await until(`!document.querySelector('#roulette').hidden && ${pointer}?.includes(${JSON.stringify(name)})`);
+    assert.ok([`Choose ${name}`, 'Choose this one'].includes(await text('.take')), await text('.take')); // a long name does not fit there
+    assert.equal(await evaluate('location.hash'), '#roulette');
+    assert.equal(await evaluate(`localStorage.getItem('${side.storage}.collection.v1')`), null);
+    // A song: the dial stands on the artist, and the line names the song.
+    await click('#tab-collection');
+    await click('[data-show=s]');
+    const song = await evaluate('document.querySelector("#colMissing .name-btn").firstChild.textContent.trim()');
+    await evaluate('document.querySelector("#colMissing .name-btn").click()');
+    await until('!document.querySelector("#roulette").hidden || !document.querySelector("#top100").hidden');
+    if (!await evaluate('document.querySelector("#roulette").hidden')) assert.ok((await text('#roulette .hint')).includes(song), `${side.id}: ${await text('#roulette .hint')}`);
+    // "Spin for one of theirs" draws one of the songs of that artist.
+    const own = all.artists.filter((a) => a.songs.length > 3 && (a.main ?? true))[0];
+    await open(page, side, '#collection', { a: [own.name], s: [] });
+    await click('#colWon .card-open');
+    assert.match(await text('#colItem .by'), /^None of (their|its) \d+ songs yet$/);
+    assert.equal(await evaluate('document.querySelectorAll("#colRest .name-btn").length > 1'), true);
+    assert.match(await evaluate(label), /^Spin for one of (theirs|its songs)$/);
+    await click('#hub');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    assert.ok(own.songs.includes(await evaluate('__yt[0].videoId')), 'the song is one of theirs');
+    await checkShown(`${side.id}: a spin for one of theirs`);
+    assert.deepEqual(await evaluate('__csp'), []);
+  },
+})), {
+  name: 'lists: sets are in the Collection', seconds: 12,
+  async run(page) {
+    const { evaluate, until, click, text } = page, own = sets.filter((s) => s.side === 'kpop' || s.side === 'bridge'), done = sets.find((s) => s.side === 'kpop'), bridge = sets.find((s) => s.side === 'bridge' && s.items.some((i) => i.side !== 'kpop') && s.items.some((i) => i.side === 'kpop'));
+    await open(page, kpop, '#collection=sets', { a: [], s: [...done.items.map((i) => i.id), bridge.items.find((i) => i.side === 'kpop').id] });
+    await until('document.querySelectorAll("#colSets li").length > 1');
+    assert.equal(await evaluate('document.querySelectorAll("#colSets li").length'), own.length);
+    const row = (id) => `#colSets [data-open="${id}"]`;
+    assert.equal(await text(`${row(done.id)} .set-count`), `${done.items.length} of ${done.items.length}`);
+    assert.equal(await evaluate(`document.querySelector('${row(done.id)}').parentElement.className`), 'complete');
+    assert.equal(await evaluate(`document.querySelectorAll('${row(done.id)} .hits .on').length`), done.items.length);
+    await evaluate(`document.querySelector('${row(bridge.id)}').click()`);
+    assert.equal((await text('#colItem h2')).trim(), bridge.name);
+    // A song of another side says so, and leads there.
+    const other = bridge.items.find((i) => i.side !== 'kpop');
+    assert.ok((await text('#colRest')).includes(other.t), await text('#colRest'));
+    await evaluate(`[...document.querySelectorAll('#colRest .name-btn')].find((n) => n.textContent.includes(${JSON.stringify(other.t)})).click()`);
+    await until(`location.pathname.startsWith('/${other.side}/') && location.hash === '#roulette' && document.querySelector('.hint')?.textContent`);
+    assert.ok((await text('#roulette .hint')).includes(other.t), await text('#roulette .hint'));
+  },
+}, {
+  name: 'lists: one search finds artists and songs', seconds: 8,
+  async run(page) {
+    const { evaluate, until, text, key } = page;
+    await open(page, kpop, '#collection', some);
+    const type = async (words) => { await evaluate(`{ const n = document.querySelector('#colSearch'); n.focus(); n.value = ${JSON.stringify(words)}; n.dispatchEvent(new Event('input')); }`); await delay(250); };
+    const missing = artists.find((a) => a.main && !some.a.includes(a.name)), song = songs.find((s) => !some.s.includes(s.id));
+    await type(missing.name.toUpperCase());
+    assert.ok((await text('#colMissing')).includes(missing.name));
+    await type(song.t);
+    assert.ok((await text('#colMissing')).includes(song.t.replace(/ \(.*/, '')), await text('#colMissing'));
+    await type(star.name);
+    assert.equal(await evaluate(`!!document.querySelector('#colWon [data-open="${star.name}"]')`), true, 'and what is won');
+    await type('xyzq');
+    assert.match(await text('#colNote'), /xyzq/);
+    await key('Escape');
+    await until('document.querySelector("#colSearch").value === "" && document.querySelector("#colNote").hidden');
+  },
+}, {
+  name: 'lists: the End key reaches the last name of a long list', seconds: 6,
+  async run(page) {
+    const { evaluate, until, key, click } = page, [, pop] = SIDES, box = 'document.querySelector("#collection")';
+    await open(page, pop, '#collection', { a: ['Nobody'], s: [] });
+    await click('[data-show=s]');
+    const count = +(await page.text('#colOf')).replace(/\D/g, ''), names = 'document.querySelectorAll("#colMissing .name-btn").length';
+    assert.ok(count > 500 && await evaluate(names) < 500, 'a long list begins with the first names');
+    await delay(300); // the height is known with the next picture
+    const full = await evaluate(`${box}.scrollHeight`);
+    await evaluate('document.querySelector("[data-show=s]").focus()');
+    await key('End');
+    await until(`${names} === ${count} && ${box}.scrollHeight - ${box}.clientHeight - ${box}.scrollTop < 2`);
+    const real = await evaluate(`${box}.scrollHeight`);
+    assert.ok(Math.abs(full - real) < real * 0.15, `the scroll bar was right from the start: ${full} of ${real}`);
+    assert.ok(await evaluate('document.querySelector("#colMissing > :last-child .name-btn:last-child, #colMissing > div:last-of-type .name-btn:last-child").getBoundingClientRect().bottom <= innerHeight'), 'the last name is in sight');
+  },
+}, {
+  name: 'lists: the Passport as a picture', seconds: 8,
+  async run(page) {
+    const { evaluate, click, until } = page;
+    await open(page, kpop, '#collection', { a: [star.name], s: [] });
+    const size = await evaluate(`(async () => { const { dials, drawPassport } = await import('/src/passport-picture.js'), all = await dials(), bitmap = await createImageBitmap(await drawPassport());
+      return { size: [bitmap.width, bitmap.height], won: all.map((side) => side.won.filter(Boolean).length), counts: all.every((side) => side.count > 50), names: all.map((side) => side.label) }; })()`);
+    assert.deepEqual(size, { size: [1080, 1350], won: [1, 0, 0, 0], counts: true, names: SIDES.map((side) => side.label) });
+    await evaluate(`window.__saved = null; HTMLAnchorElement.prototype.click = function () { window.__saved = this.download; }; 0`);
+    await click('#colPicture');
+    await until('window.__saved');
+    assert.equal(await evaluate('window.__saved'), 'bias-roulette-passport.png');
+    assert.deepEqual(await evaluate('__csp'), []);
+  },
+}, {
+  name: 'lists: a long list opens and scrolls without a long wait on a slow phone', seconds: 1, // begins last, when most of the computer is free
+  async run(page) {
+    const { evaluate, size, cdp, until } = page;
+    await size([390, 844]);
+    const notes = [];
+    for (const side of SIDES) {
+      const all = await data(side), cards = { a: all.artists.map((a) => a.name), s: all.songs.map((s) => s.id) };
+      for (const [what, mine] of [['nothing won', null], ['everything won', cards]]) {
+        // Other parts use the same computer, so a wait has to come back in each of five runs to count.
+        let longest = null;
+        for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= 200); run++) {
+          await open(page, side, '#roulette', mine);
+          await cdp('Emulation.setCPUThrottlingRate', { rate: 4 });
+          const now = await evaluate(LONGEST);
+          await cdp('Emulation.setCPUThrottlingRate', { rate: 1 });
+          longest = Object.fromEntries(Object.entries(now).map(([step, ms]) => [step, Math.min(ms, longest?.[step] ?? ms)]));
+        }
+        notes.push(`${side.id}, ${all.artists.length} artists, ${all.songs.length} songs, ${what}: ${JSON.stringify(longest)}`);
+        const worst = Math.max(...Object.values(longest));
+        assert.ok(worst <= 200, `a task of ${worst} ms\n${notes.join('\n')}`);
+      }
+    }
+    return notes.join('\n      ');
+  },
+}];

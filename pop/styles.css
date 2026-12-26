@@ -151,32 +151,84 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 1240px) { .side .row-numbers { grid-auto-flow: row; row-gap: 4px; } .side:not(.short) .row-numbers b { font-size: 17px; } .row-numbers span { line-height: 1.2; } }
 
 /* ---------- collection ---------- */
-.col-list, .col-item { padding: 0 24px 40px; }
-.col-dial { position: relative; width: min(100%, 420px, 50vh); margin: 8px auto 16px; }
+.col-list { padding: 0 24px 40px; }
+.col-dial { width: min(100%, 300px, 38vh); margin: 8px auto 16px; text-align: center; }
+.col-face { position: relative; }
 .small-dial { display: block; width: 100%; aspect-ratio: 1; }
-.col-dial p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.col-dial b { font-size: 72px; line-height: 1; letter-spacing: -.04em; }
-.col-dial span { color: var(--mid); }
+.col-face p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.col-face b { font-size: 72px; line-height: 1; letter-spacing: -.04em; }
+.col-face span { color: var(--mid); }
+.col-dial .text-btn { margin-top: 8px; font-size: 15px; }
 .col-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.col-tools input { flex: 1 1 160px; min-width: 0; min-height: 44px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-size: 17px; }
+.col-tools input { flex: 1 1 160px; min-width: 0; min-height: 44px; border: 0; border-radius: 0; background: linear-gradient(var(--ink) 0 0) 0 calc(100% - 8px) / 100% 2px no-repeat; font-size: 17px; }
 .col-tools input::placeholder { color: var(--mid); opacity: 1; }
-.col-list .hint { position: static; margin-top: 16px; text-align: left; }
+#collection .hint { position: static; width: auto; margin-top: 16px; text-align: left; font-size: 20px; }
 .won-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 16px; margin-top: 24px; }
 .card-open { display: block; width: 100%; }
 .card-open:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }
-.col-list h2 { margin-top: 40px; font-size: 20px; }
-.missing { margin-top: 8px; color: var(--mid); line-height: 1.6; }
+.card-open:focus-visible { outline-offset: -3px; }
+.col-list h2, .watch-text h3 { margin-top: 40px; font-size: 20px; }
+/* The names run on like a text, a line for each letter of the dial. Each is as high as a thumb. */
+.names { display: flex; flex-wrap: wrap; margin: 0 -8px; }
+.names b { color: var(--mid); font-size: 14px; }
+.letter { position: relative; padding-left: 24px; }
+.letter b { position: absolute; left: 8px; line-height: 44px; }
+.word b { width: 100%; margin: 16px 8px 0; }
+.name-btn { min-width: 44px; min-height: 44px; padding: 0 8px; text-align: left; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.name-btn small { color: var(--mid); font-size: 15px; font-weight: 400; }
+.name-btn:hover { text-decoration: underline 1.5px; text-underline-offset: 4px; }
+.names-end { display: block; min-height: 1px; }
+.set-count { font-size: 15px; font-variant-numeric: tabular-nums; }
+.sets { margin-top: 16px; }
+.sets .row { grid-template-columns: minmax(0, 1fr) auto; min-height: 72px; }
+.sets .hits { grid-column: 1 / -1; padding: 8px 0; }
+.sets b { font-size: 20px; }
+.sets .complete .set-count { font-weight: 600; }
+.sets .complete .hits i { height: 24px; }
+
+.col-item { padding: 0 24px 40px; }
+.col-item .watch-text { width: auto; padding: 16px 0 0; }
+.up .col-show .picture { height: max(200px, min(125vw, var(--h) - 172px)); } /* the name and how many are won are in sight under it */
+#colBack:focus-visible { outline-offset: -3px; }
+#colSet { width: min(200px, 38vh); }
+#colSet b { font-size: 56px; }
+.col-item .rows { margin-top: 24px; }
+.col-item .rows li:last-child { border-bottom: 1px solid var(--rule); }
+.col-item .row { grid-template-columns: 96px minmax(0, 1fr); min-height: 72px; }
+.col-item .row img { object-fit: cover; background: #000; }
+.col-item .playing { position: relative; }
+.col-item .playing .row { box-shadow: none; }
+.col-item .playing .row::before { content: ""; position: absolute; inset: 0 auto 0 -16px; width: 4px; background: var(--accent); }
+.up .col-show > :not(#colSet, .photo) { margin: 0 -24px; width: auto; }
+.up .col-show .photo { width: min(100%, var(--h) - 198px); } /* a square: a lower box would cut the face at the mouth */
+.col-item .picture figcaption { padding-top: 8px; }
+
 .side .col-list { display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr); column-gap: 64px; max-width: 1400px; padding: 0 64px 40px var(--x); }
-.side .col-dial { grid-column: 1; grid-row: 1 / 20; position: sticky; top: 8px; margin: 8px 0; align-self: start; }
+.side .col-dial { width: min(100%, 420px, 50vh); grid-column: 1; grid-row: 1 / 20; position: sticky; top: 8px; margin: 8px 0; align-self: start; }
 .side .col-list > :not(.col-dial) { grid-column: 2; }
 .side .won-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
-.side .col-item { display: block; max-width: 900px; padding-left: 0; }
-.short .col-dial b { font-size: 40px; }
-.up .col-item { padding: 0; }
-.up .col-item > :is(.text-btn, .rows) { margin: 0 24px; }
-.mode .col-item > .text-btn { margin-block: 8px; }
+.side .sets .row { grid-template-columns: minmax(0, 1fr) 72px 88px; }
+.side .sets .hits { grid-column: auto; padding: 0; }
+.side .col-item { display: grid; grid-template-columns: minmax(356px, 44%) minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 0 0 40px var(--x); }
+.side .of-set { max-width: 1400px; padding-right: 64px; }
+.side #colBack { grid-column: 1 / -1; justify-self: start; }
+.side .col-show { position: sticky; top: 0; }
+.side .col-show .picture { width: min(100%, (var(--h) - 72px) * .8); aspect-ratio: 4 / 5; }
+.side .col-item .watch-text { padding: 0; }
+.side #colSet { width: min(100%, 420px, var(--h) - 64px); }
+.side #colSet b { font-size: 72px; }
+.short .col-face b { font-size: 40px; }
+.short .col-list { column-gap: 40px; padding-right: 24px; }
+.short .col-item { column-gap: 24px; }
+
+/* Nothing is won yet: the large dial is there, so the small one is not. */
+.empty .col-list { display: block; padding: 0 24px 40px; }
+.side .empty .col-list { padding: 0 24px 40px var(--x); }
+.empty .col-dial { width: auto; margin: 8px 0 16px; text-align: left; }
+.empty .small-dial { display: none; }
+.empty .col-face p { position: static; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; font-size: 20px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .watch, .picture { animation: come .22s ease-out; }
+  .watch, .picture, .col-item { animation: come .22s ease-out; }
   @keyframes come { from { opacity: 0; } }
 }

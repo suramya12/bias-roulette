@@ -283,9 +283,9 @@ export class Dial {
 export function drawWhole(ctx, { x: cx, y: cy, R, colors, count, won }) {
   ctx.fillStyle = colors.face; ctx.globalAlpha = 1;
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-  const width = clamp(TAU * R / count * 0.34, R * 0.006, R * 0.014);
+  const width = clamp(TAU * R / count * 0.34, R * 0.002, R * 0.014); // more than a thousand ticks: a fine ring
   for (const mine of [false, true]) {
-    ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? width * 1.7 : width;
+    ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? Math.max(width * 1.7, R * 0.01) : width;
     ctx.beginPath();
     for (let i = 0; i < count; i++) {
       if (!!won(i) !== mine) continue;
