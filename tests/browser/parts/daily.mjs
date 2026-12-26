@@ -101,6 +101,8 @@ export default [{
     assert.notEqual((await evaluate(cupsIn(sideOf(next))))[0].cup, seen[0][0]);
     await play(page, sideOf(next));
     assert.equal(await evaluate('document.querySelector(".cup-over").textContent'), 'Today’s champion. 2 days in a row');
+    await evaluate('window.__shift += 864e5; document.dispatchEvent(new Event("visibilitychange"))');
+    assert.equal(await evaluate(line), 'Champion of 11 March', 'the days in a row are for the champion of today');
     const champion = await evaluate('document.querySelector(".cup-large").textContent');
     await go(page, '', home);
     assert.deepEqual(await evaluate('[...document.querySelector("#today").children].map((node) => node.textContent)'), [`Today’s cup: ${champion}`, '2 days in a row']);

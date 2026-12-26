@@ -33,8 +33,12 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     node.replaceChildren();
   }
 
-  /** The line over the champion. A cup of yesterday is still there today, and then it is not today's champion any more. */
-  const lineOver = (peek, today) => (peek ? 'Your friend’s champion' : today ? [today.now ? 'Today’s champion' : `Champion of ${today.day}`, today.row].filter(Boolean).join('. ') : `Your ${config.label} champion`);
+  /** The line over the champion. A cup of yesterday is still there today: then it says of which day, and leaves the days in a row to today's. */
+  function lineOver(peek, today) {
+    if (peek) return 'Your friend’s champion';
+    if (!today) return `Your ${config.label} champion`;
+    return today.now ? ['Today’s champion', today.row].filter(Boolean).join('. ') : `Champion of ${today.day}`;
+  }
 
   /** today: { day, now, row } when this is the cup of a day (today.js). */
   function render({ kind, cup, by, friend, entrants, peek, waiting, today }) {
