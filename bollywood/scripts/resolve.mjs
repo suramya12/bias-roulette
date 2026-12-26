@@ -6,7 +6,7 @@ import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
 await mkdir(cache, { recursive: true });
 const parseCSV = text => {
@@ -22,7 +22,9 @@ const parseCSV = text => {
   const keys = rows.shift(); return rows.map(r => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ''])));
 };
 const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8'));
-const fold = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Videos somebody checked by hand or by script: they win over a search. See readPicks.
+const picks = readPicks(await readFile(join(root, 'data/picks.csv'), 'utf8').then(parseCSV, (e) => { if (e.code === 'ENOENT') return []; throw e; }));
+const fold = foldText;
 const phonetic = s => fold(s).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ei/g, 'e').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').split(' ').map(w => w.length > 3 ? w.replace(/n$/, '') : w).join(' ');
 const contains = (hay, needle) => !!needle && (` ${phonetic(hay)} `).includes(` ${phonetic(needle)} `);
 const names = rows.filter(r => r.deck === 'STARS').map(r => r.name).filter((v, i, a) => a.indexOf(v) === i);
@@ -83,6 +85,18 @@ function gate(v, seed, search = false) {
   if (titleSingers.length && !seed.singers.split(',').some(n => contains(v.title, n.trim()))) return false;
   return ((search && !v.seconds) || (v.seconds >= 90 && v.seconds <= 600)) && (contains(v.title, seed.film) || seed.picturised_on.split(',').some(s => contains(v.title, s.trim())) || /\b(?:full video|video song)\b/i.test(v.title));
 }
+/** Rows of data/picks.csv by song and film. A row counts when it names a video, its channel, its title and the day it was checked. */
+function readPicks(list) {
+  const map = new Map();
+  for (const p of list) {
+    if (!/^[\w-]{11}$/.test(p.video) || !p.channel || !p.title || !/^\d{4}-\d{2}-\d{2}$/.test(p.checked)) throw new Error(`picks.csv: incomplete row for ${p.song} | ${p.film}`);
+    const key = `${foldText(p.song)}|${foldText(p.film)}`;
+    if (map.has(key)) throw new Error(`picks.csv: ${p.song} | ${p.film} twice`);
+    map.set(key, { id: p.video, channel: p.channel, title: p.title, views: Number(p.views) || 0, backups: p.backups ? p.backups.split(' ') : [] });
+  }
+  return map;
+}
+function foldText(s) { return s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 const unknown = new Map(), output = [], dropped = [], flagged = [], used = new Set();
 // Incremental by default: songs already in data/data.json keep their video, and songs the last run
 // dropped stay dropped, so only new seed rows are searched. --refresh searches everything again;
@@ -95,6 +109,11 @@ const keptSongs = new Map((previous?.songs ?? []).map(song => [`${fold(song.t)}|
 const keptLines = new Map(section('Resolved').map(l => [(l.match(/: ([\w\\-]{11,}) \| /)?.[1] ?? '').replaceAll('\\', ''), l]));
 const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), oldResolved = section('Resolved');
 const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
+const starsOf = group => [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
+function entry(key, group, video) {
+  const seed = group[0];
+  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), singers: seed.singers.split(',').map(s => s.trim()).filter(Boolean), composer: seed.composer, stars: starsOf(group), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
+}
 // Two passes: everything kept or still dropped is settled first, so a run that stops early never writes a short data.json.
 const todo = [];
 for (const [key, group] of groups) {
@@ -102,10 +121,15 @@ for (const [key, group] of groups) {
   const kept = keptSongs.get(key), prior = oldDropped.find(l => l.startsWith(prefix(seed)));
   // --retry-dropped never brings back a song that was taken out by hand.
   const wasDropped = prior && (!RETRY || /Removed by hand after review\.$/.test(prior)) ? prior : null;
+  // A checked video goes before what is there, so that a correction in the two lists reaches the data.
+  const pick = picks.get(key);
+  if (pick) {
+    if (used.has(pick.id)) throw new Error(`picks.csv: ${seed.song} | ${seed.film} uses ${pick.id}, which another song has`);
+    used.add(pick.id); output.push(entry(key, group, pick)); continue;
+  }
   if (kept) {
     used.add(kept.id);
-    const stars = [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
-    output.push({ key, group, song: { ...kept, stars }, line: keptLines.get(kept.id) });
+    output.push({ key, group, song: { ...kept, stars: starsOf(group) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
   }
@@ -117,7 +141,7 @@ for (const [key, group] of groups) {
 console.log(`${output.length} kept, ${dropped.length} still dropped, ${todo.length} to search`);
 for (const [index, [key, group]] of todo.entries()) {
   const seed = group[0];
-  const picks = [], checkedIds = new Set();
+  const found = [], checkedIds = new Set();
   for (const query of [`${seed.song} ${seed.film} official video song`, `${seed.song} ${seed.film}`]) {
     const candidates = searchVideos(extractInitialData(await page(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`)));
     if (!candidates.length) { console.warn(`No videos parsed for ${query}`); continue; }
@@ -128,20 +152,20 @@ for (const [index, [key, group]] of todo.entries()) {
       if (/[ऀ-ॿ]/.test(extractPlayerResponse(html).videoDetails?.title ?? '')) html = await page(`https://www.youtube.com/watch?v=${candidate.id}&hl=en&gl=US`);
       const check = playability(html), details = extractPlayerResponse(html).videoDetails ?? {};
       const actual = { ...candidate, title: details.title ?? '', channel: details.author ?? '', seconds: Number(details.lengthSeconds), views: Number(details.viewCount) || 0 };
-      if (check.status === 'OK' && check.embed === true && gate(actual, seed)) picks.push(actual);
-      if (picks.length === 3) break;
+      if (check.status === 'OK' && check.embed === true && gate(actual, seed)) found.push(actual);
+      if (found.length === 3) break;
     }
-    if (picks.length) break;
+    if (found.length) break;
   }
-  if (!picks.length) dropped.push({ seed, reason: 'No candidate passed channel, identity, duration and embed checks.' });
+  if (!found.length) dropped.push({ seed, reason: 'No candidate passed channel, identity, duration and embed checks.' });
   else {
-    picks.sort((a, b) => b.views - a.views); const best = picks[0]; used.add(best.id);
-    const stars = [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
+    found.sort((a, b) => b.views - a.views); const best = found[0]; used.add(best.id);
+    const stars = starsOf(group);
     const titleStars = names.filter(n => contains(best.title, n));
     if (titleStars.length && !stars.some(n => contains(best.title, n))) flagged.push({ seed, reason: `Title names ${titleStars.join(', ')} but no listed star: ${best.title}` });
-    output.push({ key, group, song: { id: best.id, t: seed.song, film: seed.film, year: Number(seed.year), singers: seed.singers.split(',').map(s => s.trim()).filter(Boolean), composer: seed.composer, stars, v: best.views, backups: picks.slice(1).map(p => p.id) }, channel: best.channel, title: best.title });
+    output.push(entry(key, group, { ...best, backups: found.slice(1).map(p => p.id) }));
   }
-  console.log(`${index + 1}/${todo.length}: ${seed.song} | ${seed.film}: ${picks.length ? picks[0].id : 'dropped'}`);
+  console.log(`${index + 1}/${todo.length}: ${seed.song} | ${seed.film}: ${found.length ? found[0].id : 'dropped'}`);
   await emit();
 }
 await emit();

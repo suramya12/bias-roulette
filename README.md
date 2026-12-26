@@ -98,7 +98,7 @@ Before the first video of a visit the public site shows a photo in a size of at 
 
 - **Pop & Latin**: see [`pop/README.md`](pop/README.md). `node scripts/chart.mjs --fresh` inside `pop/` rebuilds everything from kworb.net.
 - **Anime**: append lines to `anime/data/seeds/*.txt`, then `npm run anime:resolve`. On a fresh clone add `-- --trust-catalog` so only the new lines are searched. Then `npm run data:anime-engine`.
-- **Bollywood**: append rows to `bollywood/data/seeds.csv`, then `npm run bollywood:resolve`. Only new rows are searched; `-- --retry-dropped` searches the dropped songs again and `-- --refresh` searches everything.
+- **Bollywood**: append rows to `bollywood/data/seeds.csv`, then `npm run bollywood:resolve`. Only new rows are searched; `-- --retry-dropped` searches the dropped songs again and `-- --refresh` searches everything. A song with a row in `bollywood/data/picks.csv` (video id, channel, title, day of the check) takes that video without a search. `node bollywood/scripts/portraits.mjs` renews the photos and drops the ones that no longer answer.
 - After any of these, `npm run landing` refreshes the counts on the home page.
 
 ## Deploy
