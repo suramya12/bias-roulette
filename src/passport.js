@@ -316,8 +316,7 @@ export function setProgress(sets) {
 
   return sets.map((set, index) => {
     const items = (set.items || []).map((item) => ({
-      side: item.side,
-      id: item.id,
+      ...item,
       owned: isSide(item.side) && ownedBySide[item.side].has(item.id),
     }));
     const ownedCount = items.filter((item) => item.owned).length;

@@ -4,7 +4,7 @@
       "id": "kpop-2nd-gen-royalty",
       "side": "kpop",
       "name": "2nd Gen Royalty",
-      "blurb": "The 2007-2012 viral hooks that built modern K-pop.",
+      "blurb": "Groups that debuted between 2005 and 2009",
       "items": [
         {
           "side": "kpop",
@@ -36,7 +36,7 @@
       "id": "kpop-3rd-gen-queens",
       "side": "kpop",
       "name": "3rd Gen Queens",
-      "blurb": "Iconic girl group anthems from K-pop's 2016-2019 peak.",
+      "blurb": "Girl groups that debuted between 2014 and 2016",
       "items": [
         {
           "side": "kpop",
@@ -68,7 +68,7 @@
       "id": "kpop-3rd-gen-titans",
       "side": "kpop",
       "name": "3rd Gen Titans",
-      "blurb": "Stadium-filling boy group classics of the 2010s.",
+      "blurb": "Boy groups that debuted between 2012 and 2015",
       "items": [
         {
           "side": "kpop",
@@ -100,7 +100,7 @@
       "id": "kpop-solo-sovereigns",
       "side": "kpop",
       "name": "Solo Sovereigns",
-      "blurb": "Unstoppable soloists commanding the stage alone.",
+      "blurb": "Six solo singers",
       "items": [
         {
           "side": "kpop",
@@ -132,7 +132,7 @@
       "id": "kpop-seoul-after-dark",
       "side": "kpop",
       "name": "Seoul After Dark",
-      "blurb": "Late-night K-R&B and hip-hop essentials.",
+      "blurb": "Korean R&B and hip-hop",
       "items": [
         {
           "side": "kpop",
@@ -164,7 +164,7 @@
       "id": "kpop-idol-band-room",
       "side": "kpop",
       "name": "Idol Band Room",
-      "blurb": "Live guitars, soaring choruses, and festival anthems.",
+      "blurb": "Bands that play their own instruments",
       "items": [
         {
           "side": "kpop",
@@ -196,7 +196,7 @@
       "id": "kpop-dark-theatrical",
       "side": "kpop",
       "name": "Dark & Theatrical",
-      "blurb": "Rock riffs, gothic drama, and sinister concepts.",
+      "blurb": "Songs with a dark concept",
       "items": [
         {
           "side": "kpop",
@@ -224,7 +224,7 @@
       "id": "kpop-viral-resurrection",
       "side": "kpop",
       "name": "Viral Resurrection",
-      "blurb": "Sleeper hits and cult hooks that broke the internet.",
+      "blurb": "Songs that spread through a dance or video",
       "items": [
         {
           "side": "kpop",
@@ -256,7 +256,7 @@
       "id": "kpop-sm-sound-lab",
       "side": "kpop",
       "name": "SM Sound Lab",
-      "blurb": "Bold genre-bending production and vocal flexes.",
+      "blurb": "Songs by SM Entertainment artists",
       "items": [
         {
           "side": "kpop",
@@ -288,7 +288,7 @@
       "id": "kpop-2024-2025-wave",
       "side": "kpop",
       "name": "2024-2025 K-Wave",
-      "blurb": "The freshest hooks dominating charts right now.",
+      "blurb": "Songs released in 2024 and 2025",
       "items": [
         {
           "side": "kpop",
@@ -320,7 +320,7 @@
       "id": "pop-urbano-reggaeton",
       "side": "pop",
       "name": "Urbano & Reggaeton",
-      "blurb": "Global Spanish-language club juggernauts.",
+      "blurb": "Reggaeton and Latin pop in Spanish",
       "items": [
         {
           "side": "pop",
@@ -352,7 +352,7 @@
       "id": "pop-rock-alt-latino",
       "side": "pop",
       "name": "Rock & Alt Latino",
-      "blurb": "Guitars, poetry, and avant-garde Latin anthems.",
+      "blurb": "Rock and alternative songs in Spanish",
       "items": [
         {
           "side": "pop",
@@ -384,7 +384,7 @@
       "id": "pop-2000s-club-royalty",
       "side": "pop",
       "name": "2000s Club Royalty",
-      "blurb": "Club beats, Y2K gloss, and R&B-pop peaks.",
+      "blurb": "Pop and R&B hits from 2003 to 2007",
       "items": [
         {
           "side": "pop",
@@ -416,7 +416,7 @@
       "id": "pop-2010s-electropop",
       "side": "pop",
       "name": "2010s Electropop",
-      "blurb": "Neon synth-pop and maximalist dancefloor bangers.",
+      "blurb": "Electropop from 2009 to 2017",
       "items": [
         {
           "side": "pop",
@@ -448,7 +448,7 @@
       "id": "pop-spanglish-brazil",
       "side": "pop",
       "name": "Spanglish & Brazil",
-      "blurb": "Borderless hits blending English, Spanish, and funk.",
+      "blurb": "Pop with Latin singers and rhythms",
       "items": [
         {
           "side": "pop",
@@ -480,7 +480,7 @@
       "id": "pop-modern-rnb-groove",
       "side": "pop",
       "name": "Modern R&B Groove",
-      "blurb": "Silky vocals, retro funk, and crisp choreography.",
+      "blurb": "R&B and soul from 2019 to 2024",
       "items": [
         {
           "side": "pop",
@@ -508,7 +508,7 @@
       "id": "pop-euro-global-pop",
       "side": "pop",
       "name": "Euro & Global Pop",
-      "blurb": "High-gloss European dance hooks that went worldwide.",
+      "blurb": "Pop from Belgium, Sweden and Britain",
       "items": [
         {
           "side": "pop",
@@ -536,7 +536,7 @@
       "id": "anime-2000s-shonen",
       "side": "anime",
       "name": "2000s Shonen Peak",
-      "blurb": "The Big Three and golden-era battle openings.",
+      "blurb": "Openings of action series from 1999 to 2009",
       "items": [
         {
           "side": "anime",
@@ -564,7 +564,7 @@
       "id": "anime-god-tier-eds",
       "side": "anime",
       "name": "God-Tier Endings",
-      "blurb": "Never-skip ending themes that hit harder than the OP.",
+      "blurb": "Songs from the end credits",
       "items": [
         {
           "side": "anime",
@@ -592,7 +592,7 @@
       "id": "anime-dark-shonen",
       "side": "anime",
       "name": "Modern Dark Shonen",
-      "blurb": "Curses, devils, titans, and explosive rock hooks.",
+      "blurb": "Openings of dark action series since 2013",
       "items": [
         {
           "side": "anime",
@@ -624,7 +624,7 @@
       "id": "anime-sports-hype",
       "side": "anime",
       "name": "Sports & Adrenaline",
-      "blurb": "Match-point rallies, drift racing, and pure hype.",
+      "blurb": "Songs from sports and racing series",
       "items": [
         {
           "side": "anime",
@@ -652,7 +652,7 @@
       "id": "anime-romance-sol",
       "side": "anime",
       "name": "Heart & Slice of Life",
-      "blurb": "School-band jams, confessions, and cozy nostalgia.",
+      "blurb": "Songs from school and romance series",
       "items": [
         {
           "side": "anime",
@@ -680,7 +680,7 @@
       "id": "anime-isekai-scifi",
       "side": "anime",
       "name": "Isekai & Sci-Fi",
-      "blurb": "Another-world portals, time loops, and synth drops.",
+      "blurb": "Songs from fantasy and science fiction series",
       "items": [
         {
           "side": "anime",
@@ -708,7 +708,7 @@
       "id": "bolly-king-khan",
       "side": "bollywood",
       "name": "King Khan Classics",
-      "blurb": "Open arms, chiffon sarees, and peak SRK romance.",
+      "blurb": "Songs from Shah Rukh Khan films",
       "items": [
         {
           "side": "bollywood",
@@ -736,7 +736,7 @@
       "id": "bolly-pritam-party-pain",
       "side": "bollywood",
       "name": "Pritam Party & Pain",
-      "blurb": "The 2007-2022 Pritam soundtrack to every road trip.",
+      "blurb": "Film songs composed by Pritam",
       "items": [
         {
           "side": "bollywood",
@@ -768,7 +768,7 @@
       "id": "bolly-big-fat-sangeet",
       "side": "bollywood",
       "name": "Big Fat Sangeet",
-      "blurb": "Guaranteed wedding-floor bangers across generations.",
+      "blurb": "Dance songs played at weddings",
       "items": [
         {
           "side": "bollywood",
@@ -800,35 +800,49 @@
       "id": "bridge-billion-view-club",
       "side": "bridge",
       "name": "Billion-View Club",
-      "blurb": "Planetary juggernauts past one billion YouTube views.",
+      "blurb": "Videos with more than a billion views",
       "items": [
         {
           "side": "kpop",
-          "id": "ekr2nIex040"
+          "id": "ekr2nIex040",
+          "t": "APT.",
+          "by": "ROSÉ"
         },
         {
           "side": "kpop",
-          "id": "gdZLi9oWNZg"
+          "id": "gdZLi9oWNZg",
+          "t": "Dynamite",
+          "by": "BTS"
         },
         {
           "side": "kpop",
-          "id": "IHNzOHi8sJs"
+          "id": "IHNzOHi8sJs",
+          "t": "DDU-DU DDU-DU",
+          "by": "BLACKPINK"
         },
         {
           "side": "pop",
-          "id": "kJQP7kiw5Fk"
+          "id": "kJQP7kiw5Fk",
+          "t": "Despacito",
+          "by": "Luis Fonsi"
         },
         {
           "side": "pop",
-          "id": "pRpeEdMmmQ0"
+          "id": "pRpeEdMmmQ0",
+          "t": "Waka Waka (This Time for Africa)",
+          "by": "Shakira"
         },
         {
           "side": "bollywood",
-          "id": "k4yXQkG2s1E"
+          "id": "k4yXQkG2s1E",
+          "t": "Kala Chashma",
+          "by": "Baar Baar Dekho"
         },
         {
           "side": "bollywood",
-          "id": "_KhQT-LGb-4"
+          "id": "_KhQT-LGb-4",
+          "t": "Aankh Marey",
+          "by": "Simmba"
         }
       ]
     },
@@ -836,35 +850,49 @@
       "id": "bridge-endless-summer",
       "side": "bridge",
       "name": "Endless Summer",
-      "blurb": "Windows down, sun up, pure warm-weather dopamine.",
+      "blurb": "Songs for warm weather",
       "items": [
         {
           "side": "kpop",
-          "id": "WyiIGEHQP8o"
+          "id": "WyiIGEHQP8o",
+          "t": "Red Flavor",
+          "by": "Red Velvet"
         },
         {
           "side": "kpop",
-          "id": "9txzvu6eQuw"
+          "id": "9txzvu6eQuw",
+          "t": "Touch My Body",
+          "by": "SISTAR"
         },
         {
           "side": "kpop",
-          "id": "IajeQM00yfE"
+          "id": "IajeQM00yfE",
+          "t": "Sticky",
+          "by": "KISS OF LIFE"
         },
         {
           "side": "pop",
-          "id": "eVli-tstM5E"
+          "id": "eVli-tstM5E",
+          "t": "Espresso",
+          "by": "Sabrina Carpenter"
         },
         {
           "side": "pop",
-          "id": "CFPLIaMpGrY"
+          "id": "CFPLIaMpGrY",
+          "t": "Todo De Ti",
+          "by": "Rauw Alejandro"
         },
         {
           "side": "pop",
-          "id": "TUVcZfQe-Kw"
+          "id": "TUVcZfQe-Kw",
+          "t": "Levitating",
+          "by": "Dua Lipa"
         },
         {
           "side": "bollywood",
-          "id": "0WtRNGubWGA"
+          "id": "0WtRNGubWGA",
+          "t": "Balam Pichkari",
+          "by": "Yeh Jawaani Hai Deewani"
         }
       ]
     },
@@ -872,31 +900,43 @@
       "id": "bridge-dark-concepts",
       "side": "bridge",
       "name": "Dark Concepts",
-      "blurb": "Anti-heroes, curses, and razor-sharp dark anthems.",
+      "blurb": "Dark songs from pop, K-pop and anime",
       "items": [
         {
           "side": "kpop",
-          "id": "KSH-FVVtTf0"
+          "id": "KSH-FVVtTf0",
+          "t": "Monster",
+          "by": "EXO"
         },
         {
           "side": "kpop",
-          "id": "FKlGHHhTOsQ"
+          "id": "FKlGHHhTOsQ",
+          "t": "Scream",
+          "by": "Dreamcatcher"
         },
         {
           "side": "pop",
-          "id": "DyDfgMOUjCI"
+          "id": "DyDfgMOUjCI",
+          "t": "bad guy",
+          "by": "Billie Eilish"
         },
         {
           "side": "pop",
-          "id": "Rht7rBHuXW8"
+          "id": "Rht7rBHuXW8",
+          "t": "MALAMENTE",
+          "by": "ROSALÍA"
         },
         {
           "side": "anime",
-          "id": "lnVDIA0QIvY"
+          "id": "lnVDIA0QIvY",
+          "t": "the WORLD",
+          "by": "Nightmare"
         },
         {
           "side": "anime",
-          "id": "5yb2N3pnztU"
+          "id": "5yb2N3pnztU",
+          "t": "SPECIALZ",
+          "by": "King Gnu"
         }
       ]
     },
@@ -904,31 +944,43 @@
       "id": "bridge-2016-capsule",
       "side": "bridge",
       "name": "2016 Time Capsule",
-      "blurb": "What the whole world was replaying back in 2016.",
+      "blurb": "Songs released in 2016",
       "items": [
         {
           "side": "kpop",
-          "id": "hmE9f-TEutc"
+          "id": "hmE9f-TEutc",
+          "t": "Blood Sweat & Tears",
+          "by": "BTS"
         },
         {
           "side": "kpop",
-          "id": "J-wFp43XOrA"
+          "id": "J-wFp43XOrA",
+          "t": "Very NICE",
+          "by": "SEVENTEEN"
         },
         {
           "side": "kpop",
-          "id": "c7rCyll5AeY"
+          "id": "c7rCyll5AeY",
+          "t": "CHEER UP",
+          "by": "TWICE"
         },
         {
           "side": "bollywood",
-          "id": "k4yXQkG2s1E"
+          "id": "k4yXQkG2s1E",
+          "t": "Kala Chashma",
+          "by": "Baar Baar Dekho"
         },
         {
           "side": "bollywood",
-          "id": "284Ov7ysmfA"
+          "id": "284Ov7ysmfA",
+          "t": "Channa Mereya",
+          "by": "Ae Dil Hai Mushkil"
         },
         {
           "side": "pop",
-          "id": "34Na4j8AVgA"
+          "id": "34Na4j8AVgA",
+          "t": "Starboy",
+          "by": "The Weeknd"
         }
       ]
     },
@@ -936,35 +988,49 @@
       "id": "bridge-iconic-debuts",
       "side": "bridge",
       "name": "Iconic Debuts",
-      "blurb": "First impressions that immediately changed the game.",
+      "blurb": "Debut songs, and one from a debut film",
       "items": [
         {
           "side": "kpop",
-          "id": "0k2Zzkw_-0I"
+          "id": "0k2Zzkw_-0I",
+          "t": "Into the New World",
+          "by": "Girls' Generation"
         },
         {
           "side": "kpop",
-          "id": "VTASffPQGhY"
+          "id": "VTASffPQGhY",
+          "t": "Replay",
+          "by": "SHINee"
         },
         {
           "side": "kpop",
-          "id": "dISNgvVpWlo"
+          "id": "dISNgvVpWlo",
+          "t": "WHISTLE",
+          "by": "BLACKPINK"
         },
         {
           "side": "pop",
-          "id": "nlcIKh6sBtc"
+          "id": "nlcIKh6sBtc",
+          "t": "Royals",
+          "by": "Lorde"
         },
         {
           "side": "pop",
-          "id": "ZmDBbnmKpqQ"
+          "id": "ZmDBbnmKpqQ",
+          "t": "drivers license",
+          "by": "Olivia Rodrigo"
         },
         {
           "side": "pop",
-          "id": "C-u5WLJ9Yk4"
+          "id": "C-u5WLJ9Yk4",
+          "t": "...Baby One More Time",
+          "by": "Britney Spears"
         },
         {
           "side": "bollywood",
-          "id": "-LESbtPT8uw"
+          "id": "-LESbtPT8uw",
+          "t": "Kaho Naa Pyaar Hai",
+          "by": "Kaho Naa... Pyaar Hai"
         }
       ]
     }
