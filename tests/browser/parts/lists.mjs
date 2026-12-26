@@ -71,6 +71,25 @@ export default [...SIZES.map((at) => ({
     assert.equal((await evaluate(byPointer)).last, 10);
   },
 })), {
+  name: 'lists: a scroll before all rows of the Top 100 are drawn', seconds: 3,
+  async run(page) {
+    const { evaluate, size } = page;
+    await size([390, 844]);
+    await open(page, kpop, '#roulette');
+    // Whichever moment the visitor scrolls: the rows keep their places, and the dial stands on one that is in sight.
+    const drawn = await evaluate(`(async () => {
+      const box = document.querySelector('#top100'), frame = () => new Promise(requestAnimationFrame), drawn = [];
+      document.querySelector('#tab-top100').click();
+      for (let i = 0; i < 4; i++) { await frame(); drawn.push([document.querySelectorAll('#chart .row').length, Math.round(box.scrollHeight / 100)]); box.scrollTop = 2400 + i * 9; }
+      await new Promise((done) => setTimeout(done, 700));
+      return [...drawn, [document.querySelectorAll('#chart .row').length, Math.round(box.scrollHeight / 100)]];
+    })()`);
+    assert.ok(drawn[0][0] < 100, 'the first rows come first');
+    for (const [, height] of drawn) assert.ok(Math.abs(height - drawn.at(-1)[1]) <= 6, `rows drawn, height of the list in hundreds of pixels: ${JSON.stringify(drawn)}`);
+    const seen = await evaluate(byPointer);
+    assert.ok(seen.rows.some((rank) => Math.abs(rank - 1 - seen.now) <= 1), JSON.stringify(seen));
+  },
+}, {
   name: 'lists: Back returns to the same place of the Collection', seconds: 12,
   async run(page) {
     const { evaluate, until, click, key, size } = page;

@@ -123,8 +123,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
 .watch-text .tick { margin-top: 8px; }
 .tick input { width: 18px; height: 18px; accent-color: var(--ink); }
-/* A hundred rows: those out of sight cost the first layout nothing. Their height is known, so nothing moves when they come. */
-.chart li { content-visibility: auto; contain-intrinsic-height: 89px; }
+/* A hundred rows: those out of sight cost the first layout nothing. Their height is known, also before they are filled, so nothing moves when they come. */
+.chart li { content-visibility: auto; contain-intrinsic-height: var(--row); --row: 89px; }
+.chart li:empty { height: var(--row); }
 /* Two lines for the title and two for who it is by; the few that need more make the row higher. */
 .chart .row { grid-template-columns: 52px 96px minmax(0, 1fr); min-height: 88px; padding: 4px 24px; }
 .chart .row-rank { color: var(--ink); font-size: 40px; font-weight: 600; font-stretch: 75%; line-height: 1; }
@@ -145,7 +146,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* The line begins where the text does, the mark of the row stands before it. */
 .side .chart li { border-image: linear-gradient(90deg, transparent 24px, var(--rule) 24px) 1; }
 .side .chart .row { padding-right: 0; }
-.side:not(.short) .chart li { contain-intrinsic-height: 105px; }
+.side:not(.short) .chart li { --row: 105px; }
 .side:not(.short) .chart .row { grid-template-columns: 96px 144px minmax(0, 1fr) auto; column-gap: 24px; min-height: 104px; }
 .side:not(.short) .chart .row-rank { font-size: 72px; letter-spacing: -.05em; }
 .side:not(.short) .chart img { width: 144px; height: 81px; }
