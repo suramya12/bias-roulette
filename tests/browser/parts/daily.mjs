@@ -76,6 +76,21 @@ export default [{
     await delay(200);
     const shared = await evaluate('window.__shared ?? null');
     if (shared) assert.equal(shared.text, words);
+    // The picture on a device with a share sheet: what is written beside it names no song either.
+    await evaluate(`{ const media = window.matchMedia; window.matchMedia = (query) => (query === '(pointer: coarse)' ? { matches: true } : media.call(window, query)); window.__shared = null; Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true }); document.querySelector('.cup-save').click(); }`);
+    await until('window.__shared');
+    const { title, count } = await evaluate('({ title: window.__shared.title, count: window.__shared.files.length })');
+    assert.equal(count, 1);
+    assert.ok(title.includes(labelOf[side]) && title.includes('10 March'), title);
+    for (const { t } of eight) assert.ok(!title.includes(t), `"${t}" is in: ${title}`);
+
+    // The day after, yesterday's cup is still there and says whose champion that is: on a page that stayed open, and on a new one.
+    const line = 'document.querySelector(".cup-over").textContent';
+    await evaluate('window.__shift += 864e5; document.dispatchEvent(new Event("visibilitychange"))');
+    assert.equal(await evaluate(line), 'Champion of 10 March');
+    await clock(page, `${next}T00:05:00`);
+    await go(page, `${side}/#cup`, over);
+    assert.equal(await evaluate(line), 'Champion of 10 March');
 
     // The page of the side comes from the past day: the link of the home page leads to the new cup, on another side.
     await clock(page, `${next}T00:10:00`);

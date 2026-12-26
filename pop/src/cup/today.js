@@ -25,10 +25,10 @@ export function createToday({ side, top }) {
       const day = game.kind === 'song' && game.cup.picks.length ? dayOfGame(game) : null;
       if (day) note(day, { side, cup: keyOf(game), done: isDone(game.cup), champion: isDone(game.cup) ? title(game.cup.entrants[result(game.cup).champion]) : null });
     },
-    /** What the result says of the day. -> { day: '26 December', row: '3 days in a row' or '' }, or null for any other cup */
+    /** What the result says of the day. -> { day: '26 December', now: is it today, row: '3 days in a row' or '' }, or null for any other cup */
     about(game) {
       const day = game.kind === 'song' ? dayOfGame(game) : null;
-      return day && { day: nameOf(day), row: rowText(today().row) };
+      return day && { day: nameOf(day), now: day === dayOf(), row: rowText(today().row) };
     },
   };
 }

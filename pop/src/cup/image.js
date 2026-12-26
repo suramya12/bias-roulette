@@ -64,12 +64,15 @@ export async function drawPicture({ champion, beaten, rim, label, word, side, ad
   return toPng(ctx);
 }
 
-/** Draw it and hand it over. today: this is the cup of a day (today.js). -> what to tell the visitor */
+/**
+ * Draw it and hand it over. today: this is the cup of a day (today.js). -> what to tell the visitor
+ * A share sheet writes the title beside the picture. The friend is still to play today's cup, so there it names no song.
+ */
 export async function savePicture({ champion, end, entrants, cup, config, things, today }) {
   const blob = await drawPicture({
     champion, beaten: end.path.map(({ beat }) => entrants[beat].name).reverse(),
     rim: [end.champion, end.runnerUp, ...end.semis].map((slot) => entrants[slot].name),
     label: config.label, word: today ? `Cup of ${today.day}` : `Cup of ${cup.entrants.length} ${things}`, side: config.side,
   });
-  return hand(blob, `bias-cup-${config.side}.png`, `My ${config.label} champion: ${spoken(champion)}`);
+  return hand(blob, `bias-cup-${config.side}.png`, today ? `Bias Roulette, ${config.label} cup of ${today.day}` : `My ${config.label} champion: ${spoken(champion)}`);
 }

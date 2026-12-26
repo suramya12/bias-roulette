@@ -143,12 +143,13 @@ test('begun before midnight and finished after it: it counts for the day it was 
   const pop = createToday({ side: 'pop', top: top.pop }), game = gameOf(pop.open().cup);
   game.cup = choose(game.cup, 0);
   pop.follow(game, nameIn('pop'));
+  assert.deepEqual([pop.about(game).day, pop.about(game).now], ['26 December', true]);
   t.mock.timers.setTime(at('2026-12-27T00:03:00').getTime());
   game.cup = playOut(game.cup);
   pop.follow(game, nameIn('pop'));
   assert.deepEqual(readDaily(saved.get(STORE)).done, ['2026-12-25', '2026-12-26']);
   assert.deepEqual([today().done, today().row, today().side], [false, 2, 'anime'], 'and the cup of the new day waits');
-  assert.equal(pop.about(game).day, '26 December');
+  assert.deepEqual([pop.about(game).day, pop.about(game).now], ['26 December', false], 'still the cup of its day, which is not today');
 });
 
 test('only that cup counts: not one of artists, nor another draw, nor one of the day before that was never begun', (t) => {

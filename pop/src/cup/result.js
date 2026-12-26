@@ -33,16 +33,19 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     node.replaceChildren();
   }
 
-  /** today: { day, row } when this is the cup of the day (today.js). */
+  /** The line over the champion. A cup of yesterday is still there today, and then it is not today's champion any more. */
+  const lineOver = (peek, today) => (peek ? 'Your friend’s champion' : today ? [today.now ? 'Today’s champion' : `Champion of ${today.day}`, today.row].filter(Boolean).join('. ') : `Your ${config.label} champion`);
+
+  /** today: { day, now, row } when this is the cup of a day (today.js). */
   function render({ kind, cup, by, friend, entrants, peek, waiting, today }) {
     clear();
     const end = resultOf(cup), champion = entrants[end.champion], people = deck.people(kind) && !champion.gone;
-    const name = el('span', 'cup-large'), title = el('h2', '', el('small', 'cup-over', peek ? 'Your friend’s champion' : today ? ['Today’s champion', today.row].filter(Boolean).join('. ') : `Your ${config.label} champion`), ' ', name);
+    const name = el('span', 'cup-large'), over = el('small', 'cup-over', lineOver(peek, today)), title = el('h2', '', over, ' ', name);
     title.tabIndex = -1;
     const said = el('p', 'cup-said');
     said.setAttribute('role', 'status');
     const box = el('div', 'cup-pic'), screen = el('div', 'cup-screen', box), actions = el('div', 'pairs cup-actions');
-    shown = { title, name, said, screen, box, peek, kind, cup, by, entrants, champion, end, people, today, compared: !!friend };
+    shown = { over, title, name, said, screen, box, peek, kind, cup, by, entrants, champion, end, people, today, compared: !!friend };
 
     const play = champion.video ? button('text-btn cup-play', '', () => watch(champion)) : null;
     if (play) setPlay(play, false, champion);
@@ -148,6 +151,8 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   return {
     node, clear, render, lay, four,
+    /** The page stayed open, and the day may be another one by now. */
+    renew(today) { if (shown) shown.over.textContent = lineOver(shown.peek, today); },
     note: tell,
     focus() { shown?.title.focus({ preventScroll: true }); section.scrollTop = 0; },
     /** Right after the last choice, not when an old result is opened again: the picture grows from where it stood in the final. */

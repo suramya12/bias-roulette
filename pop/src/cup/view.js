@@ -364,6 +364,10 @@ export function createView(section, context) {
     if (store.refresh()) catchUp();
   });
 
+  /** A result that stayed open, or that the visitor comes back to, knows the new day. */
+  const renew = () => { if (screen === 'over' && game()) result.renew(today.about(game())); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(); });
+
   /** Artist photos load after the game. A cup that is faster than they are gets them when they are there. */
   let photoTimer = null;
   function whenPhotos(tries = 20) {
@@ -469,7 +473,7 @@ export function createView(section, context) {
           render({ enter: !isDone(cup) });
           announce();
         }
-      }
+      } else renew();
       if (link.note) result.note(link.note);
       if (!link.broken && (!payload || isDone(cup))) share();
       whenPhotos();
