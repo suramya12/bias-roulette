@@ -374,7 +374,7 @@ try {
     },
 
     async 'one player for a match, large enough and in view, gone after the match'() {
-      for (const [w, h] of [[390, 844], [844, 390], [1440, 900], [320, 640], [768, 1024]]) {
+      for (const [w, h] of [[390, 844], [844, 390], [1440, 900], [320, 640], [768, 1024], [360, 640], [375, 667], [390, 664], [667, 375], [568, 320]]) {
         const page = await cupOn('anime', { width: w, height: h });
         await page.shot(`match-${w}`);
         assert.equal(await page.ev(`window.__players?.length??0`), 0, 'no player before a tap');
@@ -384,6 +384,8 @@ try {
           const points=[.1,.3,.5,.7,.9].flatMap(x=>[.1,.3,.5,.7,.9].map(y=>[r.left+r.width*x,r.top+r.height*y])).filter(([x,y])=>y>top&&y<innerHeight&&x>0&&x<innerWidth);
           return {w:r.width,h:r.height,free:points.filter(([x,y])=>document.elementFromPoint(x,y)?.closest('.player')).length/25}})()`);
         assert.ok(seen.w >= 200 && seen.h >= 200 && seen.free === 1, `${w}x${h}: ${JSON.stringify(seen)}`);
+        assert.deepEqual(await page.ev(`(()=>{const p=$('.cup .player').getBoundingClientRect();return $$('.cup-pair :is(.cup-sleeve,.cup-play)').filter(n=>{const r=n.getBoundingClientRect();return r.left<p.right-1&&r.right>p.left+1&&r.top<p.bottom-1&&r.bottom>p.top+1}).map(n=>n.textContent)})()`), [], `${w}x${h}: no words on the video`);
+        await noOverflow(page, `${w}x${h} video`); await noCutText(page, `${w}x${h} video`);
         await page.shot(`playing-${w}`);
         await page.tap('.cup-play', 1);
         await page.until(`__players.length===1||__players.filter(p=>!p.destroyed).length===1`);

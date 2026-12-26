@@ -104,7 +104,7 @@ export function createView(section, context) {
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
-    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, narrow: area.w < 350, slim: area.w < 300 })) stage.classList.toggle(name, on);
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, narrow: area.w < 350, under: !!film.under })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);

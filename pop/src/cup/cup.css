@@ -21,7 +21,7 @@
 .cup-corner { margin: 0 16px 0 auto; padding-left: 8px; color: var(--mid); font-size: 15px; white-space: nowrap; }
 .cup-head .text-btn { justify-content: flex-end; color: var(--ink); font-size: 15px; }
 .narrow .cup-ask { display: none; }
-.slim .cup-head { font-stretch: 75%; }
+.narrow .cup-head { font-stretch: 75%; }
 .cup-rail { display: flex; gap: 8px; }
 .cup-rail span { display: flex; flex: 1 1 0; gap: 2px; min-width: 0; }
 .cup-rail i { flex: 1 1 0; height: 4px; background: var(--rule); }
@@ -110,6 +110,7 @@
 .side:not(.short) .has-video .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: var(--vw); margin-top: 16px; }
 .side:not(.short) .has-video .cup-side + .cup-side { border-top: 0; }
 .short .has-video { display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); column-gap: 16px; align-content: start; }
+.short .has-video.under { display: block; }
 .short .has-video :is(.cup-head, .cup-rail) { grid-column: 1 / -1; }
 .short .has-video .cup-foot { grid-template-columns: minmax(0, 1fr); padding: 0; }
 .short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
@@ -140,13 +141,14 @@
 .cup-actions { margin-top: 8px; }
 :is(.tight, .short) .cup-actions { gap: 0 12px; }
 :is(.tight, .short) .cup-actions .text-btn { font-size: 15px; }
-.cup-said { min-height: 20px; font-size: 15px; line-height: 20px; }
+.cup-said { min-height: 20px; margin-top: 4px; font-size: 15px; line-height: 20px; }
 .cup-said.new { padding-left: 8px; border-left: 4px solid var(--accent); font-weight: 600; }
 .cup-link { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mid); font-size: 17px; text-overflow: ellipsis; }
 .cup-words .credit { margin-top: 8px; }
 .beside .cup-hero { display: grid; grid-template-columns: var(--hw) minmax(0, 1fr); column-gap: 40px; align-items: center; }
 .beside .cup-words { margin-top: 0; }
 .short .beside .cup-hero { column-gap: 24px; }
+.short .has-video .cup-hero { align-items: start; }
 :is(.tight, .short) .cup-words { margin-top: 8px; }
 :is(.tight, .short) .cup-words :is(.cup-over, .cup-by) { font-size: 15px; }
 :is(.tight, .short) .cup-by { margin-top: 0; }

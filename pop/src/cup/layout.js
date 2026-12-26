@@ -48,7 +48,11 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
 /** The player, with the two choices under it, or beside it on a phone on its side. -> { w, h, lead: as in matchLayout() } */
 export function videoLayout(area) {
   const { side, short, tight, x, head: headerH, line } = area, { head } = headOf(area, false);
-  if (short) { const w = clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, area.w - x - 16 - 150)); return { w, h: Math.max(200, w * 9 / 16), lead: 0 }; }
+  if (short) {
+    // The smallest phones have no room for words beside a video: there they stand under it, and the page scrolls.
+    const inner = area.w - x, under = inner - 200 < 130, w = under ? inner : clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, inner - 16 - 150)); 
+    return { w, h: Math.max(200, w * 9 / 16), lead: 0, under };
+  }
   const full = side ? area.w - x : area.w, h = Math.max(200, Math.min(full * 9 / 16, area.h - head - (side ? 112 : tight ? 104 : 136)));
   return { w: Math.min(full, h * 16 / 9), h, lead: side ? clamp(line - headerH - h / 2 - head, 0, Math.max(0, area.h - head - h - 112)) : 0 };
 }
