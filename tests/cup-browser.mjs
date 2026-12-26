@@ -115,6 +115,17 @@ try {
         await until(`(()=>{const c=()=>JSON.parse(localStorage.getItem('${page.store}.cup')).cups[0].picks.length;if(c()===${n})$$('.cup-pair .cup-sleeve')[${side}].click();return c()===${n + 1}})()`, `choice ${n + 1} counts`);
         await until(`!$('.won')||__shown($('.cup-result'))`, 'the next match');
       },
+      /**
+       * The answer of the dial, read in the page at the moment it is there: it stands for a second, and on a busy computer
+       * a question from here can take longer than that. -> { side, said, at: what the pointer is on, picks }
+       */
+      async answer(what) {
+        const read = await ev(`new Promise((done)=>{const from=Date.now(),look=()=>{const side=$$('.cup-side').findIndex(n=>n.classList.contains('won'));
+          if(side>=0)done({side,said:$('.cup [role=status]').textContent,at:$('#tuner').getAttribute('aria-valuetext'),picks:JSON.parse(localStorage.getItem('${page.store}.cup')).cups[0].picks});
+          else if(Date.now()-from>25000)done(null);else requestAnimationFrame(look)};look()})`);
+        assert.ok(read, `Did not happen: ${what}`);
+        return read;
+      },
       /** Behind "Cups": another cup, of songs (0) or of artists (1). */
       async draw(size, kind = 0) {
         await page.tap('.cup-more');
@@ -295,16 +306,16 @@ try {
       await page.tap('#hub');
       await page.until(`__rolling()&&$('.lit')`);
       await page.shot('wheel-1440');
-      await page.until(`$('.won')`, 'the wheel lands');
-      assert.match(await page.ev(`$('.cup [role=status]').textContent`), /^The dial says /);
-      const side = Number((await picks())[0]);
-      assert.ok(await page.ev(`$$('.cup-side')[${side}].classList.contains('won')`));
+      const landed = await page.answer('the wheel lands');
+      assert.match(landed.said, /^The dial says /);
+      const side = Number(landed.picks[0]);
+      assert.equal(landed.side, side, 'the one that is marked is the one that is saved');
       // The name at the pointer is the one that was chosen, on the dial and in the match.
-      assert.equal(await value(), names[side]);
+      assert.equal(landed.at, names[side]);
       await page.until(`!$('.won')&&!$('.lit')`); await sleep(400);
       const before = Date.now();
       await page.tap('#hub'); await page.until(`__rolling()`); await sleep(500); await page.tap('#hub'); // sooner it is the second half of a double click
-      await page.until(`$('.won')`); assert.ok(Date.now() - before < 2600, 'a second press stops it early');
+      await page.answer('it stops'); assert.ok(Date.now() - before < 2600, 'a second press stops it early');
       await page.until(`!$('.won')`); await sleep(400);
       await page.tap('#hub'); await page.until(`__rolling()`);
       await page.tap('.cup-pair .cup-sleeve', 1);
@@ -325,9 +336,8 @@ try {
       await hand('mousePressed', 0, { clickCount: 1 });
       for (let i = 1; i <= 6; i++) await hand('mouseMoved', i, { buttons: 1 });
       await hand('mouseReleased', 6, { clickCount: 1 });
-      await page.until(`$('.won')`, 'a throw is an answer');
-      const thrown = Number((await picks())[3]);
-      assert.equal(await value(), two[thrown]);
+      const thrown = await page.answer('a throw is an answer');
+      assert.deepEqual([thrown.at, thrown.side], [two[thrown.picks[3]], Number(thrown.picks[3])]);
       clean(page, 'wheel');
     },
 
@@ -825,11 +835,12 @@ try {
       }
       // A tap on a choice during the spin: the other one is not marked beside it.
       await page.tap('#hub'); await page.until(`__rolling()`);
-      await page.tap('.cup-pair .cup-sleeve', 0);
-      assert.deepEqual(await page.ev(rest), atRest);
-      assert.match(await page.ev(`$('.cup [role=status]').textContent`), / stays$/);
+      // In one go: the next match is there after 150 ms, and says something else.
+      const [now, said] = await page.ev(`($('.cup-pair .cup-sleeve').click(),[${rest},$('.cup [role=status]').textContent])`);
+      assert.deepEqual(now, atRest);
+      assert.match(said, / stays$/);
       await page.until(`!$('.won')`); await sleep(400);
-      await page.tap('#hub'); await page.until(`$('.won')`, 'the wheel still works');
+      await page.tap('#hub'); assert.equal((await page.answer('the wheel still works')).picks.length, 2);
       clean(page, 'play during the wheel');
     },
 

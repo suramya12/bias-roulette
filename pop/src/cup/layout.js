@@ -50,7 +50,7 @@ export function videoLayout(area) {
   const { side, short, tight, x, head: headerH, line } = area, { head } = headOf(area, false);
   if (short) {
     // The smallest phones have no room for words beside a video: there they stand under it, and the page scrolls.
-    const inner = area.w - x, under = inner - 200 < 130, w = under ? inner : clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, inner - 16 - 150)); 
+    const inner = area.w - x, under = inner - 200 < 130, w = under ? inner : clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, inner - 16 - 150));
     return { w, h: Math.max(200, w * 9 / 16), lead: 0, under };
   }
   const full = side ? area.w - x : area.w, h = Math.max(200, Math.min(full * 9 / 16, area.h - head - (side ? 112 : tight ? 104 : 136)));
