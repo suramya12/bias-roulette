@@ -164,6 +164,22 @@ test('only that cup counts: not one of artists, nor another draw, nor one of the
   assert.equal(saved.has(STORE), false);
 });
 
+test('weeks later it still is the cup of its day, and what is chosen in it then counts for no day', (t) => {
+  clock(t, '2026-12-26T09:00:00');
+  const pop = createToday({ side: 'pop', top: top.pop }), game = gameOf(pop.open().cup), begun = { ...game, cup: choose(game.cup, 0) };
+  pop.follow(begun, nameIn('pop'));
+  for (let i = 1; i <= 40; i++) { const day = dayAfter('2026-12-26', i); note(day, { side: sideOf(day), cup: encodeCup('song', createCup(draw(day, ids(sideOf(day))).map(codeOf))), done: false }); }
+  for (const later of ['2026-12-28', '2026-12-30', '2027-02-04']) {
+    t.mock.timers.setTime(at(`${later}T09:00:00`).getTime());
+    assert.deepEqual([pop.about(begun).day, pop.about(begun).now], ['26 December', false], later);
+    pop.follow({ ...begun, cup: playOut(begun.cup) }, nameIn('pop'));
+    assert.deepEqual([readDaily(saved.get(STORE)).done, cupOf('2026-12-26').champion], [[], null], `${later}: it was not finished on its day`);
+  }
+  const days = Object.keys(readDaily(saved.get(STORE)).cups);
+  assert.equal(days.length, 41);
+  assert.equal(pop.about({ kind: 'artist', cup: begun.cup }), null);
+});
+
 // ---------- kept, damaged, restored ----------
 test('a second browser: the days are joined, the row grows and never shrinks, twice is the same as once', (t) => {
   clock(t, '2026-12-26T09:00:00');

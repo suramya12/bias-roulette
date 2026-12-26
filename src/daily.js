@@ -9,14 +9,15 @@
 //   { v: 1, done: ['2026-12-26', ...], cups: { '2026-12-26': { side, cup, champion } } }
 //   done      The days whose cup was finished. The days in a row are counted from it and are never stored: so two
 //             browsers can be joined, and a clock that was wrong for a while spoils nothing.
-//   cups      The last few days: the cup as it was begun (as in a link, link.js), so that a data update in the
-//             middle of the day does not exchange it, and the name of the champion for the home page.
+//   cups      The cup of each day as it was begun (as in a link, link.js), so that a data update in the middle of the day
+//             does not exchange it and an older one is still known as the cup of its day, and the name of the champion
+//             for the home page. As many days as the lists of cups of the four sides can hold (cup/store.js).
 import { hash } from '../pop/src/game.js';
 
 export const STORE = 'bias-roulette.daily.v1';
 const SIDES = Object.freeze(['kpop', 'pop', 'anime', 'bollywood']);
 export const SIZE = 8;
-const KEEP_CUPS = 8, KEEP_DAYS = 4000;
+const KEEP_CUPS = 160, KEEP_DAYS = 4000;
 
 const two = (n) => String(n).padStart(2, '0');
 /** The day it is here: '2026-12-26'. */
@@ -99,6 +100,9 @@ function load() {
 
 /** The cup that was begun on this day, or null. -> { side, cup, champion } */
 export const cupOf = (day) => load().cups[day] ?? null;
+
+/** The day that this cup was the cup of, as far as this browser remembers, or null. */
+export const dayWith = (cup) => Object.entries(load().cups).findLast(([, one]) => one.cup === cup)?.[0] ?? null;
 
 /** The cup of this day was begun, or finished: then with the name of its champion (which may be null). */
 export function note(day, { side, cup, done, champion = null }) {

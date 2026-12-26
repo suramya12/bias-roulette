@@ -91,6 +91,13 @@ export default [{
     await clock(page, `${next}T00:05:00`);
     await go(page, `${side}/#cup`, over);
     assert.equal(await evaluate(line), 'Champion of 10 March');
+    // Three days later the text to send still names none.
+    await clock(page, '2027-03-13T12:00:00');
+    await go(page, `${side}/#cup`, over);
+    assert.equal(await evaluate(line), 'Champion of 10 March');
+    await evaluate(`Object.defineProperty(navigator, 'share', { configurable: true, value: async (what) => { window.__shared = what; } }); document.querySelector('.cup-actions .pull').click()`);
+    await until('window.__shared');
+    assert.equal(await evaluate('window.__shared.text'), words);
 
     // The page of the side comes from the past day: the link of the home page leads to the new cup, on another side.
     await clock(page, `${next}T00:10:00`);
