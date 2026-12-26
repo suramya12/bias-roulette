@@ -78,7 +78,8 @@ export default [...under, {
     const { evaluate, until, size, click } = page;
     for (const at of [[320, 640], [390, 844], [667, 375], [844, 390], [1024, 768]]) {
       await size(at);
-      for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Taylor Swift'], ['bollywood', 'Malaika Arora']]) {
+      // Whose photo it is does not matter, every credit is tried under it. But it has to come before the first video: a light one (data/photo-weights.json).
+      for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Adele'], ['bollywood', 'Malaika Arora']]) {
         await open(page, `${side}/?credits=${at[0]}#roulette`);
         await evaluate(`(() => { const tuner = document.querySelector('#tuner'); for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && ${pointer} !== ${JSON.stringify(artist)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
         // The photo stands there for a second. The page has the credits ready before that, and looks in that second.
