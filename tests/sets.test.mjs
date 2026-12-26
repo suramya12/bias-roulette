@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { DECKS, collectible, ownerOf } from '../pop/src/deck.js';
 import { buildSets, loadCatalogs, matchSong } from '../scripts/sets.mjs';
 
 const read = async (path) => JSON.parse(await readFile(new URL(`../data/${path}`, import.meta.url), 'utf8'));
@@ -12,6 +13,19 @@ test('every song of every published set can be won on its side', async () => {
   const impossible = sets.flatMap((set) => set.items.filter((item) => !winnable[item.side]?.has(item.id)).map((item) => `${set.id} ${item.side}:${item.id}`));
   assert.deepEqual(impossible, []);
   assert.ok(sets.length >= 31, 'no set was lost');
+});
+
+test('every song of a set has a name to show and a way to go for it', async () => {
+  const { sets } = await read('sets.json'), sides = {};
+  for (const side of Object.keys(DECKS)) sides[side] = collectible(await read(`../${side}/data/data.json`), DECKS[side].pool);
+  const lost = [];
+  for (const set of sets) for (const { side, id } of set.items) {
+    const song = sides[side].songs.find((one) => one.id === id), owner = song && ownerOf(song, sides[side].artists);
+    if (!song?.t || !song.by && !song.film && !song.show) lost.push(`${set.id}: ${side} ${id} has no name`);
+    // pop/src/collection.js: to the dial with its artist, or to the Top 100 of this side. A link to another side knows only the dial.
+    else if (!owner && !(song.o <= 100 && set.side === side)) lost.push(`${set.id}: nothing leads to ${song.t}`);
+  }
+  assert.deepEqual(lost, []);
 });
 
 test('data/sets.json is what the generator makes from the source', async () => {
