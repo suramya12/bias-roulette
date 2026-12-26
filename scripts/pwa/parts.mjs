@@ -1,10 +1,7 @@
 // Cuts the data of a side into the parts that a page of the public site loads one after the other. pop/src/load.js puts
 // them together again, and says there what each of them is for.
 import { shelve, shelves } from '../../pop/src/deck.js';
-import { songOnPage, without } from './slim.mjs';
-
-/** Only collectible() reads these, to find out who is on the dial. In the parts everybody is. */
-const CHOSEN = ['main', 'deck'];
+import { songOnPage } from './slim.mjs';
 
 /**
  * data: a side's data.json as the build publishes it (slimData). It is used up.
@@ -15,7 +12,7 @@ export function cutDeck(data, pool, portraits) {
   const top = new Set(songs.filter((s) => s.o <= 100));
   const write = (s) => ({ ...songOnPage(s, top.has(s)), of: s.of.map((a) => at.get(a)) });
   return {
-    start: { updated: data.updated, count: songs.length, artists: artists.map((a) => without(a, CHOSEN)), top: [...top].map(write) },
+    start: { updated: data.updated, count: songs.length, artists, top: [...top].map(write) },
     artists: artists.map((a) => ({ songs: lists.get(a).map((s) => (top.has(s) ? s.id : write(s))), ...(portraits[a.name] ? { photo: portraits[a.name] } : {}) })),
     songs: songs.filter((s) => !top.has(s)).map(write),
     photos: portraits,

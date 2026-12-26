@@ -5,8 +5,10 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { launch, wait } from './chrome.mjs';
 import { copySource, root, temporary } from './copy-source.mjs';
+import { LARGE, grown } from './large.mjs';
 import { servePages } from './preview.mjs';
 import { buildSite } from './site.mjs';
+import { LIMIT } from './weigh.mjs';
 
 const temp = await temporary();
 const build = async (name, changes, options = {}) => {
@@ -20,8 +22,8 @@ const release = (version) => ({
   'pop/data/data.json': (text) => text.replace(/"updated":"[^"]*"/, `"updated":"for ${version}"`),
   'pop/styles.css': (text) => `${text}\n:root { --release: "${version}"; }\n`,
 });
-const [one, two, three, without] = await Promise.all([
-  build('one', release('8.0.1')), build('two', release('8.0.2')), build('three', release('8.0.3')), build('without', null, { worker: false }),
+const [one, two, three, without, large] = await Promise.all([
+  build('one', release('8.0.1')), build('two', release('8.0.2')), build('three', release('8.0.3')), build('without', null, { worker: false }), build('large', grown(LARGE)),
 ]);
 const chrome = await launch();
 
@@ -35,6 +37,13 @@ const READY = `document.querySelector("#chart li") && ${STARTED}`;
 const HUB = 'document.querySelector("#hub")', LABEL = 'document.querySelector("#hubLabel").textContent';
 /** The page this tab is on is in the copy. */
 const COPIED = `(async () => !!navigator.serviceWorker.controller && !!await caches.match(location.origin + location.pathname))()`;
+/** Every song of the side this tab is on is in the copy too. That begins after the first video. */
+const WHOLE = `(async () => !!await caches.match(location.origin + location.pathname + 'rest'))()`;
+/** One press, until the player says that there is no video: YouTube is out of reach here. */
+async function spin(page) {
+  await page.eval(`${HUB}.click()`);
+  await page.until(`/^This video can't play here/.test(${PLAYER})`, 40_000);
+}
 const SIDES = ['kpop', 'pop', 'anime', 'bollywood'];
 /** No other site, YouTube included. This one is on http. */
 const alone = (page) => page.cdp('Network.setBlockedURLs', { urls: ['https://*'] });
@@ -87,17 +96,21 @@ const checks = {
 
   async 'a first visit moves what the page needs, copy included, and the other sides say how to get them'({ site, visitor, stop, start }) {
     // Every page for a visitor of its own, on a phone. The limits are those of the plan for a cold load.
-    for (const [at, limit] of [['', 420], ...SIDES.map((side) => [`${side}/`, 260])]) {
-      const single = await chrome.visitor(), own = await servePages({ root: one });
+    // That is up to and with the first video, and also with the largest catalogue the site is made for.
+    for (const [at, limit, folder] of [['', 420, one], ...[one, large].flatMap((folder) => SIDES.map((side) => [`${side}/`, LIMIT, folder]))]) {
+      const single = await chrome.visitor(), own = await servePages({ root: folder });
       try {
         const page = await single.tab();
         await alone(page);
         await page.go(own.url + at);
         await page.until(COPIED, 20_000);
         await wait(500);
-        const size = own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024;
-        assert.ok(size > 50 && size <= limit, `${at || 'home'}: ${size.toFixed(0)} KB, limit ${limit}`);
-        console.log(`     ${at || 'home'}: ${size.toFixed(0)} KB on a first visit`);
+        if (at) await spin(page);
+        const sum = () => own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024, size = sum(), name = `${at || 'home'}${folder === large ? ' with 10,000 songs' : ''}`;
+        assert.ok(size > 50 && size <= limit, `${name}: ${size.toFixed(0)} KB, limit ${limit}`);
+        assert.ok(!own.log.some(([file]) => /data\/(?:songs|photos|data|portraits)\b/.test(file)), `${name}: every song and every photo wait until a video was there`);
+        if (at) await page.until(WHOLE);
+        console.log(`     ${name}: ${size.toFixed(0)} KB on a first visit${at ? ` with a video, ${(sum() - size).toFixed(0)} KB after it` : ''}`);
         const named = own.log.filter(([, status]) => status === 200).map(([name]) => name);
         assert.equal(new Set(named).size, named.length, `${at || 'home'}: nothing is loaded twice`);
       } finally { await single.close(); await own.close(); }
@@ -260,6 +273,11 @@ const checks = {
     for (const at of ['', ...SIDES.map((side) => `${side}/`)]) {
       await page.go(site.url + at);
       await page.until(COPIED);
+      if (!at) continue;
+      await page.until(STARTED);
+      await spin(page);
+      await page.until(WHOLE);
+      await page.eval('localStorage.clear()'); // the Collection below begins empty
     }
     await stop();
     await page.offline(true);
@@ -322,6 +340,34 @@ const checks = {
     await page.until(`/^This video can't play here\\..*Watch on YouTube$/.test(${PLAYER})`);
   },
 
+  async 'a side that was opened but not played opens without a connection, and says what is missing'({ site, visitor, stop, start }) {
+    const page = await visitor.tab(), text = (what) => page.eval(`document.querySelector('${what}').textContent`);
+    await alone(page);
+    await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await page.go(`${site.url}pop/#roulette`);
+    await page.until(COPIED);
+    await stop();
+    await page.offline(true);
+    await page.go(`${site.url}pop/#roulette`);
+    await page.until(STARTED);
+    await page.eval(`${HUB}.click()`);
+    await page.until(`${LABEL} === 'Try again'`, 40_000);
+    assert.match(await page.eval('document.querySelector("#roulette").innerText'), /The songs did not load\. Check the connection\./);
+    await page.eval('document.querySelector("#tab-top100").click()');
+    await page.until('document.querySelectorAll("#chart li").length >= 90');
+    await page.eval('document.querySelector("#tab-collection").click()');
+    await page.eval('document.querySelector("#collection .col-list input[type=search]").value = "love"; document.querySelector("#collection .col-list input[type=search]").dispatchEvent(new Event("input", { bubbles: true }))');
+    await page.until('/The songs did not load\\. Check the connection, then try again/.test(document.querySelector("#collection").innerText)');
+    await start();
+    await page.offline(false);
+    await page.eval(`[...document.querySelectorAll('#collection button')].find((button) => button.textContent === 'try again').click()`);
+    await page.until('!/did not load|Getting the songs/.test(document.querySelector("#collection").innerText)');
+    await page.eval('document.querySelector("#tab-roulette").click()');
+    await page.until(`${LABEL} === 'Try again'`);
+    await spin(page);
+    assert.equal(await text('#hubLabel'), 'Spin again');
+  },
+
   async 'a slow answer does not keep the visitor waiting, and page and data stay of one build'({ site, visitor }) {
     const page = await visitor.tab();
     await shown(page, site.url + TOP);
@@ -344,7 +390,7 @@ const checks = {
     await page.until(COPIED);
     site.root = two;
     site.reply = (rel, response) => {
-      if (rel !== 'pop/data/data.json') return false;
+      if (!/^pop\/data\/start\./.test(rel ?? '')) return false;
       response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Sign in to the network</title>');
       return true;
     };

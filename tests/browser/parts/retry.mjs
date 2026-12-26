@@ -34,11 +34,11 @@ export default [{
     assert.equal(await evaluate('document.activeElement.id'), 'tab-collection');
     await press('#tab-collection', 'ArrowLeft');
     assert.equal(await evaluate('document.activeElement.id'), 'tab-top100');
-    // The credits, for photos that came late.
-    await evaluate('__releasePortraits()');
-    await until('performance.getEntriesByType("resource").some((x) => x.name.endsWith("portraits.json") && x.responseEnd)');
+    // The credits, for photos that come late: until then it says so.
     await click('#settingsOpen');
     await click('#credits summary');
+    await until('/^Loading/.test(document.querySelector("#creditList").textContent) && !!window.__releasePortraits');
+    await evaluate('__releasePortraits()');
     await until('document.querySelector("#creditList").children.length > 100');
   },
 }];

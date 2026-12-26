@@ -60,6 +60,7 @@ export default SIDES.map((side) => ({
     assert.ok(await count('#colWon > li') > 0, `${side.id}: what was won is there`);
     assert.ok((await text('#colMissing')).length > 200, `${side.id}: and the names still missing`);
     await click('[data-show="s"]');
+    await until('document.querySelector("#colWon .card-open")?.dataset.open.length === 11 && document.querySelectorAll("#colWon > li").length > 24'); // the songs came, and the rest of the first page
     assert.equal(await count('#colWon > li'), 60);
     await click('#colMore');
     assert.equal(await count('#colWon > li'), 120);

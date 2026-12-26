@@ -96,11 +96,13 @@
   }
   if (scenario === 'data-retry') {
     const realFetch = window.fetch.bind(window);
-    const failOnce = new Set(['/pop/data/data.json', '/kpop/data/data.json', '/anime/data/data.json', '/bollywood/data/data.json']);
+    const failed = new Set(); // the first request for the catalogue of a side: its plain file, or the first part of the built site
     window.fetch = (url, options) => {
       const path = new URL(url, location.href).pathname;
-      if (failOnce.delete(path)) return Promise.resolve(new Response('{}', { status: 503 }));
-      if (path === '/pop/data/portraits.json') return new Promise((resolve) => {
+      const first = /\/data\/(?:data|start\.\w+)\.json$/.test(path) && !failed.has(path);
+      if (first) failed.add(path);
+      if (first) return Promise.resolve(new Response('{}', { status: 503 }));
+      if (/^\/pop\/data\/(?:portraits|photos\.\w+)\.json$/.test(path)) return new Promise((resolve) => {
         window.__releasePortraits = () => resolve(realFetch(url, options));
       });
       return realFetch(url, options);

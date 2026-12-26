@@ -94,13 +94,16 @@ function createCollection(section, { side, config, deck, counts, songsOf, allSon
   passport.loadSets().then((all) => { sets = all.filter((set) => set.side === side || set.side === 'bridge'); if (show === 't') { drawn = null; refresh(); } });
 
   // ---------- what is not here yet ----------
-  // Every song, best-known first, once a list or a search has asked for them. asking: they are on their way. failed: they did not come.
-  let songs = null, asking = false, failed = false;
+  // Every song, best-known first, once a list or a search has asked for them. asking: they are on their way, late: for longer than
+  // SLOW. failed: they did not come.
+  let songs = null, asking = false, late = false, failed = false;
   async function getSongs() {
     asking = true;
     failed = false;
+    const slow = setTimeout(() => { late = true; drawn = null; if (opened === null) render(); }, SLOW);
     try { songs = await allSongs(); } catch { failed = true; }
-    asking = false;
+    clearTimeout(slow);
+    asking = late = false;
     drawn = null;
     if (opened === null) render();
   }
@@ -158,7 +161,8 @@ function createCollection(section, { side, config, deck, counts, songsOf, allSon
     note.hidden = true;
     const say = (text) => { note.hidden = false; note.textContent = text; };
     if (!songs && (show === 's' || query)) {
-      say(failed ? 'The songs did not load. Check the connection, then ' : 'Getting the songs');
+      if (late) say('Getting the songs');
+      if (failed) say('The songs did not load. Check the connection, then ');
       if (failed) note.append(button('text-btn', 'try again', () => { search.focus({ preventScroll: true }); drawn = null; failed = false; render(); }));
     } else if (query && !cardsOf.length && !names.length) say(`Nothing here is called “${search.value.trim()}”.`);
     else if (!query && none) say(show === 't' ? 'Win every song of a set to finish it.' : `Each ${noun} and song that Spin lands on is kept here.`);

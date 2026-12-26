@@ -47,6 +47,8 @@ export function shelve(data, pool) {
     for (const s of mine) s.of.push(a);
     a.n = mine.length;
     delete a.songs;
+    delete a.main; // these two say who is on the dial: everybody here
+    delete a.deck;
   }
   return { artists, songs };
 }

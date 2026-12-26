@@ -17,9 +17,10 @@ const WATCH = `(() => {
   };
   Response.prototype.json = async function () {
     const data = await json.call(this);
-    if (/\\/data\\/data\\.json$/.test(new URL(this.url).pathname)) {
-      for (const artist of data.artists) watch('artist', artist, unread.artists);
-      for (const song of data.songs) watch('song', song, song.o > 100 ? [...unread.songs, ...unread.songsOutsideTop100] : unread.songs);
+    // The plain file, or the parts of the built site: there the fields are missing, and a page that asks for one is found out too.
+    if (/\\/data\\/(?:data|start\\.\\w+|songs\\.\\w+|artists\\/\\d+\\.\\w+)\\.json$/.test(new URL(this.url).pathname)) {
+      for (const artist of data.artists ?? []) watch('artist', artist, unread.artists);
+      for (const song of [...data.top ?? [], ...(data.songs ?? data)].filter((x) => typeof x === 'object')) watch('song', song, song.o > 100 ? [...unread.songs, ...unread.songsOutsideTop100] : unread.songs);
     }
     return data;
   };
@@ -36,7 +37,7 @@ export default SIDES.map((side) => ({
     // Spin: one press for a video, then a whole showdown.
     await navigate(`${side.id}/#roulette`);
     await until(`${ready} && document.querySelector('.hint')?.textContent`);
-    assert.ok(await evaluate('__watched') > 300, 'the data of the side is watched');
+    assert.ok(await evaluate('__watched') >= 200, 'the data of the side is watched');
     await click('#hub');
     await play(1);
     await none('one spin');
