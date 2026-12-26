@@ -6,7 +6,7 @@
 //   #collection=a.IU              an artist: their picture, their songs
 //   #collection=s.<song id>       a song: the same page, with the video in the place of the picture
 //   #collection=t.<set id>        a set: its songs, whichever side they are from
-import { button, byline, el, songModel } from './cards.js';
+import { button, byline, el, inSight, songModel } from './cards.js';
 import { videoThumbnail } from '../../src/validation.js';
 import { createSmallDial } from './dial.js';
 import { decoded, ownerOf } from './deck.js';
@@ -72,10 +72,12 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   $('[data-show=a]').textContent = plural;
   /** To Spin, with the dial on this name. In the address, so that Back comes here again. */
   const toSpin = (what) => { location.hash = `roulette=${encodeURIComponent(what)}`; };
+  /** To the Top 100, with the dial and the list on this song. */
+  const toChart = (song) => { location.hash = `top100=${encodeURIComponent(`s.${song.id}`)}`; };
   /** A name that is not won yet. away: a song of another side is won there. A song of nobody on the dial comes from the Top 100. */
   const spinFor = ({ artist, song, away }) => {
     const owner = song && ownerOf(song, artists);
-    if (away) location.assign(away); else if (song && owner && owner === (artist ?? owner)) toSpin(`s.${song.id}`); else if (artist) toSpin(`a.${artist.name}`); else location.hash = 'top100';
+    if (away) location.assign(away); else if (song && owner && owner === (artist ?? owner)) toSpin(`s.${song.id}`); else if (artist) toSpin(`a.${artist.name}`); else toChart(song);
   };
   const missing = createNameList($('#colMissing'), section, spinFor), rest = createNameList($('#colRest'), section, spinFor);
 
@@ -220,6 +222,8 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     markPlaying();
     if (hubOf) hub({ ...hubOf, dark: true });
     section.scrollTop = 0;
+    const held = document.activeElement; // the row that was pressed may be far below now
+    if ($('#colSongs').contains(held) && !inSight(held, section)) $('#colBack').focus({ preventScroll: true });
     player.play(song.id);
   }
   function rows(list) {
@@ -249,7 +253,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     const all = artist ? songsOf(artist) : [song], have = new Set(cards().s), mine = all.filter((x) => have.has(x.id));
     const its = noun === 'title' ? 'its' : 'their';
     hubOf = artist ? { label: all.length === 1 ? `Spin for ${its} song` : `Spin for one of ${its === 'its' ? 'its songs' : 'theirs'}`, press: () => toSpin(`spin.${artist.name}`) }
-      : { label: 'Top 100', press: () => { location.hash = 'top100'; } }; // a song of nobody on the dial comes from there
+      : { label: 'Top 100', press: () => toChart(song) }; // a song of nobody on the dial comes from there
     desk.engrave({ count: all.length, label: (i) => bare(all[i].t), won: (i) => have.has(all[i].id) }, Math.max(0, all.indexOf(song)));
     hub({ ...hubOf, dark: again && !$('#colSlot').hidden });
     rows(mine.map((one) => ({ id: one.id, song: one, title: one.t, by: one.by === artist?.name ? '' : one.by, press: () => play(one) })));

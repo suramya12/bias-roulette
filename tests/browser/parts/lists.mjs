@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { DECKS, collectible, ownerOf } from '../../../pop/src/deck.js';
+import { top100 } from '../../../pop/src/game.js';
+import { bare } from '../../../pop/src/type.js';
 import { SIDES, SIZES, delay } from '../harness.mjs';
 
 // The Top 100 and the Collection: the dial and the list are one thing, every page has an address, a name leads to Spin.
@@ -10,13 +13,13 @@ const label = 'document.querySelector("#hubLabel").textContent', pointer = 'docu
 const chartReady = 'document.querySelectorAll("#chart .row").length >= 90';
 /** A side with these cards, then a page of it. The query makes it a new page load. */
 let load = 0;
-async function open({ evaluate, navigate, until }, side, hash, cards) {
+async function open({ evaluate, navigate, until }, side, hash, cards, round = 'one') {
   const first = `?lists${++load}`, second = `?lists${++load}`; // the parts run side by side
   await navigate(first);
   await until(`location.search === '${first}' && document.readyState === 'complete'`);
-  await evaluate(`localStorage.clear(); ${cards ? `localStorage.setItem('${side.storage}.collection.v1', ${JSON.stringify(JSON.stringify(cards))});` : ''} 0`);
+  await evaluate(`localStorage.clear(); ${cards ? `localStorage.setItem('${side.storage}.collection.v1', ${JSON.stringify(JSON.stringify(cards))});` : ''} localStorage.setItem('bias-roulette.spin', '${round}'); 0`);
   await navigate(`${side.id}/${second}${hash}`);
-  await until(`location.search === '${second}' && document.querySelector('#hub') && ${hash === '#roulette' ? 'document.querySelector(".hint")?.textContent' : hash.startsWith('#top') ? chartReady : 'document.querySelector("#colMissing")?.childElementCount + document.querySelector("#colSets")?.childElementCount > 0'}`);
+  await until(`location.search === '${second}' && document.querySelector('#hub') && ${hash === '#roulette' ? 'document.querySelector(".hint")?.textContent' : hash.startsWith('#top') ? chartReady : '(document.querySelector("#colMissing")?.childElementCount + document.querySelector("#colSets")?.childElementCount > 0 || document.querySelector("#colItem")?.hidden === false)'}`);
 }
 const data = async (side) => JSON.parse(await readFile(new URL(`../../../${side.id}/data/data.json`, import.meta.url), 'utf8'));
 const [kpop] = SIDES;
@@ -173,6 +176,172 @@ export default [...SIZES.map((at) => ({
     assert.ok(own.songs.includes(await evaluate('__yt[0].videoId')), 'the song is one of theirs');
     await checkShown(`${side.id}: a spin for one of theirs`);
     assert.deepEqual(await evaluate('__csp'), []);
+  },
+})), ...[[390, 844], [320, 640], [844, 390], [1440, 900]].map((at) => ({
+  name: `lists: a name from the Collection never drops a round unasked ${at.join('x')}`, seconds: 15,
+  async run(page) {
+    const { evaluate, until, click, text, key, size } = page, spinShown = '!document.querySelector("#roulette").hidden';
+    const asked = '!!document.querySelector("#roulette dialog")?.open', finalists = '((list) => [list.checkVisibility(), list.innerText, list.querySelectorAll(".on").length].join())(document.querySelector(".finalists"))';
+    /** Press a name of the Collection that is not won: an artist. */
+    const pressName = async () => {
+      await click('#tab-collection');
+      const name = (await text('#colMissing .name-btn:nth-of-type(3)')).trim();
+      await evaluate('document.querySelector("#colMissing .name-btn:nth-of-type(3)").click()');
+      await until(`${spinShown} && location.hash === '#roulette'`);
+      return name;
+    };
+    await size(at);
+    await open(page, kpop, '#roulette', null, 'full');
+    // Halfway through a showdown: all five finalists, and one hit.
+    for (let spin = 1; spin <= 6; spin++) {
+      await click('#hub');
+      await until(`document.querySelectorAll('.finalists li:not(.empty)').length === ${Math.min(spin, 5)} && document.querySelectorAll('.finalists .on').length === ${Math.max(0, spin - 5)} && ${label} === 'Spin'`);
+    }
+    const before = await evaluate(finalists), on = await evaluate(pointer);
+    const kept = async (how) => {
+      assert.equal(await evaluate(asked), false, how);
+      assert.equal(await evaluate(finalists), before, `${how}: the finalists are still there`);
+      assert.equal(await evaluate(pointer), on, `${how}: and the dial stands where it stood`);
+      assert.equal(await evaluate(`document.querySelector('.finalists').checkVisibility() && ${label}`), 'Spin', how);
+    };
+    let name = await pressName();
+    await delay(100);
+    assert.equal(await evaluate(finalists), before, 'nothing is dropped before the visitor says so');
+    await until(asked, 2000);
+    assert.ok((await text('#roulette dialog')).includes(name), await text('#roulette dialog'));
+    assert.deepEqual(await evaluate('__targets()'), [], 'a thumb reaches both answers');
+    // In a window as low as a phone on its side the sheet may lie over the last ones.
+    if (at[1] > 400) assert.ok(await evaluate('document.querySelector("#roulette dialog").getBoundingClientRect().top > document.querySelector(".finalists").getBoundingClientRect().bottom'), 'the finalists are in sight above it');
+    assert.equal(await evaluate('(({ scrollWidth, clientWidth }) => scrollWidth <= clientWidth)(document.querySelector("#roulette dialog"))'), true);
+    await page.shot(`asked-${at.join('x')}`);
+    assert.equal(await evaluate('document.activeElement.hasAttribute("data-close")'), true, 'Enter drops nothing');
+    await key('Enter');
+    await until(`!${asked}`);
+    await kept('the first answer');
+    assert.equal(await evaluate('document.activeElement.id'), 'hub', 'the keyboard goes on at the hub');
+    await pressName();
+    await until(asked, 2000);
+    await key('Escape');
+    await until(`!${asked}`);
+    await kept('Escape');
+    // Back in the browser, with the question still open.
+    await pressName();
+    await until(asked, 2000);
+    await evaluate('history.back()');
+    await until('!document.querySelector("#collection").hidden && !document.querySelector("dialog[open]")');
+    await click('#tab-roulette');
+    await kept('Back');
+    // A spin for one artist asks as well.
+    await evaluate(`location.hash = 'roulette=' + encodeURIComponent(${JSON.stringify(`spin.${star.name}`)})`);
+    await until(asked, 2000);
+    await click('#roulette dialog [data-close]');
+    await kept('a spin for one artist');
+    // It goes on: the next hit counts.
+    await click('#hub');
+    await until(`document.querySelectorAll('.finalists .on').length === 2 && ${label} === 'Spin'`);
+    // And with a yes the dial stands on the name.
+    name = await pressName();
+    await until(asked, 2000);
+    await click('#roulette dialog .yes');
+    await until(`${pointer} === ${JSON.stringify(name)}`);
+    assert.deepEqual(await evaluate(`[document.querySelector('.finalists').hidden, document.querySelector('.take').hidden, document.activeElement.id]`), [true, false, 'hub']);
+    // A video stays too, the same one, until the visitor says so.
+    await evaluate(`document.querySelector('#settings [value=one]').click()`);
+    await click('#hub');
+    await until(`__yt.length === 1 && ${label} === 'Spin again'`);
+    const title = await text('#roulette .watch h2'), there = `!__yt[0].destroyed && __yt[0].frame.checkVisibility()`;
+    name = await pressName();
+    await until(asked, 2000);
+    await page.shot(`asked-video-${at.join('x')}`);
+    await click('#roulette dialog [data-close]');
+    assert.deepEqual([await evaluate(there), await text('#roulette .watch h2'), await evaluate('__yt.length')], [true, title, 1], 'the same video is there');
+    await pressName();
+    await until(asked, 2000);
+    await click('#roulette dialog .yes');
+    await until(`__yt[0].destroyed && ${pointer} === ${JSON.stringify(name)}`);
+    // Nothing is under way any more, so nothing is asked.
+    await pressName();
+    assert.equal(await evaluate(asked), false);
+    assert.deepEqual(await evaluate('__csp'), []);
+  },
+})), ...[[390, 844], [844, 390], [1440, 900]].map((at) => ({
+  name: `lists: a song of nobody on the dial is shown in the Top 100 ${at.join('x')}`, seconds: 15,
+  async run(page) {
+    const { evaluate, until, click, text, size } = page;
+    await size(at);
+    let met = 0;
+    for (const side of SIDES) {
+      const all = await data(side), deck = collectible(all, DECKS[side.id].pool), none = deck.songs.filter((s) => !ownerOf(s, deck.artists));
+      if (!none.length) continue;
+      met++;
+      const song = none.at(-1), smallest = [10, 50, 100].find((n) => top100(all.songs).indexOf(song) < n);
+      const there = async (how, range) => {
+        await until(`!document.querySelector('#top100').hidden && ${chartReady}`);
+        await delay(700); // the dial runs there
+        const seen = await evaluate(`(() => { const li = document.querySelector('#chart li.at'), r = li.getBoundingClientRect(), box = document.querySelector('#top100').getBoundingClientRect();
+          return { at: li.dataset.id, whole: r.top >= box.top - 1 && r.bottom <= box.bottom + 1, dial: ${pointer}, range: document.querySelector('#top100 .range [aria-pressed=true]').id, hash: location.hash, said: document.querySelector('#topAnnounce').textContent }; })()`);
+        assert.deepEqual({ ...seen, said: seen.said.includes(song.t) }, { at: song.id, whole: true, dial: `No. ${song.o}, ${song.t} by ${song.by}`, range: `r${range}`, hash: '#top100', said: true }, `${side.id}, ${how}`);
+      };
+      const press = async () => {
+        await click('#tab-collection');
+        await click('[data-show=s]');
+        await evaluate(`{ const n = document.querySelector('#colSearch'); n.value = ${JSON.stringify(song.t)}; n.dispatchEvent(new Event('input')); }`);
+        const name = `[...document.querySelectorAll('#colMissing .name-btn')].find((n) => n.firstChild.textContent.trim() === ${JSON.stringify(bare(song.t))} && n.textContent.includes(${JSON.stringify(song.by)}))`;
+        await until(`!!${name}`);
+        await evaluate(`${name}.click()`);
+      };
+      await open(page, side, '#collection');
+      await press();
+      await there('the first visit', 100);
+      await page.shot(`nobody-${side.id}-${at.join('x')}`);
+      // A video that is there stays, and a shorter chart grows as far as it must.
+      await click('#r10');
+      await click('#hub');
+      await until(`__yt.length === 1 && ${label} === 'Pick another'`);
+      await press();
+      await there('from a Top 10', smallest);
+      assert.equal(await evaluate('!__yt[0].destroyed && !document.querySelector("#tResult").hidden && __yt.length'), 1, 'the video of before is there');
+      assert.equal(await evaluate(`localStorage.getItem('${side.storage}.range')`), '10', 'what the visitor chose stays saved');
+      // From another side, and from the page of the song when it is won.
+      await evaluate(`location.hash = 'roulette=s.${song.id}'`);
+      await there('an address of Spin', smallest);
+      await open(page, side, `#collection=s.${song.id}`, { a: [], s: [song.id] });
+      await until(`!document.querySelector('#colItem').hidden`);
+      assert.equal(await evaluate(label), 'Top 100');
+      await click('#hub');
+      await there('its own page', 100);
+    }
+    assert.ok(met, 'there are such songs');
+  },
+})), ...[...SIZES, [320, 640]].map((at) => ({
+  name: `lists: the keyboard stays in sight when a row plays ${at.join('x')}`, seconds: 10,
+  async run(page) {
+    const { evaluate, until, key, size } = page;
+    const held = `(() => { const n = document.activeElement, r = n.getBoundingClientRect(), box = n.closest('.mode')?.getBoundingClientRect() ?? { top: 0, bottom: innerHeight };
+      return { on: n.id || n.className, seen: r.height > 0 && r.top >= box.top - 1 && r.bottom <= Math.min(box.bottom, innerHeight) + 1 }; })()`;
+    await size(at);
+    await open(page, kpop, '#top100');
+    for (const row of [57, 100]) {
+      await evaluate(`document.querySelectorAll('#chart .row')[${row - 1}].focus()`);
+      await delay(100);
+      const from = await evaluate('__yt.length');
+      await key('Enter');
+      await until(`__yt.length === ${from + 1} && __yt.at(-1).plays === 1`);
+      const { on, seen } = await evaluate(held);
+      assert.ok(seen && ['tNext', 'hub'].includes(on), `row ${row}: the focus is on ${on}, in sight: ${seen}`);
+      await page.checkShown(`row ${row}`);
+      assert.ok(await page.focusRing() > 40, 'and it is seen');
+    }
+    await page.shot(`row-played-${at.join('x')}`);
+    // The same in the Collection: the last song of a long page.
+    await open(page, kpop, `#collection=a.${encodeURIComponent(star.name)}`, { a: [star.name], s: star.songs });
+    await until('document.querySelectorAll("#colSongs .row").length > 5');
+    await evaluate('[...document.querySelectorAll("#colSongs .row")].at(-1).focus()');
+    await delay(100);
+    await key('Enter');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    assert.deepEqual(await evaluate(held), { on: 'colBack', seen: true });
+    await page.shot(`song-played-${at.join('x')}`);
   },
 })), {
   name: 'lists: sets are in the Collection', seconds: 12,

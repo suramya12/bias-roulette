@@ -29,14 +29,22 @@ const markup = () => `
     <p class="pairs aside" hidden><button class="text-btn rest" type="button">Can’t choose</button><button class="text-btn restart" type="button">Start over</button></p>
   </div>
   ${watchMarkup}
-  <p class="sr-only said" role="status"></p>`;
+  <p class="sr-only said" role="status"></p>
+  <dialog class="sheet ask" aria-labelledby="dropTitle" aria-describedby="dropWhat">
+    <h2 id="dropTitle"></h2>
+    <p id="dropWhat"></p>
+    <p class="pairs"><button class="text-btn" type="button" data-close></button><button class="text-btn yes" type="button"></button></p>
+  </dialog>`;
 
 let game;
 export const rouletteMode = {
   id: 'roulette', label: 'Spin', level: 'idle', hub: 'Spin', markup,
   mount(section, context) { game = createRoulette(section, context); },
   stop() { game.stop(); },
-  /** From the Collection: '#roulette=a.IU' turns the dial to a name, 's.<song id>' to the artist of a song, 'spin.IU' picks one of their songs. */
+  /**
+   * From the Collection: '#roulette=a.IU' turns the dial to a name, 's.<song id>' to the artist of a song, 'spin.IU' picks one of their songs.
+   * What is under way or plays here is dropped only after a yes.
+   */
   resume(payload) { game.resume(payload); },
 };
 
@@ -414,6 +422,34 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     run((mine) => (same ? again(mine, before, true) : begin(mine, 0, true)));
   }
 
+  // ---------- a name from the Collection, while something is here ----------
+  /** The dial stands on this artist, to be chosen. wanted: the song it is about. */
+  function show(next, wanted) {
+    const at = artists.indexOf(next), count = songsOf(next).length;
+    engrave(bandOf.artists(), at);
+    turned(at);
+    if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
+  }
+  const ask = $('dialog');
+  let yes = null; // what a yes does
+  function askFirst(next, spins, act) {
+    const name = bare(next.name), video = phase === 'watch', go = spins ? `spin for ${name}` : `go to ${name}`;
+    $('#dropTitle').textContent = video ? 'Leave this video?' : 'End this showdown?';
+    $('#dropWhat').textContent = video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} has won, and the song is next.` : 'The finalists so far will be gone.';
+    $('dialog [data-close]').textContent = video ? 'Keep the video' : 'Keep the showdown';
+    $('dialog .yes').textContent = video ? `Leave it, ${go}` : `End it, ${go}`;
+    yes = act;
+    if (!ask.open) ask.showModal();
+  }
+  ask.addEventListener('click', ({ target }) => {
+    const act = target.closest('.yes') && yes;
+    if (target !== ask && !target.closest('button')) return;
+    ask.close();
+    desk.focusHub(); // the dialog gives the keyboard back to what had it, which may be the tab of the Collection
+    act?.();
+  });
+  ask.addEventListener('close', () => { yes = null; desk.focusHub(); }); // Escape comes here only
+
   idle();
   return {
     resume(payload) {
@@ -421,16 +457,14 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
       history.replaceState(history.state, '', '#roulette'); // once for each press: a refresh or the back button stays quiet
       const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], wanted = what === 's' ? songsById.get(name) : null;
       const next = wanted ? ownerOf(wanted, artists) : artists.find((a) => a.name === name);
-      if (!next) return;
-      restart();
-      if (what === 'spin') { choose(next); return; }
-      const at = artists.indexOf(next), count = songsOf(next).length;
-      engrave(bandOf.artists(), at);
-      turned(at);
-      if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
+      if (!next) { if (wanted) location.replace(`#top100=${encodeURIComponent(`s.${wanted.id}`)}`); return; } // a song of nobody on the dial is won there
+      const spins = what === 'spin', act = () => { restart(); if (spins) choose(next); else show(next, wanted); };
+      // A spin takes the place of the video, like "Spin again" does.
+      if (phase === 'watch' ? !spins : duel) askFirst(next, spins, act); else act();
     },
     /** Off screen: the dial is at rest on its result. One spin ends unseen and its video waits; a showdown waits where it is. */
     stop() {
+      ask.close();
       gate.cancel();
       auto.setEnabled(settings.keep.on, { start: false }); // drops a pending advance, keeps the video's attempt
       player.pause();

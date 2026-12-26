@@ -94,5 +94,8 @@ export default [{
     await click('#hub');
     await until('document.querySelectorAll(".finalists li:not(.empty)").length === 1 && document.querySelector("#hubLabel").textContent === "Spin"');
     await scan(page, 'a showdown');
+    await evaluate(`fetch('data/data.json').then((r) => r.json()).then(({ artists }) => { location.hash = 'roulette=' + encodeURIComponent('a.' + artists.find((a) => a.main ?? a.deck === 'stars').name); })`);
+    await until('document.querySelector("#roulette dialog").open');
+    await scan(page, 'the question before a showdown ends');
   },
 }))];

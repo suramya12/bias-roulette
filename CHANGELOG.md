@@ -9,7 +9,7 @@
 - The dial can be thrown, or turned to a name to choose that one. That artist is not added to the collection; the song the dial then picks is.
 - Settings hold the round, sound, Keep playing, photo credits, and saving or restoring the collection.
 - Top 100: large ranks, and the Spotify streams and video views behind each one in place of a score. The dial and the list are one thing: scroll and the dial follows, turn the dial and the list follows.
-- Collection: what you won as pictures, the rest as a list of names. A name leads to Spin with the dial on it, one search finds artists and songs, and every artist, song and set has a page with an address, so Back returns to the same place.
+- Collection: what you won as pictures, the rest as a list of names. A name leads to Spin with the dial on it, and asks first when a showdown or a video is there. One search finds artists and songs, and every artist, song and set has a page with an address, so Back returns to the same place. A song of an artist who is not on the dial leads to its row in the Top 100.
 - An artist's page has one action: a spin for one of their songs.
 - Sets are in the Collection of each side, with their songs, won and not won. What is said of them is now a plain fact.
 - "Save as a picture" is there from the first card on, and shows the dials of all four sides.

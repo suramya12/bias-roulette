@@ -2,9 +2,10 @@
 // turns with it, turn the dial and the list scrolls. The hub picks one of the songs, a tap on a row plays that one.
 // Only what the dial picks goes into the collection.
 import * as G from './game.js';
-import { button, byline, el, songModel } from './cards.js';
+import { button, byline, el, inSight, songModel } from './cards.js';
 import { bare, split } from './type.js';
 import { placeOf, topFor } from './run-along.js';
+import { decoded } from './deck.js';
 import { createTabGate } from './player.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
@@ -33,8 +34,8 @@ export const top100Mode = {
   id: 'top100', label: 'Top 100', level: 'list', hub: 'Pick one', markup,
   mount(section, context) { mode = createTop100(section, context); },
   stop() { mode.stop(); },
-  /** '#surprise' on the home page asks for one pick. */
-  resume(payload) { mode.resume(payload === 'surprise'); },
+  /** '#surprise' on the home page asks for one pick. From the Collection: '#top100=s.<song id>' turns the dial and the list to a song. */
+  resume(payload) { mode.resume(payload && decoded(payload)); },
 };
 
 function createTop100(section, { config, data, win, sound, createPlayer, desk: deskOf }) {
@@ -114,7 +115,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   try { const saved = Number(localStorage.getItem(rangeKey)); if (RANGES.includes(saved)) range = saved; } catch {}
   // Picked in this visit: they come back when all have had their turn.
   const shown = new Set();
-  function setRange(n) {
+  function setRange(n, at = desk.index) {
     range = n;
     shown.clear();
     for (const one of RANGES) $(`#r${one}`).setAttribute('aria-pressed', String(range === one));
@@ -123,8 +124,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     desk.engrave({
       count, label: (i) => bare(TOP[i].t), full: (i) => `No. ${TOP[i].o}, ${TOP[i].t} by ${TOP[i].by}`,
       mark: (i) => (i === 0 ? '1' : (i + 1) % (range === 10 ? 1 : range === 50 ? 5 : 10) === 0 ? String(i + 1) : null),
-    }, Math.min(desk.index, count - 1), { soft: true });
-    mark(Math.min(desk.index, count - 1));
+    }, Math.min(at, count - 1), { soft: true });
+    mark(Math.min(at, count - 1));
   }
   for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
     if (phase !== 'rest' || range === n) return;
@@ -193,6 +194,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     for (const li of list.children) li.classList.toggle('playing', li.dataset.id === song.id);
     desk.hub('Pick another', press, { dark: true });
     section.scrollTop = mine = 0;
+    const held = document.activeElement, on = $('#tNext'); // the row that was pressed may be far below now
+    if (list.contains(held) && !inSight(held, section)) { if (inSight(on, section)) on.focus({ preventScroll: true }); else desk.focusHub(); }
     const token = auto.begin();
     if (away()) player.cue(song.id, token); else player.play(song.id, token);
     say(`No. ${song.o}, ${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
@@ -211,6 +214,16 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   }
   $('#tNext').addEventListener('click', () => { const next = current && nextOf(current); if (next) playRow(next); });
 
+  /** The dial and the list on this song. A video that is there stays, above the list. */
+  function show(song) {
+    const at = TOP.indexOf(song);
+    // For this visit only: which part the visitor chose stays saved.
+    if (at >= range) setRange(RANGES.find((n) => at < n), at);
+    desk.follow(at);
+    follow(at);
+    say(`No. ${song.o}, ${song.t} by ${song.by}`);
+  }
+
   setRange(range);
   desk.hub('Pick one', press);
   desk.level('list');
@@ -223,11 +236,13 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
       desk.land();
       skip?.();
     },
-    resume(surprise) {
-      if (!surprise) return;
-      // One pick for each visit: a refresh or the back button stays quiet.
+    resume(payload) {
+      if (!payload) return;
+      // Once for each press: a refresh or the back button stays quiet.
       history.replaceState(null, '', '#top100');
-      pick();
+      if (payload === 'surprise') { pick(); return; }
+      const song = TOP.find(({ id }) => payload === `s.${id}`);
+      if (song && phase === 'rest') show(song);
     },
   };
 }
