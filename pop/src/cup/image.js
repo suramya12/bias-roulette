@@ -13,11 +13,11 @@ async function fetchImage(src, smallest = 1) {
   return img.complete && img.naturalWidth >= smallest ? img : null;
 }
 /** YouTube has a large still for most videos. For the others it sends a grey stand-in of 120 pixels. */
-const pictureOf = async (who) => (who.still ? await fetchImage(who.still.replace('mqdefault', 'maxresdefault'), 640) ?? fetchImage(who.still) : fetchImage(who.photo));
+const pictureOf = async (who) => (who.still ? await fetchImage(who.still.replace('mqdefault', 'maxresdefault'), 640) ?? fetchImage(who.still) : fetchImage(who.fullPhoto));
 
 /** The picture at the top. -> its height */
 function drawTop(ctx, who, img) {
-  if (img && who.photo) {
+  if (img && who.fullPhoto) {
     // Not as wide as the picture: a face would end at the lips. Who took it stands beside it, as in a match.
     const w = 760, h = 660, { naturalWidth: nw, naturalHeight: nh } = img, k = Math.max(w / nw, h / nh), { author, license } = who.portrait ?? {};
     ctx.drawImage(img, (nw - w / k) / 2, (nh - h / k) * 0.08, w / k, h / k, 0, 0, w, h);

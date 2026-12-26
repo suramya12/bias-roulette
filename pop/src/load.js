@@ -12,11 +12,11 @@ import { shelve, shelves } from './deck.js';
 
 // ms: how long to wait. A spin turns for three seconds and shows the artist for another one; after PART it says that nothing came.
 const WHOLE = 60_000, PART = 10_000;
-// On a plain copy the photos are one file that comes by itself, and no song waits longer for it than this.
+// Songs that are here wait no longer than this for a photo that is not.
 const PHOTOS = 2000;
 
 /** With thousands of songs each step is a piece of work of its own: a slow phone can hear a press in between. */
-const pause = () => new Promise((done) => setTimeout(done));
+const pause = () => new Promise((done) => setTimeout(done, 0));
 
 async function getJson(address, ms, options) {
   const response = await fetch(address, { ...options, signal: AbortSignal.timeout(ms) });
@@ -51,6 +51,9 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
   }
 
   let head, all = null, lists = new Map();
+  // All of them came, whoever asked. Neither ever fails: what does not come keeps nobody from asking again.
+  let gotSongs, gotPhotos, pictured = false;
+  const songsHere = new Promise((done) => { gotSongs = done; }), photosHere = new Promise((done) => { gotPhotos = () => { pictured = true; done(); }; });
   // A page that the browser kept from before the last release names a part that is gone. The plain file is always there.
   if (start) head = await getJson(start, WHOLE).catch((problem) => { if (!problem.gone) throw problem; start = null; });
   if (start) { if (!Array.isArray(head?.artists) || !Array.isArray(head?.top)) throw new Error('Invalid game data'); }
@@ -73,7 +76,11 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
   });
   const top = Object.freeze(start ? read(head.top) : head.top);
 
-  const photos = () => once('photos', async () => { if (files.photos) Object.assign(portraits, await getJson(file(files.photos), WHOLE, start ? {} : fresh)); });
+  const photos = () => once('photos', async () => {
+    if (files.photos) Object.assign(portraits, await getJson(file(files.photos), WHOLE, start ? {} : fresh));
+    gotPhotos();
+  });
+  if (!files.photos) gotPhotos();
 
   /** This page is from before the last release, and its parts are gone. The plain file is always there. */
   async function fromPlain() {
@@ -88,33 +95,40 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
     const every = Object.freeze([...top, ...rest]);
     lists = shelves(every);
     all = every;
+    gotSongs();
     onWhole?.();
     return all;
   });
 
-  const complete = new Set(); // the artists whose part is here
   async function songsOf(artist) {
     if (!start) await within(PHOTOS, photos()).catch(() => {});
-    else if (!complete.has(artist)) {
+    else if (!all || !pictured) { // with all of them here there is nothing to ask for, and nothing to wait for
       await once(artist, async () => {
         const part = getJson(file(files.artist.replace('*', artists.indexOf(artist))), PART).then(({ songs: own, photo }) => {
           if (photo) portraits[artist.name] = photo;
           if (!lists.has(artist)) lists.set(artist, read(own));
         });
         // Without a connection the part does not come, but the offline copy may have the whole.
-        await within(PART, part.catch(() => Promise.all([allSongs(), photos().catch(() => {})])));
-        if (!lists.has(artist)) throw new Error(`No songs of ${artist.name}`);
-        complete.add(artist);
+        const own = part.catch(() => Promise.all([allSongs(), photos().catch(() => {})]));
+        // And the whole may come first, when the first video was a moment ago. Then only the photo can still be missing.
+        const whole = songsHere.then(() => within(PHOTOS, Promise.race([own, photosHere]))).catch(() => {});
+        await within(PART, Promise.race([own, whole]));
       });
     }
-    return lists.get(artist) ?? [];
+    // With every song here and none of theirs, the page is older than the last release, in which they are gone. Asking again
+    // would bring the same, and a new page does not have them on its dial.
+    if (!lists.has(artist)) throw Object.assign(new Error(`No songs of ${artist.name}`), { old: !!start && !!all });
+    return lists.get(artist);
   }
 
   return {
     artists, top, updated: head.updated, counts: Object.freeze({ artists: artists.length, songs: head.count }),
     /** { name: portrait }, filled as the parts come. photos() brings all of them. */
     portraits, photos,
-    /** The songs of one artist, best-known first. If they have a photo, it is in `portraits` by then. */
+    /**
+     * The songs of one artist, best-known first, and never none. If they have a photo, it is in `portraits` by then.
+     * It fails when they do not come. The error has `old` when only a reload helps: the site has other songs by now.
+     */
     songsOf,
     /** Every song that can be won here, best-known first. */
     allSongs,

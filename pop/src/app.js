@@ -3,6 +3,7 @@
 import { artistModel, button, el, makeCard, setCardImage, songModel } from './cards.js';
 import { createPlayer } from './player.js';
 import { getMode, listModes, parseHash } from './modes.js';
+import { lighten } from './picture.js';
 import { renderShell, showMode } from './shell.js';
 import { createStage, measure } from './stage.js';
 import { buildSettings, createSettings } from './settings.js';
@@ -125,14 +126,15 @@ async function init(whole) {
   addEventListener('storage', (e) => { if (e.key === KEY) refresh(); else if (e.key === wheelKey) wheel.sync(); });
 
   // ---------- cards ----------
-  const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], []));
+  const onCard = (model, portrait) => (sparing() ? lighten(model, portrait) : model);
+  const artistCard = (a) => makeCard(onCard((config.artistModel ?? artistModel)(a, portraits[a.name], []), portraits[a.name]));
   const songCard = (s) => makeCard((config.songModel ?? songModel)(s, {}));
 
   /** Every photo. Cards drawn before the photos were there show a name: they get their photo now. */
   const photos = () => catalogue.photos().then(() => {
     document.querySelectorAll('.card[data-kind="artist"]').forEach((card) => {
       const portrait = portraits[card.dataset.id];
-      if (portrait?.img && !portrait.mv && !card.querySelector('.pic img')) setCardImage(card, { kind: 'artist', title: card.dataset.id, img: portrait.img });
+      if (portrait?.img && !portrait.mv && !card.querySelector('.pic img')) setCardImage(card, onCard({ kind: 'artist', title: card.dataset.id, img: portrait.img }, portrait));
     });
   });
 
@@ -150,7 +152,16 @@ async function init(whole) {
     );
   };
   const saving = () => !!navigator.connection?.saveData;
-  const afterVideo = () => { if (!asked && !saving()) setTimeout(rest, AFTER_VIDEO); };
+  let played = false, kept = false; // kept: an earlier visit has left every song and photo list in this browser
+  const early = () => !played || saving();
+  /** For the cards of what is won. Whoever comes back has them as they were, with their photos. */
+  const sparing = () => saving() || (!played && !kept);
+  const afterVideo = () => {
+    const first = !played;
+    played = true;
+    if (saving()) return;
+    if (!asked) setTimeout(rest, AFTER_VIDEO); else if (first) photos().catch(() => {}); // cards that waited for it
+  };
   whole.reached = () => {
     reportPassport();
     if (current) getMode(current).refresh?.();
@@ -162,7 +173,7 @@ async function init(whole) {
   reportPassport();
   const context = Object.freeze({
     side: config.side, config, deck: Object.freeze({ artists }), top: catalogue.top, counts, updated: catalogue.updated,
-    songsOf, allSongs, songById, portraits, photos, settings, round: settings.round, win, cards, wheel,
+    songsOf, allSongs, songById, portraits, photos, early, settings, round: settings.round, win, cards, wheel,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, desk: (section) => stage.desk(section),
     createPlayer: (host, on) => createPlayer(host, {
@@ -216,5 +227,5 @@ async function init(whole) {
   setMode(parseHash(location.hash));
   // What is here from an earlier visit costs nothing, so then every song is known from the start.
   // Nobody waits for this look: the tabs answer once init() is done.
-  catalogue.stored().then((kept) => { if (kept) ('requestIdleCallback' in globalThis ? requestIdleCallback : setTimeout)(rest); }, () => {});
+  catalogue.stored().then((copied) => { kept = copied; if (copied) ('requestIdleCallback' in globalThis ? requestIdleCallback : setTimeout)(rest); }, () => {});
 }

@@ -11,7 +11,7 @@
 import * as G from './game.js';
 import { el, reduced, songModel } from './cards.js';
 import { bare, fitName, initial } from './type.js';
-import { createPicture, photoOf } from './picture.js';
+import { createPicture, lightPhotoOf, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
 import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
@@ -64,7 +64,7 @@ export const rouletteMode = {
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 
 function createRoulette(section, context) {
-  const { config, portraits, settings, win, cards, wheel, songsOf, songById, sound, createPlayer, share, desk: deskOf } = context;
+  const { config, portraits, early, settings, win, cards, wheel, songsOf, songById, sound, createPlayer, share, desk: deskOf } = context;
   const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
   // another mode is on screen
   const away = () => !!section.closest('[hidden]');
@@ -364,7 +364,7 @@ function createRoulette(section, context) {
   // keeps a picture that is on its way
   const pictures = new Map();
   function preload(next) {
-    const src = photoOf(portraits[next.name]);
+    const portrait = portraits[next.name], src = early() ? lightPhotoOf(portrait) : photoOf(portrait);
     if (!src || pictures.has(src)) return;
     pictures.set(src, Object.assign(new Image(), { referrerPolicy: 'no-referrer', src }));
   }
@@ -388,13 +388,13 @@ function createRoulette(section, context) {
       if (mine !== turn) return null;
       over.textContent = artist ? subtitle(artist) : '';
       return what;
-    } catch {
+    } catch ({ old }) {
       if (mine !== turn) return null;
       phase = 'lost';
       retry = again;
-      over.textContent = 'The songs did not load. Check the connection.';
+      over.textContent = old ? 'The songs have changed since you opened this page.' : 'The songs did not load. Check the connection.';
       say(over.textContent);
-      desk.hub('Try again', press);
+      if (old) desk.hub('Reload', () => location.reload()); else desk.hub('Try again', press);
       // friends can still name something else
       $('.group-aside').hidden = !group;
       return null;
@@ -419,7 +419,7 @@ function createRoulette(section, context) {
     const list = await arrived(coming, mine, again);
     if (!list) return false;
     theirs = list;
-    if (!away()) picture.show(artist, portraits[artist.name], theirs);
+    if (!away()) picture.show(artist, portraits[artist.name], theirs, { light: early() });
     if (ms) await look(ms);
     return mine === turn;
   }
@@ -504,7 +504,7 @@ function createRoulette(section, context) {
     desk.level('landed');
     if (settings.round === 'one') {
       setArtist();
-      picture.show(artist, portraits[artist.name], theirs);
+      picture.show(artist, portraits[artist.name], theirs, { light: early() });
       await songSpin(mine, before);
       return;
     }

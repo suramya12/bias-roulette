@@ -1,11 +1,22 @@
 // What stands for an artist: a large photo or, where there is none, their song titles set as a poster.
 // The dial picks one of exactly these titles next, so light(i) can follow it.
-import { IMAGE_HOSTS, safeUrl } from '../../src/validation.js';
+import { IMAGE_HOSTS, photoAt, safeUrl } from '../../src/validation.js';
 import { creditLine, el } from './cards.js';
 import { bare, fitPoster } from './type.js';
 
 /** A photo of the artist. A still from a video (mv) is not one: it may not be cropped, and half of them show no face. */
 export const photoOf = (portrait) => (portrait?.mv ? null : safeUrl(portrait?.img, IMAGE_HOSTS));
+/**
+ * The same photo in a size that the first video can wait for. The build knows how much each one weighs and writes down
+ * `light`: a width, 0 for the photo as it is, or null when none is light enough. A plain copy of the repository has no such note.
+ */
+export function lightPhotoOf(portrait) {
+  if (portrait?.light === null) return null;
+  return photoOf(portrait?.light ? { ...portrait, img: photoAt(portrait.img, portrait.light) } : portrait);
+}
+
+/** The same for a card: what it shows (cards.js), with the light photo or with none. */
+export const lighten = (model, portrait) => (photoOf(portrait) ? { ...model, img: lightPhotoOf(portrait) } : model);
 
 export function createPicture() {
   const box = el('div', 'picture-box'), caption = el('figcaption');
@@ -50,9 +61,9 @@ export function createPicture() {
   }
   return {
     node,
-    /** Show the artist. The element must be on screen and have its size. */
-    show(artist, portrait, songs) {
-      const src = photoOf(portrait);
+    /** Show the artist. The element must be on screen and have its size. light: with a photo that weighs little, or without. */
+    show(artist, portrait, songs, { light = false } = {}) {
+      const src = light ? lightPhotoOf(portrait) : photoOf(portrait);
       node.hidden = false;
       lit = -1;
       titles = null;

@@ -68,7 +68,7 @@ export const collectionMode = {
   refresh() { mode.refresh(); },
 };
 
-function createCollection(section, { side, config, deck, top, counts, songsOf, allSongs, songById, portraits, photos, artistCard, songCard, createPlayer, cards, wheel, desk: deskOf }) {
+function createCollection(section, { side, config, deck, top, counts, songsOf, allSongs, songById, portraits, photos, early, artistCard, songCard, createPlayer, cards, wheel, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
   const { noun } = config, artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
   const modelOf = (song) => (config.songModel ?? songModel)(song, {});
@@ -288,11 +288,18 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
       history.pushState({ list: true }, '', `#collection=${encodeURIComponent(address)}`);
     });
   }
+  /** The site has other songs since this page was opened, and an artist in this list is not among them. */
+  function offerReload() {
+    const reload = button('text-btn', 'reload it', () => location.reload());
+    $('#colNote').hidden = false;
+    $('#colNote').replaceChildren('The songs have changed since you opened this page. To see them, ', reload);
+    reload.focus(); // the note may be out of sight
+  }
   /** again: the page is there, and something was won since. arrive(): what comes with it is here. -> false when there is no such page */
   async function open(address, again = false, arrive = null) {
     const mine = ++turn, slow = setTimeout(() => { if (mine === turn) showToast('Getting the songs'); }, SLOW);
     let what = null;
-    try { what = await pageOf(address); } catch { if (mine === turn) showToast('The songs did not load. Check the connection, then try again.'); }
+    try { what = await pageOf(address); } catch ({ old }) { if (mine === turn) { if (old) offerReload(); else showToast('The songs did not load. Check the connection, then try again.'); } }
     clearTimeout(slow);
     if (mine !== turn) return true; // something else is there by now
     if (!what) return false;
@@ -354,7 +361,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     $('#colSlot').hidden = true;
     $('#colSet').hidden = !!artist;
     $('#colItem').classList.toggle('of-set', !artist);
-    if (artist) picture.show(artist, portraits[artist.name], songs); else picture.hide();
+    if (artist) picture.show(artist, portraits[artist.name], songs, { light: early() }); else picture.hide();
   }
 
   function openArtist({ artist, song, all }, again = false) {

@@ -9,6 +9,12 @@ export function videoThumbnail(id, size = 'hqdefault') {
   return isVideoId(id) ? `https://i.ytimg.com/vi/${id}/${size}.jpg` : null;
 }
 
+/** A photo on Wikimedia Commons in another width, in pixels. */
+export function photoAt(img, width) {
+  if (/\/thumb\//.test(img)) return img.replace(/\d+px-(?=[^/]*$)/, `${width}px-`);
+  return img.replace(/^https:\/\/upload\.wikimedia\.org\/(.*)\/(\w\/\w\w)\/([^/]+)$/, `https://thumb.wikimedia.org/$1/thumb/$2/$3/${width}px-$3`);
+}
+
 export function safeUrl(value, hosts) {
   if (typeof value !== 'string') return null;
   try {

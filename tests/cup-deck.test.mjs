@@ -16,7 +16,7 @@ function setup(names, { on = 'mine', fail = false } = {}) {
   const answer = async (value) => { if (line.fail) throw new Error('offline'); return value; };
   const own = artists.filter(({ name }) => names.includes(name));
   const deck = createDeck({
-    config: { noun: 'artist' }, deck: { artists }, top, portraits: {},
+    config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, early: () => false,
     songsOf: (artist) => { asked.artists.push(artist.name); return answer(songs.filter(({ by }) => by === artist.name)); },
     allSongs: () => { asked.all++; return answer(songs); },
     wheel: { on, settle: async () => true, pool: (which = on) => (which === 'mine' ? own : artists), mine: () => own },
@@ -56,7 +56,7 @@ test('the wheel can be marked while Spin has all of them, and a cup can still be
 
 test('a cup is drawn from exactly the artists on the dial, and from the dial as it is when it is asked for', async () => {
   const named = (from, to) => artists.slice(from, to), wheel = { on: 'all', left: true, settle: async () => true, dial: named(25, 35), pool: (which = wheel.on) => (which === 'mine' ? wheel.mine() : wheel.dial), mine: () => named(0, 20) };
-  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, wheel, songsOf: async (artist) => songs.filter(({ by }) => by === artist.name), allSongs: async () => songs });
+  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, early: () => false, wheel, songsOf: async (artist) => songs.filter(({ by }) => by === artist.name), allSongs: async () => songs });
   const drawn = (kind) => deck.draw(kind, 8, 'mine').map((code) => deck.entrant(kind, code)).map((who) => (kind === 'song' ? who.song.by : who.name)), on = (list) => (name) => list.some((artist) => artist.name === name);
   assert.deepEqual([deck.mine, deck.wheelName], [{ any: true, on: true }, 'All artists, unfinished'], 'unfinished only is a wheel of its own, also with nobody marked');
   await deck.gather();
@@ -73,7 +73,7 @@ test('a cup is drawn from exactly the artists on the dial, and from the dial as 
 
 test('the next cup is gathered from the wheel that the last one came from', async () => {
   const named = (from, to) => artists.slice(from, to), wheel = { on: 'all', left: true, settle: async () => true, dial: named(25, 35), pool: (which = wheel.on) => (which === 'mine' ? wheel.mine() : wheel.dial), mine: () => named(0, 9) };
-  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, wheel, songsOf: async (artist) => songs.filter(({ by }) => by === artist.name), allSongs: async () => songs });
+  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, early: () => false, wheel, songsOf: async (artist) => songs.filter(({ by }) => by === artist.name), allSongs: async () => songs });
   const after = async (from) => { await deck.gather(from); return [deck.count('artist', 'mine'), deck.source]; };
   assert.deepEqual(await after(), [10, 'spin'], 'all of them, unfinished only: not a wheel of marked ones');
   assert.deepEqual(await after('mine'), [9, 'mine'], 'the marked ones, whatever Spin has');
@@ -124,4 +124,13 @@ test('a wheel of very many artists asks for every song at once, not for a file f
   await deck.know('artist', codes);
   assert.ok(codes.every((code) => deck.entrant('artist', code).song));
   assert.equal(asked.artists.length, 8);
+});
+
+test('an artist who left since the page was opened is not on the wheel, and has no picture', async () => {
+  const names = artists.slice(10, 20).map(({ name }) => name), left = names[3], own = artists.slice(10, 20);
+  const songsOf = async (artist) => { if (artist.name === left) throw Object.assign(new Error('none'), { old: true }); return songs.filter(({ by }) => by === artist.name); };
+  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, early: () => false, songsOf, allSongs: async () => songs, wheel: { on: 'mine', settle: async () => true, pool: () => own, mine: () => own } });
+  await deck.gather();
+  assert.deepEqual([deck.count('artist', 'mine'), deck.count('song', 'mine')], [9, 54]);
+  assert.ok(deck.draw('artist', 8, 'mine').every((code) => !deck.entrant('artist', code).gone));
 });

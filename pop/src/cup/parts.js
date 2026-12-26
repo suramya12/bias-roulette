@@ -1,7 +1,7 @@
 // Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
 import { FAMILY, bare, fitName, fitPoster, linesOf } from '../type.js';
-import { photoOf } from '../picture.js';
+import { lighten, lightPhotoOf, photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
 import { nameOf } from '../picks/wheel.js';
 import { shelves } from '../deck.js';
@@ -18,7 +18,7 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
 /**
  * What a cup can be drawn from, and what stands behind each code of a link.
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
- * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
+ * still, or for a person photo, fullPhoto: the same photo as it is, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
  *
  * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know(). What came
@@ -29,7 +29,7 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
  * and the cup keeps it: 'mine', the marked ones, or 'spin', whoever is on the dial of Spin (it was "All idols, unfinished").
  * The next cup is gathered from the same source.
  */
-export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portraits }) {
+export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portraits, early }) {
   const idOf = { song: (s) => s.id, artist: (a) => a.name }, keyOf = { song: (s) => s.by, artist: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name) };
   const byCode = { song: new Map(), artist: new Map(deck.artists.map((a) => [codeOf(a.name), a])) };
   const best = { song: top, artist: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS) };
@@ -40,7 +40,9 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
   const learn = (songs) => { for (const song of songs) byCode.song.set(codeOf(song.id), song); };
   learn(top);
   const lacking = (artists) => artists.filter((artist) => artist && !theirs.has(artist));
-  const ask = (artists) => Promise.all(lacking(artists).map(async (artist) => { const songs = await songsOf(artist); learn(songs); theirs.set(artist, songs); }));
+  // old: the site has another deck by now, without this artist (load.js)
+  const songsNow = (artist) => songsOf(artist).catch((problem) => { if (problem.old) return []; throw problem; });
+  const ask = (artists) => Promise.all(lacking(artists).map(async (artist) => { const songs = await songsNow(artist); learn(songs); theirs.set(artist, songs); }));
   async function askAll() { const songs = await allSongs(); learn(songs); lists = shelves(songs); }
   const artistsAt = (codes) => codes.map((code) => byCode.artist.get(code));
   /** Can entrant() say who all of these are, or that they are gone? */
@@ -50,15 +52,16 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
 
   const chosen = () => wheel.on === 'mine' || !!wheel.left, sourceNow = () => (wheel.on !== 'mine' && wheel.left ? 'spin' : 'mine');
   const artistsOf = (source) => (source === 'mine' ? wheel.pool('mine') : wheel.pool());
+  const songsHere = (artist) => theirs.get(artist) ?? lists?.get(artist) ?? [];
   let gathered = [], source = 'mine';
   const pool = (kind, from) => {
     if (from !== 'mine') return best[kind];
-    return kind === 'artist' ? gathered : [...new Set(gathered.flatMap((artist) => theirs.get(artist) ?? lists.get(artist) ?? []))].sort((a, b) => a.o - b.o);
+    return kind === 'artist' ? gathered : [...new Set(gathered.flatMap(songsHere))].sort((a, b) => a.o - b.o);
   };
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, by: 'Left after this cup was drawn', model: { kind, title } }; }
+    if (!item || (kind === 'artist' && !theirs.get(item).length)) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, by: 'Left after this cup was drawn', model: { kind, title } }; }
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
@@ -67,12 +70,14 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
     const songs = theirs.get(item), portrait = portraits[item.name], [song] = songs;
-    const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
+    // Before the first video a photo comes in a light size, or the songs stand there. A picture to send is drawn from the photo as it is.
+    const light = early(), own = (config.artistModel ?? artistModel)(item, portrait, songs), model = light ? lighten(own, portrait) : own;
+    const fullPhoto = photoOf(portrait), photo = light ? lightPhotoOf(portrait) : fullPhoto;
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
       // a kind ("Star", "Solo artist") says nothing here; the song that plays does
       by: item.group ? model.by : bare(song.t),
-      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, fullPhoto, portrait: fullPhoto ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {
@@ -91,7 +96,7 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
       await wheel.settle();
       const artists = artistsOf(from), found = from === 'spin' && wheel.on === 'mine' ? 'mine' : from;
       if (!lists) await (lacking(artists).length > FILES ? askAll() : ask(artists));
-      gathered = artists;
+      gathered = artists.filter((artist) => songsHere(artist).length);
       source = found;
     },
     /** How many a cup of this kind can be drawn from, and the largest cup that is not larger than `size`, or null. */

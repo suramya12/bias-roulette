@@ -27,7 +27,7 @@ const SLOW = 400;
 const GUARD = 180;
 
 export function createView(section, context) {
-  const { config, sound, win, createPlayer } = context, desk = context.desk(section);
+  const { config, sound, win, createPlayer, early } = context, desk = context.desk(section);
   const deck = createDeck(context), store = createStore(config.storage + '.cup'), today = createToday(context);
   /** Is it today's cup, then what is played of it counts for the day. */
   const noteDay = () => today.follow(game(), (code) => { const who = deck.entrant('song', code); return who.gone ? null : who.name; });
@@ -69,7 +69,9 @@ export function createView(section, context) {
   // inside: the side whose video is in the player
   let player = null, inside = -1;
   const game = () => store.current();
-  const load = () => { entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
+  // The entrants were made before the first video, with photos in a light size.
+  let light = false;
+  const load = () => { light = early(); entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
   const now = () => match(game().cup);
   let asked = 0;
   /**
@@ -115,6 +117,11 @@ export function createView(section, context) {
   const say = (text) => { live.textContent = text; };
   const place = ({ index, of }) => (of === 1 ? '' : `${index + 1} of ${of}`);
 
+  /** Two choices beside a video, as cup.css has them: verb and title run on, then a line for who made it, then "Play". A line is between the two. */
+  const wordsBeside = (who) => (w, snug) => who.reduce((high, one) => {
+    const title = linesIn(`Choose ${one.name}`, w, '600 15px') * 19;
+    return high + (snug ? title + 44 : Math.max(44, title + (one.by ? 20 : 0)) + 44);
+  }, 1);
   /** Everything that depends on the window: from numbers alone, before the browser lays anything out. */
   function lay() {
     const area = desk.area, m = now();
@@ -124,9 +131,9 @@ export function createView(section, context) {
     // Film and singers in a narrow letter where that saves a line, which goes to the picture, or where a word needs it.
     const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.wide && !area.side ? 5 : 4, wide, long) }; };
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
-    const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
+    const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area, wordsBeside(who));
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
-    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under })) stage.classList.toggle(name, on);
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under, snug: !!film.snug })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);
@@ -171,6 +178,7 @@ export function createView(section, context) {
     clearTimeout(busy);
     busy = null;
     dropPlayer();
+    if (light && !early()) load();
     sides.forEach(({ node }) => { node.classList.remove('won', 'lost', 'lit'); node.getAnimations().forEach((motion) => motion.cancel()); });
     if (isDone(cup) || peek) {
       wheel.cancel();
@@ -207,7 +215,8 @@ export function createView(section, context) {
     wheel.rest({ off: gone[0] !== gone[1] });
     if (enter && !still()) meet(m.size);
     openAt = performance.now() + (enter ? GUARD : 0);
-    if (!still()) matchAfter(cup).forEach(preload);
+    // The first two photos have the connection to themselves, until the visitor begins to choose.
+    if (!still() && !(light && deck.people(kind) && !cup.picks.length)) matchAfter(cup).forEach(preload);
     if (focus || (held && lost())) { sides[0].sleeve.focus({ preventScroll: true }); if (!wasMatch) section.scrollTop = 0; }
   }
   /** The next pair, as far as it is known. */

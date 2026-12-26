@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { DECKS, collectible } from '../../../pop/src/deck.js';
 
 // The dial with its real motion, the hub, a hand on the dial, and the choices in the two sheets.
 
@@ -161,10 +163,16 @@ export default [{
       await until('__yt.length === 1');
       return evaluate('__posters');
     };
-    const several = await posters('anime/?several#roulette', 'League of Legends');
+    // From the data, because a show can get another song: the one with the most, and one with a single song. Its title is one
+    // long word: that is one line, and leaves room on the poster for the count.
+    const data = JSON.parse(await readFile(new URL('../../../anime/data/data.json', import.meta.url), 'utf8')), titles = new Map(data.songs.map((s) => [s.id, s.t]));
+    const shows = collectible(data, DECKS.anime.pool).artists.map(({ name, songs }) => ({ name, own: [...new Set(songs)].map((id) => titles.get(id)).filter(Boolean) }));
+    const most = shows.reduce((best, one) => (one.own.length > best.own.length ? one : best));
+    const only = shows.filter(({ own }) => own.length === 1 && /^\w+$/.test(own[0])).reduce((best, one) => (one.own[0].length > best.own[0].length ? one : best));
+    const several = await posters('anime/?several#roulette', most.name);
     assert.ok(several[0].songs > 1 && several.at(-1).songs === 1, JSON.stringify(several));
     assert.ok(several.every(({ says }) => says !== '1 song'), 'the picked song is not all there is: ' + JSON.stringify(several));
-    const single = await posters('anime/?single#roulette', 'Demon Slayer: Kimetsu no Yaiba Entertainment District Arc');
+    const single = await posters('anime/?single#roulette', only.name);
     assert.ok(single.length && single.every(({ says }) => says === '1 song'), JSON.stringify(single));
   },
 }, {

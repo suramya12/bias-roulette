@@ -121,6 +121,34 @@ test('a page that is older than the last release goes on with the plain file', a
   assert.deepEqual((await side.songById('deep')).of, [side.artists[0]], 'only artists this page has on its dial');
 });
 
+test('an artist who is gone since the page was opened has no songs, however often one asks, and only a reload helps', async (t) => {
+  const next = data(), cleo = next.artists.findIndex((a) => a.name === 'Cleo');
+  next.artists.splice(cleo, 1);
+  /** The page is open, then the next release comes: every part has another name. first: what the page had asked for before. */
+  async function outdated(first = async () => {}) {
+    const net = network(t, published()), side = await openCatalogue({ pool, start: START });
+    await first(side);
+    net.files = { 'https://example.org/pop/data/data.json': structuredClone(next) };
+    return side;
+  }
+  const gone = (problem) => /No songs of Cleo/.test(problem.message) && problem.old === true;
+  for (const [when, first] of Object.entries({ 'nothing before': undefined, 'every photo before': (side) => side.photos() })) {
+    const side = await outdated(first);
+    for (const attempt of [1, 2, 3]) await assert.rejects(side.songsOf(side.artists[2]), gone, `${when}, attempt ${attempt}`);
+    assert.deepEqual(ids(await side.songsOf(side.artists[1])), ['best', 'mid'], 'the others are there');
+  }
+  // Every song came from the plain file already, for a list.
+  const side = await outdated();
+  await side.allSongs();
+  await assert.rejects(side.songsOf(side.artists[2]), gone);
+
+  // Without a connection asking again does help.
+  const net = network(t, published(), { down: ['artists/', 'songs.'] }), offline = await openCatalogue({ pool, start: START });
+  await assert.rejects(offline.songsOf(offline.artists[2]), (problem) => !problem.old);
+  net.down = [];
+  assert.deepEqual(ids(await offline.songsOf(offline.artists[2])), ['deep']);
+});
+
 test('what a slow part costs: the one who asked hears of it after ten seconds, not never', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   network(t, published());
@@ -129,6 +157,43 @@ test('what a slow part costs: the one who asked hears of it after ten seconds, n
   const songs = assert.rejects(side.songsOf(side.artists[0]), /Nothing came/);
   t.mock.timers.tick(10_000);
   await songs;
+});
+
+test('what is here already is not asked for again, and nobody waits for it', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  /** Until this is settled, with the clock at a stand but for the steps the page makes between two pieces of work. */
+  const soon = async (work) => { let done = false; work.finally(() => { done = true; }).catch(() => {}); for (let i = 0; i < 500 && !done; i++) { await new Promise(setImmediate); t.mock.timers.tick(1); } assert.ok(done, 'within half a second'); return work; };
+  const held = (net, part) => { const get = globalThis.fetch; globalThis.fetch = (address) => (address.includes(part) ? (net.asked.push(address), new Promise(() => {})) : get(address)); return () => { globalThis.fetch = get; }; };
+
+  // Every song and every photo came after the first video. From then on the connection may be as bad as it likes.
+  let net = network(t, published()), side = await openCatalogue({ pool, start: START });
+  await soon(Promise.all([side.allSongs(), side.photos()]));
+  let free = held(net, 'artists/');
+  for (const [artist, own] of [[side.artists[0], ['best', 'deep']], [side.artists[1], ['best', 'mid']], [side.artists[2], ['deep']]]) assert.deepEqual(ids(await soon(side.songsOf(artist))), own);
+  assert.equal(side.portraits.Ann.img, 'ann.jpg');
+  assert.deepEqual(net.names(), ['start.0.json', 'songs.0.json', 'photos.0.json'], 'not one request for an artist');
+  free();
+
+  // They come while somebody waits for an artist whose own part is held up.
+  net = network(t, published());
+  side = await openCatalogue({ pool, start: START });
+  free = held(net, 'artists/');
+  const waiting = side.songsOf(side.artists[0]);
+  await soon(Promise.all([side.allSongs(), side.photos()]));
+  assert.deepEqual(ids(await soon(waiting)), ['best', 'deep']);
+  assert.equal(side.portraits.Ann.img, 'ann.jpg', 'with the photo');
+  free();
+
+  // The songs are here, the photos are not: a photo is worth two seconds, not ten.
+  net = network(t, published());
+  side = await openCatalogue({ pool, start: START });
+  await soon(side.allSongs());
+  free = held(net, 'artists/');
+  const without = side.songsOf(side.artists[0]);
+  await new Promise(setImmediate);
+  t.mock.timers.tick(2000);
+  assert.deepEqual(ids(await soon(without)), ['best', 'deep']);
+  assert.equal(side.portraits.Ann, undefined);
 });
 
 test('the deck that the page works with has the songs of the rules, and is made of the data it gets', () => {
