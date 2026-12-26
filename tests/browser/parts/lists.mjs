@@ -313,6 +313,34 @@ export default [...SIZES.map((at) => ({
     }
     assert.ok(met, 'there are such songs');
   },
+})), ...[[390, 844]].map((at) => ({
+  name: `lists: "Next" is the song that comes next ${at.join('x')}`, seconds: 5,
+  async run(page) {
+    const { evaluate, until, click, text, size } = page, top = top100(songs);
+    await size(at);
+    await open(page, kpop, '#top100');
+    // The last one of a Top 10: next is the first. In a longer chart it is number 11.
+    await click('#r10');
+    await evaluate('document.querySelectorAll("#chart .row")[9].click()');
+    await until('__yt.length === 1');
+    assert.equal(await text('#tNext'), `Next: ${bare(top[0].t)}`);
+    const wanted = async (at) => {
+      assert.equal(await text('#tNext'), `Next: ${bare(top[at].t)}`);
+      const from = await evaluate('__yt.length');
+      await click('#tNext');
+      await until(`__yt.length === ${from + 1}`);
+      assert.equal(await evaluate('__yt.at(-1).videoId'), top[at].id);
+    };
+    await click('#r50');
+    await wanted(10);
+    await evaluate('document.querySelectorAll("#chart .row")[9].click()');
+    await click('#r10');
+    await wanted(0);
+    await evaluate('document.querySelectorAll("#chart .row")[9].click()');
+    await evaluate(`location.hash = 'top100=s.${top[70].id}'`);
+    await until('document.querySelector("#r100").getAttribute("aria-pressed") === "true"');
+    await wanted(10);
+  },
 })), ...[...SIZES, [320, 640]].map((at) => ({
   name: `lists: the keyboard stays in sight when a row plays ${at.join('x')}`, seconds: 10,
   async run(page) {

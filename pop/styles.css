@@ -117,6 +117,12 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 
+/* ---------- a name from the collection, while a round or a video is here ---------- */
+/* A question: as high as it is, so that what it is about stays in sight. */
+.side .ask { inset: auto auto 0 0; height: auto; }
+:is(.side, .up) .ask { padding-top: 24px; }
+.ask p { margin-top: 8px; }
+
 /* ---------- top 100 ---------- */
 .chart-head, .method { padding: 0 24px; }
 .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }

@@ -126,6 +126,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
       mark: (i) => (i === 0 ? '1' : (i + 1) % (range === 10 ? 1 : range === 50 ? 5 : 10) === 0 ? String(i + 1) : null),
     }, Math.min(at, count - 1), { soft: true });
     mark(Math.min(at, count - 1));
+    if (current) nameNext();
   }
   for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
     if (phase !== 'rest' || range === n) return;
@@ -174,6 +175,11 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   // ---------- the video ----------
   /** The row below, round again after the last one on show. */
   const nextOf = (song) => { const i = TOP.indexOf(song), count = Math.min(i < range ? range : 100, TOP.length); return i < 0 || count < 2 ? null : TOP[(i + 1) % count]; };
+  function nameNext() {
+    const next = nextOf(current);
+    $('#tNext').hidden = !next;
+    if (next) $('#tNext').textContent = `Next: ${bare(next.t)}`;
+  }
   function renderStrip(song) {
     const items = [...numbers(song), ...(config.moreStats?.(song) ?? [])], strip = $('#tStats');
     strip.hidden = !items.length;
@@ -182,14 +188,13 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   function play(song, isNew = false) {
     phase = 'rest';
     current = song;
-    const [title, note] = split(song.t), heading = result.querySelector('h2'), next = nextOf(song);
+    const [title, note] = split(song.t), heading = result.querySelector('h2');
     heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
     heading.classList.toggle('long', title.length > 22);
     result.querySelector('.by').textContent = `No. ${song.o}, ${byline(modelOf(song))}`;
     result.querySelector('.new').hidden = !isNew;
     renderStrip(song);
-    $('#tNext').hidden = !next;
-    if (next) $('#tNext').textContent = `Next: ${bare(next.t)}`;
+    nameNext();
     result.hidden = false;
     for (const li of list.children) li.classList.toggle('playing', li.dataset.id === song.id);
     desk.hub('Pick another', press, { dark: true });

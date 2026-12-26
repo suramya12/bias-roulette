@@ -435,7 +435,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   function askFirst(next, spins, act) {
     const name = bare(next.name), video = phase === 'watch', go = spins ? `spin for ${name}` : `go to ${name}`;
     $('#dropTitle').textContent = video ? 'Leave this video?' : 'End this showdown?';
-    $('#dropWhat').textContent = video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} has won, and the song is next.` : 'The finalists so far will be gone.';
+    $('#dropWhat').textContent = video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} is chosen, and the song is next.` : 'The finalists so far will be gone.';
     $('dialog [data-close]').textContent = video ? 'Keep the video' : 'Keep the showdown';
     $('dialog .yes').textContent = video ? `Leave it, ${go}` : `End it, ${go}`;
     yes = act;
