@@ -54,6 +54,23 @@ test('the wheel can be marked while Spin has all of them, and a cup can still be
   assert.equal(setup([]).deck.mine.any, false);
 });
 
+test('a cup is drawn from exactly the artists on the dial, and from the dial as it is when it is asked for', async () => {
+  const named = (from, to) => artists.slice(from, to), wheel = { on: 'all', left: true, dial: named(25, 35), pool: () => wheel.dial, mine: () => named(0, 20) };
+  const deck = createDeck({ config: { noun: 'artist' }, deck: { artists }, top, portraits: {}, wheel, songsOf: async (artist) => songs.filter(({ by }) => by === artist.name), allSongs: async () => songs });
+  const drawn = (kind) => deck.draw(kind, 8, 'mine').map((code) => deck.entrant(kind, code)).map((who) => (kind === 'song' ? who.song.by : who.name)), on = (list) => (name) => list.some((artist) => artist.name === name);
+  assert.deepEqual([deck.mine, deck.wheelName], [{ any: true, on: true }, 'All artists, unfinished'], 'unfinished only is a wheel of its own, also with nobody marked');
+  await deck.gather();
+  assert.deepEqual([deck.count('artist', 'mine'), deck.count('song', 'mine')], [10, 60], 'the marked ones who are finished are not in it');
+  for (const kind of ['song', 'artist']) assert.ok(drawn(kind).every(on(named(25, 35))), kind);
+  wheel.dial = named(5, 13);
+  await deck.gather();
+  for (const kind of ['song', 'artist']) assert.ok(drawn(kind).every(on(named(5, 13))), `${kind}, after the wheel has changed`);
+  wheel.dial = [];
+  assert.equal(deck.mine.any, false);
+  Object.assign(wheel, { on: 'all', left: false });
+  assert.deepEqual([deck.mine, deck.wheelName], [{ any: true, on: false }, 'My wheel'], 'everybody is on the dial: the marked ones can still be chosen');
+});
+
 test('a song of a saved cup that is not in memory is fetched, and only what the deck does not have is gone', async () => {
   const { deck, asked } = setup([]), far = songs.at(-1), other = setup([far.by]).deck;
   await other.gather();

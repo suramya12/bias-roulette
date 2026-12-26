@@ -1,7 +1,8 @@
-// The cups of one side in localStorage, newest first: { v: 1, cups: [{ cup, picks, by, friend? }] }.
+// The cups of one side in localStorage, newest first: { v: 1, cups: [{ cup, picks, by, from?, friend? }] }.
 //   cup     The entrants, as in a link without choices (link.js).
 //   picks   What was chosen so far: '0110…'. Shorter than the cup while it is being played.
 //   by      Who plays it: the mark in the links this browser makes of this cup (link.js).
+//   from    'mine' when it was drawn from the visitor's wheel: the next new cup is too. Not there for the best known ones.
 //   friend  The link that brought this cup here, with the friend's choices. For the comparison.
 // Finished cups stay in the list: a friend who sends the same cup back is compared at once.
 // Whatever is stored goes through the same reader as a link, so a damaged value is dropped, never used.
@@ -18,7 +19,7 @@ function read(entry) {
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
-  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend };
+  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend, ...(entry.from === 'mine' ? { from: 'mine' } : {}) };
 }
 
 /** Text -> [{ kind, cup, friend }], newest first. Anything unusable is left out. */
@@ -35,7 +36,7 @@ export const keyOf = ({ kind, cup }) => encodeCup(kind, createCup(cup.entrants))
 
 export function writeCups(cups) {
   return JSON.stringify({ v: 1, cups: cups.slice(0, KEEP).map((game) => ({
-    cup: keyOf(game), picks: game.cup.picks.join(''), ...(game.by ? { by: game.by } : {}), ...(game.friend ? { friend: encodeCup(game.kind, game.friend) } : {}),
+    cup: keyOf(game), picks: game.cup.picks.join(''), ...(game.by ? { by: game.by } : {}), ...(game.from ? { from: game.from } : {}), ...(game.friend ? { friend: encodeCup(game.kind, game.friend) } : {}),
   })) });
 }
 

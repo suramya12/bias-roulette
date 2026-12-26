@@ -44,9 +44,6 @@ export function createView(section, context) {
   stage.hidden = opening.hidden = loading.hidden = true;
   const wheel = createWheel(desk, { onPress: () => cannotChoose() });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
-  // where the last cup of this visit was drawn from
-  let source = 'all';
-  const again = () => { const { kind, cup } = game(), size = cup.entrants.length; start(kind, size, deck.fits(kind, size, source) === size ? source : 'all'); };
   const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
   section.replaceChildren(live, loading, opening, stage, result.node, sheet.node);
   section.classList.add('cup');
@@ -321,33 +318,47 @@ export function createView(section, context) {
     wheel.cancel();
     sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
   }
-  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null });
+  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from } : {}) });
   function start(kind, size, from = 'all') {
-    source = from;
     const next = draw(kind, deck.fits(kind, size, from), from);
-    whenLoaded([next], () => { store.open(next); begin('New cup. '); });
+    whenLoaded(songsFor([next]), () => { store.open(next); begin('New cup. '); });
+  }
+  /** Another one like the cup on screen. One from the wheel is drawn from the wheel as it is now, which may have changed. */
+  function again() {
+    const { kind, cup, from } = game(), size = cup.entrants.length, best = `Top ${deck.count(kind)}`;
+    if (from !== 'mine') { start(kind, size); return; }
+    if (!deck.mine.any) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
+    whenLoaded(() => [deck.gather()], () => {
+      if (deck.fits(kind, size, from) === size) { start(kind, size, from); return; }
+      open({
+        large: 'Your wheel is too small', small: true, text: `A cup of ${size} needs ${size} ${deck.plural(kind)}. Your wheel has ${deck.count(kind, from) || 'none'}.`,
+        hub: best, act: () => start(kind, size), other: [button('text-btn', 'Choose another cup', openSheet)],
+      });
+      drawn = '';
+    });
   }
   /**
-   * Songs come when they are asked for. The screen stays as it is until those of these cups are there, and then() runs at
-   * once when they are. Only the last question counts.
+   * Songs come when they are asked for. The screen stays as it is until what ask() waits for is there, and then() runs at
+   * once when there is nothing to wait for. Only the last question counts.
    */
   let asked = 0;
-  function whenLoaded(cups, then) {
-    const mine = ++asked, waits = cups.map(({ kind, cup }) => deck.need(kind, cup.entrants)).filter(Boolean);
+  const songsFor = (cups) => () => cups.map(({ kind, cup }) => deck.need(kind, cup.entrants)).filter(Boolean);
+  function whenLoaded(ask, then) {
+    const mine = ++asked, waits = ask();
     if (!waits.length) { then(); return; }
     loading.hidden = screen !== null;
     Promise.all(waits).then(() => { if (mine === asked) { loading.hidden = true; then(); } }, (error) => {
       console.warn('Could not load the songs of a cup.', error);
       if (mine !== asked) return;
       loading.hidden = true;
-      open({ large: 'The songs did not load', small: true, text: 'Check the connection.', hub: 'Try again', act: () => whenLoaded(cups, then) });
+      open({ large: 'The songs did not load', small: true, text: 'Check the connection.', hub: 'Try again', act: () => whenLoaded(ask, then) });
       drawn = '';
     });
   }
   /** Go on with the cup that was begun and left. */
   function goBack() {
     const waiting = store.waiting();
-    if (waiting) whenLoaded([waiting], () => { store.open(store.find(waiting) ?? waiting); begin(); });
+    if (waiting) whenLoaded(songsFor([waiting]), () => { store.open(store.find(waiting) ?? waiting); begin(); });
   }
   /** The cup in the store comes on screen, because a button was pressed. */
   function begin(words) {
@@ -395,6 +406,7 @@ export function createView(section, context) {
   /** over: above the large words. text: below them. small: a sentence, not a number. hub, act: the one main thing. other: buttons for the rest. */
   function open({ over = '', large, text = '', small = false, hub, act = null, other = [] }) {
     dropPlayer();
+    result.clear();
     wheel.cancel();
     show('opening');
     const name = el('h2', 'cup-large');
@@ -441,7 +453,7 @@ export function createView(section, context) {
     // Equal choices do not make it mine: a friend can answer with the same ones. The mark does (link.js).
     const own = !!mine && isDone(link.cup) && (link.by ?? null) === mine.by;
     const friend = !own && isDone(link.cup) ? link.cup : mine?.friend ?? null;
-    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, friend });
+    store.open({ ...mine, kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, friend });
     return { note: own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : '' };
   }
 
@@ -473,7 +485,7 @@ export function createView(section, context) {
   return {
     resume(payload) {
       const link = payload ? decodeCup(payload) : {};
-      whenLoaded([link.ok && link, game()].filter(Boolean), () => resume(payload));
+      whenLoaded(songsFor([link.ok && link, game()].filter(Boolean)), () => resume(payload));
     },
     /** Off screen. An answer on screen is finished at once; a dial that turns is called off, nothing is chosen. */
     stop() {

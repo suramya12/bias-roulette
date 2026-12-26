@@ -50,6 +50,18 @@ test('the newest cup that was begun is offered, wherever it stands in the list',
   assert.deepEqual(createStore('t.cup').waiting(), game('old', [1]), 'also after a reload');
 });
 
+test('a cup from the wheel is still one after a reload, and only that is stored', () => {
+  const store = createStore('t.cup');
+  store.open({ ...game('a', [1]), from: 'mine' });
+  assert.equal(createStore('t.cup').current().from, 'mine');
+  store.open(game('b', [1]));
+  assert.equal('from' in createStore('t.cup').current(), false);
+  assert.equal(createStore('t.cup').waiting().from, 'mine', 'it belongs to the cup, not to the visit');
+  const damaged = JSON.parse(saved.get('t.cup'));
+  damaged.cups.forEach((entry) => { entry.from = 'elsewhere'; });
+  assert.ok(readCups(JSON.stringify(damaged)).every((one) => !('from' in one)));
+});
+
 test("the friend's choices stay with the cup", () => {
   const store = createStore('t.cup');
   store.open(game('a', [1], cup('a', FULL)));

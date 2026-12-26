@@ -83,7 +83,7 @@ export function createSheet({ deck, onStart, onBack }) {
     fresh.replaceChildren(el('h3', '', 'New cup'),
       range('Of what', ['song', 'artist'], () => kind, deck.label, (value) => change({ kind: value }), (value) => (deck.fits(value, Infinity, from) ? null : 'none')),
       range('How many', SIZES, () => size, String, (value) => change({ size: value }), short),
-      ...(deck.mine.any ? [range('From', ['all', 'mine'], () => from, (value) => (value === 'mine' ? 'My wheel' : `Top ${deck.count(kind)}`), (value) => { chosen = true; change({ from: value }); }, (value) => (value === 'mine' && !ready ? 'not loaded' : null))] : []),
+      ...(deck.mine.any ? [range('From', ['all', 'mine'], () => from, (value) => (value === 'mine' ? deck.wheelName : `Top ${deck.count(kind)}`), (value) => { chosen = true; change({ from: value }); }, (value) => (value === 'mine' && !ready ? 'not loaded' : null))] : []),
       ...(ready === null ? [el('p', 'cup-why', 'The songs of your wheel did not load.')] : why ? [el('p', 'cup-why', why)] : []),
       start);
     start.textContent = `Draw ${size} ${deck.plural(kind)}`;

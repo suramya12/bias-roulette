@@ -3,6 +3,7 @@ import { artistModel, button, creditLine, el, makeCard, songModel } from '../car
 import { FAMILY, bare, fitName, fitPoster, linesOf } from '../type.js';
 import { photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
+import { nameOf } from '../picks/wheel.js';
 import { codeOf } from './link.js';
 import { SIZES, drawEntrants } from './rules.js';
 
@@ -17,8 +18,9 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
  * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
  *
- * Not every song is in memory. need() asks for what some entrants are made of, gather() for the songs of my wheel; what is
- * known already is not asked for again. from: 'all', the best known ones of the side, or 'mine', the artists of my wheel.
+ * Not every song is in memory. need() asks for what some entrants are made of, gather() for the wheel as it is now and its
+ * songs; what is known already is not asked for again. from: 'all', the best known ones of the side, or 'mine', the wheel
+ * that gather() found: exactly the artists on the dial of Spin. When everybody is there it is the ones the visitor marked.
  */
 export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portraits }) {
   const idOf = { song: (s) => s.id, artist: (a) => a.name }, keyOf = { song: (s) => s.by, artist: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name) };
@@ -33,10 +35,11 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
     const lists = await Promise.all(artists.map((artist) => songsOf(artist)));
     lists.forEach((songs, i) => { theirs.set(artists[i], songs); learn(songs); });
   }
-  const mine = () => (wheel.on === 'mine' ? wheel.pool() : wheel.mine());
+  const chosen = () => wheel.on === 'mine' || !!wheel.left, mine = () => (chosen() ? wheel.pool() : wheel.mine());
+  let gathered = [];
   const pool = (kind, from) => {
     if (from !== 'mine') return best[kind];
-    return kind === 'artist' ? mine() : [...new Set(mine().flatMap((artist) => theirs.get(artist) ?? []))].sort((a, b) => a.o - b.o);
+    return kind === 'artist' ? gathered : [...new Set(gathered.flatMap((artist) => theirs.get(artist)))].sort((a, b) => a.o - b.o);
   };
 
   function entrant(kind, code) {
@@ -70,9 +73,14 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
       const missing = codes.map((code) => byCode.artist.get(code)).filter((artist) => artist && !theirs.has(artist));
       return missing.length ? ask(missing) : null;
     },
-    /** My wheel: is there one, does the dial of Spin have it, and its songs. */
-    get mine() { return { any: mine().length > 0, on: wheel.on === 'mine' }; },
-    gather: () => ask(mine().filter((artist) => !theirs.has(artist))),
+    /** My wheel: is there one, does the dial of Spin have it, what it is called there, and its songs. */
+    get mine() { return { any: mine().length > 0, on: chosen() }; },
+    get wheelName() { return chosen() ? nameOf(wheel, config.noun) : 'My wheel'; },
+    async gather() {
+      const artists = mine();
+      await ask(artists.filter((artist) => !theirs.has(artist)));
+      gathered = artists;
+    },
     /** How many a cup of this kind can be drawn from, and the largest cup that is not larger than `size`, or null. */
     count: (kind, from) => pool(kind, from).length,
     fits: (kind, size = Infinity, from = 'all') => { const n = pool(kind, from).length; return SIZES.findLast((one) => one <= size && one <= n) ?? null; },
