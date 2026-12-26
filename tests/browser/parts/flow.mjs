@@ -32,6 +32,13 @@ export default SIDES.map((side) => ({
     const last = await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.last'))`);
     assert.ok(last.song && last.artist, `${side.id}: the home page can say what was last`);
     let videos = await evaluate('__yt.length');
+    // Share: a picture of this result, and the video goes on.
+    await evaluate(`HTMLAnchorElement.prototype.click = function () { window.savedAs = this.download; }`);
+    await click('#roulette .share');
+    await until('window.savedAs && !document.querySelector("#roulette .share").disabled');
+    assert.equal(await evaluate('window.savedAs'), `bias-roulette-${side.id}.png`);
+    assert.equal(await text('#roulette .said'), 'Picture saved.');
+    assert.equal(await evaluate('__yt.length'), videos, `${side.id}: Share leaves the video alone`);
     // Another song of the same artist, never the same one again.
     if (await evaluate('!document.querySelector(".another").hidden')) {
       await click('.another');
@@ -58,7 +65,7 @@ export default SIDES.map((side) => ({
     assert.equal(await count('#colWon > li'), 120);
     // Top 100: the hub reaches the video, the numbers and Next.
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     assert.equal(await text('h1'), `${side.label} Top 100`, `${side.id}: Top 100 heading`);
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".sides a")].map(a => a.getAttribute("href"))'),
       links('top100', side.id).map((entry) => entry.split('|')[1]), `${side.id}: the music sheet keeps the mode`);

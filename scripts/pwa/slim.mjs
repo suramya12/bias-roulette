@@ -1,9 +1,26 @@
 // Makes the published copy smaller without changing what a visitor sees. The files in the repository stay as they are.
 
+import { top100 } from '../../pop/src/game.js';
+
+/**
+ * What no page reads. The numbers of a song (s: streams, v: views) are shown in the Top 100 only, and they are a quarter of the file.
+ * A page that begins to read one of these needs it taken off this list: tests/browser/parts/data.mjs says so.
+ */
+export const UNREAD = {
+  artists: ['latin', 'bias', 'nBand', 'nSolo', 'color'],
+  songs: ['latin', 'band', 'composer', 'stars', 'backups'],
+  songsOutsideTop100: ['s', 'v'],
+};
+const without = (x, fields) => Object.fromEntries(Object.entries(x).filter(([key]) => !fields.includes(key)));
+
 /** A side's data.json with only what can be won there: `won` is collectible(data, pool) from pop/src/deck.js. */
 export function slimData(data, won) {
-  const artists = new Set(won.artists), songs = new Set(won.songs);
-  return { ...data, artists: data.artists.filter((a) => artists.has(a)), songs: data.songs.filter((s) => songs.has(s)) };
+  const artists = new Set(won.artists), songs = new Set(won.songs), top = new Set(top100(data.songs));
+  return {
+    ...data,
+    artists: data.artists.filter((a) => artists.has(a)).map((a) => without(a, UNREAD.artists)),
+    songs: data.songs.filter((s) => songs.has(s)).map((s) => without(s, top.has(s) ? UNREAD.songs : [...UNREAD.songs, ...UNREAD.songsOutsideTop100])),
+  };
 }
 
 /** Portraits (and their credits) of the artists that are left. */

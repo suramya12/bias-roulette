@@ -42,7 +42,7 @@ function createBar() {
     const waits = !!job && OPEN.includes(job.status), saved = job?.status === 'done' && !job.missing;
     rest(save, waits || saved);
     save.textContent = saved ? 'Saved' : waits ? 'In the queue' : 'Save song';
-    toQueue.hidden = !state.open;
+    toQueue.hidden = state.open < 2; // one song: its own row says it
     if (state.open) toQueue.textContent = describe(state).full;
   };
   const render = () => { if (state) keepFocus(node, draw, () => [save]); };
@@ -62,8 +62,13 @@ document.addEventListener('bias:video', (event) => {
   const bar = bars.get(host);
   shown.add(bar);
   host.after(bar.node); // under the player, never over it
+  bar.host = host;
+  align();
   bar.play(event.detail);
 });
+/** On a phone the player goes from edge to edge, the words under it do not. */
+const align = () => eachBar(({ host, node }) => node.classList.toggle('co-edge', host.getBoundingClientRect().left < 8));
+addEventListener('resize', () => requestAnimationFrame(align));
 function eachBar(work) {
   for (const bar of shown) if (bar.node.isConnected) work(bar); else shown.delete(bar);
 }

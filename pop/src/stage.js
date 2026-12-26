@@ -21,6 +21,7 @@
 //   brake()                          At rest within a second, on the same result.
 //   land(), cancel()                 At rest now: on the result, or where it is (the spin gives null).
 //   turn(by), goTo(index)            A few names on or back, or to one name, without a draw.
+//   follow(index)                    Run along to a name without a sound, for a list that is scrolled. on.tick is not called.
 //   flood()                          The hub's colour runs over the face: something was won.
 //   index, moving
 //   focusHub()                       The hub takes the keyboard, when the button that had it goes away.
@@ -84,11 +85,12 @@ export function measure() {
 /** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
 export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
-  let current = null, area = null, pressed = -Infinity;
+  let current = null, area = null, pressed = -Infinity, chase = null; // chase: the index the dial runs along to
   const quiet = () => reduced.matches || document.hidden;
 
   const dial = new Dial(canvas, {
     tick(index, speed) {
+      if (chase !== null) { describe(); return; }
       sound.tick();
       if (sound.enabled && speed < 30 && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(4);
       current.on.tick?.(index, speed);
@@ -96,6 +98,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     },
     grab(event) {
       if (!current || current.state.off) return false;
+      chase = null;
       if ((dial.turning.moving && !current.byHand) || current.busy) { press(event); return false; } // a press on a turning dial stops it, like the hub
       return !!(current.on.turned || current.on.flick);
     },
@@ -118,6 +121,19 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     desk.byHand = true;
     dial.wake();
     try { return await motion; } finally { desk.byHand = false; }
+  }
+
+  /** One frame of follow(): a part of what is left of the way. */
+  let seen = 0;
+  function run(now) {
+    const { turning } = dial, gone = Math.min(now - seen, 50);
+    seen = now;
+    if (chase === null || turning.motion) { chase = null; return; }
+    const { count } = turning, way = mod(chase - turning.p, count), left = way > count / 2 ? way - count : way;
+    const last = Math.abs(left) < 0.02;
+    turning.hold(last ? Math.round(turning.p + left) : turning.p + left * (1 - Math.exp(-gone / 70)), 0);
+    dial.wake();
+    if (last) chase = null; else requestAnimationFrame(run);
   }
 
   /** Say what the pointer is on, for a screen reader on the slider. */
@@ -147,6 +163,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     const { label: words = '', off = false, dark = false } = current.state;
     if (label.textContent !== words) label.textContent = words;
     hub.classList.toggle('long', words.length > 11);
+    hub.classList.toggle('lines', words.length > 14);
     hub.setAttribute('aria-disabled', String(off)); // `disabled` would drop the focus
     document.body.classList.toggle('dark-hub', dark);
   }
@@ -190,6 +207,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
       async engrave(band, at = 0, { soft = false } = {}) {
         Object.assign(desk.state, { band, at });
         if (desk !== current) return;
+        chase = null;
         const change = () => { if (desk === current && desk.state.band === band) { dial.engrave(band, at); describe(); } };
         if (soft) await dial.swap(change); else change();
       },
@@ -211,12 +229,14 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
           return Promise.resolve(index);
         }
         dial.flush();
+        chase = null;
         const { turning } = dial, motion = flick ? turning.flick(flick, index) : turning.spinTo(index, { least, seconds });
         dial.wake();
         return motion;
       },
       turn(by, { still = false } = {}) {
         if (desk !== current) return;
+        chase = null;
         const { turning } = dial;
         if (still || quiet()) { turning.cancel(); turning.hold(Math.round(turning.p) + by); dial.wake(); desk.on.turned?.(turning.index); return; }
         moving(desk, turning.glide(by)).then((at) => { if (at !== null) desk.on.turned?.(at); });
@@ -224,7 +244,14 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
       goTo(index) {
         const { count } = desk.state.band, way = mod(index - desk.index, count), by = way > count / 2 ? way - count : way;
         if (desk !== current || quiet() || !by) { desk.state.at = index; if (desk === current) { dial.engrave(desk.state.band, index); describe(); } return; }
+        chase = null;
         moving(desk, dial.turning.glide(by));
+      },
+      follow(index) {
+        if (desk !== current || quiet()) { desk.state.at = index; if (desk === current && dial.turning.index !== index) { dial.engrave(desk.state.band, index); describe(); } return; }
+        if (dial.turning.motion || (chase === null && dial.turning.index === index)) return;
+        if (chase === null) { seen = performance.now(); requestAnimationFrame(run); }
+        chase = index;
       },
       brake() { if (desk.moving) dial.turning.brake(); },
       land() { if (desk === current) dial.land(); },
@@ -253,6 +280,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     show({ id }) {
       const next = this.desk({ id }), first = !current;
       if (next === current) return;
+      chase = null;
       if (current) { dial.land(); current.state.at = dial.turning.index; }
       current = next;
       dial.colors ??= view.colors;

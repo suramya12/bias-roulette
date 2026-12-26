@@ -30,7 +30,7 @@
 //
 //   context (one frozen object, the same for every mode)
 //     side        'kpop' | 'pop' | 'anime' | 'bollywood'
-//     config      What the side's entry file passed to start(): label, noun, storage, statStrip ...
+//     config      What the side's entry file passed to start(): label, noun, storage, chartMethod ...
 //     data        The side's data.json: { artists, songs, updated }
 //     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
 //     songsById   Map(id -> song), over all of data.songs
@@ -45,6 +45,8 @@
 //     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
 //     songCard(song), artistCard(artist) -> element
 //                 Picture and name, as in the Collection.
+//     share({ name, song, by }) -> what to tell the visitor
+//                 The result as a picture to send (src/share-card.js), handed to the device or saved.
 //     createPlayer(host, { onPlay, onEnd, onFail, onBlocked }) -> { play, cue, pause, stop, ... }
 //                 The only way to show a video. player.js keeps YouTube's rules for every caller.
 //                 host is an element with the class "player". Never put anything over it.

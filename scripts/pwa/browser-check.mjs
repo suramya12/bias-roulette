@@ -111,6 +111,13 @@ const checks = {
     await page.go(`${site.url}anime`);
     assert.match(await page.eval('document.querySelector("main").innerText'), /No connection\s+Anime opens without one after you have visited it once online/);
     assert.deepEqual(await page.eval('[...document.links].map((link) => link.textContent)'), ['Pop & Latin'], 'only what is there');
+    assert.equal(await page.eval('document.fonts.ready.then(() => document.fonts.check("600 20px Instrument Sans"))'), true, 'in the letters of the site, from the copy');
+    for (const [width, height] of [[320, 640], [844, 390], [1440, 900]]) {
+      await page.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
+      assert.deepEqual(await page.eval(`[...document.querySelectorAll('h1, p, button, a')].filter((node) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return left < 0 || right > innerWidth || top < 0 || bottom > innerHeight; }).map((node) => node.textContent)`), [], `all of it is in sight at ${width}`);
+    }
+    await page.eval('window.first = true; document.querySelector("button").click()');
+    await page.until('!window.first && document.querySelector("h1")?.textContent === "No connection"'); // "Try again" asks again
     await page.eval('document.links[0].click()');
     await page.until(`location.pathname.endsWith('/pop/') && ${STARTED}`);
     await page.go(`${site.url}anime/`);
@@ -204,6 +211,46 @@ const checks = {
     slow.go(`${site.url}pop/`).catch(() => {}); // the page never counts as loaded
     await slow.until('location.pathname.endsWith("/pop/") && document.querySelector("#tab-collection")?.disabled === false');
     assert.equal(await slow.eval('document.fonts.check("1rem Instrument Sans")'), false, 'the font is not there');
+  },
+
+  async 'an address that leads nowhere says so, and leads on'({ site, visitor }) {
+    const page = await visitor.tab();
+    await page.go(`${site.url}no/such/page`);
+    assert.equal(await page.eval('document.querySelector("h1").textContent'), 'Nothing here');
+    assert.equal(await page.eval('document.fonts.ready.then(() => document.fonts.check("600 20px Instrument Sans"))'), true, 'the font comes from any address');
+    assert.deepEqual(page.errors.filter((text) => !/status of 404.*no\/such\/page/.test(text)), []);
+    await page.eval('document.links[1].click()');
+    await page.until(`location.pathname.endsWith('/kpop/') && ${STARTED}`);
+  },
+
+  async 'from the home page into a side the ring becomes the dial, every time, and never with reduced motion'({ site, visitor }) {
+    // Chrome drops the transition when it reaches the body before it knows the styles: scripts/pwa/early.js holds it back.
+    const page = await visitor.tab({ width: 1440, height: 900, before: `addEventListener('pagereveal', ({ viewTransition }) => {
+      window.moved = viewTransition ? viewTransition.ready.then(() => document.getAnimations().some((a) => a.effect.pseudoElement === '::view-transition-group(ring)'), String) : false; });
+      addEventListener('pagehide', () => { delete window.moved; });` });
+    await alone(page);
+    const press = async (k) => {
+      await page.go(site.url);
+      await page.until('[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4');
+      await wait(400); // pressed in the very moment it is drawn, about one visit in thirty has no transition. Nobody is that quick
+      const point = await page.eval(`(() => { const r = document.querySelectorAll('.band b')[${k}].getBoundingClientRect(); return { x: r.x + 20, y: r.y + 60 }; })()`);
+      for (const type of ['mousePressed', 'mouseReleased']) await page.cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount: 1, ...point });
+      await page.until(`location.pathname.endsWith('/${SIDES[k]}/') && ${STARTED}`);
+      await page.until('"moved" in window');
+      return page.eval('moved');
+    };
+    for (let i = 0; i < 8; i++) assert.equal(await press(i % 4), true, `${SIDES[i % 4]}, visit ${i + 1}`);
+    await page.eval('history.back()');
+    await page.until('document.querySelectorAll(".band").length === 4 && "moved" in window');
+    assert.equal(await page.eval('moved'), true, 'and back');
+    await page.until('[...document.querySelectorAll(".band")].every((band) => !band.style.viewTransitionName)');
+    await wait(400);
+    await page.eval('document.querySelector("#collection").click()');
+    await page.until('location.hash === "#collection" && "moved" in window');
+    assert.notEqual(await page.eval('moved'), true, 'the dial of the Collection stands elsewhere: nothing flies there');
+    await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    assert.equal(await press(1), false, 'with reduced motion');
+    assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);
   },
 
   async 'without a connection every side opens, spins, picks and shows the Collection'({ site, visitor, stop, start }) {

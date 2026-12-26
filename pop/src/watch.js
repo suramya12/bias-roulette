@@ -1,6 +1,8 @@
-// The lines under the video in Spin: title, who it is by, "New in your collection", another song. All of them are in
-// sight when the video starts, on a small phone too. When they do not fit they first stand closer, then a long list of
-// names is counted ("and 3 more"), and the show a song is from, which was just on the dial, is left out. In a window that is still too low the last line fades out: the page goes on below.
+// The lines under the video in Spin: title, who it is by, "New in your collection", another song, Share. All of them are in
+// sight when the video starts, on a small phone too. When they do not fit they first stand closer, then "New" stands for
+// "New in your collection", so that the last line stays one line, then a long list of names is counted ("and 3 more"), and
+// the show a song is from, which was just on the dial, is left out. In a window that is still too low the last line fades
+// out: the page goes on below.
 import { byline, el } from './cards.js';
 import { split } from './type.js';
 
@@ -10,7 +12,7 @@ export const watchMarkup = `
     <div class="watch-text">
       <h2></h2>
       <p class="by"></p>
-      <div class="after"><p class="new" hidden>New in your collection</p><button class="text-btn another" type="button"></button></div>
+      <div class="after"><p class="new" hidden></p><button class="text-btn another" type="button"></button> <button class="text-btn share" type="button">Share</button></div>
     </div>
   </div>`;
 
@@ -28,19 +30,21 @@ export function writeWatch(section, { song, model, isNew, another }) {
   heading.classList.toggle('long', title.length > 22);
   $('.new').hidden = !isNew;
   $('.another').hidden = !another;
-  written.set(section, { by: [byline(model), byline(model), shortBy(song, model)], another });
+  $('.share').textContent = 'Share';
+  written.set(section, { by: [byline(model), byline(model), byline(model), shortBy(song, model)], another });
   dress(section, 0);
 }
 function dress(section, step) {
   const { by, another } = written.get(section);
   section.querySelector('.watch').classList.toggle('close', step > 0);
   section.querySelector('.another').textContent = step ? 'Another song' : another;
+  section.querySelector('.new').textContent = step > 1 ? 'New' : 'New in your collection';
   section.querySelector('.by').textContent = by[step];
 }
 /** Make it fit into the section as it is now. For a video on screen: the page is laid out for it. */
 export function fitWatch(section) {
   if (!written.has(section)) return;
-  for (let step = 0; step < 3; step++) {
+  for (let step = 0; step < 4; step++) {
     dress(section, step);
     if (section.scrollHeight <= section.clientHeight + 1) break;
   }

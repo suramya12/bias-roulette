@@ -24,7 +24,13 @@ async function changed(t, changes) {
 test('the published data gives the same wheel, Collection and Top 100, without the songs nobody can win', async () => {
   for (const [side, { pool }] of Object.entries(DECKS)) {
     const full = await json(`${side}/data/data.json`), slim = JSON.parse(text(`${side}/data/data.json`));
-    assert.deepEqual(collectible(slim, pool), collectible(full, pool), side);
+    // Every field is there with its value, but for the ones named here. That no page reads those is checked in tests/browser/parts/data.mjs.
+    const { artists, songs } = collectible(full, pool);
+    const expected = {
+      artists: artists.map(({ latin, bias, nBand, nSolo, color, ...rest }) => rest),
+      songs: songs.map(({ latin, band, composer, stars, backups, ...rest }) => { if (rest.o > 100) { delete rest.s; delete rest.v; } return rest; }),
+    };
+    assert.deepEqual(collectible(slim, pool), expected, side);
     assert.equal(slim.songs.length, collectible(full, pool).songs.length, side);
     assert.equal(slim.updated, full.updated);
     const photos = await json(`${side}/data/portraits.json`), kept = JSON.parse(text(`${side}/data/portraits.json`));
@@ -33,10 +39,10 @@ test('the published data gives the same wheel, Collection and Top 100, without t
   }
 });
 
-test('slim data keeps the order and drops only what cannot be won', () => {
-  const data = { updated: 'x', artists: [{ name: 'A', songs: ['1'] }, { name: 'B', songs: ['2'] }], songs: [{ id: '2' }, { id: '1' }] };
-  const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[1]] });
-  assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1'] }], songs: [{ id: '1' }] });
+test('slim data keeps the order and drops only what cannot be won and what no page reads', () => {
+  const data = { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'], color: '#fff' }, { name: 'B', songs: ['2'] }], songs: [{ id: '3', o: 1, s: 8, v: 9, latin: true }, { id: '2', o: 2, v: 7 }, { id: '1', o: 101, s: 6, v: 5, year: 2008, band: true }] };
+  const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[2], data.songs[0]] });
+  assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'] }], songs: [{ id: '3', o: 1, s: 8, v: 9 }, { id: '1', o: 101, year: 2008 }] });
   assert.deepEqual(slimPortraits({ B: 1, A: 2 }, slim), { A: 2 });
 });
 
@@ -160,6 +166,32 @@ test('the manifest and its icons', async () => {
     assert.match(text(page), /<link rel="manifest" href="(?:\.\.\/)?manifest\.webmanifest">/, page);
     assert.match(text(page), /Content-Security-Policy" content="[^"]*manifest-src 'self'; worker-src 'self'/, page);
   }
+});
+
+test('the pictures of the project have the size and the colours they say', async () => {
+  const size = (png) => `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+  assert.equal(size(site.files.get('og.png')), '1200x630');
+  const home = text('index.html');
+  for (const [name, content] of [['width', 1200], ['height', 630]]) assert.ok(home.includes(`property="og:image:${name}" content="${content}"`), name);
+  assert.equal(size(await readFile(path.join(root, '.github/social-preview.png'))), '1280x640', 'the size GitHub asks for');
+  // The first thing an installed copy shows is its background: that of the page, not a dark flash before a light one.
+  const manifest = JSON.parse(text('manifest.webmanifest')), ground = home.match(/theme-color" content="(#\w+)" media="\(prefers-color-scheme: light\)"/)[1];
+  assert.deepEqual([manifest.background_color, manifest.theme_color], [ground, ground]);
+  assert.match(await readFile(path.join(root, 'src/look.css'), 'utf8'), new RegExp(`--ground: ${ground}`));
+});
+
+test('an address that leads nowhere gets a page of the site: one file, with links to every side', () => {
+  const page = text('404.html'), base = new URL(text('index.html').match(/og:url" content="([^"]+)"/)[1]).pathname;
+  assert.doesNotMatch(page, /{{|<script/, 'every place is filled, and it needs no script');
+  // It is shown at any address, so nothing in it may be relative.
+  const named = [...page.matchAll(/(?:href="|url\(")([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(named.length >= 7);
+  for (const name of named) {
+    assert.ok(name.startsWith(base), name);
+    const file = name.slice(base.length);
+    assert.ok(site.files.has(/(?:^|\/)$/.test(file) ? `${file}index.html` : file), name);
+  }
+  assert.deepEqual([...page.matchAll(/<a href="[^"]+">([^<]+)/g)].map((m) => m[1]), ['Home', 'K-pop', 'Pop &amp; Latin', 'Anime', 'Bollywood']);
 });
 
 test('the offline copy of a page holds all it needs and nothing of the other sides', () => {

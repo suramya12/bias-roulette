@@ -1,114 +1,98 @@
-/* Loaded only by the local companion. Colours and letters come from the game's src/look.css, so
+/* Loaded only by the local companion. Colours, letters, sheets and buttons are those of the game's src/look.css, so
    these controls look the same on the home page and beside the player. */
-body {
-  --line: var(--rule); --muted: var(--mid); --lime: var(--ink); --gold: #7a4a00; --menu-bg: var(--ground); --dialog-bg: var(--ground); --bg: var(--ground);
-  --body: "Instrument Sans", system-ui, sans-serif; --display: var(--body); --faint: color-mix(in srgb, var(--ink) 6%, transparent); --firm: color-mix(in srgb, var(--ink) 12%, transparent);
-}
-@media (prefers-color-scheme: dark) { body { --gold: #ffda82; } }
-.co-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 14px; box-sizing: border-box;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--faint); color: var(--ink); font: 600 .9rem/1.1 var(--body); cursor: pointer; text-align: center;
-}
-.co-btn:hover { background: var(--firm); }
-.co-btn[aria-disabled=true] { opacity: .5; cursor: default; }
-.co-btn:focus-visible, .co-format:focus-visible, .co-panel input:focus-visible, .co-status:focus-visible, .co-file:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
-.co-main { border-color: var(--lime); color: var(--lime); min-height: 44px; padding-inline: 18px; }
-.co-btn[aria-pressed=true] { border-color: var(--lime); color: var(--lime); }
-.co-icon { width: 40px; padding: 0; }
-.co-link { border-color: transparent; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-.co-format { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--menu-bg); color: var(--ink); font: 600 .9rem var(--body); }
-.co-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.co-about, .co-note { color: var(--muted); font-size: .9rem; }
-.co-note { margin: 0; overflow-wrap: anywhere; }
-.co-say { margin: 10px 0 0; color: var(--gold); }
-.co-say.co-good { color: var(--ink); }
+.co-btn, .co-status { white-space: nowrap; }
+.co-btn:not(.choice-btn) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline 1.5px var(--rule); text-underline-offset: 5px; cursor: pointer; }
+.co-btn:not(.choice-btn):hover { text-decoration-color: currentColor; }
+.co-btn:not(.choice-btn):active { color: var(--accent); }
+.co-btn[aria-disabled=true], .co-btn[aria-disabled=true]:active { color: var(--mid); text-decoration-color: transparent; cursor: default; }
+.co-btn.co-main { font-size: 17px; }
+.co-link { font-weight: 500; }
+.co-file:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+.co-format { min-height: 44px; margin-left: -4px; border: 0; background: var(--ground); color: var(--mid); font: 500 15px "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
+.co-format:hover { color: var(--ink); }
+.co-line { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+.co-about, .co-note { color: var(--mid); font-size: 15px; }
+.co-note { overflow-wrap: anywhere; }
+.co-say { font-size: 15px; font-weight: 600; }
+.co-say.co-good { font-weight: 400; }
 .co-say:empty, .co-problems:empty { display: none; }
-.co-now { margin-top: 12px; }
-.co-bulk { padding-top: 14px; }
+.co-now { margin-top: 8px; }
+.co-edge { padding: 0 24px; }
+.co-bulk .co-about { font-variant-numeric: tabular-nums; }
 .co-after:not(:has(> :not(:empty, [hidden]))) { display: none; }
-.col-list > .co-bulk { padding-top: 16px; }
 
-/* ---------- the control in the page header ---------- */
-.co-status {
-  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; min-height: 42px; margin: 0 0 0 auto; padding: 0 13px; box-sizing: border-box;
-  border: 1px solid var(--line); border-radius: 24px; background: var(--faint); color: var(--ink); font: 550 .95rem/1 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;
-}
-.co-status:hover { background-color: var(--firm); }
-.co-picture { display: flex; }
-/* The filled part is the share of these songs that is saved. */
-.co-status:is([data-look=busy], [data-look=hold]) { background-image: linear-gradient(to right, var(--co-fill) var(--co-share), transparent var(--co-share)); }
-.co-status[data-look=busy] { --co-fill: color-mix(in srgb, var(--accent) 30%, transparent); border-color: var(--lime); }
-.co-status[data-look=busy] .co-picture, .co-status[data-look=saved] { color: var(--lime); }
-.co-status:is([data-look=hold], [data-look=alert]) { --co-fill: color-mix(in srgb, var(--gold) 20%, transparent); border-color: var(--gold); color: var(--gold); }
+/* ---------- the control in the page header: a word like Settings ---------- */
+.co-status { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--mid); font-variant-numeric: tabular-nums; cursor: pointer; }
+.co-status:hover, .co-status:not([data-look=idle]) { color: var(--ink); }
+.co-status:not([data-look=idle]) { font-weight: 600; }
+.co-picture { display: none; }
+.co-status:has(.co-words[hidden]) .co-picture { display: flex; }
+/* The line under it is the share of these songs that is saved. It stands still and grey while the queue does. */
+.co-status:is([data-look=busy], [data-look=hold])::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: linear-gradient(to right, var(--co-fill) var(--co-share), var(--rule) var(--co-share)); }
+.co-status[data-look=busy] { --co-fill: var(--accent); }
+.co-status[data-look=hold] { --co-fill: var(--mid); }
 .co-spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* On a phone it stands in the first row, between the music and Settings: the second row is full. On a wide window it follows
    the game's own buttons. status.js goes through the steps (data-co-room) only as far as the words need: the gaps get smaller. */
-.up .top:has(.co-status) { grid-template-columns: 1fr auto auto; column-gap: 12px; }
+.up .top:has(.co-status) { grid-template-columns: 1fr auto auto; column-gap: 24px; }
 .up .top:has(.co-status) .toggle { grid-column: 1 / -1; }
-.up .top .co-status { grid-area: 1 / 2; margin: 0; min-height: 40px; align-self: center; }
+.up .top .co-status { grid-area: 1 / 2; align-self: center; }
 .up .top .settings-open { grid-area: 1 / 3; }
-.side .top .co-status { margin: 0; min-height: 40px; }
+.up .top[data-co-room*="1"] { column-gap: 16px; }
+.side:not(.short) .co-status { font-size: 17px; }
+@media (min-width: 1920px) { .side:not(.short) body > header:not(.top) .co-status { font-size: 20px; } }
 body > header[data-co-room*="0"]:not(.top) { gap: 16px; }
 body > header[data-co-room*="1"]:not(.top) { gap: 12px; }
-body > header[data-co-room*="1"]:not(.top) .co-status { padding: 0 9px; }
 body > header[data-co-room*="2"]:not(.top) { gap: 8px; }
 .side .top[data-co-room*="0"] { gap: 24px; }
 .side .top[data-co-room*="1"] { gap: 20px; }
 .side .top[data-co-room*="1"] .toggle { gap: 20px; }
 .side .top[data-co-room*="2"] { gap: 12px; }
 .side .top[data-co-room*="2"] .toggle { gap: 14px; }
-.co-status:has(.co-words[hidden]), .top .co-status:has(.co-words[hidden]) { padding: 0; }
 
 /* ---------- rows ---------- */
-.co-list { list-style: none; margin: 0; padding: 0; }
+.co-list { list-style: none; }
 .co-list:empty { display: none; }
-.co-now .co-list { margin-top: 12px; }
-.co-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-.co-name { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
-.co-by { margin-left: 8px; color: var(--muted); }
-.co-text { grid-column: 1; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.co-actions { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.co-row progress { grid-column: 1; width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: var(--line); }
-.co-row progress::-webkit-progress-bar { background: var(--line); }
-.co-row progress::-webkit-progress-value { background: var(--lime); transition: width .25s linear; }
-.co-row progress::-moz-progress-bar { background: var(--lime); }
+.co-row { padding: 12px 0 4px; border-top: 1px solid var(--rule); }
+.co-now .co-row { padding-top: 8px; border: 0; }
+.co-name { display: block; overflow-wrap: anywhere; font-size: 17px; line-height: 1.25; }
+.co-by { color: var(--mid); }
+.co-name b::after { content: " "; }
+.co-text { display: block; margin-top: 4px; color: var(--mid); font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.co-row:is([data-status=failed], [data-status=missing]) .co-text { color: var(--ink); }
+.co-btn:not(.choice-btn):focus-visible { outline-offset: 0; } /* clear of the line above */
+.co-actions { margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 24px; }
+.co-row progress { display: block; width: 100%; height: 3px; margin-top: 8px; border: 0; appearance: none; background: var(--rule); }
+.co-row progress::-webkit-progress-bar { background: var(--rule); }
+.co-row progress::-webkit-progress-value { background: var(--accent); transition: width .25s linear; }
+.co-row progress::-moz-progress-bar { background: var(--accent); }
 .co-row progress:indeterminate::-moz-progress-bar { background: transparent; }
-.co-row:is([data-status=failed], [data-status=missing]) .co-text { color: var(--gold); }
+.co-row[data-status=paused] progress::-webkit-progress-value { background: var(--mid); }
+.co-row[data-status=paused] progress::-moz-progress-bar { background: var(--mid); }
 
-/* ---------- the sheet: beside the page, or all of a phone ---------- */
-.co-panel {
-  position: fixed; inset: 0 0 0 auto; box-sizing: border-box; width: min(540px, 100%); height: auto; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain;
-  border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--dialog-bg); color: var(--ink); text-align: left; font: 1rem/1.45 var(--body);
-  scroll-padding: 84px 0 20px; scrollbar-color: var(--rule) transparent; scrollbar-width: thin;
-}
-.co-panel::backdrop { background: #000000b3; backdrop-filter: blur(4px); }
+/* ---------- the sheet: that of Settings, and Close stays in reach of a long list ---------- */
+.co-panel { padding-top: 0; scroll-padding: 84px 0 24px; }
+.side .co-panel, .short .co-panel { padding-top: 0; }
 html:has(.co-panel[open]) { overflow: hidden; } /* the page behind it stays where it is */
-.co-title { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--dialog-bg); }
-.co-title h2 { margin: 0; font: 800 1.35rem/1.2 var(--display); letter-spacing: -.02em; }
-.co-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 20px 20px calc(28px + env(safe-area-inset-bottom)); }
-.co-body > .co-say { margin: 0; }
-.co-body section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
-.co-body section > .co-list { width: 100%; }
-.co-body h3 { margin: 0; font: 700 1.05rem/1.3 var(--display); letter-spacing: normal; }
-.co-body .co-bulk { padding: 0; }
-.co-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
-.co-head h3 { margin-right: auto; }
-.co-panel input[type=search] { box-sizing: border-box; width: 100%; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--faint); color: var(--ink); font: 500 1rem var(--body); }
-.co-panel input::placeholder { color: var(--muted); opacity: 1; }
-.co-notice { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--gold); border-radius: 14px; }
-.co-notice p { flex: 1 1 240px; margin: 0; }
-.co-problems { margin: 0; padding-left: 20px; color: var(--gold); }
-.co-problems code { color: var(--ink); overflow-wrap: anywhere; }
+.co-title { position: sticky; top: 0; z-index: 1; margin: 0 -24px; padding: 16px 24px 8px; background: var(--ground); }
+.side:not(.short) .co-title { margin: 0 -64px; padding: 24px 64px 8px; }
+.short .co-title { padding-top: 8px; }
+.co-body > * { max-width: 100%; }
+.co-body section:first-of-type:not([hidden]), .co-body section[hidden]:first-of-type + section { margin-top: 16px; }
+.co-body section h3 { flex: 1 0 100%; margin: 0; }
+.co-body section .co-text { font-size: 14px; }
+.co-body section .co-head h3 { margin-bottom: 4px; }
+.co-head { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: center; }
+.co-body section:first-of-type h3 { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.co-head .choice-btn { font-variant-numeric: tabular-nums; }
+.co-panel input[type=search] { width: 100%; min-height: 44px; margin-bottom: 8px; border: 0; border-bottom: 1px solid var(--mid); border-radius: 0; background: none; color: var(--ink); font: 400 17px "Instrument Sans", system-ui, sans-serif; appearance: none; }
+.co-panel input::placeholder { color: var(--mid); opacity: 1; }
+/* What stops the queue: the bar at the left is the mark of everything that is set or new in the game. */
+.co-notice, .co-problems { margin: 8px 0 16px; padding-left: 16px; border-left: 4px solid var(--ink); font-size: 17px; }
+.co-problems { list-style: none; font-size: 15px; }
+.co-problems li + li { margin-top: 8px; }
+.co-problems code { display: block; overflow-wrap: anywhere; }
+.co-body > .co-say { margin: 8px 0 16px; }
 .co-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
 :is(.co-panel, .co-now, .co-bulk, .co-status) [hidden], .co-bulk[hidden] { display: none; }
-
-@media (min-width: 621px) { .co-row:has(> progress[hidden]) .co-text { grid-row: 2 / span 2; } }
-@media (max-width: 620px) {
-  .co-row { grid-template-columns: minmax(0, 1fr); }
-  .co-actions { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
-}
-@media (max-width: 360px) { /* the five buttons of a waiting song in one line */
-  .co-actions { gap: 5px; }
-  .co-actions .co-btn:not(.co-icon) { padding-inline: 9px; }
-  .co-head h3 { flex: 1 0 100%; }
-}
+@media (max-width: 360px) { .co-line, .co-actions, .co-head { column-gap: 20px; } }

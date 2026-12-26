@@ -57,6 +57,7 @@ export async function launch() {
       const page = { cdp, errors: [], requests: [] };
       const listen = ({ method, params, sessionId: from }) => {
         if (from !== sessionId) return;
+        page.heard?.(method, params); // for a script that wants to know more, or answers requests itself
         if (method === 'Runtime.exceptionThrown') page.errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
         if (method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(params.type)) page.errors.push(params.args.map((a) => a.description ?? a.value).join(' '));
         if (method === 'Log.entryAdded' && ['error', 'warning'].includes(params.entry.level)) page.errors.push(`${params.entry.text} ${params.entry.url ?? ''}`);

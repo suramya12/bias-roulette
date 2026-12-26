@@ -33,7 +33,7 @@ const measured = SIDES.flatMap((side) => [...SIZES, PHONE].map((at) => ({
     // Mode switch: the video is paused and still there.
     await click('#tab-top100');
     assert.deepEqual(await evaluate('[__yt[0].pauses, !!__yt[0].destroyed]'), [1, false], `${name}: leaving pauses and keeps the video`);
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await click('#hub');
     await until('__yt.length === 2 && __yt[1].plays === 1');
     const inTop100 = await checkShown(`${name} Top 100`);
@@ -66,7 +66,7 @@ const half = {
     await click('.rest');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await click('#hub');
     await until('__yt.length === 2 && __yt[1].plays === 1');
     await click('#tab-roulette');

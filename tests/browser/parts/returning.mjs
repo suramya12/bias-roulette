@@ -31,7 +31,7 @@ export default SIDES.map((side) => ({
     await evaluate('document.querySelector("[data-show=s]").focus()'); await key(' ');
     assert.equal(await text('#colCount'), String(saved.s.length), `${side.id}: same number of songs`);
     assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.s.length, `${side.id}: every song is there`);
-    await key('Tab'); await key('Tab'); // past the search
+    await key('Tab'); await key('Tab'); await key('Tab'); // past Sets and the search
     const opened = await evaluate('document.activeElement.dataset.open');
     const ring = await focusRing();
     assert.ok(ring > 400, `${side.id}: the focus on a collected card can be seen, ${ring} pixels change`);
@@ -43,7 +43,7 @@ export default SIDES.map((side) => ({
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
     await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
     await click('#colWon .card-open');
-    assert.match(await text('#colItem .by'), /^(\d+ of \d+ songs?|None of their songs yet)$/);
+    assert.match(await text('#colItem .by'), /^(\d+ of \d+ songs?|None of (their|its) \d+ songs? yet)$/);
     await key('Escape');
     // A whole showdown with Space and Enter only: choose it in Settings, then the hub until the video is there.
     await evaluate('document.querySelector("#tab-roulette").focus()'); await key('Enter');

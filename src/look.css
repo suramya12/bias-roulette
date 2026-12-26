@@ -42,6 +42,31 @@ img { display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .noscript { padding: 40px 24px; font-size: 20px; }
 
+/* ---------- from page to page ----------
+   Where the browser can: the ring that was pressed on the home page moves to where the dial of the next page stands, and
+   the rest fades over. body::before is that place, the face of the dial at rest: the numbers are those of "idle" in
+   layout(), pop/src/stage.js. It is not seen itself, except while the page is on its way and has no dial yet. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+body::before {
+  --rim: max(55vh, 254px); --r: max(125vw, 440px);
+  content: ""; position: fixed; left: calc(50vw - var(--r)); top: var(--rim); width: calc(2 * var(--r)); height: calc(2 * var(--r));
+  border-radius: 50%; pointer-events: none; view-transition-name: ring;
+}
+@media (min-aspect-ratio: 105/100) { body::before { --r: max(115vh, 560px); left: 61vw; top: calc(50vh - var(--r)); } }
+@media (min-aspect-ratio: 105/100) and (max-height: 519px) { body::before { top: calc(60vh - var(--r)); } }
+:root:active-view-transition:not(.up, .side) body::before { background: var(--face); }
+::view-transition-group(ring) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+::view-transition-old(ring), ::view-transition-new(ring) { mix-blend-mode: normal; } /* added up, two light colours are white */
+::view-transition-old(ring) { animation: ring-out .14s both; }
+::view-transition-new(ring) { animation: ring-out .2s .15s both reverse; }
+@keyframes ring-out { to { opacity: 0; } }
+::view-transition-image-pair(ring) { border-radius: 50%; animation: ring-face .5s both; } /* the disc itself, until the dial below it is there */
+@keyframes ring-face { 0%, 30% { background: var(--face); } 70%, 100% { background: transparent; } }
+/* First the old words go, then the new ones come: never two titles on top of each other. */
+::view-transition { background: var(--ground); }
+::view-transition-old(root) { animation-duration: .1s; }
+::view-transition-new(root) { animation-duration: .2s; animation-delay: .08s; }
+
 /* ---------- a button that is text: every action except the hub ---------- */
 .text-btn { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 600; text-decoration: underline 1.5px var(--rule); text-underline-offset: 5px; }
 .text-btn:hover { text-decoration-color: currentColor; }
@@ -88,6 +113,9 @@ img { display: block; }
 .side #hub.long #hubLabel { font-size: min(24px, 2vw); }
 .short #hubLabel { font-size: 24px; }
 .short #hub.long #hubLabel { font-size: 18px; }
+#hub.lines #hubLabel { width: min-content; min-width: 6.2em; font-size: min(24px, 6.6vw); line-height: 1.08; text-align: center; white-space: normal; }
+.side #hub.lines #hubLabel { font-size: min(24px, 2vw); }
+.short #hub.lines #hubLabel { font-size: 18px; }
 #hub[aria-disabled=true] #hubLabel { opacity: .6; }
 .dark-hub { --hub: var(--dark); }
 .dark-hub #hub { background: var(--dark); color: var(--on-dark); }

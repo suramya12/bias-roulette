@@ -173,7 +173,7 @@ export default [{
   async run({ evaluate, until, navigate, click, text }) {
     // Cards from another tab or a restored backup are kept when this page wins one.
     await navigate('kpop/?tabs#top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await evaluate('localStorage.setItem("kpop.collection.v1", JSON.stringify({ a: ["IU"], s: ["AAAAAAAAAAA"] }))');
     await click('#hub');
     await until('__yt.length === 1');

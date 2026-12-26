@@ -32,10 +32,6 @@ export default [{
     await scan(page, 'home page');
     await click('#help');
     await scan(page, 'how to play');
-    await click('#guide [data-close]');
-    await click('#passportBar');
-    await until('document.querySelectorAll("#setsList li").length > 0');
-    await scan(page, 'Passport');
   },
 }, ...SIDES.map((side) => ({
   name: `axe: ${side.id}`,
@@ -64,13 +60,25 @@ export default [{
     await until('__yt.length === 1 && __yt[0].plays === 1');
     await scan(page, 'a video');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await scan(page, 'Top 100');
     await click('#hub');
     await until('__yt.length === 2 && __yt[1].plays === 1');
     await scan(page, 'Top 100 result and chart');
     await click('#tab-collection');
     await scan(page, 'Collection');
+    // Nobody is won here: a name that is chosen by hand is not a card.
+    await evaluate(`fetch('data/data.json').then((r) => r.json()).then(({ artists }) => { location.hash = 'collection=' + encodeURIComponent('a.' + artists.find((a) => a.songs.length > 2).name); })`);
+    await until('!document.querySelector("#colItem").hidden');
+    await scan(page, 'an artist in the Collection');
+    await click('#colBack');
+    await click('[data-show=t]');
+    await until('document.querySelector("#colSets .row")');
+    await scan(page, 'the sets');
+    await click('#colSets .row');
+    await until('!document.querySelector("#colItem").hidden');
+    await scan(page, 'a set');
+    await click('#colBack');
     await click('[data-show=s]');
     await click('#colWon .card-open');
     await until('__yt.length === 3');
@@ -82,5 +90,8 @@ export default [{
     await click('#hub');
     await until('document.querySelectorAll(".finalists li:not(.empty)").length === 1 && document.querySelector("#hubLabel").textContent === "Spin"');
     await scan(page, 'a showdown');
+    await evaluate(`fetch('data/data.json').then((r) => r.json()).then(({ artists }) => { location.hash = 'roulette=' + encodeURIComponent('a.' + artists.find((a) => a.main ?? a.deck === 'stars').name); })`);
+    await until('document.querySelector("#roulette dialog").open');
+    await scan(page, 'the question before a showdown ends');
   },
 }))];

@@ -21,7 +21,7 @@ export default [{
     };
     await playLive('#hub', '#roulette .player');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await playLive('#hub', '#tPlayer');
     assert.deepEqual(await evaluate('__csp'), [], 'live Bollywood CSP violations');
     assert.deepEqual(consoleErrors, [], 'live Bollywood console errors');

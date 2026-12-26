@@ -16,6 +16,7 @@
   "src/events.js",
   "src/landing-redirect.js",
   "src/passport.js",
+  "src/passport-picture.js",
   "src/progress.js",
   "src/share-card.js",
   "src/sound.js",

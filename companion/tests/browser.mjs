@@ -184,6 +184,13 @@ async function checkPlace(page, home, place, state, words) {
         for (const button of header.querySelectorAll('button, a, summary')) if (!button.closest('dialog') && (${twoLines})(button)) wrong.push('on two lines: ' + button.textContent.trim());
         if (Math.min(mine.width, mine.height) < 38) wrong.push('too small to touch: ' + mine.width + ' x ' + mine.height);
         if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page scrolls sideways');
+        const title = document.querySelector('.home-text h1');
+        if (title) {
+          const range = document.createRange(), row = header.getBoundingClientRect();
+          range.selectNodeContents(title);
+          const letters = range.getBoundingClientRect(), quarter = letters.height / 4; // a line is higher than its letters
+          if (letters.right > row.left - 8 && letters.left < row.right && letters.top + quarter < row.bottom && row.top < letters.bottom - quarter) wrong.push('the header is on the title');
+        }
         const high = header.offsetHeight;
         control.style.display = 'none';
         if (header.offsetHeight < high) wrong.push('the header grew from ' + header.offsetHeight + ' to ' + high);
@@ -244,6 +251,8 @@ async function controls(companion) {
   await wait('document.querySelector(".co-now .co-row").dataset.status === "paused"');
   await focused('/^Resume$/', 'after Pause');
   assert.equal(await ev('document.querySelector("#openSaved").title'), 'Paused · 1 left');
+  await width(390); await frame(); await frame();
+  assert.deepEqual(await ev(`['#tPlayer', '.co-save', '.co-now .co-name'].map((one) => Math.round(document.querySelector(one).getBoundingClientRect().left))`), [0, 24, 24], 'the player has the width of the phone, the words under it start with the title');
   await sizes('player-paused', '.co-now');
   await press('Enter');
   await wait('document.querySelector(".co-now .co-row").dataset.status === "done"');
@@ -310,7 +319,7 @@ async function controls(companion) {
   // ---------- order, hold ----------
   await sheet();
   const queued = (n) => `[...document.querySelectorAll("#saved .co-row[data-status=queued]")].at(${n})`;
-  await ev(`window.__moved = ${queued(-1)}; window.__name = __moved.querySelector('b').textContent; __moved.querySelector('.co-icon').focus()`);
+  await ev(`window.__moved = ${queued(-1)}; window.__name = __moved.querySelector('b').textContent; __moved.querySelector('.co-first').focus()`);
   await press('Enter');
   await wait('__moved === document.querySelector("#saved .co-row[data-status=queued]")');
   assert.equal(await ev('__moved.contains(document.activeElement)'), true, 'the focus moves with the song');

@@ -17,6 +17,12 @@ export function button(className, text, onClick) {
   return node;
 }
 
+/** Is all of it on screen, in the box that scrolls it? */
+export function inSight(node, box) {
+  const at = node.getBoundingClientRect(), view = box.getBoundingClientRect();
+  return at.height > 0 && at.top >= view.top - 1 && at.bottom <= view.bottom + 1;
+}
+
 /** What a card shows for a song. A side can bring its own (config.songModel). yt: the picture is a video still. */
 export const songModel = (s) => ({ kind: 'song', id: s.id, title: s.t, by: s.by, img: videoThumbnail(s.id), yt: true });
 

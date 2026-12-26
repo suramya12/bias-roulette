@@ -7,13 +7,10 @@ const FORMATS = [
 ];
 const STAGES = {
   starting: 'Starting', checking: 'Asking YouTube', downloading: 'Saving', converting: 'Converting', tagging: 'Adding tags and cover',
-  waiting: 'No luck, trying again soon', pacing: 'Waiting a moment, so that YouTube does not limit this connection',
+  waiting: 'That did not work, trying again soon', pacing: 'Waiting a moment, so that YouTube does not limit this connection',
   storing: 'Waiting for the list of songs',
 };
 const FORMAT_KEY = 'bias-roulette.companion.format';
-const ICONS = {
-  first: '<path d="M5 4h14M12 20V9m-5 5 5-5 5 5"/>', up: '<path d="M12 19V6m-6 6 6-6 6 6"/>', down: '<path d="M12 5v13m-6-6 6 6 6-6"/>',
-};
 export const OPEN = ['queued', 'running', 'paused'];
 
 export function el(tag, props = {}, ...children) {
@@ -105,8 +102,9 @@ function describe(job, hold) {
   return parts.join(' · ');
 }
 
-function actionsOf(job, order) {
-  const moves = order ? [['move', 'Save first', 'first'], ['move', 'Move up', 'up'], ['move', 'Move down', 'down']] : [];
+/** `behind`: other songs of the queue are before it. */
+function actionsOf(job, behind) {
+  const moves = behind ? [['move', 'Save first', 'first']] : [];
   switch (job.status) {
     case 'queued': return [...moves, ['pause', 'Pause'], ['cancel', 'Cancel']];
     case 'running': return [['pause', 'Pause'], ['cancel', 'Cancel']];
@@ -117,14 +115,14 @@ function actionsOf(job, order) {
 }
 
 /** A row that is updated in place, so a focused button stays focused while the numbers change. */
-export function createRow(attempt, { order = false } = {}) {
+export function createRow(attempt) {
   const title = el('b'), by = el('span', { className: 'co-by' }), text = el('span', { className: 'co-text' });
   const bar = el('progress', { max: 1 }), actions = el('span', { className: 'co-actions' });
   const node = el('li', { className: 'co-row' }, el('span', { className: 'co-name' }, title, by), bar, text, actions);
   let shown = '';
   return {
     node,
-    update(job, hold) {
+    update(job, hold, behind = false) {
       node.dataset.status = job.missing ? 'missing' : job.status;
       node.dataset.job = job.id;
       title.textContent = job.title || job.video_id;
@@ -135,51 +133,50 @@ export function createRow(attempt, { order = false } = {}) {
       bar.setAttribute('aria-label', `Progress of ${title.textContent}`);
       if (job.stage === 'downloading' && job.total) bar.value = job.downloaded / job.total;
       else if (job.status === 'running') bar.removeAttribute('value');
-      const wanted = actionsOf(job, order);
+      const wanted = actionsOf(job, behind);
       const key = job.id + wanted.join();
       if (key === shown) return;
       shown = key;
       const focused = actions.contains(document.activeElement);
       actions.replaceChildren(...wanted.map(([action, label, to]) => {
-        const button = el('button', { type: 'button', className: to ? 'co-btn co-icon' : 'co-btn', 'aria-label': `${label}: ${title.textContent}` });
-        if (to) {
-          button.title = label;
-          button.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[to]}</svg>`;
-        } else button.textContent = label;
+        const button = el('button', { type: 'button', className: to ? 'co-btn co-first' : 'co-btn', textContent: label, 'aria-label': `${label}: ${title.textContent}` });
         button.addEventListener('click', () => attempt(() => post(`jobs/${job.id}/${action}`, to ? { to } : {})));
         return button;
       }));
-      if (focused) (actions.querySelector('.co-btn:not(.co-icon)') ?? actions.querySelector('.co-btn'))?.focus({ preventScroll: true });
+      if (focused) (actions.querySelector('.co-btn:not(.co-first)') ?? actions.querySelector('.co-btn'))?.focus({ preventScroll: true });
     },
   };
 }
 
-/** Keep a list of rows equal to `jobs`, moving and reusing what is there. */
-export function createList(attempt, options) {
+/** Keep a list of rows equal to `jobs`, moving and reusing what is there. With `order` a song can be put first. */
+export function createList(attempt, { order = false } = {}) {
   const node = el('ul', { className: 'co-list' });
   const rows = new Map();
+  let next; // the song that is saved next
+  const behind = (job) => order && job.id !== next;
   return {
     node,
     /** The first button of a row that is not about its place, or nothing. */
-    button: (index) => node.children[index]?.querySelector('.co-btn:not(.co-icon)'),
+    button: (index) => node.children[index]?.querySelector('.co-btn:not(.co-first)'),
     update(jobs, hold) {
       const focus = node.contains(document.activeElement) ? document.activeElement : null;
-      const place = focus ? [...node.children].indexOf(focus.closest('.co-row')) : -1;
+      const held = focus?.closest('.co-row'), place = [...node.children].indexOf(held);
       const keep = new Set(jobs.map((job) => job.id));
+      next = jobs.find((job) => job.status !== 'running')?.id;
       for (const [id, row] of rows) if (!keep.has(id)) { row.node.remove(); rows.delete(id); }
       jobs.forEach((job, index) => {
         let row = rows.get(job.id);
-        if (!row) rows.set(job.id, row = createRow(attempt, options));
-        row.update(job, hold);
+        if (!row) rows.set(job.id, row = createRow(attempt));
+        row.update(job, hold, behind(job));
         if (node.children[index] !== row.node) node.insertBefore(row.node, node.children[index] ?? null);
       });
       if (!focus || document.activeElement === focus) return;
-      // The focused row moved (then the same button keeps the focus) or left (then its neighbour gets it).
-      const next = focus.isConnected ? focus : node.children[Math.min(place, node.children.length - 1)]?.querySelector('.co-btn:not(.co-icon)');
-      next?.focus({ preventScroll: focus.isConnected }); // an empty list leaves it to keepFocus()
+      // The focused row moved (then its button keeps the focus, or the next one where "Save first" is done) or left (then its neighbour gets it).
+      const after = focus.isConnected ? focus : (held.isConnected ? held : node.children[Math.min(place, node.children.length - 1)])?.querySelector('.co-btn:not(.co-first)');
+      after?.focus({ preventScroll: held.isConnected }); // an empty list leaves it to keepFocus()
     },
     /** Progress only: change the rows that are there. */
-    progress(jobs, hold) { for (const job of jobs) rows.get(job.id)?.update(job, hold); },
+    progress(jobs, hold) { for (const job of jobs) rows.get(job.id)?.update(job, hold, behind(job)); },
   };
 }
 
@@ -200,7 +197,8 @@ export function createBulk(getIds, label = songs, toQueue = null) {
     const count = getIds().length;
     node.hidden = !count;
     button.textContent = `Save ${label(count)}`;
-    about.textContent = `about ${size(count * (sizes[format().key] ?? 0))}`;
+    const bytes = count * (sizes[format().key] ?? 0);
+    about.textContent = bytes >= 1e5 ? `about ${size(bytes)}` : '';
   }
   button.addEventListener('click', () => rests(button) || attempt(async () => {
     const { kind, quality } = format();

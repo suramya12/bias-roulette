@@ -137,6 +137,8 @@ async function init(data) {
     side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear(), onGone: keepFocus }), desk: (section) => stage.desk(section),
+    /** What a spin came to, as a picture to send: { name, song, by }. Its code comes when it is asked for. -> what to tell the visitor */
+    share: async (result) => (await import('../../src/share-card.js')).shareResult({ side: config.side, ...result }),
   });
   const mounted = new Set();
   let current = null;

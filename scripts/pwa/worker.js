@@ -1,4 +1,4 @@
-// The offline copy. `npm run build` writes this file to sw.js with the three constants filled in.
+// The offline copy. `npm run build` writes this file to sw.js with the four constants filled in.
 //
 // It holds the pages this visitor opened, each with everything it needs. A page is copied when it asks for it
 // (client.js), after it has loaded: nearly all of it is in the browser by then, so a visit costs no second download.
@@ -15,6 +15,8 @@ const BUILD = __BUILD__;
 const COPIES = __COPIES__;
 /** The pages: address -> its name, the files it needs, and pictures that are kept if this browser has seen them. */
 const PAGES = __PAGES__;
+/** The page for no connection and no copy (plain.html), with its words still open. */
+const OFFLINE = __OFFLINE__;
 
 const WAIT = 4000;
 /** Ask the server whether a file changed. The browser's own ten-minute copy would hide a new build. */
@@ -141,31 +143,13 @@ async function notHere(path) {
   for (const address of Object.keys(PAGES)) if (await has(cache, address)) ready.push(address);
   const name = (address) => PAGES[address].name.replace(/&/g, '&amp;');
   const link = (address) => `<li><a href="${new URL(address, scope).pathname}">${address ? name(address) : 'Home'}</a></li>`;
-  return new Response(`<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No connection · Bias Roulette</title>
-<style>
-  :root { color-scheme: light dark; --ground: #e6e8ea; --ink: #14171a; --mid: #53595f; --rule: #c3c7cb; }
-  @media (prefers-color-scheme: dark) { :root { --ground: #17191b; --ink: #eff1f2; --mid: #a4aab0; --rule: #3b4045; } }
-  body { margin: 0; min-height: 100vh; display: grid; align-items: center; background: var(--ground); color: var(--ink); font: 17px/1.45 "Instrument Sans", system-ui, sans-serif; }
-  main { max-width: 26rem; padding: 40px 24px; }
-  h1 { margin: 0 0 16px; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
-  p { margin: 0 0 16px; color: var(--mid); text-wrap: pretty; }
-  ul { margin: 0; padding: 0; list-style: none; }
-  li { border-top: 1px solid var(--rule); }
-  a { display: block; padding: 10px 0; color: inherit; font-size: 20px; font-weight: 600; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  :focus-visible { outline: 3px solid; outline-offset: 2px; }
-</style>
-<main>
-  <h1>No connection</h1>
-  <p>${path ? name(path) : 'The home page'} opens without one after you have visited it once online.${ready.length ? ' These are ready now:' : ''}</p>
-  <ul>${ready.map(link).join('')}</ul>
-</main>
-<script>addEventListener('online', () => setTimeout(() => { if (navigator.onLine) location.reload(); }, 1000));</script>
-</html>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  const parts = {
+    side: path && ` data-side="${path.slice(0, -1)}"`,
+    text: `<p>${path ? name(path) : 'The home page'} opens without one after you have visited it once online.</p><button type="button">Try again</button>`,
+    rows: ready.length ? `<li><small>Ready now</small></li>${ready.map(link).join('')}` : '',
+  };
+  const html = OFFLINE.replace(/{{(\w+)}}/g, (whole, part) => parts[part]);
+  return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
 async function hashedFile(event, path) {
