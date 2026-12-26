@@ -40,7 +40,7 @@ GitHub runs all of them for every pull request. On your computer:
 | `npm test` | The rules of the game, the scripts, the build, and that every path and command in these documents exists | half a minute |
 | `npm run check:data` | Whether the songs can be published | 5 seconds |
 | `npm run test:browser` | Every screen in Chrome, phone to desktop. `-- --only cup` runs the parts with "cup" in the name, `-- --built` checks the built site | 5 minutes |
-| `npm run test:cup` | Whole cups, played in Chrome | 5 minutes |
+| `npm run test:cup` | Whole cups, played in Chrome. With `AXE_PATH=node_modules/axe-core/axe.min.js` it looks at accessibility too | 2 minutes |
 | `npm run test:offline` | The built site without a connection, and how much a visit loads | 5 minutes |
 
 `npm test` is enough while you work. Before a pull request, run the one that covers what you changed. The companion has [its own tests](companion/README.md#tests).
