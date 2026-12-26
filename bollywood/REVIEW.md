@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 12643 / 12643; resolved 12443; flagged 4; dropped 200.
+Processed 12725 / 12725; resolved 12525; flagged 4; dropped 200.
 Artists: stars 192; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -10276,7 +10276,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tu Hi Khwahish | Once Upon a Time in Mumbai Dobaara\!: bSjVgMphIys | T-Series | Once Upon A Time In Mumbaai Dobaara Tu Hi Khwahish\| Pritam, Akshay Kumar, Imran Khan, Sonakshi Sinha
 - Bade Miya Diwane | Shagird: GvrkrO\_mmnM | Saregama Music | Bade Miyan Diwane with lyrics \| बड़े मियां दीवाने गाने के बोल \| Shagird \| Saira Banu/Joy Mukherjee
 - Rama Krishnulu | Rama Krishnulu: 48tBFCi61WQ | Mango Music | Rama Krishnulu Telugu Movie Songs \| Nava Nava Lade Chinnadana Video Song \| NTR \| ANR \| Jayasudha
-- Pind | Punjab: lC\_AV12n3\_8 | White Hill Music | Diljit Dosanjh: Pind \| Punjab 1984 \| Kirron Kher \| Sonam Bajwa \| Punjabi Songs \| Swaah Bann Ke
+- Pind | Punjab 1984: lC\_AV12n3\_8 | White Hill Music | Diljit Dosanjh: Pind \| Punjab 1984 \| Kirron Kher \| Sonam Bajwa \| Punjabi Songs \| Swaah Bann Ke
 - Bol | Ponniyin Selvan: I: iEbDf8CSFBs | Tips Official | Bol - Full Video \| PS1 Hindi \| AR Rahman \| Mani Ratnam \| Trisha, Sobhita \| Shreya Ghoshal
 - Manjal Veyil | Vettaiyaadu Vilaiyaadu: X33sby3dNrc | Sony Music South | Manjal Veyil - Lyric Video \| Vettaiyaadu Vilaiyaadu \| Kamal Haasan, Jyothika \| GVM \| Harris Jayaraj
 - Roshni Si | Taish: jyYkdRICb\_k | Zee Music Company | Roshni Si - Taish \| Kriti K,Jim, Sanjeeda, Harshvardhan \|Ashwin G & Preeti P \| Prashant P\| Hussain H
@@ -10412,7 +10412,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Darling | Chanakya: AmRfbzUYXek | Lahari Music | Darling Video Song \| Chanakya Telugu Movie \| Gopichand, Mehreen \| Thiru \| Vishal Chandrasekhar
 - Kedutthuttiye | Maha: rRzZAECb\_pk | Star Music India | Kedutthuttiye Official Video Song \| Maha \| Hansika \|Silambrasan TR \| Ghibran \| Star Music India
 - Chand Lamhe | Helicopter Eela: -R3zhxTz2g4 | Saregama Music | Chand Lamhe \| Helicopter Eela \| Kajol \| Riddhi Sen \| Tota Roy Chowdhury \| Shilpa Rao
-- Inji Murappa | Manikanda: pNYwj9Bnly4 | Star Music India | Manikanda Tamil Movie Songs \| Mama Mama Video Song \| Arjun \| Jyothika \| Deva \| Star Music India
+- Mama Mama | Manikanda: pNYwj9Bnly4 | Star Music India | Manikanda Tamil Movie Songs \| Mama Mama Video Song \| Arjun \| Jyothika \| Deva \| Star Music India
 - Cycle | Size Zero: jnE4lfmLWGU | Lahari Music | Cycle Video Song \| Size Zero \| Anushka Shetty, Arya \| MM Keeravaani
 - Khudara | Mulk: EUND8HPyyHw | Zee Music Company | Khudara \| Mulk \| Rishi Kapoor, Taapsee Pannu, Prateik Babbar & Rajat Kapoor \| Vishal Dadlani
 - Cheliya Untane | Single: tgJmLC1vBxM | Aditya Music | Cheliya Untane Music Video FT.Anupama Parameswaran, Yazin Nizar \| Niro\| Allen\| Wave Media
@@ -11071,7 +11071,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Aaye Din Pyar Ke | Aashique Mastaane: 8G\_HxfIv48k | Shemaroo Filmi Gaane | Aaye Din Pyar Ke \(HD\) \| Aashique Mastane \(1995\) \| Abhishek Kapoor \| Ayesha Jhulka \| Udit Narayan
 - Kudiye Ni | Single: uP7uhlDrlD4 | T-Series | Kudiye Ni Video Song \| Feat. Aparshakti Khurana & Sargun Mehta \| Neeti Mohan \| New Song 2019
 - Ex Calling | Single: 3ierD2MJEjY | Desi Music Factory | EX CALLING - Rohanpreet Singh ft. Avneet Kaur \| Neha Kakkar \| Anshul Garg \| Punjabi Song
-- Pitta Kootha | Alluda Majaka: iUD41BNYQiw | Mango Music | Alluda Majaka Telugu Movie Songs \| Atho Athamma Music Video \| Chiranjeevi \| Rambha \| Ramya Krishna
+- Atho Athamma | Alluda Majaka: iUD41BNYQiw | Mango Music | Alluda Majaka Telugu Movie Songs \| Atho Athamma Music Video \| Chiranjeevi \| Rambha \| Ramya Krishna
 - Aeroplane | Single: xCBF6mvSDZc | Desi Music Factory | AEROPLANE - Mr. Faisu & Jannat Zubair \| Vibhor Parashar \| Rajat Nagpal \| Anshul Garg
 - Pehla Pehla Pyar | Hum Aapke Hain Koun..\!: gIODEFkvjTA | Rajshri | Pehla Pehla Pyar Hai \| Hum Aapke Hain Koun \| Salman Khan & Madhuri Dixit \| Romantic Hindi Song
 - Baitha Neeli Jheel Kinare | Kurbaan: 5trOZCEqr8w | T-Series Bollywood Classics | Baitha Neeli Jheel Kinare Full Song \| Kurbaan \| Anuradha Paudwal, Suresh Wadkar\|Salman Khan, Ayesha
@@ -12409,12 +12409,12 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Jaan Deyan Ge | Sufna: ZHUYpZFT8gY | Speed Records | Jaan Deyan Ge \(Full Video\)\| Sufna \| Ammy Virk \| Tania \| B Praak \| Jaani \| New Song 2020
 - Gallan Teriyan | Qismat: irJpGGZpH5Q | Speed Records | Gallan Teriya \| Qismat \| Ammy Virk \| Sargun Mehta \| Jaani \| Sukh - E \| Neetu Bhalla \| New Song 2018
 - I Love U Ji | Sardaar Ji: 1\_\_wL77b2Jc | Speed Records | I Love U Ji \| Sardaarji \| Diljit Dosanjh \| Neeru Bajwa \| Mandy Takhar \| Veet Baljit \| New Songs 2015
-- Sohneya Sajna | Hero 'Naam Yaad Rakhi: Gfp67vahaH4 | Speed Records | Sohneya Sajna \| Hero 'Naam Yaad Rakhi' \| Jimmy Shergill \| Surveen Chawla \| Speed Records
+- Sohneya Sajna | Hero Naam Yaad Rakhi: Gfp67vahaH4 | Speed Records | Sohneya Sajna \| Hero 'Naam Yaad Rakhi' \| Jimmy Shergill \| Surveen Chawla \| Speed Records
 - Time | Sardaar Ji: XJ3I08AohgY | Speed Records | Time \| Sardaarji \| Diljit Dosanjh \| Mandy Takhar \| Veet Baljit \| Speed Records
 - Shukriya | Sufna: aHtkRFfaPSs | Speed Records | Shukriya \(Official Video\) \| Sufna \| B Praak \| Jaani \| Ammy Virk \| Tania \| Latest Punjabi Songs 2020
 - Bolane Di Lodd Nahin | Nikka Zaildar: btBkeNh8u7E | Speed Records | Bolane Di Lodd Nahin \| Nikka Zaildar \| Ammy Virk \| Sonam Bajwa \| Latest Punjabi Song 2016
 - Chandi Di Dabbi | Jatt James Bond: S0OMR1T6D40 | Speed Records | Chandi Di Dabbi \(Mainu Sohneya\) \| Jatt James Bond \| Gippy Grewal \| Zareen Khan \| New Punjabi Song
-- Kismat | Punjab: 844KA1Uzdrw | Speed Records | Kismat \| Punjab 1984 \| Diljit Dosanjh \| Kirron Kher \| Sonam Bajwa\| Veet Baljit\| New Punjabi Song2014
+- Kismat | Punjab 1984: 844KA1Uzdrw | Speed Records | Kismat \| Punjab 1984 \| Diljit Dosanjh \| Kirron Kher \| Sonam Bajwa\| Veet Baljit\| New Punjabi Song2014
 - Hath Diyan Leekan | Dil Diyan Gallan: 89\_\_TdA-A58 | Speed Records | Hath Diyan Leekan \(Official Video\) \| Parmish Verma \| Yash Wadali \| Wamiqa Gabbi \| Dil Diyan Gallan
 - Sardaar Ji \(Title Track\) | Sardaar Ji: uxIINevGEQg | Speed Records | Sardaar Ji - Title Song \| Diljit Dosanjh \| Neeru Bajwa \| Releasing 26th June
 - Kede Pind Di | Oh Yaara Ainvayi Ainvayi Lut Gaya: erxDeE92mcE | Speed Records | Kede Pind Di Full Video \| Oh Yaara Ainvayi Ainvayi Lut Gaya \| Jassi Gill \| Gauhar Khan
@@ -12431,10 +12431,10 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Wattan Uttey | Nikka Zaildar: 4B6LzHKbGR8 | Speed Records | Wattan Uttey \| Nikka Zaildar \| Ammy Virk \| Sonam Bajwa \| Latest Punjabi Song 2016
 - Tere Naal | Oh Yaara Ainvayi Ainvayi Lut Gaya: gZ7H0fV5XTg | Speed Records | Tere Naal \| Oh Yaara Ainvayi Ainvayi Lut Gaya \| Jassi Gill \| Gauhar Khan \| Rahat Fateh Ali Khan
 - Laat Wargi | Jhalle: wTI6443fOx0 | Speed Records | Laat Wargi \(Official Video\) \| Ammy Virk \| Sargun Mehta \| Binnu Dhillon \| Latest Punjabi Song 2019
-- Putt Han Garib Jatt Da | Hero 'Naam Yaad Rakhi: JMRKCsBszes | Speed Records | Putt Han Garib Jatt Da \| Hero Naam Yaad Rakhi \| Veet Baljit \| Jimmy Shergill \| Surveen Chawla
-- Rangroot | Punjab: hDhvNhaqvDU | Speed Records | Rangroot \| Diljit Dosanjh \| Kirron Kher \| Sonam Bajwa \| Punjab 1984 \| New Punjabi Song 2014
+- Putt Han Garib Jatt Da | Hero Naam Yaad Rakhi: JMRKCsBszes | Speed Records | Putt Han Garib Jatt Da \| Hero Naam Yaad Rakhi \| Veet Baljit \| Jimmy Shergill \| Surveen Chawla
+- Rangroot | Punjab 1984: hDhvNhaqvDU | Speed Records | Rangroot \| Diljit Dosanjh \| Kirron Kher \| Sonam Bajwa \| Punjab 1984 \| New Punjabi Song 2014
 - Book Book | Oh Yaara Ainvayi Ainvayi Lut Gaya: 5XzRJFTgp1E | Speed Records | Book Book \| Oh Yaara Ainvayi Ainvayi Lut Gaya \| Jassi Gill \| Gauhar Khan \| Sunidhi Chauhan
-- Hai Deed | Hero 'Naam Yaad Rakhi: 9ELT5NyxKyE | Speed Records | Hai Deed \| Hero 'Naam Yaad Rakhi' \| Jimmy Shergill \| Surveen Chawla \| Rahat Fateh Ali Khan
+- Hai Deed | Hero Naam Yaad Rakhi: 9ELT5NyxKyE | Speed Records | Hai Deed \| Hero 'Naam Yaad Rakhi' \| Jimmy Shergill \| Surveen Chawla \| Rahat Fateh Ali Khan
 - Chal | Jindua: 17d-ldllzGw | Speed Records | Chal Jindua \(HD Video\)\| Ranjit Bawa \| Jasmine Sandlas \| Neeru Bajwa \| Sargun Mehta \| Jimmy Shergil
 - Nikka Zaildar \(Title Track\) | Nikka Zaildar: GD3qhwTG\_gg | Speed Records | Nikka Zaildar \(Title Song\) \| Ammy Virk \| Sonam Bajwa \| Latest Punjabi Song 2016
 - Aee Jii Oo Jii | Disco Singh: 6Tfz1qttaxM | Speed Records | Aee Jii Oo Jii \| Disco Singh \| Diljit Dosanjh \| Surveen Chawla \| Full Official Music Video 2014
@@ -12446,8 +12446,90 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tu Kuri Patola | Proper Patola: St8MEyCHx1Y | Speed Records | Tu Kuri Patola \| Proper Patola \| Neeru Bajwa, Harish Verma, Yuvraj Hans
 - Tara Rum Pum | Proper Patola: K3\_KovEExI0 | Speed Records | Tara Rum Pum \| Proper Patola \| Yuvraj Hans & Simar Kaur \| Neeru Bajwa, Harish Verma
 - Tadpaave | Qismat: NweG0mUGb\_E | Speed Records | Tadpaave \(Lyrical\) \| Qismat \| Ammy Virk \| Sargun Mehta \| Gurnam Bhullar \| Jaani \| B Praak
-- Hero | Hero 'Naam Yaad Rakhi: -Pj1IwFwjQY | Speed Records | Hero \| Hero Naam Yaad Rakhi \| Stylish Singh Ft Lil Golu \| Jimmy Shergill \| Surveen Chawla
+- Hero \(Title Track\) | Hero Naam Yaad Rakhi: -Pj1IwFwjQY | Speed Records | Hero \| Hero Naam Yaad Rakhi \| Stylish Singh Ft Lil Golu \| Jimmy Shergill \| Surveen Chawla
 - Ra Rakumara | Govindudu Andarivadele: 5ndZyXhlQZY | Aditya Music | Ra Rakumara 8K Video Song \| Govindudu Andarivadele \|Ram Charan, Kajal \|Yuvan Shankar Raja \| Chinmayi
+- Raat Di Gedi | Single: RQaVzbxZqXY | Speed Records | Raat Di Gedi \(Official Video\) \| Diljit Dosanjh \| Neeru Bajwa \| Jatinder Shah \| Superhit Punjabi Song
+- Yeh Reshmi Zulfen | Do Raaste: oWi\_-TrgtEE | Shemaroo Filmi Gaane | Yeh Reshmi Zulfen \| Mohammed Rafi \| Do Raaste \(1969\) \| Rajesh Khanna & Mumtaz Hits \| Popular Songs
+- Jhalle \(Title Track\) | Jhalle: gbtU3NzNd94 | Speed Records | Gurnam Bhullar \| Jhalle \| Official Song \| Sargun Mehta \| Binnu Dhillon \| Latest Punjabi Song 2020
+- Angreji Wali Madam | Single: bFWG\_23buKE | Speed Records | Angreji Wali Madam \(Official Video\) \| Kulwinder Billa, Dr Zeus, Shipra Goyal Ft Wamiqa Gabbi
+- Diwana Hai Yeh Man | Chori Chori Chupke Chupke: DoRSlPskF1s | Universal Music India | Diwana Hai Ye Man \(Video\) Salman Khan, Rani M, Preity Z \| Sonu N & Alka Y \|Chori Chori Chupke Chupke
+- Teri Khaamiyan | Single: KFChBGyAiRA | Speed Records | Teri Khaamiyan \(Official Video\) \| AKHIL \| Jaani \| B Praak \| Latest Songs 2018 \| New Songs 2018
+- Tanha Hua | Zero: Nl-3OIq7N1c | T-Series | ZERO: Tanha Hua Video \| Shah Rukh Khan, Anushka Sharma \| Jyoti N, Rahat Fateh Ali Khan
+- Mera Pyar Woh Hai | Yeh Raat Phir Na Aayegi: 8fSjbIrHk94 | Shemaroo Filmi Gaane | Mera Pyar Woh Hai \| Yeh Raat Phir Na Aaygi \(1966\) \| Mahendra Kapoor Hits \| Biswajit, Sharmila Tagore
+- Aawaz Hamari | Shoorveer: LvbgNTd8-jk | Shemaroo Filmi Gaane | Aawaz Hamari \(Part 2\) \(HD\) \| Shoorveer \(1988\) \| Master Chhotu \| Baby Jigna \| Bollywood Hindi Song
+- Bewafaai | Single: JVzV\_0c6h5I | Speed Records | Bewafaai \| Full Song \| B-Praak \| Gauhar Khan \| Jaani \| Arvindr Khaira \|Anuj Sachdeva \|Speed Records
+- Phool Kali Chand | Krantiveer: 2ZzFx716u3Y | Shemaroo Romantic Songs | Phool Kali Chand \| Krantiveer \(1994\) \| Mamta Kulkarni \| Atul Agnihotri \| Romantic Hindi Songs
+- Petromax Light | Aranmanai: zGxVzrUYVLI | Saregama Tamil | Petromaxu Light Video Song \| Aranmanai \| Andrea Jeremiah \| Raai Lakshmi \| Sundar C \| Vinay \| Tami
+- Teri Isi Ada Pe Sanam | Deewana: l2wppHFswA0 | Shemaroo Romantic Songs | तेरी इसी अदा पे सनम \| Teri Isi Ada Pe Sanam ｜ Deewana ｜ Rishi Kapoor ｜ Divya Bharti ｜Romantic Songs
+- Ek Naya Aasman | Chhote Sarkar: 2hLluiybqUU | Shemaroo Romantic Songs | Ek Naya Aasman \| Chhote Sarkar \(1996\) \| Govinda \| Shilpa Shetty \| Alka Yagnik \|90's Super Hit Gaane
+- Aaye Hum Barati | Jigar: gP33dRwOr9g | Shemaroo Filmi Gaane | Aaye Hum Baraati Full Song \| Jigar \(1992\) \| Ajay Devgan \| Karishma Kapoor \| 90’s Superhit Love Song
+- All Bamb | Single: WVarToFY23w | Speed Records | All Bamb \(Official Video\) Amrit Maan Ft Gurlej Akhtar & Neeru Bajwa \| New Punjabi Songs 2021
+- Viah Da Chaa | Single: X4VKmBMrYlc | Speed Records | Viah Da Chaa \(Official Video\) \| Sukhman Heer \| Desi Crew \| latest Punjabi Song 2017 \| Speed Records
+- Naiyo Jaana | Single: mQ3zM-Gwyp0 | Speed Records | Shirley Setia \| Naiyo Jaana \(Official Video\) \| Ravi Singhal \| Latest Punjabi Songs 2018
+- Ann Bann | Zero: l1Hx0LJQdm0 | T-Series | ZERO: Ann Bann Lyrical video \| Shah Rukh Khan, Katrina Kaif, Anushka Sharma \| Kunal Ganjawala
+- Tera Naam Lene Ki | Yeh Lamhe Judaai Ke: 3hr3p89Q4fw | Shemaroo Romantic Songs | Tera Naam Lene Ki Chahat Hui Hai \| Kumar Sanu \| Yeh Lamhe Judaai Ke\(2004\) \| Shahrukh, Raveena Tandon
+- Hello Hi | Single: 5yrKic0LM64 | Speed Records | Hello Hi \(Official Video\) \| Rohanpreet Singh Ft Jannat Zubair \| Mr Rubal \| Latest Punjabi Songs 2020
+- Downtown Wal Gediyan | Single: V9A2VRanSlg | Speed Records | Downtown Wal Gediyan \(Official Video\) \| Mr.Dee ft. Jannat Zubair \| Western Penduz \| Latest Song 2019
+- Jab Jab Dekhu Tujhe | Udaan: Yos0E0Y\_0H4 | Shemaroo Filmi Gaane | Jab Jab Dekhu Tujhe Song \| Udaan \(1997\) \| Saif Ali Khan \| Madhoo \| 90's Romantic Hits
+- Jatt Jaan Vaarda | Single: HVJ-9T0eUEE | Speed Records | Jatt Jaan Vaarda \(Official Video\) \| Armaan Bedil \| Sukh-E \| Shehnaaz Gill \| Latest Punjabi Song 2017
+- Thade Rahiyo | Pakeezah: CTe2h5CmyZo | Shemaroo Filmi Gaane | Thade Rahiyo - Lyrical \| Meena Kumari \| Lata Mangeshkar \| Pakeezah
+- Koyal Se Teri Boli | Beta: Du7rVQSyTok | Shemaroo Romantic Songs | Koyal Si Teri Boli \| Beta \| Anil Kapoor \| Madhuri Dixit \| Udit Narayan \| Romantic Hindi Songs
+- Main Tulsi Tere Aangan Ki | Main Tulsi Tere Aangan Ki: aZHZNFp4Po4 | Shemaroo Filmi Gaane | Main Tulsi Tere Aangan Ki \| Main Tulsi Tere Aangan Ki \(1978\) \| Lata Mangeshkar \| Asha Parekh, Nutan
+- Taare | Sardaar Ji: rjNDh9Zc6HY | Speed Records | Taare \(Official Video\) \| Sardaarji \| Diljit Dosanjh \| Neeru Bajwa \| Mandy Takhar \| Releasing 26 June
+- Deewana Mujhe Kar Gaya | Khuda Gawah: HTPB7BKte5M | Tips Official | Deewana Mujhe Kar Gaya - Lyrical \| Khuda Gawah \| Amitabh B, Sridevi \| Alka Y, Mohammed A \| Tips
+- Ruk Majnu | Ajay: lf-cPvVoizI | Shemaroo Romantic Songs | Ruk Majnu Aaj Mera Dil Tod Ke Jaa \| Karishma Kapoor, Sunny Deol \| Ajay \(1996\) \| Alka Yagnik, Kumar S
+- Na Jaane Kya Ho Gaya | Baazi: HuloEKvkvrc | Shemaroo Filmi Gaane | Na Jaane Kya Ho Gaya \| Baazi \(1995\) \| Aamir Khan \| Mamta Kulkarni \| Filmi Gaane
+- Main Hoon Paanwali | Biwi Ho To Aisi: mo3YIklWnuI | T-Series Bollywood Classics | Main Hoon Paan Wali Full song \| Biwi Ho To Aisi
+- Das Mereya Dilbara | Rabb Da Radio: gC4zGIPljVc | Saregama Punjabi | Das Mereya Dilbara \| Rabb Da Radio \| Tarsem Jassar \| Simi Chahal \| Mandy Takhar \| Tarnvir
+- Aaya Aaya Atariya | Mera Gaon Mera Desh: L96bgwqxzwU | Universal Music India | Aaya Aaya Atariya Pe \(Lyric Video\) \| Lata Mangeshkar\| Dharmendra, Asha Parekh \| Mera Gaon Mera Desh
+- Sajna Mein Teri Tu Mera | Beta: eM6ilGgf-LI | T-Series Bollywood Classics | Sajna Mein Teri Tu Mera Lyrical Video Song \| Beta \| Anuradha Paudwal, Udit Narayan \| Anil, Madhuri
+- Haath Mein Mehndi | Shandaar: t54q-3fuSEk | Shemaroo Romantic Songs | Haath Mein Mehndi \| Shandar \(1990\) \| Mithun Chakraborty \| Meenakshi Sheshadri \| Romantic Hindi Song
+- Piya Aa | Haseena Parkar: suKIAQp6j0c | Saregama Music | Piya aa \| Lyrical \| Haseena Parkar \| Shraddha Kapoor \| Siddhanth \| Sunidhi Chauhan \| Sarah Anjuli
+- Kudiye Mind Na Kari | Jatt & Juliet: VCQDIJahIPY | Speed Records | Kudiye Mind Na Kari \(Full Video\) \| Diljit Dosanjh \| Neeru Bajwa \| Latest Punjabi Songs 2018
+- Tera Fikar | Single: A2Ftc5nvNrs | Speed Records | Tera Fikar \(Full Video\) \| B Praak \| Ammy Virk \| Sargun Mehta \| Jaani \| New Punjabi Songs 2019
+- Are Re Chunri Udi Sajan | Krantiveer: myO-MKwu8iE | Shemaroo Romantic Songs | Are Re Chunri Udi Sajan ｜ Krantiveer ｜ Mamta Kulkarni ｜ Atul Agnihotri ｜ 90's Romantic Song
+- Tohmat | Single: 5SEBH8vbXjg | Speed Records | Tohmat \| Shipra Goyal ft Gauahar Khan \| Nirmaan \| Latest Punjabi Songs 2021 \| New Punjabi Songs 2021
+- Yeh Dil Hai Ya Sheesha | Yeh Lamhe Judaai Ke: \_50uU2enyFw | Shemaroo Filmi Gaane | ये दिल है या शीशा जो टूटा \| Shah Rukh Khan \| Raveena \| Yeh Lamhe Judaai Ke - HD Lyrical \| Hit Song
+- Locality Boys | Kadavul Irukaan Kumaru: WQiUf1KbkcU | Saregama Tamil | Loacality boys Lyrical Song \| Kadavul Irukaan Kumaru \| G V Prakash \| Nikki Galrani
+- Love Me Love Me | Bujjigadu: d9QB8QYwlJI | Mango Music | Love Me Love Me Video Song \| Bujjigadu Telugu Movie Songs \| Prabhas \| Trisha \| Puri Jagannadh
+- Jitange Hosle Naal | Single: KqSLXgyLKjc | Speed Records | JITANGE HOSLE NAAL\(Full Video\)\| Neeru Bajwa \| Sargun Mehta\| Afsana Khan\| Latest Punjabi Song 2020
+- Namaste Namaste | Dil Tera Aashiq: xQJeeo507Fc | Shemaroo Romantic Songs | Namaste Namaste \(HD\) \| Dil Tera Aashiq \(1993\) \|Salman Khan,Madhuri Dixit \|Alka Yagnik & Vinod Rathod
+- Karoge Yaad Toh | Bazaar: VtWy83xhu2k | Shemaroo Filmi Gaane | Karoge Yaad Toh \| Bazaar \(1981\) \| Naseeruddin \| Smita Patil \| Hits Of Khayyam
+- Maula | Mirza: The Untold Story: xBBvjaFhb9U | Speed Records | Maula \(Full Video\) \| Gippy Grewal \| Mandy Takhar \| Kamal Khan \| Latest Punjabi Song 2018
+- Aakhri Umeed | Single: 04XuuadpuxU | Speed Records | Aakhri Umeed \(Lyrical\) \| Ammy Virk \| Sargun Mehta \| Jaani \| B Praak \| Latest Punjabi Song 2021
+- Choo Lene Do Najuk | Kaajal: T68MqIPfzyE | Shemaroo Filmi Gaane | Choo Lene Do Najuk \| Rafi \| Raj Kumar \| Meena K \| Kaajal - HD Lyrical
+- Abbai Abbai, Ammai Ammai | Dilwaala: x3xAA0n4jLo | Shemaroo Romantic Songs | Abbai Abbai Ammai Ammai \| Dilwala \| Mithun Chakraborty \| Meenakshi Seshadri \| Romantic Masti Song
+- Aagayam | Unakkum Enakkum: bFCiXHoukBw | Saregama Tamil | Aagaayam - Lyrical \| Unakkum Enakkum \| Jayam Ravi \| Trisha \| Devi Sri Prasad \| S.P. Balasubrahmanyam
+- Bach Nahi Sakda | Nikka Zaildar: yuGY8DO4-74 | Speed Records | Bach Nahi Sakda \(Full Video\) \| Ammy Virk \| Sonam Bajwa \| Latest Punjabi Song 2018 \| Speed Records
+- Re Mama Re Mama Re | Andaz: l3AbYNMJC68 | Saregama Music | Re Mama Re Mama Re with lyrics \| रे मामा रे मामा रे गाने के बोल \| Andaz \| Shammi Kapoor, Hema Malini
+- Chehra Tera Allah Allah | Tum Haseen Main Jawaan: KryYvgIH054 | Shemaroo Romantic Songs | Chehra Tera Allah Allah \| Tum Haseen Main Jawan \(1970\) \| Dharmendra \| Hema Malini \| Romantic Songs
+- Maza Karle Meri Jaan | Andolan: -beqMnv6TfM | Tips Official | Maza Karle Meri Jaan Lyrical - Andolan \| Govinda, Mamta Kulkarni \| Bali Brahmbhatt \| 90s Hindi Song
+- Teri Payal Mere Geet | Teri Payal Mere Geet: WjhgGhCyxYk | Shemaroo Filmi Gaane | Kalli Durga \| Teri Payal Mere Geet \(1993\) \| Govinda \| Meenakshi Sheshadri \| Lata Hits
+- Kangna | Sardaar Ji: dc88S9OFekw | Speed Records | Kangna \(Full Video\) \| Diljit Dosanjh \| Neeru Bajwa \| Latest Punjabi Songs 2019
+- Tonight Pyar Karo | Dilwaala: JCprRjtne7U | Universal Music India | Tonight Pyar Karo \(Lyric Video\) \| Nazia Hassan,Zoheb Hassan \| Mithun,Meenakshi S,Smita P \| Dilwaala
+- Poh Da Mahina | Single: EpGa6P2hApk | Speed Records | Poh Da Mahina \(Full Video\) \| Jindu Bhullar Feat Shehnaaz Gill \| Latest Punjabi Song 2018
+- Shaam Dhal Rahi Hai | Maidan-E-Jung: Q1XmTPvmsyE | Shemaroo Filmi Gaane | Shaam Dhal Rahi Hai \| Maidan-E-Jung \| Akshay Kumar, Karisma Kapoor \| Kumar Sanu, Sapna M \| 90s Song
+- Saawan Nahi Bhadon Nahi | Kudrat: MqmBtFszyG8 | Shemaroo Filmi Gaane | Sawan Nahin Bhadon Nahin \| Kudrat \(1981\) \| Rajesh Khanna, Hema Malini \| R.D. Burman \| Asha Bhosle
+- Pyar Ka Dard Hai | Dard: QBI4yM7bvAM | Saregama Music | Pyar Ka Dard Hai with lyrics \| प्यार का दर्द है गाने के बोल \| Dard \| Rajesh Khanna/Hema Malini
+- Pool Party | Single: YMDwX1\_oA9I | Speed Records | Pool Party \(Lyrical\)\| Jass Bajwa ft Shehnaaz Gill \| Desi Crew \| Narinder Bath\| New Punjabi Song 2021
+- Pataile Humka Tu Goriya | Lal Baadshah: XCTkaXF7fgM | Shemaroo Filmi Gaane | Pataile Humka Tu Goriya \| Lal Baadshah \(1999\) \| Amitabh Bachchan \| Manisha Koirala
+- Enno Vaasanthaalu | Euphoria: pFZ2fDwh-RU | Aditya Music | Enno Vaasanthaalu Lyrical \| Euphoria\| Gunasekhar \| Bhumika Chawla,Sara Arjun,Vignesh \|Kaala Bhairava
+- Channo | Punjab 1984: \_QP\_z9Cy9ew | Speed Records | Channo \(Lyrical\) \| Diljit Dosanjh \| Kirron Kher \| Sonam Bajwa \| Latest Punjabi Song 2020
+- Kiska Mahal Hai | Prem Nagar: rHtW6kZUmUY | Bollywood Classics | Kiska Mahal Hai Video Song \| Prem Nagar\| Rajesh Khanna, Hema Malini\| Kishore Kumar, Lata Mangeshkar
+- Mein Ek Pagal Ladki Hoon | Khoon Ka Karz: tz9qImVBi6M | Shemaroo Romantic Songs | Mein Ek Pagal Ladki Hoon \| Khoon Ka Karz \(1991\) \| Vinod Khanna \| Dimple Kapadia \| Rajinikanth
+- Sevanthi Poo Mudicha | 16 Vayathinile: 5np7piwi6nM | Saregama Tamil | Sevanthi Poo Mudicha Lyrical song \| 16 Vayathinile \| Kamal Haasan \| Rajinikanth \| Sridevi
+- Kahan Hai Kahan Hai Kanhaiya | Kanhaiya: oNByr4Mqx8s | Shemaroo Filmi Gaane | Kahan Hai Kahan Hai Kanhaiya - Nutan - Kanhaiya - Bollywood Songs - Shankar Jaikishan
+- Pind Nanke | Mirza: The Untold Story: BoeyvYJd6oE | Speed Records | Pind Nanke \(Full Video\) \| Gippy Grewal \| Mandy Takhar \| Yo Yo Honey Singh \| Latest Punjabi Song 2018
+- Laiyaan Ve | Jindua: DNcHdjFxvq0 | Speed Records | Laiyaan Ve \(Full Video\) \| Neeru Bajwa \| Sargun Menta \| Jimmy Shergill \| Latest Punjabi Songs 2020
+- Suttum Vizhi | Kandukondain Kandukondain: iZ9zs1D4KvU | Saregama Tamil | Suttum Vizhi Lyrical Video \| Hariharan Hits \| A R Rahman Hits \| Kandukondain Kandukondain
+- Rang Chala, Bahar Chali | Zamana: hXXAKwCXbEU | SonyMusicIndiaVEVO | Rang Chala Bahaar Chali Best Song - Zamana\|Rishi Kapoor\|Poonam Dhillon\|Kishore Kumar
+- Senthoora Poove | 16 Vayathinile: cqKr\_\_ddilI | Saregama Tamil | Senthoora Poove lyrical \| 16 Vayadhinile \| Sridevi \| Bharathiraja Movies \| Ilaiyaraaja Hits
+- Smayiyai | Kandukondain Kandukondain: 6p1D1rVc8nA | Saregama Tamil | Smayiyai Lyrical \| Kandukondain Kandukondain \|A R Rahman Hits\|Aishwarya Rai, Tabbu, Ajith, Abbas
+- Kaatre En Vasal \(Raga: Darbari Kanada\) | Rhythm: V6Q3Ntxgy08 | Saregama Tamil | Katre En Vasal with Lyrics \| Rhythm \| A R Rahman Hits \| Arjun \| Meena \| Jyothika
+- Manja Kulichi | 16 Vayathinile: RqgYg9Uh-VA | Saregama Tamil | Manja Kulichi Lyrical Song \| 16 Vayathiniley \| Kamal Haasan, Sridevi, Rajinikanth \| Ilaiyaraaja Hits
+- Gaddi Kaali | Single: 0RsaZ4ovpA4 | Speed Records | Gaddi Kaali \(Lyrical\) \| Mr.Dee ft. Jannat Zubair \| Western Penduz \| Latest Punjabi Songs 2022
+- Mustang | Single: ZOwXpOL89pg | Speed Records | Mustang \(Lyrical\) \| Mr.Dee ft. Jannat Zubair \| Western Penduz \| Latest Punjabi Songs 2023
+- Zubaan Pe | Umran Ch Ki Rakheya: 8NTiYyGj3Tk | Speed Records | Zubaan Pe \| Umran Ch Ki Rakheya \| Raj Babbar \| Poonam Dhillon \| Chaupal \| Latest Punjabi Songs 2022
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
