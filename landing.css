@@ -9,8 +9,15 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .home-line { display: flex; gap: 24px; margin-top: 4px; white-space: nowrap; }
 /* What stands here shortens itself: cut off by this box it would lose the line around it that shows the keyboard's place. */
 #surprise { flex: none; }
-#today { display: flex; min-width: 0; }
+#today { display: flex; min-width: 0; position: relative; }
 #today > * { display: block; padding: calc((44px - 1.4em) / 2) 0; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
+#today .long { font-stretch: 75%; }
+/* The days in a row: under the line, and out of the way of everything. Where there is no room only a screen reader has them. */
+#today small { position: absolute; left: 0; top: 36px; padding: 0; color: var(--mid); font-size: 14px; white-space: nowrap; }
+#today.under a { overflow: visible; font-stretch: 100%; }
+#today.under .colon { position: absolute; opacity: 0; }
+#today.under .whose { position: absolute; left: 0; top: 34px; width: 100%; color: var(--mid); font-size: 14px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+#today.under small { top: 52px; }
 
 /* The dials are larger than the window: without this box a phone would zoom out to show them. */
 .bands { position: fixed; inset: 0; overflow: hidden; }
@@ -53,7 +60,11 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .up .band:focus-visible b { margin: 0 auto; }
 .tight .band-text { top: 32px; }
 .tight .band small { margin-top: 4px; }
-.tight .band .by { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* one line is all there is room for */
+/* One line is all there is room for: the singer stands on it when both names are whole there (landing.js). */
+.one .band:not(.joined) .by { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.one .joined small { white-space: nowrap; }
+.one .joined small :is(.song, .by) { display: inline; }
+.one .joined small .comma { position: static; opacity: 1; }
 .tight .home-text { top: calc(54px + var(--safe-top)); }
 
 /* A low window, a phone on its side for one: the title stands beside the header, and the rings get the height. */
@@ -68,11 +79,11 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
   .low .home-text p { margin-top: 0; }
   .flat :is(header, .home-text) { top: var(--safe-top); }
 }
-@media (min-width: 640px) {
+@media (min-width: 700px) {
   .low .home-text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
   .low .home-text h1 { grid-column: 1 / -1; }
 }
-@media (max-width: 639px) { .brief .home-text p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 699px) { .brief .home-text p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .flat .band i { top: -6px; height: 20px; }
 .flat .band-text { top: 16px; width: min(520px, 100vw - 80px); display: flex; justify-content: center; align-items: baseline; gap: 12px; }
 .flat .band small { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -96,7 +107,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .home-text h1 { align-self: end; }
 .side .home-text p { margin-top: 16px; }
 .side .home-line { margin-top: 8px; }
-.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); }
+.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); flex-wrap: wrap; row-gap: 0; max-width: var(--home-w); } /* a third word goes to the next line, not over the first ring */
 a.settings-open { display: inline-flex; align-items: center; text-decoration: none; } /* a word like the button beside it */
 .side:not(.short) .settings-open { font-size: 17px; }
 @media (min-width: 1920px) { .side:not(.short) :is(.home-line, .settings-open) { font-size: 20px; } }
