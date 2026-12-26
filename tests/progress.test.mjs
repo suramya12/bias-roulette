@@ -74,6 +74,14 @@ test('collections without a passport still get a passport count, and the old sha
   assert.deepEqual(JSON.parse(storage.getItem('bias-roulette.collection')), { idol: { IU: 4, V: 1 }, song: {} });
 });
 
+test('the marked artists of both wheels are kept, and a wheel of a later version is not written over', () => {
+  const storage = makeStorage({ 'kpop.wheel.v1': '{"v":1,"names":["IU"],"on":"all","left":false}' });
+  assert.equal(importAll(file({ 'kpop.wheel.v1': { v: 1, names: ['IU', 'V', 7], on: 'mine', left: true }, 'anime.wheel.v1': { v: 2, names: {} } }), { storage }).ok, true);
+  assert.deepEqual(JSON.parse(storage.getItem('kpop.wheel.v1')), { v: 1, names: ['IU', 'V'], on: 'mine', left: true });
+  assert.equal(storage.getItem('anime.wheel.v1'), null);
+  assert.deepEqual(plain(JSON.parse(exportAll({ storage })).keys['kpop.wheel.v1'].names), ['IU', 'V']);
+});
+
 test('damaged and hostile files change nothing they should not', () => {
   const same = (json, pattern) => {
     const storage = makeStorage(visitor);

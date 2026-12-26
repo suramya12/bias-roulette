@@ -10,6 +10,8 @@ import { buildSettings, createSettings } from './settings.js';
 import { collectible } from './deck.js';
 import { createSavedCards } from './saved-cards.js';
 import { scrollFromAround } from './scroll-keys.js';
+import { createWheel } from './picks/wheel.js';
+import { byLetter } from './type.js';
 import { Sound } from '../../src/sound.js';
 import { isVideoId } from '../../src/validation.js';
 import * as passport from '../../src/passport.js';
@@ -119,12 +121,16 @@ async function init(data) {
     reportPassport();
     return isNew;
   }
+  // ---------- which artists the dial has (picks/wheel.js) ----------
+  const wheelKey = config.storage + '.wheel.v1';
+  const wheel = createWheel({ key: wheelKey, artists: byLetter(deck.artists, (a) => a.name), cards });
   /** Cards from another tab, or from before this page went into the back/forward cache. */
   function refresh() {
     saved.sync();
+    wheel.sync();
     getMode(current).refresh?.();
   }
-  addEventListener('storage', (e) => { if (e.key === KEY) refresh(); });
+  addEventListener('storage', (e) => { if (e.key === KEY) refresh(); else if (e.key === wheelKey) wheel.sync(); });
 
   // ---------- cards ----------
   const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], songsOf(a)));
@@ -137,7 +143,7 @@ async function init(data) {
     // How a mode asks for songs. Not every song has to be in memory: wait for the answer, and look nothing up in `data` yourself.
     //   top: the Top 100, in rank order. songsOf(artist): the songs of one artist. allSongs(): every song that can be won here.
     top: Object.freeze(G.top100(data.songs)), songsOf: async (artist) => songsOf(artist), allSongs: async () => deck.songs,
-    side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
+    side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards, wheel,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear(), onGone: keepFocus }), desk: (section) => stage.desk(section),
     /** What a spin came to, as a picture to send: { name, song, by }. Its code comes when it is asked for. -> what to tell the visitor */
