@@ -12,6 +12,7 @@ import { createPicture, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
 import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
+import { decoded, ownerOf } from './deck.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
 
@@ -35,7 +36,8 @@ export const rouletteMode = {
   id: 'roulette', label: 'Spin', level: 'idle', hub: 'Spin', markup,
   mount(section, context) { game = createRoulette(section, context); },
   stop() { game.stop(); },
-  resume() {},
+  /** From the Collection: '#roulette=a.IU' turns the dial to a name, 's.<song id>' to the artist of a song, 'spin.IU' picks one of their songs. */
+  resume(payload) { game.resume(payload); },
 };
 
 const any = (list) => list[Math.floor(Math.random() * list.length)];
@@ -51,7 +53,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   followWatch(section);
   if (!artists.length) {
     hint.textContent = `There are no ${noun}s here yet.`;
-    return { stop() {} };
+    return { stop() {}, resume() {} };
   }
 
   let turn = 0;           // see above
@@ -310,11 +312,11 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     if (away()) player.cue(song.id, token); else player.play(song.id, token);
   }
 
-  take.addEventListener('click', () => {
-    const next = artists[desk.index];
-    desk.focusHub();
+  /** The visitor chose the name: one of their songs. */
+  function choose(next) {
     run(async (mine) => { if (await meet(next, mine, { won: false })) await afterArtist(mine); });
-  });
+  }
+  take.addEventListener('click', () => { const next = artists[desk.index]; desk.focusHub(); choose(next); });
   const afterArtist = (mine) => { if (settings.round === 'one') return songSpin(mine); stage = 'song'; startDuel(songsOf(artist)); return waitOrFinish(mine); };
   $('.another').addEventListener('click', () => {
     const before = song;
@@ -401,7 +403,9 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     while (mine === turn && phase !== 'watch') { await step(mine, { fast: true }); if (away()) break; }
   }
   $('.rest').addEventListener('click', () => { if (phase === 'next') run(rest); });
-  $('.restart').addEventListener('click', () => { turn++; desk.cancel(); skip?.(); desk.busy = false; idle(); desk.focusHub(); });
+  /** Drop the round that runs: the dial has every name again. */
+  function restart() { turn++; gate.cancel(); auto.invalidate(); player.clearAutoPaused(); desk.cancel(); skip?.(); desk.busy = false; idle(); }
+  $('.restart').addEventListener('click', () => { restart(); desk.focusHub(); });
 
   /** The video has ended: the next one, without a press. */
   function playOn() {
@@ -412,6 +416,19 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
 
   idle();
   return {
+    resume(payload) {
+      if (!payload) return;
+      history.replaceState(history.state, '', '#roulette'); // once for each press: a refresh or the back button stays quiet
+      const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], wanted = what === 's' ? songsById.get(name) : null;
+      const next = wanted ? ownerOf(wanted, artists) : artists.find((a) => a.name === name);
+      if (!next) return;
+      restart();
+      if (what === 'spin') { choose(next); return; }
+      const at = artists.indexOf(next), count = songsOf(next).length;
+      engrave(bandOf.artists(), at);
+      turned(at);
+      if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
+    },
     /** Off screen: the dial is at rest on its result. One spin ends unseen and its video waits; a showdown waits where it is. */
     stop() {
       gate.cancel();
