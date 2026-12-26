@@ -75,10 +75,13 @@ export default [{
     await navigate('kpop/#roulette');
     await until('document.querySelector(".name")?.textContent');
     const at = await evaluate('(() => { const r = document.querySelector("#tuner").getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 + 24 }; })()');
+    // A throw says when the hand made each move: a busy computer passes them on late, and it would become a slow turn.
     const drag = async (steps, by, pause) => {
-      await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...at });
-      for (let i = 1; i <= steps; i++) { await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', button: 'left', buttons: 1, x: at.x + i * by, y: at.y }); if (pause) await later(pause, '0'); }
-      await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, x: at.x + steps * by, y: at.y });
+      const start = Date.now() / 1000;
+      const send = (type, i, more) => cdp('Input.dispatchMouseEvent', { type, button: 'left', x: at.x + i * by, y: at.y, ...(!pause && { timestamp: start + i * 0.012 }), ...more });
+      await send('mousePressed', 0, { clickCount: 1 });
+      for (let i = 1; i <= steps; i++) { await send('mouseMoved', i, { buttons: 1 }); if (pause) await later(pause, '0'); }
+      await send('mouseReleased', steps, { clickCount: 1 });
     };
     // Slowly to a name: it can be chosen, and nothing was won.
     await drag(8, -12, 60);
