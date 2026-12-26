@@ -40,6 +40,11 @@ const SIDES = ['kpop', 'pop', 'anime', 'bollywood'];
 const alone = (page) => page.cdp('Network.setBlockedURLs', { urls: ['https://*'] });
 const PLAYER = 'document.querySelector(".mode:not([hidden]) .player").textContent';
 const ACTIVE = (page) => page.eval(`(async () => { const names = (await caches.keys()).filter((n) => n.startsWith('bias-roulette ')); return names.map((n) => n.split(' ').at(-1)); })()`);
+/**
+ * For what waits until the new worker has taken over. Chrome stops the old one for that. A request of the page at that very
+ * moment starts it again, and Chrome then waits until it has been idle for 30 seconds. The page is of the new build already.
+ */
+const TAKEOVER = 75_000;
 const id = async (folder) => JSON.parse(await readFile(path.join(folder, 'build.json'), 'utf8')).build;
 
 async function shown(page, url) {
@@ -66,7 +71,7 @@ const checks = {
     const ids = await Promise.all([one, two, three].map(id));
     await page.until(`caches.keys().then((names) => names.some((name) => name.endsWith('${ids[1]}')))`);
     // Asked of the browser, not with a request: one every 50 ms would keep the old worker busy, and the new one waits until it is idle.
-    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting }) => !installing && !waiting)`);
+    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting }) => !installing && !waiting)`, TAKEOVER);
     assert.ok(await page.eval(`fetch('../sw.js').then((r) => r.text()).then((text) => text.includes('${ids[1]}'))`), 'the new worker is on the site');
     assert.deepEqual(await ACTIVE(page), ids.slice(0, 2), 'the build before is kept for open tabs');
     assert.equal(await other.eval(`fetch(${JSON.stringify(old)}).then((r) => r.status)`), 200, 'an open tab still gets its old files');
@@ -74,7 +79,7 @@ const checks = {
 
     site.root = three;
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.3'));
-    await page.until(`caches.keys().then((names) => names.filter((name) => name.startsWith('bias-roulette ')).length === 2 && !names.some((name) => name.endsWith('${ids[0]}')))`);
+    await page.until(`caches.keys().then((names) => names.filter((name) => name.startsWith('bias-roulette ')).length === 2 && !names.some((name) => name.endsWith('${ids[0]}')))`, TAKEOVER);
     assert.deepEqual(await ACTIVE(page), ids.slice(1));
     assert.ok((await page.eval('caches.keys()')).includes('another project'), 'copies of other projects on this host are left alone');
     assert.deepEqual([...page.errors, ...other.errors], []);
