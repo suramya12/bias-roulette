@@ -27,13 +27,20 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .take { position: relative; z-index: 1; font-size: 20px; }
 .up .readout { left: 50%; transform: translateX(-50%); text-align: center; }
 .up .take { align-self: center; }
+.base { display: contents; }
+.which { gap: 8px; color: var(--mid); font-size: 17px; font-weight: 500; text-decoration: none; }
+.which:hover { color: var(--ink); }
 .up .hint { margin-bottom: 4px; }
+.up .which { align-self: center; }
 /* On a wide window the pointer is the line under the name. It stops for a g or a y. */
 .side .name span:last-child { paint-order: stroke fill; -webkit-text-stroke: min(10px, .12em) var(--ground); }
 .side .name:has(.note) { padding-bottom: 16px; }
 .side .take { align-self: flex-start; }
-.side .hint { position: absolute; left: 0; top: calc(100% + 24px); width: min(100%, 480px); font-size: 20px; }
-.short .hint { top: calc(100% + 16px); font-size: 15px; }
+.side .base { position: absolute; left: 0; top: calc(100% + 24px); display: block; width: min(100%, 480px); }
+.side .hint { font-size: 20px; }
+.side:not(.short) .which { margin-top: 8px; font-size: 20px; }
+.short .base { top: calc(100% + 16px); }
+.short .hint { font-size: 15px; }
 
 /* An artist is there: the picture takes all the room the name leaves. */
 .up .readout.landed { top: 0; bottom: auto; width: var(--w); height: calc(var(--name-b) - var(--head)); padding-bottom: 0; }
@@ -115,6 +122,8 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .mode .close .watch-text .new { margin-top: 0; font-size: 14px; }
 .mode .close .watch-text .text-btn { margin-top: 0; font-size: 15px; }
 .watch .another { margin-right: 16px; } /* Share is beside it, or below */
+.watch .share { margin-right: 16px; }
+.mark.on { text-decoration: underline 3px var(--accent); }
 .close .after .another { margin-right: 0; }
 .close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }

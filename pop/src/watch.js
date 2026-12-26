@@ -12,7 +12,7 @@ export const watchMarkup = `
     <div class="watch-text">
       <h2></h2>
       <p class="by"></p>
-      <div class="after"><p class="new" hidden></p><button class="text-btn another" type="button"></button> <button class="text-btn share" type="button">Share</button></div>
+      <div class="after"><p class="new" hidden></p><button class="text-btn another" type="button"></button> <button class="text-btn share" type="button">Share</button> <button class="text-btn mark" type="button" hidden></button></div>
     </div>
   </div>`;
 

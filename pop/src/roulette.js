@@ -5,14 +5,20 @@
 // something else begins; a step that finds another turn than its own stops there. What is drawn is drawn before the dial
 // moves (stage.js), so leaving the page or the mode in the middle never changes a result: the round ends unseen, and its
 // video waits, silent, for the visitor to come back.
+//
+// Who is on the dial comes from the visitor's wheel (picks/wheel.js): everybody, or the artists they marked. When friends
+// decide together (picks/votes.js), what they picked stands there instead, until they go back to the wheel.
 import * as G from './game.js';
 import { el, reduced, songModel } from './cards.js';
-import { bare, byLetter, fitName, initial } from './type.js';
+import { bare, fitName, initial } from './type.js';
 import { createPicture, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
 import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
 import { decoded, ownerOf } from './deck.js';
+import { bandOf as votesOf, drawTick, namedBy, slicesOf } from './picks/votes.js';
+import { createMark } from './picks/mark.js';
+import { openTogether, openWheel } from './picks/open.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
 
@@ -23,10 +29,11 @@ const markup = () => `
   <div class="readout">
     <ul class="finalists" hidden></ul>
     <p class="over"></p>
-    <p class="hint"></p>
+    <div class="base"><p class="hint"></p><button class="text-btn which" type="button" aria-haspopup="dialog" hidden><span></span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
     <button class="text-btn take" type="button" hidden></button>
     <p class="name"></p>
     <p class="pairs aside" hidden><button class="text-btn rest" type="button">Can’t choose</button><button class="text-btn restart" type="button">Start over</button></p>
+    <p class="pairs aside group-aside" hidden><button class="text-btn change" type="button">Change picks</button><button class="text-btn leave" type="button">Back to the wheel</button></p>
   </div>
   ${watchMarkup}
   <p class="sr-only said" role="status"></p>
@@ -50,16 +57,16 @@ export const rouletteMode = {
 
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 
-function createRoulette(section, { config, deck, songsById, portraits, settings, win, sound, createPlayer, share, desk: deskOf }) {
+function createRoulette(section, context) {
+  const { config, portraits, settings, win, cards, wheel, songsOf, allSongs, sound, createPlayer, share, desk: deskOf } = context;
   const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
-  const artists = byLetter(deck.artists, (a) => a.name), songsOf = (artist) => G.wheelSongs(artist, songsById, Infinity);
   const away = () => !!section.closest('[hidden]'); // another mode is on screen
   const unseen = () => away() || document.hidden;
-  const readout = $('.readout'), nameNode = $('.name'), hint = $('.hint'), over = $('.over'), take = $('.take');
+  const readout = $('.readout'), nameNode = $('.name'), hint = $('.hint'), over = $('.over'), take = $('.take'), which = $('.which');
   const picture = createPicture();
   readout.prepend(picture.node);
   followWatch(section);
-  if (!artists.length) {
+  if (!wheel.all.length) {
     hint.textContent = `There are no ${noun}s here yet.`;
     return { stop() {}, resume() {} };
   }
@@ -68,6 +75,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   let phase = 'idle';     // idle | spin | look (a result stands) | next (a showdown waits for a press) | watch
   let skip = null;        // ends a look
   let artist = null, song = null;
+  let theirs = [];        // the songs of the artist
+  let group = null, draft = []; // friends decide together: { picks, slices, each, at }. draft: what they picked before the first spin
   let duel = null, items = null, stage = 'artist'; // the showdown: its rules, what it spins over, and which half it is
   let band = null;
 
@@ -81,7 +90,9 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     onPause: (paused) => (paused ? player.showAutoPaused(() => auto.resume()) : player.clearAutoPaused()),
   });
   settings.on('keep', ({ on }) => { if (on !== auto.enabled) auto.setEnabled(on, { start: phase === 'watch' }); });
-  settings.on('round', () => { if (phase === 'idle') idle(); });
+  settings.on('round', () => { if (phase === 'idle' && !group) idle(); });
+  const mark = createMark($('.mark'), wheel);
+  wheel.onChange(() => { if (phase === 'idle' && !group) idle(); });
 
   // ---------- what is written large ----------
   let shown = { text: '', at: 0 }, block = 0; // block: on a phone, the height that the name has under the picture
@@ -122,13 +133,19 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
 
   // ---------- what is on the dial ----------
   const bandOf = {
-    artists: () => ({
-      kind: 'artists', count: artists.length, label: (i) => bare(artists[i].name), full: (i) => artists[i].name,
-      mark: (i) => { const letter = initial(artists[i].name); return i === 0 || letter !== initial(artists[i - 1].name) ? letter : null; },
+    artists: (list) => ({
+      kind: 'artists', list, count: list.length, label: (i) => bare(list[i].name), full: (i) => list[i].name,
+      mark: (i) => { const letter = initial(list[i].name); return i === 0 || letter !== initial(list[i - 1].name) ? letter : null; },
     }),
-    songs: (list) => ({ kind: 'songs', count: list.length, label: (i) => bare(list[i].t), full: (i) => list[i].t }),
+    songs: (list) => ({ kind: 'songs', list, count: list.length, label: (i) => bare(list[i].t), full: (i) => list[i].t }),
     few: (list, nameOf) => ({ kind: 'few', count: list.length, label: (i) => bare(nameOf(list[i])), full: (i) => nameOf(list[i]) }),
+    votes: (slices, each) => { const { count, slices: drawn, of } = votesOf(slices, each), name = (i) => of(i).pick.title; return { kind: 'votes', count, slices: drawn, of, label: name, full: name, mark: () => null }; },
+    nobody: () => ({ kind: 'nobody', count: 1, label: () => '' }),
   };
+  const idOf = (one) => one.id ?? one.name;
+  const has = (kind, list) => band?.kind === kind && band.list.length === list.length && band.list.every((one, i) => idOf(one) === idOf(list[i]));
+  /** The artists on the dial. An artist who is not on the visitor's wheel came from the Collection: then everybody is there. */
+  const around = (next) => { const pool = wheel.pool(); return !next || pool.includes(next) ? pool : wheel.all; };
   function engrave(next, at, options) { band = next; return desk.engrave(next, at, options); }
   const nameOf = (item) => (stage === 'artist' ? item.name : item.t);
 
@@ -145,6 +162,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     },
     place() {
       if (phase === 'watch' && !away()) fitWatch(section);
+      const level = desk.area.side ? 'idle' : 'landed';
+      if (stage === 'votes' && phase !== 'watch' && desk.state.level !== level) { if (phase === 'idle' && !desk.busy) gathered(); else desk.level(level); return; } // turned on its side
       const { text } = shown;
       if (!text) return;
       if (artist && readout.classList.contains('landed') && !readout.classList.contains('duel')) setArtist();
@@ -157,8 +176,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   function turned(index) {
     if (phase !== 'idle') return;
     setHint('');
-    setName(artists[index].name);
-    const name = bare(artists[index].name);
+    setName(band.full(index));
+    const name = band.label(index);
     take.textContent = name.length > 20 ? 'Choose this one' : `Choose ${name}`;
     take.hidden = false;
   }
@@ -171,25 +190,55 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   function reset() {
     hide(take);
     hide($('.finalists'));
-    hide($('.aside'));
+    for (const node of section.querySelectorAll('.aside')) hide(node);
+    hide(which);
     picture.hide();
     over.textContent = '';
     setHint('');
     readout.className = 'readout';
   }
   const RULES = { quick: 'Three finalists. The first to two wins, then their songs.', full: 'Five finalists. The first to three wins, then their songs.' };
+  const of = noun === 'title' ? 'its' : 'their';
   function idle() {
     phase = 'idle';
     stage = 'artist';
     duel = artist = song = null;
     screen(false);
     reset();
-    if (band?.kind !== 'artists') engrave(bandOf.artists(), 0);
-    desk.on.turned = turned;
+    const pool = wheel.pool(), one = pool.length === 1 ? pool[0] : null;
+    if (one) alone(one); else if (!pool.length) engrave(bandOf.nobody()); else if (!has('artists', pool)) engrave(bandOf.artists(pool), 0);
+    desk.on.turned = pool.length > 1 ? turned : null;
     desk.level('idle');
+    showWhich();
+    if (!pool.length) {
+      const empty = wheel.on === 'mine' && !wheel.mine().length;
+      desk.hub(empty ? `Choose ${noun}s` : 'Change the wheel', () => { openSheet(); });
+      setHint(empty ? `Your wheel is empty. Choose the ${noun}s you want on it.` : `You have won everything of the ${noun}s on this wheel.`);
+      setName(empty ? (noun === 'title' ? 'Nothing yet' : 'Nobody yet') : 'All won');
+      return;
+    }
     desk.hub('Spin', press);
-    setHint(RULES[settings.round] ?? `Spin picks ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}, then ${noun === 'title' ? 'a song from it' : 'one of their songs'}.`);
-    setName(`${artists.length} ${noun}s`);
+    setHint(one ? `The one ${noun} on your wheel. Spin picks one of ${of} songs.` : RULES[settings.round] ?? `Spin picks ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}, then ${noun === 'title' ? 'a song from it' : 'one of their songs'}.`);
+    setName(one ? one.name : `${pool.length} ${noun}s`);
+  }
+  /** Which wheel is on, and the way to change it. Before the first spin there is nothing to choose from yet: the screen has Spin. */
+  function showWhich() {
+    const { a, s } = cards(), known = a.length || s.length || wheel.on === 'mine' || wheel.left || wheel.mine().length;
+    const words = wheel.on === 'mine' ? 'My wheel' : `All ${noun}s`;
+    which.firstElementChild.textContent = wheel.left ? `${words}, unfinished` : words;
+    which.hidden = !known;
+  }
+  const openSheet = () => openWheel(context, { onTogether: gather });
+  which.addEventListener('click', openSheet);
+  /** One artist on the wheel: their songs stand on the dial. */
+  async function alone(one) {
+    const mine = turn;
+    if (band?.kind === 'songs' && band.artist === one) return;
+    engrave(bandOf.nobody());
+    try {
+      const list = await songsOf(one);
+      if (mine === turn && phase === 'idle' && around().length === 1 && around()[0] === one) engrave({ ...bandOf.songs(list), artist: one }, 0, { soft: true });
+    } catch { /* the spin asks again, and says it when they do not come */ }
   }
 
   /** Let a result stand for a moment. Skip ends it. */
@@ -229,30 +278,44 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     player.clearAutoPaused();
     desk.busy = true;
     desk.on.turned = null; // only at rest can a name be chosen by hand
-    try { await work(mine); } finally { if (mine === turn) desk.busy = false; }
+    try { await work(mine); } catch (error) {
+      if (mine !== turn) return;
+      console.warn('The round could not go on.', error);
+      if (group) gathered(); else idle();
+      setHint('The songs did not load. Check the connection, then spin again.');
+    } finally { if (mine === turn) desk.busy = false; }
   }
 
   async function begin(mine, flick = 0, fast = false) {
+    if (group) { await decide(mine, flick); return; }
+    const pool = wheel.pool();
+    if (!pool.length) { idle(); return; }
     stage = 'artist';
     song = null;
     screen(false);
     reset();
+    if (pool.length === 1) { // nothing to draw: straight to their songs
+      const [one] = pool, songs = await songsOf(one);
+      if (mine === turn && await meet(one, mine, { songs, ms: settings.round === 'one' ? 0 : LOOK })) await afterArtist(mine);
+      return;
+    }
     if (settings.round !== 'one') {
       artist = null;
-      startDuel(artists);
+      startDuel(pool);
       if (fast) await rest(mine); else await step(mine, { flick });
       return;
     }
     duel = null;
-    if (band?.kind !== 'artists') await engrave(bandOf.artists(), Math.max(0, artists.indexOf(artist)), { soft: true });
+    if (!has('artists', pool)) await engrave(bandOf.artists(pool), Math.max(0, pool.indexOf(artist)), { soft: true });
     if (mine !== turn) return;
     desk.level('idle', 420);
     setName(band.full(desk.index), UNREADABLE + 1);
     say('Spinning');
-    const next = any(artists);
+    const next = any(pool), songs = songsOf(next);
+    songs.catch(() => {}); // it is told below, when the dial has stopped
     preload(next);
-    if (!await spin(artists.indexOf(next), mine, { least: 60, seconds: 3.4, flick })) return;
-    if (!await meet(next, mine)) return;
+    if (!await spin(pool.indexOf(next), mine, { least: 60, seconds: 3.4, flick })) return;
+    if (!await meet(next, mine, { songs: await songs })) return;
     await songSpin(mine);
   }
 
@@ -263,8 +326,11 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     pictures.set(src, Object.assign(new Image(), { referrerPolicy: 'no-referrer', src }));
   }
 
-  /** The artist is there: the photo or the songs, the name, the colour. won: false when the visitor chose the name. */
-  async function meet(next, mine, { won = true } = {}) {
+  /** The artist is there: the photo or the songs, the name, the colour. won: false when the visitor chose the name. ms: how long they are looked at. */
+  async function meet(next, mine, { won = true, songs, ms = LOOK } = {}) {
+    songs ??= await songsOf(next);
+    if (mine !== turn) return false;
+    theirs = songs;
     artist = next;
     const isNew = won && win('artist', artist.name);
     reset();
@@ -273,11 +339,11 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     desk.level('landed', 460);
     setArtist();
     if (!away()) {
-      picture.show(artist, portraits[artist.name], songsOf(artist));
+      picture.show(artist, portraits[artist.name], theirs);
       if (won) { desk.flood(); sound.chime(); }
     }
     say(`${artist.name}${isNew ? '. New in your collection' : ''}`);
-    await look(LOOK);
+    if (ms) await look(ms);
     return mine === turn;
   }
   const subtitle = (a) => (a.group && a.group !== bare(a.name) ? a.group : a.bands?.length ? a.bands.join(', ') : '');
@@ -285,9 +351,9 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   /** One of the artist's songs. not: the song that just played. */
   async function songSpin(mine, not = null) {
     stage = 'song';
-    const list = songsOf(artist), drawn = list.length > 1 ? any(list.filter((s) => s !== not)) : list[0];
+    const list = theirs, drawn = list.length > 1 ? any(list.filter((s) => s !== not)) : list[0];
     if (list.length > 1) {
-      await engrave(bandOf.songs(list), Math.max(0, list.indexOf(not)), { soft: true });
+      if (!has('songs', list) || not) await engrave(bandOf.songs(list), Math.max(0, list.indexOf(not)), { soft: true });
       if (mine !== turn) return;
       if (!picture.words) { over.textContent = bare(artist.name); setName(band.full(desk.index)); }
       if (!await spin(list.indexOf(drawn), mine, { least: 16, seconds: 2.4 })) return;
@@ -295,25 +361,30 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     await finish(drawn, mine);
   }
 
-  async function finish(winner, mine) {
+  /** given: friends named this song, and the dial chose between them. It was not won. */
+  async function finish(winner, mine, { given = false } = {}) {
     song = winner;
-    try { localStorage.setItem(config.storage + '.last', JSON.stringify({ song: bare(song.t), artist: bare(artist.name) })); } catch { /* the home page says how many there are instead */ }
-    const isNew = win('song', song.id), list = songsOf(artist).length, model = (config.songModel ?? songModel)(song, {});
-    if (picture.words) picture.only(song); else { over.textContent = bare(artist.name); setName(song.t); }
-    if (list > 1 || !picture.words) { // a poster of one title has been there for a while
+    const singer = artist ? bare(artist.name) : song.by; // a song of nobody on the wheel can be named too
+    try { localStorage.setItem(config.storage + '.last', JSON.stringify({ song: bare(song.t), artist: singer })); } catch { /* the home page says how many there are instead */ }
+    const isNew = !given && win('song', song.id), list = theirs.length, model = (config.songModel ?? songModel)(song, {});
+    if (given) await look(LOOK); // it stands there, with who named it
+    else if (picture.words) picture.only(song); else { over.textContent = singer; setName(song.t); }
+    if (!given && (list > 1 || !picture.words)) { // a poster of one title has been there for a while
       if (!away()) { desk.flood(); sound.chime(); }
       await look(LOOK_SONG);
     }
     if (mine !== turn) return;
     phase = 'watch';
     screen(true);
-    const another = noun === 'title' ? 'Another song from it' : artist.name.length > 16 ? 'Another of their songs' : `Another ${artist.name} song`;
-    writeWatch(section, { song, model, isNew, another: list > 1 ? another : null });
+    const another = noun === 'title' ? 'Another song from it' : singer.length > 16 ? 'Another of their songs' : `Another ${artist?.name} song`;
+    writeWatch(section, { song, model, isNew, another: group ? 'Change picks' : list > 1 ? another : null });
+    mark(artist);
     desk.hub('Spin again', press, { dark: true });
     desk.level('watch');
     section.scrollTop = 0;
     fitWatch(section);
-    engrave(bandOf.artists(), artists.indexOf(artist), { soft: true });
+    if (group) engrave(bandOf.votes(group.slices, group.each), group.at, { soft: true });
+    else { const list = around(artist); if (list.length > 1) engrave(bandOf.artists(list), list.indexOf(artist), { soft: true }); }
     say(`${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
     // The visitor may have gone to another mode during the round: never start sound in a hidden section.
     const token = auto.begin();
@@ -324,17 +395,18 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   function choose(next) {
     run(async (mine) => { if (await meet(next, mine, { won: false })) await afterArtist(mine); });
   }
-  take.addEventListener('click', () => { const next = artists[desk.index]; desk.focusHub(); choose(next); });
-  const afterArtist = (mine) => { if (settings.round === 'one') return songSpin(mine); stage = 'song'; startDuel(songsOf(artist)); return waitOrFinish(mine); };
+  take.addEventListener('click', () => { const next = band.list[desk.index]; desk.focusHub(); choose(next); });
+  const afterArtist = (mine) => { if (settings.round === 'one') return songSpin(mine); stage = 'song'; startDuel(theirs); return waitOrFinish(mine); };
   $('.share').addEventListener('click', async ({ currentTarget: button }) => {
     const singers = noun === 'title' ? song.singers?.join(', ') : '';
     button.disabled = true;
-    try { say(await share({ name: artist.name, song: song.t, by: singers })); button.textContent = 'Share'; }
+    try { say(await share({ name: artist?.name ?? song.by, song: song.t, by: singers })); button.textContent = 'Share'; }
     catch { say('The picture did not come out.'); button.textContent = 'Try again'; } // no connection, and it was never asked for before
     button.disabled = false;
     if (document.activeElement === document.body) button.focus({ preventScroll: true });
   });
   $('.another').addEventListener('click', () => {
+    if (group) { gather(); return; }
     const before = song;
     desk.focusHub();
     run(async (mine) => { await again(mine, before); });
@@ -347,11 +419,11 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     desk.level('landed');
     if (settings.round === 'one') {
       setArtist();
-      picture.show(artist, portraits[artist.name], songsOf(artist));
+      picture.show(artist, portraits[artist.name], theirs);
       await songSpin(mine, before);
       return;
     }
-    startDuel(songsOf(artist).filter((s) => s !== before));
+    startDuel(theirs.filter((s) => s !== before));
     if (duel.phase === 'done') await finish(items[0], mine);
     else if (fast) await rest(mine);
     else await step(mine);
@@ -366,8 +438,9 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     readout.classList.add('landed', 'duel');
     over.textContent = stage === 'song' ? bare(artist.name) : '';
     $('.finalists').hidden = $('.aside').hidden = duel.phase === 'done';
+    $('.finalists').classList.remove('votes');
     renderDuel();
-    engrave(stage === 'artist' ? bandOf.artists() : bandOf.few(items, nameOf), 0, { soft: true });
+    engrave(stage === 'artist' ? bandOf.artists(items) : bandOf.few(items, nameOf), 0, { soft: true });
     desk.level('landed', 420);
     setName(stage === 'artist' ? `${items.length} ${noun}s` : `${items.length} songs`);
   }
@@ -419,22 +492,93 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     while (mine === turn && phase !== 'watch') { await step(mine, { fast: true }); if (away()) break; }
   }
   $('.rest').addEventListener('click', () => { if (phase === 'next') run(rest); });
-  /** Drop the round that runs: the dial has every name again. */
-  function restart() { turn++; gate.cancel(); auto.invalidate(); player.clearAutoPaused(); desk.cancel(); skip?.(); desk.busy = false; idle(); }
+  // ---------- friends decide together ----------
+  /** The sheet in which everybody picks. Until somebody spins, what is here stays. */
+  function gather() {
+    openTogether(context, { picks: group?.picks ?? draft, onChange: (picks) => { draft = picks.map((one) => ({ ...one })); }, onDone: (picks) => { restart(picks); desk.focusHub(); }, onLeave: group ? leave : null });
+  }
+  function leave() { draft = []; restart(); desk.focusHub(); }
+  $('.change').addEventListener('click', gather);
+  $('.leave').addEventListener('click', leave);
+  /** A name needs more room along the rim of a phone than one above the other beside a wide window. */
+  const eachOf = (picks) => (desk.area?.side ? 4 : picks.length > 4 ? 8 : 6);
+  /** Their picks are on the dial, each as wide as its votes. */
+  function gathered() {
+    phase = 'idle';
+    stage = 'votes';
+    duel = artist = song = null;
+    theirs = [];
+    screen(false);
+    reset();
+    group.each = eachOf(group.picks);
+    group.at = Math.floor(group.slices[0].votes * group.each / 2); // in the middle of the first one
+    readout.classList.add('duel', 'group');
+    const list = $('.finalists'), { picks, slices } = group;
+    list.classList.add('votes');
+    list.classList.remove('decided');
+    list.classList.toggle('many', slices.length > 6);
+    list.replaceChildren(...slices.map((slice) => {
+      const marks = el('span', 'hits', ...Array.from({ length: slice.votes }, () => el('i', 'on')));
+      marks.setAttribute('role', 'img');
+      marks.setAttribute('aria-label', `${slice.votes} of ${picks.length}`);
+      return el('li', '', el('b', slice.pick.title.length > 20 ? 'long' : '', slice.pick.title), marks);
+    }));
+    list.hidden = $('.group-aside').hidden = false;
+    desk.on.turned = null;
+    engrave(bandOf.votes(slices, group.each), group.at, { soft: true });
+    desk.hub(slices.length > 1 ? 'Spin' : 'Play', press);
+    desk.level(desk.area?.side ? 'idle' : 'landed', 420);
+    if (slices.length > 1) setName(`${picks.length} picks`); else { over.textContent = 'You all picked'; setName(slices[0].pick.title); }
+  }
+  /** The spin: a vote is drawn, and the slice it belongs to is the one at the pointer. */
+  async function decide(mine, flick) {
+    if (phase !== 'idle') gathered();
+    const { slices, picks, each } = group;
+    if (slices.length > 1) {
+      say('Spinning');
+      over.textContent = '';
+      group.at = drawTick(slices, each);
+      if (!await spin(group.at, mine, { least: 40, seconds: 3.4, flick })) return;
+    }
+    const won = band.of(group.at), { pick } = won;
+    [...$('.finalists').children].forEach((li, i) => li.classList.toggle('lead', slices[i] === won));
+    $('.finalists').classList.add('decided');
+    if (slices.length > 1) over.textContent = `Picked by ${namedBy(won, picks).replace(/^Person/, 'person')}`;
+    setName(pick.title);
+    say(`${pick.title}, picked by ${namedBy(won, picks)}`);
+    hide($('.group-aside'));
+    if (!away()) { desk.flood(); sound.chime(); }
+    if (pick.kind === 'artist') {
+      const next = wheel.all.find((one) => one.name === pick.id);
+      await look(LOOK_SONG);
+      stage = 'artist';
+      if (mine === turn && await meet(next, mine, { won: false })) await songSpin(mine);
+      return;
+    }
+    const winner = (await allSongs()).find((one) => one.id === pick.id);
+    artist = ownerOf(winner, wheel.all) ?? null;
+    theirs = [];
+    await finish(winner, mine, { given: true });
+  }
+
+  /** Drop the round that runs: the dial has the wheel again, or the picks of friends. */
+  function restart(picks = null) { group = picks && { picks, slices: slicesOf(picks) }; turn++; gate.cancel(); auto.invalidate(); player.clearAutoPaused(); desk.cancel(); skip?.(); desk.busy = false; if (group) gathered(); else idle(); }
   $('.restart').addEventListener('click', () => { restart(); desk.focusHub(); });
 
   /** The video has ended: the next one, without a press. */
   function playOn() {
     if (away() || phase !== 'watch') return;
-    const same = settings.keep.same && songsOf(artist).length > 1, before = song;
+    const same = !group && settings.keep.same && theirs.length > 1, before = song;
     run((mine) => (same ? again(mine, before, true) : begin(mine, 0, true)));
   }
 
   // ---------- a name from the Collection, while something is here ----------
   /** The dial stands on this artist, to be chosen. wanted: the song it is about. */
   function show(next, wanted) {
-    const at = artists.indexOf(next), count = songsOf(next).length;
-    engrave(bandOf.artists(), at);
+    const list = around(next), at = list.indexOf(next), count = next.songs.length;
+    engrave(bandOf.artists(list), at);
+    desk.on.turned = turned;
+    desk.hub('Spin', press);
     turned(at);
     if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
   }
@@ -442,10 +586,10 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   let yes = null; // what a yes does
   function askFirst(next, spins, act) {
     const name = bare(next.name), video = phase === 'watch', go = spins ? `spin for ${name}` : `go to ${name}`;
-    $('#dropTitle').textContent = video ? 'Leave this video?' : 'End this showdown?';
-    $('#dropWhat').textContent = video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} is chosen, and the song is next.` : 'The finalists so far will be gone.';
-    $('dialog [data-close]').textContent = video ? 'Keep the video' : 'Keep the showdown';
-    $('dialog .yes').textContent = video ? `Leave it, ${go}` : `End it, ${go}`;
+    $('#dropTitle').textContent = group ? 'Drop your picks?' : video ? 'Leave this video?' : 'End this showdown?';
+    $('#dropWhat').textContent = group ? `${group.picks.length} picks are on the dial.` : video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} is chosen, and the song is next.` : 'The finalists so far will be gone.';
+    $('dialog [data-close]').textContent = group ? 'Keep the picks' : video ? 'Keep the video' : 'Keep the showdown';
+    $('dialog .yes').textContent = group ? `Drop them, ${go}` : video ? `Leave it, ${go}` : `End it, ${go}`;
     yes = act;
     if (!ask.open) ask.showModal();
   }
@@ -460,15 +604,17 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
 
   idle();
   return {
-    resume(payload) {
+    async resume(payload) {
       if (!payload) return;
       history.replaceState(history.state, '', '#roulette'); // once for each press: a refresh or the back button stays quiet
-      const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], wanted = what === 's' ? songsById.get(name) : null;
-      const next = wanted ? ownerOf(wanted, artists) : artists.find((a) => a.name === name);
+      const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], mine = turn;
+      const wanted = what === 's' ? (await allSongs().catch(() => [])).find((one) => one.id === name) : null;
+      if (mine !== turn || away()) return;
+      const next = wanted ? ownerOf(wanted, wheel.all) : wheel.all.find((a) => a.name === name);
       if (!next) { if (wanted) location.replace(`#top100=${encodeURIComponent(`s.${wanted.id}`)}`); return; } // a song of nobody on the dial is won there
       const spins = what === 'spin', act = () => { restart(); if (spins) choose(next); else show(next, wanted); };
       // A spin takes the place of the video, like "Spin again" does.
-      if (phase === 'watch' ? !spins : duel) askFirst(next, spins, act); else act();
+      if (phase === 'watch' ? !spins || group : duel || group) askFirst(next, spins, act); else act();
     },
     /** Off screen: the dial is at rest on its result. One spin ends unseen and its video waits; a showdown waits where it is. */
     stop() {
