@@ -48,17 +48,19 @@ async function readFiles(root) {
 /**
  * Takes out what no page needs, and cuts each side into parts. The plain data.json stays beside them: for a page that was
  * open while a new build was published, and whose own parts are gone.
- * -> side -> { start, later }: the part its page loads at once, and the ones the offline copy gets afterwards
+ * -> side -> { start, later, spins }: the part its page loads at once, the ones the offline copy gets afterwards, and for
+ *    each artist the file with their songs and the KB of the photo that comes with it
  */
 async function trim(root, files) {
   const sides = new Map();
+  const weights = JSON.parse(await readFile(path.join(root, 'data/photo-weights.json'), 'utf8'));
   const { DECKS, collectible } = await import(pathToFileURL(path.join(root, 'pop/src/deck.js')));
   for (const [side, { pool }] of Object.entries(DECKS)) {
     const name = `${side}/data/data.json`, photos = `${side}/data/portraits.json`;
     const data = JSON.parse(files.get(name));
     const slim = slimData(data, collectible(data, pool));
     files.set(name, JSON.stringify(slim));
-    const portraits = slimPortraits(JSON.parse(files.get(photos)), slim);
+    const people = JSON.parse(files.get(photos)), portraits = slimPortraits(people, slim, weights);
     files.set(photos, JSON.stringify(portraits));
     const cut = cutDeck(JSON.parse(files.get(name)), pool, portraits), folder = `${side}/data/`;
     const add = (path, content) => { const text = JSON.stringify(content), named = path.replace('#', sha(text).slice(0, 10)); files.set(folder + named, text); return named; };
@@ -67,7 +69,8 @@ async function trim(root, files) {
     cut.artists.forEach((part, i) => files.set(folder + artist.replace('*', i), JSON.stringify(part)));
     const later = [add('songs.#.json', cut.songs), ...(Object.keys(cut.photos).length ? [add('photos.#.json', cut.photos)] : [])];
     const start = add('start.#.json', { ...cut.start, files: { artist, songs: later[0], ...(later[1] ? { photos: later[1] } : {}) } });
-    sides.set(side, { start: folder + start, later: later.map((part) => folder + part) });
+    const spins = cut.start.artists.map(({ name }, i) => [folder + artist.replace('*', i), (!people[name]?.mv && weights[people[name]?.file]?.[1]) || 0]);
+    sides.set(side, { start: folder + start, later: later.map((part) => folder + part), spins });
   }
   for (const [file, text] of files) {
     if (kind(file) === 'js' || kind(file) === 'css') files.set(file, dropComments(text, kind(file) === 'css'));
@@ -115,7 +118,8 @@ const staticImports = (file, text) => {
 
 /**
  * copies: what the offline copy may hold, name -> start of its SHA-256. offline: what each page needs of that.
- * @returns {Promise<{ files: Map<string, string | Buffer>, build: string, copies: Record<string, string>, offline: Record<string, { name: string, files: string[], seen: string[], later: string[] }> }>}
+ * spins: side -> for each artist [the file with their songs, KB of the photo another site sends with it].
+ * @returns {Promise<{ files: Map<string, string | Buffer>, build: string, copies: Record<string, string>, offline: Record<string, { name: string, files: string[], seen: string[], later: string[] }>, spins: Record<string, [string, number][]> }>}
  */
 export async function buildFiles({ root, worker = true }) {
   const files = await readFiles(root);
@@ -201,7 +205,8 @@ export async function buildFiles({ root, worker = true }) {
   out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES|OFFLINE)__/g, (key) => JSON.stringify(fill[key], null, 1)));
   const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   out.set('build.json', `${JSON.stringify({ name: 'bias-roulette', version, build })}\n`);
-  return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {} };
+  const spins = Object.fromEntries([...sides].map(([side, { spins: all }]) => [side, all]));
+  return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {}, spins };
 }
 
 /** Is this folder ours to empty: missing, empty, an earlier build, or the default place for one? */

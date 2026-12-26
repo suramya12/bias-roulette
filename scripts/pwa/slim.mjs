@@ -26,10 +26,13 @@ export function slimData(data, won) {
   };
 }
 
-/** Portraits (and their credits) of the artists that are left. */
-export function slimPortraits(portraits, data) {
-  const names = new Set(data.artists.map((a) => a.name));
-  return Object.fromEntries(Object.entries(portraits).filter(([name]) => names.has(name)).map(([name, portrait]) => [name, without(portrait, UNREAD.portraits)]));
+/**
+ * Portraits (and their credits) of the artists that are left. weights: of data/photo-weights.json. Each photo gets `light`,
+ * the width that may come before the first video. One that nobody has weighed may not, and `npm run check:data` says so.
+ */
+export function slimPortraits(portraits, data, weights) {
+  const names = new Set(data.artists.map((a) => a.name)), light = ({ mv, file }) => (mv ? {} : { light: weights[file]?.[0] ?? null });
+  return Object.fromEntries(Object.entries(portraits).filter(([name]) => names.has(name)).map(([name, portrait]) => [name, { ...without(portrait, UNREAD.portraits), ...light(portrait) }]));
 }
 
 const BEFORE_REGEX = /(?:^|[(,=:[!&|?{};+\-*%~^<>]|\b(?:return|typeof|case|in|of|do|else|void|delete|await|yield))$/;

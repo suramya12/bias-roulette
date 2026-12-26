@@ -8,7 +8,7 @@
 import * as G from './game.js';
 import { el, reduced, songModel } from './cards.js';
 import { bare, byLetter, fitName, initial } from './type.js';
-import { createPicture, photoOf } from './picture.js';
+import { createPicture, lightPhotoOf, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
 import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
@@ -52,7 +52,7 @@ export const rouletteMode = {
 
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 
-function createRoulette(section, { config, deck, songsOf, songById, portraits, settings, win, sound, createPlayer, share, desk: deskOf }) {
+function createRoulette(section, { config, deck, songsOf, songById, portraits, early, settings, win, sound, createPlayer, share, desk: deskOf }) {
   const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
   const artists = byLetter(deck.artists, (a) => a.name);
   const away = () => !!section.closest('[hidden]'); // another mode is on screen
@@ -261,7 +261,7 @@ function createRoulette(section, { config, deck, songsOf, songById, portraits, s
 
   const pictures = new Map(); // keeps a picture that is on its way
   function preload(next) {
-    const src = photoOf(portraits[next.name]);
+    const portrait = portraits[next.name], src = early() ? lightPhotoOf(portrait) : photoOf(portrait);
     if (!src || pictures.has(src)) return;
     pictures.set(src, Object.assign(new Image(), { referrerPolicy: 'no-referrer', src }));
   }
@@ -309,7 +309,7 @@ function createRoulette(section, { config, deck, songsOf, songById, portraits, s
     const list = await arrived(coming, mine);
     if (!list) return false;
     theirs = list;
-    if (!away()) picture.show(artist, portraits[artist.name], theirs);
+    if (!away()) picture.show(artist, portraits[artist.name], theirs, { light: early() });
     await look(LOOK);
     return mine === turn;
   }
@@ -380,7 +380,7 @@ function createRoulette(section, { config, deck, songsOf, songById, portraits, s
     desk.level('landed');
     if (settings.round === 'one') {
       setArtist();
-      picture.show(artist, portraits[artist.name], theirs);
+      picture.show(artist, portraits[artist.name], theirs, { light: early() });
       await songSpin(mine, before);
       return;
     }

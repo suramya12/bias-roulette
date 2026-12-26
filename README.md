@@ -40,7 +40,7 @@ runs the game-logic tests.
 npm run check:data
 ```
 
-says whether the songs can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet. Run it after every change to the data.
+says whether the songs can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit or a known size, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet. Run it after every change to the data.
 
 ## Files
 
@@ -57,6 +57,7 @@ says whether the songs can be published: broken or doubled videos, titles with "
 | `REVIEW.md`, `DROPPED.md` | Generated reports: every match, and what was left out. |
 | `src/catalog.js` | The songs of each idol in the roster, for the scripts. |
 | `data/portraits.json` | Idol photos from Wikimedia Commons with credits (built by `scripts/portraits.mjs`). |
+| `data/photo-weights.json` | How much the photo of each artist weighs, and the largest size that may come before the first video (built by `scripts/photo-weights.mjs`). |
 | `scripts/resolve.mjs`, `scripts/serve.mjs` | Video resolver, local server. |
 
 ## Changing songs or videos
@@ -87,6 +88,8 @@ The Top 100 is ranked by the average of Spotify streams (all versions of the son
 
 Photos are freely licensed pictures from Wikimedia Commons, with the photographer and the licence under each. An artist without a usable photo is shown by their song titles. `npm run portraits` refreshes `data/portraits.json`: it only accepts a Wikipedia article about that person (not their group) and an image hosted on Commons.
 
+Before the first video of a visit the public site shows a photo in a size of at most 55 KB, or the song titles when Wikimedia has none that light, as with most PNG files. After it the photo comes as `portraits.json` has it. Run `npm run photos` after every change to a side's `portraits.json`: it asks Wikimedia for the sizes of the new ones, and `npm run check:data` fails until it has.
+
 ## Testing the player
 
 `http://localhost:5173/kpop/?forceVideo=VIDEO_ID` plays that ID on every result. `IX1dkYoLHVs` (age-restricted) and `_k7gZaDjTTM` (embedding blocked) show the fallback. Old root links with `forceVideo` or a K-pop hash redirect to `kpop/`.
@@ -100,7 +103,7 @@ Photos are freely licensed pictures from Wikimedia Commons, with the photographe
 
 ## Deploy
 
-The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder. It also cuts each side into parts, so that a page loads its artists and its Top 100 first and every other song when it is needed: a first visit up to the first video stays under 260 KB, also with 10,000 songs on a side. With the root as it is, a page loads the whole `data.json` instead, and works the same.
+The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder. It also cuts each side into parts, so that a page loads its artists and its Top 100 first and every other song when it is needed: a first visit up to the first video stays under 260 KB, the photo of the artist included and YouTube's own files not, also with 10,000 songs on a side. With the root as it is, a page loads the whole `data.json` instead, and works the same.
 
 - **GitHub Pages**: Settings, Pages, Deploy from branch, `main`, `/ (root)`.
 - **Netlify or Cloudflare Pages**: connect the repo with `npm run build` as the build command and `.cache/site` as the output folder, or no build command and the root as output folder.

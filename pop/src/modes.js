@@ -43,6 +43,7 @@
 //     songById(id)    -> promise of one song, or of undefined when it is not in the deck (any more).
 //     photos()        -> promise that all of `portraits` is here. For a list of artists.
 //     portraits       { artist name: portrait }, filled in place.
+//     early()         True until the first video, and for a visitor who saves data: only what is light comes from other sites.
 //     A song has `of`: its artists on the dial. ownerOf() in deck.js picks the one it belongs to.
 //
 //     settings    { round, keep, sound, on(name, fn), set(name, value) }: what the visitor chose (settings.js).

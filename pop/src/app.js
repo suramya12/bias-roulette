@@ -143,7 +143,9 @@ async function init(whole) {
     );
   };
   const saving = () => !!navigator.connection?.saveData;
-  const afterVideo = () => { if (!asked && !saving()) setTimeout(rest, AFTER_VIDEO); };
+  let played = false;
+  const early = () => !played || saving();
+  const afterVideo = () => { played = true; if (!asked && !saving()) setTimeout(rest, AFTER_VIDEO); };
   whole.reached = () => {
     reportPassport();
     if (current) getMode(current).refresh?.();
@@ -155,7 +157,7 @@ async function init(whole) {
   reportPassport();
   const context = Object.freeze({
     side: config.side, config, deck: Object.freeze({ artists }), top: catalogue.top, counts, updated: catalogue.updated,
-    songsOf, allSongs, songById, portraits, photos, settings, round: settings.round, win, cards,
+    songsOf, allSongs, songById, portraits, photos, early, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, desk: (section) => stage.desk(section),
     createPlayer: (host, on) => createPlayer(host, {

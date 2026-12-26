@@ -11,7 +11,9 @@ import { copySource, root, temporary } from './copy-source.mjs';
 import { LARGE, grown } from './large.mjs';
 import { servePages } from './preview.mjs';
 import { buildSite } from './site.mjs';
-import { LIMIT } from './weigh.mjs';
+import { byLetter } from '../../pop/src/type.js';
+import { photoAt } from '../../src/validation.js';
+import { LIMIT, PHOTO_LIMIT } from './weigh.mjs';
 
 const temp = await temporary();
 const build = async (name, changes, options = {}) => {
@@ -50,6 +52,10 @@ async function spin(page) {
 const SIDES = ['kpop', 'pop', 'anime', 'bollywood'];
 /** No other site, YouTube included. This one is on http. */
 const alone = (page) => page.cdp('Network.setBlockedURLs', { urls: ['https://*'] });
+/** The photos this page asked for. They are on another site, which is out of reach here, so what they weigh is not in the log. */
+const photosOf = (page) => [...new Set(page.requests.filter((url) => /^https:\/\/\w+\.wikimedia\.org\//.test(url)))];
+const lightOf = ({ img, light }) => (light === null ? null : new URL(light ? photoAt(img, light) : img).href);
+const portraitsOf = async (folder, side) => JSON.parse(await readFile(path.join(folder, side, 'data/portraits.json'), 'utf8'));
 const PLAYER = 'document.querySelector(".mode:not([hidden]) .player").textContent';
 const ACTIVE = (page) => page.eval(`(async () => { const names = (await caches.keys()).filter((n) => n.startsWith('bias-roulette ')); return names.map((n) => n.split(' ').at(-1)); })()`);
 /**
@@ -135,7 +141,10 @@ const checks = {
         await page.until(COPIED, 20_000);
         await wait(500);
         if (at) await spin(page);
-        const sum = () => own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024, size = sum(), name = `${at || 'home'}${folder === large ? ' with 10,000 songs' : ''}`;
+        const photos = photosOf(page), light = at ? Object.values(await portraitsOf(folder, at.slice(0, -1))).map(lightOf) : [];
+        assert.ok(photos.length <= 1 && photos.every((url) => light.includes(url)), `${at}: one photo at most, and a light one: ${photos}`);
+        // Which artist it is, is chance. The photo counts as much as the heaviest that may come: data/photo-weights.json has the real numbers.
+        const sum = () => own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024 + photos.length * PHOTO_LIMIT, size = sum(), name = `${at || 'home'}${folder === large ? ' with 10,000 songs' : ''}`;
         assert.ok(size > 50 && size <= limit, `${name}: ${size.toFixed(0)} KB, limit ${limit}`);
         assert.ok(!own.log.some(([file]) => /data\/(?:songs|photos|data|portraits)\b/.test(file)), `${name}: every song and every photo wait until a video was there`);
         if (at) await page.until(WHOLE);
@@ -172,6 +181,31 @@ const checks = {
     await start();
     await page.offline(false);
     await page.until(STARTED); // it opens by itself
+  },
+
+  async 'before the first video a photo is light, or the songs stand there; after it the photo comes as it is'({ site, visitor }) {
+    for (const side of ['kpop', 'pop', 'bollywood']) {
+      const portraits = await portraitsOf(one, side), data = JSON.parse(await readFile(path.join(one, side, 'data/data.json'), 'utf8'));
+      const dial = byLetter(collectible(data, DECKS[side].pool).artists, (a) => a.name);
+      for (const [kind, fits] of [['heavy', ({ light }) => light === null], ['light', ({ light, img }) => light > 0 && !img.includes(`/${light}px-`)]]) {
+        const at = dial.findIndex(({ name }) => portraits[name] && !portraits[name].mv && fits(portraits[name])), { name } = dial[at] ?? assert.fail(`${side} has no ${kind} photo`);
+        // By chance it would take hundreds of spins to meet this one.
+        const page = await visitor.tab({ before: `Math.random = () => ${(at + 0.5) / dial.length};` });
+        await alone(page);
+        await page.go(`${site.url}${side}/#roulette`);
+        await page.until(STARTED);
+        await page.eval(`${HUB}.click()`);
+        await page.until(`!document.querySelector('.picture').hidden`);
+        if (kind === 'heavy') assert.match(await page.eval(`document.querySelector('.picture').className`), /words/, `${name}: the songs stand there`);
+        await page.until(`/^This video can't play here/.test(${PLAYER})`, 40_000);
+        assert.deepEqual(photosOf(page), kind === 'light' ? [lightOf(portraits[name])] : [], `${side}, ${name}: before the first video`);
+        page.requests.length = 0;
+        await page.eval(`${HUB}.click()`);
+        for (const end = Date.now() + 30_000; Date.now() < end && !photosOf(page).length;) await wait(100);
+        assert.deepEqual(photosOf(page), [new URL(portraits[name].img).href], `${side}, ${name}: after it`);
+        await page.close();
+      }
+    }
   },
 
   async 'the start of a side measures nothing outside a frame, and compares no names'({ site, visitor }) {

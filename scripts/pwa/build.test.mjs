@@ -10,6 +10,7 @@ import { buildFiles, buildSite } from './site.mjs';
 import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
 
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+const weights = await json('data/photo-weights.json');
 const site = await buildFiles({ root });
 const text = (file, from = site) => from.files.get(file).toString();
 const hashed = (file, from = site) => [...from.files.keys()].find((name) => name.replace(/\.[0-9a-f]{10}(\.\w+)$/, '$1') === file && name !== file);
@@ -37,7 +38,7 @@ test('the published data gives the same wheel, Collection and Top 100, without t
     assert.equal(slim.songs.length, collectible(full, pool).songs.length, side);
     assert.equal(slim.updated, full.updated);
     const photos = await json(`${side}/data/portraits.json`), kept = JSON.parse(text(`${side}/data/portraits.json`));
-    for (const { name } of slim.artists) if (photos[name]) { const { file, ...rest } = photos[name]; assert.deepEqual(kept[name], rest, name); } else assert.equal(kept[name], undefined, name);
+    for (const { name } of slim.artists) if (photos[name]) { const { file, ...rest } = photos[name]; assert.deepEqual(kept[name], rest.mv ? rest : { ...rest, light: weights[file]?.[0] ?? null }, name); } else assert.equal(kept[name], undefined, name);
     assert.ok(Object.keys(kept).every((name) => slim.artists.some((artist) => artist.name === name)), side);
   }
 });
@@ -70,7 +71,9 @@ test('slim data keeps the order and drops only what cannot be won and what no pa
   const data = { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'], color: '#fff' }, { name: 'B', songs: ['2'] }], songs: [{ id: '3', o: 1, s: 8, v: 9, latin: true }, { id: '2', o: 2, v: 7 }, { id: '1', o: 101, s: 6, v: 5, year: 2008, band: true }] };
   const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[2], data.songs[0]] });
   assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'] }], songs: [{ id: '3', o: 1, s: 8, v: 9 }, { id: '1', o: 101, year: 2008 }] });
-  assert.deepEqual(slimPortraits({ B: { img: 1 }, A: { img: 2, file: 3 } }, slim), { A: { img: 2 } });
+  assert.deepEqual(slimPortraits({ B: { img: 1 }, A: { img: 2, file: 3 } }, slim, { 3: [330, 40] }), { A: { img: 2, light: 330 } });
+  assert.deepEqual(slimPortraits({ A: { img: 2, file: 3 } }, slim, {}), { A: { img: 2, light: null } }, 'nobody knows its weight: not before the first video');
+  assert.deepEqual(slimPortraits({ A: { img: 2, mv: 'x' } }, slim, {}), { A: { img: 2, mv: 'x' } }, 'a still is never shown as a photo');
 });
 
 test('comments are found, and look-alikes in strings, templates and expressions are not', () => {
