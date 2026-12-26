@@ -15,6 +15,9 @@ const WHOLE = 60_000, PART = 10_000;
 // On a plain copy the photos are one file that comes by itself, and no song waits longer for it than this.
 const PHOTOS = 2000;
 
+/** With thousands of songs each step is a piece of work of its own: a slow phone can hear a press in between. */
+const pause = () => new Promise((done) => setTimeout(done));
+
 async function getJson(address, ms, options) {
   const response = await fetch(address, { ...options, signal: AbortSignal.timeout(ms) });
   if (!response.ok) throw Object.assign(new Error(`${response.status} for ${address}`), { gone: response.status === 404 });
@@ -54,7 +57,9 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
   else {
     const data = await getJson(file('data.json'), WHOLE, fresh);
     if (!Array.isArray(data?.artists) || !Array.isArray(data?.songs)) throw new Error('Invalid game data');
+    await pause();
     const deck = shelve(data, pool);
+    await pause();
     all = Object.freeze(deck.songs.map(take));
     lists = shelves(all);
     head = { updated: data.updated, count: all.length, artists: deck.artists, top: all.filter((s) => s.o <= 100), files: { photos: 'portraits.json' } };
@@ -78,9 +83,11 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
     return now.map(take).filter((s) => !known.has(s));
   }
   const allSongs = async () => all ?? once('songs', async () => {
-    const rest = await getJson(file(files.songs), WHOLE).then(read, (problem) => { if (problem.gone) return fromPlain(); throw problem; });
-    all = Object.freeze([...top, ...rest]);
-    lists = shelves(all);
+    const rest = await getJson(file(files.songs), WHOLE).then(async (list) => { await pause(); return read(list); }, (problem) => { if (problem.gone) return fromPlain(); throw problem; });
+    await pause();
+    const every = Object.freeze([...top, ...rest]);
+    lists = shelves(every);
+    all = every;
     onWhole?.();
     return all;
   });

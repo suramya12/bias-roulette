@@ -85,6 +85,7 @@ export default SIDES.map((side) => ({
     await until(`location.search === '?data' && ${ready} && document.querySelectorAll('#colWon > li').length > 0`);
     for (const show of ['a', 's']) {
       await click(`[data-show="${show}"]`);
+      await until('document.querySelector("#colWon .card-open")?.dataset.open.length === 11 || "' + show + '" === "a"');
       await click('#colWon .card-open');
       await until('!document.querySelector("#colItem").hidden');
       await click('#colBack');
