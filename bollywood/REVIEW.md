@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 1642 / 1642; resolved 1319; flagged 4; dropped 323.
-Artists: stars 117; voices 0; dropped 11.
+Processed 1665 / 1665; resolved 1342; flagged 4; dropped 323.
+Artists: stars 118; voices 0; dropped 10.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -1324,6 +1324,29 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Bawaria | Dhadak 2: 0ttXMfckx1c | Zee Music Company | Bawaria \| Dhadak 2 \| Siddhant C, Triptii Dimri \| Tanishk Bagchi, Jubin Nautiyal, Suvarna T, Ozil D
 - Ve Mahiya | Sarzameen: u\_VaB8uXypA | Saregama Music | Ve Mahiya \| Sarzameen \| Prithviraj S, Kajol, Ibrahim Ali Khan, B Praak, Vishal K, Kausar M,25th July
 - Dil Abhi Bhara Nahin | Single: KIluU8dVuEo | Saregama Music | Dil Abhi Bhara Nahin ft. Aditi Rao Hydari & Siddharth \| Indriya by Aditya Birla Jewellery
+- Ilzaam | Jewel Thief: u3-BnfL419U | T-Series | Jewel Thief: Ilzaam \(Song\) \| Saif Ali Khan \| Nikita Dutta \| Vishal Mishra \| Shilpa Rao
+- Aankhon Ki Gustaakhiyan | Aankhon Ki Gustaakhiyan: mdMoIMdcDLE | Zee Music Company | Aankhon Ki Gustaakhiyan - Title Track\| Vikrant Massey, Shanaya Kapoor\| Jubin Nautiyal, Vishal Mishra
+- Ek Main Aur Ek Tu Hai | Hai Junoon\!: vqf8\_rZKmmw | Saregama Music | Ek Main Aur Ek Tu Hai \| Hai Junoon\! \| Sunidhi Chauhan, Jacqueline Fernandez, Priyank, Santana,Akshay
+- Tu Meri Dhadak Hai | Dhadak 2: COcj4lBiHTc | Zee Music Company | Tu Meri Dhadak Hai \| Dhadak 2 \| Siddhant C, Triptii Dimri \| Vishal Mishra, Javed-Mohsin, Rashmi V
+- Chasing Stormrider | Single: cKqroQ3GT-Y | T-Series | CHASING STORMRIDER \(Video\): Jacqueline Fernandez \| Bhupinder \| Amrit Maan \| Manan,Amrita \| Bhushan K
+- Yumabaibesa | Dude: 9qRtEaTJMoo | Think Music India | Yumabaibesa Video Song \| Dude \| Pradeep Ranganathan, Mamitha Baiju \| @SaiAbhyankkar\| Keerthiswaran
+- Dhana Pisaachi | Jatadhara: -aBW7Allm0s | Zee Music Company | Dhana Pisaachi - Lyrical \| Jatadhara \| Sonakshi Sinha, Prerna Arora \| Madhubanti B, Samira K, Puneet
+- Kyun Mazaa Aa Raha Hai | Bandar: FdChjDznKsY | Saregama Music | Kyun Mazaa Aa Raha Hai \| BANDAR \| Vishal Mishra, Bobby Deol, Sanya M, Sapna, Saba,Nikhil D, Anurag K
+- Hawa Mein Udati Jaaye | Single: iM3RsJArXy4 | UMusicIndiaVEVO | Bombay Vikings - Hawa Mein Udati Jaaye \( Music Video \) Gauahar Khan \| Shankar-Jaikishan \| HD Video
+- Ae Meri Jaan | Emergency: V4p9wbLSmYc | Zee Music Company | Ae Meri Jaan - Emergency \| Kangana Ranaut, Anupam K, Shreyas T \| Hariharan, Arko, Manoj Muntashir
+- Alvida | Aankhon Ki Gustaakhiyan: bTHX-ylk8fA | Zee Music Company | Alvida - Aankhon Ki Gustaakhiyan \| Vikrant Massey, Shanaya Kapoor \| Vishal Mishra
+- Pippi Pippi Dum Dum Dum | Kuberaa: le5Udq-hyyQ | Aditya Music | Pippi Pippi Dum Dum Dum Video Song \| Kuberaa \| Nagarjuna, Dhanush, Rashmika\| DSP\| Sekhar Kammula
+- Naine Ra Lobhi | 120 Bahadur: zRnlQqU-t3c | Zee Music Company | Naine Ra Lobhi - 120 Bahadur \| Farhan Akhtar, Raashii \| Javed Ali, Asees Kaur, Amjad Nadeem Aamir
+- One More Time | Robinhood: 3xM-lqRzNVU | Sony Music South | Robinhood - One More Time Video \| Nithiin \| Sreeleela \| Venky Kudumula \| GV Prakash \| Vidya Vox
+- Sajri | Single: sMq9iEPV6rk | Saregama Music | Sajri \(Official Video\) \| Gurdeep Mehndi \| Lauren Gottlieb \| Young G \| Latest Punjabi Songs 2025
+- Aakhri Salaam | De De Pyaar De 2: npXNiNA-H7A | T-Series | Aakhri Salaam \(Song\) – De De Pyaar De 2 \| Ajay Devgn, Rakul Preet Singh \| Armaan M, Sagar B\| 14 Nov
+- Pinjara | Bandar: hxb\_1wO\_X6g | Saregama Music | Pinjara \| BANDAR \| Bobby Deol, Amit Trivedi, Sudip Sharma, Sanya M, Sapna, Saba A,Nikhil D, Anurag K
+- Jab Chhaye | Hai Junoon\!: K9kQeRSAqZs | Saregama Music | Jab Chhaye \| Hai Junoon\! \| Jacqueline Fernandez, Kanika Kapoor, Sid Paul
+- Tu Mera Lover | Mass Jathara: ZViaY9ymBuk | Aditya Music | Tu Mera Lover Full Video Song \| Mass Jathara \| Ravi Teja, Sreeleela \| Bheems \| Bhanu Bogavarapu
+- Nadaaniyan | Nadaaniyan: trchIcZ0yT4 | Sony Music India | Nadaaniyan Title Song \| Khushi Kapoor, Ibrahim Ali Khan \| Sachin-Jigar, Varun, Jonita, Amitabh
+- Tararara | The Bhootnii: nxYD\_JAU6fw | Zee Music Company | Tararara - The Bhootnii \| Sanjay D, Mouni R, Sunny, Palak \| Mika Singh, ICONYK, UpsideDown, Sidhaant
+- First Sight Wala Love | Single: Alt8\_raWaUY | T-Series | First Sight Wala Love \(Music Video\): Aparshakti Khurana Feat. Nikita Dutta \| Bhushan Kumar
+- Kuppan | Gangers: AbyEWpk5xgM | Saregama Tamil | Kuppan - Video Song \| Gangers \| Sundar C \| Vadivelu \| Catherine Tresa \| C. Sathya
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -1666,7 +1689,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Warina Hussain (stars): 1
 - Shirley Setia (stars): 1
 - Sargun Mehta (stars): 1
-- Lauren Gottlieb (stars): 1
-- Nikita Dutta (stars): 1
+- Lauren Gottlieb (stars): 2
 
 ## Unknown channels
