@@ -131,6 +131,9 @@ const checks = {
       }
       const later = window.requestAnimationFrame;
       window.requestAnimationFrame = (fn) => later(inFrame(fn));
+      // The browser reports a new window size inside a frame. The phone it plays here sends one after every navigation, on a busy computer late.
+      const listen = window.addEventListener;
+      window.addEventListener = (type, fn, ...rest) => listen.call(window, type, type === 'resize' ? (event) => (event.isTrusted ? inFrame(fn) : fn)(event) : fn, ...rest);
       const style = window.getComputedStyle;
       window.getComputedStyle = (...args) => { note('getComputedStyle'); return style(...args); };
       const box = Element.prototype.getBoundingClientRect;
