@@ -16,7 +16,7 @@ Void_Chords feat. MARU | The Other Side of the Wall | Princess Principal | OP | 
 MYTH & ROID | shadowgraph | Boogiepop and Others | OP | 2019
 Eve | Kaikai Kitan | Jujutsu Kaisen | OP | 2020 | aka 廻廻奇譚
 Skirt and PUNPEE | ODDTAXI | Odd Taxi | OP | 2021
-QUEENDOM | Chiki Chiki Banban | Ya Boy Kongming! | OP | 2022 | aka Chitty Chitty Bang Bang; チキチキバンバン
+QUEENDOM | Chiki Chiki Banban | Ya Boy Kongming! | OP | 2022 | aka Chitty Chitty Bang Bang; チキチキバンバン | yt TyqDOOpJlcA
 YOASOBI | Idol | Oshi no Ko | OP | 2023 | aka アイドル
 TM NETWORK | Get Wild | City Hunter | ED | 1987
 Akeboshi | Wind | Naruto | ED | 2002
@@ -24,12 +24,12 @@ Maaya Sakamoto | gravity | Wolf's Rain | ED | 2003
 MINMI | Shiki no Uta | Samurai Champloo | ED | 2004 | aka 四季ノ唄
 STEREO DIVE FOUNDATION | Daisy | Beyond the Boundary | ED | 2013
 UNISON SQUARE GARDEN | Sugar Song to Bitter Step | Blood Blockade Battlefront | ED | 2015 | aka シュガーソングとビターステップ
-Sayuri | Heikousen | Scum's Wish | ED | 2017 | aka Parallel Line; 平行線
+Sayuri | Heikousen | Scum's Wish | ED | 2017 | aka Parallel Line; 平行線 | yt kKOkybfh9bE
 Gen Hoshino | Kigeki | Spy x Family | ED | 2022 | aka Comedy; 喜劇
 milet | Anytime Anywhere | Frieren: Beyond Journey's End | ED | 2023
 Aya Hirano | God knows... | The Melancholy of Haruhi Suzumiya | IN | 2006
 Ho-kago Tea Time | U&I | K-On!! | IN | 2010 | aka U and I
-RADWIMPS | Sparkle | Your Name. | IN | 2016 | aka スパークル
+RADWIMPS | Sparkle | Your Name. | IN | 2016 | aka スパークル | yt a2GujJZfXpg
 
 Ichiro Mizuki | Mazinger Z | Mazinger Z | OP | 1972 | aka マジンガーZ
 Yoko Maekawa | Cutie Honey | Cutie Honey | OP | 1973 | aka キューティーハニー
@@ -60,7 +60,7 @@ Masami Okui | Rinbu Revolution | Revolutionary Girl Utena | OP | 1997 | aka 輪�
 Megumi Hayashibara | Give a Reason | Slayers Next | OP | 1996
 Megumi Hayashibara | Successful Mission | Saber Marionette J | OP | 1996
 Maaya Sakamoto | Yakusoku wa Iranai | The Vision of Escaflowne | OP | 1996 | aka 約束はいらない; No Need for Promises
-Koji Wada | Butter-Fly | Digimon Adventure | OP | 1999 | aka Butter Fly
+Koji Wada | Butter-Fly | Digimon Adventure | OP | 1999 | aka Butter Fly | yt 32JTFI0alPk
 Seatbelts feat. Mai Yamane | The Real Folk Blues | Cowboy Bebop | ED | 1998
 Azumi Inoue | Tonari no Totoro | My Neighbor Totoro | ED | 1988 | aka となりのトトロ; My Neighbor Totoro
 Azumi Inoue | Kimi wo Nosete | Castle in the Sky | ED | 1986 | aka 君をのせて; Carrying You
@@ -70,7 +70,7 @@ Chieko Baisho | Sekai no Yakusoku | Howl's Moving Castle | ED | 2004 | aka 世�
 Susumu Hirasawa | Parade | Paprika | IN | 2006 | aka パレード
 Susumu Hirasawa | Byakkoya no Musume | Paprika | ED | 2006 | aka 白虎野の娘; The Girl in Byakkoya
 Sowelu | I Will | Fullmetal Alchemist | ED | 2004
-Asian Kung-Fu Generation | Rewrite | Fullmetal Alchemist | OP | 2004 | aka リライト
+ASIAN KUNG-FU GENERATION | Rewrite | Fullmetal Alchemist | OP | 2004 | aka リライト
 Porno Graffitti | Melissa | Fullmetal Alchemist | OP | 2003 | aka メリッサ
 YUKI | Dramatic | Honey and Clover | OP | 2005 | aka ドラマチック
 Chara | Kataomoi | Kimi ni Todoke | ED | 2009 | aka 片想い; Unrequited Love
@@ -83,13 +83,13 @@ SunSet Swish | Mosaic Kakera | Code Geass: Lelouch of the Rebellion | ED | 2007 
 FLOW | COLORS | Code Geass: Lelouch of the Rebellion | OP | 2006
 
 BUMP OF CHICKEN | Souvenir | Spy x Family | OP | 2022
-Official HIGE DANdism | Mixed Nuts | Spy x Family | OP | 2022 | aka ミックスナッツ
+Official HIGE DANdism | Mixed Nuts | Spy x Family | OP | 2022 | aka ミックスナッツ | yt U_rWZK_8vUY
 Ado | Kura Kura | Spy x Family | OP | 2023 | aka クラクラ
 YOASOBI | Yuusha | Frieren: Beyond Journey's End | OP | 2023 | aka 勇者; The Brave
 Yorushika | Haru | Frieren: Beyond Journey's End | OP | 2024 | aka 晴る; Sunny
 Tatsuya Kitani | Ao no Sumika | Jujutsu Kaisen | OP | 2023 | aka 青のすみか; Where Our Blue Is
 King Gnu | SPECIALZ | Jujutsu Kaisen | OP | 2023
-Aimer | Ref:rain | After the Rain | ED | 2018
+Aimer | Ref:rain | After the Rain | ED | 2018 | yt 5_vFgb53MNo
 Kenshi Yonezu | KICK BACK | Chainsaw Man | OP | 2022
 MAXIMUM THE HORMONE | Hawatari Nioku Centi | Chainsaw Man | ED | 2022 | aka 刃渡り2億センチ; Hawatari 2-oku Centi; 2-Hundred-Million-Centimeter-Long Blades
 Kenshi Yonezu | IRIS OUT | Chainsaw Man – The Movie: Reze Arc | OP | 2025
@@ -97,18 +97,18 @@ Kenshi Yonezu & Hikaru Utada | JANE DOE | Chainsaw Man – The Movie: Reze Arc |
 LiSA | Gurenge | Demon Slayer: Kimetsu no Yaiba | OP | 2019 | aka 紅蓮華
 LiSA | Homura | Demon Slayer: Kimetsu no Yaiba the Movie: Mugen Train | ED | 2020 | aka 炎; Flame
 Aimer | Zankyosanka | Demon Slayer: Kimetsu no Yaiba Entertainment District Arc | OP | 2021 | aka 残響散歌; Zankyou Sanka
-Aimer | Asa ga Kuru | Demon Slayer: Kimetsu no Yaiba Entertainment District Arc | ED | 2021 | aka 朝が来る
-Creepy Nuts | Bling-Bang-Bang-Born | Mashle: Magic and Muscles | OP | 2024
+Aimer | Asa ga Kuru | Demon Slayer: Kimetsu no Yaiba Entertainment District Arc | ED | 2021 | aka 朝が来る | yt QORbTrXHpsA
+Creepy Nuts | Bling-Bang-Bang-Born | Mashle: Magic and Muscles | OP | 2024 | yt 210R0ozmLwg
 Creepy Nuts | Otonoke | Dan Da Dan | OP | 2024 | aka オトノケ
 ZUTOMAYO | TAIDADA | Dan Da Dan | ED | 2024
 AiNA THE END | Kakumei Douchuu | Dan Da Dan | OP | 2025 | aka 革命道中; On The Way
-RADWIMPS feat. Toaka | Suzume | Suzume | IN | 2022 | aka すずめ
-RADWIMPS | Kanata Haluka | Suzume | ED | 2022 | aka カナタハルカ
+RADWIMPS feat. Toaka | Suzume | Suzume | IN | 2022 | aka すずめ | yt Xs0Lxif1u9E
+RADWIMPS | Kanata Haluka | Suzume | ED | 2022 | aka カナタハルカ | yt TDi-hGRYX6g
 RADWIMPS feat. Toko Miura | Grand Escape | Weathering with You | IN | 2019 | aka グランドエスケープ
 Kenshi Yonezu | Spinning Globe | The Boy and the Heron | ED | 2023 | aka 地球儀; Chikyūgi; Chikyuugi
 haruka nakamura feat. urara | Light song | Look Back | ED | 2024 | aka Light Song
-millennium parade & Belle | U | Belle | IN | 2021 | aka Uta; U (Belle)
-Kaho Nakamura | Kokoro no Soba ni | Belle | IN | 2021 | aka 心のそばに; Lend Me Your Voice
+millennium parade & Belle | U | Belle | IN | 2021 | aka Uta; U (Belle) | yt R3V4sAXUJ-g
+Kaho Nakamura | Kokoro no Soba ni | Belle | IN | 2021 | aka 心のそばに; Lend Me Your Voice | yt z_NAoBkZlIw
 ASIAN KUNG-FU GENERATION | Maigoinu to Ame no Beat | The Tatami Galaxy | OP | 2010 | aka 迷子犬と雨のビート
 Kessoku Band | Seishun Complex | Bocchi the Rock! | OP | 2022 | aka 青春コンプレックス; Youth Complex
 Kenshi Yonezu | BOW AND ARROW | Medalist | OP | 2025
@@ -133,23 +133,23 @@ Survive Said The Prophet | MUKANJYO | Vinland Saga | OP | 2019 | aka MUKANJYO
 Aimer | Torches | Vinland Saga | ED | 2019
 Anonymouz | River | Vinland Saga | OP | 2023
 Eve | Shinkai | Josee, the Tiger and the Fish | IN | 2020 | aka 心海
-Eve | Ao no Waltz | Josee, the Tiger and the Fish | ED | 2020 | aka 蒼のワルツ; Blue Waltz
+Eve | Ao no Waltz | Josee, the Tiger and the Fish | ED | 2020 | aka 蒼のワルツ; Blue Waltz | yt pyDCubgU57g
 Kenshi Yonezu | Umi no Yuurei | Children of the Sea | ED | 2019 | aka 海の幽霊; Spirits of the Sea
 Homecomings | Songbirds | Liz and the Blue Bird | ED | 2018
-Kessoku Band | Guitar to Kodoku to Aoi Hoshi | Bocchi the Rock! | IN | 2022 | aka ギターと孤独と蒼い惑星; Guitar, Loneliness and Blue Planet
-Kessoku Band | Ano Band | Bocchi the Rock! | IN | 2022 | aka あのバンド; That Band
+Kessoku Band | Guitar to Kodoku to Aoi Hoshi | Bocchi the Rock! | IN | 2022 | aka ギターと孤独と蒼い惑星; Guitar, Loneliness and Blue Planet | yt B7BxrAAXl94
+Kessoku Band | Ano Band | Bocchi the Rock! | IN | 2022 | aka あのバンド; That Band | yt L2i0i9gWE00
 μ's | Bokura wa Ima no Naka de | Love Live! School Idol Project | OP | 2013 | aka 僕らは今のなかで
 μ's | Snow halation | Love Live! School Idol Project | IN | 2014
 μ's | KiRa-KiRa Sensation! | Love Live! School Idol Project | IN | 2014
 Aqours | Aozora Jumping Heart | Love Live! Sunshine!! | OP | 2016 | aka 青空Jumping Heart
-765PRO ALLSTARS | READY!! | The Idolmaster | OP | 2011
+765PRO ALLSTARS | READY!! | The Idolmaster | OP | 2011 | yt 22RQOgQhwxI
 765PRO ALLSTARS | CHANGE!!!! | The Idolmaster | OP | 2011
 Bakudan Johnny | Tada Hitori | Ping Pong the Animation | OP | 2014 | aka 唯一人; Only One Person
 Merengue | Bokura ni Tsuite | Ping Pong the Animation | ED | 2014 | aka 僕らについて; About Us
 Shocking Lemon | Under Star | Hajime no Ippo | OP | 2000
-Unison Square Garden | Chaos ga Kiwamaru | Blue Lock | OP | 2022 | aka カオスが極まる; Chaos Reigns
+UNISON SQUARE GARDEN | Chaos ga Kiwamaru | Blue Lock | OP | 2022 | aka カオスが極まる; Chaos Reigns
 ASH DA HERO | Judgement | Blue Lock | OP | 2023
-Rude-α | Paradise | SK8 the Infinity | OP | 2021
+Rude-α | Paradise | SK8 the Infinity | OP | 2021 | yt qufNCifidT8
 ST☆RISH | Maji LOVE 1000% | Uta no Prince-sama | ED | 2011 | aka マジLOVE1000%
 Daoko & Kenshi Yonezu | Uchiage Hanabi | Fireworks, Should We See It from the Side or the Bottom? | ED | 2017 | aka 打上花火; Fireworks
 Yorushika | Hanabourei | A Whisker Away | ED | 2020 | aka 花に亡霊; Ghost in a Flower
@@ -201,7 +201,7 @@ Lia | My Soul, Your Beats! | Angel Beats! | OP | 2010
 Girls Dead Monster | Crow Song | Angel Beats! | IN | 2010
 YUI | Rolling Star | Bleach | OP | 2007
 Theatre Brook | Uragiri no Yuuyake | Durarara!! | OP | 2010 | aka 裏切りの夕焼け; Sunset of Betrayal
-Yuya Matsushita | Trust Me | Durarara!! | ED | 2010
+Yuya Matsushita | Trust Me | Durarara!! | ED | 2010 | yt nz8Lrd-Jq9w
 Junko Iwao | Scarlet | Ayashi no Ceres | OP | 2000 | aka スカーレット
 Junko Iwao | Yoru no Uta | Cardcaptor Sakura | IN | 1998 | aka 夜の歌; Song of the Night
 Megumi Nakajima | Seikan Hikou | Macross Frontier | IN | 2008 | aka 星間飛行; Interstellar Flight
@@ -216,7 +216,7 @@ Kenji Kawai | Making of Cyborg | Ghost in the Shell | OP | 1995 | aka 謡I – M
 Kenji Kawai | Kugutsu Uta Ura Mite Chiru | Ghost in the Shell 2: Innocence | IN | 2004 | aka 傀儡謡 怨恨みて散る; Kugutsu Uta
 
 supercell | Kimi no Shiranai Monogatari | Bakemonogatari | ED | 2009 | aka 君の知らない物語; The Story You Don't Know
-Kana Hanazawa | Renai Circulation | Bakemonogatari | OP | 2009 | aka 恋愛サーキュレーション
+Kana Hanazawa | Renai Circulation | Bakemonogatari | OP | 2009 | aka 恋愛サーキュレーション | yt Y6Z1vKUguJE
 Yuka Iguchi | Platinum Disco | Nisemonogatari | OP | 2012 | aka 白金ディスコ
 Chiwa Saito | Staple Stable | Bakemonogatari | OP | 2009
 Kalafina | Magia | Puella Magi Madoka Magica | ED | 2011
@@ -238,7 +238,7 @@ Ling tosite sigure | abnormalize | Psycho-Pass | OP | 2012
 EGOIST | Namae no Nai Kaibutsu | Psycho-Pass | ED | 2012 | aka 名前のない怪物; Nameless Monster
 Nothing's Carved In Stone | Out of Control | Psycho-Pass | OP | 2013
 Kalafina | Lacrimosa | Black Butler | ED | 2009
-SID | Monochrome no Kiss | Black Butler | OP | 2008 | aka モノクロのキス; Monochrome Kiss
+SID | Monochrome no Kiss | Black Butler | OP | 2008 | aka モノクロのキス; Monochrome Kiss | yt kRHYuG1KBdA
 LiSA | crossing field | Sword Art Online | OP | 2012
 Haruka Tomatsu | Yume Sekai | Sword Art Online | ED | 2012 | aka ユメセカイ; Dream World
 Eir Aoi | Ignite | Sword Art Online II | OP | 2014
@@ -252,11 +252,11 @@ MYTH & ROID | L.L.L. | Overlord | ED | 2015
 SPYAIR | Imagination | Haikyu!! | OP | 2014 | aka イマジネーション
 BURNOUT SYNDROMES | Fly High!! | Haikyu!! Second Season | OP | 2016
 BURNOUT SYNDROMES | Hikariare | Haikyu!! Third Season | OP | 2016 | aka ヒカリアレ; Let There Be Light
-YUKI | Sayonara Bystander | March Comes in Like a Lion | OP | 2017 | aka さよならバイスタンダー
+YUKI | Sayonara Bystander | March Comes in Like a Lion | OP | 2017 | aka さよならバイスタンダー | yt PKjbF2a90Fo
 BUMP OF CHICKEN | Fighter | March Comes in Like a Lion | ED | 2016 | aka ファイター
 FLOW | Steppin' Out | Durarara!!x2 Ketsu | OP | 2016
-Masatoshi Ono | Departure! | Hunter × Hunter | OP | 2011 | aka departure!
-Fear, and Loathing in Las Vegas | Just Awake | Hunter × Hunter | ED | 2011
+Masatoshi Ono | Departure! | Hunter × Hunter | OP | 2011 | aka departure! | yt faqmNf_fZlE
+Fear, and Loathing in Las Vegas | Just Awake | Hunter × Hunter | ED | 2011 | yt ELuVDnlB8PE
 Galileo Galilei | Aoi Shiori | Anohana: The Flower We Saw That Day | OP | 2011 | aka 青い栞; Blue Bookmark
 Ai Kayano, Haruka Tomatsu & Saori Hayami | secret base ~Kimi ga Kureta Mono~ (10 years after Ver.) | Anohana: The Flower We Saw That Day | ED | 2011 | aka secret base ～君がくれたもの～; Secret Base
 Goose house | Hikaru Nara | Your Lie in April | OP | 2014 | aka 光るなら; If It Shines
@@ -268,9 +268,9 @@ nano.RIPE | Nanairo Biyori | Non Non Biyori | OP | 2013 | aka なないろびよ
 TRUE | Dream Solister | Sound! Euphonium | OP | 2015 | aka DREAM SOLISTER
 
 Nujabes feat. Shing02 | Battlecry | Samurai Champloo | OP | 2004
-Dawid Podsiadło | Let You Down | Cyberpunk: Edgerunners | ED | 2022
+Dawid Podsiadło | Let You Down | Cyberpunk: Edgerunners | ED | 2022 | yt BnnbP7pCIvQ
 Rosa Walton & Hallie Coggins | I Really Want to Stay at Your House | Cyberpunk: Edgerunners | IN | 2022
-Franz Ferdinand | This Fffire | Cyberpunk: Edgerunners | OP | 2022
+Franz Ferdinand | This Fffire | Cyberpunk: Edgerunners | OP | 2022 | yt mH2wmyeiIpA
 Hiroyuki Sawano feat. Benjamin & mpi | Inferno | Promare | IN | 2019
 Superfly | Kakusei | Promare | IN | 2019 | aka 覚醒; Awakening
 Superfly | Koori ni Tojikomete | Promare | ED | 2019 | aka 氷に閉じこめて
@@ -291,7 +291,7 @@ Nightmare | the WORLD | Death Note | OP | 2006
 Nightmare | Alumina | Death Note | ED | 2006 | aka アルミナ
 MAXIMUM THE HORMONE | What's up, people?! | Death Note | OP | 2007
 MAXIMUM THE HORMONE | Zetsubou Billy | Death Note | ED | 2007 | aka 絶望ビリー
-10-FEET | Dai Zero Kan | The First Slam Dunk | ED | 2022 | aka 第ゼロ感; Dai 0 Kan
+10-FEET | Dai Zero Kan | The First Slam Dunk | ED | 2022 | aka 第ゼロ感; Dai 0 Kan | yt v6ddeotX7K0
 The Birthday | LOVE ROCKETS | The First Slam Dunk | OP | 2022
 m.o.v.e | around the world | Initial D | OP | 1998
 m.o.v.e | Rage your dream | Initial D | ED | 1998
@@ -314,7 +314,7 @@ Kevin Penkin feat. Takeshi Saito | Hanezeve Caradhina | Made in Abyss | IN | 201
 MELL | Red Fraction | Black Lagoon | OP | 2006
 AiM | I wish | Digimon Adventure | ED | 1999
 
-Asian Kung-Fu Generation | Haruka Kanata | Naruto | OP | 2003 | aka 遥か彼方
+ASIAN KUNG-FU GENERATION | Haruka Kanata | Naruto | OP | 2003 | aka 遥か彼方
 Gumi | Catch You Catch Me | Cardcaptor Sakura | OP | 1998
 Chieko Kawabe | Sakura Kiss | Ouran High School Host Club | OP | 2006
 Anna Tsuchiya | rose | Nana | OP | 2006
@@ -335,7 +335,7 @@ Galneryus | HUNTING FOR YOUR DREAM | Hunter x Hunter (2011) | ED | 2012
 Vaundy | CHAINSAW BLOOD | Chainsaw Man | ED | 2022
 TOOBOE | Jouzai | Chainsaw Man | ED | 2022 | aka 錠剤
 QUEEN BEE | Mephisto | Oshi no Ko | ED | 2023 | aka メフィスト
-halca | Sentimental Crisis | Kaguya-sama: Love Is War | ED | 2019 | aka センチメンタルクライシス
+halca | Sentimental Crisis | Kaguya-sama: Love Is War | ED | 2019 | aka センチメンタルクライシス | yt DScR3LonMFA
 Konomi Kohara | Chikatto Chika Chika | Kaguya-sama: Love Is War | ED | 2019 | aka チカっとチカ千花っ; Chika Dance
 Yoko Hikasa | Utsukushiki Zankoku na Sekai | Attack on Titan | ED | 2013 | aka 美しき残酷な世界; This Beautiful Cruel World
 Yes | Roundabout | JoJo's Bizarre Adventure | ED | 2012
@@ -349,7 +349,7 @@ Sayuri | Hana no Tou | Lycoris Recoil | ED | 2022 | aka 花の塔; Tower of Flow
 NICO Touches the Walls | Tenchi Gaeshi | Haikyu!! | ED | 2014 | aka 天地ガエシ
 GRANRODEO | Can Do | Kuroko's Basketball | OP | 2012
 DEAN FUJIOKA | History Maker | Yuri!!! on Ice | OP | 2016
-Masayuki Suzuki feat. Rikka Ihara | Love Dramatic | Kaguya-sama: Love Is War | OP | 2019 | aka ラブ・ドラマティック
+Masayuki Suzuki feat. Rikka Ihara | Love Dramatic | Kaguya-sama: Love Is War | OP | 2019 | aka ラブ・ドラマティック | yt 6vRxlXHH4H8
 Yoh Kamiyama | Iro Kousui | Horimiya | OP | 2021 | aka 色香水; Color Perfume
 sumika | Fiction | Wotakoi: Love Is Hard for Otaku | OP | 2018 | aka フィクション
 Hanae | Kamisama Hajimemashita | Kamisama Kiss | OP | 2012 | aka 神様はじめました
@@ -367,20 +367,20 @@ Joe Hisaishi | One Summer's Day | Spirited Away | IN | 2001 | aka あの夏へ; 
 Joe Hisaishi | Merry-Go-Round of Life | Howl's Moving Castle | IN | 2004 | aka 人生のメリーゴーランド; Jinsei no Merry-Go-Round
 Yumi Arai | Rouge no Dengon | Kiki's Delivery Service | OP | 1989 | aka ルージュの伝言; Message of Rouge
 RADWIMPS | Zenzenzense | Your Name. | IN | 2016 | aka 前前前世
-King Gnu | Ichizu | Jujutsu Kaisen 0 | IN | 2021 | aka 一途
-Kessoku Band | If I Could Be a Constellation | Bocchi the Rock! | IN | 2022 | aka 星座になれたら; Seiza ni Naretara
+King Gnu | Ichizu | Jujutsu Kaisen 0 | IN | 2021 | aka 一途 | yt hm1na9R2uYA
+Kessoku Band | If I Could Be a Constellation | Bocchi the Rock! | IN | 2022 | aka 星座になれたら; Seiza ni Naretara | yt wSTbdqo-j74
 WurtS | Doukashiteru | Dan Da Dan | ED | 2025 | aka どうかしてる
 SawanoHiroyuki[nZk]:TOMORROW X TOGETHER | LEveL | Solo Leveling | OP | 2024
 krage | request | Solo Leveling | ED | 2024
 LiSA feat. Felix | ReawakeR | Solo Leveling | OP | 2025
 YUNGBLUD | Abyss | Kaiju No. 8 | OP | 2024
 OneRepublic | Nobody | Kaiju No. 8 | ED | 2024
-GEMN | Fatale | Oshi no Ko | OP | 2024
-Hitsujibungaku | Burning | Oshi no Ko | ED | 2024
-Uru | Ambivalent | The Apothecary Diaries | OP | 2024
+GEMN | Fatale | Oshi no Ko | OP | 2024 | yt PAcf55v6zqQ
+Hitsujibungaku | Burning | Oshi no Ko | ED | 2024 | yt JuS4iuhG-vc
+Uru | Ambivalent | The Apothecary Diaries | OP | 2024 | yt 29pmd1QiK-4
 Lilas Ikuta | Hyakka Ryouran | The Apothecary Diaries | OP | 2025 | aka 百花繚乱; Hyakka Ryōran
-BUMP OF CHICKEN | Sleep Walking Orchestra | Delicious in Dungeon | OP | 2024 | aka 眠り歩くオーケストラ
-Ryokuoushoku Shakai | Party!! | Delicious in Dungeon | ED | 2024
+BUMP OF CHICKEN | Sleep Walking Orchestra | Delicious in Dungeon | OP | 2024 | aka 眠り歩くオーケストラ | yt 60_2zt9l3Yk
+Ryokuoushoku Shakai | Party!! | Delicious in Dungeon | ED | 2024 | yt jio_17jg980
 Vaundy | Hashire SAKAMOTO | Sakamoto Days | OP | 2025 | aka 走れSAKAMOTO; Run, Sakamoto
 TK from Ling tosite sigure | UN-APEX | Solo Leveling | ED | 2025
 Dai Hirai | Shiawase no Recipe | The Apothecary Diaries | ED | 2025 | aka 幸せのレシピ
@@ -414,7 +414,7 @@ OneRepublic | Beautiful Colors | Kaiju No. 8 | ED | 2025
 Tatsuya Kitani | Manazashi wa Hikari | The Fragrant Flower Blooms with Dignity | OP | 2025 | aka まなざしは光
 Reira Ushio | Hare no Hi ni | The Fragrant Flower Blooms with Dignity | ED | 2025 | aka ハレの日に | yt W4fND8qaTtE
 Spira Spica | Ao to Kirameki | My Dress-Up Darling | OP | 2025
-Shounan no Kaze feat. Atarashii Gakkou no Leaders | Seishun Towa | Grand Blue Dreaming | OP | 2025 | aka 青春永遠
+Shounan no Kaze feat. Atarashii Gakkou no Leaders | Seishun Towa | Grand Blue Dreaming | OP | 2025 | aka 青春永遠 | yt kHfGSs6A3xU
 Conton Candy | Snowdrop | Rascal Does Not Dream of Santa Claus | OP | 2025 | aka スノウドロップ
 Aimer | Taiyou ga Noboranai Sekai | Demon Slayer: Kimetsu no Yaiba Infinity Castle | OP | 2025 | yt DJOf0XtVpkI
 LiSA | Zankoku na Yoru ni Kagayake | Demon Slayer: Kimetsu no Yaiba Infinity Castle | ED | 2025 | yt ysdtX8kRTuQ
@@ -434,7 +434,7 @@ milet | The Story of Us | Frieren: Beyond Journey's End | ED | 2026
 King Gnu | AIZO | Jujutsu Kaisen | OP | 2026
 jo0ji | Yoake no Uta | Jujutsu Kaisen | ED | 2026 | aka よあけのうた
 Tatsuya Kitani feat. BABYMETAL | Kasukana Hana | Hell's Paradise | OP | 2026 | aka かすかなはな
-Ziyoou-vachi | PERSONAL | Hell's Paradise | ED | 2026
+Ziyoou-vachi | PERSONAL | Hell's Paradise | ED | 2026 | yt N-Go4JtUw6U
 CHANMINA | TEST ME | Oshi no Ko | OP | 2026
 natori | Serenade | Oshi no Ko | ED | 2026 | aka セレナーデ
 Takanori Nishikawa | Ignis | Fire Force | OP | 2026 | aka イグニス
@@ -451,17 +451,17 @@ Yorushika | Akane | The Dangers in My Heart: The Movie | ED | 2026 | yt puHCCsBX
 SUPER BEAVER | Sanzen | Gintama: Yoshiwara in Flames | ED | 2026 | yt FRO9n3JQaRE
 TRUE | Utopia | That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea | ED | 2026
 Eve feat. suis from Yorushika | Kaze no Anthem | Witch Hat Atelier | OP | 2026 | aka 風のアンセム
-Nakamura Hak | Tada Utsukushii Noroi | Witch Hat Atelier | ED | 2026 | aka ただ美しい呪い
+Nakamura Hak | Tada Utsukushii Noroi | Witch Hat Atelier | ED | 2026 | aka ただ美しい呪い | yt tN_1OM5BGws
 Konomi Suzuki feat. Ashnikko | Recollect | Re:Zero − Starting Life in Another World | OP | 2026
 MYTH & ROID feat. TK from Ling tosite sigure | Ender Ember | Re:Zero − Starting Life in Another World | ED | 2026
-Eir Aoi | Esoragoto | That Time I Got Reincarnated as a Slime | OP | 2026 | aka 絵空事
+Eir Aoi | Esoragoto | That Time I Got Reincarnated as a Slime | OP | 2026 | aka 絵空事 | yt ILfcwl8ZKDs
 Daoko | TACTIC | That Time I Got Reincarnated as a Slime | OP | 2026 | yt 6Rgui3VeMP0
 Eir Aoi | MONSTER | Classroom of the Elite | OP | 2026
 ZAQ | Liar Veil | Classroom of the Elite | ED | 2026 | aka ライアーヴェール
 Vaundy | Tobu Toki | Daemons of the Shadow Realm | OP | 2026 | aka 飛ぶ時 | yt ARj1adoUoEU
 yama | Tobou yo | Daemons of the Shadow Realm | ED | 2026 | aka 飛ぼうよ | yt InKfZBjNlQE
 ASH DA HERO | BELIEVERS | Wistoria: Wand and Sword | OP | 2026
-Asian Kung-Fu Generation | Skins | Dr. Stone | OP | 2026 | aka スキンズ
+ASIAN KUNG-FU GENERATION | Skins | Dr. Stone | OP | 2026 | aka スキンズ
 BURNOUT SYNDROMES | ROCKET | Dr. Stone | ED | 2026
 Keisuke Kuwata | Hitotarashi | Akane-banashi | OP | 2026 | aka 人誑し; ひとたらし
 aespa | ATTITUDE | Kill Ao | OP | 2026
@@ -479,7 +479,7 @@ King Gnu | GO GHOST | The Ghost in the Shell | OP | 2026
 millennium parade feat. Saya Gray & Daniel Caesar | Blue | The Ghost in the Shell | ED | 2026 | yt IwnUKgmV5QQ
 ZUTOMAYO | Ichijiku Kemuri | Smoking Behind the Supermarket with You | OP | 2026 | aka イチジク煙
 imase | Fiction | Smoking Behind the Supermarket with You | ED | 2026 | yt rn0QtVBIo2o
-SiM | FREEZE ME UP | Black Torch | OP | 2026
+SiM | FREEZE ME UP | Black Torch | OP | 2026 | yt 2FjRzlo5zHI
 SEKAI NO OWARI | Stella | Tenmaku no Jaadugar | OP | 2026
 Yorushika | Kumo wo Nuke Kazashimo e Watashi dake | The Apothecary Diaries | OP | 2026 | aka 雲を抜け風下へ私だけ
 Eve | AIYOU | The Apothecary Diaries | ED | 2026
@@ -578,7 +578,7 @@ KISS OF LIFE | BREAK IT | DIGIMON BEATBREAK | ED | 2026 | yt n3C_g10yQgg
 DISH// | Aikotoba | Please Excuse My Younger Brothers | OP | 2026 | aka アイコトバ | yt X_knFby9AJc
 Reira Ushio | Clover | Please Excuse My Younger Brothers | ED | 2026 | yt 4KZnNNPfkss
 Me Minor | Mabataki | Please Excuse My Younger Brothers | ED | 2026 | aka まばたき | yt gWpNlTAhjP0
-Neguse. | LOVE & LIKE | Please Excuse My Younger Brothers | OP | 2026 | yt GSJ9psUwJXQ
+neguse. | LOVE & LIKE | Please Excuse My Younger Brothers | OP | 2026 | yt GSJ9psUwJXQ
 Lia | Amayadori no Shoukei | My Stepmother and Stepsisters Aren't Wicked | OP | 2026 | aka 雨宿りの憧憬 | yt k2Gfd254sMg
 AVAM | Claire | My Stepmother and Stepsisters Aren't Wicked | ED | 2026 | aka クレール | yt q1p5q_HIeCk
 Hana Hope | blue hour | A Hundred Scenes of AWAJIMA | OP | 2026 | yt eTeTEuwu_8c
@@ -638,7 +638,7 @@ muque | The 1 | One Piece | ED | 2025 | yt DhUWbErUqlg
 CHAMELEON LIME WHOOPIE PIE | Punks | One Piece | ED | 2025 | yt SzenFo5vnUY
 Kocchi no Kento | Kekka Orai | My Hero Academia: Vigilantes | OP | 2025 | aka けっかおーらい | yt PaXXwyA9aYE
 Shytaupe | Miss You | My Hero Academia: Vigilantes | ED | 2025 | aka ミス・ユー | yt S3HQmsf7BSY
-Surii | CATCH!!! | My Hero Academia: Vigilantes | OP | 2026 | yt bJFqYBcIMcc
+Three | CATCH!!! | My Hero Academia: Vigilantes | OP | 2026 | yt bJFqYBcIMcc
 Yorushika | Hebi | Orb: On the Movements of the Earth | ED | 2025 | aka へび | yt sf0QFJTvOLM
 Leon Niihama | Ai no FIRE | Detective Conan | OP | 2026 | aka 愛のFIRE | yt UV53uVaECT8
 Mai Kuraki | TOWA | Detective Conan | ED | 2025 | aka TOWA ～永久に風に乗る～ | yt B8FkXJWLE9g
@@ -790,7 +790,7 @@ ClariS | Umitsuki | Rent-a-Girlfriend | OP | 2025 | yt f0W74MWAVK8
 Regal Lily | Boku no Vega | Rent-a-Girlfriend | ED | 2025 | aka ぼくのベガ | yt 2t8l6LKr-oc
 Nornis | Prologue | A Gatherer's Adventure in Isekai | OP | 2025 | yt 6zlm1Xx0XOc
 Nakigoto | Mugen Trip | A Gatherer's Adventure in Isekai | ED | 2025 | yt 1oJ3A15-JWw
-'Yuika' | Yuurei ni Naritai | Watari-kun's ****** Is about to Collapse | OP | 2025 | aka ゆうれいになりたい; I wanna be your ghost | yt pBtVmebIbDM
+Yuika | Yuurei ni Naritai | Watari-kun's ****** Is about to Collapse | OP | 2025 | aka ゆうれいになりたい; I wanna be your ghost | yt pBtVmebIbDM
 PEDRO | Ai Ai Ai Ai Ai | Watari-kun's ****** Is about to Collapse | ED | 2025 | aka 愛愛愛愛愛; LoveLoveLoveLoveLove | yt 4porWUWdqNY
 shallm | Futari-bun | Watari-kun's ****** Is about to Collapse | OP | 2025 | aka ふたりぶん | yt HVDZ2hciTLo
 Yurina Hirate | Shippai Shinai Menhera no Sodatekata | Watari-kun's ****** Is about to Collapse | ED | 2025 | aka 失敗しないメンヘラの育て方 | yt lZK20aHLYGg
@@ -972,8 +972,8 @@ syudou | Kamidanomi | Dekin no Mogura: The Earthbound Mole | OP | 2025 | aka 神
 Myrin Shiina feat. Aile The Shota | Kensou | Dekin no Mogura: The Earthbound Mole | ED | 2025 | aka 喧騒 | yt R3biGiurkOY
 Ulma Sound Junction | AXCLUSION | GUILTY GEAR STRIVE: DUAL RULERS | OP | 2025 | yt p8M6-0UTeu4
 Nowlu | Arika | GUILTY GEAR STRIVE: DUAL RULERS | ED | 2025 | aka 在処 | yt y6KnYx6UhDQ
-Ikimonogakari | Ikite, Sansan | Kingdom | OP | 2025 | aka 生きて、燦々 | yt WbW8Z6TFW7o
-DAOKO | SYNC | TANK CHAIR | ED | 2026 | yt AQ8euxxP7JQ
+Ikimono-gakari | Ikite, Sansan | Kingdom | OP | 2025 | aka 生きて、燦々 | yt WbW8Z6TFW7o
+Daoko | SYNC | TANK CHAIR | ED | 2026 | yt AQ8euxxP7JQ
 Taiyou to Odore Tsukiyo ni Utae | Moshimo | Turkey! Time to Strike | ED | 2025 | aka もしも | yt 2F2UrZJHUug
 Sophia la Mode | Ciao Ciao | Ichijyoma Mankitsu Gurashi! | OP | 2025 | aka チャオチャオ | yt 3Psx5SclWFI
 Mugendai Mewtype | Yawayawa NERD Chou FreQuency | Ichijyoma Mankitsu Gurashi! | ED | 2025 | aka やわやわNERD 超FreQuency | yt YAwFRVI-so0
@@ -1091,7 +1091,7 @@ Niko Mikadono (Aoi Koga) | One Road | Dealing with Mikadono Sisters Is a Breeze 
 NICHIMEZO | Kimi ni Fusawashii Kiseki | Dealing with Mikadono Sisters Is a Breeze | OP | 2025 | aka 君にふさわしい奇跡 | yt FRJkSEKZ0Ss
 Uru | Ai | Dusk Beyond the End of the World | OP | 2025 | aka 愛 | yt Q4pGLCp_YDQ
 Nonoka Obuchi | Make it | Easygoing Territory Defense by the Optimistic Lord | ED | 2026 | yt Scnv6CdB0XI
-CIDER GIRL | Choose!!! | From Bureaucrat to Villainess: Dad's Been Reincarnated! | OP | 2025 | yt u9RuD4zUzJY
+Cider Girl | Choose!!! | From Bureaucrat to Villainess: Dad's Been Reincarnated! | OP | 2025 | yt u9RuD4zUzJY
 Grace=Kenzaburo (Kazuhiko Inoue & M.A.O) | Galaxy Express 999 | From Bureaucrat to Villainess: Dad's Been Reincarnated! | IN | 2025 | aka 銀河鉄道999 | yt VWrbxiCnAEk
 Suupeas | Fall in Dream | Full Clearing Another World under a Goddess with Zero Believers | ED | 2026 | yt O_vYVXH9m3E
 Odysseus (Minako Kotobuki) | Ibara no Michi | GHOST CONCERT: missing Songs | ED | 2026 | aka 茨の道 | yt KygwMir5i_U
@@ -1117,7 +1117,7 @@ Kaya | Reincarnation | Hero Without a Class: Who Even Needs Skills?! | OP | 2025
 sajou no hana | Soredemo Donten wo Koete Yuku | I Became a Legend After My 10 Year-Long Last Stand | OP | 2026 | aka それでも曇天を越えてゆく | yt zyfWBYQNzis
 Meishou Hikoukai | Aritari na Nichijou to Kouun na Hibi e | I Became a Legend After My 10 Year-Long Last Stand | ED | 2026 | aka 在り来たりな日常と幸運な日々へ | yt 6j4ouePpytU
 pachae | Futarijime | I Have a Crush at Work | ED | 2025 | aka ふたりじめ | yt CSArNxh6xvU
-POLKADOT STINGRAY | Ano ne, | I Have a Crush at Work | OP | 2025 | aka あのね、 | yt KZlnrllLdgM
+Polkadot Stingray | Ano ne, | I Have a Crush at Work | OP | 2025 | aka あのね、 | yt KZlnrllLdgM
 Koresawa | Zutto Ichiban ni Shite ne | I Made Friends with the Second Prettiest Girl in My Class | ED | 2026 | aka ずっと1番にしてね | yt 3R_8HNqIB28
 Ringo Coisio | Zettai Kansei Kisei Jijitsu | I'm Dating a Dark Summoner | OP | 2026 | aka 絶対完成♡既成事実 | yt Uy0FvOWpjxE
 Saishuu Mirai Shoujo | Uchuuteki MYSTERY | I'm the Evil Lord of an Intergalactic Empire! | OP | 2025 | aka 宇宙的MYSTERY | yt Ftw4vkl_V0s
@@ -1138,7 +1138,7 @@ SWEET STEADY | Kimi ga Waruindakara ne | Let's go KAIKIGUMI | OP | 2026 | aka �
 HAG | Seishun no Silhouette | Li'l Miss Vampire Can't Suck Right | OP | 2025 | aka 青春のシルエット; H△G | yt fF1n8S-7NOU
 syudou x Yusei Yagi | Latte Magic | Magilumiere Magical Girls Inc. | OP | 2026 | aka ラテマジック | yt bp1F_BYa27U
 Marie (Nao Toyama) | Cross heart: Itsuwari no Nai Kimochi | Mechanical Marie | ED | 2025 | aka Cross heart〜偽りのない気持ち | yt oNMMum8vY60
-Rikako Aida | Is this love? | Medaka Kuroiwa is Impervious to My Charms | ED | 2025 | yt tz06Zw1-3F0
+Rikako Aida | Is this love? | Medaka Kuroiwa Is Impervious to My Charms | ED | 2025 | yt tz06Zw1-3F0
 NEE | Shouki no Sata | Monster Eater | OP | 2026 | aka 正気の沙汰 | yt WKQN3uQqCZ0
 angela | Bukiyou na I love you | My Awkward Senpai | OP | 2025 | aka 不器用なI love you | yt oqjw64hS_DU
 Ami Maeshima | Bukiyou ni Kimi no Tonari | My Awkward Senpai | ED | 2025 | aka 不器用に 君のとなり | yt LEai_SS7eQk
@@ -1163,7 +1163,7 @@ Sora Amamiya | Non Scenario Etude | Rent-a-Girlfriend | OP | 2026 | aka ノン�
 Little Glee Monster | Yume ja Nai nara Nannano sa | Rock is a Lady's Modesty | ED | 2025 | aka 夢じゃないならなんなのさ | yt fTWQoU5Pi20
 BAND-MAID | Ready to Rock | Rock is a Lady's Modesty | OP | 2025 | yt JegJ6cSsUgg
 DARUMA Rollin' | What's a Hero? | Rooster Fighter | OP | 2026 | yt YcKd9Y5cOrE
-Nagi Yanagi | SugaRiddle | SHOSHIMIN: How to become Ordinary | ED | 2025 | yt P4jTLEnAUEs
+Nagi Yanagi | SugaRiddle | SHOSHIMIN: How to Become Ordinary | ED | 2025 | yt P4jTLEnAUEs
 PelleK | Romankaidou, Osanpochuu | Skeleton Knight in Another World | OP | 2026 | aka 浪漫街道、お散歩中 | yt 9Qr1nkwhqvM
 DIALOGUE+ | Kiseki wa Okinai | Skeleton Knight in Another World | ED | 2026 | aka 奇跡は起きない | yt YCCI6qrDhow
 Sou | Hello | So What's Wrong with Getting Reborn as a Goblin? | OP | 2026 | aka ハロー | yt 20f0iTxia2k
@@ -1198,7 +1198,7 @@ Retroriron | Ego | The Most Heretical Last Boss Queen: From Villainess to Savior
 Garakuta | Tarareba | The Most Heretical Last Boss Queen: From Villainess to Savior | ED | 2026 | aka たられば | yt qyyugRcBnNE
 Kaya | Windmaker | The Oblivious Saint Can't Contain Her Power | OP | 2026 | yt sg1p3sEU88Q
 NACHERRY | Honey Lemon | The Shiunji Family Children | OP | 2025 | aka ハニーレモン | yt ci3Bib7a8c8
-riria. | Aitoka. | The Too-Perfect Saint: Tossed Aside by My Fiancé and Sold to Another Kingdom | IN | 2025 | aka 愛とか。 | yt VWDIJW-_R4c
+Riria. | Aitoka. | The Too-Perfect Saint: Tossed Aside by My Fiancé and Sold to Another Kingdom | IN | 2025 | aka 愛とか。 | yt VWDIJW-_R4c
 WON | Sister | The Too-Perfect Saint: Tossed Aside by My Fiancé and Sold to Another Kingdom | ED | 2025 | yt 6OvNzCZ3T4w
 MeseMoa. | FACSTORY | The Unaware Atelier Meister | OP | 2025 | yt L53UQaYFzLk
 Nakuru Aitsuki & Itsuki Natsume | Not a Hero | The Villager of Level 99 | OP | 2026 | yt 9-RVzXLF53U
@@ -1221,7 +1221,7 @@ Dannie May | Unique | Welcome to the Outcast's Restaurant! | OP | 2025 | aka ユ
 yama | GRIDOUT | YOUR FORMA | OP | 2025 | yt 1E_IB-HIucY
 Hatenko Fufu | Omoi Ai | Yandere Dark Elf: She Chased Me All the Way From Another World! | OP | 2025 | aka オモイアイ | yt WjJDnQA27PU
 Kecori | Sunadokei | Yandere Dark Elf: She Chased Me All the Way From Another World! | ED | 2025 | aka 砂時計 | yt HdW5APoNNdw
-HoneyWorks | I Love You | You Can't Be In a Rom-Com with Your Childhood Friends! | OP | 2026 | aka あいらびゅ♡ | yt 6bCKqFGK5ko
+HoneyWorks | I Love You | You Can't Be in a Rom-Com with Your Childhood Friends! | OP | 2026 | aka あいらびゅ♡ | yt 6bCKqFGK5ko
 Marika Kouno, Yurie Igoma & Yuki | Yowayowa Tsuyotsuyo Minimini Kowakowa | Yowayowa Sensei | ED | 2026 | aka よわよわ つよつよ みにみに こわこわ | yt LRPRccAPekk
 Daoko | COMIT COMET | Yowayowa Sensei | OP | 2026 | yt van7bO6ctno
 Sou | Tada, Kimi no Mama de | ZENSHU | ED | 2025 | aka ただ、君のままで | yt hVuPwbnH1RQ
@@ -1234,7 +1234,7 @@ Hina Suguta | Ussura | A Gentle Noble's Vacation Recommendation | ED | 2026 | ak
 HoneyWorks feat. HaKoniwalily | Zettai Shousan! | A Mangaka's Weirdly Wonderful Workplace | OP | 2025 | aka 絶対称賛！ | yt aDWAXtpNR2U
 MARCY | Negaigoto | Anyway, I'm Falling in Love with You. | ED | 2025 | aka 願いごと | yt QHdXK5neKNk
 April Showers Cast | Boku kara Kimi e | April Showers Bring May Flowers | IN | 2025 | aka 僕から君へ | yt cGnIdIrrvmI
-SORA TOMONARI | Teacher | Assassination Classroom | ED | 2026 | yt BqFknuFhsCU
+Sora Tomonari | Teacher | Assassination Classroom | ED | 2026 | yt BqFknuFhsCU
 ChoQMay | Ao no Mahou | Blue Orchestra | ED | 2025 | aka 青の魔法 | yt 2nD2jpyvUh8
 Galileo Galilei | Amadeus | Blue Orchestra | OP | 2025 | aka アマデウス | yt HN8ls2Lt_ek
 GENIC | Hurray!! | Catch Me at the Ballpark! | OP | 2025 | yt mxR7pI_mBNE
@@ -1265,7 +1265,7 @@ Maebashi Witches | Shabon Tension! | Maebashi Witches | IN | 2025 | aka シャ�
 Nana Mizuki | CRIMSON BULLET | Magical Girl Lyrical Nanoha EXCEEDS Gun Blaze Vengeance | OP | 2026 | yt Jt_D4crUC0w
 Hina Aoki | Ephemeral | Magical Girl Lyrical Nanoha EXCEEDS Gun Blaze Vengeance | ED | 2026 | yt htydNE7WQCk
 Houshou Marine | BooooM!!! | Magilumiere Magical Girls Inc. | ED | 2026 | yt CCjQ0FuVx7s
-Ako | MOVE MOVE | Me and the Alien MuMu | OP | 2025 | yt BNYiiWdIIB0
+ako | MOVE MOVE | Me and the Alien MuMu | OP | 2025 | yt BNYiiWdIIB0
 Sakurako & MuMu | Subarashii Hibi | Me and the Alien MuMu | ED | 2025 | aka すばらしい日々 | yt 25WCwpxo9oI
 Ai Tomioka | Dilemma | Mebius Dust | ED | 2026 | aka ジレンマ | yt B4D-8viSG0M
 HANABIE. | Tasty Survivor | Momentary Lily | OP | 2025 | aka おいしいサバイバー | yt rxx-0sZlb1c
@@ -1307,3 +1307,572 @@ Cure Idol, Cure Wink & Cure Kyun-Kyun | Kimi to Lulala | You and Idol Precure | 
 Cure Idol, Cure Wink & Cure Kyun-Kyun | Trio Dreams | You and Idol Precure | ED | 2025 | yt 9PXNMf7LJKE
 Riko Azuna | Chill Choose! | The Forbidden City Cat Guard | ED | 2026 | yt UdSboTKzsN0
 Asaka | GIVE & TAKE | Daily Life of a Middle-Aged Online Shopper in Another World | OP | 2025 | yt dnPmbhvzy6U
+MAISONdes feat. Minami & SAKURAmoti | Aiue | Urusei Yatsura | OP | 2022 | aka アイウエ | yt pEVhv4eB8Q8
+MAISONdes feat. asmi & Surii | Aiwanna Muchu | Urusei Yatsura | OP | 2023 | aka アイワナムチュー; I Wanna Muchu | yt stb-BpPpJ7U
+MAISONdes feat. Hashimero & Megumeguru | Lock On | Urusei Yatsura | OP | 2024 | aka ロックオン; Rokkuon | yt 3OhStDNna-k
+MAISONdes feat. 9Lana & SAKURAmoti | Raiou | Urusei Yatsura | ED | 2024 | aka 雷櫻 | yt XvOAtMYTmPs
+MAISONdes feat. Mikimaria & Nito | Bye My Darling | Urusei Yatsura | OP | 2024 | aka バイマイダーリン | yt fvYT-qeZGY8
+MAISONdes feat. AYUNi D & Nito | Harumagai | Urusei Yatsura | ED | 2024 | aka 春紛い | yt BkD2Z9gz_f8
+HOUND DOG | R★O★C★K★S | Naruto | OP | 2002 | yt q1aq9GEHR8Q
+Hearts Grow | Yura Yura | Naruto | OP | 2006 | aka ユラユラ; Swaying | yt QFgNsLrlds0
+Amadori | Soba ni Iru Kara | Naruto | ED | 2006 | aka そばにいるから; Because You are With Me | yt 9xfWkgUXiik
+CHABA | Parade | Naruto | ED | 2006 | yt qrgv-OWilk4
+NICO Touches the Walls | Broken Youth | Naruto Shippuden | ED | 2008 | yt rHB2vlTFEiA
+HALCALI | Long Kiss Goodbye | Naruto Shippuden | ED | 2008 | yt K7Ql4jcciEY
+Kishidan | Omae Dattanda | Naruto Shippuden | ED | 2009 | aka おまえだったんだ; It Was You | yt 209y6fh-7VM
+supercell | Utakata Hanabi | Naruto Shippuden | ED | 2010 | aka うたかた花火; Transient Fireworks | yt c5BMGIu6Uqw
+Rake | Yume wo Daite | Naruto Shippuden | ED | 2013 | aka 夢を抱いて ～はじまりのクリスロード～; Carry Your Dreams | yt mrxZ4W4OL4E
+DISH// | FLAME | Naruto Shippuden | ED | 2014 | yt c_UbPcln5ac
+Diana Garnet | Spinning World | Naruto Shippuden | ED | 2015 | aka スピニング・ワールド | yt inZbsqMxjj0
+Sana | Kotoba no Iranai Yakusoku | Naruto Shippuden | ED | 2015 | aka 言葉のいらない約束; A Promise That Doesn't Need Words | yt TFuEemFXsYQ
+KANIKAPILA | Troublemaker | Naruto Shippuden | ED | 2015 | aka トラブルメイカー | yt uv_AkGUdh2A
+Thinking Dogs | Sonna Kimi, Konna Boku | Naruto Shippuden | ED | 2016 | aka そんな君、こんな僕; Such You, Such Me | yt 6R_ibD8VMOM
+CHiCO with HoneyWorks | Ao no Lullaby | Naruto Shippuden | ED | 2016 | aka 青のララバイ; Blue Lullaby | yt HuHun17X7uo
+Huwie Ishizaki | Pino to Amélie | Naruto Shippuden | ED | 2016 | aka ピノとアメリ; Pino and Amelie | yt oqrtyq8-Bxc
+Ayumikurikamaki | Tabidachi no Uta | Naruto Shippuden | ED | 2016 | aka 旅立ちの唄; Departure Song | yt h6nOfejdAoM
+Swimy | Zetsu Zetsu | Naruto Shippuden | ED | 2016 | aka 絶絶; Absolutely | yt vu7RJo-44S0
+YO-KING | Tooi Nioi | Gintama | OP | 2006 | aka 遠い匂い | yt TyYG_qOFx0k
+Hearts Grow | Kasanaru Kage | Gintama | OP | 2007 | aka かさなる影 | yt J06HEGJNcD8
+SPYAIR | Sakuramitsutsuki | Gintama | OP | 2012 | aka サクラミツツキ | yt GQRMESLHVc0
+BLUE ENCOUNT | VS | Gintama | OP | 2018 | yt LBAFLcRjC3Y
+Hitomi Takahashi | Candy Line | Gintama | ED | 2007 | aka キャンディ・ライン | yt R-mFGmXx0Ds
+KELUN | SIGNAL | Gintama | ED | 2008 | yt YOyJvQi_ATM
+THE RODEO CARBURETTOR | Speed of Flow | Gintama | ED | 2008 | yt bTjCO7ylyYw
+POSSIBILITY | sanagi | Gintama | ED | 2008 | yt cuqCs-JdEww
+PENGIN | Asa ANSWER | Gintama | ED | 2009 | aka 朝ANSWER | yt PJSXu3-W8yc
+Swimy | Acchi Muite | Gintama | ED | 2017 | aka あっちむいて | yt MQgtkNKRXY0
+Ayumikurikamaki | Hankou Seimei | Gintama | ED | 2018 | aka 反抗声明 | yt SJ9vICiJGlI
+ClariS | Luminous | Puella Magi Madoka Magica | OP | 2012 | aka ルミナス | yt b5-BiwtGTn4
+Shinsei Kamattechan | Yuugure no Tori | Attack on Titan | ED | 2017 | aka 夕暮れの鳥 | yt rbfHY8mkhT8
+Linked Horizon | Akatsuki no Requiem | Attack on Titan | ED | 2018 | aka 暁の鎮魂歌 | yt 3JWKoVCkT1w
+Linked Horizon | Shoukei to Shikabane no Michi | Attack on Titan | OP | 2019 | aka 憧憬と屍の道 | yt 5IdD-y4KKVA
+Shinsei Kamattechan | Boku no Sensou | Attack on Titan | OP | 2020 | aka 僕の戦争; My War | yt 6TolbTZXDjI
+Ai Higuchi | Itterasshai | Attack on Titan | ED | 2023 | aka いってらっしゃい | yt DU2KGyQgso4
+sajou no hana | Memosepia | Mob Psycho 100 | ED | 2019 | aka メモセピア | yt uEp2OvxjWP4
+Riko Azuna | Whiteout | Boogiepop and Others | ED | 2019 | yt 0qu4W6KWtiU
+Who-ya Extended | VIVID VICE | Jujutsu Kaisen | OP | 2021 | yt 8nNujr378EA
+Cö shu Nie | give it back | Jujutsu Kaisen | ED | 2021 | yt u9rT73uzVKI
+Hitsujibungaku | more than words | Jujutsu Kaisen | ED | 2023 | yt fR0tqhqM7Yg
+Soushi Sakiyama | Akari | Jujutsu Kaisen | ED | 2023 | aka 燈 | yt ZSLmP-af8W0
+DAOKO × Yasuyuki Okamura | Step Up LOVE | Blood Blockade Battlefront | ED | 2017 | aka ステップアップLOVE | yt ItMyxevtk2s
+yama | Shikisai | Spy x Family | ED | 2022 | aka 色彩; Color | yt 4kNt62PptEQ
+Vaundy feat. Cory Wong | Todome no Ichigeki | Spy x Family | ED | 2023 | aka トドメの一撃 | yt 7xRWOylrLfI
+milet | bliss | Frieren: Beyond Journey's End | ED | 2023 | yt 5Ufj38W6-o4
+Namie Amuro | Hope | One Piece | OP | 2017 | yt Oo52vQyAR6w
+V6 | Super Powers | One Piece | OP | 2018 | yt t7xHamn5inQ
+Hiroshi Kitadani | OVER THE TOP | One Piece | OP | 2019 | yt PwVT67T5Xt4
+Chilli Beans. | Raise | One Piece | ED | 2023 | yt stXbvYGvrxA
+Maki Otsuki | Dear Sunrise | One Piece | ED | 2024 | yt 1yRn2N9BwRY
+Ado | Kaze no Yukue | One Piece Film: Red | IN | 2022 | aka 風のゆくえ; Where the Wind Blows | yt YO-rXgQKlF8
+Ayase × R-Shitei | Hiten | Rurouni Kenshin | OP | 2023 | aka 飛天 | yt vAKBZeQklQw
+Tatsuya Kitani × natori | Iranai Mono | Rurouni Kenshin | OP | 2024 | aka いらないもの | yt 03KqrRhvjw4
+Saori Hayami | jewelry | Cardcaptor Sakura | ED | 2018 | yt Xjhs2cE1IY0
+ZUTOMAYO | Zanki | Chainsaw Man | ED | 2022 | aka 残機; Time Left | yt GNFjhvFnnDY
+Aimer | Deep down | Chainsaw Man | ED | 2022 | yt X75Qy-GiW4Y
+Eve | Fight Song | Chainsaw Man | ED | 2022 | aka ファイトソング | yt 2eOg5DoYuwU
+LiSA | Akeboshi | Demon Slayer: Kimetsu no Yaiba | OP | 2021 | aka 明け星 | yt yGcm81aaTHg
+LiSA | Shirogane | Demon Slayer: Kimetsu no Yaiba | ED | 2021 | aka 白銀 | yt 5whFTc6SaI8
+Taiiku Okazaki | Knock Out | Mashle: Magic and Muscles | OP | 2023 | yt SzOWbrTG_kE
+Philosophy no Dance | Cream Puff Funk | Mashle: Magic and Muscles | ED | 2023 | aka シュークリーム・ファンク; Shuu Cream Funk | yt RUY9dMkpBAI
+Shiritsu Ebisu Chugaku | Tokyo's Way! | Mashle: Magic and Muscles | ED | 2024 | aka トーキョーズ・ウェイ！ | yt F-I1wZkbdPo
+milet | Flare | Ranking of Kings | ED | 2022 | yt hAxArbf2rSc
+PEOPLE 1 | GOLD | Ranking of Kings | OP | 2023 | yt n67lKuVXMs8
+Aimer | Atemonaku | Ranking of Kings | ED | 2023 | aka あてもなく | yt Lx2F0TMulcI
+LiSA | Datte Atashi no Hero | My Hero Academia | ED | 2017 | aka だってアタシのヒーロー。 | yt C0AcfFDbXQA
+UVERworld | ODD FUTURE | My Hero Academia | OP | 2018 | yt v1YojYU5nPQ
+miwa | Update | My Hero Academia | ED | 2018 | aka アップデート | yt ljG4KZ0oP1o
+Masaki Suda | Long Hope Philia | My Hero Academia | ED | 2018 | aka ロングホープ・フィリア | yt atz1iAwmH8M
+BLUE ENCOUNT | Polaris | My Hero Academia | OP | 2019 | aka ポラリス | yt VtNgeDxYJzE
+Sayuri | Koukai no Uta | My Hero Academia | ED | 2019 | aka 航海の唄 | yt 1NfF9Bo8vhM
+KANA-BOON | Star Marker | My Hero Academia | OP | 2020 | aka スターマーカー | yt MdfFVdFWl1U
+DISH// | No.1 | My Hero Academia | OP | 2021 | yt jlwOlzVK5kY
+the peggies | Ashiato - Footprints - | My Hero Academia | ED | 2021 | aka 足跡 | yt Y9ahFjtZtQI
+MAN WITH A MISSION | Merry-Go-Round | My Hero Academia | OP | 2021 | aka メリーゴーランド | yt KI17EkQBEc0
+Soushi Sakiyama | Uso ja Nai | My Hero Academia | ED | 2021 | aka 嘘じゃない; Believe | yt UNfXxvS8ZjA
+Kiro Akiyama | SKETCH | My Hero Academia | ED | 2022 | yt IinvpMBoPSo
+TK from Ling tosite sigure | Tagatame | My Hero Academia | OP | 2024 | aka 誰我為 | yt YEKboKtPx-w
+Omoinotake | Tsubomi | My Hero Academia | ED | 2024 | aka 蕾 | yt GlIck9NChlU
+Yuuri | Curtain Call | My Hero Academia | OP | 2024 | aka カーテンコール | yt b3f6Shks9g4
+ZARAME | Rokutousei | My Hero Academia | ED | 2024 | aka 六等星 | yt ULEk2BWoIPI
+Vaundy | Homunculus | My Hero Academia | OP | 2024 | aka ホムンクルス | yt 4W6-FlB-Xro
+Vaundy | Gift | My Hero Academia | ED | 2024 | yt sADskV54iNc
+Ziyoou-vachi | HALF | Tokyo Ghoul:re | ED | 2018 | yt 8DXoQtTREio
+MAN WITH A MISSION | Dark Crow | Vinland Saga | OP | 2019 | yt c2L6D1-Dif8
+LMYK | Without Love | Vinland Saga | ED | 2023 | yt FpnNqi3Nuvg
+Survive Said The Prophet | Paradox | Vinland Saga | OP | 2023 | yt nkTj2Hk6nEc
+Shugo Nakamura | WINNER | Blue Lock | ED | 2022 | yt qE0Pjn7AkAY
+UNISON SQUARE GARDEN | Numbness like a ginger | Blue Lock | ED | 2023 | yt y9wJSeLL-D0
+Nissy × SKY-HI | Stormy | Blue Lock | OP | 2024 | yt KqEQFTa_7QM
+ASH DA HERO | Beast Mode | Blue Lock | IN | 2024 | yt pEyq6NDjx30
+UNISON SQUARE GARDEN | Boujaku no Charisma | Blue Lock | OP | 2024 | aka 傍若のカリスマ | yt VhneiPkG_W0
+Snow Man | One | Blue Lock | ED | 2024 | yt czus8cVT0ZQ
+AiNA THE END | Aikotoba | The Apothecary Diaries | ED | 2023 | aka アイコトバ | yt MuVVmOm5FYY
+wacci | Ai wa Kusuri | The Apothecary Diaries | ED | 2024 | aka 愛は薬 | yt bYNlZ0KkPuo
+Yorushika | Aporia | Orb: On the Movements of the Earth | ED | 2024 | aka アポリア | yt fhTFysCtF6g
+Aqua Timez | ALONES | Bleach | OP | 2007 | yt -qOIwxWYdX4
+Aqua Timez | Velonica | Bleach | OP | 2009 | yt vUxUXwL4IKY
+WANDS | Shooting star | Detective Conan | ED | 2024 | yt NOP4NlS_KyQ
+SARD UNDERGROUND | Yume de Aimashou | Detective Conan | ED | 2024 | aka 夢で逢いましょう | yt pFVELQoZqbo
+Mai Kuraki | Unraveling Love | Detective Conan | OP | 2023 | aka Unraveling Love ～少しの勇気～ | yt riCobDuqlKo
+Konya, Ano Machi kara | Kuufuku | Detective Conan | ED | 2023 | aka クウフク | yt jfu6gSe6Hao
+Rainy. | ...and Rescue Me | Detective Conan | ED | 2023 | yt xZXsPw9X1Ng
+Mai Kuraki | You & I | Detective Conan | ED | 2023 | aka Y☺︎u & I | yt JCpx6jqdOKg
+Leon Niihama | Tsukamaete, Konya. | Detective Conan | OP | 2022 | aka 捕まえて、今夜。 | yt qEXN3etfqQs
+WANDS | Makka na Lip | Detective Conan | OP | 2020 | aka 真っ赤なLip | yt 7y3MRaVKKF8
+Mai Kuraki | Start in my life | Detective Conan | ED | 2001 | yt ZOvvqko2gT4
+Mai Kuraki | SUMMER TIME GONE | Detective Conan | OP | 2010 | yt 4E9KOdbuBXE
+Mai Kuraki | Your Best Friend | Detective Conan | ED | 2011 | yt Pg-0efoI5m8
+Mai Kuraki | YESTERDAY LOVE | Detective Conan | ED | 2016 | yt T0uR9F0a9xI
+Mai Kuraki | Togetsukyou ~Kimi Omofu~ | Detective Conan | ED | 2017 | aka 渡月橋 ～君 想ふ～ | yt p6nf7iyQugo
+Mai Kuraki | Kimi to Koi no Mama de Owarenai Itsumo Yume no Mama ja Irarenai | Detective Conan | ED | 2019 | aka きみと恋のままで終われない いつも夢のままじゃいられない | yt q6-wyR3jL_Q
+Mai Kuraki | Barairo no Jinsei | Detective Conan | OP | 2019 | aka 薔薇色の人生 | yt n269iQ2UTKg
+Mai Kuraki | ZERO kara Hajimete | Detective Conan | OP | 2021 | aka ZEROからハジメテ | yt _9OJs43bPwk
+Mai Kuraki | Veronica | Detective Conan | ED | 2021 | aka ベロニカ | yt PtX6x24pNiM
+Emiri Katou | Kaerimichi | Bakemonogatari | OP | 2009 | aka 帰り道 | yt 82ZJdi614M4
+Chiwa Saito | Futakotome | Nisemonogatari | OP | 2012 | aka 二言目 | yt ydYv5_09Cec
+YOASOBI | UNDEAD | Monogatari Series: Off & Monster Season | ED | 2024 | yt jAAZDIGWcio
+Kana Hanazawa | caramel ribbon cursetard | Monogatari Series: Off & Monster Season | OP | 2024 | yt yhL7GvLbSyw
+Aimer | I beg you | Fate/stay night: Heaven's Feel | ED | 2019 | yt pCC6qbAnX00
+Aimer | Haru wa Yuku | Fate/stay night: Heaven's Feel | ED | 2020 | aka 春はゆく | yt WyhYIWwCZic
+Ling tosite sigure | alexithymiaspare | Psycho-Pass | OP | 2023 | aka アレキシサイミアスペア | yt Y3qkb87eBuc
+otoha | Kyoushinsha no Parade | Black Butler | OP | 2024 | aka 狂信者のパレード | yt tPeDnl1xBuk
+SID | Shokuzai | Black Butler | ED | 2024 | aka 贖罪 | yt I3K-LQ20MnQ
+Eir Aoi | INNOCENCE | Sword Art Online | OP | 2012 | yt vdPPA-2ErW8
+Luna Haruna | Overfly | Sword Art Online | ED | 2012 | yt 4cyPZua08_0
+LiSA | ADAMAS | Sword Art Online | OP | 2018 | yt dwTrNl3P2kg
+LiSA | unlasting | Sword Art Online | ED | 2019 | yt NVzjd87PulA
+LiSA | Yuke | Sword Art Online | ED | 2021 | aka 往け | yt Ff7k1zxBe1I
+LiSA | No More Time Machine | Sword Art Online II | ED | 2014 | yt UfYpImKCe2k
+Konomi Suzuki | Reweave | Re:Zero − Starting Life in Another World | OP | 2024 | yt hCxZx7uHO1I
+MYTH & ROID | NOX LUX | Re:Zero − Starting Life in Another World | ED | 2024 | yt 9nFoF88EwVk
+OxT | GO CRY GO | Overlord | OP | 2018 | yt O0c6Lyi3SJw
+MYTH & ROID | HYDRA | Overlord | ED | 2018 | yt PEWC-IYa1Ws
+MYTH & ROID | VORACITY | Overlord | OP | 2018 | yt njBp4VBFMBU
+OxT | HOLLOW HUNGER | Overlord | OP | 2022 | yt xa-30y7GImM
+Mayu Maeshima | No Man's Dawn | Overlord | ED | 2022 | yt 3ksQJHU4ZE0
+SPYAIR | Orange | Haikyu!! | ED | 2024 | aka オレンジ | yt Wb-EeKm497o
+Kenshi Yonezu | orion | March Comes in Like a Lion | ED | 2017 | yt lzAyrgSqeeE
+YUKI | Flag wo Tatero | March Comes in Like a Lion | OP | 2017 | aka フラッグを立てろ; Raise the Flag | yt YvOK6DiZw1M
+Rie Murakawa, Ayane Sakura, Kana Asumi & Kotori Koiwai | Non Non Biyori | Non Non Biyori | ED | 2013 | aka のんのん日和 | yt 6bNbIVDPWCw
+nano.RIPE | Kodama Kotodama | Non Non Biyori | OP | 2015 | aka こだまことだま | yt rd1LarIC1BY
+Tomoyo Kurosawa, Ayaka Asai, Moe Toyota & Chika Anzai | Tutti! | Sound! Euphonium | ED | 2015 | aka トゥッティ! | yt ryw6tMXFuso
+TRUE | ReCoda | Sound! Euphonium | OP | 2024 | yt R-40Id14jLU
+IVE | Only One Story | Pokémon | OP | 2024 | yt tsBmIw4OuSs
+Giga & TeddyLoid meets Rina Matsuda & Hikaru Morita | Pikkaan! | Pokémon | ED | 2024 | aka ピッカーン！ | yt iKuLBnTU1dE
+9mm Parabellum Bullet | Inferno | Berserk | OP | 2016 | aka インフェルノ | yt Qw9iMfRBDf0
+Nagi Yanagi | Meimoku no Kanata | Berserk | ED | 2016 | aka 瞑目の彼方 | yt of2s-Wxl920
+Nagi Yanagi | Issai wa Monogatari | Berserk | ED | 2017 | aka 一切は物語 | yt 8UnPyrNJB_s
+EGOIST | Sakase ya Sakase | Kabaneri of the Iron Fortress | OP | 2019 | aka 咲かせや咲かせ | yt dN020llYLQU
+MYTH & ROID | Endless Embrace | Made in Abyss | ED | 2022 | yt KkSBdRFWnnI
+Diggy-MO' | Bakusou Yumeuta | Soul Eater | ED | 2008 | aka 爆走夢歌 | yt 6W1ajuerl6o
+abingdon boys school | STRENGTH. | Soul Eater | ED | 2009 | yt ue4_x0QBdok
+Yuzu | Hyouri Ittai | Hunter × Hunter | ED | 2014 | aka 表裏一体; Hyori Ittai | yt MCYm453CE6Y
+Masayuki Suzuki feat. Suu | GIRI GIRI | Kaguya-sama: Love Is War | OP | 2022 | yt j3p6sXq_uUM
+Makoto Furukawa & Konomi Kohara | My Nonfiction | Kaguya-sama: Love Is War | ED | 2022 | aka マイ・ノンフィクション | yt yWp6SXivHBQ
+Airi Suzuki | Heart wa Oteage | Kaguya-sama: Love Is War | ED | 2022 | aka ハートはお手上げ | yt sVoz_fH59Ew
+Airi Suzuki | heart notes | Kaguya-sama: Love Is War | ED | 2022 | yt Jk6S15iIgxc
+GRANRODEO | RIMFIRE | Kuroko's Basketball | OP | 2012 | yt ZYZSwzmgCTU
+GRANRODEO | The Other self | Kuroko's Basketball | OP | 2013 | yt m_eZs7Ix9-s
+OLDCODEX | WALK | Kuroko's Basketball | ED | 2013 | yt KIZc0sDzYrI
+GRANRODEO | Punky Funky Love | Kuroko's Basketball | OP | 2015 | yt WrzpLdU7eWU
+Kensho Ono | ZERO | Kuroko's Basketball | OP | 2015 | yt 833F3rQr9lg
+Machico | STAY FREE | KonoSuba | OP | 2023 | yt IfiQMJ3QlG4
+Rie Takahashi & Aki Toyosaki | JUMP IN | KonoSuba | ED | 2023 | yt sc3wwucDFUg
+Machico | Growing Up | KonoSuba | OP | 2024 | yt nPJhLiqv8Jc
+Sora Amamiya, Rie Takahashi & Ai Kayano | Ano Hi no Mama no Bokura | KonoSuba | ED | 2024 | aka あの日のままのぼくら | yt tH18QK26IOA
+hitorie | On the Frontline | Mushoku Tensei | OP | 2024 | aka オン・ザ・フロントライン | yt kQ5Zfgpirwc
+Yuiko Ohara | Mamoritai Mono | Mushoku Tensei | ED | 2024 | aka 守りたいもの | yt 1C_cjVx66PE
+LONGMAN | spiral | Mushoku Tensei | OP | 2023 | yt _NIp8wvNXmM
+Yuiko Ohara | Musubime | Mushoku Tensei | ED | 2023 | aka ムスビメ | yt zr19Xf-tH9o
+Yuiko Ohara | Only | Mushoku Tensei | ED | 2021 | aka オンリー | yt 3mLWoJF17U4
+Yuiko Ohara | Mezame no Uta | Mushoku Tensei | OP | 2021 | aka 目覚めの唄 | yt ZwJZa9mrwBw
+Yuiko Ohara | Inori no Uta | Mushoku Tensei | OP | 2021 | aka 祈りの唄 | yt Zf3zKKf1FNU
+Yuiko Ohara | Tooku no Komori no Uta | Mushoku Tensei | OP | 2021 | aka 遠くの子守の唄 | yt d79iZcngOGQ
+Yuiko Ohara | Kaze to Iku Michi | Mushoku Tensei | ED | 2021 | aka 風と行く道 | yt PINgF6rCuME
+TRUE | Another colony | That Time I Got Reincarnated as a Slime | ED | 2018 | yt C83_rZh_QS4
+Takuma Terashima | Meguru Mono | That Time I Got Reincarnated as a Slime | OP | 2019 | aka メグルモノ | yt 3wki_SgEUnU
+Takuma Terashima | Hikari Hanatsu | That Time I Got Reincarnated as a Slime | OP | 2023 | aka ヒカリハナツ | yt CUb4QowYwYo
+STEREO DIVE FOUNDATION | PEACEKEEPER | That Time I Got Reincarnated as a Slime | OP | 2024 | yt d8rWV88FWFk
+Momoiro Clover Z | Renacer Serenade | That Time I Got Reincarnated as a Slime | OP | 2024 | aka レナセールセレナーデ | yt zOar39luoQU
+JAM Project | Seijaku no Apostle | One Punch Man | OP | 2019 | aka 静寂のアポストル | yt lpGSwTUSynM
+Shiyui | Kimi yo Kedakaku Are | Mobile Suit Gundam: The Witch from Mercury | ED | 2022 | aka 君よ 気高くあれ | yt FDLij4k0lgw
+yama | slash | Mobile Suit Gundam: The Witch from Mercury | OP | 2023 | yt W0_3fT0fars
+AiNA THE END | Red:birthmark | Mobile Suit Gundam: The Witch from Mercury | ED | 2023 | yt X46nnCxs6wk
+XX:me | Torikago | Darling in the FranXX | ED | 2018 | aka トリカゴ | yt IAZMcHA7rYs
+XX:me | Hitori | Darling in the FranXX | ED | 2018 | aka ひとり | yt tigMXME-1Z4
+sumika | Unmei | Delicious in Dungeon | OP | 2024 | aka 運命 | yt asyT-N1Ip70
+Regal Lily | Kirakira no Hai | Delicious in Dungeon | ED | 2024 | aka キラキラの灰 | yt REFKofX3-9o
+BURNOUT SYNDROMES | Good Morning World! | Dr. Stone | OP | 2019 | yt tF4faMbs5oQ
+Rude-α | LIFE | Dr. Stone | ED | 2019 | yt aATPWZ-FpJ8
+PELICAN FANCLUB | Sangenshoku | Dr. Stone | OP | 2019 | aka 三原色 | yt SohCAjC-Npk
+Saeki YouthK | Yume no You na | Dr. Stone | ED | 2019 | aka 夢のような | yt HA671P2DGUM
+Hatena | Voice? | Dr. Stone | ED | 2021 | aka 声?; Koe? | yt -DjXNR6oIjY
+Huwie Ishizaki | Wasuregataki | Dr. Stone | OP | 2023 | aka ワスレガタキ | yt 81H41vp96ag
+Ryujin Kiyoshi | Haruka | Dr. Stone | OP | 2023 | aka 遥か | yt TzZB-BOcpZY
+Anly | Suki ni Shinayo | Dr. Stone | ED | 2023 | aka 好きにしなよ | yt uOlDbKkvmhk
+Mrs. GREEN APPLE | Inferno | Fire Force | OP | 2019 | aka インフェルノ | yt JBqxVX_LXvk
+Keina Suda | veil | Fire Force | ED | 2019 | yt geE49ne2mQg
+coldrain feat. Ryo from CRYSTAL LAKE | MAYDAY | Fire Force | OP | 2019 | yt t0WClcc-aVs
+Lenny code fiction | Nounai | Fire Force | ED | 2019 | aka 脳内 | yt jbTO40J4ENs
+Aimer | SPARK-AGAIN | Fire Force | OP | 2020 | yt xLGtT8WuidM
+KANA-BOON | Torch of Liberty | Fire Force | OP | 2020 | yt SXe3r64cWTk
+natori | Zettai Reido | Wind Breaker | OP | 2024 | aka 絶対零度 | yt IuSAC8ZDf1A
+Young Kee | Muteki | Wind Breaker | ED | 2024 | aka 無敵 | yt Z8lRhKH6ClE
+mekakushe | Koi no Retronym | Kowloon Generic Romance | ED | 2025 | aka 恋のレトロニム | yt dngS6fxNmag
+Spira Spica | Sansan Days | My Dress-Up Darling | OP | 2022 | aka 燦々デイズ | yt oG4eu4HMtbo
+Millennium Parade × Sheena Ringo | W●RK | Hell's Paradise | OP | 2023 | aka WORK | yt RS94j08yIHs
+Uru | Kamihitoe | Hell's Paradise | ED | 2023 | aka 紙一重 | yt pyvpg2mK5Do
+MAN WITH A MISSION | Winding Road | Golden Kamuy | OP | 2018 | yt QahFijEd3hY
+Sayuri & MY FIRST STORY | Reimei | Golden Kamuy | OP | 2018 | aka レイメイ | yt uEL-RZ5PKgQ
+eastern youth | Tokeidai no Kane | Golden Kamuy | ED | 2018 | aka 時計台の鐘; The Clock Tower's Bell | yt RkxzlPQElGA
+ALI feat. Mummy-D | NEVER SAY GOODBYE | Golden Kamuy | OP | 2022 | yt 18q5wBrMYFg
+Yorushika | Shayou | The Dangers in My Heart | OP | 2023 | aka 斜陽 | yt Za2FmwuIEwY
+Kohana Lam | Suu Centimental | The Dangers in My Heart | ED | 2023 | aka 数センチメンタル | yt ql9o0oo4OBc
+Atarayo | Boku wa... | The Dangers in My Heart | OP | 2024 | aka 僕は... | yt A0tKGpKOU4Y
+ZAQ | Minor Piece | Classroom of the Elite | OP | 2024 | aka マイナーピース | yt RkkGHJUpJCw
+Yui Ninomiya | Konsei Daikakumei | Classroom of the Elite | ED | 2024 | aka 今世大革命; The Great Revolution of this World | yt 2oofVfFkRV0
+PENGUIN RESEARCH | Fire and Fear | Wistoria: Wand and Sword | OP | 2024 | yt Fm_u3IrBzQg
+TRUE | Frozen | Wistoria: Wand and Sword | ED | 2024 | yt 26e_WDyapKg
+MYTH & ROID | JINGO JUNGLE | Saga of Tanya the Evil | OP | 2017 | yt fggISqEyuew
+Tatsuya Kitani | SCAR | Bleach: Thousand-Year Blood War | OP | 2022 | aka スカー | yt FsKuu-0RUcM
+SennaRin | Saihate | Bleach: Thousand-Year Blood War | ED | 2022 | aka 最果て | yt 4tz2EtscrvM
+SIX LOUNGE | Kotoba ni Sezu Tomo | Bleach: Thousand-Year Blood War | OP | 2024 | aka 言葉にせずとも | yt gFQZgwMC1As
+Suisoh | MONOCHROME | Bleach: Thousand-Year Blood War | ED | 2024 | yt yujUC1U43mo
+w.o.d. | STARS | Bleach: Thousand-Year Blood War | OP | 2023 | yt TGTYrh-kFbA
+Yoh Kamiyama | Endroll | Bleach: Thousand-Year Blood War | ED | 2023 | yt ieLivI1-4vc
+I Don't Like Mondays. | Groooovy | Black Torch | ED | 2026 | yt PCpMF_19VQk
+SWANKY DANK | Amazing Dreams | Black Clover | ED | 2018 | yt P4aGgehT35A
+EMPiRE | Black to the dreamlight | Black Clover | ED | 2018 | yt C74JE0h83hY
+Miyuna | Tenjou Tenge | Black Clover | ED | 2018 | aka 天上天下 | yt VnpsJHvLdIY
+Kankaku Piero | Rakugaki Page | Black Clover | OP | 2019 | aka 落書きペイジ | yt 6edby9ExKOE
+SOLIDEMO with Sakuramen | My Song My Days | Black Clover | ED | 2019 | yt 8R90vY1TKM0
+THE CHARM PARK | Hana ga Saku Michi | Black Clover | ED | 2019 | aka 花が咲く道; The Path of Blooming Flowers | yt 9zYw45Bw1z8
+GIRLFRIEND | sky & blue | Black Clover | OP | 2019 | yt ROJx29cyQmg
+m-flo | against all gods | Black Clover | ED | 2019 | yt fzFFMGVP7rQ
+EMPiRE | RiGHT NOW | Black Clover | OP | 2019 | yt ShkJLkDtWZA
+Kalen Anzai | Jinsei wa Senjou da | Black Clover | ED | 2019 | aka 人生は戦場だ | yt Ix414TSFmhA
+Vickeblanka | Black Catcher | Black Clover | OP | 2020 | yt XMeQeIG_rQg
+Official HIGE DANdism | Same Blue | Blue Box | OP | 2024 | yt d0jg9hNHqn8
+Eve | Teenage Blue | Blue Box | ED | 2024 | aka ティーンエイジブルー | yt 2k8zlyquTOs
+Masayoshi Oishi | Gift | The Angel Next Door Spoils Me Rotten | OP | 2023 | aka ギフト | yt X-CC7rfO2us
+Mahiru Shiina (Manaka Iwami) | Chiisana Koi no Uta | The Angel Next Door Spoils Me Rotten | ED | 2023 | aka 小さな恋のうた; Little Love Song | yt 6x62u2f9ANk
+Hakari, Karane, Shizuka, Nano & Kusuri | Daidaidaidaidaisuki na Kimi e | The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You | OP | 2023 | aka 大大大大大好きな君へ♡ | yt Rd9ejErePwA
+MADKID | SIN | The Rising of the Shield Hero | OP | 2023 | yt 2vjoMYD4oZM
+Chiai Fujikawa | Suki ni Natte wa Ikenai Riyuu | The Rising of the Shield Hero | ED | 2023 | aka 好きになってはいけない理由; Suki ni Natte wa Ikenai Riyū | yt dVlBxDHzrf8
+MADKID | Bring Back | The Rising of the Shield Hero | OP | 2022 | yt ERg7DNbSo7M
+Chiai Fujikawa | Yuzurenai | The Rising of the Shield Hero | ED | 2022 | aka ゆずれない | yt syucUN9w1Go
+MADKID | RISE | The Rising of the Shield Hero | OP | 2019 | yt MM5sYPakr7k
+Chiai Fujikawa | Kimi no Namae | The Rising of the Shield Hero | ED | 2019 | aka きみの名前 | yt uVlpOsqlT78
+MADKID | FAITH | The Rising of the Shield Hero | OP | 2019 | yt MKBEaATNe48
+Chiai Fujikawa | Atashi ga Tonari ni Iru Uchi ni | The Rising of the Shield Hero | ED | 2019 | aka あたしが隣にいるうちに; While I'm Next to You | yt nLOixE0hX5Y
+Akane Kumada | Happy no Hiketsu | I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability | ED | 2024 | aka ハッピーの秘訣 | yt NWgfNomFXgk
+Ginger Root | Soarin' | Sparks of Tomorrow | ED | 2026 | yt lJ6dDUwWOis
+Luna Goami | Eureka Evrika | Sparks of Tomorrow | OP | 2026 | aka ユーレカ・エヴリカ | yt MtxdM8wWpRc
+CENT | yummy goodday | Campfire Cooking in Another World with My Absurd Skill | OP | 2025 | yt uEk_lA3yczY
+chelmico | SALT AND PEPPER | Campfire Cooking in Another World with My Absurd Skill | ED | 2025 | yt -b1QYdfssp0
+Riria. | Anata no Soba ni. | My Happy Marriage | OP | 2023 | aka 貴方の側に。 | yt 22snn05aEyQ
+Kashitaro Ito | Vita Philosophica | My Happy Marriage | ED | 2023 | aka ヰタ・フィロソフィカ | yt 4grfbcZDPMs
+Kashitaro Ito | Silent Minority | Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs | OP | 2022 | aka サイレントマイノリティー | yt HQQAN_y2mq0
+Riko Azuna | selfish | Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs | ED | 2022 | yt 0_xM9UeELDc
+Kisida Kyodan & The Akebosi Rockets | Level wo Agete Butsuri de Naguru | A Wild Last Boss Appeared! | OP | 2025 | aka レベルを上げて物理で殴る | yt QvQ5TxqCJFg
+Ayaka Tachibana | Welcome to Chaos | Dorohedoro | OP | 2020 | aka Welcome トゥ 混沌; Welcome to Konton | yt iH_YJde1yps
+Ayaka Tachibana & NIKIIE | Who am I? | Dorohedoro | ED | 2020 | yt BA_JgFXNxck
+Ayaka Tachibana | Night SURFING | Dorohedoro | ED | 2020 | yt 3U9AJM4wwm0
+NIKIIE | D.D.D.D | Dorohedoro | ED | 2020 | yt KY3MyHAFc68
+NIKIIE | SECONDs FLY | Dorohedoro | ED | 2020 | yt 3SVcAGspsNs
+FANTASTICS from EXILE TRIBE | Girigiri Ride it out | Welcome to Demon School! Iruma-kun | OP | 2022 | aka ギリギリ Ride it out | yt RapvVfKmEUM
+DA PUMP | No! No! Satisfaction! | Welcome to Demon School! Iruma-kun | OP | 2021 | yt DEAjG94U-Vk
+Amatsuki | Kokoro Show Time | Welcome to Demon School! Iruma-kun | ED | 2021 | aka こころショータイム | yt iGMGzJGi8ls
+DA PUMP | Magical Babyrinth | Welcome to Demon School! Iruma-kun | OP | 2019 | yt 3uHGkJbNkX0
+Yu Serizawa | Debikyuu | Welcome to Demon School! Iruma-kun | ED | 2019 | aka デビきゅー | yt wHErtjUhliA
+Kaede Higuchi & Kanae | Yummy Yummy | Welcome to Japan, Ms. Elf! | ED | 2025 | aka ヤミーヤミー | yt 1JYReMAqBOM
+ChouCho | Hikari Sasu Tobira | Scooped Up by an S-Rank Adventurer! | ED | 2025 | aka 光射す扉 | yt -9U80m51qWE
+UNISON SQUARE GARDEN | Uruwashi | In the Clear Moonlit Dusk | OP | 2026 | aka うるわし | yt MpT0qibp8L0
+Aimer | SCOPE | Ameku M.D.: Doctor Detective | OP | 2025 | yt mBqsmE3DG1Q
+Humbreaders | Yoake no Uta | Magic Maker: How to Make Magic in Another World | ED | 2025 | aka 夜明けの歌 | yt q3ekEGSdRZw
+FLOW | GET BACK | A Returner's Magic Should Be Special | OP | 2023 | yt YD_2CLazNbQ
+Momosumomosu | 6 wo Naderu | A Returner's Magic Should Be Special | ED | 2023 | aka 6を撫でる | yt xlbkoAp-298
+halca | Kokuhaku Bungee Jump | Rent-a-Girlfriend | ED | 2020 | aka 告白バンジージャンプ; Kokuhaku Bungee Jumping | yt lYUdHGhxCw4
+halca | FIRST DROP | Rent-a-Girlfriend | ED | 2020 | yt CUT4-fCRvs4
+CHiCO with HoneyWorks | Himitsu Koi-Gokoro | Rent-a-Girlfriend | OP | 2022 | aka ヒミツ恋ゴコロ | yt IS6WS8BlPwk
+MIMiNARI feat. asmi | Ienai | Rent-a-Girlfriend | ED | 2022 | aka 言えない | yt rFGkTnDnlRQ
+TrySail | Hanarenai Kyori | Aharen-san wa Hakarenai | OP | 2022 | aka はなれない距離 | yt Z15Z9Z6lPHA
+HaKoniwalily | Kyorikan | Aharen-san wa Hakarenai | ED | 2022 | aka キョリ感 | yt 2Nvz99Sk3w8
+TRUE | Blue Days | As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World | OP | 2024 | aka ブルーデイズ | yt 7fDTqefZsJ0
+PassCode | Skillawake | As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World | OP | 2024 | yt 1qwqQYtRv6E
+Lysia Plaid (Kana Hanazawa) | Finally | As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World | ED | 2024 | yt nzM2qhUdThw
+Yuki Tanaka | Familiar | As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World | ED | 2024 | yt kApuWQXmrCA
+Fanka & JAWS | The Tides | Link Click | ED | 2023 | yt ILGsRUS5Xtw
+Fanka | OverThink | Link Click | ED | 2021 | yt hsGpTsQr8O0
+Kiyoe Yoshioka | Dekoboko | A Couple of Cuckoos | OP | 2022 | aka 凸凹 | yt XWB5xEzIfzo
+Sangatsu no Phantasia | Shikaku Unmei | A Couple of Cuckoos | ED | 2022 | aka 四角運命 | yt 0llzTiAMYY8
+sumika | Glitter | A Couple of Cuckoos | OP | 2022 | yt VW92Wnl5eIs
+Aya Uchida | Explosive Heart | The Red Ranger Becomes an Adventurer in Another World | ED | 2025 | yt VvU9-2c0Pds
+Bocchi Boromaru | Kamakura STYLE | The Elusive Samurai | ED | 2024 | aka 鎌倉STYLE | yt VNl4J9b_xhE
+Ikimono-gakari | Unmei-chan | Mission: Yozakura Family | OP | 2024 | aka 運命ちゃん | yt 0NQ5NYjPr9U
+Ling tosite sigure | Loo% Who% | GNOSIA | ED | 2025 | yt rdGH98W_7s0
+Sizuk | Dystopia | The Iceblade Sorcerer Shall Rule the World | OP | 2023 | yt FbUEc-KM9U0
+Miho Okasaki | Shoujo no Susume | Private Tutor to the Duke's Daughter | ED | 2025 | aka 少女のすゝめ | yt QMTfG-7RBcI
+Eve | Sweet Memory | SHOSHIMIN: How to Become Ordinary | OP | 2024 | aka スイートメモリー | yt kk6meRqr-o4
+Tei | Yobigoe | Unnamed Memory | OP | 2024 | aka 呼び声 | yt UBru4MhvokY
+Arika | blan_ | Unnamed Memory | ED | 2024 | yt pr8jE4Rh81M
+Arika | inclusion | Unnamed Memory | ED | 2025 | yt 19BOWE8r02M
+ALI | Wild Side | BEASTARS | OP | 2019 | yt bgo9dJB_icw
+YURiKA | Marble | BEASTARS | ED | 2019 | aka マーブル | yt A8JUszX9sZ8
+YOASOBI | Kaibutsu | BEASTARS | OP | 2021 | aka 怪物; Monster | yt LJBHySglLXU
+Minami | Kawaki wo Ameku | Domestic Girlfriend | OP | 2019 | aka カワキヲアメク; Crying for Rain | yt 0YF8vecQWYs
+THE ORAL CIGARETTES | Kyouran Hey Kids!! | Noragami | OP | 2015 | aka 狂乱 Hey Kids!! | yt WTZRgj6Afes
+Mrs. GREEN APPLE | Lilac | Oblivion Battery | OP | 2024 | aka ライラック | yt -NFhRWhkp7I
+[Alexandros] | Senkou | Mobile Suit Gundam: Hathaway | ED | 2021 | aka 閃光 | yt xfG6L9I7N8I
+Hibiki Sakura & Naruzo Machio (Fairouz Ai, Kaito Ishikawa) | Onegai Muscle | How Heavy Are the Dumbbells You Lift? | OP | 2019 | aka お願いマッスル | yt 2pECnr5MNuU
+Zedd feat. AI | Jaka Jaan | Dragon Ball Daima | OP | 2024 | aka ジャカ☆ジャ～ン | yt poQlNeb7a-U
+Kazuya Yoshii | Chouzetsu☆Dynamic! | Dragon Ball Super | OP | 2015 | aka 超絶☆ダイナミック! | yt uO5TYG4BBOk
+Kiyoshi Hikawa | Genkai Toppa × Survivor | Dragon Ball Super | OP | 2017 | aka 限界突破×サバイバー | yt S7QsHpLU1Sw
+Good Morning America | Hello Hello Hello | Dragon Ball Super | ED | 2015 | aka ハローハローハロー | yt Yvy47jU6DXc
+ONEPIXCEL | LAGRIMA | Dragon Ball Super | ED | 2018 | yt zzh-bM8gGiY
+FLOW | Sign | Naruto Shippuden | OP | 2010 | yt 97dkzVU4p-M
+Sukima Switch | LINE | Naruto Shippuden | OP | 2015 | yt X_tmHq4yhuY
+Motohiro Hata | Toumei Datta Sekai | Naruto Shippuden | OP | 2010 | aka 透明だった世界 | yt 06EjEq_7RJY
+Yamazaru | Kaze | Naruto Shippuden | OP | 2015 | aka 風 | yt PZ5jBl3yJ0s
+ClariS | Careless | Puella Magi Madoka Magica | OP | 2021 | aka ケアレス | yt --99FF6xFNs
+ClariS | Alicia | Puella Magi Madoka Magica | ED | 2020 | aka アリシア | yt SY4J6YFrFMA
+Linked Horizon | Saigo no Kyojin | Attack on Titan | OP | 2023 | aka 最後の巨人 | yt d6qCbdXqsOs
+SiM | UNDER THE TREE | Attack on Titan | ED | 2023 | yt IPX-L2F78fU
+MASATO (coldrain) | REMEMBER | Jujutsu Kaisen | IN | 2020 | yt OAEZIuRSQ_M
+Takada-chan (Tomoyo Kurosawa) | Saikouchou☆JUMPING! | Jujutsu Kaisen | IN | 2021 | aka 最高潮☆JUMPING! | yt KMKd4B6X6v4
+King Gnu | Sakayume | Jujutsu Kaisen 0 | ED | 2021 | aka 逆夢 | yt M6gcoDN9jBc
+Kana Arima (Megumi Han) | Full moon…! | Oshi no Ko | IN | 2024 | yt shEwhe3sDpo
+B-Komachi | STAR☆T☆RAIN | Oshi no Ko | IN | 2023 | aka スター・ティー・レイン | yt S-UmqvA7uR8
+B-Komachi | POP IN 2 | Oshi no Ko | IN | 2024 | yt c7E-tgmFuzw
+Yuji Ohno | THEME FROM LUPIN III 2021 | Lupin the Third Part 6 | OP | 2021 | aka ルパン三世のテーマ 2021 | yt p5aEjJilLRc
+Yasuharu Takanashi × FLOW | LOVE & JUSTICE | Kinnikuman | OP | 2024 | yt 8uESdRRnaY8
+Kinnikuman (Mamoru Miyano) | Choujin | Kinnikuman | ED | 2024 | aka 超人 | yt u0dgneH1D_4
+BE:FIRST | Sailing | One Piece | ED | 2023 | yt HwC0B_dgcNE
+Hiroshi Kitadani | Uuuuus! | One Piece | OP | 2024 | aka あーーっす！ | yt YFbno_aPm0w
+SEKAI NO OWARI | Saikou Toutatsuten | One Piece | OP | 2023 | aka 最高到達点 | yt SR89b0qqRAg
+Ado | Gyakkou | One Piece Film: Red | IN | 2022 | aka 逆光 | yt gt-v_YCkaMY
+Ado | Tot Musica | One Piece Film: Red | IN | 2022 | yt V9_ZpqfqHFI
+Eir Aoi | PHOENIX PRAYER | Code Geass: Lelouch of the Rebellion | OP | 2022 | yt N2i2PcLAdfA
+syudou | In the Back Room | Chainsaw Man | ED | 2022 | aka インザバックルーム | yt ymQ3wEIq84Y
+PEOPLE 1 | DOGLAND | Chainsaw Man | ED | 2022 | yt Uy-_5Cnehns
+TK from Ling tosite sigure | first death | Chainsaw Man | ED | 2022 | yt 6ej4gHhUzek
+Kanaria | Dainouteki na Rendezvous | Chainsaw Man | ED | 2022 | aka 大脳的なランデブー | yt ZcdMcoKNtwc
+Ziyoou-vachi | Violence | Chainsaw Man | ED | 2022 | aka バイオレンス | yt UTwujrP2pFo
+MAN WITH A MISSION × milet | Kizuna no Kiseki | Demon Slayer: Kimetsu no Yaiba | OP | 2023 | aka 絆ノ奇跡 | yt Jb6Zlg30rgk
+MY FIRST STORY × HYDE | Mugen | Demon Slayer: Kimetsu no Yaiba | OP | 2024 | aka 夢幻 | yt 1a3b7ZpUcn4
+Kessoku Band | Doppelgänger | Bocchi the Rock! | OP | 2024 | aka ドッペルゲンガー | yt 776pBhZ3oO0
+Nijika Ijichi (Sayumi Suzushiro) | Nani ga Warui | Bocchi the Rock! | ED | 2022 | aka なにが悪い | yt 3ijkvUYwJhU
+Chrissy Costanza | Hero too | My Hero Academia | IN | 2020 | yt GgwUenaQqlM
+TUYU | Kizutsukedo, Aishiteru. | Tokyo Revengers | ED | 2023 | aka 傷つけど、愛してる。 | yt K8GZ8SoNfmE
+HEY-SMITH | Say My Name | Tokyo Revengers | OP | 2023 | yt zZ4M0PABGjM
+ASIAN KUNG-FU GENERATION | Dororo | Dororo | OP | 2019 | aka どろろ | yt QZyK3uYq-qQ
+KOTOKO | BLAZE | Shakugan no Shana | OP | 2008 | yt JuRdIzlAFCA
+KOTOKO | Sociometry | Shakugan no Shana | ED | 2008 | yt gF82egMKPU4
+Porno Graffitti | Koyoi, Tsuki ga Miezu Tomo | Bleach | ED | 2008 | aka 今宵、月が見えずとも | yt nsA4NgUftpY
+Kousuke Atari | Tane wo Maku Hibi | Bleach | ED | 2007 | aka 種をまく日々 | yt 5mkw7EUSiNk
+universe | echoes | Bleach | ED | 2010 | yt -eYpa31N86I
+ROOKiEZ is PUNK'D | Song for… | Bleach | ED | 2011 | yt 68vVfmt_9pM
+Aimer | Re:pray | Bleach | ED | 2011 | yt zc0T-tmu4fw
+Eir Aoi | MEMORIA | Fate/Zero | ED | 2011 | yt LnMA-BrpDCg
+EGOIST | Toujisha | Psycho-Pass | ED | 2023 | aka 当事者 | yt ogBFaYKFELg
+ASCA | RESISTER | Sword Art Online | OP | 2019 | yt Be-Gb9fum7w
+Eir Aoi | Iris | Sword Art Online | ED | 2018 | aka アイリス | yt Pn4zz6ZdEU0
+ReoNa | ANIMA | Sword Art Online | OP | 2020 | yt Qo_4XqKwrSM
+nonoc | Yuki no Hate ni Kimi no Na wo | Re:Zero − Starting Life in Another World | IN | 2018 | aka 雪の果てに君の名を | yt Wh7i6A1_h9o
+OxT | WHEELER-DEALER | Overlord | ED | 2024 | yt M4RYcKMHNwA
+Oresama | Ryuusei Dance Floor | Magical Circle Guru Guru | OP | 2017 | aka 流星ダンスフロア | yt eBvzHf1sK-k
+Porno Graffitti | Breath | Pokémon | ED | 2018 | aka ブレス | yt ndAB7BbZlhs
+Satoshi & Go (Rica Matsumoto, Daiki Yamashita) | 1・2・3 | Pokémon | OP | 2020 | yt Iepb3R9kW3s
+Pokémon Ongaku Club | Batsugun Type | Pokémon | ED | 2021 | aka バツグンタイプ | yt FTh-vzrQtrg
+Satoshi (Rica Matsumoto) | Mezase Pokémon Master -with my friends- | Pokémon | OP | 2022 | aka めざせポケモンマスター -with my friends- | yt kbsRaNXfsew
+yama × BotchiBoromaru | Halo | Pokémon | OP | 2023 | aka ハロ | yt QtSqly4U2cA
+asmi feat. Chinozo | Dokimeki Diary | Pokémon | ED | 2023 | aka ドキメキダイアリー | yt cL_M2MSzYQM
+Liko & Roy (Minori Suzuki, Yuka Terasaki) | Sekai Tsunagare | Pokémon | OP | 2024 | aka セカイツナガレ | yt GeOp4mK6dG8
+9Lana | Let me battle | Pokémon | ED | 2024 | yt whTcBozYrOo
+m.o.v.e | Gamble Rumble | Initial D | OP | 2001 | yt KhTxlm4REQc
+Masayuki Suzuki feat. Airi Suzuki | DADDY! DADDY! DO! | Kaguya-sama: Love Is War | OP | 2020 | yt 2Od7QCsyqkE
+ichigo from Kishida Kyoudan & The Akeboshi Rockets | STONE OCEAN | JoJo's Bizarre Adventure | OP | 2021 | yt mgxDyrEnnoE
+Creepy Nuts | Daten | Call of the Night | OP | 2022 | aka 堕天 | yt HRL5Cp_mPeo
+Azusa Tadokoro | Little Soldier | That Time I Got Reincarnated as a Slime | ED | 2019 | aka リトルソルジャー | yt F4QC7Hzh-uo
+AiNA THE END | Houseki no Hibi | Mobile Suit Gundam: The Witch from Mercury | IN | 2023 | aka 宝石の日々 | yt VVHFza7HlRU
+OneRepublic | Invincible | Kaiju No. 8 | ED | 2024 | yt _CcXxtgQgIA
+Yuta Bandoh feat. LEO Imai | Never Break Down | Kaiju No. 8 | IN | 2024 | yt r8eQDtOnUsY
+Yuta Bandoh feat. Okazaki Taiiku | Warcry | Kaiju No. 8 | IN | 2024 | yt m1yhQsrU9fw
+Yuta Bandoh feat. (sic)boy | Scream | Kaiju No. 8 | IN | 2024 | yt eWnd7A3LbXU
+PELICAN FANCLUB | Desire | Fire Force | ED | 2020 | aka ディザイア | yt K_Q0iY_jKBs
+Aooo | Mahou wa Spice | Witch Watch | ED | 2025 | aka 魔法はスパイス | yt _inZeRpW3v0
+Shonan no Kaze | Grand Blue | Grand Blue Dreaming | OP | 2018 | yt oEDCE8-v7bU
+SEAMO feat. May'n | Hadaka de Dotsukiai | Grand Blue Dreaming | ED | 2025 | aka 裸でどつきあい | yt _gLM5qjn5Hk
+THE SPELLBOUND | Subete ga Soko ni Arimasu You ni. | Golden Kamuy | ED | 2022 | aka すべてがそこにありますように。 | yt Z0oU5k2ECIQ
+Kohana Lam | Koi Shiteru Jibun Sura Aiserunda | The Dangers in My Heart | ED | 2024 | aka 恋してる自分すら愛せるんだ | yt qoT0MK54RB4
+Kishida Kyoudan & The Akeboshi Rockets | Tensei Shitara Ken Deshita | Reincarnated as a Sword | OP | 2022 | aka 転生したら剣でした | yt QuYwsDJF6hA
+Maon Kurosaki | More Strongly | Reincarnated as a Sword | ED | 2022 | yt ve06vhaxft0
+Tatsuya Kitani | Jikai Yokoku | Go! Go! Loser Ranger! | OP | 2024 | aka 次回予告 | yt bG0cGW35-TI
+Eir Aoi | HELLO HELLO HELLO | A Couple of Cuckoos | ED | 2022 | yt L1GuWKuihDc
+DISH// | Plan A | The Elusive Samurai | OP | 2024 | aka プランA | yt XmpgKUcm2nI
+fripSide feat. Yoshino Nanjo | Secret Operation | Mission: Yozakura Family | OP | 2024 | yt f7QJtQL-LFU
+CHiCO | fam! | Mission: Yozakura Family | ED | 2024 | yt OD2tCxMYv0o
+ASOBI Doumei | Kekkon Koushinkyoku | Mission: Yozakura Family | ED | 2024 | aka 結婚行進曲 | yt gm3I1aaeVk8
+YURiKA | Nemureru Honnou | BEASTARS | ED | 2019 | aka 眠れる本能 | yt s_mb4D2RPRs
+YURiKA | Le zoo | BEASTARS | ED | 2019 | yt rMweKnCCQXg
+YOASOBI | Yasashii Suisei | BEASTARS | ED | 2021 | aka 優しい彗星 | yt 1dr4HfjgtUU
+Satoru Kosaki & issei | Into the world | BEASTARS | OP | 2024 | yt gOTNI5smH2E
+Yuka | Feel Like This | BEASTARS | ED | 2024 | yt ltZ8-uUMde0
+sajou no hana | Shura ni Otoshite | ISHURA | OP | 2024 | aka 修羅に堕として | yt IcQZSrHtzMs
+Konomi Suzuki | Shirohana | ISHURA | ED | 2024 | aka 白花 | yt 0bXv1ECSwBs
+MADKID | FLY | Sasaki and Peeps | OP | 2024 | yt 7WPQvsGFChc
+3-nen E-gumi Utatan | Seishun Satsubatsu-ron | Assassination Classroom | OP | 2015 | aka 青春サツバツ論 | yt mQS_iWWp1sQ
+3-nen E-gumi Utatan | Bye Bye YESTERDAY | Assassination Classroom | OP | 2016 | aka バイバイ YESTERDAY | yt Y9JPLPJLrlk
+3-nen E-gumi Utatan | Jiriki Hongan Revolution | Assassination Classroom | OP | 2015 | aka 自力本願レボリューション | yt QtsoCUPVW0E
+Shion Miyawaki | Kaketa Tsuki | Assassination Classroom | ED | 2016 | aka 欠けた月 | yt UEkQUvjHwUQ
+Shion Miyawaki | Mata Kimi ni Aeru Hi | Assassination Classroom | ED | 2016 | aka また君に会える日 | yt cQfhcgNWLgY
+moumoon | Hello, shooting-star | Assassination Classroom | ED | 2015 | yt psKopWmYkq0
+Yu Serizawa feat. MOTSU | ROCK ME KISS ME | MF GHOST | OP | 2024 | yt mDKI6fZ4By8
+Himika Akaneya | Side U | MF GHOST | ED | 2024 | yt jhdHg4Z28U0
+Mao Uesugi | Zero Ignition | Grisaia: Phantom Trigger | OP | 2025 | yt XhCZhzRgBCs
+Emiko Suzuki | King | Kingdom | ED | 2020 | yt MyLBjwlYIUk
+Novel Core | RULERS | Kingdom | ED | 2024 | yt 9Y1pJR7RUS0
+Sora Tomonari | Houkou | Kingdom | ED | 2025 | aka 咆哮 | yt PtDyORrf4oc
+Nao Toyama | Tomoshibi no Manimani | Kakuriyo -Bed & Breakfast for Spirits | OP | 2018 | aka 灯火のまにまに | yt 507GUYqfT48
+Manami Numakura | Sai -color- | Kakuriyo -Bed & Breakfast for Spirits | ED | 2018 | aka 彩 -color- | yt m0lMQ0nB_rk
+Nano | Utsushiyo no Yume | Kakuriyo -Bed & Breakfast for Spirits | OP | 2018 | aka ウツシヨノユメ | yt R-1ZsB74ZuE
+Megumi Nakajima | Shiranai Kimochi | Kakuriyo -Bed & Breakfast for Spirits | ED | 2018 | aka 知らない気持ち | yt gKHw9MjUv1w
+ASCA | FACELESS | Bye Bye, Earth | OP | 2024 | yt 7XJ2MgEWkBg
+SPYAIR | Ao | Blue Miburo | OP | 2024 | aka 青 | yt 3D1tx3jHLoo
+THE JET BOY BANGERZ | UNBREAKABLE | Blue Miburo | ED | 2024 | yt f6MH5B4wKrQ
+Puniru (Yu Sasahara) | Gyumu! | Puniru Is a Cute Slime | OP | 2024 | aka ぎゅむ！ | yt CvU3Q67I7Nk
+Puniru (Yu Sasahara) | Shou | Puniru Is a Cute Slime | ED | 2024 | aka 唱 | yt pNBnUIbkbmA
+A-ou P | Hanamaru Pippi wa Yoi Ko Dake | Mr. Osomatsu | OP | 2015 | aka はなまるぴっぴはよいこだけ | yt _KBjmHGXluI
+Iyami feat. the Osomatsu brothers | SIX SAME FACES ~Konya wa Saikou!!!!!!~ | Mr. Osomatsu | ED | 2015 | aka SIX SAME FACES 〜今夜は最高!!!!!!〜 | yt D6gN14nMY4I
+A-ou P | Zenryoku Batankyuu | Mr. Osomatsu | OP | 2016 | aka 全力バタンキュー | yt wSN8n5g6lM8
+The Osomatsu-sans with Matsuno-ke 6 Kyoudai | Otona ÷6× Kodomo ×6 | Mr. Osomatsu | ED | 2018 | aka 大人÷6×子供×6 | yt xlLqYGkRZlE
+Belle (Kaho Nakamura) | Utayo | Belle | IN | 2021 | aka 歌よ | yt FGuSxKigXSs
+Ado | Utakata Lullaby | One Piece Film: Red | IN | 2022 | aka ウタカタララバイ | yt hyV1AJiFNyo
+Ado | Sekai no Tsuzuki | One Piece Film: Red | ED | 2022 | aka 世界のつづき | yt b3GCfyNKeLs
+Yuiko Ohara | Omoikaze | The Apothecary Diaries | IN | 2023 | aka 想風 | yt 2j5Zp7Qp_2I
+Daichi Takenaka | Soukuu no Honoo | The Apothecary Diaries | IN | 2024 | aka 蒼空の炎 | yt YtTSilgnXrQ
+Aoiema | Omoisaku Toki | The Apothecary Diaries | IN | 2024 | aka 想い咲く時 | yt fV2LLgBOKzc
+the GazettE | SHIVER | Black Butler | OP | 2010 | yt gdHO7yobgUk
+SID | Garasu no Hitomi | Black Butler | ED | 2017 | aka 硝子の瞳 | yt i-3MOsti0DY
+Eir Aoi | Shinzou | Sword Art Online | ED | 2022 | aka 心臓 | yt t1JaVrN5mbk
+Eir Aoi | I will... | Sword Art Online | ED | 2020 | yt wdfuzFdPbPo
+halca | Romantic Manifesto | Kaguya-sama: Love Is War | IN | 2022 | aka ロマンティックマニフェスト | yt KfGy-ViuGVk
+Creepy Nuts | Losstime | Call of the Night | IN | 2022 | aka ロスタイム | yt pNy6PyXS9ZI
+ClariS | ALIVE | Lycoris Recoil | OP | 2022 | yt VxR_BYPG7v4
+Yuiko Ohara | Keishou no Uta | Mushoku Tensei | OP | 2021 | aka 継承の唄 | yt 1vNVI9gINtg
+Rin Kurusu | Believer | That Time I Got Reincarnated as a Slime | ED | 2024 | yt t7atfmQM8Uk
+MindaRyn | Miracle soup | That Time I Got Reincarnated as a Slime | ED | 2024 | yt gXBZk6HNhSU
+TOGENASHI TOGEARI | Zattou, Bokura no Machi | Girls Band Cry | OP | 2024 | aka 雑踏、僕らの街 | yt YDLafQ-Rg-k
+TOGENASHI TOGEARI | Dare ni mo Narenai Watashi Dakara | Girls Band Cry | ED | 2024 | aka 誰にもなれない私だから | yt Go6wsJwKf4c
+TOGENASHI TOGEARI | Kara no Hako | Girls Band Cry | IN | 2024 | aka 空の箱 | yt pA-pzhQQFBA
+beni-shouga & Shin-Kawasaki (Kari) | Shikai no Sumi Kuchiru Oto | Girls Band Cry | IN | 2024 | aka 視界の隅 朽ちる音 | yt hqxzJhn4RZs
+TOGENASHI TOGEARI | Na mo Naki Nani mo ka mo | Girls Band Cry | IN | 2024 | aka 名もなき何もかも | yt dDwN4MgcIlU
+Diamond Dust | Cycle Of Sorrow | Girls Band Cry | IN | 2024 | yt UnIWvcARb8U
+TOGENASHI TOGEARI | Kuuhaku to Catharsis | Girls Band Cry | IN | 2024 | aka 空白とカタルシス | yt tr8psNtqYxg
+TOGENASHI TOGEARI | Unmei no Hana | Girls Band Cry | IN | 2024 | aka 運命の華 | yt QwdXJv_gMQM
+Kvi Baba | TOMBI | Trigun Stargaze | OP | 2023 | yt -RQTxqPc5T0
+ZAQ | Dance In The Game | Classroom of the Elite | OP | 2022 | yt uddBqgwGDHc
+Daichi Miura | Blizzard | Dragon Ball Super | ED | 2018 | yt YqllOJ7ut10
+Meary x jon-YAKITORY | Koko de Ikiteru | The Detective Is Already Dead | OP | 2021 | aka ここで生きてる | yt ZWLMhJoPMO8
+Kaede Higuchi | Kyunrious | I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability | OP | 2024 | aka キュンリアス | yt EJhEv31c8mk
+Akari Kito | Yume no Ito | Chained Soldier | OP | 2024 | aka 夢の糸 | yt cxLspslAg1Q
+ammo | Kokoro Tokenai | SHOSHIMIN: How to Become Ordinary | ED | 2024 | aka 意解けない | yt UxoqXIo82Xo
+CHiCO with HoneyWorks | Kusuguttai. | With You, Our Love Will Make It Through | OP | 2025 | aka くすぐったい。 | yt c_WXTTQszCU
+DeNeel | Douka | Kingdom | OP | 2024 | aka 導火 | yt oqPK67r7d5o
+HoneyWorks feat. KAF | Kanojo wa Ima, Meikyuu no Naka. | The Mononoke Lecture Logs of Chuzenji-sensei | OP | 2025 | aka 彼女は今、迷宮の中。 | yt GTXFxacPYTI
+Bocchi Boromaru | NE-CHU-SHOW | Babanba Banban Vampire | ED | 2025 | yt F0CLM5wbkqw
+NANAOAKARI | Muri Muri Shinkaron | There's No Freaking Way I'll Be Your Lover! Unless... | OP | 2025 | aka ムリムリ進化論 | yt rV_lQGGtPt0
+harmoe | Twinkle Days | Possibly the Greatest Alchemist of All Time | ED | 2025 | aka トゥインクル・デイズ | yt kkfHPJlHJVE
+TrySail | Sonna Bokura no Boukentan! | Bogus Skill <<Fruitmaster>> | ED | 2025 | yt zZqih2Kw5Ds
+Kessoku Band | Tsukinami ni Kagayake | Bocchi the Rock! | OP | 2024 | aka 月並みに輝け | yt anCp-VnUQtM
+Void_Chords feat. Yui Mugino | LIES & TIES | Princess Principal | OP | 2021 | yt wgrswjUZLYc
+Reina Aharen (Inori Minase) | AHAREN HEART | Aharen-san wa Hakarenai | ED | 2022 | yt vnO2R66BaYo
+[Alexandros] | Mushin Hakusuu | Aoashi | OP | 2022 | aka 無心拍数 | yt B0U1BQUUy68
+Rinne | Blue Diary | Aoashi | ED | 2022 | yt h9zPWK3efTc
+Superfly | Presence | Aoashi | OP | 2022 | yt 7Q2T_zSH2Ug
+Kami wa Saikoro wo Furanai | Color Lily no Koibumi | Aoashi | ED | 2022 | aka カラー・リリィの恋文 | yt 2Kz28Q1_xa8
+Ave Mujica | Georgette Me, Georgette You | Ave Mujica - The Die is Cast | ED | 2025 | yt S4ErGLKCNCY
+Ave Mujica | Fundadon | Ave Mujica - The Die is Cast | IN | 2025 | aka 焚音打 | yt Vsrni_0D1iU
+Rura Ruriha (Miharu Hanai) | Heart Kakimawashite Ageru | Bad Girl | ED | 2025 | aka はーと掻き回してアゲル | yt IgqIpKWD0wU
+Yuma Uchida | Happy-go-Journey | Campfire Cooking in Another World with My Absurd Skill | ED | 2023 | yt 7wt080JOlrQ
+Van de Shop | Zeitaku na Saji | Campfire Cooking in Another World with My Absurd Skill | OP | 2023 | aka 贅沢な匙; Luxury Spoon | yt hmkaHf_B_XM
+Maaya Uchida | CHAIN | Chained Soldier | ED | 2024 | yt HcpNKT7_2Jk
+(K)NoW_NAME | 404 | Dorohedoro | ED | 2020 | yt eVEWqzmJQG4
+NANAOAKARI | Seikai wa Iranai | Go! Go! Loser Ranger! | ED | 2024 | aka 正解はいらない | yt RwtvyWGLx2Q
+Yui Ogura | So Lucky | I've Been Killing Slimes For 300 Years And Maxed Out My Level | OP | 2025 | yt xvtvnANeld0
+Azusa (Aoi Yuki) | Umarekawarou to | I've Been Killing Slimes For 300 Years And Maxed Out My Level | ED | 2025 | aka 生まれ変わろうと | yt RK00jWx3VVg
+Pecora (Yukari Tamura) | MAD ODD WOO | I've Been Killing Slimes For 300 Years And Maxed Out My Level | IN | 2025 | yt 3xxOmLlXMAA
+Lezel | Kattou Tomorrow | Let This Grieving Soul Retire | OP | 2024 | aka 葛藤Tomorrow | yt j66_MdDhs-Y
+Mafumafu | Order Made | Magilumiere Magical Girls Inc. | OP | 2024 | aka オーダーメイド | yt NkK9iXTxA74
+SABASISTER | Fushigi na Kimi | Me and the Alien MuMu | OP | 2025 | aka ふしぎなきみ | yt uURH9LQlMEM
+BRADIO | Fanfare | Reborn as a Vending Machine, I Now Wander the Dungeon | OP | 2023 | aka ファンファーレ | yt kau-MRoDh1c
+Aina Aiba | Boku dake no Chiheisen | Reborn as a Vending Machine, I Now Wander the Dungeon | ED | 2025 | aka 僕だけの地平線 | yt lS4-iBLiQL8
+Peel the Apple | Itsumo no Soup | Reborn as a Vending Machine, I Now Wander the Dungeon | ED | 2023 | aka いつものスープ | yt 2NOqBO0OWvs
+halca | Renai Miri Film | Rent-a-Girlfriend | OP | 2023 | aka 恋愛ミリフィルム | yt QGEL60_apIc
+Amber's | End Roll | Rent-a-Girlfriend | ED | 2023 | aka エンドロール | yt SHD0VM-auPc
+Hilcrhyme feat. Izumi Nakasone | Senya Ichiya | Sword of the Demon Hunter: Kijin Gentosho | ED | 2025 | aka 千夜一夜 | yt 6dt7MAL6w5U
+Tele | Love You | Takopi's Original Sin | IN | 2025 | aka らびゅー | yt A57-eFIL4-s
+Rentaro Family | Arigato, Daisuki ni Natte Kurete | The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You | OP | 2025 | aka ありがと、大好きになってくれて | yt 5cXLBCc_O5U
+Nako Misaki | Sweet Sign | The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You | ED | 2023 | aka スイートサイン | yt SlsxgV3w2w4
+Mahiru Shiina (Manaka Iwami) | Ai Uta | The Angel Next Door Spoils Me Rotten | ED | 2023 | aka 愛唄 | yt o84W3uu0EbI
+Mahiru Shiina (Manaka Iwami) | Kimi ni Todoke | The Angel Next Door Spoils Me Rotten | ED | 2023 | aka 君に届け | yt 94NS0r86Ii0
+Tsukuyomi | Kyuuseishu | The Most Heretical Last Boss Queen: From Villainess to Savior | OP | 2023 | aka 救世主 | yt Uf6fi9TAq3o
+ChoQMay | PRIDE | The Most Heretical Last Boss Queen: From Villainess to Savior | ED | 2023 | yt y3tb2_57h3A
+R!N | Queen of the stars | To Be Hero X | IN | 2025 | yt wK50680h7ko
+Miyu Kaneko | Bansoukou | Uglymug, Epicfighter | ED | 2025 | aka 絆創膏 | yt 0ffV3LTwH_0
+10-FEET | Spurt Syndromer | Umamusume: Cinderella Gray | OP | 2025 | aka スパートシンドローマー | yt zaontFJPfbI
+Lulushi=Lu & Tia | Flower Ring | Farming Life in Another World | OP | 2023 | yt lXv2bFPmeA8
+Akari Dritschler | MILK TEA | Lupin the Third Part 6 | ED | 2021 | yt 4Hqmpm4oSLw
+Sakura Fujiwara | BITTER RAIN | Lupin the Third Part 6 | ED | 2022 | yt rmyCEOr2B7M
+Kitasan Black, Satono Diamond & more | Soshite Minna no | Umamusume: Pretty Derby | OP | 2023 | aka ソシテミンナノ | yt gan5NEU4LTc
+Tatsuya Kitani | Rapport | Bleach | ED | 2022 | yt k4eSya1zIl8; uNjmP-4Dpjs
+LACCO TOWER | Usubeni | Dragon Ball Super | ED | 2016 | aka 薄紅 | yt ZQkCktP8TS8
+Czecho No Republic | Forever Dreaming | Dragon Ball Super | ED | 2016 | yt 9qw5ghJZgTs
+Batten Shoujo Tai | Yokayoka Dance | Dragon Ball Super | ED | 2016 | aka よかよかダンス | yt rBmy32Aq-9A
+Arukara | Chahan MUSIC | Dragon Ball Super | ED | 2016 | aka 炒飯MUSIC | yt qlFJs6alzFc
+MindaRyn | Make Me Feel Better | That Time I Got Reincarnated as a Slime | ED | 2022 | yt r3xAis_5f_Q
+Miho Okasaki | Kokoro Travel | That Time I Got Reincarnated as a Slime | ED | 2023 | aka ココロトラベル | yt Ilxy59s_s2o
+Rimuru (Miho Okasaki) | Oyasumi Orange | That Time I Got Reincarnated as a Slime | ED | 2026 | aka おやすみオレンジ | yt ETnLWsTe0mE
+shallm | Massakasa Magic! | 'Tis Time for "Torture," Princess | OP | 2024 | aka まっさかさマジック！ | yt 2MOE_Ad99lY
+LEEVELLES | Ashita wa Ashita no Kaze ga Fuku | 'Tis Time for "Torture," Princess | ED | 2024 | aka 明日は明日の風が吹く | yt hX6vmSpXnVU
+TWS feat. Ayumu Imazu | BLOOM | April Showers Bring May Flowers | OP | 2025 | yt sUP7rjlcWkY
+3-nen E-gumi Utatan | QUESTION | Assassination Classroom | OP | 2016 | yt 7_V7Cet4M_M
+Poppin'Party | Kirakira da toka Yume da toka: Sing Girls | BanG Dream! | ED | 2017 | aka キラキラだとか夢だとか | yt c0sW-K3rhus
+Soshina feat. Yuika | Yuusari no Canon | Blue Orchestra | ED | 2023 | aka 夕さりのカノン | yt 6wpmhnTOTWY
+Novelbright | Cantabile | Blue Orchestra | OP | 2023 | yt 1BkadFixBX4
+Fairouz Ai, Ikumi Hasegawa & more | Ballpark de Shake! Don't Shake! | Catch Me at the Ballpark! | ED | 2025 | aka ボールパークでShake! Don't Shake! | yt 00RIGf-Axfo
+Seiya Matsumuro | Convert | Catch Me at the Ballpark! | ED | 2025 | aka コンバート | yt hmERVrWJet4
+Ai Tomioka | beat up | DIGIMON BEATBREAK | ED | 2025 | yt 7lQA6V8eDNg
+ASIAN KUNG-FU GENERATION | Life is Beautiful | Farmagia | OP | 2025 | aka ライフ イズ ビューティフル | yt jeZFZhQ2P8U
+imase | Mister Moonlight | HOTEL INHUMANS | OP | 2025 | aka ミスター・ムーンライト | yt b2RNMNoTnJA
+DIALOGUE+ | Alibi na Curtsey | I Want to Escape from Princess Lessons | ED | 2025 | aka アリバイなカーテシー | yt vXu91qZQPi8
+Nao Toyama | Tooryanse | Kakuriyo -Bed & Breakfast for Spirits | OP | 2025 | aka とおりゃんせ | yt LB2eRrGY6Ak
+Odanna (Katsuyuki Konishi) | Hitosaji no Hikari | Kakuriyo -Bed & Breakfast for Spirits | ED | 2025 | aka ひと匙の光 | yt FuOKwIWAHXo
+BiSH | TOMORROW | Kingdom | OP | 2020 | yt lHZBBE4a02s
+SUIREN | Rei -ray- | Kingdom | OP | 2022 | aka 黎-ray- | yt Xi7xa3fzXQ4
+BiSH | STACKiNG | Kingdom | OP | 2021 | yt YKF1V9Upu1U
+waterweed | Deep inside | Kingdom | ED | 2021 | yt -kuD4lUkcRw
+Misaki | Believe | Kingdom | ED | 2022 | yt LijQa4EAiP0
+Himika Akaneya | Stereo Sunset | MF GHOST | ED | 2023 | yt mSeBPXrbwzQ
+Yu Serizawa feat. MOTSU | JUNGLE FIRE | MF GHOST | OP | 2023 | yt hVe1kqMZtZg
+Maebashi Witches | Sugosugi Maebashi Witches! | Maebashi Witches | OP | 2025 | aka スゴすぎ前橋ウィッチーズ！ | yt n5M7y9i-30g
+Maebashi Witches | Sorezore no Door | Maebashi Witches | ED | 2025 | aka それぞれのドア | yt 3U6ac6Vz0as
+Maebashi Witches | Yume yo, Sake! | Maebashi Witches | IN | 2025 | aka 夢よ、咲け！ | yt HhPZazf0pzs
+Maebashi Witches | You Are My World | Maebashi Witches | IN | 2025 | yt gspFbr63nOg
+Maebashi Witches | Yumemihokore! Yume Sakiodore! | Maebashi Witches | IN | 2025 | aka ユメミ誇レ！ユメ咲キ踊レ！ | yt 7r8jYU9XhXE
+syudou | Workout | Magilumiere Magical Girls Inc. | ED | 2024 | aka ワークアウト | yt 4PQ8tOQaDeE
+Sakurako & MuMu | Sayonara Jinrui | Me and the Alien MuMu | ED | 2025 | aka さよなら人類 | yt zDao3I4cZzc
+Vell feat. Noa | PANDORA | Necronomico and the Cosmic Horror Show | ED | 2025 | yt dy9S_OIp-wQ
+Fear, and Loathing in Las Vegas | Until You Die Out | Ninja Vs. Gokudo | ED | 2025 | yt R2luQb3dJEM
+Shiori Sasaki | Kodoku no Uta | Ninja Vs. Gokudo | IN | 2025 | aka 孤独の唄 | yt 8qqtt2Ki-ew
+GANG PARADE | Happy Yummy Lucky Yummy | Plus-sized Misadventures in Love! | OP | 2025 | yt XwSPbxP4l-8
+Princess-Session Orchestra | Zettai Utahime Sengen! | Princess-Session Orchestra | OP | 2025 | aka ゼッタイ歌姫宣言ッ！ | yt 2390XLZujGg
+Princess-Session Orchestra | ONENESS HARMONY | Princess-Session Orchestra | ED | 2025 | yt mn9MF5Nh0Os
+Princess-Session Orchestra | FUTURE SESSION | Princess-Session Orchestra | OP | 2025 | yt cZzd9TZfXjI
+WOLF HOWL HARMONY | Koko ni Iru | Recommendations from Iwamoto-Senpai | ED | 2025 | aka ココニイル | yt ItNWR7OPAN4
+Sizuk | Lover's Eye | Tales of Wedding Rings | OP | 2024 | yt _PGgv5NC_AE
+AliA | Kokoro no Naka | Tales of Wedding Rings | ED | 2024 | aka ココロノナカ | yt ObyzKlVSDl4
+Riko Azuna | Truly | The Forbidden City Cat Guard | OP | 2026 | yt LsWO2zgnG6E
+Kimi no Ne | Aikurafuto | Daily Life of a Middle-Aged Online Shopper in Another World | ED | 2025 | aka あいくらふと | yt pGIdqQCIFDg
+Eve | Midnight Runway | Pokémon | IN | 2021 | yt A2f9vYgp1eA
+Liszt (Shoya Ishige) | Ai no Yasoukyoku: Nocturne | Classic★Stars | IN | 2025 | aka 愛の夜想曲-ノクターン-; 愛の夜想曲-ノクターン | yt D4nsae31GtE
