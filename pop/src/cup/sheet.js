@@ -53,7 +53,7 @@ export function createSheet({ deck, onStart, onBack }) {
   node.setAttribute('aria-labelledby', title.id);
   node.addEventListener('click', (event) => { if (event.target === node) close(); });
   // from: the best known ones, or the artists of my wheel. ready: the songs of my wheel are there. null: they did not load
-  let kind = 'song', size = 16, from = 'all', chosen = false, ready = false;
+  let kind = 'song', size = 16, from = 'all', chosen = false, ready = false, slow = 0;
 
   /** One of a few. off(value) -> why it cannot be chosen, or null. */
   function range(label, values, chosen, words, choose, off = () => null) {
@@ -84,11 +84,27 @@ export function createSheet({ deck, onStart, onBack }) {
       range('Of what', ['song', 'artist'], () => kind, deck.label, (value) => change({ kind: value }), (value) => (deck.fits(value, Infinity, from) ? null : 'none')),
       range('How many', SIZES, () => size, String, (value) => change({ size: value }), short),
       ...(deck.mine.any ? [range('From', ['all', 'mine'], () => from, (value) => (value === 'mine' ? deck.wheelName : `Top ${deck.count(kind)}`), (value) => { chosen = true; change({ from: value }); }, (value) => (value === 'mine' && !ready ? 'not loaded' : null))] : []),
-      ...(ready === null ? [el('p', 'cup-why', 'The songs of your wheel did not load.')] : why ? [el('p', 'cup-why', why)] : []),
+      ...(ready === null ? [el('p', 'cup-why', 'The songs of your wheel did not load. ', button('text-btn', 'Try again', () => { gather(true); fresh.querySelector('button').focus({ preventScroll: true }); }))]
+        : slow === null && !ready ? [el('p', 'cup-why', 'Getting the songs of your wheel')] : why ? [el('p', 'cup-why', why)] : []),
       start);
     start.textContent = `Draw ${size} ${deck.plural(kind)}`;
     start.setAttribute('aria-disabled', String(none));
     fresh.querySelectorAll('button')[at]?.focus({ preventScroll: true });
+  }
+
+  /** Until the songs of my wheel are here a cup can come from the best known ones only. wanted: go over to my wheel then. */
+  function gather(wanted) {
+    ready = false;
+    clearTimeout(slow);
+    slow = setTimeout(() => { slow = null; if (!ready) drawFresh(); }, 300);
+    drawFresh();
+    deck.gather().then(() => {
+      ready = true;
+      if (!wanted || !(deck.fits('song', 8, 'mine') || deck.fits('artist', 8, 'mine'))) return;
+      from = 'mine';
+      if (!deck.fits(kind, 8, from)) kind = kind === 'song' ? 'artist' : 'song';
+      size = deck.fits(kind, size, from);
+    }, () => { ready = null; }).then(() => { clearTimeout(slow); drawFresh(); });
   }
 
   return {
@@ -100,9 +116,7 @@ export function createSheet({ deck, onStart, onBack }) {
       // Until something else is chosen here, a cup is drawn from what the dial of Spin has.
       const { any, on } = deck.mine, wanted = any && (chosen ? from === 'mine' : on);
       from = 'all';
-      ready = false;
-      drawFresh();
-      if (any) deck.gather().then(() => { ready = true; if (wanted && (deck.fits('song', 8, 'mine') || deck.fits('artist', 8, 'mine'))) { from = 'mine'; if (!deck.fits(kind, 8, from)) kind = kind === 'song' ? 'artist' : 'song'; size = deck.fits(kind, size, from); } }, () => { ready = null; }).then(drawFresh);
+      if (any) gather(wanted); else drawFresh();
       body.replaceChildren(
         ...(waiting ? [el('section', '', el('h3', '', 'Last cup'), el('p', '', placeOf(waiting.cup)), button('text-btn cup-back', 'Go on with it', () => { close(); onBack(); }))] : []),
         fresh, drawBracket(game.cup, entrants));

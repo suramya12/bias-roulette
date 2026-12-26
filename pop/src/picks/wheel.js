@@ -1,8 +1,9 @@
 // My wheel: the artists a visitor marked as theirs, and which of all artists Spin and the Cup draw from.
 //
-// Stored under "<side>.wheel.v1": { v: 1, names: [...], on: 'all' | 'mine', left: true | false }
+// Stored under "<side>.wheel.v1": { v: 1, names: [...], on: 'all' | 'mine', left: true | false, off: [...] }
 //   on     every artist, or only the marked ones
 //   left   of those, only the ones of whom something is not won yet: the artist or one of their songs
+//   off    names the visitor took off again, so that an older backup does not bring them back. Left out while there are none
 // A name that is not in the catalogue now stays stored and is not shown: it comes back with the artist.
 // Other tabs write the same key, so what is stored is read again before every change.
 
@@ -14,14 +15,19 @@ const LONGEST = 200, MOST = 5000;
 export function normalizeWheel(value) {
   const own = (key) => (value !== null && typeof value === 'object' && Object.hasOwn(value, key) ? value[key] : undefined);
   if (Number.isInteger(own('v')) && own('v') > VERSION) return undefined;
-  const names = own('names');
-  return {
-    v: VERSION, names: [...new Set(Array.isArray(names) ? names.filter((x) => typeof x === 'string' && x && x.length <= LONGEST) : [])].slice(0, MOST),
-    on: own('on') === 'mine' ? 'mine' : 'all', left: own('left') === true,
-  };
+  const list = (key) => [...new Set(Array.isArray(own(key)) ? own(key).filter((x) => typeof x === 'string' && x && x.length <= LONGEST) : [])].slice(0, MOST);
+  const names = list('names'), marked = new Set(names), off = list('off').filter((name) => !marked.has(name));
+  return { v: VERSION, names, on: own('on') === 'mine' ? 'mine' : 'all', left: own('left') === true, ...(off.length ? { off } : {}) };
 }
-/** Two wheels as one, for a backup: every name of both. Which wheel is on comes from the file, like the other settings. */
-export const joinWheels = (here, file) => (here ? { ...file, names: normalizeWheel({ names: [...here.names, ...file.names] }).names } : file);
+/**
+ * Two wheels as one, for a backup: every name of both, but for those that were taken off here. What was taken off in the file
+ * and is on the wheel here stays. Which wheel is on comes from the file, like the other settings.
+ */
+export function joinWheels(here, file) {
+  if (!here) return file;
+  const gone = new Set(here.off);
+  return normalizeWheel({ ...file, names: [...here.names, ...file.names.filter((name) => !gone.has(name))], off: [...gone, ...(file.off ?? [])] });
+}
 
 /**
  * How much of each artist is won. cards: { a: [names], s: [song ids] }. known(id): the song, when it is here already (load.js).
@@ -62,7 +68,7 @@ export function createWheel({ key, artists, cards, known: songOf, allSongs, stor
   read();
   function change(next) {
     read();
-    state = { ...state, ...next(state) };
+    state = normalizeWheel({ ...state, ...next(state) });
     if (!later) { try { storage.setItem(key, JSON.stringify(state)); } catch { /* it still counts for this visit */ } }
     tell();
   }
@@ -75,7 +81,7 @@ export function createWheel({ key, artists, cards, known: songOf, allSongs, stor
     mine: () => { const names = new Set(state.names); return artists.filter((artist) => names.has(artist.name)); },
     has: (name) => state.names.includes(name),
     mark(name, on = true) {
-      if (known.has(name)) change(({ names }) => ({ names: on ? [...new Set([...names, name])] : names.filter((one) => one !== name) }));
+      if (known.has(name)) change(({ names, off = [] }) => (on ? { names: [...names, name], off: off.filter((one) => one !== name) } : { names: names.filter((one) => one !== name), off: [...off, name] }));
     },
     /** use({ on, left }): which artists the dial has. */
     use(what) { change(() => what); },

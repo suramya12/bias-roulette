@@ -12,6 +12,9 @@ export function split(title) {
 }
 export const bare = (title) => split(title)[0];
 
+/** Text for a search: no accents, small letters, and one kind of apostrophe, because every keyboard types another one. */
+export const fold = (text) => String(text ?? '').replace(/[’‘ʼ´`]/g, "'").normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+
 /** The letter a name stands under on the dial: A to Z, and # for everything else. */
 export function initial(name) {
   const letter = (/[\p{L}\p{N}]/u.exec(name)?.[0] ?? '#').normalize('NFD')[0].toUpperCase();

@@ -689,7 +689,7 @@ function createRoulette(section, context) {
   function askFirst(next, spins, act) {
     const name = bare(next.name), video = phase === 'watch', go = spins ? `spin for ${name}` : `go to ${name}`;
     $('#dropTitle').textContent = group ? 'Drop your picks?' : video ? 'Leave this video?' : 'End this showdown?';
-    $('#dropWhat').textContent = group ? `${group.picks.length} picks are on the dial.` : video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} is chosen, and the song is next.` : 'The finalists so far will be gone.';
+    $('#dropWhat').textContent = group ? group.picks.length === 1 ? '1 pick is on the dial.' : `${group.picks.length} picks are on the dial.` : video ? `“${bare(song.t)}” is still here.` : stage === 'song' ? `${bare(artist.name)} is chosen, and the song is next.` : 'The finalists so far will be gone.';
     $('dialog [data-close]').textContent = group ? 'Keep the picks' : video ? 'Keep the video' : 'Keep the showdown';
     $('dialog .yes').textContent = group ? `Drop them, ${go}` : video ? `Leave it, ${go}` : `End it, ${go}`;
     yes = act;

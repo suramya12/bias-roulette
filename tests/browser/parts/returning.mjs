@@ -42,7 +42,7 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
     await checkShown(`${side.id} Collection`);
     await key('Escape');
-    await until('document.querySelector("#colItem").hidden');
+    await until('document.querySelector("#colItem").hidden && document.activeElement.dataset.open'); // the focus follows the card
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
     await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
     await click('#colWon .card-open');
@@ -58,7 +58,8 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('document.activeElement.id'), 'settingsOpen', `${side.id}: the keyboard is back on Settings`);
     await evaluate(`document.querySelector('#hub').focus()`);
     for (let n = 0; n < 60 && await evaluate('__yt.length') < 2; n++) {
-      await key(n % 2 ? 'Enter' : ' ');
+      // "Skip" is there for a moment at the end of a turn, and the press would come when the video is already there.
+      if (await text('#hubLabel') !== 'Skip') await key(n % 2 ? 'Enter' : ' ');
       await delay(500); // two presses that close together are one double press
       assert.equal(await evaluate('document.activeElement.id'), 'hub', `${side.id}: the keyboard stays on the main button`);
     }

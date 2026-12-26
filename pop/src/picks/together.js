@@ -12,6 +12,7 @@ let sheet = null;
  */
 export function openTogether(context, options) { (sheet ??= build(context))(options); }
 
+const LOADING = 'Getting the songs', LOST = 'The songs did not load. Check the connection.', SLOW = 300;
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 
 function build({ config, wheel, allSongs, songsOf }) {
@@ -24,11 +25,12 @@ function build({ config, wheel, allSongs, songsOf }) {
   const field = Object.assign(el('input', 'pick-search'), { type: 'search', placeholder: `Song or ${noun}`, autocomplete: 'off', spellcheck: false, enterKeyHint: 'search' });
   field.setAttribute('aria-label', `Search a song or ${a} ${noun}`);
   const surprise = button('text-btn', 'Surprise me', async () => {
-    const mine = turn;
+    const mine = ++turn, here = () => mine === turn && node.open;
+    const slow = setTimeout(() => { if (here()) note(LOADING); }, SLOW);
     try {
       const songs = await songsOf(any(wheel.pool().length ? wheel.pool() : wheel.all));
-      if (mine === turn && node.open) pick(ofSong(any(songs)));
-    } catch { failed(); }
+      if (here()) pick(ofSong(any(songs)));
+    } catch { if (here()) note(LOST, () => surprise.click(), surprise); } finally { clearTimeout(slow); }
   });
   const found = el('ul', 'rows pick-found'), none = el('p', 'pick-none'), picked = el('ol', 'rows picked');
   none.setAttribute('role', 'status');
@@ -41,11 +43,24 @@ function build({ config, wheel, allSongs, songsOf }) {
   document.body.append(node);
 
   // picks: one place for each person. A pick that was taken back leaves its place empty, and it is that person's turn again.
-  let picks = [], options = null, find = null, turn = 0;
+  let picks = [], options = null, turn = 0;
+  // Artists are found at once, songs when they are here. lost: they did not come
+  let find = createSearch({ artists: wheel.all, songs: [] }), whole = false, lost = false, asking = false;
+  function getSongs() {
+    if (whole || asking) return;
+    asking = true;
+    lost = false;
+    allSongs().then((songs) => { find = createSearch({ artists: wheel.all, songs }); whole = true; }, () => { lost = true; }).then(() => { asking = false; if (node.open && field.value.trim()) search(); });
+  }
   const nextUp = () => { const empty = picks.findIndex((one) => one.id === undefined); return empty < 0 ? picks.length : empty; };
   const ofSong = (song) => ({ kind: 'song', id: song.id, title: bare(song.t), by: (config.songModel ?? songModel)(song, {}).by });
   const ofArtist = (artist) => ({ kind: 'artist', id: artist.name, title: bare(artist.name), by: its });
-  const failed = () => { none.hidden = false; none.textContent = 'The songs did not load. Check the connection, then try again.'; };
+  /** A line under the search. again: with a way to try once more. */
+  function note(words, again = null, focus = field) {
+    none.hidden = !words;
+    none.textContent = words;
+    if (again) none.append(' ', button('text-btn', 'Try again', () => { focus.focus({ preventScroll: true }); again(); }));
+  }
 
   function draw() {
     const at = nextUp(), count = given(picks).length, who = personOf(picks[at] ?? {}, at).replace(/^Person/, 'person');
@@ -85,21 +100,20 @@ function build({ config, wheel, allSongs, songsOf }) {
 
   let results = [];
   function search() {
-    const query = field.value.trim(), { artists, songs, more } = find?.(query, 30) ?? { artists: [], songs: [], more: 0 };
+    const query = field.value.trim(), { artists, songs, more } = find(query, 30);
     results = [...artists.map(ofArtist), ...songs.map(ofSong)];
     found.hidden = !results.length;
     picked.hidden = !!query || !picks.length;
     foot.classList.toggle('sr-only', !!query);
     found.replaceChildren(...results.map((one) => { const row = button('row', '', () => pick(one)); row.append(el('span', 'row-text', el('b', '', one.title), el('span', '', one.by))); return el('li', '', row); }));
-    const words = !query ? '' : !find ? 'Loading the songs' : !results.length ? `Nothing here is called “${query}”.` : more ? `And ${more} more. Type more of the name.` : '';
-    none.hidden = !words;
-    none.textContent = words;
+    const words = !query ? '' : !whole ? (lost ? LOST : LOADING) : !results.length ? `Nothing here is called “${query}”.` : more ? `And ${more} more. Type more of the name.` : '';
+    note(words, query && lost ? () => { getSongs(); search(); } : null);
     if (words && results.length) found.after(none); else found.before(none);
   }
   let timer = 0;
   field.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 120); });
   field.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && field.value.trim()) { event.preventDefault(); clearTimeout(timer); search(); if (results.length) pick(results[0]); }
+    if (event.key === 'Enter' && field.value.trim()) { event.preventDefault(); clearTimeout(timer); search(); if (results.length && (whole || lost)) pick(results[0]); }
     if (event.key === 'Escape' && field.value) { event.preventDefault(); field.value = ''; search(); }
   });
 
@@ -111,6 +125,6 @@ function build({ config, wheel, allSongs, songsOf }) {
     node.showModal();
     node.scrollTop = 0;
     toField();
-    if (!find) allSongs().then((songs) => { find = createSearch({ artists: wheel.all, songs }); if (node.open && field.value) search(); }, () => { if (node.open) failed(); });
+    getSongs();
   };
 }

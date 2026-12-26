@@ -14,6 +14,14 @@
 /* As a choice everywhere else: the word underlined in the colour. */
 .wheel-names [aria-pressed=true]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 3px; background: var(--accent); }
 .wheel-names [aria-pressed=true]:hover { text-decoration: none; }
+/* In a low window the names are in sight on arrival: beside what is chosen above them, or close under it. */
+.short .wheel-sheet { width: min(100%, 760px); }
+.short .wheel-sheet[open] { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+.short .wheel-sheet .sheet-head { grid-column: 1 / -1; }
+.short .wheel-sheet section { grid-column: 1; margin-top: 16px; }
+.short .wheel-sheet section:last-child { grid-area: 2 / 2 / 4 / 3; margin-top: 8px; }
+.short .wheel-names { margin-top: 0; }
+@media (max-height: 600px) { html:not(.short) .wheel-sheet section { margin-top: 8px; } html:not(.short) .wheel-names { margin-top: 0; } }
 
 /* ---------- friends pick ---------- */
 .together-sheet h2:focus { outline: none; }
@@ -40,6 +48,9 @@
 .up .group:has(.group-aside[hidden]) .votes { margin-bottom: 44px; }
 .up .group.duel .votes.decided { margin-bottom: 16px; }
 .tight .group .finalists.votes li { min-height: 25px; }
+.tight .group .finalists.votes.many { column-gap: 16px; }
+.tight .group .finalists.votes.many li { gap: 8px; font-size: 14px; }
+@media (max-height: 340px) { .short .group .finalists.votes li { min-height: 25px; } }
 .tight .group .finalists.votes b { display: block; font-stretch: 75%; white-space: nowrap; text-overflow: ellipsis; }
 .finalists.votes.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 .finalists.votes.many li { border-bottom: 0; font-size: 15px; }
@@ -50,5 +61,5 @@
 .side .group .finalists.votes:not(.many) { justify-content: flex-start; }
 .side .group .over { min-height: 28px; }
 .short .group .finalists.votes { top: calc(100% + 44px); max-height: calc(var(--h) + var(--head) - var(--line) - 48px); }
-.short .group .aside { top: 100%; z-index: 1; column-gap: 16px; }
+.short .group .aside { top: 100%; z-index: 1; column-gap: 16px; right: auto; flex-wrap: nowrap; width: max-content; }
 .short .group .aside .text-btn { font-size: 15px; }

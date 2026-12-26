@@ -14,7 +14,7 @@ import { decoded, ownerOf } from './deck.js';
 import { createNameList } from './name-list.js';
 import { createMark } from './picks/mark.js';
 import { createPicture } from './picture.js';
-import { bare, byLetter, initial, split } from './type.js';
+import { bare, byLetter, fold, initial, split } from './type.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
@@ -29,7 +29,6 @@ const LISTS = { a: '', s: '=songs', t: '=sets', r: '=ranking' };
 const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
 
 /** Accent-free, case-free text for searching. */
-const fold = (s) => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 // toLocaleString takes 80 ms on a slow phone the first time.
 const count = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 

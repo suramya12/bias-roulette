@@ -579,6 +579,16 @@ const checks = {
     await page.until('window.saved');
     assert.equal(await page.eval('document.querySelector(".cup-said").textContent'), 'Picture saved.');
 
+    // The sheet of the wheel and the one for friends came with the songs, though nobody opened them before.
+    await page.go(`${site.url}${side}/?wheel#roulette`);
+    await page.until('document.querySelector(".which")?.checkVisibility()');
+    await page.eval('document.querySelector(".which").click()');
+    await page.until('document.querySelector(".wheel-sheet")?.open && document.querySelectorAll(".wheel-names .name-btn").length > 20');
+    await page.eval('document.querySelector(".wheel-together button").click()');
+    await page.until('document.querySelector(".together-sheet")?.open');
+    await page.eval(`{ const field = document.querySelector('.together-sheet .pick-search'); field.value = ${JSON.stringify(song.t.split(' (')[0])}; field.dispatchEvent(new Event('input', { bubbles: true })); }`);
+    await page.until('document.querySelectorAll(".pick-found .row").length > 0');
+
     await page.go(`${site.url}${side}/?ranking#collection=ranking`);
     await page.until('document.querySelectorAll("#colRanking li").length > 4');
     await page.go(`${site.url}${side}/?set#collection=${encodeURIComponent(`t.${set.id}`)}`);

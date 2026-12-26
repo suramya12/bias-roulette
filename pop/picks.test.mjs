@@ -163,6 +163,24 @@ test('a backup joins the names of both wheels', () => {
   assert.deepEqual(joinWheels(undefined, file), file);
 });
 
+test('a name that was taken off does not come back with an older backup, unless it was marked again', () => {
+  const storage = makeStorage(), wheel = make(storage), read = () => normalizeWheel(JSON.parse(storage.raw()));
+  for (const n of [1, 2, 3]) wheel.mark(`Artist ${n}`);
+  assert.ok(!('off' in read()), 'nothing was taken off');
+  const file = read();
+  wheel.mark('Artist 2', false);
+  wheel.mark('Artist 3', false);
+  wheel.mark('Artist 3');
+  assert.deepEqual(read().off, ['Artist 2']);
+  const joined = joinWheels(read(), file);
+  assert.deepEqual([joined.names, joined.off], [['Artist 1', 'Artist 3'], ['Artist 2']]);
+  assert.deepEqual(joinWheels(joined, file), joined, 'also the second time');
+  // The other way round: taken off in the file, on the wheel here.
+  assert.deepEqual(joinWheels(file, read()).names.toSorted(), ['Artist 1', 'Artist 2', 'Artist 3']);
+  assert.deepEqual(joinWheels(undefined, file), file, 'a browser without a wheel gets the one of the file');
+  assert.deepEqual(normalizeWheel({ v: 1, names: ['A'], off: ['A', 'B', 7, 'B'] }).off, ['B'], 'a name is on it or off it');
+});
+
 // ---------- search ----------
 test('the search finds artists and songs without accents, in any order of words, the best first', () => {
   const find = createSearch({
@@ -173,6 +191,7 @@ test('the search finds artists and songs without accents, in any order of words,
   assert.deepEqual(find('rose').songs.map((s) => s.t), ['Rose', 'On The Ground']);
   assert.deepEqual(find('ground rose').songs.map((s) => s.t), ['On The Ground']);
   assert.deepEqual(find('rrr').songs.map((s) => s.t), ['Naatu Naatu']);
+  for (const mark of ["'", '’', '‘', '`', '´', 'ʼ']) assert.deepEqual(find(`guns n${mark} r`).artists.map((a) => a.name), ['Guns N’ Roses'], mark);
   assert.deepEqual(find('blackpink').artists.length, 1);
   assert.deepEqual(find('  '), { artists: [], songs: [], more: 0 });
   assert.equal(find('ro', 2).more, 3);

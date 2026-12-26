@@ -1,7 +1,6 @@
 // Search over the artists and songs of a side. No page here, so that it can be tested.
+import { fold } from '../type.js';
 
-/** Accent-free, case-free text for searching. */
-export const fold = (text) => String(text ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 /** The words of a song a visitor may look for. */
 const wordsOf = (song) => [song.t, song.by, song.film, song.show].filter(Boolean).join(' ');
 

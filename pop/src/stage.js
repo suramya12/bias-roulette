@@ -66,7 +66,8 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   }
   const head = (short ? 56 : 88) + top, hubW = pair ? clamp(W * 0.145, 132, 236) : short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
   const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = (short ? 24 : 64) + left, edge = hubX - (short ? 44 : 72);
-  const rim = { idle: W * 0.61, pair: hubX - long - 24 - clamp(W * 0.078, 72, 132), away: W + 60 }[level] ?? edge;
+  // On the narrowest one the names still get 70 pixels between the ticks and the hub.
+  const rim = { idle: Math.min(W * 0.61, hubX - long - 24 - 70), pair: hubX - long - 24 - clamp(W * 0.078, 72, 132), away: W + 60 }[level] ?? edge;
   // A photo is 500 pixels wide, so it is never shown larger.
   // with room for the line under it
   const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 44 : 64)) * 0.8);
