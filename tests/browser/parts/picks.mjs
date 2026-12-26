@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { DECKS, collectible } from '../../../pop/src/deck.js';
+import { codeOf } from '../../../pop/src/cup/link.js';
 import { SIDES, delay } from '../harness.mjs';
 
 // My wheel, friends who decide together, and the pictures that start a video.
 
-const label = 'document.querySelector("#hubLabel").textContent';
+const label = 'document.querySelector("#hubLabel")?.textContent';
 const ready = 'document.querySelector(".hint")?.textContent';
 const WINDOWS = [[390, 844], [320, 568], [844, 390], [1440, 900]];
 const axeFile = new URL('../../../node_modules/axe-core/axe.min.js', import.meta.url);
@@ -81,6 +82,7 @@ const marking = {
     await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     const [first] = await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.collection.v1')).a`);
+    assert.equal(await text('.watch .which'), `All ${side.noun}s`, 'after the first spin there is a way to the wheel');
     assert.equal(await text('.watch .mark'), 'Add to my wheel');
     await click('.watch .mark');
     assert.equal(await text('.watch .mark'), 'On my wheel');
@@ -144,6 +146,230 @@ const unfinished = {
     assert.equal((await text('.name')).trim(), 'All won');
     assert.match(await text('.hint'), /^You have won everything of the idols on this wheel\.$/);
     assert.equal(await evaluate(label), 'Change the wheel');
+  },
+};
+
+const sheet = 'document.querySelector(".wheel-sheet")?.open', closed = '!document.querySelector("dialog[open]")';
+
+const watching = {
+  name: 'wheel: the way to it stays under the video, and a change counts for the next spin',
+  seconds: 30,
+  async run(page) {
+    const { evaluate, until, navigate, click, text, key } = page, side = SIDES[0], { artists } = await deckOf(side.id);
+    await navigate(`${side.id}/#roulette`);
+    await until(ready);
+    await click('#hub');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    const video = await evaluate('__yt[0].videoId'), here = async (when) => assert.deepEqual(await evaluate('[__yt.length, __yt[0].videoId, document.querySelector(".watch").checkVisibility()]'), [1, video, true], when);
+    // It can be pressed where it stands, in every window, and it is still there after a look at the other modes.
+    for (const at of WINDOWS) { await page.size(at); await fits(page, `under the video at ${at.join('x')}`); assert.equal(await evaluate('document.querySelector(".watch .which").checkVisibility()'), true, at.join('x')); }
+    await page.size(WINDOWS[0]);
+    for (const mode of ['cup', 'collection', 'roulette']) { await click(`#tab-${mode}`); await delay(150); }
+    await click('.watch .mark');
+    await click('.watch .which');
+    await until(sheet);
+    await evaluate('document.querySelector(".wheel-sheet input[value=mine]").click()');
+    await key('Escape');
+    await until(closed);
+    await here('the video stays');
+    assert.equal(await text('.watch .which'), 'My wheel');
+    assert.equal(await evaluate('document.activeElement.className.includes("which")'), true, 'the keyboard is back where it was');
+    await scan(page, 'under the video');
+    const [name] = (await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.wheel.v1'))`)).names;
+    await click('#hub');
+    await until('__yt.length === 2 && __yt[1].plays === 1');
+    assert.ok(artists.find((one) => one.name === name).songs.includes(await evaluate('__yt[1].videoId')), 'the artist who was marked is spun');
+    // Friends can start from here too, and with their picks on the dial the word is not there: it would not be true.
+    await click('.watch .which');
+    await until(sheet);
+    await press(page, 'Decide together');
+    await until('document.querySelector(".together-sheet")?.open');
+    for (const n of [1, 2]) { await press(page, 'Surprise me'); await until(`document.querySelectorAll('.picked li').length === ${n}`); }
+    await press(page, 'Everybody has picked');
+    await until(`${closed} && !document.querySelector('.group-aside').hidden`);
+    await click('#hub');
+    await until('__yt.length === 3 && __yt[2].plays === 1');
+    assert.equal(await evaluate('document.querySelector(".which").checkVisibility()'), false);
+  },
+};
+
+const counts = {
+  name: 'wheel: the words give the numbers that this wheel has',
+  seconds: 20,
+  async run(page) {
+    const { evaluate, until, click, text } = page, side = SIDES[0], { artists } = await deckOf(side.id), names = artists.map((a) => a.name);
+    for (const [round, size, words] of [['quick', 2, 'Two finalists. The first to two wins'], ['quick', 3, 'Three finalists. The first to two wins'], ['full', 2, 'Two finalists. The first to three wins'], ['full', 4, 'Four finalists. The first to three wins'], ['full', 24, 'Five finalists. The first to three wins']]) {
+      await visit(page, side, { [`${side.storage}.wheel.v1`]: wheelOf(names.slice(0, size)) });
+      await evaluate(`localStorage.setItem('bias-roulette.spin', '${round}')`);
+      await page.navigate(`${side.id}/?round${Math.random()}#roulette`);
+      await until(ready);
+      assert.equal(await text('.hint'), `${words}, then their songs.`, `${round} with ${size}`);
+      await click('#hub');
+      await until(`${label} === 'Spin' && document.querySelectorAll('.finalists li').length`);
+      assert.equal(await evaluate(`document.querySelectorAll('.finalists li').length`), { quick: Math.min(3, size), full: Math.min(5, size) }[round], 'and so many there are');
+    }
+    // Unfinished only: how many are left, not how many there are.
+    const done = artists.slice(0, 2), all = artists.length;
+    await visit(page, side, { [`${side.storage}.collection.v1`]: { a: done.map((a) => a.name), s: done.flatMap((a) => a.songs) }, [`${side.storage}.wheel.v1`]: wheelOf(names.slice(0, 3), { left: true }) });
+    await click('.which');
+    await until(sheet);
+    const rows = () => evaluate(`[...document.querySelectorAll('.wheel-sheet .opt span')].map((n) => n.textContent)`);
+    assert.deepEqual((await rows()).slice(0, 2), [`${all - 2} of ${all} idols, each with the same chance.`, '1 of 3 idols. The dial goes straight to their songs.']);
+    await evaluate('document.querySelector(".wheel-sheet input[name=left]").click()');
+    assert.deepEqual((await rows()).slice(0, 2), [`${all} idols, each with the same chance.`, '3 idols, each with the same chance.']);
+  },
+};
+
+/** What a cup was drawn from: the songs or artists of the newest one that is stored. */
+const newest = async ({ evaluate }, side) => { const { cup: code, from } = await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.cup')).cups[0]`); return { codes: code.split('.').pop().match(/.{5}/g), from }; };
+const cupReady = 'document.querySelector(".cup-pair .cup-sleeve strong")?.textContent';
+/** Choose until the result is there. */
+async function finish({ evaluate, until }) {
+  await until(`(() => { if (${label} === 'New cup') return true; document.querySelector('.cup-pair .cup-sleeve').click(); return false; })()`);
+}
+
+const cupAgain = {
+  name: 'wheel: a new cup is drawn from the wheel as it is now, or says why not',
+  seconds: 30,
+  async run(page) {
+    const { evaluate, until, click, text, navigate } = page, side = SIDES[0], store = `${side.storage}.wheel.v1`, { artists } = await deckOf(side.id), many = artists.filter((a) => a.songs.length >= 10), old = many.slice(0, 2), now = many.slice(2, 4), few = artists.find((a) => a.songs.length < 8);
+    const of = (list) => { const codes = new Set(list.flatMap((a) => a.songs).map(codeOf)); return (code) => codes.has(code); };
+    /** The wheel of another tab: this page hears of it, as it does when Spin changes it. */
+    const change = (value) => evaluate(`(() => { localStorage.setItem('${store}', ${JSON.stringify(JSON.stringify(value))}); dispatchEvent(new StorageEvent('storage', { key: '${store}' })); })()`);
+    await visit(page, side, { [store]: wheelOf(old.map((a) => a.name)) }, 'cup');
+    await until(cupReady);
+    await click('.cup-more');
+    await until('document.querySelector(".cup-sheet [aria-label=From] [aria-pressed=true]")?.textContent === "My wheel"');
+    await press(page, '8');
+    await press(page, 'Draw 8 songs');
+    await finish(page);
+    assert.ok((await newest(page, side)).codes.every(of(old)));
+    await change(wheelOf(now.map((a) => a.name)));
+    await click('#hub');
+    await until(`${label} !== 'New cup'`);
+    assert.ok((await newest(page, side)).codes.every(of(now)), 'only songs of the new wheel');
+    // After a reload it is still a cup from the wheel.
+    await finish(page);
+    await navigate(`${side.id}/?again#cup`);
+    await until(`${label} === 'New cup'`);
+    await delay(500);
+    await click('#hub');
+    await until(`${label} !== 'New cup'`);
+    assert.ok((await newest(page, side)).codes.every(of(now)), 'also after a reload');
+    // Too small: it says so, and nothing is drawn from elsewhere before the visitor says so.
+    await finish(page);
+    const before = await newest(page, side);
+    await change(wheelOf([few.name]));
+    await delay(500);
+    await click('#hub');
+    await until(`document.querySelector('.cup-opening').checkVisibility()`);
+    assert.equal((await text('.cup-large')).trim(), 'Your wheel is too small');
+    assert.equal(await text('.cup-text'), `A cup of 8 needs 8 songs. Your wheel has ${few.songs.length}.`);
+    assert.deepEqual(await newest(page, side), before);
+    for (const at of WINDOWS) { await page.size(at); await fits(page, `too small at ${at.join('x')}`); }
+    await page.size(WINDOWS[0]);
+    await scan(page, 'the wheel is too small');
+    assert.equal(await evaluate(label), 'Top 100');
+    await delay(500);
+    await click('#hub');
+    await until(cupReady);
+    assert.equal((await newest(page, side)).from, undefined, 'from the Top 100, because the visitor said so');
+  },
+};
+
+const cupLeft = {
+  name: 'wheel: a cup is drawn from what the dial of Spin has, unfinished only too',
+  seconds: 20,
+  async run(page) {
+    const { evaluate, until, click, text } = page, side = SIDES[0], { artists } = await deckOf(side.id), open = artists.slice(-10), done = artists.slice(0, -10), cards = { a: done.map((a) => a.name), s: done.flatMap((a) => a.songs) };
+    // Nobody marked, and somebody marked who is finished: neither is what the dial has.
+    for (const names of [[], done.slice(0, 9).map((a) => a.name)]) {
+      await visit(page, side, { [`${side.storage}.wheel.v1`]: { v: 1, names, on: 'all', left: true }, [`${side.storage}.collection.v1`]: cards });
+      assert.deepEqual([await text('.which'), (await text('.name')).trim()], ['All idols, unfinished', '10 idols']);
+      await click('#tab-cup');
+      await until(cupReady);
+      await click('.cup-more');
+      await until('document.querySelector(".cup-sheet [aria-label=From] [aria-pressed=true]")?.textContent === "All idols, unfinished"');
+      for (const at of WINDOWS) { await page.size(at); await fits(page, `the sheet of the cup at ${at.join('x')}`); }
+      await page.size(WINDOWS[0]);
+      await press(page, 'Idols');
+      assert.match(await text('.cup-why'), /^A cup of 16 needs 16 idols\. Your wheel has 10\.$/);
+      await press(page, 'Draw 8 idols');
+      await delay(300);
+      const { codes } = await newest(page, side), theirs = new Set(open.map((a) => codeOf(a.name)));
+      assert.ok(codes.length === 8 && codes.every((code) => theirs.has(code)), 'only idols of whom something is left');
+    }
+  },
+};
+
+const changed = {
+  name: 'together: a pick that is taken back, and picks that are changed',
+  seconds: 30,
+  async run(page) {
+    const { evaluate, until, later, click, text } = page, side = SIDES[0], { artists } = await deckOf(side.id);
+    await visit(page, side, { [`${side.storage}.collection.v1`]: { a: [artists[0].name], s: [] } });
+    await click('.which');
+    await until(sheet);
+    await press(page, 'Decide together');
+    const open = 'document.querySelector(".together-sheet")?.open', rows = () => evaluate(`[...document.querySelectorAll('.picked li')].map((n) => [n.querySelector('input').placeholder, n.querySelector('b').textContent])`);
+    const large = async (words) => { await until(`${closed} && document.querySelector('.name').textContent.trim() === ${JSON.stringify(words)}`); };
+    const back = (at) => evaluate(`document.querySelectorAll('.picked li')[${at}].querySelector('.text-btn').click()`);
+    const surprise = async (picked) => { await press(page, 'Surprise me'); await until(`[...document.querySelectorAll('.picked .text-btn')].length === ${picked}`); };
+    await until(open);
+    for (const n of [1, 2, 3]) await surprise(n);
+    // The first person takes it back and does not pick again.
+    await back(0);
+    const [, two, three] = await rows();
+    assert.deepEqual([two[0], three[0]], ['Person 2', 'Person 3']);
+    await press(page, 'Everybody has picked');
+    await large('2 picks');
+    await page.motion('no-preference');
+    await click('#hub');
+    await until(`${label} === "Skip"`);
+    const [over, won] = await later(60, `[document.querySelector('.over').textContent, document.querySelector('.said').textContent]`), who = won.startsWith(two[1]) ? 2 : 3;
+    if (two[1] !== three[1]) assert.equal(over, `Picked by person ${who}`);
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    await page.motion('reduce');
+    // With a video: the sheet has everybody where they were, and what is changed there counts for the next spin.
+    await click('.watch .another');
+    await until(open);
+    assert.deepEqual((await rows()).slice(1), [two, three]);
+    await surprise(3);
+    await press(page, 'Close');
+    await until(closed);
+    assert.deepEqual(await evaluate('[__yt.length, document.querySelector(".watch").checkVisibility()]'), [1, true], 'the video stays');
+    await click('.watch .another');
+    await until(open);
+    const all = await rows();
+    assert.equal(all.length, 3);
+    await press(page, 'Everybody has picked');
+    await large('3 picks');
+    // On the dial: one more, then Close. It is on the dial, and there when the sheet opens again.
+    await click('.change');
+    await until(open);
+    await surprise(4);
+    const four = await rows();
+    await press(page, 'Close');
+    await large('4 picks');
+    assert.equal(await evaluate(`[...document.querySelectorAll('.votes .on')].length`), 4);
+    await click('.change');
+    await until(open);
+    assert.deepEqual(await rows(), four);
+    // Taken back until one is left: no pick that was taken back can win.
+    for (const at of [3, 2, 1]) await back(at);
+    await page.key('Escape');
+    await large('1 pick');
+    assert.deepEqual([await text('.over'), await evaluate(label)], ['It takes two', 'Change picks']);
+    for (const at of WINDOWS) { await page.size(at); await fits(page, `one pick at ${at.join('x')}`); }
+    await page.size(WINDOWS[0]);
+    await click('#hub');
+    await until(open);
+    assert.equal((await rows()).length, 1);
+    await back(0);
+    await press(page, 'Close');
+    await large('No picks');
+    await click('.leave');
+    await large(`${artists.length} ${side.noun}s`);
   },
 };
 
@@ -303,4 +529,4 @@ const smallest = {
   },
 };
 
-export default [first, smallest, ...wheels, marking, unfinished, cup, ...together, pictures];
+export default [first, smallest, ...wheels, marking, watching, counts, unfinished, cup, cupAgain, cupLeft, ...together, changed, pictures];

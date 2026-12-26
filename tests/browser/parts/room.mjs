@@ -14,13 +14,13 @@ const open = async ({ navigate, until }, address) => {
 /** What of the lines under the video is out of the box, for the song on screen. */
 const outside = `(() => {
   const section = document.querySelector('#roulette'), box = section.getBoundingClientRect();
-  return [...document.querySelectorAll('.watch :is(h2, .by, .new, .another, .share)')].filter((node) => node.checkVisibility())
+  return [...document.querySelectorAll('.watch :is(h2, .by, .new, .another, .share, .mark, .which)')].filter((node) => node.checkVisibility())
     .filter((node) => { const r = node.getBoundingClientRect(); return r.bottom > Math.min(box.bottom, innerHeight) + 1 || r.right > box.right + 1 || node.scrollWidth > node.clientWidth + 1; })
     .map((node) => node.textContent);
 })()`;
 const WINDOWS = [[320, 568], [320, 640], [360, 640], [375, 548], [390, 664], [412, 732], [390, 844], [667, 375], [844, 390], [1280, 720]];
 
-const under = SIDES.map(({ id: side }) => ({
+const under = SIDES.map(({ id: side, noun }) => ({
   name: `room: every line under the video ${side}`,
   seconds: 25,
   async run(page) {
@@ -38,6 +38,7 @@ const under = SIDES.map(({ id: side }) => ({
       const wrong = await evaluate(`(async () => {
         const [{ writeWatch, fitWatch }, data] = await Promise.all([import('/pop/src/watch.js'), fetch('data/data.json').then((r) => r.json())]);
         const section = document.querySelector('#roulette'), songs = new Map(data.songs.map((song) => [song.id, song])), wrong = [];
+        document.querySelector('.watch .which span').textContent = 'All ${noun}s, unfinished'; // the longest it can say
         for (const artist of data.artists) for (const id of artist.songs) {
           const song = songs.get(id);
           if (!song) continue;
@@ -49,6 +50,7 @@ const under = SIDES.map(({ id: side }) => ({
         }
         return wrong;
       })()`);
+      assert.equal(await evaluate('document.querySelector(".watch .which").checkVisibility()'), true, `${name}: the way to the wheel`);
       assert.deepEqual(wrong.slice(0, 5), [], `${name}: ${wrong.length} songs with a line out of sight`);
       spins.push(await evaluate('document.querySelector(".player").getBoundingClientRect().toJSON().height'));
     }
