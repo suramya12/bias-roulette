@@ -104,9 +104,17 @@ export function createStore(key) {
   };
 }
 
+/** Every cup of the two lists once, as it is kept: Map(key -> game). Those that are here come first. */
+function joined(here, file) {
+  const all = new Map(readCups(JSON.stringify(here ?? null)).map((game) => [keyOf(game), game]));
+  for (const game of readCups(JSON.stringify(file))) all.set(keyOf(game), all.has(keyOf(game)) ? longer(all.get(keyOf(game)), game) : game);
+  return all;
+}
+
 /**
- * How two such lists become one, in the shape that src/progress.js uses for a backup: { read, merge }.
- * A cup that is in both keeps the longer game; nothing that is here is lost.
+ * How two such lists become one, in the shape that src/progress.js uses for a backup: { read, merge, left }.
+ * A cup that is in both keeps the longer game. Nothing is lost as long as KEEP of them are enough. Else the newest of here and
+ * the newest of the file stay, in turn: nobody knows which list is the newer one. Twice the same file changes nothing.
  */
 export const cupsRule = {
   read(text) {
@@ -114,13 +122,15 @@ export const cupsRule = {
     return cups.length ? JSON.parse(writeCups(cups)) : undefined;
   },
   merge(here, file) {
-    const mine = readCups(JSON.stringify(here ?? null)), theirs = readCups(JSON.stringify(file));
-    const other = new Map(theirs.map((game) => [keyOf(game), game]));
-    const joined = mine.map((game) => {
-      const twin = other.get(keyOf(game));
-      other.delete(keyOf(game));
-      return longer(game, twin);
-    });
-    return JSON.parse(writeCups([...joined, ...other.values()]));
+    const all = joined(here, file);
+    if (all.size <= KEEP) return JSON.parse(writeCups([...all.values()]));
+    const lists = [here, file].map((list) => readCups(JSON.stringify(list)).map(keyOf)), kept = new Set();
+    for (let turn = 0; kept.size < KEEP; turn = 1 - turn) {
+      const next = lists[turn].find((key) => !kept.has(key));
+      if (next) kept.add(next);
+    }
+    return JSON.parse(writeCups([...kept].map((key) => all.get(key))));
   },
+  /** How many cups there was no room for. */
+  left: (here, file) => Math.max(0, joined(here, file).size - KEEP),
 };

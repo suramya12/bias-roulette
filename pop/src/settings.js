@@ -79,13 +79,16 @@ export function buildSettings(host, { config, settings, photos }) {
   file.addEventListener('change', async () => {
     const [chosen] = file.files;
     if (!chosen) return;
-    const { importAll } = await import('../../src/progress.js');
+    const [{ importAll }, { KEEP }] = await Promise.all([import('../../src/progress.js'), import('./cup/store.js')]);
     const answer = importAll(await chosen.text().catch(() => ''));
     file.value = '';
     if (!answer.ok) { said.textContent = answer.reason; return; }
-    said.textContent = answer.added ? `${answer.added} ${answer.added === 1 ? 'card' : 'cards'} added.` : 'Restored. There was no new card in this file.';
-    // The page reads what is saved when it loads.
-    setTimeout(() => location.reload(), 1400);
+    const { added, left } = answer, cardsSaid = added ? `${added} ${added === 1 ? 'card' : 'cards'} added.` : 'There was no new card in this file.';
+    // "Restored" is for a file that is here as a whole now.
+    if (left) said.textContent = `${cardsSaid} Only ${KEEP} cups are kept for each kind of music: the newest from here and from the file stayed, ${left} older ${left === 1 ? 'one was' : 'ones were'} left out.`;
+    else said.textContent = added ? cardsSaid : `Restored. ${cardsSaid}`;
+    // The page reads what is saved when it loads. The longer sentence has to be read first.
+    setTimeout(() => location.reload(), left ? 7000 : 1400);
   });
 
   // ---------- where it all comes from ----------

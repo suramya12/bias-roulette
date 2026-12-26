@@ -181,3 +181,34 @@ test('two lists become one for a backup: the longer game wins, nothing is lost, 
   assert.deepEqual(cupsRule.merge(undefined, file), file);
   assert.equal(cupsRule.read('{"v":1,"cups":[{"cup":"<b>"}]}'), undefined);
 });
+
+test('two full lists: the newest of both stay, twice changes nothing, and it says how many were left out', () => {
+  const list = (name, n) => Array.from({ length: n }, (_, i) => game(`${name}${i}`, FULL)), read = (cups) => cupsRule.read(writeCups(cups));
+  const newest = (joined, all) => { const kept = new Set(readCups(JSON.stringify(joined)).map(keyOf)), n = all.filter((one) => kept.has(keyOf(one))).length; assert.ok(all.slice(0, n).every((one) => kept.has(keyOf(one))), 'the newest ones, without a gap'); return n; };
+  for (const [mine, theirs, shares] of [[40, 40, [20, 20]], [40, 6, [34, 6]], [5, 40, [5, 35]], [30, 25, [20, 20]], [20, 20, [20, 20]]]) {
+    const here = list('here', mine), there = list('there', theirs), joined = cupsRule.merge(read(here), read(there)), what = `${mine} and ${theirs}`;
+    assert.deepEqual([newest(joined, here), newest(joined, there)], shares, what);
+    assert.equal(keyOf(readCups(JSON.stringify(joined))[0]), keyOf(here[0]), `${what}: the cup on screen stays there`);
+    assert.deepEqual(cupsRule.merge(joined, read(there)), joined, `${what}: twice`);
+    assert.equal(cupsRule.left(read(here), read(there)), mine + theirs - shares[0] - shares[1], what);
+  }
+  // Half of them are in both lists, further on in the file: that is one cup, with the longer game.
+  const both = [...list('here', 20), ...list('both', 20)], file = [...list('there', 20), ...list('both', 20)].map((one, i) => (i === 20 ? { ...one, cup: cup('both0', [0]), friend: cup('both0', FULL) } : one));
+  const joined = cupsRule.merge(read(both), read(file));
+  assert.equal(joined.cups.length, KEEP);
+  assert.equal(cupsRule.left(read(both), read(file)), 20);
+  assert.deepEqual(cupsRule.merge(joined, read(file)), joined);
+});
+
+test('a backup says when cups found no room, and nothing about it when all of them are here', () => {
+  const list = (name, n) => writeCups(Array.from({ length: n }, (_, i) => game(`${name}${i}`, FULL)));
+  saved.set('encore.cup', list('file', 40));
+  saved.set('kpop.cup', list('file', 9));
+  const json = exportAll();
+  saved.clear();
+  saved.set('encore.cup', list('here', 40));
+  assert.deepEqual(importAll(json), { ok: true, added: 0, left: 40 });
+  assert.equal(readCups(saved.get('kpop.cup')).length, 9);
+  saved.clear();
+  assert.deepEqual(importAll(json), { ok: true, added: 0 });
+});

@@ -7,6 +7,7 @@
 //     Only keys listed in KEYS are written, and only when they hold a usable value; and the keys described at `later`.
 //
 //   importAll(json) -> { ok: true, added: 7 }  |  { ok: false, reason: 'A sentence for the player.' }
+//     With `left: 12` beside `added` when that many cups found no room: a side keeps a limited number (cup/store.js).
 //     json is that string, or the object it parses to. It never throws, and it writes all or nothing.
 //     - Cards are joined: what is here stays, what is missing is added. A count never goes down,
 //       and importing the same file twice changes nothing. `added` is the number of new cards.
@@ -14,7 +15,7 @@
 //     - Other keys in the file are ignored, but for those described at `later`; a damaged value is skipped, the rest is used.
 //     The pages read storage when they load, so reload the page after a successful import.
 //
-//   KEYS -> Map(storage key -> { read, merge })
+//   KEYS -> Map(storage key -> { read, merge, left? })
 //     A new storage key gets one line in KEYS. A test fails when the game uses a key that is not here.
 //     A new shape for an old key keeps the name, and gets a migration with a test.
 //
@@ -160,7 +161,7 @@ export function importAll(json, { storage = globalThis.localStorage } = {}) {
   if (file.format > FORMAT) return refuse('This backup comes from a newer version of the game. Update this one first.');
 
   const before = new Map(), after = new Map();
-  let added = 0;
+  let added = 0, left = 0;
   try {
     for (const key of [...KEYS.keys(), ...Object.keys(file.keys).filter(later).slice(0, LATER)]) {
       const rule = ruleOf(key);
@@ -173,6 +174,7 @@ export function importAll(json, { storage = globalThis.localStorage } = {}) {
       const here = text === null ? undefined : rule.read(text);
       const merged = rule.merge(here, incoming);
       if (rule.count) added += rule.count(merged) - rule.count(here);
+      if (rule.left) left += rule.left(here, incoming);
       before.set(key, text);
       after.set(key, merged);
     }
@@ -187,7 +189,7 @@ export function importAll(json, { storage = globalThis.localStorage } = {}) {
     }
     return refuse('There is not enough space in this browser to import the backup. Nothing was changed.');
   }
-  return { ok: true, added };
+  return { ok: true, added, ...(left ? { left } : {}) };
 }
 
 /** The Passport keeps a count for each side. After joining two collections, the larger of the two is too low. */
