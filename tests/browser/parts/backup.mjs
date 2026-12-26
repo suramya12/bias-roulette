@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { KEEP, readCups } from '../../../pop/src/cup/store.js';
+import { DECKS, collectible } from '../../../pop/src/deck.js';
+import { dayOf } from '../../../src/daily.js';
 import { cupsOf } from '../choices.mjs';
 
 // "Restore from a file" in Settings: what it says is what happened.
 
-const { songs } = JSON.parse(await readFile(new URL('../../../pop/data/data.json', import.meta.url), 'utf8'));
+const { songs, artists } = JSON.parse(await readFile(new URL('../../../pop/data/data.json', import.meta.url), 'utf8'));
 /** n finished cups of other songs than those of another part of the list. */
 const list = (from, n) => cupsOf(songs.slice(from, from + 97), n);
 
@@ -37,5 +39,40 @@ export default [{
     await until(`!window.before && ${ready}`); // the page loads again, after the sentence could be read
     await evaluate('localStorage.clear()');
     assert.equal(await restore(there, 'all'), 'Restored. There was no new card in this file.');
+  },
+}, {
+  name: 'backup: cups, ranking, cards and the cup of the day move to another browser', seconds: 8,
+  async run(page) {
+    const { evaluate, until, click } = page, day = dayOf(), deck = collectible({ songs, artists }, DECKS.pop.pool).songs, some = [...deck.slice(0, 12), ...deck.slice(-12)];
+    const saved = 'Object.fromEntries(["encore.cup", "encore.collection.v1", "bias-roulette.daily.v1"].map((key) => [key, JSON.parse(localStorage.getItem(key))]))';
+    const rows = '[...document.querySelectorAll("#colRanking li")].map((row) => row.textContent)', list = async () => { await until(`${rows}.length > 4`); return evaluate(rows); };
+    const values = { 'encore.cup': cupsOf(some, 4), 'encore.collection.v1': JSON.stringify({ a: [], s: [deck[0].id, deck.at(-1).id] }), 'bias-roulette.daily.v1': JSON.stringify({ v: 1, done: [day], cups: {} }) };
+    await page.navigate('pop/?from#collection');
+    await until('document.querySelector("#tab-collection")?.disabled === false');
+    await evaluate(`for (const [key, value] of Object.entries(${JSON.stringify(values)})) localStorage.setItem(key, value); 0`);
+    await page.navigate('pop/?there#collection=ranking');
+    await until('location.search === "?there"');
+    const before = await list(), stored = await evaluate(saved);
+    // The file as Settings writes it.
+    await evaluate(`{ const make = URL.createObjectURL; URL.createObjectURL = (blob) => { window.__file = blob; return make.call(URL, blob); }; HTMLAnchorElement.prototype.click = () => {}; } 0`);
+    await click('#settingsOpen');
+    await evaluate(`[...document.querySelectorAll('#settings button')].find((node) => node.textContent === 'Save to a file').click()`);
+    await until('window.__file');
+    const file = await evaluate('__file.text()');
+    // Another browser.
+    await evaluate('localStorage.clear()');
+    await page.navigate('pop/?new#collection=ranking');
+    await until('location.search === "?new" && document.querySelector("#tab-collection")?.disabled === false');
+    assert.equal(await evaluate('document.querySelector("[data-show=r]")?.hidden ?? true'), true, 'nothing to rank here yet');
+    await evaluate('window.before = true; 0');
+    await click('#settingsOpen');
+    await evaluate(`{ const input = document.querySelector('#settings input[type=file]'), given = new DataTransfer(); given.items.add(new File([${JSON.stringify(file)}], 'backup.json', { type: 'application/json' })); input.files = given.files; input.dispatchEvent(new Event('change')); }`);
+    await until('/^2 cards added\\.$/.test(document.querySelector("#settings .said")?.textContent)');
+    await until('!window.before && document.querySelector("#tab-collection")?.disabled === false');
+    assert.deepEqual(await evaluate(saved), stored);
+    await evaluate("location.hash = 'collection'; 0");
+    await until('document.querySelector("[data-show=r]")?.hidden === false');
+    await click('[data-show=r]');
+    assert.deepEqual(await list(), before, 'the same songs in the same order');
   },
 }];
