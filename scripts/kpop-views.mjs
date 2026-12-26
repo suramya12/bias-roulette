@@ -2,6 +2,7 @@
 // (data/charts.json) does not already score, so every card can show its MV views.
 //   npm run kpop:views            (keeps known counts, fetches only the missing ones)
 //   npm run kpop:views -- --fresh (fetches every count again)
+//   npm run kpop:views -- --checked facts.json (takes the counts of videos checked before, see scripts/checked.mjs)
 // Then run npm run data:kpop to put the counts on the cards.
 //
 // Source: kworb.net's video page ("Total views"); when kworb does not track a video, the
@@ -10,6 +11,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { checkedFacts } from './checked.mjs';
 import { safeFetch } from './safe-fetch.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,6 +46,8 @@ const wanted = [...new Set(Object.values(videos).map((v) => v?.id).filter((id) =
 const keep = new Set(wanted);
 // Counts for videos no longer used (replaced, or now in the chart) are dropped.
 const views = fresh ? {} : Object.fromEntries(Object.entries(saved.views || {}).filter(([id]) => keep.has(id)));
+const checked = await checkedFacts(process.argv.slice(2));
+for (const id of wanted) if (checked.get(id)?.views) views[id] = checked.get(id).views;
 const todo = wanted.filter((id) => !views[id]);
 
 console.log(`${todo.length} videos to look up (${Object.keys(views).length} already known).`);
