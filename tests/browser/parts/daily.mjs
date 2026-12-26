@@ -240,6 +240,7 @@ export default [{
     const pressed = 'document.querySelector("[data-show][aria-pressed=true]")?.dataset.show';
     /** To Spin with a name that is not won yet, and Back. */
     const thereAndBack = async () => {
+      await until('!!document.querySelector("#colMissing .name-btn")'); // on the built site the songs come now
       await click('#colMissing .name-btn');
       await until('document.querySelector("section#collection").hidden');
       await evaluate('history.back()');
@@ -297,6 +298,21 @@ export default [{
     }
   },
 })), {
+  name: 'sets: a set that is pressed while Back is still under way opens, and stays', seconds: 4,
+  async run(page) {
+    const { evaluate, until } = page, name = 'document.querySelector("#colItem h2").textContent', open = '!document.querySelector("#colItem").hidden';
+    await go(page, 'pop/#collection=sets', 'document.querySelectorAll("#colSets li").length > 1');
+    await evaluate('{ const back = history.back; history.back = () => setTimeout(() => back.call(history), 300); } 0'); // a busy phone
+    const [first, second] = await evaluate('[...document.querySelectorAll("#colSets [data-open]")].slice(0, 2).map((node) => [node.dataset.open, node.querySelector("b").textContent])');
+    await evaluate(`document.querySelector('[data-open="${first[0]}"]').click()`);
+    await until(open);
+    await evaluate(`document.querySelector('#colBack').click(); document.querySelector('[data-open="${second[0]}"]').click()`);
+    assert.equal(await page.later(900, `${open} && ${name}`), second[1]);
+    assert.equal(await evaluate('decodeURIComponent(location.hash)'), `#collection=t.${second[0]}`);
+    await evaluate('history.back()');
+    await until(`document.querySelector('#colItem').hidden && location.hash === '#collection=sets'`);
+  },
+}, {
   name: 'home: a third word in the header does not lie over a ring', seconds: 3,
   async run(page) {
     const { evaluate, size } = page;

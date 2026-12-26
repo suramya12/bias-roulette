@@ -275,8 +275,11 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     const level = what ? 'list' : 'away';
     if (desk.state.level !== level) desk.level(level);
   }
+  // The browser takes a moment to go Back. What is pressed in the list meanwhile waits for it: its step would be taken back too.
+  let leaving = null;
   /** A step into a page. The list before it stays in the history. */
   function go(address, node) {
+    if (leaving) { leaving.next = () => go(address, node); return; }
     open(address, false, () => {
       from = node;
       height = heightOf(node);
@@ -406,7 +409,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     const listed = history.state?.list;
     close();
     came = document.activeElement;
-    if (listed) history.back(); else history.replaceState(null, '', '#collection');
+    if (listed) { leaving = { next: null }; history.back(); } else history.replaceState(null, '', '#collection');
   }
   $('#colBack').addEventListener('click', back);
   // Escape goes back one step: from a page to the list, from a search to everything.
@@ -448,6 +451,8 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     resume(payload) {
       const back = left, was = show, worked = readRanking();
       left = false;
+      if (leaving?.next) queueMicrotask(leaving.next); // when the list is there again
+      leaving = null;
       if (came && document.activeElement === section) came.focus({ preventScroll: true });
       came = null;
       // From another mode the page is there as it was, with what was won meanwhile.
@@ -462,6 +467,6 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
       }
       if (opened !== null) close(); else if (list && list !== show && (list !== 'r' || ranking)) choose(list); else render();
     },
-    stop() { turn++; left = opened !== null; player.pause(); },
+    stop() { turn++; leaving = null; left = opened !== null; player.pause(); },
   };
 }
