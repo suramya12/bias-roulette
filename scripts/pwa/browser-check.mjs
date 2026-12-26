@@ -637,6 +637,7 @@ const checks = {
     const cup = encodeCup('song', createCup([codeOf('gone-gone-1'), ...deep.slice(-7).map((song) => codeOf(song.id))]));
     await page.go(`${site.url}kpop/#cup=${cup}`);
     await page.until(shows);
+    await page.until(`${PAIR}.every(Boolean)`); // the titles stand there when the songs have come
     const pair = await page.eval(PAIR);
     assert.equal(pair[0], 'No longer in the deck');
     assert.ok(deep.slice(-7).some((song) => song.t.toLowerCase().startsWith(pair[1].toLowerCase().slice(0, 4))), `the other one is one of them: ${pair[1]}`);

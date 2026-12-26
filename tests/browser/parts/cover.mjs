@@ -143,6 +143,7 @@ const collection = SIZES.map((at) => ({
     await scrolls('focus in the header');
     await evaluate('document.querySelector("[data-show=s]").focus()');
     await key('Enter');
+    await until('!document.querySelector("#colMissingTitle").hidden'); // on the public site the songs come first
     await scrolls('focus on Songs');
     await evaluate('document.querySelector("#colSearch").focus()');
     await key('PageDown');
