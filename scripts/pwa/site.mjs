@@ -14,6 +14,7 @@ import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
 
 /** Written here, not in site-files.json: the build puts them together, and no page of the repository uses them. */
 const PARTS = {
+  'pwa/early.js': new URL('./early.js', import.meta.url),
   'pwa/client.js': new URL('./client.js', import.meta.url),
   'pwa/client.css': new URL('./client.css', import.meta.url),
 };
@@ -112,10 +113,11 @@ export async function buildFiles({ root, worker = true }) {
   };
   const names = new Map([...files.keys()].filter((file) => HASHED.has(kind(file))).map((file) => [file, hashedName(file)]));
 
+  const added = ['pwa/early.js', ...(worker ? ['pwa/client.js'] : [])]; // on every page
   const out = new Map();
-  const used = new Set(closure([...pages, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => names.has(file)));
+  const used = new Set(closure([...pages, ...added], deps).filter((file) => names.has(file)));
   for (const [file, body] of files) {
-    if (file.startsWith('pwa/') && !worker) continue;
+    if (file.startsWith('pwa/') && !used.has(file)) continue;
     const text = typeof body !== 'string' ? body : mapRefs(file, body, (to) => names.has(to) && relative(file, names.get(to)));
     if (used.has(file)) out.set(names.get(file), text);
     if (!file.startsWith('pwa/')) out.set(file, text);
@@ -141,6 +143,7 @@ export async function buildFiles({ root, worker = true }) {
     const entries = [...refs.get(page)].filter((file) => kind(file) === 'js');
     const modules = closure(entries, (file) => staticImports(file, files.get(file)).filter((to) => files.has(to)));
     const lines = [
+      `<script src="${at('pwa/early.js')}"></script>`,
       ...[...early.get(page)].sort(byName).map((file) => `<link rel="preload" href="${at(file)}" as="fetch" crossorigin>`),
       ...modules.filter((file) => !entries.includes(file)).map((file) => `<link rel="modulepreload" href="${at(file)}">`),
       `<link rel="manifest" href="${relative(page, 'manifest.webmanifest')}">`,
@@ -159,7 +162,7 @@ export async function buildFiles({ root, worker = true }) {
   const address = (page) => page.replace(/(^|\/)index\.html$/, '$1');
   const manifest = JSON.parse(files.get('manifest.webmanifest'));
   for (const page of pages) {
-    const all = closure([page, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => file !== page);
+    const all = closure([page, ...added], deps).filter((file) => file !== page);
     const named = new Set(all.concat(page).filter((file) => kind(file) !== 'css').flatMap((file) => [...refs.get(file)]));
     const parts = { files: [...plain.get(page)], seen: [] };
     for (const file of all) parts[PICTURE.has(kind(file)) && !named.has(file) ? 'seen' : 'files'].push(names.get(file));
