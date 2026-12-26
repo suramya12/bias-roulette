@@ -135,7 +135,7 @@ export default [{
     await evaluate('new Promise((done) => setTimeout(done, 300))');
     only(await state(), 1, 'pointed at, far from the name');
     await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 200, y: 200 });
-    await evaluate('document.querySelector("#surprise").focus()');
+    await evaluate('document.querySelector("#today a").focus()');
     await key('Tab');
     await evaluate('new Promise((done) => setTimeout(done, 300))');
     only(await state(), 0, 'reached with the keyboard');

@@ -1,6 +1,7 @@
-// The cups of one side in localStorage, newest first: { v: 1, cups: [{ cup, picks, by, friend? }] }.
+// The cups of one side in localStorage, newest first: { v: 1, cups: [{ cup, picks, by, dial?, friend? }] }.
 //   cup     The entrants, as in a link without choices (link.js).
 //   picks   What was chosen so far: '0110…'. Shorter than the cup while it is being played.
+//   dial    '0010…': a 1 for each match that the dial decided. Your ranking (src/ranking.js) counts your own choices only.
 //   by      Who plays it: the mark in the links this browser makes of this cup (link.js).
 //   friend  The link that brought this cup here, with the friend's choices. For the comparison.
 // Finished cups stay in the list: a friend who sends the same cup back is compared at once.
@@ -18,7 +19,8 @@ function read(entry) {
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
-  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend };
+  const dial = typeof entry.dial === 'string' && /^[01]*$/.test(entry.dial) ? entry.dial : '';
+  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, ...(dial.includes('1') ? { dial } : {}), friend };
 }
 
 /** Text -> [{ kind, cup, friend }], newest first. Anything unusable is left out. */
@@ -33,9 +35,14 @@ export function readCups(text) {
 /** Which cup this is, whoever plays it: the same for you and your friend. */
 export const keyOf = ({ kind, cup }) => encodeCup(kind, createCup(cup.entrants));
 
+/** One digit for each pick. After "Undo" there may be one too many. */
+const dialOf = ({ cup, dial = '' }) => dial.padEnd(cup.picks.length, '0').slice(0, cup.picks.length);
+/** The same with one more match. byDial: the dial decided it. */
+export const withDial = (game, byDial) => dialOf(game) + (byDial ? 1 : 0);
+
 export function writeCups(cups) {
   return JSON.stringify({ v: 1, cups: cups.slice(0, KEEP).map((game) => ({
-    cup: keyOf(game), picks: game.cup.picks.join(''), ...(game.by ? { by: game.by } : {}), ...(game.friend ? { friend: encodeCup(game.kind, game.friend) } : {}),
+    cup: keyOf(game), picks: game.cup.picks.join(''), ...(game.by ? { by: game.by } : {}), ...(dialOf(game).includes('1') ? { dial: dialOf(game) } : {}), ...(game.friend ? { friend: encodeCup(game.kind, game.friend) } : {}),
   })) });
 }
 

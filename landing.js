@@ -1,5 +1,8 @@
 // The home page: four dials inside each other, one for each kind of music, one tick for each artist.
 // The first ticks are in colour: as many as there are artists in your collection.
+// Beside "Surprise me" stands the cup of the day (src/daily.js).
+
+import { rowText, today } from './src/daily.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const bands = [...document.querySelectorAll('.band')];
@@ -13,6 +16,7 @@ const TITLE = 6.3, WORD = 3.8;                  // em: "Bias Roulette", and "Rou
 const NAMES = [2.75, 5.35, 3.15, 4.85];         // em: how wide the four names are, in the order of the page
 const COUNT = 6;                                // em: "12,345 songs"
 const LOWEST = 320;                             // px: names side by side need this much height for what stands under them
+const UNDER = 40;                               // px: two small lines under the last line of the words, up to the first ring
 const STACKED = 88, FLAT = 47;                  // px: an upright ring with its number under the name, and beside it
 
 /**
@@ -35,14 +39,16 @@ function sideways(W, short) {
 /**
  * Upright windows: where the first ring begins, under the words. In a low window the words stand closer (landing.css), then
  * the line under the title is left out, and then a ring has its name and its number on one line.
+ * Under the last line there is room for the champion of the day and the days in a row (placeToday): whether there is
+ * something to write there or not, so that the rings stand where they stood. A low window gives what it can spare.
  */
 function upright(H, top) {
-  if (H >= 600) return Math.max(208, H * 0.27) + top;
+  if (H >= 600) return Math.max(Math.max(208, H * 0.27) + top, $('.home-text').offsetTop + $('.home-text').offsetHeight + UNDER);
   const words = $('.home-text'), end = () => words.offsetTop + words.offsetHeight + (root.classList.contains('flat') ? 4 : 8), tooFew = () => H - end() < 4 * STACKED;
   root.classList.add('low');
   if (tooFew()) root.classList.add('brief');
   if (tooFew()) root.classList.add('flat');
-  return end();
+  return end() + (root.classList.contains('flat') ? 0 : clamp(H - end() - 4 * STACKED, 0, UNDER - 8));
 }
 
 function place() {
@@ -52,6 +58,9 @@ function place() {
   const top = parseFloat(getComputedStyle(root).getPropertyValue('--safe-top')) || 0;
   root.classList.remove('low', 'brief', 'flat');
   for (const [name, on] of Object.entries({ side, up: !side, short, tight: !side && seen < (W < 600 ? 760 : 792) /* no room for a second line under the name */ })) root.classList.toggle(name, on);
+  // Upright, how high the words are decides where the first ring begins, so their sizes come first.
+  const write = (sizes) => { for (const [name, value] of Object.entries(sizes)) root.style.setProperty(`--${name}`, value); };
+  if (!side) write({ title: `${W < 600 ? 40 : 56}px`, text: `${W < 600 ? 17 : 20}px` });
   const first = side ? across.first : upright(seen, top), H = side ? seen : Math.max(seen, first + 4 * FLAT);
   root.classList.toggle('scrolls', H > seen); // too low for four rings: then the page can be scrolled
   const rooms = side ? across.rooms : bands.map(() => (H - first) / 4), last = first + rooms[0] + rooms[1] + rooms[2];
@@ -61,11 +70,13 @@ function place() {
   const small = across?.small ?? (W < 600 ? 15 : 17);
   // Upright, a name is never so large that what stands under it comes near the next pointer.
   const name = () => flat ? clamp(rooms[0] * 0.4, 17, 28) : Math.min(W < 600 ? 40 : 56, rooms[0] * 0.3, rooms[0] - 48 - small * 1.3);
-  const set = {
-    'home-w': `${room}px`, title: `${!side ? (W < 600 ? 40 : 56) : title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`,
-    'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, text: `${short ? 17 : W >= 1920 ? 28 : side || W >= 600 ? 20 : 17}px`, small: `${small}px`, page: `${H}px`,
-  };
-  for (const [name, value] of Object.entries(set)) root.style.setProperty(`--${name}`, value);
+  // One line under the name, or room for the singer on a second one: 32 px from the ring to the name, 4 to the lines, 4 below.
+  const one = !side && (flat || root.classList.contains('tight') && rooms[0] - POINTER < 40 + name() + 2.6 * small);
+  root.classList.toggle('one', one);
+  // How wide the header may be: up there the first ring has already gone back a little.
+  const rise = H / 2 - (short ? 48 : 60), far = centre - first, head = centre - Math.sqrt(Math.max(0, far * far - rise * rise)) - (short ? 24 : 64) - 8;
+  if (side) write({ title: `${title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`, text: `${short ? 17 : W >= 1920 ? 28 : 20}px` });
+  write({ head: `${head}px`, 'home-w': `${room}px`, 'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, small: `${small}px`, page: `${H}px` });
   let rim = first;
   bands.forEach((band, k) => {
     const R = centre - rim, cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, count = counts[band.dataset.side], round = 2 * Math.PI * r;
@@ -88,9 +99,62 @@ function place() {
   const over = (node) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 2;
   const lines = [...document.querySelectorAll('.song, .by')];
   for (const line of lines) line.classList.remove('long', 'sr-only');
+  // On the one line there is, the singer comes after the song, when both are whole.
+  for (const band of bands) {
+    const small = band.querySelector('small');
+    band.classList.toggle('joined', one && !!small.querySelector('.by')?.textContent);
+    if (small.scrollWidth > small.clientWidth) band.classList.remove('joined');
+  }
   const long = lines.filter(over);
   for (const line of long) line.classList.add(line.classList.contains('by') ? 'sr-only' : 'long');
+  placeToday();
 }
+
+// ---------- the cup of the day ----------
+/** The name of the champion stands closer when it is long, and the days in a row are shown where there is room for a line. */
+function placeToday() {
+  const link = $('#today a'), row = $('#today small');
+  if (!link) return;
+  $('#today').classList.remove('under', 'reach');
+  link.classList.remove('long');
+  row?.classList.add('sr-only'); // the champion comes first
+  if (link.scrollWidth > link.clientWidth) link.classList.add('long');
+  const side = root.classList.contains('side'), low = (side ? root.clientHeight : bands[0].querySelector('i').getBoundingClientRect().top) - 4;
+  // There may be little room to the right of "Surprise me", and enough below.
+  if (link.scrollWidth > link.clientWidth) {
+    $('#today').classList.add('under');
+    const whose = $('#today .whose');
+    link.classList.remove('long');
+    const over = whose.scrollWidth > whose.clientWidth;
+    link.classList.toggle('long', over);
+    if (over) $('#today').classList.toggle('reach', whose.scrollWidth > whose.clientWidth);
+    if (whose.getBoundingClientRect().bottom > low) { $('#today').classList.remove('under', 'reach'); link.classList.add('long'); }
+  }
+  if (!row) return;
+  row.classList.remove('sr-only');
+  const box = row.getBoundingClientRect(), right = side ? $('.home-text').getBoundingClientRect().right : root.clientWidth - 24;
+  // In a flat window it stands on the line, beside the champion, and must not take the room from that name.
+  const none = root.classList.contains('flat') ? [link, row].some((node) => node.scrollWidth > node.clientWidth) : box.right > right + 1 || box.bottom > low;
+  row.classList.toggle('sr-only', none);
+}
+let written = '';
+/** Written again when the page comes back into sight: the day may be another one by then. */
+function showToday() {
+  const now = today(), text = JSON.stringify(now);
+  if (text === written) return;
+  written = text;
+  const band = bands.find(({ dataset }) => dataset.side === now.side), link = el('a', 'text-btn'), held = $('#today').contains(document.activeElement);
+  link.href = `${now.side}/#cup=today`;
+  link.dataset.side = now.side;
+  link.append('Today’s cup', el('span', 'colon', ': '), el('span', 'whose', now.champion ?? (now.done ? 'played' : band.querySelector('b').textContent)));
+  $('#today').replaceChildren(link);
+  const row = now.done ? rowText(now.row) : '';
+  if (row) $('#today').append(el('small', '', row));
+  if (held) link.focus();
+  placeToday();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) showToday(); });
+$('#today').addEventListener('pointerdown', showToday);
 
 /** Under each name: what you got there last, or how much there is. Your collection is the one of the side you were on last. */
 function resume() {
@@ -103,6 +167,7 @@ function resume() {
   }
   let last = null;
   try { last = localStorage.getItem('bias-roulette.lastSide'); } catch { /* the first side, then */ }
+  showToday();
   $('#collection').href = `${(bands.find((band) => band.dataset.side === last) ?? bands[0]).dataset.side}/#collection`;
   place();
 }

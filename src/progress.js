@@ -4,14 +4,14 @@
 //
 //   exportAll() -> string
 //     JSON: { app: 'bias-roulette', format: 1, exported: '2026-12-25T10:00:00.000Z', keys: { <storage key>: value } }
-//     Only keys listed in KEYS are written, and only when they hold a usable value.
+//     Only keys listed in KEYS are written, and only when they hold a usable value; and the keys described at `later`.
 //
 //   importAll(json) -> { ok: true, added: 7 }  |  { ok: false, reason: 'A sentence for the player.' }
 //     json is that string, or the object it parses to. It never throws, and it writes all or nothing.
 //     - Cards are joined: what is here stays, what is missing is added. A count never goes down,
 //       and importing the same file twice changes nothing. `added` is the number of new cards.
 //     - Settings in the file replace the settings here. Settings the file does not have stay.
-//     - Keys the file has and KEYS does not are ignored; a damaged value is skipped, the rest is used.
+//     - Other keys in the file are ignored, but for those described at `later`; a damaged value is skipped, the rest is used.
 //     The pages read storage when they load, so reload the page after a successful import.
 //
 //   KEYS -> Map(storage key -> { read, merge })
@@ -22,6 +22,7 @@
 import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
 import { isVideoId } from './validation.js';
 import { cupsRule } from '../pop/src/cup/store.js';
+import { STORE as DAILY, dailyRule } from './daily.js';
 
 export const APP = 'bias-roulette';
 export const FORMAT = 1;
@@ -89,6 +90,7 @@ const autoplay = setting((text) => {
 
 export const KEYS = new Map([
   [PASSPORT, passport],
+  [DAILY, dailyRule],
   ['bias-roulette.lastSide', oneOf(...Object.keys(SIDE_STORAGE))],
   ['bias-roulette.round', oneOf('quick', 'full')], // from before 2.0. Nothing reads it any more; it stays
   ['bias-roulette.spin', oneOf('one', 'quick', 'full')],
@@ -104,11 +106,41 @@ export const KEYS = new Map([
   ]),
 ]);
 
+// A part of the game that is newer than this file, or whose line in KEYS was forgotten, must not get lost in a backup. Its key
+// is known by its name: one of ours, with a version at the end. Its value is JSON, and two of them are joined with care:
+// lists get longer, the larger number counts, and where two values cannot both be true the one here stays.
+const later = (key) => /^(bias-roulette|kpop|encore|anime|bolly)\.[a-z][a-zA-Z0-9.]{0,40}\.v\d{1,3}$/.test(key) && !KEYS.has(key) && !DEVICE_KEYS.includes(key);
+const LATER = 40, LATER_CHARS = 500_000, DEEP = 12;
+const JOINED = {
+  read(text) {
+    if (typeof text !== 'string' || text.length > LATER_CHARS) return undefined;
+    const sound = (value, depth) => depth < DEEP && (value === null || typeof value !== 'object' || (Array.isArray(value) ? value.every((one) => sound(one, depth + 1))
+      : Object.entries(value).every(([key, one]) => key !== '__proto__' && sound(one, depth + 1))));
+    const saved = parse(text);
+    return saved !== null && typeof saved === 'object' && sound(saved, 0) ? saved : undefined;
+  },
+  merge(here, file) {
+    if (here === undefined || here === null) return file;
+    if (Array.isArray(here) && Array.isArray(file)) {
+      const known = new Set(here.map((one) => JSON.stringify(one)));
+      return [...here, ...file.filter((one) => !known.has(JSON.stringify(one)))];
+    }
+    if (isObj(here) && isObj(file)) return Object.fromEntries([...new Set([...Object.keys(here), ...Object.keys(file)])].map((key) => [key, Object.hasOwn(file, key) ? JOINED.merge(own(here, key), file[key]) : here[key]]));
+    return typeof here === 'number' && typeof file === 'number' ? Math.max(here, file) : here;
+  },
+};
+const ruleOf = (key) => KEYS.get(key) ?? JOINED;
+/** The names of everything in this storage. One that cannot say so (blocked, or a stand-in in a test) has none to add. */
+function keysIn(storage) {
+  try { return Array.from({ length: storage.length ?? 0 }, (_, i) => storage.key(i)); } catch { return []; }
+}
+
 const toText = (rule, value) => (rule.raw ? value : JSON.stringify(value));
 
 export function exportAll({ storage = globalThis.localStorage, now = new Date() } = {}) {
   const keys = {};
-  for (const [key, rule] of KEYS) {
+  for (const key of [...KEYS.keys(), ...keysIn(storage).filter(later).sort().slice(0, LATER)]) {
+    const rule = ruleOf(key);
     let text = null;
     try { text = storage.getItem(key); } catch { /* storage is blocked: an empty file */ }
     const value = text === null ? undefined : rule.read(text);
@@ -130,7 +162,8 @@ export function importAll(json, { storage = globalThis.localStorage } = {}) {
   const before = new Map(), after = new Map();
   let added = 0;
   try {
-    for (const [key, rule] of KEYS) {
+    for (const key of [...KEYS.keys(), ...Object.keys(file.keys).filter(later).slice(0, LATER)]) {
+      const rule = ruleOf(key);
       const given = own(file.keys, key);
       if (given === undefined) continue;
       // The file's values pass the same reader as stored ones, so nothing unchecked reaches storage.
@@ -147,7 +180,7 @@ export function importAll(json, { storage = globalThis.localStorage } = {}) {
   } catch { return refuse('This browser does not let the game save anything.'); }
 
   try {
-    for (const [key, value] of after) storage.setItem(key, toText(KEYS.get(key), value));
+    for (const [key, value] of after) storage.setItem(key, toText(ruleOf(key), value));
   } catch {
     for (const [key, text] of before) {
       try { if (text === null) storage.removeItem(key); else storage.setItem(key, text); } catch { /* it was full before too */ }

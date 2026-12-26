@@ -124,3 +124,21 @@ test('every storage key the live game uses is known to the backup', async () => 
   }
   assert.ok(seen.size >= 8, 'the search still finds keys: ' + [...seen]);
 });
+
+test('a key of a newer part of the game travels too, and is joined with care', () => {
+  const over = (initial) => { const storage = makeStorage(initial); storage.key = (i) => Object.keys(storage.dump())[i]; return Object.defineProperty(storage, 'length', { get: () => Object.keys(storage.dump()).length }); };
+  const here = over({ 'kpop.wheel.v1': '{"v":1,"songs":["a","b"],"spins":3,"name":"Mine","sets":[{"id":1}]}', 'elsewhere.v1': '{"x":1}', 'bias-roulette.wheel': '{"x":1}', 'pop.wheel.v1': '{"x":1}', 'anime.wheel.v2': 'damaged' });
+  const json = exportAll({ storage: here });
+  assert.deepEqual(Object.keys(JSON.parse(json).keys), ['kpop.wheel.v1'], 'ours, with a version, and readable');
+  const clean = makeStorage();
+  assert.deepEqual(importAll(json, { storage: clean }), { ok: true, added: 0 });
+  assert.equal(clean.getItem('kpop.wheel.v1'), here.getItem('kpop.wheel.v1'));
+  const other = makeStorage({ 'kpop.wheel.v1': '{"v":1,"songs":["b","c"],"spins":2,"name":"Other","sets":[{"id":2}],"extra":true}' });
+  importAll(json, { storage: other });
+  const once = other.getItem('kpop.wheel.v1');
+  assert.deepEqual(JSON.parse(once), { v: 1, songs: ['b', 'c', 'a'], spins: 3, name: 'Other', sets: [{ id: 2 }, { id: 1 }], extra: true });
+  importAll(json, { storage: other });
+  assert.equal(other.getItem('kpop.wheel.v1'), once);
+  importAll('{"app":"bias-roulette","format":1,"keys":{"kpop.wheel.v1":{"a":{"__proto__":{"x":1}}},"kpop.other.v1":"text","encore.deep.v1":' + '['.repeat(40) + ']'.repeat(40) + '}}', { storage: other });
+  assert.equal(other.getItem('kpop.wheel.v1'), once); assert.equal(other.getItem('kpop.other.v1'), null); assert.equal(other.getItem('encore.deep.v1'), null);
+});

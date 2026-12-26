@@ -8,7 +8,8 @@ import { reduced } from '../cards.js';
 import { showToast } from '../../../src/toast.js';
 import { choose, createCup, isDone, match, roundName, undo } from './rules.js';
 import { decodeCup, encodeCup } from './link.js';
-import { createStore, keyOf } from './store.js';
+import { createStore, keyOf, withDial } from './store.js';
+import { createToday } from './today.js';
 import { createWheel } from './wheel.js';
 import { createResult } from './result.js';
 import { createRail, createSheet, placeOf } from './sheet.js';
@@ -27,7 +28,9 @@ const GUARD = 200;
 
 export function createView(section, context) {
   const { config, sound, win, createPlayer } = context, desk = context.desk(section);
-  const deck = createDeck(context), store = createStore(config.storage + '.cup');
+  const deck = createDeck(context), store = createStore(config.storage + '.cup'), today = createToday(context);
+  /** Is it today's cup, then what is played of it counts for the day. */
+  const noteDay = () => today.follow(game(), (code) => { const who = deck.entrant('song', code); return who.gone ? null : who.name; });
   const away = () => !!section.closest('[hidden]');
   const still = () => reduced.matches || document.hidden || away();
 
@@ -73,9 +76,11 @@ export function createView(section, context) {
   function whenKnown({ kind, cup }, then) {
     const mine = ++asked, go = (act) => () => { clearTimeout(slow); if (mine === asked) act(); };
     if (deck.knows(kind, cup.entrants)) { then(); return; }
-    const slow = setTimeout(go(() => open({ large: 'Getting the cup', small: true, hub: 'Loading' })), screen ? SLOW : 0);
+    // What was on screen is gone then: whoever comes back to that cup needs it drawn again.
+    const wait = (what) => { drawn = ''; open(what); };
+    const slow = setTimeout(() => { if (mine === asked) wait({ large: 'Getting the cup', small: true, hub: 'Loading' }); }, screen ? SLOW : 0);
     deck.know(kind, cup.entrants).then(go(then), go(() => {
-      open({ large: 'This cup did not load', small: true, text: 'Check the connection, then try again.', hub: 'Try again', act: () => whenKnown({ kind, cup }, then) });
+      wait({ large: 'This cup did not load', small: true, text: 'Check the connection, then try again.', hub: 'Try again', act: () => whenKnown({ kind, cup }, then) });
     }));
   }
 
@@ -166,7 +171,7 @@ export function createView(section, context) {
       wheel.cancel();
       show('over');
       desk.hub('New cup', again);
-      result.render({ kind, cup: peek ? friend : cup, by, friend: peek ? null : friend, entrants, peek, waiting: store.waiting() });
+      result.render({ kind, cup: peek ? friend : cup, by, friend: peek ? null : friend, entrants, peek, waiting: store.waiting(), today: peek ? null : today.about(game()) });
       wheel.engrave(result.four().map((who) => who.name), { at: 0 });
       if (focus || (held && lost())) result.focus();
       return;
@@ -233,7 +238,8 @@ export function createView(section, context) {
     // a tap on a picture while the dial turns: the visitor knew after all
     wheel.cancel();
     const cup = choose(game().cup, side), last = isDone(cup);
-    if (!store.update({ cup })) { catchUp(); return; }
+    if (!store.update({ cup, dial: withDial(game(), byWheel) })) { catchUp(); return; }
+    noteDay();
     let isNew = false;
     if (last && !who.gone) isNew = win(who.kind, who.id);
     dropPlayer();
@@ -286,6 +292,7 @@ export function createView(section, context) {
     wheel.cancel();
     peek = false;
     if (!store.update({ cup: undo(game().cup) })) { catchUp(); return; }
+    noteDay();
     bareAddress();
     render({ focus: screen !== 'match' });
     if (corner.contains(document.activeElement) || document.activeElement === document.body) (game().cup.picks.length ? undoButton : sides[0].sleeve).focus({ preventScroll: true });
@@ -368,6 +375,10 @@ export function createView(section, context) {
     if (store.refresh()) catchUp();
   });
 
+  /** A result that stayed open, or that the visitor comes back to, knows the new day. */
+  const renew = () => { if (screen === 'over' && game()) result.renew(today.about(game())); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(); });
+
   // ---------- the opening: something to say before the first match ----------
   let said = null;
   /** over: above the large words. text: below them. small: a sentence, not a number. hub, act: the one main thing. other: buttons for the rest. */
@@ -419,12 +430,30 @@ export function createView(section, context) {
     // Equal choices do not make it mine: a friend can answer with the same ones. The mark does (link.js).
     const own = !!mine && isDone(link.cup) && (link.by ?? null) === mine.by;
     const friend = !own && isDone(link.cup) ? link.cup : mine?.friend ?? null;
-    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, friend });
+    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, dial: mine?.dial, friend });
+    noteDay();
     return { note: own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : '' };
   }
 
+  /** "Today's cup" on the home page. -> false when it is another side's turn: the page is on its way there. */
+  function openToday() {
+    const { side, cup } = today.open();
+    if (side) { location.replace(`../${side}/#cup=today`); return false; }
+    bareAddress();
+    if (!cup) return true;
+    const wanted = decodeCup(cup);
+    store.open(store.find(wanted) ?? { kind: wanted.kind, cup: wanted.cup, friend: null });
+    return true;
+  }
+
   function resume(payload) {
-    let link = {};
+    let link = {}, ofToday = false;
+    if (payload === 'today') {
+      if (peek) { peek = false; drawn = ''; }
+      if (!openToday()) return;
+      ofToday = true;
+      payload = null;
+    }
     if (payload) {
       if (peek) { peek = false; drawn = ''; }
       link = openLink(payload);
@@ -436,6 +465,7 @@ export function createView(section, context) {
       draw('song', size);
     }
     whenKnown(game(), () => {
+      if (ofToday) noteDay(); // with the name of the champion, which may be a song that left the Top 100 since
       const { cup, friend } = game();
       if (drawn !== stateOf(game()) || link.broken) {
         load();
@@ -443,7 +473,7 @@ export function createView(section, context) {
           render({ enter: !isDone(cup) });
           announce();
         }
-      }
+      } else renew();
       if (link.note) result.note(link.note);
       if (!link.broken && (!payload || isDone(cup))) share();
     });

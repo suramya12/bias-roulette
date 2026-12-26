@@ -33,15 +33,23 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     node.replaceChildren();
   }
 
-  function render({ kind, cup, by, friend, entrants, peek, waiting }) {
+  /** The line over the champion. A cup of yesterday is still there today: then it says of which day, and leaves the days in a row to today's. */
+  function lineOver(peek, today) {
+    if (peek) return 'Your friend’s champion';
+    if (!today) return `Your ${config.label} champion`;
+    return today.now ? ['Today’s champion', today.row].filter(Boolean).join('. ') : `Champion of ${today.day}`;
+  }
+
+  /** today: { day, now, row } when this is the cup of a day (today.js). */
+  function render({ kind, cup, by, friend, entrants, peek, waiting, today }) {
     clear();
     const end = resultOf(cup), champion = entrants[end.champion], people = deck.people(kind) && !champion.gone;
-    const name = el('span', 'cup-large'), title = el('h2', '', el('small', 'cup-over', peek ? 'Your friend’s champion' : `Your ${config.label} champion`), ' ', name);
+    const name = el('span', 'cup-large'), over = el('small', 'cup-over', lineOver(peek, today)), title = el('h2', '', over, ' ', name);
     title.tabIndex = -1;
     const said = el('p', 'cup-said');
     said.setAttribute('role', 'status');
     const box = el('div', 'cup-pic'), screen = el('div', 'cup-screen', box), actions = el('div', 'pairs cup-actions');
-    shown = { title, name, said, screen, box, peek, kind, cup, by, entrants, champion, end, people, compared: !!friend };
+    shown = { over, title, name, said, screen, box, peek, kind, cup, by, entrants, champion, end, people, today, compared: !!friend };
 
     const play = champion.video ? button('text-btn cup-play', '', () => watch(champion)) : null;
     if (play) setPlay(play, false, champion);
@@ -78,18 +86,20 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   // ---------- link and picture ----------
   function sending(friend) {
-    const { kind, cup, by } = shown;
+    const { kind, cup, by, today } = shown;
     const url = linkTo(encodeCup(kind, cup, by), { page: location, published: document.querySelector('meta[property="og:url"]')?.content });
     const field = Object.assign(el('input', 'cup-link'), { type: 'text', readOnly: true, value: url });
     field.setAttribute('aria-label', 'Link to this cup');
     field.addEventListener('focus', () => field.select());
     shown.field = field;
+    // Today's cup is still to be played by whoever reads this, so it names no song.
+    const text = () => (today ? `Bias Roulette, ${config.label} cup of ${today.day}. ${shown.about}` : `My ${config.label} champion: ${spoken(shown.champion)}. ${shown.about}`);
     const copy = async () => {
-      try { await navigator.clipboard.writeText(url); tell('Link copied. Your friend plays the same cup and sees where you agree.'); } catch { field.focus(); tell('Copy the marked link.'); }
+      try { await navigator.clipboard.writeText(today ? `${text()}\n${url}` : url); tell(`${today ? 'Text and link' : 'Link'} copied. Your friend plays the same cup and sees where you agree.`); } catch { field.focus(); tell('Copy the marked link.'); }
     };
     const send = button('text-btn pull', friend ? 'Send yours back' : 'Send to a friend', async () => {
       if (!navigator.share) { copy(); return; }
-      try { await navigator.share({ url, text: `My ${config.label} champion: ${spoken(shown.champion)}. ${shown.about}` }); }
+      try { await navigator.share({ url, text: text() }); }
       catch (error) { if (error?.name !== 'AbortError') copy(); }
     });
     const save = button('text-btn cup-save', 'Save picture', async () => {
@@ -98,7 +108,7 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
       tell('Making the picture');
       try {
         const { savePicture } = await import('./image.js');
-        tell(await savePicture({ ...shown, url, config, things: deck.plural(kind) }));
+        tell(await savePicture({ ...shown, config, things: deck.plural(kind) }));
       } catch (error) {
         console.warn('Could not make the picture.', error);
         tell('The picture could not be made. The link still works.');
@@ -145,6 +155,8 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   return {
     node, clear, render, lay, four,
+    /** The page stayed open, and the day may be another one by now. */
+    renew(today) { if (shown) shown.over.textContent = lineOver(shown.peek, today); },
     note: tell,
     focus() { shown?.title.focus({ preventScroll: true }); section.scrollTop = 0; },
     /** Right after the last choice, not when an old result is opened again: the picture grows from where it stood in the final. */
