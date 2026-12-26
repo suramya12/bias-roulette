@@ -21,25 +21,25 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .over { color: var(--mid); font-size: 20px; font-weight: 500; line-height: 1.4; }
 .over:empty, .hint:empty { display: none; }
 .hint { color: var(--mid); font-size: 17px; line-height: 1.4; text-wrap: balance; }
-.take { font-size: 20px; }
+.take { position: relative; z-index: 1; font-size: 20px; } /* the box of a large name is taller than its letters and lies over it */
 .up .readout { left: 50%; transform: translateX(-50%); text-align: center; }
 .up .take { align-self: center; }
 .up .hint { margin-bottom: 4px; }
 /* On a wide window the pointer is the line under the name. It stops for a g or a y. */
 .side .name span:last-child { paint-order: stroke fill; -webkit-text-stroke: 10px var(--ground); }
-.side .name:has(.note) { padding-bottom: 12px; }
+.side .name:has(.note) { padding-bottom: 16px; }
 .side .take { align-self: flex-start; }
 .side .hint { position: absolute; left: 0; top: calc(100% + 24px); width: min(100%, 480px); font-size: 20px; }
-.short .hint { top: calc(100% + 12px); font-size: 15px; }
+.short .hint { top: calc(100% + 16px); font-size: 15px; }
 
 /* An artist is there: the picture takes all the room the name leaves. */
 .up .readout.landed { top: 0; bottom: auto; width: var(--w); height: calc(var(--name-b) - var(--head)); padding-bottom: 0; }
 .up .landed .picture { flex: 1; container-type: size; width: var(--picture); margin: 0 auto 16px; }
 /* A low, wide box would cut a face at the chin: there the photo is narrower than the window. */
-@container (min-aspect-ratio: 8/5) { .up .photo .picture-box { align-self: center; width: calc((100cqh - 24px) * 1.35); } }
-.up .landed .picture figcaption { padding: 6px 24px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container (min-aspect-ratio: 8/5) { .up .photo .picture-box { align-self: center; width: calc((100cqh - 26px) * 1.35); } }
+.up .landed .picture figcaption { padding: 8px 24px 0; text-wrap: balance; word-break: keep-all; }
 .up .landed :is(.over, .name) { flex: none; }
-.up .landed .name { padding: 0 20px; }
+.up .landed .name { padding: 0 24px; }
 /* From the artist to the end of their songs the picture keeps its size, so the name keeps the height of the artist's. */
 .up .landed:not(.duel) .name { display: flex; flex-direction: column; justify-content: flex-end; height: var(--text); }
 .up .landed .photo ~ .over:empty { display: block; min-height: 28px; }
@@ -48,7 +48,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side .landed .picture { position: absolute; right: calc(100% + 40px); bottom: calc(var(--line) - var(--head) - var(--h) + 40px); width: var(--picture); }
 .side .landed .picture-box { flex: none; aspect-ratio: 4 / 5; }
 .side .landed .picture figcaption { width: max-content; max-width: calc(var(--w) - var(--x)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, or the picture would move up into the header */
-.short .landed .picture { right: calc(100% + 24px); bottom: calc(var(--line) - var(--head) - var(--h) + 20px); }
+.short .landed .picture { right: calc(100% + 24px); bottom: calc(var(--line) - var(--head) - var(--h) + 16px); }
 
 /* A showdown: the finalists where the picture was. */
 .finalists { text-align: left; }
@@ -57,7 +57,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .finalists b { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .finalists .lead b { font-weight: 600; }
 .finalists .empty { color: var(--mid); }
-.hits { display: flex; flex: none; gap: 6px; }
+.hits { display: flex; flex: none; gap: 8px; }
 .hits i { width: 4px; height: 18px; background: var(--rule); }
 .hits .on { background: var(--accent); }
 .up .duel { padding: 0 24px; }
@@ -76,19 +76,19 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* ---------- watch ---------- */
 .up .watch .player-slot { width: min(100%, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; }
-.up .watch-text { width: min(100% - 48px, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; padding: 20px 0 16px; }
+.up .watch-text { width: min(100% - 48px, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; padding: 16px 0; }
 .up:not(.tight) .player-slot:has(.auto-paused, .tap-to-play) :is(.auto-paused, .tap-to-play) { margin-inline: 24px; }
 .tight .watch-text { width: calc(100% - 48px); padding-top: 8px; }
-.tight .watch-text .new { margin-top: 6px; }
+.tight .watch-text .new { margin-top: 4px; }
 .tight .watch-text .text-btn { margin-top: 0; }
 .tight .watch-text h2 { font-size: 28px; }
-.tight .watch-text :is(h2.long, .by) { font-size: 20px; }
+.tight .watch-text h2.long { font-size: 20px; font-stretch: 75%; }
 .tight .watch-text .by { margin-top: 4px; font-size: 17px; }
-.side .watch { width: min(100% - var(--x) - 32px, max(280px, (var(--h) - 190px) * 16 / 9)); margin-left: var(--x); padding-bottom: 24px; }
+.side .watch { width: min(100% - var(--x) - 40px, max(280px, (var(--h) - 190px) * 16 / 9)); margin-left: var(--x); padding-bottom: 24px; }
 .side .watch-text { position: relative; padding-top: 24px; }
 .side .watch-text h2 { font-size: 56px; }
 .side .watch-text h2.long { font-size: 40px; }
-.short .watch { display: grid; grid-template-columns: minmax(200px, max(280px, (var(--h) - 24px) * 16 / 9)) minmax(140px, 1fr); gap: 20px; width: auto; margin-right: 8px; }
+.short .watch { display: grid; grid-template-columns: minmax(200px, max(280px, (var(--h) - 24px) * 16 / 9)) minmax(140px, 1fr); gap: 16px; width: auto; margin-right: 8px; }
 .short .watch-text { padding-top: 0; }
 .short .watch-text :is(h2, h2.long) { font-size: 20px; line-height: 1.15; }
 .short .watch-text .by { margin-top: 4px; font-size: 15px; }
@@ -100,9 +100,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
 .tick input { width: 18px; height: 18px; accent-color: var(--accent); }
 /* A hundred rows: those out of sight cost the first layout nothing. Their height is known, so nothing moves when they come. */
-.chart li { content-visibility: auto; contain-intrinsic-height: 73px; }
-.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); height: 72px; padding: 0 24px; }
-.tight .chart .row { grid-template-columns: 36px 80px minmax(0, 1fr); }
+.chart li { content-visibility: auto; contain-intrinsic-height: 89px; }
+.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); height: 88px; padding: 0 24px; } /* two lines for the title and two for who it is by */
+.chart .row-text { line-height: 1.2; text-wrap: balance; }
+.tight .chart .row { grid-template-columns: 36px 80px minmax(0, 1fr); column-gap: 8px; }
 .tight .chart img { width: 80px; height: 45px; }
 .chart img { width: 96px; height: 54px; object-fit: cover; background: #000; }
 .chart .row-score { display: none; }
@@ -111,10 +112,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
 .stats dt { color: var(--mid); font-size: 14px; }
 .stats dd { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.side :is(.chart-head, .method) { padding-inline: var(--x) 32px; }
-.side .chart { padding: 0 32px 0 calc(var(--x) - 20px); }
-.side .chart li { contain-intrinsic-height: 93px; border-image: linear-gradient(90deg, transparent 20px, var(--rule) 20px) 1; } /* the line begins where the text does, the mark of the row stands before it */
-.side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 20px; height: 92px; }
+.side :is(.chart-head, .method) { padding-inline: var(--x) 40px; }
+.side .chart { padding: 0 40px 0 calc(var(--x) - 24px); }
+.side .chart li { contain-intrinsic-height: 93px; border-image: linear-gradient(90deg, transparent 24px, var(--rule) 24px) 1; } /* the line begins where the text does, the mark of the row stands before it */
+.side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 16px; height: 92px; padding-right: 0; }
 .side .chart .row-rank { font-size: 40px; }
 .side .chart img { width: 128px; height: 72px; }
 .side .chart b { font-size: 20px; }
@@ -128,7 +129,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .col-dial b { font-size: 72px; line-height: 1; letter-spacing: -.04em; }
 .col-dial span { color: var(--mid); }
 .col-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.col-tools input { flex: 1 1 160px; min-width: 0; min-height: 40px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-size: 17px; }
+.col-tools input { flex: 1 1 160px; min-width: 0; min-height: 44px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-size: 17px; }
 .col-tools input::placeholder { color: var(--mid); opacity: 1; }
 .col-list .hint { position: static; margin-top: 16px; text-align: left; }
 .won-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 16px; margin-top: 24px; }

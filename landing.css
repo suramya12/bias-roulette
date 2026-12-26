@@ -35,7 +35,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .home-text { left: calc(64px + var(--safe-left)); right: auto; top: 50%; width: var(--home-w); transform: translateY(-50%); }
 .side .home-text h1 { font-size: 72px; }
 .side .home-text p { margin-top: 24px; font-size: 20px; }
-.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(14px + var(--safe-top)); }
+.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); }
 .short .home-text, .short header { left: calc(24px + var(--safe-left)); }
 .short header { top: calc(4px + var(--safe-top)); }
 .short .home-text h1 { font-size: 40px; }

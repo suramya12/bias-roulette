@@ -36,7 +36,7 @@
 .cup-video { max-width: 620px; margin-bottom: 16px; }
 .cup-video .now { padding-top: 8px; font-size: 15px; overflow-wrap: anywhere; }
 .cup-set { display: flex; flex-wrap: wrap; gap: 0 40px; margin-top: 16px; }
-.cup-chips { display: flex; align-items: center; gap: 16px; color: var(--mid); font-size: 15px; }
+.cup-chips { display: flex; align-items: center; gap: 24px; color: var(--mid); font-size: 15px; }
 
 /* ---------- the bracket ---------- */
 .cup-tree { margin-top: 24px; }
