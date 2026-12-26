@@ -39,8 +39,10 @@ import { Dial, readColors, reduced } from './dial.js';
 import { mod } from './spin-motion.js';
 
 const LEVELS = ['idle', 'landed', 'watch', 'list', 'pair', 'away'];
-const LONG = 33.6; // a marked tick, in pixels
-const DOUBLE = 450; // ms: so far apart are two presses that both count
+// a marked tick, in pixels
+const LONG = 33.6;
+// ms: so far apart are two presses that both count
+const DOUBLE = 450;
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
 /**
@@ -52,7 +54,8 @@ const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const side = W > H * 1.05, short = side && H < 520, pair = level === 'pair', names = level === 'idle' || level === 'landed' || pair ? 1 : 0, long = pair ? 20 : LONG;
   if (!side) {
-    const wide = W >= 600, tight = H < 720, head = 104 + top, R = Math.max(W * 1.25, 440), low = H < 800 && !names; // on a phone that is not tall the dial sinks when there is something to read above it
+    // on a phone that is not tall the dial sinks when there is something to read above it
+    const wide = W >= 600, tight = H < 720, head = 104 + top, R = Math.max(W * 1.25, 440), low = H < 800 && !names;
     const hubTop = H - (pair ? clamp(H * 0.128, 72, 132) : low ? clamp(H * 0.12, 64, 88) : clamp(H * 0.2, 112, 184));
     const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), pair: hubTop - (wide ? 58 : 50), away: H + 60 }[level] ?? hubTop - (low ? 40 : 54);
     const out = names && !pair ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
@@ -65,7 +68,8 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = (short ? 24 : 64) + left, edge = hubX - (short ? 44 : 72);
   const rim = { idle: W * 0.61, pair: hubX - long - 24 - clamp(W * 0.078, 72, 132), away: W + 60 }[level] ?? edge;
   // A photo is 500 pixels wide, so it is never shown larger.
-  const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 44 : 64)) * 0.8); // with room for the line under it
+  // with room for the line under it
+  const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 44 : 64)) * 0.8);
   const nameX = level === 'landed' ? x + pictureW + (short ? 24 : 40) : x;
   return {
     geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, long, names: level === 'idle' || pair ? 1 : 0, out: names && !pair ? rim - nameX : 16,
@@ -87,7 +91,8 @@ export function measure() {
 /** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
 export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
-  let current = null, area = null, pressed = -Infinity, chase = null; // chase: the index the dial runs along to
+  // chase: the index the dial runs along to
+  let current = null, area = null, pressed = -Infinity, chase = null;
   const quiet = () => reduced.matches || document.hidden;
 
   const dial = new Dial(canvas, {
@@ -101,13 +106,15 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     grab(event) {
       if (!current || current.state.off) return false;
       chase = null;
-      if ((dial.turning.moving && !current.byHand) || current.busy) { press(event); return false; } // a press on a turning dial stops it, like the hub
+      // a press on a turning dial stops it, like the hub
+      if ((dial.turning.moving && !current.byHand) || current.busy) { press(event); return false; }
       return !!(current.on.turned || current.on.flick);
     },
     async drop(speed, moved, first) {
       const desk = current;
       if (moved && Math.abs(speed) > 9 && desk.on.flick?.(speed)) return;
-      if (moved && !desk.on.turned) { moving(desk, dial.turning.glide(first - Math.round(dial.turning.p))); return; } // not a throw, and no name to choose: back it goes
+      // not a throw, and no name to choose: back it goes
+      if (moved && !desk.on.turned) { moving(desk, dial.turning.glide(first - Math.round(dial.turning.p))); return; }
       if (await moving(desk, dial.turning.settle()) !== null && moved) desk.on.turned?.(dial.turning.index);
     },
     tap(by) { if (current.on.turned) current.turn(by); else dial.turning.settle(); },
@@ -157,7 +164,8 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     hub.hidden = level === 'away';
     const held = document.activeElement === tuner;
     tuner.hidden = hub.hidden || !current.on.turned;
-    if (held && tuner.hidden && !hub.hidden) current.focusHub(); // a press on the slider began a round: the keyboard goes on at the hub
+    // a press on the slider began a round: the keyboard goes on at the hub
+    if (held && tuner.hidden && !hub.hidden) current.focusHub();
     current.on.place?.(box);
   }
 
@@ -166,20 +174,24 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     if (label.textContent !== words) label.textContent = words;
     hub.classList.toggle('long', words.length > 11);
     hub.classList.toggle('lines', words.length > 14);
-    hub.setAttribute('aria-disabled', String(off)); // `disabled` would drop the focus
+    // `disabled` would drop the focus
+    hub.setAttribute('aria-disabled', String(off));
     document.body.classList.toggle('dark-hub', dark);
   }
 
   function press(event) {
     if (!current || current.state.off) return;
-    const now = event.timeStamp; // when it was pressed: a slow computer may get here much later
-    if (now - pressed < DOUBLE && (current.moving || current.busy)) return; // the second half of a double click
+    // when it was pressed: a slow computer may get here much later
+    const now = event.timeStamp;
+    // the second half of a double click
+    if (now - pressed < DOUBLE && (current.moving || current.busy)) return;
     pressed = now;
     sound.unlock();
     current.state.press?.(event);
   }
   hub.addEventListener('click', press);
-  hub.addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); }); // a held key is one press
+  // a held key is one press
+  hub.addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); });
 
   const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, PageDown: 10, PageUp: -10 };
   document.addEventListener('keydown', (event) => {
