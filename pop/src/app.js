@@ -205,5 +205,6 @@ async function init(whole) {
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });
   setMode(parseHash(location.hash));
   // What is here from an earlier visit costs nothing, so then every song is known from the start.
-  if (await catalogue.stored().catch(() => false)) ('requestIdleCallback' in globalThis ? requestIdleCallback : setTimeout)(rest);
+  // Nobody waits for this look: the tabs answer once init() is done.
+  catalogue.stored().then((kept) => { if (kept) ('requestIdleCallback' in globalThis ? requestIdleCallback : setTimeout)(rest); }, () => {});
 }

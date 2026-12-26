@@ -93,6 +93,16 @@ export default [...SIZES.map((at) => ({
     assert.ok(seen.rows.some((rank) => Math.abs(rank - 1 - seen.now) <= 1), JSON.stringify(seen));
   },
 }, {
+  name: 'lists: a tab answers as soon as a side can be spun, however long the browser looks in its cache', seconds: 3,
+  async run(page) {
+    const { evaluate, until, cdp } = page;
+    await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'if (globalThis.caches) caches.match = () => new Promise(() => {});' });
+    await open(page, kpop, '#roulette');
+    await evaluate('document.querySelector("#tab-top100").click()');
+    await until(chartReady, 3000);
+    assert.equal(await evaluate('document.querySelector("#top100").checkVisibility()'), true);
+  },
+}, {
   name: 'lists: Back returns to the same place of the Collection', seconds: 12,
   async run(page) {
     const { evaluate, until, click, key, size } = page;
