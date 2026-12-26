@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 1665 / 1665; resolved 1342; flagged 4; dropped 323.
-Artists: stars 118; voices 0; dropped 10.
+Processed 1691 / 1691; resolved 1368; flagged 4; dropped 323.
+Artists: stars 120; voices 0; dropped 10.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -1347,6 +1347,32 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tararara | The Bhootnii: nxYD\_JAU6fw | Zee Music Company | Tararara - The Bhootnii \| Sanjay D, Mouni R, Sunny, Palak \| Mika Singh, ICONYK, UpsideDown, Sidhaant
 - First Sight Wala Love | Single: Alt8\_raWaUY | T-Series | First Sight Wala Love \(Music Video\): Aparshakti Khurana Feat. Nikita Dutta \| Bhushan Kumar
 - Kuppan | Gangers: AbyEWpk5xgM | Saregama Tamil | Kuppan - Video Song \| Gangers \| Sundar C \| Vadivelu \| Catherine Tresa \| C. Sathya
+- Mahakaal Mahakaali | The Bhootnii: Oxg-jUJNvPo | Zee Music Company | Mahakaal Mahakaali - The Bhootnii \| Sanjay D, Mouni R, Sunny, Palak \| Hansraj Raghuwanshi \| Shabbir
+- Single Salma \(Title Track\) | Single Salma: 6-9Mk0gEaOE | Zee Music Company | Single Salma - Title Track \| Huma Qureshi, Shreyas Talpade, Sunny Singh \| Sohail S, Shahid, Nachiket
+- Unpredictable | Game Changer: 9FCP6sbU1Ek | Saregama Telugu | Unpredictable - Lyrical Video \| Game Changer \| Ram Charan, Kiara Advani \| Thaman S \| Shankar
+- Anju Vanna Poove | Thug Life: vq-U9OhULmw | Saregama Tamil | Anju Vanna Poove - Video Song \| Thug Life \| Kamal Haasan \| Mani Ratnam \| STR \| Trisha \| AR Rahman
+- Affair | Maalik: 7xabwIYMAeA | Tips Official | Affair \| Maalik \| Rajkummar Rao, Manushi Chhillar \|Khesari Lal Yadav,Sachin - Jigar, Shradha,Amitabh
+- Aagasa Veeran | Thalaivan Thalaivii: -ka25Df5TJ8 | Think Music India | Aagasa Veeran \| Thalaivan Thalaivii \| Vijay Sethupathi, Nithya Menen\| Pandiraaj \| Santhosh Narayanan
+- Jiya Laage Na | Single: n2yjNrf0768 | T-Series | Jiya Laage Na \(Song\): Aditya Rikhari \| Shirley Setia \| Ravator \| Tusharr K, Heli D \| Bhushan Kumar
+- Nazar Battu | Son of Sardaar 2: a15yp0ZPwSY | T-Series | SON OF SARDAAR 2 \| Nazar Battu \(Song\) \| Ajay Devgn \| Mrunal Thakur \| Jubin Nautiyal \| Harsh, Pranav
+- Aachaley | Tourist Family: DVi2zBYzKX4 | Think Music India | Aachaley - Video Song \| Tourist Family \| Sasikumar \| Simran \| Sean Roldan \| Abishan Jeevinth
+- Dhop | Game Changer: -7cxvXxms-g | Saregama Telugu | Dhop - Video Song \| Game Changer \| Ram Charan, Kiara Advani \| Thaman S \| Shankar
+- Sri-Kala-Hasti | Kannappa: trCECj0rxcE | T-Series | Sri-Kala-Hasti Lyrical Video Song \| Kannappa - Hindi \| Akshay Kumar \| Kajal Aggarwal\| Vishnu Manchu
+- Hutt Badmaash | Bhool Chuk Maaf: sneBiIbUchA | Sony Music India | Hutt Badmaash \| Bhool Chuk Maaf \| Rajkummar Rao, Wamiqa Gabbi \| Tanishk, Chidi, Pravesh, Shaan
+- Barsaat Aa Gayi | Single: \_SBMdKbypnQ | UMusicIndiaVEVO | Barsaat Aa Gayi \(Video\) Hina Khan, Shaheer Sheikh \| Javed-Mohsin \| Shreya Ghoshal, Stebin B\| Kunaal
+- Mugai Mazhai | Tourist Family: YLSyrpy\_fO0 | Think Music India | Mugai Mazhai \| Tourist Family \| Sasikumar, Simran \| Sean Roldan \| Saindhavi \| Abishan Jeevinth
+- Jhootha | Ikk Kudi: atp-26fsjZI | Speed Records | Jhootha \| Juss & Jyotica Tangri \| Ikk Kudi \| Shehnaaz Gill \| Latest Punjabi Song 2025
+- Sasa Sasa | Wolf: 3iGkJLJteV0 | T-Series Tamil | Sasa Sasa Video \| Wolf \| Prabhu Deva,Anasuya B, Raai Laxmi \| Amrish \| Hari Charan \| Vinoo Venketesh
+- Majbooriyan | Mrs.: FhbjzWvc2jE | Zee Music Company | Majbooriyan \| Mrs. \| Sanya Malhotra, Nishant Dahiya \| Rehaa \| Faizan Hussain \| Arun Kumar
+- O Maara | Thug Life: A2sjgJej9e8 | Saregama Tamil | O Maara - Video Song \| Thug Life \| Kamal Haasan \| Mani Ratnam \| STR \| Trisha \| AR Rahman
+- Mallanna Digi Rara | Odela 2: u\_5KIYlCufI | Aditya Music | Mallanna Digi Rara Full Video \| Odela 2 \| Tamannaah \| Sampath Nandi \| Ashok Teja \|Aniruddha \|D Madhu
+- Tharalitha Yaamam | The Pet Detective: oYjIR07ZJDM | Think Music India | Tharalitha Yaamam \| The Pet Detective \| Sharaf U Dheen, Anupama \| Rajesh Murugesan\| Praneesh Vijayan
+- Janma Janmala Bandham | Subham: nnlOshlBYhw | Zee Music South | Janma Janmala Bandham \(The Clock Strikes 9\) \| Subham \| Samantha \| Bianca, Zain \| Clinton \| Abhiram M
+- Ore Vaanam | Tourist Family: oxjOhkzvSek | Think Music India | Orey Vaanam \| Tourist Family \| Sasikumar,Simran \| Sean Roldan \| Yuvan Shankar Raja \|Abishan Jeevinth
+- Taikhaane Mein | Sikandar: Sw79Q--6-0Q | Zee Music Company | Taikhaane Mein \| Sikandar \| Salman Khan & Rashmika Mandanna \| Pritam, Vishal Mishra, SOM
+- Kudi Kaun Ae | Six Each: SG-5RMHtcgM | Speed Records | Kudi Kaun Ae \| Gulab Sidhu Ft. Hardeep Grewal \| Mandy Takhar \| Six Each \| New Punjabi Songs 2025
+- Thera Para Odikko | The Pet Detective: NOgLOlEKGuA | Think Music India | Thera Para Odikko \| The Pet Detective \| Sharaf U Dheen, Anupama \|Rajesh Murugesan \| Praneesh Vijayan
+- La La La | The Pet Detective: d3nuStEcRfE | Think Music India | La La La \| The Pet Detective \|Sharaf U Dheen, Anupama Parameswaran\|Rajesh Murugesan\|Praneesh Vijayan
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -1685,10 +1711,10 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Shamita Shetty (stars): 1
 - Diana Penty (stars): 1
 - Ayesha Takia (stars): 1
-- Mandy Takhar (stars): 2
 - Warina Hussain (stars): 1
-- Shirley Setia (stars): 1
+- Shirley Setia (stars): 2
 - Sargun Mehta (stars): 1
 - Lauren Gottlieb (stars): 2
+- Hina Khan (stars): 1
 
 ## Unknown channels
