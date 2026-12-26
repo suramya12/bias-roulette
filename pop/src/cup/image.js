@@ -2,14 +2,14 @@
 // In a chat it is as small as a stamp, so it says one thing: the champion, as large as the name allows. Under it the dial
 // of the page, at rest. A video still is drawn whole, with nothing on it. A photo carries its author and licence, like on the page.
 import { spoken } from './parts.js';
-import { Dial, linesOf } from '../dial.js';
-import { FAMILY, POSTER, fitName, fitPoster } from '../type.js';
+import { Dial } from '../dial.js';
+import { FAMILY, POSTER, fitName, fitPoster, linesOf } from '../type.js';
 
 const W = 1080, H = 1350, PAD = 72, RIM = 1124;
 // the dial on a picture: how much larger than on the page, and there the pixels between ticks and the ticks of a name
 const K = 2.5, PITCH = 14, ZONE = 8;
 // As in src/look.css, for light pages. A picture does not turn dark with the page: it goes to somebody else.
-const GROUND = '#e6e8ea', FACE = '#f8f9f9', INK = '#14171a', MID = '#53595f', SLEEVE = '#14171a', DIM = '#767c82';
+const GROUND = '#e6e8ea', FACE = '#f8f9f9', INK = '#14171a', MID = '#53595f', SLEEVE = '#14171a', DIM = '#8b9197';
 const ACCENT = { kpop: '#d81e62', pop: '#cf4206', anime: '#1f57e0', bollywood: '#06805a' };
 
 /** The picture at this address, or null when it does not come in time. Read with CORS, so the canvas stays readable. */
@@ -95,7 +95,7 @@ function write(ctx, text, y, { size, least = 22, weight = 500, color = INK, most
   for (; ; size -= 2) {
     ctx.font = `${weight} ${size}px ${FAMILY}`;
     ctx.letterSpacing = '0px';
-    lines = linesOf(ctx, text, width);
+    lines = linesOf(text, width, (part) => ctx.measureText(part).width);
     if (lines.length <= most || size - 2 < least) break;
   }
   const high = Math.min(lines.length, most) * size * 1.2, top = up ? y - high : y;

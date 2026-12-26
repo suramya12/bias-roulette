@@ -17,11 +17,11 @@ import { EASE, button, createDeck, creditOf, el, fill, linesIn, preload, setPlay
 import { fitName } from '../type.js';
 
 // ms: the one that is out goes, the next two come. Together under 400
-const LEAVE = 150, ENTER = 200;
+const LEAVE = 130, ENTER = 180;
 // ms: how long the answer of the dial stands
 const SAID = 1000;
 // a second tap meant for the last pair must not choose from the new one
-const GUARD = 200;
+const GUARD = 180;
 
 export function createView(section, context) {
   const { config, sound, win, createPlayer } = context, desk = context.desk(section);
@@ -203,7 +203,7 @@ export function createView(section, context) {
   function meet(size) {
     const rows = stage.classList.contains('rows');
     sides.forEach(({ node }, side) => node.animate(slide(`translateX(${rows || side ? 40 : -40}px)`), { duration: ENTER, easing: EASE }));
-    if (size <= 4 && now().index === 0) heading.animate(slide('translateY(16px)'), { duration: 380, easing: EASE });
+    if (size <= 4 && now().index === 0) heading.animate(slide('translateY(16px)'), { duration: ENTER, easing: EASE });
   }
 
   function announce(before = '') {

@@ -2,6 +2,7 @@
 // How it moves is in spin-motion.js, where it stands on the page and what the hub does is in stage.js.
 // Modes do not use this file: they ask the stage (redesign note in modes.js, "desk").
 import { Turning, mod } from './spin-motion.js';
+import { linesOf } from './type.js';
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const TAU = Math.PI * 2;
@@ -12,15 +13,6 @@ const smooth = (x, from, to) => { const t = clamp((x - from) / (to - from), 0, 1
 const turnOf = (angle) => angle - TAU * Math.round(angle / TAU); // the short way round
 
 // ---------- text in the font that ctx has ----------
-/** Lines no wider than `room`. A word that is wider gets a line of its own. */
-export function linesOf(ctx, text, room) {
-  const lines = [];
-  for (const word of text.split(' ')) {
-    const next = `${lines.at(-1)} ${word}`;
-    if (lines.length && ctx.measureText(next).width <= room) lines[lines.length - 1] = next; else lines.push(word);
-  }
-  return lines;
-}
 /** The beginning of a text that is wider than `room`, with an ellipsis. */
 function shorten(ctx, text, room) {
   let short = text;
@@ -342,7 +334,7 @@ export class Dial {
     let font, lines;
     for (const style of ['', 'condensed ']) {
       font = ctx.font = `600 ${style}${size}px ${FONT}`;
-      lines = linesOf(ctx, name, room);
+      lines = linesOf(name, room, (text) => ctx.measureText(text).width);
       if (lines.length <= most && !lines.some(wide)) return { font, lines };
     }
     return { font, lines: [...lines.slice(0, most - 1), lines.slice(most - 1).join(' ')].filter(Boolean).map((line) => (wide(line) ? shorten(ctx, line, room) : line)) };

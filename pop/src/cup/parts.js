@@ -1,8 +1,7 @@
 // Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
 import * as G from '../game.js';
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
-import { FAMILY, bare, fitName, fitPoster } from '../type.js';
-import { linesOf } from '../dial.js';
+import { FAMILY, bare, fitName, fitPoster, linesOf } from '../type.js';
 import { photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
 import { codeOf } from './link.js';
@@ -34,7 +33,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
+    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, by: 'Left after this cup was drawn', model: { kind, title } }; }
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
@@ -94,10 +93,11 @@ function sharpen(img, who, w) {
 export function fill(box, who, size) {
   const src = pictureOf(who), plain = () => words(box, who.songs ?? [who.name.toUpperCase()], size);
   box.classList.remove('words');
+  box.classList.toggle('left', !!who.gone);
+  box.style.fontSize = '';
   box.classList.toggle('photo', !!who.photo);
   box.style.padding = '';
-  // the words are below already
-  if (who.gone) { box.replaceChildren(); return; }
+  if (who.gone) { box.style.fontSize = `${Math.round(Math.min(72, size.w * 0.2))}px`; box.replaceChildren('Gone'); return; }
   if (!src) { plain(); return; }
   const img = image();
   img.addEventListener('error', () => { if (img.isConnected) plain(); }, { once: true });
@@ -118,7 +118,15 @@ export function creditOf(who) {
   line.append(from, rest);
   return line;
 }
-export const card = (who) => makeCard(who.model);
+export function card(who) {
+  const node = makeCard(who.model);
+  if (who.gone) {
+    const box = node.firstChild;
+    box.className = `pic cup-pic left ${who.kind === 'song' ? 'still' : ''}`;
+    box.textContent = 'Gone';
+  }
+  return node;
+}
 /** "Dynamite by BTS", for screen readers and labels. */
 export const spoken = (who) => (who.kind === 'song' && who.song?.by ? `${who.title} by ${who.song.by}` : who.title);
 
@@ -127,7 +135,7 @@ const pen = document.createElement('canvas').getContext('2d');
 /** How many lines this text takes. Infinity: one of its words is wider than a line. */
 export function linesIn(text, w, font) {
   pen.font = `${font} ${FAMILY}`;
-  const lines = linesOf(pen, text, w);
+  const lines = linesOf(text, w, (part) => pen.measureText(part).width);
   return lines.some((line) => pen.measureText(line).width > w) ? Infinity : lines.length;
 }
 /** Lengths in pixels for the styles: { pw: 120 } -> --pw. Rounded down, so that two that fit side by side still do. */

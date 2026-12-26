@@ -89,7 +89,7 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     };
     const send = button('text-btn pull', friend ? 'Send yours back' : 'Send to a friend', async () => {
       if (!navigator.share) { copy(); return; }
-      try { await navigator.share({ url, text: `My ${config.label} champion: ${spoken(shown.champion)}. ${shown.about}` }); }
+      try { await navigator.share({ url, text: `${shown.champion.gone ? '' : `My ${config.label} champion: ${spoken(shown.champion)}. `}${shown.about}` }); }
       catch (error) { if (error?.name !== 'AbortError') copy(); }
     });
     const save = button('text-btn cup-save', 'Save picture', async () => {
@@ -105,7 +105,7 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
       }
       save.removeAttribute('aria-disabled');
     });
-    return [send, save];
+    return shown.champion.gone ? [send] : [send, save]; // a picture of nobody is not one to keep
   }
   /** A short answer under the buttons. isNew: with the mark of something that was won. */
   function tell(text, isNew = false) {

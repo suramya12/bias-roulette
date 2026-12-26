@@ -39,8 +39,8 @@
 .cup-pic.words :is(.poster, .poster > span) { overflow-wrap: anywhere; }
 .cup-pic .poster > span { display: block; letter-spacing: -.03em; }
 .cup-pic .poster.running > span { display: inline; }
-/* --dim is for large type, and these songs can stand in small type. */
-.cup-pic .dim { color: #8b9197; }
+/* In a running poster every other song is paler. */
+.cup-pic .dim { color: var(--dim); }
 .cup-pic img { width: 100%; height: 100%; }
 .cup-pic.photo img { object-fit: cover; object-position: 50% 8%; }
 .cup-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding-top: 8px; }
@@ -75,7 +75,8 @@
 }
 
 .side .cup-sleeve small { -webkit-line-clamp: 3; }
-.gone .cup-pic { background: var(--rule); }
+/* No longer in the deck: a place that is empty on purpose, not a picture that failed to load. */
+.cup-pic.left { display: flex; align-items: flex-end; padding: 8px 16px; background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--mid); font-weight: 700; font-stretch: 75%; letter-spacing: -.03em; line-height: 1; }
 .gone .cup-sleeve strong { color: var(--mid); }
 
 /* One above the other. */
