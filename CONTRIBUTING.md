@@ -172,7 +172,7 @@ Photos are freely licensed pictures from Wikimedia Commons, and each names its p
 | Pop & Latin | `npm run pop:portraits` | Name the file in `FILE`, at the top of `pop/scripts/portraits.mjs` |
 | Bollywood | `npm run bollywood:portraits` | Name the article in `article`, at the top of `bollywood/scripts/portraits.mjs` |
 
-Each asks for everybody on its side, one after the other, and takes about ten minutes. Read `git diff` before you commit: a photo that changed on Wikipedia changes here too.
+Each asks for everybody on its side, slowly, one after the other: about half an hour for K-pop. It writes the whole file again, so read `git diff` before you commit. A photo that changed on Wikipedia changes here too, and one is missing when Wikipedia did not answer. Keep the lines of your artist, and put back the others with `git checkout -p`.
 
 ## Add a set
 
