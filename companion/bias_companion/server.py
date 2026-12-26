@@ -24,8 +24,8 @@ from .toolcheck import check
 
 WEB = Path(__file__).resolve().parent / "web"
 WEB_FILES = {file.name for file in WEB.iterdir() if file.suffix in (".js", ".css")}
-MAX_BODY = 512 * 1024
-MAX_SONGS = 20_000  # more than the game has, so the whole Collection fits in one request
+MAX_BODY = 2 * 1024 * 1024
+MAX_SONGS = 100_000  # more than the game has, so the whole Collection fits in one request
 CLOSED = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Bias Roulette</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;box-sizing:border-box;
 background:#0c0c10;color:#fbfafc;font:18px/1.5 system-ui,sans-serif}main{max-width:34rem}h1{font-size:1.6rem;margin:0 0 .5rem}code{color:#c3fa67}</style>

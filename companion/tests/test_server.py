@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from bias_companion import desktop, space
-from bias_companion.server import Companion
+from bias_companion.server import MAX_SONGS, Companion
 from bias_companion.sitefiles import NEVER, TYPES, Site, find_site
 
 SONG = "quick______"
@@ -143,8 +143,8 @@ def test_a_collection_of_the_whole_game_can_be_queued(server, monkeypatch):
     assert len(everything) > 5000
     status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": everything})
     assert status == 200 and json.loads(body)["added"] == len(everything)
-    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": everything[:1] * 20_001})
-    assert status == 409 and json.loads(body)["error"] == "At most 20,000 songs can be added at once."
+    status, body, _ = ask(server, "/_companion/jobs", "POST", {"ids": everything[:1] * (MAX_SONGS + 1)})
+    assert status == 409 and json.loads(body)["error"] == f"At most {MAX_SONGS:,} songs can be added at once."
 
 
 def test_a_song_goes_from_click_to_file(server, until):
@@ -234,7 +234,9 @@ def test_the_public_site_has_no_trace_of_the_companion():
     assert len(files) > 30 and root / "src/progress.js" in files
     for file in files:
         text = file.read_text(encoding="utf-8").lower()
-        assert not [word for word in ("companion", "yt-dlp", "127.0.0.1", "localhost") if word in text], file
+        # The word itself may stand in the title of a song: "Constant Companion".
+        words = ("yt-dlp", "127.0.0.1", "localhost") + (() if "data" in file.relative_to(root).parts else ("companion",))
+        assert not [word for word in words if word in text], file
 
 
 def test_a_list_of_songs_in_use_gets_an_answer(server):
