@@ -41,7 +41,7 @@ python3 -m venv .venv
 - **Collection** offers to save the songs you collected.
 - Your cards here are separate from those on the public site. To bring those here, open **Settings** there and choose **Save to a file**, then open the queue here and choose **Add a progress file**.
 
-Songs go to `Music/Bias Roulette`, one folder per genre. `--library DIR` picks another place. Close the companion whenever you like: the queue goes on at the next start.
+Songs go to `Music/Bias Roulette`, one folder for each side of the game. `--library DIR` picks another place. Close the companion whenever you like: the queue goes on at the next start.
 
 ## Command line
 
@@ -92,9 +92,13 @@ This writes a package with the game inside to `companion/dist`. Install it there
 
 ## Tests
 
+In the folder `companion`, with the environment from above (on Windows `.venv\Scripts\python`):
+
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest                                  # no network: a stand-in does the download
-python -m pytest -m real                          # downloads the open film from YouTube, about 30 MB
-node tests/browser.mjs                            # the buttons in Chrome; PYTHON=path/to/python if needed
+.venv/bin/python -m pip install -e ".[test]"
+.venv/bin/python -m pytest                        # 3 minutes, no network: a stand-in does the download
+.venv/bin/python -m pytest -m real                # downloads the open film from YouTube, about 30 MB
+node tests/browser.mjs                            # the buttons in Chrome
 ```
+
+The last one takes the `python` of your computer. `PYTHON` names another one, for example the one in `.venv`.
