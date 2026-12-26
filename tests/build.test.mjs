@@ -27,6 +27,7 @@ test('the built folder is complete, holds only what a visitor needs, and has no 
     for (const file of files.filter((name) => /\.(html|js|css|json|webmanifest|svg|txt)$/.test(name))) {
       const text = await readFile(path.join(site, file), 'utf8');
       assert.doesNotMatch(text, file.endsWith('.json') ? /bias.companion|yt-dlp/i : /companion|yt-dlp/i, file);
+      assert.doesNotMatch(text, /localhost|127\.0\.0\.1/i, `${file}: the address of a program on the visitor's computer`);
     }
     const unwanted = files.filter((file) => /(^|\/)(scripts|tests?|companion|\.github|art)\//.test(file) || /\.(mjs|md|py|csv)$/.test(file));
     assert.deepEqual(unwanted, [], 'only what a visitor needs');

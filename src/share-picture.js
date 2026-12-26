@@ -27,10 +27,12 @@ export async function newPage() {
   return ctx;
 }
 
+/** Nobody else can open these: a name without a dot, a number, and the endings that are kept for one computer or network. */
+const PRIVATE = /^[^.]*$|[\d\]]$|\.(local(host)?|lan|internal|test)$/;
 /** The address under the word on the hub. A copy of the game on your own computer or network has none that a friend could open. */
 export function addressOf(page = location) {
   const { protocol, hostname, host, pathname } = page;
-  if (protocol !== 'https:' || /^(localhost|127\..*|\[::1\])$|\.(localhost|local|test)$/.test(hostname)) return '';
+  if (protocol !== 'https:' || PRIVATE.test(hostname)) return '';
   return (host + pathname).replace(/(index\.html)?$/, '').replace(/\/$/, '');
 }
 
