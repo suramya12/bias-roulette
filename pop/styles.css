@@ -26,7 +26,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .up .take { align-self: center; }
 .up .hint { margin-bottom: 4px; }
 /* On a wide window the pointer is the line under the name. It stops for a g or a y. */
-.side .name span:last-child { paint-order: stroke fill; -webkit-text-stroke: 10px var(--ground); }
+.side .name span:last-child { paint-order: stroke fill; -webkit-text-stroke: min(10px, .12em) var(--ground); }
 .side .name:has(.note) { padding-bottom: 16px; }
 .side .take { align-self: flex-start; }
 .side .hint { position: absolute; left: 0; top: calc(100% + 24px); width: min(100%, 480px); font-size: 20px; }
