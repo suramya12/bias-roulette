@@ -61,8 +61,17 @@ export default SIDES.map((side) => ({
     // Cup: songs, then artists.
     await click('#tab-cup');
     await until('document.querySelectorAll(".cup-pair .cup-sleeve").length === 2');
-    await click('.cup-chips[aria-label="Cup of what"] [aria-pressed=false]');
-    await until('document.querySelector(\'.cup-chips[aria-label="Cup of what"] button:last-of-type\').getAttribute("aria-pressed") === "true"');
+    if (await evaluate('!!document.querySelector(".cup-more")')) { // the new cup: what it is of is chosen in the sheet behind "Cups"
+      await click('.cup-more');
+      await until('document.querySelector(".cup-sheet").open');
+      await click('.cup-sheet .choice-btn:nth-of-type(2)');
+      await until('document.querySelector(".cup-sheet .choice-btn:nth-of-type(2)").getAttribute("aria-pressed") === "true"');
+      await click('.cup-start');
+      await until('!document.querySelector(".cup-sheet").open && document.querySelectorAll(".cup-pair .cup-sleeve").length === 2');
+    } else {
+      await click('.cup-chips[aria-label="Cup of what"] [aria-pressed=false]');
+      await until('document.querySelector(\'.cup-chips[aria-label="Cup of what"] button:last-of-type\').getAttribute("aria-pressed") === "true"');
+    }
     await click('#hub');
     await none('Cup');
 
