@@ -119,6 +119,9 @@
 .tight:not(.short) .has-video .cup-sleeve small::before { content: " "; }
 .side:not(.short) .has-video .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: var(--vw); margin-top: 16px; }
 .side:not(.short) .has-video .cup-side + .cup-side { border-top: 0; }
+/* A word may be wider than half a video: the narrow letter it has under a picture, and a break when that is not enough. */
+.side:not(.short) .has-video .cup-sleeve { overflow-wrap: anywhere; }
+.side:not(.short) .has-video .cup-sleeve strong.long { font-stretch: 75%; }
 .short .has-video { display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); column-gap: 16px; align-content: start; }
 .short .has-video.under { display: block; }
 .short .has-video :is(.cup-head, .cup-rail) { grid-column: 1 / -1; }

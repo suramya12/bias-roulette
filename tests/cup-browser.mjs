@@ -148,6 +148,13 @@ try {
   }
   const STORE = { kpop: 'kpop', pop: 'encore', anime: 'anime', bollywood: 'bolly' };
   const cupOn = async (side, options, hash = '#cup') => { const page = await open(`${side}/${hash}`, options); page.store = STORE[side]; await page.ready(); return page; };
+  /** A cup of sixteen songs whose titles are these two in turn, whatever the data has today. */
+  const titled = async (side, titles, options) => {
+    const ids = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool).songs.slice(0, 16).map((song) => song.id);
+    const before = `{const ids=${JSON.stringify(ids)},titles=${JSON.stringify(titles)},real=window.fetch;window.fetch=async(u,...r)=>{const answer=await real(u,...r);if(!/data\\/data\\.json/.test(String(u?.url??u)))return answer;
+      const data=await answer.json();for(const s of data.songs){const i=ids.indexOf(s.id);if(i>=0)s.t=titles[i%2]}return new Response(JSON.stringify(data))}}`;
+    return cupOn(side, { ...options, before }, `#cup=${encodeCup('song', createCup(ids.map(codeOf)))}`);
+  };
   const noOverflow = async (page, where) => assert.deepEqual(await page.ev(`(()=>{const w=document.documentElement.clientWidth;return [document.documentElement.scrollWidth>w,...$$('.cup *').filter(n=>!n.closest('.sr-only,.cup-pic,.lost,.won,.player')&&n.getClientRects().length&&(n.getBoundingClientRect().right>w+1||n.getBoundingClientRect().left<-1)).map(n=>n.className||n.tagName)]})()`), [false], `${where}: nothing sticks out`);
   const noCutText = async (page, where) => {
     // A thumb needs 44 pixels each way.
@@ -418,14 +425,26 @@ try {
       }
     },
 
+    async 'a word that is wider than half a video stays in its column'() {
+      const page = await titled('anime', ['Fukashigi no Carte', 'Daidaidaidaidaisuki na Kimi e'], { width: 1024, height: 768 });
+      for (const [w, h] of [[1024, 768], [1440, 900], [390, 844], [320, 640]]) for (const one of [0, 1]) {
+        await page.size(w, h);
+        const where = `${one ? 'second' : 'first'}, ${w}x${h}`;
+        await page.tap('.cup-play', one);
+        await page.until(`__players.at(-1)?.playing`);
+        await bothInView(page, where); await noOverflow(page, where); await noCutText(page, where);
+        await page.shot(`word-${one}-${w}x${h}`);
+        await page.tap('.cup-play', one);
+      }
+      clean(page, 'anime');
+      await page.close();
+    },
+
     async 'titles of sixty and seventy letters leave both choices in sight beside a video, on a phone on its side'() {
       // As long as the longest two of the catalogue were on 27 December 2026, whatever is in it today.
       const LONG = ['Everything was fine because I met you in a world that was nothing special', "You're so lonely now, so you need me back by your side again"];
       for (const side of Object.keys(STORE)) {
-        const ids = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool).songs.slice(0, 16).map((song) => song.id);
-        const before = `{const ids=${JSON.stringify(ids)},long=${JSON.stringify(LONG)},real=window.fetch;window.fetch=async(u,...r)=>{const answer=await real(u,...r);if(!/data\\/data\\.json/.test(String(u?.url??u)))return answer;
-          const data=await answer.json();for(const s of data.songs){const i=ids.indexOf(s.id);if(i>=0)s.t=long[i%2]}return new Response(JSON.stringify(data))}}`;
-        const page = await cupOn(side, { width: 844, height: 390, before }, `#cup=${encodeCup('song', createCup(ids.map(codeOf)))}`);
+        const page = await titled(side, LONG, { width: 844, height: 390 });
         assert.deepEqual((await page.pair()).map((text) => text.replace(/\s+/g, ' ')), LONG, side);
         for (const one of [0, 1]) for (const [w, h] of [[844, 390], [932, 430], [667, 375]]) {
           await page.size(w, h);
