@@ -328,19 +328,24 @@ try {
 
     async 'both choices are whole and can be tapped, in every window, with and without a video'() {
       // Each list once with a cup that was drawn, and once with its longest titles: what fits there fits always.
+      // The idols with the shortest names too: a name of two letters is still as wide as a thumb.
       const longest = async (side) => {
         const { songs } = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool);
         return `#cup=${encodeCup('song', createCup([...songs].sort((a, b) => b.t.length - a.t.length).slice(0, 16).map((song) => codeOf(song.id))))}`;
       };
-      for (const [side, kind, long] of [['kpop', 0], ['anime', 1], ['pop', 1], ['bollywood', 0, 1], ['anime', 0, 1], ['pop', 0, 1], ['kpop', 0, 1]]) {
-        const page = await cupOn(side, {}, long ? await longest(side) : undefined);
-        if (kind) await page.draw(16, 1);
+      const shortest = async (side) => {
+        const { artists } = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool);
+        return `#cup=${encodeCup('artist', createCup([...artists].sort((a, b) => a.name.length - b.name.length).slice(0, 16).map((artist) => codeOf(artist.name))))}`;
+      };
+      for (const [side, kind, long] of [['kpop', 0], ['anime', 1], ['pop', 1], ['bollywood', 0, 1], ['anime', 0, 1], ['pop', 0, 1], ['kpop', 0, 1], ['kpop', 1, 1]]) {
+        const page = await cupOn(side, {}, long ? await (kind ? shortest : longest)(side) : undefined);
+        if (kind && !long) await page.draw(16, 1);
         if (kind && side === 'pop') await page.until(`$('.cup-pair .photo,.cup-pair .words')`, 'photos');
         for (const played of long ? [0, 1, 2] : [0, 12, 14]) {
           while ((await page.played()) < played) await page.choose(played % 4 ? 0 : 1);
           for (const [w, h] of SIZES) {
             await page.size(w, h);
-            const where = `${long ? 'longest ' : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
+            const where = `${long ? (kind ? 'shortest ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
             await bothInView(page, where); await noOverflow(page, where); await noCutText(page, where);
             const pictures = await page.ev(`$$('.cup-pair .cup-picture').map(n=>{const r=n.getBoundingClientRect();return {w:r.width,h:r.height,left:r.left}})`);
             if (!kind) for (const { w: wide, h: high } of pictures) assert.ok(Math.abs(wide / high - 16 / 9) < 0.02, `${where}: a still is whole, ${wide}x${high}`);
