@@ -95,15 +95,18 @@ export function createView(section, context) {
     const area = desk.area, m = now();
     if (!area || !m) return;
     const who = m.pair.map((slot) => entrants[slot]), people = deck.people(game().kind), large = m.size <= 4;
-    const small = area.side && !area.short ? 17 : 15, line = small === 17 ? 24 : 20, byLines = (one, w) => (one.by ? Math.min(area.side ? 3 : 2, linesIn(one.by, w, `400 ${small}px`)) : 0);
-    const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byLines(one, w) * line; }));
+    const small = area.side && !area.short ? 17 : 15, line = small === 17 ? 24 : 20;
+    // Film and singers in a narrow letter where that saves a line: the line goes to the picture.
+    const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.side ? 3 : 2, wide, long) }; };
+    const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
     for (const [name, value] of Object.entries({ pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead })) stage.style.setProperty(`--${name}`, `${Math.floor(value * 10) / 10}px`);
     stage.classList.toggle('rows', box.rows);
     stage.classList.toggle('beside', box.beside);
     stage.classList.toggle('large', large);
-    sides.forEach(({ title, box: frame }, i) => {
+    sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
+      by.classList.toggle('long', byIn(who[i], box.text).long);
       if (frame.dataset.of !== `${who[i].code}${box.w}${box.h}${!!who[i].photo}`) fill(frame, who[i], box);
       frame.dataset.of = `${who[i].code}${box.w}${box.h}${!!who[i].photo}`;
     });

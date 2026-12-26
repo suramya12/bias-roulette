@@ -37,7 +37,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
-      const from = item.show ?? item.film ?? '', { singers = [] } = item, singer = singers.length > 2 ? `${singers[0]} and ${singers.length - 1} more` : item.by;
+      const from = item.show ?? item.film ?? '', { singers = [] } = item, singer = singers.length > 2 ? `${singers[0]} and ${singers.length - 1} more` : item.by?.replaceAll(' \u00B7 ', ', ');
       const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }

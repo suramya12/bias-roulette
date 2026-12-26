@@ -48,6 +48,7 @@
 .cup-sleeve strong { display: inline-block; line-height: 1.06; letter-spacing: -.035em; } /* as fitName() measures it */
 .cup-sleeve strong span, .cup-large span { display: block; white-space: nowrap; }
 :is(.cup-sleeve strong, .cup-large).long { font-stretch: 75%; letter-spacing: -.02em; }
+.cup-sleeve small.long { font-stretch: 75%; }
 .cup-sleeve small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--mid); font-size: var(--by); line-height: var(--line); }
 .cup-side:has(:is(.cup-picture, .cup-sleeve):hover) strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }
 .cup-foot .cup-play { justify-content: flex-end; margin-top: -8px; font-size: 15px; }
@@ -58,7 +59,7 @@
 :is(.lit, .won) .cup-picture::after { transform: translateY(100%); }
 .cup-side:active .cup-picture:not(.off)::after { transform: translateY(100%); }
 .cup-stage:has(.lit) .cup-side:not(.lit) { opacity: .45; }
-.lost, .gone { opacity: .45; }
+.lost { opacity: .45; }
 
 :is(.up, .tight, .short) .cup-pair { margin-top: 8px; }
 /* The text beside its picture: photos of artists, and stills on an upright tablet. */
@@ -67,15 +68,16 @@
 .beside .cup-foot { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding-top: 0; }
 .beside .cup-foot .cup-play { justify-content: flex-start; margin-top: 0; }
 .beside .cup-foot .credit { margin-top: auto; }
-@media (max-width: 699px) {
-  .up .beside .cup-foot .credit { max-width: 100%; padding-top: 0; font-stretch: 75%; }
-  .up .beside .credit > span { display: block; white-space: nowrap; }
-  .up .beside .credit > .cup-from { display: flex; white-space: pre; }
-  .up .beside .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 699px), (max-height: 480px) {
+  .beside .cup-foot .credit { max-width: 100%; padding-top: 0; font-stretch: 75%; }
+  .beside .cup-foot .credit > span { display: block; white-space: nowrap; }
+  .beside .cup-foot .credit > .cup-from { display: flex; white-space: pre; }
+  .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 
 .side .cup-sleeve small { -webkit-line-clamp: 3; }
 .gone .cup-pic { background: var(--rule); }
+.gone .cup-sleeve strong { color: var(--mid); }
 
 /* One above the other. */
 .rows .cup-pair { grid-template-columns: minmax(0, 1fr); }
@@ -90,7 +92,7 @@
 .has-video .cup-side + .cup-side { border-top: 1px solid var(--rule); }
 .has-video .cup-foot { display: grid; align-items: center; min-height: 60px; padding: 4px 0; }
 .has-video .cup-verb { position: static; width: auto; height: auto; clip-path: none; color: var(--mid); font-size: 17px; }
-.has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-size: 17px !important; line-height: 1.2; }
+.has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-size: 17px !important; font-stretch: 100%; line-height: 1.2; }
 .has-video .cup-sleeve strong span { display: inline; white-space: normal; }
 .has-video .cup-foot .cup-play { justify-content: flex-end; margin-top: 0; }
 .has-video .cup-sleeve small { -webkit-line-clamp: 1; font-size: 15px; line-height: 20px; }
@@ -111,7 +113,7 @@
 .short .has-video :is(.cup-video, .cup-pair) { margin-top: 8px; }
 .short .has-video .cup-foot { grid-template-columns: minmax(0, 1fr); padding: 0; }
 .short .has-video .cup-sleeve small { -webkit-line-clamp: 1; }
-.short .has-video .cup-sleeve { overflow-wrap: anywhere; }
+.short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
 .short .has-video :is(.cup-verb, .cup-sleeve strong) { font-size: 15px !important; }
 .short .has-video .cup-foot .cup-play { justify-content: flex-start; }
 .short .has-video .playing::before { left: -8px; }
