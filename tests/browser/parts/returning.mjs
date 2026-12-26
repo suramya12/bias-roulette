@@ -43,6 +43,7 @@ export default SIDES.map((side) => ({
     await checkShown(`${side.id} Collection`);
     await key('Escape');
     await until('document.querySelector("#colItem").hidden');
+    await until(`document.activeElement.dataset.open === ${JSON.stringify(opened)}`, 3000).catch(() => {}); // the address changes a moment later, and the page has the focus until then
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
     await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
     await click('#colWon .card-open');
