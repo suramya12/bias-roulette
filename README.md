@@ -56,7 +56,7 @@ cd bias-roulette
 npm start
 ```
 
-Open the address it prints. There is nothing to install first. `npm run lan` in place of `npm start` also prints an address for a phone on the same Wi-Fi.
+Open the address it prints. There is nothing to install first. If PowerShell answers that running scripts is disabled, write `npm.cmd` in place of `npm`. `npm run lan` in place of `npm start` also prints an address for a phone on the same Wi-Fi.
 
 To put it on a server of your own, run `npm run build` and publish the folder `.cache/site`. Any web server will do.
 

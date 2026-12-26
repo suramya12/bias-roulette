@@ -25,7 +25,9 @@ cd bias-roulette
 npm start
 ```
 
-Open the address it prints. The game is plain HTML, CSS and JavaScript modules: change a file, reload the page. There is nothing to compile.
+Open the address it prints. If PowerShell answers that running scripts is disabled, write `npm.cmd` in place of `npm`, here and in all that follows.
+
+The game is plain HTML, CSS and JavaScript modules: change a file, reload the page. There is nothing to compile.
 
 `npm ci` is only for the browser checks. It installs one package, axe-core, which tests accessibility. The browser checks also need Chrome; `CHROME_PATH` names it when it is not in the usual place.
 
