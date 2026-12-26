@@ -347,6 +347,8 @@ try {
             await page.size(w, h);
             const where = `${long ? (kind ? 'shortest ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
             await bothInView(page, where); await noOverflow(page, where); await noCutText(page, where);
+            // One of these has no photo: the songs stand there in small type.
+            if (kind && long && w < 390) await scan(page, where);
             const pictures = await page.ev(`$$('.cup-pair .cup-picture').map(n=>{const r=n.getBoundingClientRect();return {w:r.width,h:r.height,left:r.left}})`);
             if (!kind) for (const { w: wide, h: high } of pictures) assert.ok(Math.abs(wide / high - 16 / 9) < 0.02, `${where}: a still is whole, ${wide}x${high}`);
             if (side === 'kpop' && !long && w === 390 && h === 844) assert.ok(pictures.every((r) => r.w >= 325 && r.left === 24), `${where}: as wide as the page, ${pictures[0].w}`);

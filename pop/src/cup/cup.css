@@ -40,7 +40,8 @@
 .cup-pic.words :is(.poster, .poster > span) { overflow-wrap: anywhere; }
 .cup-pic .poster > span { display: block; letter-spacing: -.03em; }
 .cup-pic .poster.running > span { display: inline; }
-.cup-pic .dim { color: var(--dim); }
+/* --dim is for large type, and these songs can stand in small type. */
+.cup-pic .dim { color: #8b9197; }
 .cup-pic img { width: 100%; height: 100%; }
 .cup-pic.photo img { object-fit: cover; object-position: 50% 8%; }
 .cup-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding-top: 8px; }
