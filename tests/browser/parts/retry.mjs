@@ -4,7 +4,7 @@ import { SIDES } from '../harness.mjs';
 export default [{
   name: 'retry: data that fails once, late portraits, tabs by keyboard',
   seconds: 10,
-  async run({ evaluate, until, navigate, press, click }) {
+  async run({ evaluate, until, navigate, press, click, key }) {
     // Without data nothing can be pressed but Retry (and Settings and the other music, which need none).
     const waits = '[...document.querySelectorAll(".top [role=tab]")].every(button => button.disabled) && document.querySelector("#hub").getAttribute("aria-disabled") === "true"';
     for (const side of SIDES.filter((x) => x.id !== 'pop')) { // Pop's own retry, tabs and credits follow
@@ -18,8 +18,10 @@ export default [{
     await navigate('pop/?scenario=data-retry#roulette');
     await until('document.querySelector(".notice button")?.textContent === "Retry"');
     assert.equal(await evaluate(waits), true);
-    await click('.notice button');
+    await evaluate('document.querySelector(".notice button").focus()');
+    await key('Enter');
     await until('document.querySelector(".hint")?.textContent');
+    assert.equal(await evaluate('document.activeElement.id'), 'hub', 'Retry is gone, and the keyboard goes on at the hub');
     await press('#tab-roulette', 'ArrowRight');
     await until('document.activeElement.id === "tab-cup" && !document.querySelector("#cup").hidden');
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".top [role=tab]")].map(tab => tab.tabIndex)'), [-1, 0, -1, -1]);

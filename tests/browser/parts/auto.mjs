@@ -36,6 +36,7 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('document.activeElement.textContent'), 'Resume');
     await key('Enter');
     await until('__yt.length === 5');
+    assert.equal(await evaluate('document.activeElement.id'), 'hub', `${name}: Resume is gone, and the keyboard goes on at the hub`);
     // YouTube allows no new video in a hidden tab: the next one waits, and comes when the visitor returns.
     await evaluate(`__emit('onStateChange',1); __emit('onStateChange',0); __tab(true); window.__before = document.querySelector('#top100').scrollTop; __due();`);
     await delay(300);

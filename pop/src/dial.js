@@ -176,12 +176,12 @@ export class Dial {
     const text = Array.from({ length: band.count }, (_, i) => band.label(i)), width = text.map((t) => ctx.measureText(t).width);
     const free = new Array(n).fill(!geo.up);
     if (geo.up) {
-      let end = -Infinity, first = null;
+      let end = -Infinity, first = null, last = null; // a few names come round again and again: never the same one twice in a row
       for (let k = 0; k < n; k++) {
         const half = Math.min(width[k % band.count], 180) / 2 + 9, x = k * geo.pitch;
-        if (x - half < end || (first !== null && x + half > n * geo.pitch + first)) continue;
+        if (x - half < end || (times > 1 && band.count > 1 && k % band.count === last) || (first !== null && x + half > n * geo.pitch + first)) continue;
         first ??= x - half;
-        free[k] = true; end = x + half;
+        free[k] = true; end = x + half; last = k % band.count;
       }
     }
     return { n, text, width, free };

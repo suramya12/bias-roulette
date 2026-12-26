@@ -81,7 +81,7 @@ const half = {
     await click('#tab-roulette');
     await until(`${drawn}.length === 2 && ${label} === 'Spin'`);
     const two = await evaluate(drawn);
-    // The same during "Choose for me": it ends after the spin it is in, and waits.
+    // The same during "Can’t choose": it ends after the spin it is in, and waits.
     await evaluate(`window.__left = false; new MutationObserver((_, seen) => {
       if (${drawn}.length < 3) return;
       seen.disconnect(); document.querySelector('#tab-top100').click(); __left = true;

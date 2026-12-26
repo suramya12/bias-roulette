@@ -24,7 +24,7 @@ const markup = () => `
     <p class="hint"></p>
     <button class="text-btn take" type="button" hidden></button>
     <p class="name"></p>
-    <p class="pairs aside" hidden><button class="text-btn rest" type="button">Choose for me</button><button class="text-btn restart" type="button">Start over</button></p>
+    <p class="pairs aside" hidden><button class="text-btn rest" type="button">Can’t choose</button><button class="text-btn restart" type="button">Start over</button></p>
   </div>
   <div class="watch" hidden>
     <div class="player-slot"><div class="player"></div></div>
@@ -280,14 +280,14 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   /** One of the artist's songs. not: the song that just played. */
   async function songSpin(mine, not = null) {
     stage = 'song';
-    const list = songsOf(artist), open = list.filter((s) => s !== not);
+    const list = songsOf(artist), drawn = list.length > 1 ? any(list.filter((s) => s !== not)) : list[0];
     if (list.length > 1) {
       await engrave(bandOf.songs(list), Math.max(0, list.indexOf(not)), { soft: true });
       if (mine !== turn) return;
       if (!picture.words) { over.textContent = bare(artist.name); setName(band.full(desk.index)); }
-      if (!await spin(list.indexOf(any(open)), mine, { least: 16, seconds: 2.4 })) return;
+      if (!await spin(list.indexOf(drawn), mine, { least: 16, seconds: 2.4 })) return;
     }
-    await finish(list.length > 1 ? list[desk.index] : list[0], mine);
+    await finish(drawn, mine);
   }
 
   async function finish(winner, mine) {

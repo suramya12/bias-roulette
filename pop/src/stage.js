@@ -54,7 +54,7 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
     const out = names ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
     return {
       geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, names, out, label: wide ? 17 : 14, mark: 15, text: [W / 2, (hubTop + H) / 2] },
-      area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 40, 720), nameB: rim - out - 16, line: rim, pictureW: Math.min(W, 500) },
+      area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 48, 720), nameB: rim - out - 16, line: rim, pictureW: Math.min(W, 500) },
     };
   }
   const head = (short ? 56 : 88) + top, hubW = short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
@@ -136,7 +136,9 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     dial.resize(W, H);
     dial.place(geo, ms);
     hub.hidden = level === 'away';
+    const held = document.activeElement === tuner;
     tuner.hidden = hub.hidden || !current.on.turned;
+    if (held && tuner.hidden && !hub.hidden) current.focusHub(); // a press on the slider began a round: the keyboard goes on at the hub
     current.on.place?.(box);
   }
 

@@ -19,6 +19,12 @@ const $ = (s) => document.querySelector(s);
 let config, stage, sound, settings;
 const portraits = Object.create(null);
 
+/** What had the keyboard goes away: the keyboard goes on at the hub or, where there is none, at the tab of the mode. */
+function keepFocus() {
+  const next = [$('#hub'), $('.top [aria-selected=true]'), $('#musicOpen')].find((node) => node.checkVisibility() && !node.disabled);
+  next.focus({ preventScroll: true });
+}
+
 export async function start(options) {
   config = options;
   try { localStorage.setItem('bias-roulette.lastSide', config.side); } catch {}
@@ -60,7 +66,7 @@ async function boot() {
     loading.remove();
     const notice = el('p', 'notice', el('strong', '', 'The names did not load.'), ' Check the connection, then ');
     notice.setAttribute('role', 'status');
-    const retry = button('text-btn', 'Retry', () => { notice.remove(); boot(); });
+    const retry = button('text-btn', 'Retry', () => { keepFocus(); notice.remove(); boot(); });
     notice.append(retry);
     $('main').append(notice);
     return;
@@ -122,7 +128,7 @@ async function init(data) {
 
   // ---------- cards ----------
   const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], songsOf(a)));
-  const songCard = (s, o = {}) => makeCard((config.songModel ?? songModel)(s, o));
+  const songCard = (s) => makeCard((config.songModel ?? songModel)(s, {}));
 
   await pause();
   // ---------- modes ----------
@@ -130,7 +136,7 @@ async function init(data) {
   const context = Object.freeze({
     side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
-    sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear() }), desk: (section) => stage.desk(section),
+    sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear(), onGone: keepFocus }), desk: (section) => stage.desk(section),
   });
   const mounted = new Set();
   let current = null;
@@ -174,7 +180,11 @@ async function init(data) {
 
   // ---------- start ----------
   await pause(); // nothing below may be cut in two: a listener that is there needs a mode that is there
-  addEventListener('hashchange', () => setMode(parseHash(location.hash)));
+  addEventListener('hashchange', () => {
+    setMode(parseHash(location.hash));
+    const { activeElement: held } = document; // the browser drops the focus when the address changes, with Back too
+    if (held === document.body || !held.checkVisibility()) keepFocus();
+  });
   addEventListener('pagehide', () => getMode(current).stop());
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });
   setMode(parseHash(location.hash));

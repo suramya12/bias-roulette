@@ -48,7 +48,7 @@ export function createTabGate() {
   };
 }
 
-export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart } = {}) {
+export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart, onGone } = {}) {
   let player = null, generation = 0, pauseMessage = null, tapButton = null, observer = null;
   let ready = false;
   let share = 0;       // how much of the player is on screen, 0 to 1
@@ -57,7 +57,10 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart }
   let held = false;    // paused here because something opened over it
   const visible = () => share > VISIBLE - 0.01 && !document.hidden && !host.closest('[hidden]');
 
-  function clearAutoPaused() { pauseMessage?.remove(); pauseMessage = null; }
+  function clearAutoPaused() {
+    if (pauseMessage?.contains(document.activeElement)) onGone?.(); // Resume was pressed, and goes away
+    pauseMessage?.remove(); pauseMessage = null;
+  }
   function clearTap() {
     // The keyboard goes on in the player, not back at the top of the page.
     if (tapButton && document.activeElement === tapButton) host.querySelector('iframe')?.focus();

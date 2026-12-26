@@ -43,7 +43,7 @@
 //     owns(kind, id) -> boolean
 //     cards() -> { a: [artist names], s: [song ids] }: what is won and still in the deck.
 //     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
-//     songCard(song, options), artistCard(artist, options) -> element
+//     songCard(song), artistCard(artist) -> element
 //                 Picture and name, as in the Collection.
 //     createPlayer(host, { onPlay, onEnd, onFail, onBlocked }) -> { play, cue, pause, stop, ... }
 //                 The only way to show a video. player.js keeps YouTube's rules for every caller.

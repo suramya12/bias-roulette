@@ -36,6 +36,24 @@
     }
     return over;
   };
+  // Every control on screen that a press does not reach everywhere, or that leaves a thumb less than 44 x 44 pixels.
+  // One that is partly scrolled away is left out, and so are links inside a text.
+  window.__targets = () => {
+    const wrong = [], dialog = document.querySelector('dialog[open]');
+    for (const node of (dialog ?? document).querySelectorAll('button, input, summary, .text-btn, .opt, .tick, .sides a')) {
+      if (!node.checkVisibility() || node.disabled || node.matches('#hub, .sr-only, .opt input, .tick input')) continue; // the hub is a circle larger than the window
+      const r = node.getBoundingClientRect(), box = node.closest('.mode, dialog')?.getBoundingClientRect();
+      if (r.top < Math.max(0, box?.top ?? 0) - 1 || r.bottom > Math.min(innerHeight, box?.bottom ?? innerHeight) + 1) continue;
+      const hits = (x, y) => node.contains(document.elementFromPoint(x, y)), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const reach = (dx, dy) => { let n = 0; while (n < 30 && hits(x + dx * (n + 1), y + dy * (n + 1))) n++; return n; };
+      const name = (node.textContent.trim() || node.getAttribute('aria-label')).slice(0, 40), wide = reach(-1, 0) + reach(1, 0) + 1, high = reach(0, -1) + reach(0, 1) + 1;
+      let dead = 0;
+      for (let i = 1; i < 14; i += 2) for (let k = 1; k < 14; k += 2) dead += !hits(r.left + r.width * i / 14, r.top + r.height * k / 14);
+      if (dead) wrong.push(`${name}: ${dead} of 49 points are under something else`);
+      else if (wide < 43 || high < 43) wrong.push(`${name}: ${wide} x ${high}`);
+    }
+    return wrong;
+  };
   window.__yt = []; window.__advances = new Map();
   const timeout = window.setTimeout.bind(window), clear = window.clearTimeout.bind(window);
   let serial = -1;
