@@ -15,6 +15,12 @@
 - "Save as a picture" is there from the first card on, and shows the dials of all four sides.
 - Stage pictures, particles, confetti, the pull machine and foil cards are gone, and with them their files.
 
+### Today's cup and your ranking
+- Every day has one cup of eight songs, the same for everybody, and each day another side has it. The home page leads to it, then names your champion and counts the days in a row. The text to send names no song.
+- Ranking, in the Collection: the songs you chose in cups, in your order. It is there from 20 choices in two cups on. A match that the dial decided does not count as your choice.
+- The pictures of a spin, a cup and the collection share one style.
+- A backup also holds your cups and the days in a row. When two browsers together have more than 40 cups of a side, the newest of both are kept and Settings says how many were left out.
+
 ### Without a connection
 - The site keeps a copy of itself in the browser: every side you have opened starts, spins and shows the collection without a connection. Videos need one, and a line at the top says so.
 - It can be installed from the browser as an app.
