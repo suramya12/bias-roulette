@@ -205,7 +205,8 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     const all = { a: artists, s: songList, t: progress, r: songList }[show], own = { a: (x) => have.a.has(x.name), s: (x) => have.s.has(x.id), t: (set) => set.complete, r: (x) => ranked.has(x.id) }[show];
     const ofSongs = show === 's' || show === 'r', total = ofSongs ? counts.songs : all.length, won = show === 's' ? mine.s.length : show === 'r' ? ranking.rows.length : all.filter(own).length;
     $('#colCount').textContent = count(won);
-    $('#colOf').textContent = `of ${count(total)} ${show === 'a' ? `${noun}s` : show === 't' ? 'sets' : 'songs'}`;
+    // Of the songs, the number beside "of" is how many are won. A ranked song may not be won, so the ranking says what it counts.
+    $('#colOf').textContent = show === 'r' ? 'ranked songs' : `of ${count(total)} ${show === 'a' ? `${noun}s` : show === 't' ? 'sets' : 'songs'}`;
     dial.draw({ count: Math.max(1, total), won: (i) => !!all[i] && own(all[i]) });
     $('#colPicture').hidden = none && !passport.summary().totalOwned; // it shows all four sides
     for (const node of section.querySelectorAll('[data-show]')) node.setAttribute('aria-pressed', String(!query && node.dataset.show === show));

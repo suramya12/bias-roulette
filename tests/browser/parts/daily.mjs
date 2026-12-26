@@ -208,6 +208,10 @@ export default [{
     const { note, places, names } = await evaluate(`({ note: document.querySelector('#colNote').textContent, places: [...document.querySelectorAll('#colRanking .row-rank')].map((n) => +n.textContent), names: [...document.querySelectorAll('#colRanking b')].map((n) => n.textContent) })`);
     assert.match(note, /^Made from your 60 choices in cups/);
     assert.equal(places[0], 1);
+    assert.equal(await evaluate('document.querySelector(".col-dial p").textContent'), `${places.length} ranked songs`, 'the large number says what it counts');
+    await click('[data-show=s]');
+    await until('/^0 of [\\d,]+ songs$/.test(document.querySelector(".col-dial p").textContent)'); // none of them is won
+    await click('[data-show=r]');
     places.forEach((place, i) => assert.ok(!i || place === places[i - 1] || place === i + 1, `the numbers count on after equal ones: ${places}`));
     assert.equal(note.includes('same number'), new Set(places).size < places.length);
     assert.deepEqual(await evaluate('window.__targets()'), []);
