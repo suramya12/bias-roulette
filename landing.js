@@ -16,6 +16,7 @@ const TITLE = 6.3, WORD = 3.8;                  // em: "Bias Roulette", and "Rou
 const NAMES = [2.75, 5.35, 3.15, 4.85];         // em: how wide the four names are, in the order of the page
 const COUNT = 6;                                // em: "12,345 songs"
 const LOWEST = 320;                             // px: names side by side need this much height for what stands under them
+const UNDER = 40;                               // px: two small lines under the last line of the words, up to the first ring
 const STACKED = 88, FLAT = 47;                  // px: an upright ring with its number under the name, and beside it
 
 /**
@@ -38,14 +39,16 @@ function sideways(W, short) {
 /**
  * Upright windows: where the first ring begins, under the words. In a low window the words stand closer (landing.css), then
  * the line under the title is left out, and then a ring has its name and its number on one line.
+ * Under the last line there is room for the champion of the day and the days in a row (placeToday): whether there is
+ * something to write there or not, so that the rings stand where they stood. A low window gives what it can spare.
  */
 function upright(H, top) {
-  if (H >= 600) return Math.max(208, H * 0.27) + top;
+  if (H >= 600) return Math.max(Math.max(208, H * 0.27) + top, $('.home-text').offsetTop + $('.home-text').offsetHeight + UNDER);
   const words = $('.home-text'), end = () => words.offsetTop + words.offsetHeight + (root.classList.contains('flat') ? 4 : 8), tooFew = () => H - end() < 4 * STACKED;
   root.classList.add('low');
   if (tooFew()) root.classList.add('brief');
   if (tooFew()) root.classList.add('flat');
-  return end();
+  return end() + (root.classList.contains('flat') ? 0 : clamp(H - end() - 4 * STACKED, 0, UNDER - 8));
 }
 
 function place() {
@@ -55,6 +58,9 @@ function place() {
   const top = parseFloat(getComputedStyle(root).getPropertyValue('--safe-top')) || 0;
   root.classList.remove('low', 'brief', 'flat');
   for (const [name, on] of Object.entries({ side, up: !side, short, tight: !side && seen < (W < 600 ? 760 : 792) /* no room for a second line under the name */ })) root.classList.toggle(name, on);
+  // Upright, how high the words are decides where the first ring begins, so their sizes come first.
+  const write = (sizes) => { for (const [name, value] of Object.entries(sizes)) root.style.setProperty(`--${name}`, value); };
+  if (!side) write({ title: `${W < 600 ? 40 : 56}px`, text: `${W < 600 ? 17 : 20}px` });
   const first = side ? across.first : upright(seen, top), H = side ? seen : Math.max(seen, first + 4 * FLAT);
   root.classList.toggle('scrolls', H > seen); // too low for four rings: then the page can be scrolled
   const rooms = side ? across.rooms : bands.map(() => (H - first) / 4), last = first + rooms[0] + rooms[1] + rooms[2];
@@ -69,11 +75,8 @@ function place() {
   root.classList.toggle('one', one);
   // How wide the header may be: up there the first ring has already gone back a little.
   const rise = H / 2 - (short ? 48 : 60), far = centre - first, head = centre - Math.sqrt(Math.max(0, far * far - rise * rise)) - (short ? 24 : 64) - 8;
-  const set = {
-    head: `${head}px`, 'home-w': `${room}px`, title: `${!side ? (W < 600 ? 40 : 56) : title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`,
-    'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, text: `${short ? 17 : W >= 1920 ? 28 : side || W >= 600 ? 20 : 17}px`, small: `${small}px`, page: `${H}px`,
-  };
-  for (const [name, value] of Object.entries(set)) root.style.setProperty(`--${name}`, value);
+  if (side) write({ title: `${title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`, text: `${short ? 17 : W >= 1920 ? 28 : 20}px` });
+  write({ head: `${head}px`, 'home-w': `${room}px`, 'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, small: `${small}px`, page: `${H}px` });
   let rim = first;
   bands.forEach((band, k) => {
     const R = centre - rim, cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, count = counts[band.dataset.side], round = 2 * Math.PI * r;
@@ -112,20 +115,27 @@ function place() {
 function placeToday() {
   const link = $('#today a'), row = $('#today small');
   if (!link) return;
-  $('#today').classList.remove('under');
+  $('#today').classList.remove('under', 'reach');
   link.classList.remove('long');
+  row?.classList.add('sr-only'); // the champion comes first
   if (link.scrollWidth > link.clientWidth) link.classList.add('long');
-  // Beside the rings there is little room to the right of "Surprise me", and enough below.
-  if (link.scrollWidth > link.clientWidth && root.classList.contains('side')) {
+  const side = root.classList.contains('side'), low = (side ? root.clientHeight : bands[0].querySelector('i').getBoundingClientRect().top) - 4;
+  // There may be little room to the right of "Surprise me", and enough below.
+  if (link.scrollWidth > link.clientWidth) {
     $('#today').classList.add('under');
     const whose = $('#today .whose');
     link.classList.remove('long');
-    link.classList.toggle('long', whose.scrollWidth > whose.clientWidth);
+    const over = whose.scrollWidth > whose.clientWidth;
+    link.classList.toggle('long', over);
+    if (over) $('#today').classList.toggle('reach', whose.scrollWidth > whose.clientWidth);
+    if (whose.getBoundingClientRect().bottom > low) { $('#today').classList.remove('under', 'reach'); link.classList.add('long'); }
   }
   if (!row) return;
   row.classList.remove('sr-only');
-  const box = row.getBoundingClientRect(), first = bands[0].querySelector('i').getBoundingClientRect(), side = root.classList.contains('side');
-  if (box.right > (side ? $('.home-text').getBoundingClientRect().right : root.clientWidth - 24) + 1 || box.bottom > (side ? root.clientHeight : first.top) - 4) row.classList.add('sr-only');
+  const box = row.getBoundingClientRect(), right = side ? $('.home-text').getBoundingClientRect().right : root.clientWidth - 24;
+  // In a flat window it stands on the line, beside the champion, and must not take the room from that name.
+  const none = root.classList.contains('flat') ? [link, row].some((node) => node.scrollWidth > node.clientWidth) : box.right > right + 1 || box.bottom > low;
+  row.classList.toggle('sr-only', none);
 }
 let written = '';
 /** Written again when the page comes back into sight: the day may be another one by then. */

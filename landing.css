@@ -8,16 +8,20 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .home-text p { margin-top: 8px; font-size: var(--text); color: var(--mid); text-wrap: balance; }
 .home-line { display: flex; gap: 24px; margin-top: 4px; white-space: nowrap; }
 /* What stands here shortens itself: cut off by this box it would lose the line around it that shows the keyboard's place. */
-#surprise { flex: none; }
+#surprise { flex: none; position: relative; z-index: 1; } /* a long champion reaches under it, and does not take its place for a finger */
 #today { display: flex; min-width: 0; position: relative; }
 #today > * { display: block; padding: calc((44px - 1.4em) / 2) 0; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
 #today .long { font-stretch: 75%; }
 /* The days in a row: under the line, and out of the way of everything. Where there is no room only a screen reader has them. */
 #today small { position: absolute; left: 0; top: 36px; padding: 0; color: var(--mid); font-size: 14px; white-space: nowrap; }
+/* The champion has a line of its own, under "Today's cup". The longest begin further to the left. */
+#today.under { flex: 1; --out: 0px; --all: calc(100vw - 48px); }
+.side #today.under { --out: -16px; --all: calc(var(--home-w) + 16px); }
 #today.under a { overflow: visible; font-stretch: 100%; }
 #today.under .long .whose { font-stretch: 75%; }
 #today.under .colon { position: absolute; opacity: 0; }
-#today.under .whose { position: absolute; left: 0; top: 34px; width: calc(100% + 16px); color: var(--mid); font-size: 14px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+#today.under .whose { position: absolute; right: var(--out); top: 34px; width: calc(100% - var(--out)); color: var(--mid); font-size: 14px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+#today.reach .whose { width: max-content; max-width: var(--all); }
 #today.under small { top: 52px; }
 
 /* The dials are larger than the window: without this box a phone would zoom out to show them. */
@@ -85,6 +89,8 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
   .low .home-text h1 { grid-column: 1 / -1; }
 }
 @media (max-width: 699px) { .brief .home-text p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 839px) { .flat .home-text p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.flat #today small { position: static; margin-left: 12px; padding: calc((44px - 1.4em) / 2) 0; } /* nothing fits under the line, and there is room beside it */
 .flat .band i { top: -6px; height: 20px; }
 .flat .band-text { top: 16px; width: min(520px, 100vw - 80px); display: flex; justify-content: center; align-items: baseline; gap: 12px; }
 .flat .band small { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

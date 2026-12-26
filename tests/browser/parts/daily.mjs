@@ -148,6 +148,33 @@ export default [{
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   },
 }, {
+  name: 'daily: on the home page the champion is whole and the days in a row are in sight, on small phones too', seconds: 5,
+  async run(page) {
+    const { evaluate, size } = page, now = new Date(), days = [0, 1, 2].map((n) => dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n, 12)));
+    // Short ones and the longest of the four lists, as they were in December 2026.
+    const names = ['IU', 'Gangnam Style', 'Save Your Tears', 'This Is What You Came For', "There's Nothing Holdin' Me Back", 'Waka Waka (This Time for Africa)', 'Teri Baaton Mein Aisa Uljha Jiya', 'I Really Want to Stay at Your House', 'Dakara Boku wa Ongaku wo Yameta'];
+    await go(page, '', home);
+    for (const champion of names) {
+      await evaluate(`localStorage.setItem('bias-roulette.daily.v1', ${JSON.stringify(JSON.stringify({ v: 1, done: days, cups: { [days[0]]: { side: sideOf(days[0]), cup: `1.s.${'A'.repeat(40)}`, champion } } }))}); 0`);
+      await go(page, '', home);
+      await evaluate('document.fonts.ready.then(() => 0)');
+      for (const at of [[320, 640], [360, 640], [375, 667], [390, 844], [320, 568], [375, 553], [844, 390], [667, 375], [740, 360], [800, 360], [768, 1024], [1024, 768], [1440, 900]]) {
+        await size(at);
+        const seen = await evaluate(`(() => {
+          const today = document.querySelector('#today'), under = today.classList.contains('under'), name = today.querySelector('.whose'), row = today.querySelector('small'), box = (under ? name : today.querySelector('a')), press = document.querySelector('#surprise');
+          const words = (node) => { const range = document.createRange(); range.selectNodeContents(node); const { left, right, top, bottom } = range.getBoundingClientRect(); return { left, right, top, bottom }; };
+          const p = press.getBoundingClientRect(), hit = document.elementFromPoint(p.right - 4, p.bottom - 3);
+          return { whole: box.scrollWidth <= box.clientWidth, name: words(name), row: row.classList.contains('sr-only') ? null : words(row), press: hit === press, pointer: document.querySelector('.band i').getBoundingClientRect().top, side: document.documentElement.classList.contains('side') };
+        })()`), what = `${champion}, ${at}: ${JSON.stringify(seen)}`;
+        assert.ok(seen.whole && seen.name.left >= 24 && seen.name.right <= at[0] - 12, what);
+        assert.ok(seen.press, `"Surprise me" keeps its place: ${what}`);
+        // 375 x 553 has room for one more line only: the champion's, when it needs one.
+        if (at[1] !== 553 || champion.length < 16) assert.ok(seen.row, `the days in a row: ${what}`);
+        for (const { bottom } of [seen.name, seen.row ?? seen.name]) assert.ok(bottom <= (seen.side ? at[1] : seen.pointer), what);
+      }
+    }
+  },
+}, {
   name: 'ranking: the cup remembers which match the dial decided', seconds: 4,
   async run(page) {
     const { evaluate, until, click } = page, side = sideOf(dayOf()), first = `(({ picks, dial }) => [picks.length, dial])(${cupsIn(side)}[0])`;
