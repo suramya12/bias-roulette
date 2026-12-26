@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 // The home page: four rings that keep apart, whatever stands in them, and that answer the hand.
 
 const WIDE = [[1024, 768], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440], [844, 390]];
-const ALL = [[320, 640], [390, 844], [768, 1024], ...WIDE];
+/** Too narrow or too low for the usual places: phones on their side, small phones with the browser's bars, small windows. */
+const SMALL = [[568, 320], [667, 375], [740, 360], [750, 340], [812, 375], [740, 290], [800, 600], [640, 560], [900, 700], [932, 700], [320, 568], [375, 553], [390, 740], [860, 780]];
+const ALL = [[320, 640], [390, 844], [768, 1024], ...WIDE, ...SMALL];
 const LAST = { kpop: ['Whiplash', 'Karina'], encore: ["Can't Get You Out of My Head", 'Kylie Minogue'], anime: ['Zankyosanka', 'Demon Slayer: Kimetsu no Yaiba Entertainment District Arc'], bolly: ['Kesariya', 'Alia Bhatt'] };
 const again = 'dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))';
 const READY = '[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4';
@@ -23,19 +25,25 @@ const played = ({ evaluate }) => evaluate(`for (const [side, [song, artist]] of 
 const measure = ({ evaluate }) => evaluate(`[...document.querySelectorAll('.band')].map((band) => {
   const range = document.createRange(), box = ({ left, right, top, bottom }) => ({ left, right, top, bottom });
   const words = [band.querySelector('b'), ...band.querySelectorAll('small > span')].filter((node) => node.textContent && getComputedStyle(node).opacity === '1' && !node.classList.contains('sr-only') && node.offsetWidth > 1);
-  const parts = words.map((node) => { range.selectNodeContents(node); return { text: node.textContent, cut: node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 2, inline: getComputedStyle(node).display === 'inline', ...box(range.getBoundingClientRect()) }; });
+  const parts = words.filter((node) => node.checkVisibility()).map((node) => { range.selectNodeContents(node); return { text: node.textContent, cut: node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 2, inline: getComputedStyle(node).display === 'inline', ...box(range.getBoundingClientRect()) }; });
+  // How far the upper corners of the letters are from the inner end of the ticks. A line is higher than its letters: a quarter of it.
+  const ring = band.getBoundingClientRect(), R = ring.width / 2, long = parseFloat(band.querySelector('circle').getAttribute('stroke-width'));
+  for (const part of parts) part.ticks = Math.min(...[part.left, part.right].map((x) => R - long - Math.hypot(x - ring.x - R, part.top + (part.bottom - part.top) / 4 - ring.y - R)));
   return { pointer: box(band.querySelector('i').getBoundingClientRect()), parts };
 })`);
 
 async function keepApart(page, size, what) {
-  const rings = await measure(page), name = `${size.join(' x ')}, ${what}`;
+  const rings = await measure(page), name = `${size.join(' x ')}, ${what}`, side = await page.evaluate('document.documentElement.classList.contains("side")');
+  const { bottom: end } = await page.evaluate('document.querySelector(".home-line").getBoundingClientRect().toJSON()');
+  assert.ok(end <= (side ? size[1] : rings[0].pointer.top + 6), `${name}: the words of the page end at ${end}, before the first pointer`); // 6: a line for a finger is higher than its letters
   assert.equal(rings.length, 4);
   rings.forEach(({ parts }, k) => {
     const next = rings[k + 1]?.pointer;
-    for (const { text, left, right, top, bottom } of parts) {
+    for (const { text, left, right, top, bottom, ticks } of parts) {
       assert.ok(left >= 0 && right <= size[0] - 12 && top >= 0 && bottom <= size[1], `${name}: "${text}" is in the window: ${JSON.stringify({ left, right, top, bottom })}`);
-      if (next && size[0] > size[1]) assert.ok(next.left - right >= 11.5, `${name}: ${(next.left - right).toFixed(1)} px from "${text}" to the next pointer`);
-      if (next && size[0] < size[1]) assert.ok(next.top - bottom >= 4, `${name}: ${(next.top - bottom).toFixed(1)} px from "${text}" to the next pointer`);
+      if (!side) assert.ok(ticks >= 0, `${name}: "${text}" is under the ticks of its ring: ${ticks.toFixed(1)} px`);
+      if (next && side) assert.ok(next.left - right >= 11.5, `${name}: ${(next.left - right).toFixed(1)} px from "${text}" to the next pointer`);
+      if (next && !side) assert.ok(next.top - bottom >= 4, `${name}: ${(next.top - bottom).toFixed(1)} px from "${text}" to the next pointer`);
     }
   });
   return rings;
@@ -67,6 +75,24 @@ export default [{
     }
   },
 }, {
+  name: 'home: in a window too low for four rings the page can be scrolled to the last one',
+  seconds: 1,
+  async run(page) {
+    const { evaluate, quietScroll } = page;
+    await open(page);
+    for (const at of [[320, 256], [640, 240], [1000, 200]]) {
+      await fit(page, at);
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${at}: nothing beside the window`);
+      await quietScroll('scrollTo(0, 1e4)');
+      const names = await evaluate(`[...document.querySelectorAll('.band b')].map((node) => { const { x, y, width, height } = node.getBoundingClientRect(); return [y + scrollY, y + height, document.elementFromPoint(x + width / 2, y + height / 2)?.closest('.band') === node.closest('.band')]; })`);
+      assert.ok(names[3][1] <= at[1] && names[3][2], `${at}: Bollywood is in sight and can be pressed: ${names[3]}`);
+      names.slice(1).forEach(([y], k) => assert.ok(y - names[k][0] >= 40, `${at}: the names have their distance: ${y - names[k][0]}`));
+      await quietScroll('scrollTo(0, 0)');
+    }
+    await fit(page, [390, 844]);
+    assert.equal(await evaluate('document.documentElement.scrollHeight <= innerHeight'), true, 'and a larger window stands still again');
+  },
+}, {
   name: 'home: the whole ring is the way in, and it answers the hand and the keyboard',
   seconds: 4,
   async run(page) {
@@ -80,7 +106,7 @@ export default [{
         for (let x = 6; x < innerWidth; x += 24) for (let y = 6; y < innerHeight; y += 24) {
           const depth = boxes.map((r) => r.width / 2 - Math.hypot(x - r.x - r.width / 2, y - r.y - r.height / 2)), inside = depth.findLastIndex((d) => d > 0);
           const hit = document.elementFromPoint(x, y);
-          if (inside < 0 || depth.some((d) => Math.abs(d) < 3) /* on the very edge the browser rounds */ || hit.closest('header, .home-text')) continue;
+          if (inside < 0 || depth.some((d) => Math.abs(d) < 3) /* on the very edge the browser rounds */ || hit.closest('header, .home-text') || hit === bands[inside + 1]?.querySelector('i') /* the next pointer stands out of its ring */) continue;
           asked++;
           if (hit.closest('.band') !== bands[inside]) missed.push([x, y, inside]);
         }
@@ -131,9 +157,24 @@ export default [{
       const before = await places();
       await evaluate(`document.querySelector('#today').replaceChildren(Object.assign(document.createElement('a'), { className: 'text-btn', href: 'kpop/#cup', textContent: "Today's cup" }))`);
       assert.deepEqual(await places(), before, `${at}`);
-      const box = await evaluate(`(() => { const r = document.querySelector('#today a').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { hit: hit?.closest('#today') !== null, height: r.height, right: r.right }; })()`);
-      assert.ok(box.hit && box.height >= 44 && box.right <= at[0], `${at}: ${JSON.stringify(box)}`);
+      const box = await evaluate(`(() => { const r = document.querySelector('#today a').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { hit: hit?.closest('#today') !== null, height: r.height, right: r.right, whole: document.querySelector('#today a').scrollWidth <= Math.ceil(r.width) }; })()`);
+      assert.ok(box.hit && box.whole && box.height >= 44 && box.right <= at[0], `${at}: ${JSON.stringify(box)}`);
     }
+    // Reached with the keyboard, it shows so: the box around it does not cut the line off.
+    for (const at of [[390, 844], [1440, 900], [844, 390], [568, 320]]) {
+      await fit(page, at);
+      await evaluate('document.querySelector("#surprise").focus()');
+      const beside = await page.focusRing();
+      await page.key('Tab');
+      assert.equal(await evaluate('document.activeElement.parentElement.id'), 'today', `${at}`);
+      const ring = await page.focusRing();
+      assert.ok(beside > 500 && ring > beside * 0.7, `${at}: ${ring} pixels show where the keyboard is, ${beside} at the button beside it`);
+    }
+    // A longer text ends in the window, on one line.
+    await fit(page, [320, 640]);
+    await evaluate(`document.querySelector('#today a').textContent = "Today's cup: eight songs of 2026"`);
+    const long = await evaluate(`document.querySelector('#today a').getBoundingClientRect().toJSON()`);
+    assert.ok(long.right <= 296 && long.height === 44, JSON.stringify(long));
   },
 }, {
   name: 'home: Collection leads to the one of the side that was played last',

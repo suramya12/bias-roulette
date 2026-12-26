@@ -8,42 +8,67 @@ const el = (tag, className, text = '') => Object.assign(document.createElement(t
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
-const TICK = 14, POINTER = 8;                   // px: how long a tick is, and how far a pointer stands out of its ring
+const POINTER = 8;                              // px: how far a pointer stands out of its ring
 const TITLE = 6.3, WORD = 3.8;                  // em: "Bias Roulette", and "Roulette" when it stands on two lines
 const NAMES = [2.75, 5.35, 3.15, 4.85];         // em: how wide the four names are, in the order of the page
 const COUNT = 6;                                // em: "12,345 songs"
+const LOWEST = 320;                             // px: names side by side need this much height for what stands under them
+const STACKED = 88, FLAT = 47;                  // px: an upright ring with its number under the name, and beside it
 
 /**
  * Wide windows: the names stand side by side on the pointers' line. Each ring gets the room its name and its numbers need,
- * so nothing comes near the next pointer; what is left over is shared out.
+ * so nothing comes near the next pointer; what is left over is shared out. When the four of them need more, the words on
+ * the left give way, down to the width of "Surprise me" and "Today's cup". Null: there is no room even then.
  */
 function sideways(W, short) {
-  const first = W * (short ? 0.3 : 0.34 + 0.06 * clamp((W - 1024) / 416, 0, 1));
+  const least = short ? 253 : 308, wish = Math.max(least, W * (short ? 0.3 : 0.34 + 0.06 * clamp((W - 1024) / 416, 0, 1)));
   const lead = short ? 32 : W < 1280 ? 36 : 44, clear = POINTER + (short ? 12 : W < 1280 ? 20 : 32), small = short ? 14 : W < 1920 ? 15 : W < 2400 ? 17 : 20;
   const need = (size) => NAMES.map((em) => lead + Math.max(em * size, COUNT * small) + clear), sum = (list) => list.reduce((a, b) => a + b, 0);
   let size = short ? 28 : clamp(W / 36, 28, 56);
-  while (size > 17 && sum(need(size)) > W - first) size -= 0.5;
-  const rest = Math.max(0, W - first - sum(need(size))) / 4, rooms = need(size).map((room) => room + rest);
+  while (size > 17 && sum(need(size)) > W - wish) size -= 0.5;
+  const first = Math.min(wish, W - sum(need(size)));
+  if (first < least) return null;
+  const rest = (W - first - sum(need(size))) / 4, rooms = need(size).map((room) => room + rest);
   return { first, rooms, lead, size, small, widths: rooms.map((room) => room - lead - clear) };
+}
+
+/**
+ * Upright windows: where the first ring begins, under the words. In a low window the words stand closer (landing.css), then
+ * the line under the title is left out, and then a ring has its name and its number on one line.
+ */
+function upright(H, top) {
+  if (H >= 600) return Math.max(208, H * 0.27) + top;
+  const words = $('.home-text'), end = () => words.offsetTop + words.offsetHeight + 4, tooFew = () => H - end() < 4 * STACKED;
+  root.classList.add('low');
+  if (tooFew()) root.classList.add('brief');
+  if (tooFew()) root.classList.add('flat');
+  return end();
 }
 
 function place() {
   // Not innerWidth: on a phone that is wider for a moment, while the places of the old window still stand out of the new one.
-  const W = root.clientWidth, H = root.clientHeight, side = W > H * 1.05, short = side && H < 520;
+  const W = root.clientWidth, seen = root.clientHeight;
+  const across = W > seen * 1.05 && seen >= LOWEST ? sideways(W, seen < 520) : null, side = !!across, short = side && seen < 520;
   const top = parseFloat(getComputedStyle(root).getPropertyValue('--safe-top')) || 0;
-  for (const [name, on] of Object.entries({ side, up: !side, short, tight: !side && H < 720 })) root.classList.toggle(name, on);
-  const across = side && sideways(W, short), first = side ? across.first : Math.max(208, H * 0.27) + top;
+  root.classList.remove('low', 'brief', 'flat');
+  for (const [name, on] of Object.entries({ side, up: !side, short, tight: !side && seen < (W < 600 ? 760 : 792) /* no room for a second line under the name */ })) root.classList.toggle(name, on);
+  const first = side ? across.first : upright(seen, top), H = side ? seen : Math.max(seen, first + 4 * FLAT);
+  root.classList.toggle('scrolls', H > seen); // too low for four rings: then the page can be scrolled
   const rooms = side ? across.rooms : bands.map(() => (H - first) / 4), last = first + rooms[0] + rooms[1] + rooms[2];
-  const centre = last + (side ? Math.max(H * 0.72, 380) : Math.max(W * 0.85, 330));
+  const flat = !side && root.classList.contains('flat'), tick = flat ? 8 : 14; // flat: wider arcs and shorter ticks stay above the one line
+  const centre = last + (side ? Math.max(H * 0.72, 380) : Math.max(W * (flat ? 3 : 0.85), 330));
   const room = first - (short ? 24 : 64) - (short ? 24 : 32), title = room / TITLE;
+  const small = across?.small ?? (W < 600 ? 15 : 17);
+  // Upright, a name is never so large that what stands under it comes near the next pointer.
+  const name = () => flat ? clamp(rooms[0] * 0.4, 17, 28) : Math.min(W < 600 ? 40 : 56, rooms[0] * 0.3, rooms[0] - 48 - small * 1.3);
   const set = {
     'home-w': `${room}px`, title: `${!side ? (W < 600 ? 40 : 56) : title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`,
-    'band-size': `${side ? across.size : Math.min(W < 600 ? 40 : 56, rooms[0] * 0.3)}px`, lead: `${across.lead}px`, text: `${short ? 17 : W >= 1920 ? 28 : side || W >= 600 ? 20 : 17}px`, small: `${across.small || (W < 600 ? 15 : 17)}px`,
+    'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, text: `${short ? 17 : W >= 1920 ? 28 : side || W >= 600 ? 20 : 17}px`, small: `${small}px`, page: `${H}px`,
   };
   for (const [name, value] of Object.entries(set)) root.style.setProperty(`--${name}`, value);
   let rim = first;
   bands.forEach((band, k) => {
-    const R = centre - rim, cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - TICK / 2, count = counts[band.dataset.side], round = 2 * Math.PI * r;
+    const R = centre - rim, cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, count = counts[band.dataset.side], round = 2 * Math.PI * r;
     rim += rooms[k];
     Object.assign(band.style, { left: `${cx - R}px`, top: `${cy - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
     band.style.setProperty('--room', side ? `${across.widths[k]}px` : '');
@@ -54,7 +79,7 @@ function place() {
     if (!count) return;
     band.style.setProperty('--turn', `${(side ? -1 : 1) * 360 / count * Math.max(2, Math.round(70 / step))}deg`); // whole ticks: one of them stands at the pointer again
     for (const [circle, width] of [[all, 1.5], [mine, 3]]) {
-      for (const [name, value] of Object.entries({ cx: R, cy: R, r, 'stroke-width': TICK, transform: `rotate(${side ? 180 : -90} ${R} ${R})` })) circle.setAttribute(name, value);
+      for (const [name, value] of Object.entries({ cx: R, cy: R, r, 'stroke-width': tick, transform: `rotate(${side ? 180 : -90} ${R} ${R})` })) circle.setAttribute(name, value);
       circle.setAttribute('stroke-dashoffset', width / 2);
       circle.setAttribute('stroke-dasharray', circle === all ? `${width} ${step - width}` : `${`${width} ${step - width} `.repeat(won)}0 ${round}`);
     }
