@@ -81,19 +81,25 @@ export default [...under, {
       for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Taylor Swift'], ['bollywood', 'Malaika Arora']]) {
         await open(page, `${side}/?credits=${at[0]}#roulette`);
         await evaluate(`(() => { const tuner = document.querySelector('#tuner'); for (let i = 0; i < 400 && ${pointer} !== ${JSON.stringify(artist)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
-        await click('.take');
-        await until(`${label} === 'Skip' && document.querySelector('figcaption')?.checkVisibility()`);
-        const { tried, wrong } = await evaluate(`(async () => {
+        // The photo stands there for a second. The page has the credits ready before that, and looks in that second.
+        await evaluate(`(async () => {
           const [{ creditLine }, portraits] = await Promise.all([import('/pop/src/cards.js'), fetch('data/portraits.json').then((r) => r.json())]);
-          const caption = document.querySelector('figcaption'), photo = document.querySelector('.picture-box'), section = document.querySelector('#roulette').getBoundingClientRect(), wrong = [];
-          const all = Object.entries(portraits).filter(([, portrait]) => portrait.img && !portrait.mv);
-          for (const [name, portrait] of all) {
-            caption.replaceChildren(...creditLine(portrait).childNodes);
-            const r = caption.getBoundingClientRect(), p = photo.getBoundingClientRect();
-            if (caption.scrollWidth > caption.clientWidth + 1 || caption.scrollHeight > caption.clientHeight + 1 || r.right > section.right + 1 || r.bottom > innerHeight || p.top < section.top - 1 || p.height < 100) wrong.push(name);
+          const there = () => ${label} === 'Skip' && document.querySelector('figcaption')?.checkVisibility();
+          window.__credits = new Promise((done) => { const look = () => (there() ? done(measure()) : requestAnimationFrame(look)); requestAnimationFrame(look); });
+          function measure() {
+            const caption = document.querySelector('figcaption'), photo = document.querySelector('.picture-box'), section = document.querySelector('#roulette').getBoundingClientRect(), wrong = [];
+            const all = Object.entries(portraits).filter(([, portrait]) => portrait.img && !portrait.mv);
+            for (const [name, portrait] of all) {
+              caption.replaceChildren(...creditLine(portrait).childNodes);
+              const r = caption.getBoundingClientRect(), p = photo.getBoundingClientRect();
+              if (caption.scrollWidth > caption.clientWidth + 1 || caption.scrollHeight > caption.clientHeight + 1 || r.right > section.right + 1 || r.bottom > innerHeight || p.top < section.top - 1 || p.height < 100) wrong.push(name);
+            }
+            return { tried: all.length, wrong };
           }
-          return { tried: all.length, wrong };
+          return 0;
         })()`);
+        await click('.take');
+        const { tried, wrong } = await evaluate('__credits');
         assert.ok(tried > 80);
         assert.deepEqual(wrong, [], `${side} ${at.join('x')}: the credit is cut, or the photo has no room beside it`);
       }

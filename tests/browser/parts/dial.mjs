@@ -99,9 +99,9 @@ export default [{
     // Thrown: that is a spin, with a draw of its own.
     await drag(6, -40, 0);
     await until(`${label} === "Stop"`);
-    await until(`${label} === "Skip"`);
-    const [won] = await evaluate('JSON.parse(localStorage.getItem("kpop.collection.v1")).a');
-    assert.equal(await evaluate(pointer), won, 'a thrown dial lands on what was drawn');
+    // The name stands there for a second, and then the dial goes on to the song: the page itself looks, in that second.
+    const [landed, won] = await evaluate(`new Promise((done) => { const look = () => (${label} === 'Skip' ? done([${pointer}, JSON.parse(localStorage.getItem('kpop.collection.v1')).a[0]]) : requestAnimationFrame(look)); look(); })`);
+    assert.equal(landed, won, 'a thrown dial lands on what was drawn');
   },
 }, {
   name: 'dial: double press, a showdown, the music sheet',
