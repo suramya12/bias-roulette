@@ -11,7 +11,7 @@ export function createPicture() {
   const box = el('div', 'picture-box'), caption = el('figcaption');
   const node = el('figure', 'picture', box, caption);
   node.hidden = true;
-  let titles = null, lit = -1; // titles: what the poster says, or null when there is a photo
+  let titles = null, lit = -1, picked = false; // titles: what the poster says, or null when there is a photo. picked: one song of several
 
   function poster() {
     const w = box.clientWidth, h = box.clientHeight;
@@ -23,7 +23,7 @@ export function createPicture() {
     else if (blocks.reduce((sum, one) => sum + one.size * one.lines.length, 0) < (h - pad * 2) * 0.72) {
       // Too few words to fill it: they stand at the bottom, like the title on a sleeve.
       list.classList.add('low');
-      list.dataset.count = `${blocks.length} ${blocks.length === 1 ? 'song' : 'songs'}`;
+      if (!picked) list.dataset.count = `${blocks.length} ${blocks.length === 1 ? 'song' : 'songs'}`;
     }
     list.append(...blocks.flatMap(({ at, size: own, lines }) => {
       const li = el('li', '', ...lines.flatMap((line, i) => (i && !size ? [el('br'), line] : [line])));
@@ -34,7 +34,8 @@ export function createPicture() {
     list.classList.toggle('picking', lit >= 0);
     box.replaceChildren(list);
   }
-  function words(songs) {
+  function words(songs, one = false) {
+    picked = one;
     titles = songs.map((song) => bare(song.t).toUpperCase());
     lit = -1;
     node.className = 'picture words';
@@ -69,7 +70,7 @@ export function createPicture() {
     },
     get words() { return !!titles; },
     /** The one that was picked, as large as it goes. */
-    only(song) { words([song]); },
+    only(song) { words([song], picked || titles?.length > 1); },
     hide() { node.hidden = true; box.replaceChildren(); titles = null; },
     /** The box has another size now. */
     refit() { if (!node.hidden && titles) poster(); },

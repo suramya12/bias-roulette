@@ -139,6 +139,32 @@ export default [{
     assert.deepEqual(await evaluate('[document.querySelector("#music").open, location.hash, document.querySelector("#top100").hidden]'), [false, '#top100', false]);
   },
 }, {
+  name: 'dial: a poster counts the songs of its artist',
+  seconds: 6,
+  async run({ evaluate, until, navigate, click }) {
+    // Turn to an artist, choose it, and write down every poster on the way to the video.
+    const posters = async (address, name) => {
+      await navigate(address);
+      await until('document.querySelector(".name")?.textContent');
+      assert.equal(await evaluate(`(() => {
+        const tuner = document.querySelector('#tuner');
+        for (let i = 0; i < 400 && tuner.getAttribute('aria-valuetext') !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        window.__posters = [];
+        new MutationObserver(() => { const list = document.querySelector('.picture .poster'); if (list) __posters.push({ songs: list.children.length, says: list.dataset.count ?? null }); })
+          .observe(document.querySelector('.picture'), { childList: true, subtree: true });
+        return tuner.getAttribute('aria-valuetext');
+      })()`), name);
+      await click('.take');
+      await until('__yt.length === 1');
+      return evaluate('__posters');
+    };
+    const several = await posters('anime/?several#roulette', 'League of Legends');
+    assert.ok(several[0].songs > 1 && several.at(-1).songs === 1, JSON.stringify(several));
+    assert.ok(several.every(({ says }) => says !== '1 song'), 'the picked song is not all there is: ' + JSON.stringify(several));
+    const single = await posters('anime/?single#roulette', 'Demon Slayer: Kimetsu no Yaiba Entertainment District Arc');
+    assert.ok(single.length && single.every(({ says }) => says === '1 song'), JSON.stringify(single));
+  },
+}, {
   name: 'collection: cards from another tab are kept',
   seconds: 5,
   async run({ evaluate, until, navigate, click, text }) {
