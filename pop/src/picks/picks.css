@@ -25,7 +25,7 @@
 .pick-found .row { grid-template-columns: minmax(0, 1fr); }
 .picked .row { grid-template-columns: minmax(64px, 96px) minmax(0, 1fr) auto; column-gap: 12px; }
 .picked .text-btn { font-size: 15px; }
-@media (max-width: 359px) { .picked .row { grid-template-columns: minmax(0, 1fr) auto; } .picked .pick-name { grid-column: 1 / -1; min-height: 32px; } }
+@media (max-width: 359px) { .picked .row { grid-template-columns: minmax(0, 1fr) auto; } .picked .pick-name { grid-column: 1 / -1; } }
 /* A name nobody has to give: it looks like a label until somebody presses it. */
 .pick-name { width: 100%; min-width: 0; min-height: 44px; border: 0; border-radius: 0; background: none; color: var(--mid); font-size: 15px; text-overflow: ellipsis; }
 .pick-name::placeholder { color: var(--mid); opacity: 1; }

@@ -28,9 +28,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .up .readout { left: 50%; transform: translateX(-50%); text-align: center; }
 .up .take { align-self: center; }
 .base { display: contents; }
-.which { gap: 8px; color: var(--mid); font-size: 17px; font-weight: 500; text-decoration: none; }
+/* Above the box of the large name, which is taller than its letters. */
+.which { position: relative; z-index: 1; gap: 8px; color: var(--mid); font-size: 17px; font-weight: 500; text-decoration: none; }
 .which:hover { color: var(--ink); }
 .up .hint { margin-bottom: 4px; }
+@media (max-width: 359px) { .up .hint { margin: 0; font-size: 14px; line-height: 1.3; } }
 .up .which { align-self: center; }
 /* On a wide window the pointer is the line under the name. It stops for a g or a y. */
 .side .name span:last-child { paint-order: stroke fill; -webkit-text-stroke: min(10px, .12em) var(--ground); }
@@ -224,6 +226,8 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 .col-item { padding: 0 24px 40px; }
 .col-item .watch-text { width: auto; padding: 16px 0 0; }
+/* How many are won, and beside it, where there is room, the way to the wheel. */
+.col-item .by { display: inline-block; margin-right: 16px; }
 /* The name and how many are won stay in sight under the picture. */
 .up .col-show .picture { height: max(200px, min(125vw, var(--h) - 172px)); }
 /* With songs won, so does the first of them. */
