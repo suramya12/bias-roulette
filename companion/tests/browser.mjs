@@ -16,6 +16,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const { SHOTS, AXE } = process.env;
 const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const chromePath = process.env.CHROME_PATH || { win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe', darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }[process.platform] || 'google-chrome';
+// On GitHub, where CI is set, a wait may take three times as long as here: the same rule as in tests/slack.mjs, which the
+// companion's archive of a release does not have.
+const atMost = (ms) => ms * (Number(process.env.TIME_FACTOR) || (process.env.CI ? 3 : 1));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const temp = await mkdtemp(path.join(os.tmpdir(), 'companion-check-'));
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
@@ -25,7 +28,7 @@ const q = JSON.stringify;
 function until(child, stream, pattern) {
   return new Promise((resolve, reject) => {
     let out = '';
-    const timer = setTimeout(() => reject(new Error(`No answer: ${out}`)), 20000);
+    const timer = setTimeout(() => reject(new Error(`No answer: ${out}`)), atMost(20000));
     child[stream].on('data', (data) => { out += data; const found = out.match(pattern); if (found) { clearTimeout(timer); resolve(found[0]); } });
     child.on('exit', (code) => { clearTimeout(timer); reject(new Error(`Ended with ${code}: ${out}`)); });
     child.on('error', reject);
@@ -105,7 +108,7 @@ async function openPage() {
     return result.value;
   };
   const wait = async (expression, ms = 20000) => {
-    for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) if (await ev(expression).catch(() => false)) return;
+    for (const end = Date.now() + atMost(ms); Date.now() < end; await sleep(50)) if (await ev(expression).catch(() => false)) return;
     throw new Error(`Waited in vain for ${expression}\n  the focus is on ${await ev('document.activeElement?.outerHTML.slice(0, 160)')}, the control says ${await ev('document.querySelector("#openSaved")?.title')}`);
   };
   const go = async (url, ready = READY) => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url }); await wait(ready); };
@@ -217,7 +220,7 @@ async function controls(companion) {
   const importShown = async (order) => {
     companion.said = '';
     companion.order(order);
-    for (let tries = 0; !/exports (True|False)/.test(companion.said); tries++) { assert.ok(tries < 200, `no answer to ${order}`); await sleep(50); }
+    for (let tries = 0; !/exports (True|False)/.test(companion.said); tries++) { assert.ok(tries < atMost(200), `no answer to ${order}`); await sleep(50); }
     await go(`${HOME}/kpop/#top100`);
     await sheet();
     await wait(`${button('Saved ')} !== undefined`);
@@ -510,7 +513,7 @@ async function longQueue(companion) {
   await wait('fetch("/_companion/state").then((r) => r.json()).then((state) => !state.open)', 300000);
   const updates = (await ev('__updates')).sort((a, b) => a - b);
   console.log(`     ${updates.length} updates in ${Math.round((Date.now() - started) / 1000)} s: median ${updates[updates.length >> 1].toFixed(1)} ms, slowest ${updates.at(-1).toFixed(1)} ms`);
-  assert.ok(updates.at(-1) < 100, `an update takes less than 100 ms, not ${updates.at(-1)}`);
+  assert.ok(updates.at(-1) < atMost(100), `an update takes less than 100 ms, not ${updates.at(-1)}`);
   const { saved, failed } = await ev(`fetch('/_companion/state').then((r) => r.json())`);
   assert.deepEqual([saved, failed], [200, 0]);
   step('200 songs are saved, each update takes under 100 ms');

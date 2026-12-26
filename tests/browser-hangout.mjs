@@ -3,6 +3,7 @@
 //   npm run test:browser -- --built         the same on the output of `npm run build`, which is what gets published
 //   npm run test:browser -- --only rules    only the parts whose name contains "rules" (--list shows the names)
 //   npm run test:browser -- --jobs 2        fewer pages at a time, for a slow computer
+//   npm run test:browser -- --share 1/2     the first half of them, for two machines that take one half each
 //   npm run test:browser -- --live          real YouTube, by hand: needs the internet
 // CHROME_PATH chooses the browser. Screenshots, also of every failure: .cache/hangout-check/
 // To add a check, put a file in tests/browser/parts/. It exports a list of { name, seconds, run(page) }.
@@ -13,16 +14,18 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { openPage, root, startChrome, startServer } from './browser/harness.mjs';
+import { openPage, root, shares, startChrome, startServer } from './browser/harness.mjs';
 
 const { values: options } = parseArgs({ options: {
   built: { type: 'boolean', default: false }, live: { type: 'boolean', default: false }, list: { type: 'boolean', default: false },
-  only: { type: 'string', default: '' }, jobs: { type: 'string', default: String(Math.min(6, Math.max(2, os.availableParallelism()))) },
+  only: { type: 'string', default: '' }, share: { type: 'string', default: '1/1' }, jobs: { type: 'string', default: String(Math.min(6, Math.max(2, os.availableParallelism()))) },
 } });
 const folder = new URL('./browser/parts/', import.meta.url);
 const parts = [];
 for (const file of (await readdir(folder)).filter((name) => name.endsWith('.mjs')).sort()) parts.push(...(await import(new URL(file, folder))).default);
-const chosen = parts.filter((part) => Boolean(part.live) === options.live && part.name.includes(options.only));
+const [share, of] = /^[1-9]\/[1-9]$/.test(options.share) ? options.share.split('/').map(Number) : [];
+if (!(share <= of)) { console.error('--share takes a part of the whole, 1/2 or 2/2 for example'); process.exit(2); }
+const chosen = shares(parts.filter((part) => Boolean(part.live) === options.live && part.name.includes(options.only)), of)[share - 1];
 if (options.list) { console.log(chosen.map((part) => part.name).join('\n')); process.exit(); }
 if (!chosen.length) { console.error(`No part has "${options.only}" in its name. --list shows them.`); process.exit(2); }
 const jobs = Number(options.jobs);

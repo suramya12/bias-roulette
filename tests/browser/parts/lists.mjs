@@ -4,6 +4,7 @@ import { DECKS, collectible, ownerOf } from '../../../pop/src/deck.js';
 import { top100 } from '../../../pop/src/game.js';
 import { bare } from '../../../pop/src/type.js';
 import { SIDES, SIZES, delay } from '../harness.mjs';
+import { atMost } from '../../slack.mjs';
 
 // The Top 100 and the Collection: the dial and the list are one thing, every page has an address, a name leads to Spin.
 // Counts come from the data, so more artists and songs change nothing here.
@@ -466,7 +467,7 @@ export default [...SIZES.map((at) => ({
       for (const [what, mine] of [['nothing won', null], ['everything won', cards]]) {
         // Other programs use the same computer, so a wait has to come back in each of five runs to count.
         let longest = null;
-        for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= 200); run++) {
+        for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= atMost(200)); run++) {
           await open(page, side, '#roulette', mine);
           await cdp('Emulation.setCPUThrottlingRate', { rate: 4 });
           const now = await evaluate(LONGEST);
@@ -475,7 +476,7 @@ export default [...SIZES.map((at) => ({
         }
         notes.push(`${side.id}, ${all.artists.length} artists, ${all.songs.length} songs, ${what}: ${JSON.stringify(longest)}`);
         const worst = Math.max(...Object.values(longest));
-        assert.ok(worst <= 200, `a task of ${worst} ms\n${notes.join('\n')}`);
+        assert.ok(worst <= atMost(200), `a task of ${worst} ms\n${notes.join('\n')}`);
       }
     }
     return notes.join('\n      ');

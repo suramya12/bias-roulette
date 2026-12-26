@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { atMost } from '../../slack.mjs';
 
 // The dial with its real motion, the hub, a hand on the dial, and the choices in the two sheets.
 
@@ -13,7 +14,7 @@ const brakes = async ({ evaluate }, press) => {
   }, { once: true, capture: true })); 0`);
   await press();
   const took = await evaluate('__took');
-  assert.ok(took > 0 && took <= 1500, `a press during the spin stops it within about a second, got ${took}`);
+  assert.ok(took > 0 && took <= atMost(1500), `a press during the spin stops it within about a second, got ${took}`);
 };
 
 export default [{

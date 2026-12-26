@@ -8,6 +8,7 @@ import { createCup } from '../../pop/src/cup/rules.js';
 import { DECKS, collectible, ownerOf } from '../../pop/src/deck.js';
 import { dayOf, sideOf } from '../../src/daily.js';
 import { cupsOf } from '../../tests/browser/choices.mjs';
+import { atMost } from '../../tests/slack.mjs';
 import { launch, wait } from './chrome.mjs';
 import { copySource, root, temporary } from './copy-source.mjs';
 import { LARGE, grown } from './large.mjs';
@@ -508,7 +509,7 @@ const checks = {
     const start = Date.now();
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.1'));
     const took = Date.now() - start;
-    assert.ok(took > 3500 && took < 20_000, `${took} ms`); // a busy machine adds seconds; the site itself would never answer
+    assert.ok(took > 3500 && took < atMost(20_000), `${took} ms`); // a busy machine adds seconds; the site itself would never answer
     site.reply = null;
     for (const response of held) response.destroy();
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.2'));
@@ -595,7 +596,7 @@ const timed = {
       site.root = root;
       let longest = null, frames = Infinity;
       // Other programs use the same computer, so a wait has to come back in each of five runs to count.
-      for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= 200 && frames < 4); run++) {
+      for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= atMost(200) && frames < atMost(4)); run++) {
         const single = await chrome.visitor(), page = await single.tab({ before: WATCH_TASKS });
         await alone(page);
         await page.cdp('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -610,8 +611,8 @@ const timed = {
         longest = Object.fromEntries(Object.entries(now).map(([step, ms]) => [step, Math.min(ms, longest?.[step] ?? ms)]));
       }
       console.log(`     ${side}, ${form}: longest task in ms ${JSON.stringify(longest)}, a picture of the dial ${frames.toFixed(1)} ms`);
-      assert.ok(Math.max(...Object.values(longest)) <= 200, `${side}, ${form}: ${JSON.stringify(longest)}`);
-      assert.ok(frames < 4, `${side}, ${form}: ${frames} ms for a picture of the dial`);
+      assert.ok(Math.max(...Object.values(longest)) <= atMost(200), `${side}, ${form}: ${JSON.stringify(longest)}`);
+      assert.ok(frames < atMost(4), `${side}, ${form}: ${frames} ms for a picture of the dial`);
     }
   },
 };

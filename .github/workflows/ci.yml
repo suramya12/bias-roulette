@@ -24,7 +24,7 @@ jobs:
           - { os: ubuntu-latest, node: 26 }
           - { os: windows-latest, node: 26 }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 10 # 2 to 3 expected
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,10 +35,20 @@ jobs:
       - run: npm test
       - run: npm run check:data
 
+  # Two machines take one half of the parts each. What every job with Chrome needs:
+  # - a time zone, because a day of the game is the visitor's own. Not UTC, where a mistake about that cannot show.
+  # - letters for Korean and Japanese names, which the site leaves to the device. A server has none.
+  # The checks start Chrome without its sandbox, which not every Linux allows. They open no page but ours.
   browser:
-    name: The game in Chrome
+    name: The game in Chrome (${{ matrix.share }} of 2)
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20 # 5 to 7 expected
+    env:
+      TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,13 +56,41 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm ci --ignore-scripts
       - run: google-chrome --version
+      - name: Everything on the built site, which is what gets published
+        run: npm run test:browser -- --built --share "$SHARE"
+        env:
+          SHARE: ${{ matrix.share }}/2
+      - name: Keep the screenshots of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: game-screenshots-${{ matrix.share }}
+          path: .cache/hangout-check/*.png
+          include-hidden-files: true # .cache is one
+          if-no-files-found: ignore
+          retention-days: 7
+
+  cup:
+    name: The Cup, and the pages from npm start, in Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # 4 to 5 expected
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - run: npm ci --ignore-scripts
       - name: The five pages from npm start
         run: npm run test:browser -- --only start
-      - name: Everything on the built site, which is what gets published
-        run: npm run test:browser -- --built
-      - name: The Bias Cup
+      - name: The Cup
         run: npm run test:cup
         env:
           AXE_PATH: node_modules/axe-core/axe.min.js
@@ -61,7 +99,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: game-screenshots
+          name: cup-screenshots
           path: .cache/hangout-check/*.png
           include-hidden-files: true # .cache is one
           if-no-files-found: ignore
@@ -70,7 +108,9 @@ jobs:
   offline:
     name: The offline copy and its updates in Chrome
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20 # 5 to 7 expected
+    env:
+      TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,6 +118,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm run test:offline
 
   companion:
@@ -91,7 +132,7 @@ jobs:
           - { os: windows-latest, python: "3.12" }
           - { os: macos-latest, python: "3.12" }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20 # 4 to 6 expected
     defaults:
       run:
         working-directory: companion
@@ -112,7 +153,9 @@ jobs:
   companion-browser:
     name: The companion in Chrome
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 15 # 3 to 5 expected
+    env:
+      TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -123,6 +166,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm ci --ignore-scripts
       - run: python -m pip install -e ./companion
       - run: node companion/tests/browser.mjs
