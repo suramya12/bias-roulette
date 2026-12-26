@@ -21,7 +21,9 @@ export function readColors(node = document.body) {
  * What stands on a dial, a "band":
  *   count      how many ticks
  *   label(i)   the name at tick i
- *   mark(i)    optional: a letter or number that stands outside the rim at tick i, else null
+ *   mark(i)    optional: a letter or number that stands outside the rim at tick i, else null. ' ' is a long tick without a letter
+ *   zone       optional: one name for this many ticks (an even number). It stands in the middle of its zone, and tick 0 is
+ *              the border between two of them. For a few names that all can be read: the two of a match in the cup.
  */
 export class Dial {
   /**
@@ -52,7 +54,7 @@ export class Dial {
 
   /**
    * Go to another place: { up, cx, cy, R, hub, pitch, names, out, label, mark, wordX, wordY }. up: the pointer is at the top, else at
-   * the left. hub: radius of the hub. pitch: pixels between ticks. names: 0 or 1. out: how far the pointer sticks out. wordX, wordY: the middle of the hub's word.
+   * the left. hub: radius of the hub. pitch: pixels between ticks. long: a marked tick, in pixels. names: 0 or 1. out: how far the pointer sticks out. wordX, wordY: the middle of the hub's word.
    */
   place(geo, ms = 0) {
     this.names = null; // the pointer draws back at once: where it was there may be a video now
@@ -110,7 +112,7 @@ export class Dial {
     let more = this.turning.frame(now);
     if (this.tween) {
       const { from, to, t0, ms } = this.tween, t = clamp((now - t0) / ms, 0, 1), e = 1 - (1 - t) ** 4, geo = { ...to };
-      for (const key of ['cx', 'cy', 'R', 'hub', 'pitch', 'names', 'out', 'wordX', 'wordY']) geo[key] = from[key] + (to[key] - from[key]) * e;
+      for (const key of ['cx', 'cy', 'R', 'hub', 'pitch', 'long', 'names', 'out', 'wordX', 'wordY']) geo[key] = from[key] + (to[key] - from[key]) * e;
       this.geo = geo;
       if (t === 1) this.tween = null; else more = true;
       this.hooks.geo?.(geo);
@@ -208,7 +210,7 @@ export class Dial {
     const da = pitch / R, a0 = up ? -Math.PI / 2 : Math.PI, dir = up ? 1 : -1, count = band?.count ?? 1;
     const reach = Math.max(...[[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => Math.abs(turnOf(Math.atan2(y - cy, x - cx) - a0))));
     const { p, blur } = this.turning, speed = Math.abs(this.turning.speed), span = Math.min(reach, Math.PI) / da;
-    const smear = speed / 60 * 0.6 * pitch, short = clamp(pitch * 0.8, 9, 16), long = short * 2.1;
+    const smear = speed / 60 * 0.6 * pitch, short = clamp(pitch * 0.8, 9, 16), { long } = geo;
 
     // Ticks: long where a letter begins. A tick that moves is drawn as wide as its way in one frame, so nothing flickers.
     const plain = [], marked = [], marks = [];
@@ -242,7 +244,8 @@ export class Dial {
 
     // Names near the pointer. The one at the pointer is the large one on the page.
     const show = geo.names * (1 - blur) * this.fade;
-    if (band && show > 0.02) {
+    if (band?.zone) this.#zones(show, ink);
+    else if (band && show > 0.02) {
       const L = this.names ??= this.#layout(), near = (up ? Math.min(w * 0.6, 420) : Math.min(h * 0.46, 380)) / pitch;
       const r = R - long - 12 - (up ? geo.label * 0.6 : 0), room = R - hub - long - 28;
       ctx.fillStyle = ink; ctx.font = `500 ${geo.label}px ${FONT}`; ctx.textAlign = up ? 'center' : 'left';
@@ -265,6 +268,36 @@ export class Dial {
       if (up) ctx.fillRect(cx - 2, cy - R - geo.out, 4, length); else ctx.fillRect(cx - R - geo.out, cy - 2, length, 4);
     }
     ctx.globalAlpha = 1;
+  }
+  /** One name for each zone. The one at the pointer, or the two when it stands between them, are read first. */
+  #zones(show, ink) {
+    if (show < 0.02) return;
+    const { ctx, geo, band, w, h } = this, { cx, cy, R, hub, up, pitch, long, label } = geo, { zone, count } = band, { p } = this.turning;
+    const room = up ? Math.min(w / 2, zone * pitch) - 20 : R - hub - long - 24, r = R - long - 10 - (up ? label * 0.6 : 0), da = pitch / R, a0 = up ? -Math.PI / 2 : Math.PI;
+    const near = (up ? w : h) / 2 / pitch + zone, cache = this.names ??= new Map();
+    ctx.fillStyle = ink; ctx.textAlign = up ? 'center' : 'left';
+    for (let z = Math.floor((p - near) / zone); z <= (p + near) / zone; z++) {
+      const at = (z + 0.5) * zone, name = band.label(mod(Math.floor(at), count)), far = Math.abs(at - p) / zone;
+      if (!cache.has(name)) cache.set(name, this.#lines(name, room, up ? 1 : 3, label));
+      const { font, lines } = cache.get(name), a = a0 + (up ? 1 : -1) * (at - p) * da;
+      ctx.font = font; ctx.globalAlpha = show * (1 - 0.7 * smooth(far, 0.5, 0.95));
+      ctx.save(); ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); ctx.rotate(a - a0);
+      lines.forEach((line, i) => ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * label * 1.1));
+      ctx.restore();
+    }
+  }
+  /** A name in at most `most` lines: condensed when that helps, and only then cut. */
+  #lines(name, room, most, size) {
+    const { ctx } = this;
+    for (const style of ['600', '600 condensed']) {
+      const font = ctx.font = `${style} ${size}px ${FONT}`, lines = [''], wide = (text) => ctx.measureText(text).width > room;
+      for (const word of name.split(' ')) { const next = `${lines.at(-1)} ${word}`.trim(); if (lines.at(-1) && wide(next)) lines.push(word); else lines[lines.length - 1] = next; }
+      const fits = lines.length <= most && !lines.some(wide);
+      if (fits) return { font, lines };
+      if (style === '600') continue;
+      const cut = (text) => { let short = text; while (short.length > 1 && wide(short + '…')) short = short.slice(0, -1).trimEnd(); return short + '…'; };
+      return { font, lines: lines.length > most ? [...lines.slice(0, most - 1).map((line) => (wide(line) ? cut(line) : line)), cut(lines.slice(most - 1).join(' '))] : lines.map((line) => (wide(line) ? cut(line) : line)) };
+    }
   }
   #cut(L, i, room) {
     L.cut ??= new Map();
