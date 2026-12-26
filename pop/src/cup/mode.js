@@ -13,8 +13,8 @@ function styles() {
 
 export const cupMode = {
   id: 'cup',
-  label: 'Cup', level: 'list', hub: 'Can’t choose',
-  markup: () => '<p class="cup-load" role="status"></p>',
+  label: 'Cup', level: 'pair', hub: 'Can’t choose',
+  markup: () => '<p class="notice cup-load" role="status" hidden></p>',
   mount(section, context) {
     let wanted = null, stopped = false, view = null;
     const load = async () => {
@@ -26,7 +26,10 @@ export const cupMode = {
         console.warn('Could not load the cup.', error);
         const retry = Object.assign(document.createElement('button'), { className: 'text-btn', type: 'button', textContent: 'Retry' });
         retry.addEventListener('click', load, { once: true });
-        section.querySelector('.cup-load')?.replaceChildren('The cup did not load. Check the connection, then ', retry);
+        const notice = section.querySelector('.cup-load');
+        if (!notice) return;
+        notice.hidden = false;
+        notice.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'The cup did not load.' }), ' Check the connection, then ', retry);
       }
     };
     game = {
