@@ -12,6 +12,7 @@ import { createSmallDial } from './dial.js';
 import { decoded, ownerOf } from './deck.js';
 import { wheelSongs } from './game.js';
 import { createNameList } from './name-list.js';
+import { createMark } from './picks/mark.js';
 import { createPicture } from './picture.js';
 import { bare, byLetter, initial, split } from './type.js';
 import * as passport from '../../src/passport.js';
@@ -44,7 +45,7 @@ const markup = () => `
     <button class="text-btn" id="colBack" type="button">Back to the collection</button>
     <div class="col-show"><div class="col-face" id="colSet"><p><b></b> <span></span></p></div><div id="colSlot" class="player-slot"><div class="player" id="colPlayer"></div></div></div>
     <div class="watch-text">
-      <h2></h2><p class="by"></p>
+      <h2></h2><p class="by"></p><button class="text-btn mark" type="button" hidden></button>
       <ol class="rows" id="colSongs"></ol>
       <h3 id="colRestTitle">Not won yet</h3>
       <div id="colRest"></div>
@@ -60,10 +61,11 @@ export const collectionMode = {
   refresh() { mode.refresh(); },
 };
 
-function createCollection(section, { side, config, deck, songsById, portraits, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
+function createCollection(section, { side, config, deck, songsById, portraits, artistCard, songCard, createPlayer, cards, wheel, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
   const { noun } = config, artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
   const modelOf = (song) => (config.songModel ?? songModel)(song, {}), songsOf = (artist) => wheelSongs(artist, songsById, Infinity);
+  const mark = createMark($('.mark'), wheel);
   const player = createPlayer($('#colPlayer')), dial = createSmallDial(), setDial = createSmallDial(), picture = createPicture();
   $('.col-face').prepend(dial.node);
   $('#colSet').prepend(setDial.node);
@@ -252,6 +254,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   function openArtist({ artist, song }, again = false) {
     const all = artist ? songsOf(artist) : [song], have = new Set(cards().s), mine = all.filter((x) => have.has(x.id));
     const its = noun === 'title' ? 'its' : 'their';
+    mark(artist ?? null);
     hubOf = artist ? { label: all.length === 1 ? `Spin for ${its} song` : `Spin for one of ${its === 'its' ? 'its songs' : 'theirs'}`, press: () => toSpin(`spin.${artist.name}`) }
       : { label: 'Top 100', press: () => toChart(song) }; // a song of nobody on the dial comes from there
     desk.engrave({ count: all.length, label: (i) => bare(all[i].t), won: (i) => have.has(all[i].id) }, Math.max(0, all.indexOf(song)));
@@ -265,6 +268,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   }
   function openSet(set, again = false) {
     hubOf = null;
+    mark(null);
     hub(null);
     const watching = again && !$('#colSlot').hidden;
     if (!watching) face(null);
