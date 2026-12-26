@@ -579,7 +579,7 @@ function createRoulette(section, context) {
     list.hidden = $('.group-aside').hidden = false;
     desk.on.turned = null;
     engrave(enough ? bandOf.votes(slices, group.each) : bandOf.nobody(), group.at, { soft: true });
-    desk.hub(!enough ? 'Change picks' : slices.length > 1 ? 'Spin' : 'Play', enough ? press : gather);
+    desk.hub(!enough ? 'Pick more' : slices.length > 1 ? 'Spin' : 'Play', enough ? press : gather);
     desk.level(desk.area?.side ? 'idle' : 'landed', 420);
     if (!enough) { over.textContent = 'It takes two'; setName(picks.length ? '1 pick' : 'No picks'); } else if (slices.length > 1) setName(`${picks.length} picks`); else { over.textContent = 'You all picked'; setName(slices[0].pick.title); }
   }

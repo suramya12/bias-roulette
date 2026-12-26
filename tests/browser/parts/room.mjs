@@ -18,7 +18,7 @@ const outside = `(() => {
     .filter((node) => { const r = node.getBoundingClientRect(); return r.bottom > Math.min(box.bottom, innerHeight) + 1 || r.right > box.right + 1 || node.scrollWidth > node.clientWidth + 1; })
     .map((node) => node.textContent);
 })()`;
-const WINDOWS = [[320, 568], [320, 640], [360, 640], [375, 548], [390, 664], [412, 732], [390, 844], [667, 375], [844, 390], [1280, 720]];
+const WINDOWS = [[320, 568], [320, 640], [360, 640], [375, 548], [390, 664], [412, 732], [390, 844], [568, 320], [667, 375], [844, 390], [1280, 720]];
 
 const under = SIDES.map(({ id: side, noun }) => ({
   name: `room: every line under the video ${side}`,

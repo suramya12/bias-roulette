@@ -290,7 +290,11 @@ const cupLeft = {
       await until(cupReady);
       await click('.cup-more');
       await until('document.querySelector(".cup-sheet [aria-label=From] [aria-pressed=true]")?.textContent === "All idols, unfinished"');
-      for (const at of WINDOWS) { await page.size(at); await fits(page, `the sheet of the cup at ${at.join('x')}`); }
+      for (const at of WINDOWS) {
+        await page.size(at);
+        await fits(page, `the sheet of the cup at ${at.join('x')}`);
+        assert.ok(await evaluate(`[...document.querySelectorAll('.cup-sheet .choice-btn')].every((n) => n.offsetHeight < 50)`), `every choice on one line at ${at.join('x')}`);
+      }
       await page.size(WINDOWS[0]);
       await press(page, 'Idols');
       assert.match(await text('.cup-why'), /^A cup of 16 needs 16 idols\. Your wheel has 10\.$/);
@@ -359,7 +363,7 @@ const changed = {
     for (const at of [3, 2, 1]) await back(at);
     await page.key('Escape');
     await large('1 pick');
-    assert.deepEqual([await text('.over'), await evaluate(label)], ['It takes two', 'Change picks']);
+    assert.deepEqual([await text('.over'), await evaluate(label)], ['It takes two', 'Pick more']);
     for (const at of WINDOWS) { await page.size(at); await fits(page, `one pick at ${at.join('x')}`); }
     await page.size(WINDOWS[0]);
     await click('#hub');

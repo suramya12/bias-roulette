@@ -187,8 +187,8 @@
 .cup-matches .next { position: relative; }
 .cup-matches .next::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
 .cup-matches .next span { color: var(--ink); }
-.cup-sheet .range { gap: 24px; }
-.cup-sheet section .range .choice-btn { font-size: 20px; }
+.cup-sheet .range { flex-wrap: wrap; gap: 0 24px; }
+.cup-sheet section .range .choice-btn { font-size: 20px; white-space: nowrap; }
 .cup-sheet .choice-btn[aria-disabled=true] { color: var(--rule); }
 .cup-why { margin: 4px 0; color: var(--mid); }
 .cup-sheet .text-btn { font-size: 17px; }

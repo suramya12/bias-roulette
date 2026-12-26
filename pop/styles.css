@@ -134,6 +134,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .low .after { column-gap: 8px; }
 .low .mark, .low .which span, .lowest .new { display: none; }
 .low .which::before { content: "Wheel"; }
+.short .low .which { text-decoration: underline 1.5px var(--rule); }
+.short .low .which svg { display: none; }
+.short .lowest :is(h2, .by) { font-stretch: 75%; }
 
 /* ---------- a name from the collection, while a round or a video is here ---------- */
 /* A question: as high as it is, so that what it is about stays in sight. */
