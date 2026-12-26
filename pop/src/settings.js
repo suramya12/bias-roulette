@@ -7,7 +7,7 @@ import { CREDIT_HOSTS, safeUrl } from '../../src/validation.js';
 const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* it still counts for this visit */ } };
 
-/** Keep playing. on: when a video ends, the next round starts by itself. same: with another song of the same artist. */
+/** Keep spinning. The Top 100 has a "Keep playing" of its own, beside its video. on: when a video ends, the next round starts by itself. same: with another song of the same artist. */
 export function normalizeAutoplay(value) {
   const saved = value ?? {};
   return { on: Object.hasOwn(saved, 'on') && saved.on === true, same: Object.hasOwn(saved, 'same') && saved.same === true };
@@ -32,7 +32,7 @@ export function createSettings(config) {
   return settings;
 }
 
-const ABOUT = { quick: 'Three finalists. The first to two wins.', full: 'Five finalists. The first to three wins.' };
+const ABOUT = { quick: 'Up to three finalists. The first to two wins.', full: 'Up to five finalists. The first to three wins.' };
 
 /** The content of <dialog id="settings">. photos(): a promise of { name: portrait }. */
 export function buildSettings(host, { config, settings, photos }) {
@@ -52,7 +52,7 @@ export function buildSettings(host, { config, settings, photos }) {
   const sound = option('checkbox', 'sound', 'on', 'Sound', 'The ticks of the dial, and a note when it lands.');
   sound.input.checked = settings.sound;
   sound.input.addEventListener('change', () => settings.set('sound', sound.input.checked));
-  const keep = option('checkbox', 'keep', 'on', 'Keep playing', 'When a video ends, the next spin starts by itself.');
+  const keep = option('checkbox', 'keep', 'on', 'Keep spinning', 'When a video ends, the next spin starts by itself.');
   const same = option('checkbox', 'same', 'on', `Same ${noun}`, noun === 'title' ? 'The next spin takes another song from it.' : `The next spin takes another of their songs.`);
   const renderKeep = () => {
     keep.input.checked = settings.keep.on;

@@ -5,11 +5,11 @@
 //   videos   an id has the form of a YouTube id, and no two songs share one
 //   titles   a title is the name of the song: no "(Official Video)", no "M/V", no name of a channel
 //   names    every song that can be won says whose it is, and everybody on the dial has a name of their own and a song
-//   photos   the name of the maker, the licence and a page to look it up
+//   photos   the name of the maker, the licence and a page to look it up, and how much it weighs (npm run photos)
 //   sets     every song of every set can be won, so every set can be finished
 //   cards    nothing that could be won in the last release is gone: somebody has it in the Collection
 //   counts   data/landing.json, which the home page shows, has the numbers of today (npm run landing)
-//   weight   a visitor loads at most 260 KB up to the first video: with this data, and with 10,000 songs of 800 artists
+//   weight   a visitor loads at most 260 KB up to the first video, the photo of the artist included: with this data, and with 10,000 songs of 800 artists
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,7 @@ import { CREDIT_HOSTS, safeUrl } from '../src/validation.js';
 import { copySource, root, temporary } from './pwa/copy-source.mjs';
 import { LARGE, grown } from './pwa/large.mjs';
 import { buildFiles } from './pwa/site.mjs';
-import { LIMIT, weigh } from './pwa/weigh.mjs';
+import { LIMIT, PHOTO_LIMIT, weigh } from './pwa/weigh.mjs';
 
 const VIDEO = /^[\w-]{11}$/;
 /** What uploaders put around the name of a song. "Video Games" and "Official Girl" are songs; "(Official Song UEFA EURO 2016)" is part of one. */
@@ -30,8 +30,8 @@ const WRAPPING = [
 /** Channels that sign their titles. A name an artist could have too is not here. */
 const CHANNEL = /VEVO\b|\s-\sTopic$|\b(?:T-Series|YRF|Zee Music(?: Company)?|Sony Music(?: \w+)?|Universal Music(?: \w+)?|Warner Music(?: \w+)?|Tips (?:Official|Films|Music)|Saregama|Eros Now(?: Music)?|Speed Records|HYBE LABELS|SMTOWN|1theK|JYP Entertainment|YG Entertainment|Stone Music(?: Entertainment)?|Crunchyroll|Aniplex)\b/i;
 
-/** What is wrong with a side. -> { problems, notes }: a problem has to be mended, a note is worth knowing. */
-export function checkSide(side, data, portraits, before = { artists: [], songs: '' }, gone = {}) {
+/** What is wrong with a side. -> { problems, notes }: a problem has to be mended, a note is worth knowing. weights: of data/photo-weights.json. */
+export function checkSide(side, data, portraits, before = { artists: [], songs: '' }, gone = {}, weights = {}) {
   const problems = [], notes = [], say = (...parts) => problems.push(parts.join(' '));
   const { artists, songs } = collectible(data, DECKS[side].pool), winnable = new Set(songs.map((s) => s.id)), names = new Set(artists.map((a) => a.name));
   const seen = new Map();
@@ -54,6 +54,10 @@ export function checkSide(side, data, portraits, before = { artists: [], songs: 
     if (!photo.img) say('photos:', name, 'has no picture');
     const missing = [!photo.author?.trim() && 'its maker', !photo.license?.trim() && 'its licence', !safeUrl(photo.page, CREDIT_HOSTS) && 'a page to look it up'].filter(Boolean);
     if (missing.length) say('photos:', name, 'does not name', missing.join(' and '));
+    if (photo.mv || !names.has(name)) continue;
+    const weight = weights[photo.file];
+    if (weight === undefined) say('photos: nobody knows how much the one of', name, 'weighs. Run npm run photos');
+    else if (weight && !(weight[1] > 0 && weight[1] <= PHOTO_LIMIT)) say('photos: the one of', name, `may weigh ${PHOTO_LIMIT} KB before the first video, and data/photo-weights.json says ${weight[1]}. Run npm run photos -- --fresh`);
   }
   for (const id of before.songs.split(' ').filter((one) => one && !winnable.has(one) && !gone[one])) say('cards: a song of the last release cannot be won any more:', id);
   for (const name of before.artists.filter((one) => !names.has(one) && !gone[one])) say('cards: not on the dial any more:', name);
@@ -73,17 +77,17 @@ export function checkSets(sets, winnable) {
 }
 /** built: of buildFiles(). */
 export function checkWeight(built, what, limit = LIMIT) {
-  return Object.entries(weigh(built)).map(([side, { visit, spin, later }]) => ({
-    line: `${side}, ${what}: ${(visit + spin).toFixed(0)} KB up to the first video, ${later.toFixed(0)} KB after it`,
+  return Object.entries(weigh(built)).map(([side, { visit, spin, photo, later }]) => ({
+    line: `${side}, ${what}: ${(visit + spin).toFixed(0)} KB up to the first video${photo ? `, ${photo} KB of it a photo` : ''}, ${later.toFixed(0)} KB after it`,
     problem: visit + spin > limit ? `${side}: weight: ${(visit + spin).toFixed(0)} KB up to the first video ${what}, and the limit is ${limit} KB` : null,
   }));
 }
 
 async function main() {
-  const read = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+  const read = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8')), weights = await read('data/photo-weights.json');
   const before = await read('tests/fixtures/release-1.2.0.json'), landing = await read('data/landing.json'), problems = [], notes = [], winnable = {};
   for (const [side, { noun }] of Object.entries(DECKS)) {
-    const found = checkSide(side, await read(`${side}/data/data.json`), await read(`${side}/data/portraits.json`), before[side], before.gone);
+    const found = checkSide(side, await read(`${side}/data/data.json`), await read(`${side}/data/portraits.json`), before[side], before.gone, weights);
     problems.push(...found.problems);
     notes.push(...found.notes);
     winnable[side] = found.winnable;

@@ -39,10 +39,12 @@
 //     counts          { artists, songs }: how many can be won here.
 //     updated         The date of the data.
 //     songsOf(artist) -> promise of their songs, best-known first. Their photo, if they have one, is in `portraits` then.
+//                     An error with `old`: the site has other songs since this page was opened. Offer a reload, not another try.
 //     allSongs()      -> promise of every song that can be won here, best-known first. For a search or a list of songs.
 //     songById(id)    -> promise of one song, or of undefined when it is not in the deck (any more).
 //     photos()        -> promise that all of `portraits` is here. For a list of artists.
 //     portraits       { artist name: portrait }, filled in place.
+//     early()         True until the first video, and for a visitor who saves data: only what is light comes from other sites.
 //     A song has `of`: its artists on the dial. ownerOf() in deck.js picks the one it belongs to.
 //
 //     settings    { round, keep, sound, on(name, fn), set(name, value) }: what the visitor chose (settings.js).
@@ -52,6 +54,8 @@
 //                 Put a card in the Collection and save it. kind is 'artist' (id: its name) or 'song'.
 //     owns(kind, id) -> boolean
 //     cards() -> { a: [artist names], s: [song ids] }: what is won and still in the deck.
+//     wheel       Which artists the visitor wants on the dial (picks/wheel.js): all, pool(), mine(), has(name), mark(name, on),
+//                 on, left, use({ on, left }), onChange(fn). Spin and the Cup draw from pool().
 //     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
 //     songCard(song), artistCard(artist) -> element
 //                 Picture and name, as in the Collection.

@@ -1,50 +1,67 @@
 // Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
-import { FAMILY, bare, fitName, fitPoster } from '../type.js';
-import { linesOf } from '../dial.js';
-import { photoOf } from '../picture.js';
+import { FAMILY, bare, fitName, fitPoster, linesOf } from '../type.js';
+import { lighten, lightPhotoOf, photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
+import { nameOf } from '../picks/wheel.js';
+import { shelves } from '../deck.js';
 import { codeOf } from './link.js';
 import { SIZES, drawEntrants } from './rules.js';
 
 export { button, el };
 
 const TOP_ARTISTS = 80;
+// a wheel with more artists than this asks for every song at once, not for one file each
+const FILES = 24;
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 /**
  * What a cup can be drawn from, and what stands behind each code of a link.
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
- * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
+ * still, or for a person photo, fullPhoto: the same photo as it is, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
- * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know().
+ *
+ * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know(). What came
+ * once is not asked for again.
+ *
+ * from: 'all', the best known ones of the side, or 'mine', the wheel that gather() found, with its songs: exactly the artists on
+ * the dial of Spin. When everybody is there it is the ones the visitor marked. Which of the two wheels that was is its source,
+ * and the cup keeps it: 'mine', the marked ones, or 'spin', whoever is on the dial of Spin (it was "All idols, unfinished").
+ * The next cup is gathered from the same source.
  */
-export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) {
-  const pools = {
-    song: { items: top, id: (s) => s.id, best: top, key: (s) => s.by },
-    artist: {
-      items: deck.artists, id: (a) => a.name,
-      best: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS),
-      key: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name),
-    },
-  };
-  const byCode = Object.fromEntries(Object.entries(pools).map(([kind, { items, id }]) => [kind, new Map(items.map((item) => [codeOf(id(item)), item]))]));
+export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portraits, early }) {
+  const idOf = { song: (s) => s.id, artist: (a) => a.name }, keyOf = { song: (s) => s.by, artist: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name) };
+  const byCode = { song: new Map(), artist: new Map(deck.artists.map((a) => [codeOf(a.name), a])) };
+  const best = { song: top, artist: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS) };
   const noun = { song: 'song', artist: config.noun };
-  const lists = new Map(); // artist -> their songs
-  let whole = false;       // every song is in byCode
-  const artistOf = (code) => byCode.artist.get(code);
+  // theirs: artist -> their songs, once these and the photo were asked for. lists: the same for everybody, when every song is here
+  const theirs = new Map();
+  let lists = null;
+  const learn = (songs) => { for (const song of songs) byCode.song.set(codeOf(song.id), song); };
+  learn(top);
+  const lacking = (artists) => artists.filter((artist) => artist && !theirs.has(artist));
+  // old: the site has another deck by now, without this artist (load.js)
+  const songsNow = (artist) => songsOf(artist).catch((problem) => { if (problem.old) return []; throw problem; });
+  const ask = (artists) => Promise.all(lacking(artists).map(async (artist) => { const songs = await songsNow(artist); learn(songs); theirs.set(artist, songs); }));
+  async function askAll() { const songs = await allSongs(); learn(songs); lists = shelves(songs); }
+  const artistsAt = (codes) => codes.map((code) => byCode.artist.get(code));
   /** Can entrant() say who all of these are, or that they are gone? */
-  const knows = (kind, codes) => (kind === 'song' ? whole || codes.every((code) => byCode.song.has(code)) : codes.every((code) => !artistOf(code) || lists.has(artistOf(code))));
+  const knows = (kind, codes) => (kind === 'song' ? !!lists || codes.every((code) => byCode.song.has(code)) : !lacking(artistsAt(codes)).length);
   /** Fetch what is missing for that. */
-  async function know(kind, codes) {
-    if (knows(kind, codes)) return;
-    if (kind === 'song') { for (const song of await allSongs()) byCode.song.set(codeOf(song.id), song); whole = true; return; }
-    await Promise.all(codes.map(artistOf).filter((artist) => artist && !lists.has(artist)).map(async (artist) => { lists.set(artist, await songsOf(artist)); }));
-  }
+  async function know(kind, codes) { if (!knows(kind, codes)) await (kind === 'song' ? askAll() : ask(artistsAt(codes))); }
+
+  const chosen = () => wheel.on === 'mine' || !!wheel.left, sourceNow = () => (wheel.on !== 'mine' && wheel.left ? 'spin' : 'mine');
+  const artistsOf = (source) => (source === 'mine' ? wheel.pool('mine') : wheel.pool());
+  const songsHere = (artist) => theirs.get(artist) ?? lists?.get(artist) ?? [];
+  let gathered = [], source = 'mine';
+  const pool = (kind, from) => {
+    if (from !== 'mine') return best[kind];
+    return kind === 'artist' ? gathered : [...new Set(gathered.flatMap(songsHere))].sort((a, b) => a.o - b.o);
+  };
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
+    if (!item || (kind === 'artist' && !theirs.get(item).length)) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, by: 'Left after this cup was drawn', model: { kind, title } }; }
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
@@ -52,13 +69,15 @@ export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) 
       const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
-    const songs = lists.get(item), portrait = portraits[item.name], [song] = songs;
-    const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
+    const songs = theirs.get(item), portrait = portraits[item.name], [song] = songs;
+    // Before the first video a photo comes in a light size, or the songs stand there. A picture to send is drawn from the photo as it is.
+    const light = early(), own = (config.artistModel ?? artistModel)(item, portrait, songs), model = light ? lighten(own, portrait) : own;
+    const fullPhoto = photoOf(portrait), photo = light ? lightPhotoOf(portrait) : fullPhoto;
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
       // a kind ("Star", "Solo artist") says nothing here; the song that plays does
       by: item.group ? model.by : bare(song.t),
-      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, fullPhoto, portrait: fullPhoto ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {
@@ -67,23 +86,37 @@ export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) 
     label: (kind) => capital(`${noun[kind]}s`),
     people: (kind) => kind === 'artist' && config.photos !== false,
     has: (kind, code) => byCode[kind].has(code),
+    /** My wheel: is there one, does the dial of Spin have it, what it is called there, and its songs. */
+    get mine() { return { any: artistsOf(sourceNow()).length > 0, on: chosen() }; },
+    get wheelName() { return chosen() ? nameOf(wheel, config.noun) : 'My wheel'; },
+    get marked() { return wheel.mine().length > 0; },
+    /** Where the wheel that was gathered last comes from. */
+    get source() { return source; },
+    async gather(from = sourceNow()) {
+      await wheel.settle();
+      const artists = artistsOf(from), found = from === 'spin' && wheel.on === 'mine' ? 'mine' : from;
+      if (!lists) await (lacking(artists).length > FILES ? askAll() : ask(artists));
+      gathered = artists.filter((artist) => songsHere(artist).length);
+      source = found;
+    },
     /** How many a cup of this kind can be drawn from, and the largest cup that is not larger than `size`, or null. */
-    count: (kind) => pools[kind].best.length,
-    fits: (kind, size = Infinity) => SIZES.findLast((n) => n <= size && n <= pools[kind].best.length) ?? null,
-    draw: (kind, size, rand) => drawEntrants(pools[kind].best, size, pools[kind].key, rand).map((item) => codeOf(pools[kind].id(item))),
+    count: (kind, from) => pool(kind, from).length,
+    fits: (kind, size = Infinity, from = 'all') => { const n = pool(kind, from).length; return SIZES.findLast((one) => one <= size && one <= n) ?? null; },
+    draw: (kind, size, from) => drawEntrants(pool(kind, from), size, keyOf[kind]).map((item) => codeOf(idOf[kind](item))),
   };
 }
 
 // ---------- pictures ----------
 /** The words of a black sleeve: the titles of an artist, or one name, as large as they go. */
 function words(box, titles, { w, h }) {
-  const pad = Math.min(w, h) < 180 ? 8 : 16, { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
+  const pad = Math.min(w, h) < 180 ? 8 : 16, { size, more, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
   const list = el('span', size ? 'poster running' : 'poster', ...blocks.flatMap(({ at, size: own, lines }) => {
     const line = el('span', '', ...lines.flatMap((part, i) => (i && !size ? [el('br'), part] : [part])));
     if (own) line.style.fontSize = `${own}px`;
     line.classList.toggle('dim', !!size && at % 2 === 1);
     return size ? [line, ' '] : [line];
   }));
+  list.classList.toggle('more', !!more);
   if (size) list.style.fontSize = `${size}px`;
   box.classList.add('words');
   box.style.padding = `${pad}px`;
@@ -103,10 +136,11 @@ function sharpen(img, who, w) {
 export function fill(box, who, size) {
   const src = pictureOf(who), plain = () => words(box, who.songs ?? [who.name.toUpperCase()], size);
   box.classList.remove('words');
+  box.classList.toggle('left', !!who.gone);
+  box.style.fontSize = '';
   box.classList.toggle('photo', !!who.photo);
   box.style.padding = '';
-  // the words are below already
-  if (who.gone) { box.replaceChildren(); return; }
+  if (who.gone) { box.style.fontSize = `${Math.round(Math.min(72, size.w * 0.2))}px`; box.replaceChildren('Gone'); return; }
   if (!src) { plain(); return; }
   const img = image();
   img.addEventListener('error', () => { if (img.isConnected) plain(); }, { once: true });
@@ -127,7 +161,15 @@ export function creditOf(who) {
   line.append(from, rest);
   return line;
 }
-export const card = (who) => makeCard(who.model);
+export function card(who) {
+  const node = makeCard(who.model);
+  if (who.gone) {
+    const box = node.firstChild;
+    box.className = `pic cup-pic left ${who.kind === 'song' ? 'still' : ''}`;
+    box.textContent = 'Gone';
+  }
+  return node;
+}
 /** "Dynamite by BTS", for screen readers and labels. */
 export const spoken = (who) => (who.kind === 'song' && who.song?.by ? `${who.title} by ${who.song.by}` : who.title);
 
@@ -136,7 +178,7 @@ const pen = document.createElement('canvas').getContext('2d');
 /** How many lines this text takes. Infinity: one of its words is wider than a line. */
 export function linesIn(text, w, font) {
   pen.font = `${font} ${FAMILY}`;
-  const lines = linesOf(pen, text, w);
+  const lines = linesOf(text, w, (part) => pen.measureText(part).width);
   return lines.some((line) => pen.measureText(line).width > w) ? Infinity : lines.length;
 }
 /** Lengths in pixels for the styles: { pw: 120 } -> --pw. Rounded down, so that two that fit side by side still do. */

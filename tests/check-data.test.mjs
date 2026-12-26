@@ -3,13 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkSets, checkSide, checkWeight } from '../scripts/check-data.mjs';
 import { grow } from '../scripts/pwa/large.mjs';
+import { PHOTO_LIMIT } from '../scripts/pwa/weigh.mjs';
 
 const ids = ['aaaaaaaaaaa', 'bbbbbbbbbbb', 'ccccccccccc'];
 const data = () => ({ artists: [{ name: 'Ann', main: true, power: 1, songs: [ids[0], ids[1]] }, { name: 'Ben', main: true, power: 1, songs: [ids[2]] }],
   songs: ids.map((id, i) => ({ id, t: ['One', 'Two', 'Three'][i], by: i < 2 ? 'Ann' : 'Ben', o: i + 1, v: 1 })) });
-const photo = { img: 'https://i.ytimg.com/vi/a/hq2.jpg', author: 'A. Maker', license: 'CC BY 4.0', page: 'https://commons.wikimedia.org/wiki/File:A.jpg' };
+const photo = { file: 'File:A.jpg', img: 'https://i.ytimg.com/vi/a/hq2.jpg', author: 'A. Maker', license: 'CC BY 4.0', page: 'https://commons.wikimedia.org/wiki/File:A.jpg' };
 const before = { artists: ['Ann', 'Ben'], songs: ids.join(' ') };
-const problems = (change, photos = { Ann: photo }, gone = {}) => { const now = data(); change(now); return checkSide('pop', now, photos, before, gone).problems; };
+const weights = { 'File:A.jpg': [330, 20] };
+const problems = (change, photos = { Ann: photo }, gone = {}) => { const now = data(); change(now); return checkSide('pop', now, photos, before, gone, weights).problems; };
 
 test('data in order has no problem', () => {
   assert.deepEqual(problems(() => {}), []);
@@ -48,9 +50,17 @@ test('a photo without its maker, licence or page is found', () => {
 test('songs and photos of nobody are told, and are no mistake', () => {
   const now = data();
   now.songs.push({ id: 'ddddddddddd', t: 'Four', by: 'X', o: 101, v: 1 });
-  const { problems: found, notes } = checkSide('pop', now, { Nobody: photo }, before);
+  const { problems: found, notes } = checkSide('pop', now, { Nobody: photo }, before, {}, weights);
   assert.deepEqual([found, notes.length], [[], 2]);
   assert.match(notes.join(), /Photos of people who have no song here: 1\..*1 of 4 songs are of nobody/);
+});
+
+test('a photo that nobody has weighed, or that is too heavy for a first visit, is found', () => {
+  const weighed = (known, one = photo) => checkSide('pop', data(), { Ann: one }, before, {}, known).problems.join();
+  assert.match(weighed({}), /nobody knows how much the one of Ann weighs\. Run npm run photos/);
+  assert.match(weighed({ 'File:A.jpg': [500, PHOTO_LIMIT + 1] }), /the one of Ann may weigh 55 KB before the first video, and data\/photo-weights\.json says 56/);
+  for (const weight of [[330, PHOTO_LIMIT], [0, 12], null]) assert.equal(weighed({ 'File:A.jpg': weight }), '');
+  assert.equal(weighed({}, { ...photo, mv: 'ddddddddddd' }), '', 'a still from a video is not shown as a photo');
 });
 
 test('a set that cannot be finished is found', () => {
@@ -62,14 +72,18 @@ test('a set that cannot be finished is found', () => {
 
 test('a page over the limit is found: what comes after the first video does not count', () => {
   const files = new Map([['pop/index.html', Buffer.alloc(10)], ['pop/a.woff2', Buffer.alloc(100 * 1024)], ['sw.js', Buffer.alloc(10)], ['pop/data/artists/0.x.json', Buffer.from('{}')], ['pop/data/songs.x.woff2', Buffer.alloc(900 * 1024)]]);
-  const built = { files, offline: { '': { files: [], later: [] }, 'pop/': { files: ['pop/a.woff2'], later: ['pop/data/songs.x.woff2'] } } };
+  const built = { files, spins: { pop: [['pop/data/artists/0.x.json', 0]] }, offline: { '': { files: [], later: [] }, 'pop/': { files: ['pop/a.woff2'], later: ['pop/data/songs.x.woff2'] } } };
   assert.equal(checkWeight(built, 'here', 101)[0].problem, null);
   assert.match(checkWeight(built, 'here', 99)[0].problem, /^pop: weight: 100 KB up to the first video here, and the limit is 99 KB/);
+  // The photo comes from another site, and the visitor waits for it all the same.
+  built.spins.pop.push(['pop/data/artists/0.x.json', 40]);
+  assert.match(checkWeight(built, 'here', 139)[0].problem, /140 KB up to the first video here, and the limit is 139 KB/);
+  assert.match(checkWeight(built, 'here', 141)[0].line, /140 KB up to the first video, 40 KB of it a photo/);
 });
 
 test('a grown side is as large as asked, every time the same, and is in order', () => {
   const size = { songs: 90, artists: 12 }, one = grow('pop', data(), { Ann: photo }, size);
   assert.deepEqual(one, grow('pop', data(), { Ann: photo }, size));
-  const found = checkSide('pop', one.data, one.portraits, before);
+  const found = checkSide('pop', one.data, one.portraits, before, {}, weights);
   assert.deepEqual([found.artists, found.songs, found.problems.filter((text) => !/photos/.test(text))], [12, 90, []]);
 });

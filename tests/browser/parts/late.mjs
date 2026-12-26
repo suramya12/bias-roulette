@@ -11,13 +11,13 @@ import { SIDES } from '../harness.mjs';
 // Today's cup, the ranking and the sets on the published site, where the songs come in parts (pop/src/load.js): before the
 // parts are there, when they are slow, and when they do not come at all.
 
-const skip = process.argv.includes('--built') ? undefined : 'only the built site has its songs in parts';
-const data = Object.fromEntries(await Promise.all(SIDES.map(async ({ id }) => [id, collectible(JSON.parse(await readFile(new URL(`../../../${id}/data/data.json`, import.meta.url), 'utf8')), DECKS[id].pool)])));
+export const skip = process.argv.includes('--built') ? undefined : 'only the built site has its songs in parts';
+export const data = Object.fromEntries(await Promise.all(SIDES.map(async ({ id }) => [id, collectible(JSON.parse(await readFile(new URL(`../../../${id}/data/data.json`, import.meta.url), 'utf8')), DECKS[id].pool)])));
 const { sets } = JSON.parse(await readFile(new URL('../../../data/sets.json', import.meta.url), 'utf8'));
-const storageOf = Object.fromEntries(SIDES.map(({ id, storage }) => [id, storage])), json = JSON.stringify;
+export const storageOf = Object.fromEntries(SIDES.map(({ id, storage }) => [id, storage])), json = JSON.stringify;
 
 /** From now on requests for these parts fail (__broken), or wait until __release() (__slow). __asked: every part that was asked for. */
-async function parts(page, { broken = '', slow = '' }) {
+export async function parts(page, { broken = '', slow = '' }) {
   if (page.parts) await page.cdp('Page.removeScriptToEvaluateOnNewDocument', page.parts);
   page.parts = await page.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{
   const real = window.fetch, held = [];
@@ -32,14 +32,14 @@ async function parts(page, { broken = '', slow = '' }) {
   };
 }` });
 }
-const REST = 'songs|photos|artists|data|portraits';
+export const REST = 'songs|photos|artists|data|portraits';
 let load = 0;
-async function go({ navigate, until }, address, ready) {
+export async function go({ navigate, until }, address, ready) {
   const [path, hash = ''] = address.split('#'), mark = `?late${++load}`;
   await navigate(`${path}${mark}${hash && `#${hash}`}`);
   await until(`location.search === '${mark}' && (${ready})`);
 }
-const store = (page, values) => page.evaluate(`for (const [key, value] of Object.entries(${json(values)})) localStorage.setItem(key, value); 0`);
+export const store = (page, values) => page.evaluate(`for (const [key, value] of Object.entries(${json(values)})) localStorage.setItem(key, value); 0`);
 const home = '!!document.querySelector("#today:not([hidden]) a")', hub = 'document.querySelector("#hubLabel").textContent', large = 'document.querySelector(".cup-opening .cup-large")?.textContent';
 const over = '!!document.querySelector(".cup-result h2")?.getClientRects().length';
 const cupIn = (side) => `JSON.parse(localStorage.getItem('${storageOf[side]}.cup')).cups[0]`;
@@ -159,16 +159,14 @@ export default [{
       assert.equal(await evaluate('document.querySelector("#tuner").getAttribute("aria-valuetext")'), owner.name);
       assert.match(await evaluate('document.querySelector(".hint").textContent'), /is one of (their|its) \d+ songs\.$|is (their|its) one song\.$/);
     };
-    // Slow: the dial says so, and then the video is there.
+    // Slow: every song is here since the set was opened, and theirs are among them. Nothing waits for the file.
     await parts(page, { slow: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();
     await click('.take');
-    await until('document.querySelector(".over").textContent === "Getting the songs"');
-    await evaluate('__release()');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     assert.ok(owner.songs.includes(await evaluate('__yt[0].videoId')), 'one of theirs');
-    // Never: every song is here since the set was opened, and theirs are among them.
+    // Never.
     await evaluate('localStorage.clear()'); // the song that played may have been the missing one
     await parts(page, { broken: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');

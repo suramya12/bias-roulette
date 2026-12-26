@@ -24,6 +24,7 @@ import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
 import { isVideoId } from './validation.js';
 import { cupsRule } from '../pop/src/cup/store.js';
 import { STORE as DAILY, dailyRule } from './daily.js';
+import { joinWheels, normalizeWheel } from '../pop/src/picks/wheel.js';
 
 export const APP = 'bias-roulette';
 export const FORMAT = 1;
@@ -89,6 +90,9 @@ const autoplay = setting((text) => {
   return isObj(saved) ? { on: own(saved, 'on') === true, same: own(saved, 'same') === true } : undefined;
 }, false);
 
+/** The artists a visitor marked as theirs. */
+const wheelRule = { read(text) { const saved = parse(text); return isObj(saved) ? normalizeWheel(saved) : undefined; }, merge: joinWheels };
+
 export const KEYS = new Map([
   [PASSPORT, passport],
   [DAILY, dailyRule],
@@ -103,6 +107,7 @@ export const KEYS = new Map([
     [`${side}.chartAuto`, oneOf('on', 'off')],
     [`${side}.range`, oneOf('10', '50', '100')],
     [`${side}.cup`, cupsRule],
+    [`${side}.wheel.v1`, wheelRule],
     [`${side}.last`, last],
   ]),
 ]);

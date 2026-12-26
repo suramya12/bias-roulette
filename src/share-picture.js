@@ -2,15 +2,15 @@
 // "I got ..." (share-card.js) and the champion of a cup (pop/src/cup/image.js) are the same page: one quiet line, one name as
 // large as it can be, the small lines under it, and below them the dial of the game with its hub. Only what stands in it
 // differs. In a chat such a picture is as small as a stamp, so it says one thing.
-import { Dial, linesOf } from '../pop/src/dial.js';
-import { FAMILY, fitName } from '../pop/src/type.js';
+import { Dial } from '../pop/src/dial.js';
+import { FAMILY, fitName, linesOf } from '../pop/src/type.js';
 
 /** The size, the margin, and how high the dial comes up in the middle. */
 export const W = 1080, H = 1350, PAD = 72, RIM = 1124;
 /** Where the text ends above the dial. */
 export const LOW = RIM - 28;
 // As in look.css, for light pages. A picture does not turn dark with the page: it goes to somebody else.
-export const COLORS = Object.freeze({ ground: '#e6e8ea', face: '#f8f9f9', ink: '#14171a', mid: '#53595f', sleeve: '#14171a', dim: '#767c82' });
+export const COLORS = Object.freeze({ ground: '#e6e8ea', face: '#f8f9f9', ink: '#14171a', mid: '#53595f', sleeve: '#14171a', dim: '#8b9197' });
 export const ACCENTS = Object.freeze({ kpop: '#d81e62', pop: '#cf4206', anime: '#1f57e0', bollywood: '#06805a' });
 
 const HUB = 104, R = 1300; // from the rim to the hub, and how round it is
@@ -73,7 +73,7 @@ export function write(ctx, text, y, { size, least = 22, weight = 500, color = CO
   let lines;
   for (; ; size -= 2) {
     Object.assign(ctx, { font: `${weight} ${size}px ${FAMILY}`, letterSpacing: `${-tight * size}px` });
-    lines = linesOf(ctx, text, width);
+    lines = linesOf(text, width, (part) => ctx.measureText(part).width);
     if ((lines.length <= most && lines.every((line) => ctx.measureText(line).width <= width)) || size - 2 < least) break;
   }
   const shown = lines.slice(0, most), fits = (line) => ctx.measureText(line).width <= width;

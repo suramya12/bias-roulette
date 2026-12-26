@@ -24,8 +24,9 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 
 ### On your device
 - The site can be installed as an app. A side you have opened once starts, spins and shows your collection without a connection; the videos need one, and a line at the top says so.
-- A first visit loads at most 260 KB up to the first video, also when a side has 10,000 songs.
-- *Save to a file* in Settings holds your cards, cups, ranking and days in a row, and brings them to another browser. Of more than 40 cups of a side the newest are kept.
+- A first visit loads at most 260 KB up to the video of a spin, the photo of the artist included and YouTube's own files not. That holds with 10,000 songs on a side too. Until the first video plays, an artist whose photo has no light size is shown by their song titles.
+- When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
+- *Save to a file* in Settings holds your cards, cups, ranking, wheel and days in a row, and brings them to another browser. Of more than 40 cups of a side the newest are kept.
 - The video player keeps to YouTube's rules: nothing lies over it, and a video starts by itself only while you can see it.
 
 ### The companion
@@ -34,7 +35,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 ### For developers
 - `CONTRIBUTING.md` is new: set-up, checks, how to add a song, an artist, a photo or a set, how to write a mode, and how a release is made.
 - Node.js 22 or newer. `npm test` runs every test; `test:browser`, `test:cup` and `test:offline` run the game in Chrome.
-- `npm run check:data` says whether the songs can be published. `npm run landing` also writes the numbers in `README.md`.
+- `npm run check:data` says whether the songs can be published. `npm run landing` also writes the numbers in `README.md`. `npm run photos` asks Wikimedia how much new photos weigh; run it after each change to a `portraits.json`.
 - The build cuts each side's data into parts that load when they are needed. A mode asks for songs with `songsOf` and `allSongs`, which are promises. `pop/src/modes.js` describes all a mode gets.
 - Every pull request is checked by GitHub Actions. The site is published from there as well, so Settings, Pages, Source has to be "GitHub Actions". A tag makes a draft release.
 - The code is under the MIT licence. Artwork, photos and song data are not covered by it.

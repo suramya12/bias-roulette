@@ -18,16 +18,16 @@ import { EASE, button, createDeck, creditOf, el, fill, linesIn, preload, setPlay
 import { fitName } from '../type.js';
 
 // ms: the one that is out goes, the next two come. Together under 400
-const LEAVE = 150, ENTER = 200;
+const LEAVE = 130, ENTER = 180;
 // ms: how long the answer of the dial stands
 const SAID = 1000;
 // how long nothing is said while a cup comes
 const SLOW = 400;
 // a second tap meant for the last pair must not choose from the new one
-const GUARD = 200;
+const GUARD = 180;
 
 export function createView(section, context) {
-  const { config, sound, win, createPlayer } = context, desk = context.desk(section);
+  const { config, sound, win, createPlayer, early } = context, desk = context.desk(section);
   const deck = createDeck(context), store = createStore(config.storage + '.cup'), today = createToday(context);
   /** Is it today's cup, then what is played of it counts for the day. */
   const noteDay = () => today.follow(game(), (code) => { const who = deck.entrant('song', code); return who.gone ? null : who.name; });
@@ -46,9 +46,9 @@ export function createView(section, context) {
   video.hidden = true;
   const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner, more), rail.node, video, pair);
   const opening = el('div', 'cup-opening');
+  stage.hidden = opening.hidden = true;
   const wheel = createWheel(desk, { onPress: () => cannotChoose() });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
-  const again = () => { const { kind, cup } = game(); start(kind, cup.entrants.length); };
   const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
   section.replaceChildren(live, opening, stage, result.node, sheet.node);
   section.classList.add('cup');
@@ -69,20 +69,27 @@ export function createView(section, context) {
   // inside: the side whose video is in the player
   let player = null, inside = -1;
   const game = () => store.current();
-  const load = () => { entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
+  // The entrants were made before the first video, with photos in a light size.
+  let light = false;
+  const load = () => { light = early(); entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
   const now = () => match(game().cup);
   let asked = 0;
-  /** Go on once everybody in this cup is known: at once most of the time, else when they have come. */
-  function whenKnown({ kind, cup }, then) {
+  /**
+   * Go on once something has come: at once when it is here(). ask(): fetch it. The screen stays as it is, and only when that takes
+   * long, or fails, it says so. Only the last question counts. coming, lost: what it says then. other(): buttons for who does not want to wait.
+   */
+  function whenHere({ here, ask, coming, lost, other = () => [] }, then) {
     const mine = ++asked, go = (act) => () => { clearTimeout(slow); if (mine === asked) act(); };
-    if (deck.knows(kind, cup.entrants)) { then(); return; }
+    if (here()) { then(); return; }
     // What was on screen is gone then: whoever comes back to that cup needs it drawn again.
     const wait = (what) => { drawn = ''; open(what); };
-    const slow = setTimeout(() => { if (mine === asked) wait({ large: 'Getting the cup', small: true, hub: 'Loading' }); }, screen ? SLOW : 0);
-    deck.know(kind, cup.entrants).then(go(then), go(() => {
-      wait({ large: 'This cup did not load', small: true, text: 'Check the connection, then try again.', hub: 'Try again', act: () => whenKnown({ kind, cup }, then) });
+    const slow = setTimeout(() => { if (mine === asked) wait({ large: coming, small: true, hub: 'Loading' }); }, screen ? SLOW : 0);
+    ask().then(go(then), go(() => {
+      wait({ large: lost, small: true, text: 'Check the connection, then try again.', hub: 'Try again', other: other(), act: () => whenHere({ here, ask, coming, lost, other }, then) });
     }));
   }
+  /** Go on once everybody in this cup is known: at once most of the time. */
+  const whenKnown = ({ kind, cup }, then) => whenHere({ here: () => deck.knows(kind, cup.entrants), ask: () => deck.know(kind, cup.entrants), coming: 'Getting the cup', lost: 'This cup did not load' }, then);
 
   /** One side of the match. The elements stay for the whole cup, so the keyboard stays where it is. */
   function createSide(side) {
@@ -110,6 +117,11 @@ export function createView(section, context) {
   const say = (text) => { live.textContent = text; };
   const place = ({ index, of }) => (of === 1 ? '' : `${index + 1} of ${of}`);
 
+  /** Two choices beside a video, as cup.css has them: verb and title run on, then a line for who made it, then "Play". A line is between the two. */
+  const wordsBeside = (who) => (w, snug) => who.reduce((high, one) => {
+    const title = linesIn(`Choose ${one.name}`, w, '600 15px') * 19;
+    return high + (snug ? title + 44 : Math.max(44, title + (one.by ? 20 : 0)) + 44);
+  }, 1);
   /** Everything that depends on the window: from numbers alone, before the browser lays anything out. */
   function lay() {
     const area = desk.area, m = now();
@@ -119,9 +131,9 @@ export function createView(section, context) {
     // Film and singers in a narrow letter where that saves a line, which goes to the picture, or where a word needs it.
     const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.wide && !area.side ? 5 : 4, wide, long) }; };
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
-    const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
+    const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area, wordsBeside(who));
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
-    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under })) stage.classList.toggle(name, on);
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under, snug: !!film.snug })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);
@@ -166,6 +178,7 @@ export function createView(section, context) {
     clearTimeout(busy);
     busy = null;
     dropPlayer();
+    if (light && !early()) load();
     sides.forEach(({ node }) => { node.classList.remove('won', 'lost', 'lit'); node.getAnimations().forEach((motion) => motion.cancel()); });
     if (isDone(cup) || peek) {
       wheel.cancel();
@@ -202,7 +215,8 @@ export function createView(section, context) {
     wheel.rest({ off: gone[0] !== gone[1] });
     if (enter && !still()) meet(m.size);
     openAt = performance.now() + (enter ? GUARD : 0);
-    if (!still()) matchAfter(cup).forEach(preload);
+    // The first two photos have the connection to themselves, until the visitor begins to choose.
+    if (!still() && !(light && deck.people(kind) && !cup.picks.length)) matchAfter(cup).forEach(preload);
     if (focus || (held && lost())) { sides[0].sleeve.focus({ preventScroll: true }); if (!wasMatch) section.scrollTop = 0; }
   }
   /** The next pair, as far as it is known. */
@@ -220,7 +234,7 @@ export function createView(section, context) {
   function meet(size) {
     const rows = stage.classList.contains('rows');
     sides.forEach(({ node }, side) => node.animate(slide(`translateX(${rows || side ? 40 : -40}px)`), { duration: ENTER, easing: EASE }));
-    if (size <= 4 && now().index === 0) heading.animate(slide('translateY(16px)'), { duration: 380, easing: EASE });
+    if (size <= 4 && now().index === 0) heading.animate(slide('translateY(16px)'), { duration: ENTER, easing: EASE });
   }
 
   function announce(before = '') {
@@ -337,17 +351,33 @@ export function createView(section, context) {
     wheel.cancel();
     sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
   }
-  const draw = (kind, size) => store.open({ kind, cup: createCup(deck.draw(kind, size)), friend: null });
-  function start(kind, size) {
-    draw(kind, deck.fits(kind, size));
-    begin('New cup. ');
+  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : {}) });
+  function start(kind, size, from = 'all') {
+    const next = draw(kind, deck.fits(kind, size, from), from);
+    whenKnown(next, () => { store.open(next); begin('New cup. '); });
+  }
+  /** Another one like the cup on screen. One from a wheel is drawn from the same wheel as it is now, which may have changed. */
+  function again() {
+    const { kind, cup, from } = game(), size = cup.entrants.length, best = `Top ${deck.count(kind)}`;
+    if (!from) { start(kind, size); return; }
+    if (from === 'mine' && !deck.marked) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
+    whenHere({ here: () => false, ask: () => deck.gather(from), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => start(kind, size))] }, () => {
+      if (deck.fits(kind, size, 'mine') === size) {
+        start(kind, size, 'mine');
+        if (deck.source !== from) showToast('This cup is from My wheel, like Spin.');
+        return;
+      }
+      open({
+        large: 'Your wheel is too small', small: true, text: `A cup of ${size} needs ${size} ${deck.plural(kind)}. Your wheel has ${deck.count(kind, 'mine') || 'none'}.`,
+        hub: best, act: () => start(kind, size), other: [button('text-btn', 'Choose another cup', openSheet)],
+      });
+      drawn = '';
+    });
   }
   /** Go on with the cup that was begun and left. */
   function goBack() {
     const waiting = store.waiting();
-    if (!waiting) return;
-    store.open(store.find(waiting) ?? waiting);
-    begin();
+    if (waiting) whenKnown(waiting, () => { store.open(store.find(waiting) ?? waiting); begin(); });
   }
   /** The cup in the store comes on screen, because a button was pressed. */
   function begin(words) {
@@ -384,6 +414,7 @@ export function createView(section, context) {
   /** over: above the large words. text: below them. small: a sentence, not a number. hub, act: the one main thing. other: buttons for the rest. */
   function open({ over = '', large, text = '', small = false, hub, act = null, other = [] }) {
     dropPlayer();
+    result.clear();
     wheel.cancel();
     show('opening');
     const name = el('h2', 'cup-large');
@@ -418,7 +449,7 @@ export function createView(section, context) {
     open({ large: 'Not enough songs', small: true, text: `A cup needs 8. There ${n === 1 ? 'is' : 'are'} ${n || 'none'} here yet.`, hub: 'New cup' });
   }
 
-  // ---------- links ----------
+  // ---------- links, and coming to this mode ----------
   /** A link in the address: open the cup it names. -> what is wrong with it (broken), or what to say about it (note). */
   function openLink(payload) {
     const link = decodeCup(payload);
@@ -430,7 +461,8 @@ export function createView(section, context) {
     // Equal choices do not make it mine: a friend can answer with the same ones. The mark does (link.js).
     const own = !!mine && isDone(link.cup) && (link.by ?? null) === mine.by;
     const friend = !own && isDone(link.cup) ? link.cup : mine?.friend ?? null;
-    store.open({ kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, dial: mine?.dial, friend });
+    // Which matches the dial decided and which wheel it came from stay with it.
+    store.open({ ...mine, kind: link.kind, cup: mine?.cup ?? createCup(link.cup.entrants), by: mine?.by, friend });
     noteDay();
     return { note: own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : '' };
   }
@@ -462,10 +494,11 @@ export function createView(section, context) {
     if (!game()) {
       const size = deck.fits('song', 16);
       if (!size) { openEmpty(); return; }
-      draw('song', size);
+      store.open(draw('song', size));
     }
     whenKnown(game(), () => {
-      if (ofToday) noteDay(); // with the name of the champion, which may be a song that left the Top 100 since
+      // with the name of the champion, which may be a song that left the Top 100 since
+      if (ofToday) noteDay();
       const { cup, friend } = game();
       if (drawn !== stateOf(game()) || link.broken) {
         load();
@@ -487,6 +520,7 @@ export function createView(section, context) {
     },
     /** Off screen. An answer on screen is finished at once; a dial that turns is called off, nothing is chosen. */
     stop() {
+      asked++;
       if (busy) { clearTimeout(busy); finishAnswer(); }
       if (wheel.rolling) { wheel.cancel(); render(); }
       player?.pause();

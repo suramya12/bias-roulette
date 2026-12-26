@@ -283,9 +283,24 @@ export default [...SIZES.map((at) => ({
   async run(page) {
     const { evaluate, until, click, text, size } = page;
     await size(at);
+    const nobodys = ({ songs, artists }) => songs.filter((s) => !ownerOf(s, artists));
+    const sides = await Promise.all(SIDES.map(async (side) => { const all = await data(side); return { side, all, none: nobodys(collectible(all, DECKS[side.id].pool)) }; }));
+    // Whether there are such songs is up to the data. When there are none, No. 50 of K-pop loses its artists, in the page as well.
+    if (!sides.some(({ none }) => none.length)) {
+      const [first] = sides, song = top100(first.all.songs)[49];
+      for (const artist of first.all.artists) artist.songs = artist.songs.filter((id) => id !== song.id);
+      first.none = nobodys(collectible(first.all, DECKS[first.side.id].pool));
+      await page.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{ const real = fetch; window.fetch = async (address, ...rest) => {
+        const answer = await real(address, ...rest);
+        if (!/\\/kpop\\/data\\/(start\\.|data\\.json)/.test(answer.url)) return answer;
+        const data = await answer.json(), id = ${JSON.stringify(song.id)};
+        for (const one of data.top ?? []) if (one.id === id) one.of = [];
+        for (const artist of data.artists) if (artist.songs) artist.songs = artist.songs.filter((other) => other !== id);
+        return new Response(JSON.stringify(data));
+      }; }` });
+    }
     let met = 0;
-    for (const side of SIDES) {
-      const all = await data(side), deck = collectible(all, DECKS[side.id].pool), none = deck.songs.filter((s) => !ownerOf(s, deck.artists));
+    for (const { side, all, none } of sides) {
       if (!none.length) continue;
       met++;
       const song = none.at(-1), smallest = [10, 50, 100].find((n) => top100(all.songs).indexOf(song) < n);

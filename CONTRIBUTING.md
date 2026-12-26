@@ -65,7 +65,7 @@ A few checks measure time, and a busy computer can fail them. Run that one again
 | `companion/` | The optional program that saves songs on your own computer |
 | `art/` | Illustrated covers of an older version. No page loads them |
 
-Files that a script writes say so in their first line, or are named here: `*/data/data.json`, `kpop/data/portraits.json`, `anime/data/catalog.json`, `anime/data/runtime.json`, `data/videos.json`, `data/dropped.json`, `data/video-ids.json`, `data/landing.json`, `data/sets.json`, `REVIEW.md` and `DROPPED.md`. Never edit those by hand: the next run would undo it.
+Files that a script writes say so in their first line, or are named here: `*/data/data.json`, `kpop/data/portraits.json`, `anime/data/catalog.json`, `anime/data/runtime.json`, `data/videos.json`, `data/dropped.json`, `data/video-ids.json`, `data/photo-weights.json`, `data/landing.json`, `data/sets.json`, `REVIEW.md` and `DROPPED.md`. Never edit those by hand: the next run would undo it.
 
 ## Add a song
 
@@ -174,6 +174,15 @@ Photos are freely licensed pictures from Wikimedia Commons, and each names its p
 
 Each asks for everybody on its side, slowly, one after the other: about half an hour for K-pop. It writes the whole file again, so read `git diff` before you commit. A photo that changed on Wikipedia changes here too, and one is missing when Wikipedia did not answer. Keep the lines of your artist, and put back the others with `git checkout -p`.
 
+Then, on every side:
+
+```sh
+npm run photos
+npm run check:data
+```
+
+`photos` asks Wikimedia how much each new photo weighs, because a visitor should not wait for a heavy one before the first video.
+
 ## Add a set
 
 A set is a list of songs to complete in the Collection. Add it to `data/sets-source.json`:
@@ -202,11 +211,11 @@ It needs no internet. A line that starts with a side is something to mend. The w
 | videos | An id is no YouTube id, or two songs have the same video | Correct the source file and run the side's script again |
 | titles | "(Official Video)", "M/V" or a channel's name is in a title | Write the title as the artist writes it |
 | names | A song without an artist, two artists with one name, or an artist without a song | Correct the source file |
-| photos | A photo without its photographer, licence or page | Run the photo script again, or leave the photo out |
+| photos | A photo without its photographer, licence or page, or one whose weight is not known | Run the photo script again, or leave the photo out. For the weight, `npm run photos` |
 | sets | A song in a set cannot be won | Choose another one in `data/sets-source.json` |
 | cards | A song or an artist of the last release is gone. Somebody has that card | Put it back. If the video was replaced by a better upload, keep the old id |
 | counts | The home page shows old numbers | `npm run landing` |
-| weight | A first visit loads more than 260 KB | Something large was added to the first screen |
+| weight | A first visit loads more than 260 KB, photo included | Something large was added to the first screen |
 
 A line that starts with "Note" is worth knowing and stops nothing. The last line is "The data is fit to be published." or the number of things to mend.
 
@@ -217,12 +226,14 @@ These bring everything up to date that depends on the songs. Together they take 
 ```sh
 npm run sets
 npm run landing
+npm run photos
 npm run check:data
 npm run pictures
 npm test
 ```
 
 - `landing` writes the numbers of songs and artists into `data/landing.json` and `README.md`. Nobody has to remember a number.
+- `photos` asks Wikimedia about new photos only, about one a second. After hundreds of new artists it needs some minutes more.
 - `pictures` takes the pictures in `docs/` from a fresh build. Look at them before you commit.
 - `npm run left-out -- FOLDER 2026-12-26` writes [the list of songs left out](docs/songs-left-out.md). `FOLDER` holds a `coverage.csv` for each side, and the date is the last day that was looked at.
 
@@ -256,6 +267,7 @@ export const firstLettersMode = {
 
 - `context.deck.artists` and `context.top`, the artists on the dial and the Top 100, are there from the start.
 - `context.songsOf(artist)` and `context.allSongs()` give promises, because the page loads most songs later. Without a connection they fail: say so in one line, with one way to try again.
+- `context.wheel.pool()` gives the artists the visitor wants to draw from: all, or those of *My wheel*.
 - `context.win(kind, id)` puts a card into the Collection.
 - `context.createPlayer(host, { onPlay, onEnd, onFail, onBlocked })` is the only way to show a video.
 
@@ -277,7 +289,7 @@ The comment at the top of [`pop/src/modes.js`](pop/src/modes.js) describes all o
 
 **Privacy.** The site has no server of its own, sets no cookies and counts nobody. It contacts YouTube for videos and their pictures, Wikimedia for photos, and nobody else.
 
-**Weight.** A visitor loads at most 260 KB up to the first video, also with 10,000 songs on a side.
+**Weight.** A visitor loads at most 260 KB up to the first video of a spin, the photo included, also with 10,000 songs on a side.
 
 **No downloads on the site.** Saving songs is only in the companion, which people run themselves. The public site does not mention it.
 

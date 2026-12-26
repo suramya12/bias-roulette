@@ -14,7 +14,7 @@ export const temporary = async () => {
 export async function copySource(to, changes = {}) {
   const listed = JSON.parse(await readFile(path.join(root, 'site-files.json'), 'utf8'));
   await mkdir(to, { recursive: true });
-  for (const file of [...listed, 'site-files.json', 'package.json']) await cp(path.join(root, file), path.join(to, file), { recursive: true });
+  for (const file of [...listed, 'site-files.json', 'package.json', 'data/photo-weights.json']) await cp(path.join(root, file), path.join(to, file), { recursive: true });
   for (const [file, change] of Object.entries(changes)) {
     const at = path.join(to, file);
     const text = typeof change === 'function' ? await change(await readFile(at, 'utf8')) : change;

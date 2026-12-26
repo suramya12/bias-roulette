@@ -39,8 +39,8 @@
 .cup-pic.words :is(.poster, .poster > span) { overflow-wrap: anywhere; }
 .cup-pic .poster > span { display: block; letter-spacing: -.03em; }
 .cup-pic .poster.running > span { display: inline; }
-/* --dim is for large type, and these songs can stand in small type. */
-.cup-pic .dim { color: #8b9197; }
+/* In a running poster every other song is paler. */
+.cup-pic .dim { color: var(--dim); }
 .cup-pic img { width: 100%; height: 100%; }
 .cup-pic.photo img { object-fit: cover; object-position: 50% 8%; }
 .cup-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding-top: 8px; }
@@ -74,11 +74,18 @@
   .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 
-.roomy .cup-sleeve small { -webkit-line-clamp: 5; } /* beside a large picture there is room */
-.gone .cup-pic { background: var(--rule); }
+/* beside a large picture there is room */
+.roomy .cup-sleeve small { -webkit-line-clamp: 5; }
+/* No longer in the deck: a place that is empty on purpose, not a picture that failed to load. */
+.cup-pic.left { display: flex; align-items: flex-end; padding: 8px 16px; background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--mid); font-weight: 700; font-stretch: 75%; letter-spacing: -.03em; line-height: 1; }
 .gone .cup-sleeve strong { color: var(--mid); }
 
 /* One above the other. */
+/* it scrolls, and nothing is cut */
+.short .rows .cup-sleeve small { -webkit-line-clamp: none; font-stretch: 75%; }
+.short .rows .cup-foot { row-gap: 0; }
+.short .rows .cup-side:has(.cup-sleeve:focus-visible) { outline-offset: -3px; }
+.side:not(.short) .rows.beside .cup-side { column-gap: 24px; }
 .rows .cup-pair { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- a video: the player once, the choices as two lines ---------- */
@@ -112,6 +119,9 @@
 .tight:not(.short) .has-video .cup-sleeve small::before { content: " "; }
 .side:not(.short) .has-video .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: var(--vw); margin-top: 16px; }
 .side:not(.short) .has-video .cup-side + .cup-side { border-top: 0; }
+/* A word may be wider than half a video: the narrow letter it has under a picture, and a break when that is not enough. */
+.side:not(.short) .has-video .cup-sleeve { overflow-wrap: anywhere; }
+.side:not(.short) .has-video .cup-sleeve strong.long { font-stretch: 75%; }
 .short .has-video { display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); column-gap: 16px; align-content: start; }
 .short .has-video.under { display: block; }
 .short .has-video :is(.cup-head, .cup-rail) { grid-column: 1 / -1; }
@@ -119,6 +129,12 @@
 .short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
 .short .has-video .cup-foot .cup-play { justify-content: flex-start; }
 .short .has-video .tap-to-play { justify-self: start; width: auto; }
+/* Titles that leave no line for it: "Play" stands at the end of the line that says who made the song, and is a thumb high below that. */
+.short .has-video.snug .cup-foot { grid-template-columns: minmax(0, 1fr) auto; }
+.short .has-video.snug .cup-sleeve { grid-area: 1 / 1 / 2 / 3; padding-bottom: 24px; }
+.short .has-video.snug .cup-sleeve small { min-height: 20px; margin-right: 56px; font-stretch: 75%; }
+.short .has-video.snug .cup-foot :is(.cup-play, .tap-to-play) { grid-area: 1 / 2; align-self: end; align-items: flex-start; justify-content: flex-end; min-height: 44px; }
+.short .has-video.snug .tap-to-play { width: 44px; }
 .short .has-video .playing::before { left: -8px; }
 @media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
 
@@ -182,8 +198,8 @@
 .cup-matches .next { position: relative; }
 .cup-matches .next::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
 .cup-matches .next span { color: var(--ink); }
-.cup-sheet .range { gap: 24px; }
-.cup-sheet section .range .choice-btn { font-size: 20px; }
+.cup-sheet .range { flex-wrap: wrap; gap: 0 24px; }
+.cup-sheet section .range .choice-btn { font-size: 20px; white-space: nowrap; }
 .cup-sheet .choice-btn[aria-disabled=true] { color: var(--rule); }
 .cup-why { margin: 4px 0; color: var(--mid); }
 .cup-sheet .text-btn { font-size: 17px; }

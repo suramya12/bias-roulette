@@ -2,25 +2,19 @@
 // How it moves is in spin-motion.js, where it stands on the page and what the hub does is in stage.js.
 // Modes do not use this file: they ask the stage (redesign note in modes.js, "desk").
 import { Turning, mod } from './spin-motion.js';
+import { linesOf } from './type.js';
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const TAU = Math.PI * 2;
 const FONT = '"Instrument Sans", system-ui, sans-serif';
-const FLOOD = 760;                    // ms: the hub's colour runs over the face when a name is won
+// ms: the hub's colour runs over the face when a name is won
+const FLOOD = 760;
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 const smooth = (x, from, to) => { const t = clamp((x - from) / (to - from), 0, 1); return t * t * (3 - 2 * t); };
-const turnOf = (angle) => angle - TAU * Math.round(angle / TAU); // the short way round
+// the short way round
+const turnOf = (angle) => angle - TAU * Math.round(angle / TAU);
 
 // ---------- text in the font that ctx has ----------
-/** Lines no wider than `room`. A word that is wider gets a line of its own. */
-export function linesOf(ctx, text, room) {
-  const lines = [];
-  for (const word of text.split(' ')) {
-    const next = `${lines.at(-1)} ${word}`;
-    if (lines.length && ctx.measureText(next).width <= room) lines[lines.length - 1] = next; else lines.push(word);
-  }
-  return lines;
-}
 /** The beginning of a text that is wider than `room`, with an ellipsis. */
 function shorten(ctx, text, room) {
   let short = text;
@@ -42,6 +36,8 @@ export function readColors(node = document.body) {
  *   won(i)     optional: the tick is long and in the colour, like on the small dial
  *   zone       optional: one name for this many ticks (an even number). It stands in the middle of its zone, and tick 0 is
  *              the border between two of them. For a few names that all can be read: the two of a match in the cup.
+ *   slices     optional: [{ at, size, name }], names of different width that fill the dial: each begins at tick `at` and is
+ *              `size` ticks wide. A line down to the hub parts them, and a name stays in sight as long as its slice is.
  */
 export class Dial {
   /**
@@ -75,7 +71,8 @@ export class Dial {
    * the left. hub: radius of the hub. pitch: pixels between ticks. long: a marked tick, in pixels. names: 0 or 1. out: how far the pointer sticks out. wordX, wordY: the middle of the hub's word.
    */
   place(geo, ms = 0) {
-    this.names = null; // the pointer draws back at once: where it was there may be a video now
+    // the pointer draws back at once: where it was there may be a video now
+    this.names = null;
     if (ms && this.geo?.up === geo.up && !reduced.matches && !document.hidden) this.tween = { from: { ...this.geo, out: Math.min(this.geo.out, geo.out) }, to: geo, t0: performance.now(), ms };
     else { this.tween = null; this.geo = geo; this.hooks.geo?.(geo); }
     this.wake();
@@ -160,13 +157,15 @@ export class Dial {
     });
     node.addEventListener('pointermove', (e) => {
       if (!grab) { node.classList.toggle('over', onFace(e)); return; }
-      if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return; // a tap that trembles
+      // a tap that trembles
+      if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return;
       const turn = turnOf(angle(e) - grab.angle);
       Object.assign(grab, { moved: true, angle: grab.angle + turn, at: grab.at + turn * this.geo.R / this.geo.pitch * (this.geo.up ? -1 : 1) });
       grab.trail.push([e.timeStamp, grab.at]);
       while (grab.trail.length > 2 && e.timeStamp - grab.trail[0][0] > 90) grab.trail.shift();
       const [t0, p0] = grab.trail[0], gone = (e.timeStamp - t0) / 1000;
-      turning.hold(grab.at - 0.11 * Math.sin(TAU * grab.at), gone > 0.02 ? (grab.at - p0) / gone : 0); // each tick holds a little
+      // each tick holds a little
+      turning.hold(grab.at - 0.11 * Math.sin(TAU * grab.at), gone > 0.02 ? (grab.at - p0) / gone : 0);
       this.wake();
     });
     const drop = (e) => {
@@ -196,7 +195,8 @@ export class Dial {
     const text = Array.from({ length: band.count }, (_, i) => band.label(i)), width = text.map((t) => ctx.measureText(t).width);
     const free = new Array(n).fill(!geo.up);
     if (geo.up) {
-      let end = -Infinity, first = null, last = null; // a few names come round again and again: never the same one twice in a row
+      // a few names come round again and again: never the same one twice in a row
+      let end = -Infinity, first = null, last = null;
       for (let k = 0; k < n; k++) {
         const half = Math.min(width[k % band.count], 180) / 2 + 9, x = k * geo.pitch;
         if (x - half < end || (times > 1 && band.count > 1 && k % band.count === last) || (first !== null && x + half > n * geo.pitch + first)) continue;
@@ -213,7 +213,8 @@ export class Dial {
     const { colors } = this, { cx, cy, R, hub, up, pitch } = geo;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (up ? cy - R > h : cx - R > w) return; // out of sight
+    // out of sight
+    if (up ? cy - R > h : cx - R > w) return;
     const circle = (radius, color, alpha = 1) => { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, radius, 0, TAU); ctx.fill(); };
     circle(R, colors.face);
 
@@ -262,7 +263,8 @@ export class Dial {
 
     // Names near the pointer. The one at the pointer is the large one on the page.
     const show = geo.names * (1 - blur) * this.fade;
-    if (band?.zone) this.#zones(show, ink);
+    if (band?.slices) this.#slices(show, ink, blur);
+    else if (band?.zone) this.#zones(show, ink);
     else if (band && show > 0.02) {
       const L = this.names ??= this.#layout(), near = (up ? Math.min(w * 0.6, 420) : Math.min(h * 0.46, 380)) / pitch;
       const r = R - long - 12 - (up ? geo.label * 0.6 : 0), room = R - hub - long - 28;
@@ -307,13 +309,39 @@ export class Dial {
       lines.forEach((line, i) => this.#write(line, r, a, (i - (lines.length - 1) / 2) * label * 1.1));
     }
   }
+  /** Names of different width: a line where one ends, and the name of each as near to the pointer as its slice allows. */
+  #slices(show, ink, blur) {
+    const { ctx, geo, band, w, h } = this, { R, hub, up, pitch, long, label, cx, cy } = geo, { slices, count } = band, { p } = this.turning;
+    const da = pitch / R, a0 = up ? -Math.PI / 2 : Math.PI, dir = up ? 1 : -1, near = (up ? w : h) / pitch, r = R - long - 10 - (up ? label * 0.6 : 0);
+    const cache = this.names ??= new Map(), pieces = [];
+    for (let k = Math.floor((p - near) / count); k <= (p + near) / count; k++) for (const { at, size, name } of slices) pieces.push({ from: k * count + at, size, name });
+    if (slices.length > 1) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.45 * this.fade * (1 - blur); ctx.beginPath();
+      for (const { from } of pieces) { const a = a0 + dir * (from - p) * da, x = Math.cos(a), y = Math.sin(a); ctx.moveTo(cx + R * x, cy + R * y); ctx.lineTo(cx + hub * x, cy + hub * y); }
+      ctx.stroke();
+    }
+    if (show < 0.02) return;
+    ctx.fillStyle = ink; ctx.textAlign = up ? 'center' : 'left';
+    for (const { from, size, name } of pieces) {
+      // Across the rim on a phone, along the way to the hub on a wide window: there a name takes up to three lines.
+      const room = up ? Math.min(size * pitch - 16, w - 48) : R - hub - long - 24, most = up ? 1 : Math.min(3, Math.floor((size * pitch - 8) / (label * 1.1)));
+      const key = `${name}/${size}`;
+      if (!cache.has(key)) cache.set(key, this.#lines(name, room, most, label));
+      const { font, lines } = cache.get(key);
+      ctx.font = font;
+      const half = Math.min(size / 2, ((up ? Math.max(...lines.map((line) => ctx.measureText(line).width)) : lines.length * label * 1.1) / 2 + 8) / pitch);
+      const at = clamp(p, from + half, from + size - half), a = a0 + dir * (at - p) * da, here = p >= from && p < from + size;
+      ctx.globalAlpha = show * (here ? 1 : 0.55);
+      lines.forEach((line, i) => this.#write(line, r, a, (i - (lines.length - 1) / 2) * label * 1.1));
+    }
+  }
   /** A name in at most `most` lines: condensed when that helps, and only then cut. */
   #lines(name, room, most, size) {
     const { ctx } = this, wide = (text) => ctx.measureText(text).width > room;
     let font, lines;
     for (const style of ['', 'condensed ']) {
       font = ctx.font = `600 ${style}${size}px ${FONT}`;
-      lines = linesOf(ctx, name, room);
+      lines = linesOf(name, room, (text) => ctx.measureText(text).width);
       if (lines.length <= most && !lines.some(wide)) return { font, lines };
     }
     return { font, lines: [...lines.slice(0, most - 1), lines.slice(most - 1).join(' ')].filter(Boolean).map((line) => (wide(line) ? shorten(ctx, line, room) : line)) };
@@ -329,7 +357,8 @@ export class Dial {
 export function drawWhole(ctx, { x: cx, y: cy, R, colors, count, won }) {
   ctx.fillStyle = colors.face; ctx.globalAlpha = 1;
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-  const width = clamp(TAU * R / count * 0.34, R * 0.002, R * 0.014); // more than a thousand ticks: a fine ring
+  // more than a thousand ticks: a fine ring
+  const width = clamp(TAU * R / count * 0.34, R * 0.002, R * 0.014);
   for (const mine of [false, true]) {
     ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? Math.max(width * 1.7, R * 0.01) : width;
     ctx.beginPath();

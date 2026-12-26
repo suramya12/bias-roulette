@@ -14,13 +14,13 @@ const open = async ({ navigate, until }, address) => {
 /** What of the lines under the video is out of the box, for the song on screen. */
 const outside = `(() => {
   const section = document.querySelector('#roulette'), box = section.getBoundingClientRect();
-  return [...document.querySelectorAll('.watch :is(h2, .by, .new, .another, .share)')].filter((node) => node.checkVisibility())
+  return [...document.querySelectorAll('.watch :is(h2, .by, .new, .another, .share, .mark, .which)')].filter((node) => node.checkVisibility())
     .filter((node) => { const r = node.getBoundingClientRect(); return r.bottom > Math.min(box.bottom, innerHeight) + 1 || r.right > box.right + 1 || node.scrollWidth > node.clientWidth + 1; })
     .map((node) => node.textContent);
 })()`;
-const WINDOWS = [[320, 568], [320, 640], [360, 640], [375, 548], [390, 664], [412, 732], [390, 844], [667, 375], [844, 390], [1280, 720]];
+const WINDOWS = [[320, 568], [320, 640], [360, 640], [375, 548], [390, 664], [412, 732], [390, 844], [568, 320], [667, 375], [844, 390], [1280, 720]];
 
-const under = SIDES.map(({ id: side }) => ({
+const under = SIDES.map(({ id: side, noun }) => ({
   name: `room: every line under the video ${side}`,
   seconds: 25,
   async run(page) {
@@ -38,6 +38,7 @@ const under = SIDES.map(({ id: side }) => ({
       const wrong = await evaluate(`(async () => {
         const [{ writeWatch, fitWatch }, data] = await Promise.all([import('/pop/src/watch.js'), fetch('data/data.json').then((r) => r.json())]);
         const section = document.querySelector('#roulette'), songs = new Map(data.songs.map((song) => [song.id, song])), wrong = [];
+        document.querySelector('.watch .which span').textContent = 'All ${noun}s, unfinished'; // the longest it can say
         for (const artist of data.artists) for (const id of artist.songs) {
           const song = songs.get(id);
           if (!song) continue;
@@ -49,6 +50,7 @@ const under = SIDES.map(({ id: side }) => ({
         }
         return wrong;
       })()`);
+      assert.equal(await evaluate('document.querySelector(".watch .which").checkVisibility()'), true, `${name}: the way to the wheel`);
       assert.deepEqual(wrong.slice(0, 5), [], `${name}: ${wrong.length} songs with a line out of sight`);
       spins.push(await evaluate('document.querySelector(".player").getBoundingClientRect().toJSON().height'));
     }
@@ -78,7 +80,8 @@ export default [...under, {
     const { evaluate, until, size, click } = page;
     for (const at of [[320, 640], [390, 844], [667, 375], [844, 390], [1024, 768]]) {
       await size(at);
-      for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Taylor Swift'], ['bollywood', 'Malaika Arora']]) {
+      // Whose photo it is does not matter, every credit is tried under it. But it has to come before the first video: a light one (data/photo-weights.json).
+      for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Adele'], ['bollywood', 'Malaika Arora']]) {
         await open(page, `${side}/?credits=${at[0]}#roulette`);
         await evaluate(`(() => { const tuner = document.querySelector('#tuner'); for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && ${pointer} !== ${JSON.stringify(artist)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
         // The photo stands there for a second. The page has the credits ready before that, and looks in that second.
@@ -150,11 +153,14 @@ export default [...under, {
       await open(page, `kpop/?message=${at[0]}#roulette`);
       for (const screen of ['at rest', 'a video']) {
         if (screen === 'a video') { await click('#hub'); await until(`__yt.length === 1 && ${label} === 'Spin again'`); }
-        await evaluate('document.querySelectorAll(".toast").forEach((node) => { node.style.visibility = "hidden"; }); import("/src/toast.js").then((toast) => toast.showToast("Set complete: BLACKPINK in your area"))');
-        await until('document.querySelector(".toast")');
-        await delay(80);
-        const over = await evaluate(`(() => {
-          const over = [];
+        await evaluate('document.querySelectorAll(".toast").forEach((node) => { node.style.visibility = "hidden"; }); 0');
+        // A message is there for three seconds, and an answer can take longer: the page itself waits for it and looks.
+        const over = await evaluate(`(async () => {
+          const over = [], began = performance.now(), { showToast } = await import('/src/toast.js');
+          showToast('Set complete: BLACKPINK in your area');
+          const there = () => [...document.querySelectorAll('.toast')].some((node) => node.style.visibility !== 'hidden');
+          while (!there()) { if (performance.now() - began > 10000) return ['no place for it']; await new Promise(requestAnimationFrame); }
+          await new Promise((done) => setTimeout(done, 80));
           for (const toast of document.querySelectorAll('.toast')) for (const node of document.querySelectorAll('#hubLabel, .watch-text, .player')) {
             const a = toast.getBoundingClientRect(), b = node.getBoundingClientRect();
             if (a.width && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over.push(node.id || node.className);
@@ -164,6 +170,36 @@ export default [...under, {
         assert.deepEqual(over, [], `${at.join('x')}, ${screen}`);
       }
     }
+  },
+}, {
+  name: 'room: messages that do not fit together are read one after the other',
+  seconds: 20,
+  async run(page) {
+    const { evaluate, until, size, click } = page;
+    await size([375, 548]);
+    await open(page, 'kpop/?messages#roulette');
+    await click('#hub');
+    await until(`__yt.length === 1 && ${label} === 'Spin again'`);
+    const names = ['BLACKPINK in your area', 'Songs of the summer', 'Debut year', 'Solo stages'].map((name) => `Set complete: ${name}`);
+    // The page itself looks: a message is there for three seconds, and an answer can take longer.
+    const { read, over } = await evaluate(`(async () => {
+      const { showToast } = await import('/src/toast.js'), read = new Set(), over = new Set(), began = performance.now();
+      for (const name of ${JSON.stringify(names)}) showToast(name);
+      while (read.size < ${names.length} && performance.now() - began < 20000) {
+        await new Promise(requestAnimationFrame);
+        for (const toast of document.querySelectorAll('.toast')) {
+          read.add(toast.textContent);
+          const a = toast.getBoundingClientRect();
+          for (const node of document.querySelectorAll('#hubLabel, .watch-text, .player')) {
+            const b = node.getBoundingClientRect();
+            if (a.width && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over.add(node.id || node.className);
+          }
+        }
+      }
+      return { read: [...read], over: [...over] };
+    })()`);
+    assert.deepEqual(read, names);
+    assert.deepEqual(over, []);
   },
 }, {
   name: 'room: Back in the browser finds no sheet open',

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CREDIT_HOSTS, IMAGE_HOSTS, isCardArtPath, isVideoId, safeUrl, videoThumbnail } from '../src/validation.js';
+import { CREDIT_HOSTS, IMAGE_HOSTS, isCardArtPath, isVideoId, photoAt, safeUrl, videoThumbnail } from '../src/validation.js';
+import { lightest } from '../scripts/photo-weights.mjs';
 
 globalThis.matchMedia = () => ({ matches: false });
 
@@ -14,6 +15,23 @@ test('video IDs and thumbnails only accept 11 ASCII letters, digits, underscores
     assert.equal(isVideoId(value), false);
     assert.equal(videoThumbnail(value), null);
   }
+});
+
+test('a photo in another width: from a thumbnail, from the original, and from a page of a TIFF', () => {
+  const at = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/9px-A_%28b%29.jpg';
+  assert.equal(photoAt(`${at}/960px-9px-A_%28b%29.jpg`, 330), `${at}/330px-9px-A_%28b%29.jpg`);
+  assert.equal(photoAt('https://upload.wikimedia.org/wikipedia/commons/a/ab/A_%28b%29.png', 250), 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_%28b%29.png/250px-A_%28b%29.png');
+  assert.equal(photoAt('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/A.tif/lossy-page1-960px-A.tif.jpg', 500), 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/A.tif/lossy-page1-500px-A.tif.jpg');
+});
+
+test('of every photo the largest size that is light enough is taken, or none', async () => {
+  const img = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg';
+  const kb = (sizes) => ({ pause: 0, fetchImpl: async (url) => { const size = sizes[String(url).match(/(\d+)px-/)?.[1] ?? 'own']; return new Response(null, { status: size ? 200 : 404, headers: size ? { 'content-length': String(size * 1024) } : {} }); } });
+  assert.deepEqual(await lightest(img, kb({ 500: 55, 330: 30 })), [500, 55]);
+  assert.deepEqual(await lightest(img, kb({ 500: 55.1, 330: 30.2 })), [330, 31]);
+  assert.deepEqual(await lightest(img, kb({ own: 50, 330: 30 })), [0, 50], 'the photo itself is less than 500 wide');
+  assert.deepEqual(await lightest(img, kb({ own: 163, 330: 20 })), [330, 20]);
+  assert.equal(await lightest(img, kb({ own: 900, 500: 345, 330: 174, 250: 40 })), null, 'the titles rather than a blur');
 });
 
 test('image and credit URLs require HTTPS and an exact allow-listed host', () => {
