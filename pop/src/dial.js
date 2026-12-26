@@ -42,6 +42,8 @@ export function readColors(node = document.body) {
  *   won(i)     optional: the tick is long and in the colour, like on the small dial
  *   zone       optional: one name for this many ticks (an even number). It stands in the middle of its zone, and tick 0 is
  *              the border between two of them. For a few names that all can be read: the two of a match in the cup.
+ *   slices     optional: [{ at, size, name }], names of different width that fill the dial: each begins at tick `at` and is
+ *              `size` ticks wide. A line down to the hub parts them, and a name stays in sight as long as its slice is.
  */
 export class Dial {
   /**
@@ -262,7 +264,8 @@ export class Dial {
 
     // Names near the pointer. The one at the pointer is the large one on the page.
     const show = geo.names * (1 - blur) * this.fade;
-    if (band?.zone) this.#zones(show, ink);
+    if (band?.slices) this.#slices(show, ink, blur);
+    else if (band?.zone) this.#zones(show, ink);
     else if (band && show > 0.02) {
       const L = this.names ??= this.#layout(), near = (up ? Math.min(w * 0.6, 420) : Math.min(h * 0.46, 380)) / pitch;
       const r = R - long - 12 - (up ? geo.label * 0.6 : 0), room = R - hub - long - 28;
@@ -304,6 +307,32 @@ export class Dial {
       if (!cache.has(name)) cache.set(name, this.#lines(name, room, up ? 1 : 3, label));
       const { font, lines } = cache.get(name), a = a0 + (up ? 1 : -1) * (at - p) * da;
       ctx.font = font; ctx.globalAlpha = show * (1 - 0.7 * smooth(far, 0.5, 0.95));
+      lines.forEach((line, i) => this.#write(line, r, a, (i - (lines.length - 1) / 2) * label * 1.1));
+    }
+  }
+  /** Names of different width: a line where one ends, and the name of each as near to the pointer as its slice allows. */
+  #slices(show, ink, blur) {
+    const { ctx, geo, band, w, h } = this, { R, hub, up, pitch, long, label, cx, cy } = geo, { slices, count } = band, { p } = this.turning;
+    const da = pitch / R, a0 = up ? -Math.PI / 2 : Math.PI, dir = up ? 1 : -1, near = (up ? w : h) / pitch, r = R - long - 10 - (up ? label * 0.6 : 0);
+    const cache = this.names ??= new Map(), pieces = [];
+    for (let k = Math.floor((p - near) / count); k <= (p + near) / count; k++) for (const { at, size, name } of slices) pieces.push({ from: k * count + at, size, name });
+    if (slices.length > 1) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.45 * this.fade * (1 - blur); ctx.beginPath();
+      for (const { from } of pieces) { const a = a0 + dir * (from - p) * da, x = Math.cos(a), y = Math.sin(a); ctx.moveTo(cx + R * x, cy + R * y); ctx.lineTo(cx + hub * x, cy + hub * y); }
+      ctx.stroke();
+    }
+    if (show < 0.02) return;
+    ctx.fillStyle = ink; ctx.textAlign = up ? 'center' : 'left';
+    for (const { from, size, name } of pieces) {
+      // Across the rim on a phone, along the way to the hub on a wide window: there a name takes up to three lines.
+      const room = up ? Math.min(size * pitch - 16, w - 48) : R - hub - long - 24, most = up ? 1 : Math.min(3, Math.floor((size * pitch - 8) / (label * 1.1)));
+      const key = `${name}/${size}`;
+      if (!cache.has(key)) cache.set(key, this.#lines(name, room, most, label));
+      const { font, lines } = cache.get(key);
+      ctx.font = font;
+      const half = Math.min(size / 2, ((up ? Math.max(...lines.map((line) => ctx.measureText(line).width)) : lines.length * label * 1.1) / 2 + 8) / pitch);
+      const at = clamp(p, from + half, from + size - half), a = a0 + dir * (at - p) * da, here = p >= from && p < from + size;
+      ctx.globalAlpha = show * (here ? 1 : 0.55);
       lines.forEach((line, i) => this.#write(line, r, a, (i - (lines.length - 1) / 2) * label * 1.1));
     }
   }
