@@ -1,6 +1,6 @@
 # Dropped songs
 
-15 songs are not in the game because no qualifying, embeddable music video was found.
+14 songs are not in the game because no qualifying, embeddable music video was found.
 To bring one back, add `"ARTIST | SONG": "youtube link"` to `data/overrides.json` and run `npm run resolve`.
 
 | Artist \| Song | Reason |
@@ -15,7 +15,6 @@ To bring one back, add `"ARTIST | SONG": "youtube link"` to `data/overrides.json
 | JINYOUNG GOT7 \| DIVE | dropped by hand in overrides.json |
 | JUNHO \| Nothing But You | dropped by hand in overrides.json |
 | KARINA aespa \| UP | dropped by hand in overrides.json |
-| SEO EUNKWANG \| Dear My Dear | dropped by hand in overrides.json |
 | U-KNOW \| Thank U | dropped by hand in overrides.json |
 | WENDY \| When This Rain Stops | dropped by hand in overrides.json |
 | ZICO \| Eureka | dropped by hand in overrides.json |
