@@ -14,7 +14,7 @@ function styles() {
 export const cupMode = {
   id: 'cup',
   label: 'Cup', level: 'pair', hub: 'Can’t choose',
-  markup: () => '<p class="notice cup-load" role="status" hidden></p>',
+  markup: () => '<p class="cup-load" role="status" hidden></p>',
   mount(section, context) {
     let wanted = null, stopped = false, view = null;
     const load = async () => {
@@ -29,6 +29,7 @@ export const cupMode = {
         const notice = section.querySelector('.cup-load');
         if (!notice) return;
         notice.hidden = false;
+        notice.classList.add('notice');
         notice.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'The cup did not load.' }), ' Check the connection, then ', retry);
       }
     };

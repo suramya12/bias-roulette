@@ -166,6 +166,7 @@ export function createView(section, context) {
       line.textContent = who.by ?? '';
       sleeve.setAttribute('aria-disabled', off);
       picture.classList.toggle('off', off === 'true');
+      picture.setAttribute('aria-label', `Choose ${who.title}`); // for tools that read the page: a screen reader has the title below
       play.hidden = !!who.gone;
       labelPlay(side);
       foot.querySelector('.credit')?.remove(); // Play itself stays where it is, or it would lose the focus
