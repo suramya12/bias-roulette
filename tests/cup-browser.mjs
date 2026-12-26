@@ -74,10 +74,11 @@ try {
     await cdp('Fetch.enable', { patterns: ['https://i.ytimg.com/*', 'https://*.wikimedia.org/*', 'https://www.youtube.com/*'].map((urlPattern) => ({ urlPattern })) });
     await cdp('Emulation.setFocusEmulationEnabled', { enabled: true });
     if (calm) await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    const size = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 900 });
-    await size(width, height);
+    const measure = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 900 });
+    const size = async (w, h) => { await measure(w, h); await ev('new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(0))))'); }; // the page hears of it with the next picture
+    await measure(width, height);
     await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__songs=[];document.addEventListener('bias:songs',e=>__songs.push(e.detail.ids));
-      window.$=(s)=>document.querySelector(s);window.$$=(s)=>[...document.querySelectorAll(s)];window.__shown=(n)=>!!n&&n.getClientRects().length>0;${before}` });
+      window.$=(s)=>document.querySelector(s);window.$$=(s)=>[...document.querySelectorAll(s)];window.__shown=(n)=>!!n&&n.getClientRects().length>0;window.__rolling=()=>$('#hubLabel').textContent==='Stop';${before}` });
     const ev = async (expression) => {
       const { result: value, exceptionDetails } = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
       if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description ?? exceptionDetails.text}\n  in ${expression}`);
@@ -136,12 +137,12 @@ try {
       const page = await open('');
       page.store = 'kpop';
       await page.until(`__shown($('a[href*="kpop"]'))`);
-      await page.ev(`$('#start,.continue').click()`);
+      await page.ev(`$('a[href*="kpop"]').click()`);
       await page.until(`location.pathname==='/kpop/'&&__shown($('[role=tab]:last-child'))`, 'one tap opens the genre');
       await page.until(`$('[role=tab][aria-selected=true]:enabled')`, 'the tabs can be used: the game data is there');
       // From here on only keys.
       await page.ev(`$('[role=tab][aria-selected=true]').focus()`);
-      for (let i = 0; i < 6 && !(await page.ev(`document.activeElement.textContent==='Bias Cup'`)); i++) await page.press('ArrowRight');
+      for (let i = 0; i < 6 && !(await page.ev(`document.activeElement.textContent==='Cup'`)); i++) await page.press('ArrowRight');
       await page.press('Enter');
       await page.ready();
       assert.equal(await page.ev(`$('.cup-round').textContent`), 'Round of 16');
@@ -221,7 +222,7 @@ try {
       await page.until(`!__shown($('.cup-pair'))`);
       await page.ev(`location.hash='#cup'`); await page.ready();
       assert.deepEqual([await page.pair(), await page.played()], [at, 3], 'after another mode');
-      await page.tap('.cup-chips .chip-btn', 0);
+      await page.tap('.cup-chips .choice-btn', 0);
       await page.until(`$('.cup-round').textContent==='Quarter-final'`);
       assert.match(await page.ev(`$('.cup-note').textContent`), /still open, at match 4 of 15/);
       await page.tap('.cup-note button');
@@ -232,7 +233,7 @@ try {
       assert.equal(await page.played(), 0);
       await sleep(300);
       await page.finish((i) => i % 2);
-      await page.ev(`$$('.cup-after button')[1].click()`);
+      await page.ev(`$('.cup-after button').click()`);
       assert.equal(await page.ev(`$('.cup-round').textContent`), 'Final', 'the final can be taken back');
       assert.equal(await page.ev('location.hash'), '#cup', 'and the address gives no result away');
       clean(page, 'survival');
@@ -242,28 +243,27 @@ try {
       const page = await cupOn('kpop', { width: 1440, height: 900, calm: false });
       const picks = async () => (await page.saved('kpop'))[0].picks;
       await sleep(400);
-      await page.tap('.cup-hub');
-      await page.until(`$('.rolling')&&$('.lit')`);
-      assert.equal(await page.ev(`$('.cup-hub').textContent`), 'Stop');
+      const names = await page.pair();
+      await page.tap('#hub');
+      await page.until(`__rolling()&&$('.lit')`);
       await page.shot('wheel-1440');
       await page.until(`$('.won')`, 'the wheel lands');
-      assert.match(await page.ev(`$('.cup-ask').textContent`), /^The wheel says /);
+      assert.match(await page.ev(`$('.cup-ask').textContent`), /^The dial says /);
       const side = Number((await picks())[0]);
       assert.ok(await page.ev(`$$('.cup-side')[${side}].classList.contains('won')`));
-      const angle = await page.ev(`(parseFloat($('.cup-platter').style.transform.slice(7))%360+360)%360`);
-      // The pointer is at the top. A is the left half, so it is under the pointer when the record has turned by 0 to 180 degrees.
-      assert.equal(side, angle < 180 ? 0 : 1, `the record shows what was chosen (${angle})`);
+      // The name at the pointer is the one that was chosen, on the dial and on the sleeve.
+      assert.equal(await page.ev(`$('#tuner').getAttribute('aria-valuetext')`), names[side]);
       await page.until(`!$('.won')&&!$('.lit')`); await sleep(400);
       const before = Date.now();
-      await page.tap('.cup-hub'); await page.until(`$('.rolling')`); await sleep(150); await page.tap('.cup-hub');
+      await page.tap('#hub'); await page.until(`__rolling()`); await sleep(500); await page.tap('#hub'); // sooner it is the second half of a double click
       await page.until(`$('.won')`); assert.ok(Date.now() - before < 2600, 'a second press stops it early');
       await page.until(`!$('.won')`); await sleep(400);
-      await page.tap('.cup-hub'); await page.until(`$('.rolling')`);
+      await page.tap('#hub'); await page.until(`__rolling()`);
       await page.tap('.cup-pair .cup-sleeve', 1);
       assert.equal((await picks())[2], '1', 'a tap on a sleeve is stronger than the wheel');
-      assert.equal(await page.ev(`$('.rolling')`), null);
+      assert.equal(await page.ev(`__rolling()`), false);
       await page.until(`!$('.won')`); await sleep(400);
-      await page.tap('.cup-hub'); await page.until(`$('.rolling')`);
+      await page.tap('#hub'); await page.until(`__rolling()`);
       await page.ev(`location.hash='#top100'`);
       await page.until(`!__shown($('.cup-pair'))`); await sleep(3400);
       assert.equal((await picks()).length, 3, 'nothing is chosen behind the visitor\'s back');
@@ -273,7 +273,7 @@ try {
     async 'one player for a match, large enough and in view, gone after the match'() {
       for (const [w, h] of [[390, 844], [844, 390], [1440, 900], [320, 640], [768, 1024]]) {
         const page = await cupOn('anime', { width: w, height: h });
-        await page.ev(`scrollTo(0,0)`);
+        await page.ev(`$('.cup').scrollTop=0`);
         await noOverflow(page, `match ${w}`); await noCutText(page, `match ${w}`);
         await page.shot(`match-${w}`);
         assert.equal(await page.ev(`window.__players?.length??0`), 0, 'no player before a tap');
@@ -322,7 +322,7 @@ try {
       await sleep(300);
       await late.tap('.cup-pair .cup-sleeve', 0);
       assert.equal((await late.saved('kpop'))[0].picks, '', 'what is gone cannot win while the other one is there');
-      assert.equal(await late.ev(`$('.cup-hub').getAttribute('aria-disabled')`), 'true');
+      assert.equal(await late.ev(`$('#hub').getAttribute('aria-disabled')`), 'true');
       await late.finish((i) => (i === 0 ? 1 : 0));
       assert.equal(await late.ev(`$('.cup-score b').textContent`), '3 of 3');
       assert.equal((await late.ev('__songs'))[0].length, 7);
@@ -368,13 +368,12 @@ try {
       await sleep(300);
       const moving = () => page.ev(`document.getAnimations().filter(a=>a.effect.target?.closest('.cup')&&!(a instanceof CSSTransition)&&a.effect.getComputedTiming().duration>1).length`);
       assert.equal(await moving(), 0);
-      await page.tap('.cup-hub');
+      await page.tap('#hub');
       await page.until(`$('.won')`);
       assert.equal(await moving(), 0, 'the wheel gives its answer without turning');
       await page.until(`!$('.won')`); await scan(page, 'match');
       await page.finish();
       assert.equal(await moving(), 0);
-      assert.equal(await page.ev(`$('#fx')?.childElementCount??0`), 0, 'no confetti');
       clean(page, 'less motion');
     },
 
@@ -432,7 +431,7 @@ try {
       await page.until(`__shown($('.cup-result'))`, 'the result is in the first tab too');
       assert.match(await page.ev('location.hash'), /^#cup=1\.s\./);
       await twin.front();
-      await twin.tap('.cup-after button', 1);
+      await twin.tap('.cup-after button');
       await page.front();
       await page.until(`__shown($('.cup-pair'))&&$('.cup-round').textContent==='Final'`, 'and so is the final, when it is taken back');
       assert.equal(await page.ev('location.hash'), '#cup', 'without the old result in the address');
@@ -443,7 +442,7 @@ try {
       await page.until(`__shown($('.cup-result'))`);
       // Another cup in the other tab leaves this one alone.
       await twin.front();
-      await twin.tap('.cup-after button', 0);
+      await twin.tap('#hub');
       await twin.choose(0);
       assert.ok(await page.ev(`__shown($('.cup-result'))`));
       assert.deepEqual((await twin.saved('kpop')).map((c) => c.picks.length), [1, 15]);
@@ -473,7 +472,7 @@ try {
       assert.deepEqual([await page.pair(), await page.played()], [at, 9]);
       // A friend's cup that was played already opens as a result. The way back is there too.
       await page.go(`kpop/#cup=${link}`); await page.ready(); await page.finish();
-      await page.ev(`$$('.cup-after button')[0].click()`);
+      await page.tap('#hub');
       assert.match(await page.ev(`$('.cup-note').textContent`), /at match 10 of 15/, 'after the result');
       await page.go(`kpop/#cup=${link}`); await page.ready();
       assert.ok(await page.ev(`__shown($('.cup-result'))&&!!${back}`), 'beside the result');
@@ -485,7 +484,7 @@ try {
     async 'an answer with my own choices is compared, and my own link never is'() {
       const link = (p) => p.ev(`$('.cup-link').value.split('#cup=')[1]`);
       const a = await cupOn('kpop');
-      await a.tap('.cup-chips .chip-btn', 0);
+      await a.tap('.cup-chips .choice-btn', 0);
       await a.finish((i) => i % 2);
       const first = await link(a);
       assert.ok(!(await a.ev(`$('.cup-agree')`)));
@@ -509,10 +508,10 @@ try {
 
       // My earlier link after I changed the cup.
       const d = await cupOn('kpop');
-      await d.tap('.cup-chips .chip-btn', 0);
+      await d.tap('.cup-chips .choice-btn', 0);
       await d.finish((i) => i % 2);
       const old = await link(d);
-      await d.ev(`$$('.cup-after button')[1].click()`);
+      await d.ev(`$('.cup-after button').click()`);
       await sleep(300);
       await d.choose(1);
       const champion = await d.ev(`$('.cup-result h2 span').textContent`);
@@ -543,11 +542,11 @@ try {
     async 'Play while the wheel turns: the wheel is at rest and the question is open'() {
       const page = await cupOn('kpop', { width: 1440, height: 900, calm: false });
       await sleep(400);
-      const rest = `[$('.cup-hub').textContent,$('.cup-platter').style.transform,!!$('.rolling'),!!$('.lit')]`;
+      const rest = `[$('#hubLabel').textContent,!!$('.lit')]`;
       const atRest = await page.ev(rest), question = await page.ev(`$('.cup-ask').textContent`);
       for (const brake of [false, true]) {
-        await page.tap('.cup-hub'); await page.until(`$('.rolling')&&$('.lit')`);
-        if (brake) await page.tap('.cup-hub');
+        await page.tap('#hub'); await page.until(`__rolling()&&$('.lit')`);
+        if (brake) { await sleep(500); await page.tap('#hub'); }
         await page.tap('.cup-play', 1);
         await page.until(`__players.some(p=>p.playing)`);
         assert.deepEqual(await page.ev(rest), atRest, 'the wheel shows no answer');
@@ -556,12 +555,12 @@ try {
         if (!brake) await page.shot('play-during-wheel-1440');
       }
       // A tap on a sleeve during the spin: the record does not show another answer beside it.
-      await page.tap('.cup-hub'); await page.until(`$('.rolling')`);
+      await page.tap('#hub'); await page.until(`__rolling()`);
       await page.tap('.cup-pair .cup-sleeve', 0);
       assert.deepEqual(await page.ev(rest), atRest);
       assert.match(await page.ev(`$('.cup-ask').textContent`), / stays$/);
       await page.until(`!$('.won')`); await sleep(400);
-      await page.tap('.cup-hub'); await page.until(`$('.won')`, 'the wheel still works');
+      await page.tap('#hub'); await page.until(`$('.won')`, 'the wheel still works');
       clean(page, 'play during the wheel');
     },
 
@@ -569,15 +568,15 @@ try {
       const page = await cupOn('bollywood');
       const sleeve = `document.activeElement===$('.cup-a .cup-sleeve')`;
       await page.finish((i) => i % 2);
-      await page.ev(`$$('.cup-after button')[0].focus()`);
+      await page.ev(`$('#hub').focus()`);
       await page.press('Enter');
       await page.until(`__shown($('.cup-pair'))`);
       assert.ok(await page.ev(sleeve), '"New cup" on the result leads to the first sleeve');
-      assert.equal(await page.ev(`scrollY`), 0, 'and to the top of the page');
+      assert.equal(await page.ev(`$('.cup').scrollTop`), 0, 'and to the top of the page');
       await page.shot('after-new-cup-390');
       await page.press('Tab');
       assert.ok(await page.ev(`!!document.activeElement.closest('.cup-pair')`), 'and goes on from there');
-      const size = `$$('.cup-chips .chip-btn')`;
+      const size = `$$('.cup-chips .choice-btn')`;
       await page.ev(`${size}[0].focus()`);
       await page.press('Enter');
       await page.until(`$('.cup-round').textContent==='Quarter-final'`);
@@ -591,13 +590,13 @@ try {
       await friend.ev(`$('.cup-actions .pull').focus()`);
       await friend.press('Enter');
       assert.ok(await friend.ev(sleeve), '"Play it yourself" leads to the first sleeve');
-      assert.equal(await friend.ev(`scrollY`), 0);
+      assert.equal(await friend.ev(`$('.cup').scrollTop`), 0);
 
       // Photos that arrive late draw the match again under the visitor's hands.
       const late = await open('bollywood/#cup', { before: `const real=window.fetch;window.fetch=async(u,...r)=>{if(/portrait/.test(String(u?.url??u)))await new Promise(go=>{window.__photos=go});return real(u,...r)};` });
       late.store = STORE.bollywood;
       await late.ready();
-      await late.tap('.cup-chips .chip-btn', 4);
+      await late.tap('.cup-chips .choice-btn', 4);
       await late.ev(`$('.cup-play').focus()`);
       assert.equal(await late.ev(`!!$('.cup-pair .photo')`), false, 'no photos yet');
       await late.until(`window.__photos`);
@@ -612,11 +611,11 @@ try {
       const page = await cupOn(side, { width: 390, height: 844 });
       await page.finish((i) => i % 2);
       await scan(page, `${side} result`);
-      await page.tap('.cup-after button', 0);
+      await page.tap('#hub');
       await page.until(`__shown($('.cup-pair'))`);
-      await page.tap('.cup-chips .chip-btn', 3 + 1);
-      await page.until(`!/song/i.test($$('.cup-chips .chip-btn[aria-pressed=true]')[1].textContent)`);
-      await page.tap('.cup-chips .chip-btn', 2);
+      await page.tap('.cup-chips .choice-btn', 3 + 1);
+      await page.until(`!/song/i.test($$('.cup-chips .choice-btn[aria-pressed=true]')[1].textContent)`);
+      await page.tap('.cup-chips .choice-btn', 2);
       await page.until(`$('.cup-round').textContent==='Round of 32'`);
       if (side !== 'anime') {
         await page.until(`$('.cup-pair .photo')`, 'photos');

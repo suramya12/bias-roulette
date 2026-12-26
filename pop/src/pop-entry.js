@@ -3,8 +3,7 @@ import { DECKS } from './deck.js';
 import * as G from './game.js';
 
 start({
-  side: 'pop', label: 'Pop & Latin', noun: 'artist', storage: 'encore', deck: 'all',
-  deckNote: 'The biggest English and Latin pop acts. Spin for an artist, then for one of their songs.',
+  side: 'pop', label: 'Pop & Latin', noun: 'artist', storage: 'encore',
   chartMethod: 'Score = (Spotify streams + official MV views) / 2.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.pop.pool,

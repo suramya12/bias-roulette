@@ -1,4 +1,4 @@
-// The offline copy. `npm run build` writes this file to sw.js with the four constants filled in.
+// The offline copy. `npm run build` writes this file to sw.js with the three constants filled in.
 //
 // It holds the pages this visitor opened, each with everything it needs. A page is copied when it asks for it
 // (client.js), after it has loaded: nearly all of it is in the browser by then, so a visit costs no second download.
@@ -15,8 +15,6 @@ const BUILD = __BUILD__;
 const COPIES = __COPIES__;
 /** The pages: address -> its name, the files it needs, and pictures that are kept if this browser has seen them. */
 const PAGES = __PAGES__;
-/** Large pictures: kept once shown, and until then replaced by the small one when there is no connection. */
-const SMALL = __SMALL__;
 
 const WAIT = 4000;
 /** Ask the server whether a file changed. The browser's own ten-minute copy would hide a new build. */
@@ -149,15 +147,17 @@ async function notHere(path) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No connection · Bias Roulette</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c0c10; color: #fbfafc; font: 1.0625rem/1.5 system-ui, sans-serif; }
-  main { max-width: 26rem; padding: 32px 24px; }
-  h1 { margin: 0 0 12px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.03em; }
-  p { margin: 0 0 20px; color: #b6b5c1; text-wrap: pretty; }
-  ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  a { display: block; padding: 12px 18px; border: 1px solid #ffffff21; border-radius: 999px; background: #1c1c24; color: inherit; font-weight: 600; text-decoration: none; }
-  a:hover { border-color: #c3fa67; }
-  :focus-visible { outline: 3px solid #c3fa67; outline-offset: 4px; }
+  :root { color-scheme: light dark; --ground: #e6e8ea; --ink: #14171a; --mid: #53595f; --rule: #c3c7cb; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #17191b; --ink: #eff1f2; --mid: #a4aab0; --rule: #3b4045; } }
+  body { margin: 0; min-height: 100vh; display: grid; align-items: center; background: var(--ground); color: var(--ink); font: 17px/1.45 "Instrument Sans", system-ui, sans-serif; }
+  main { max-width: 26rem; padding: 40px 24px; }
+  h1 { margin: 0 0 16px; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+  p { margin: 0 0 16px; color: var(--mid); text-wrap: pretty; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--rule); }
+  a { display: block; padding: 10px 0; color: inherit; font-size: 20px; font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid; outline-offset: 2px; }
 </style>
 <main>
   <h1>No connection</h1>
@@ -171,19 +171,13 @@ async function notHere(path) {
 async function hashedFile(event, path) {
   const copy = await copyOf(path);
   if (copy) return copy;
-  try {
-    const response = await fetch(event.request);
-    // Only a picture is kept: the login page of a public network also answers with 200.
-    if (response.ok && (path in SMALL || isPicture(path)) && response.headers.get('Content-Type')?.startsWith('image/')) {
-      const kept = response.clone();
-      event.waitUntil(caches.open(CACHE).then((cache) => cache.put(new URL(path, scope).href, kept)));
-    }
-    return response;
-  } catch (error) {
-    const stand = SMALL[path] && await copyOf(SMALL[path]);
-    if (stand) return stand;
-    throw error;
+  const response = await fetch(event.request);
+  // Only a picture is kept: the login page of a public network also answers with 200.
+  if (response.ok && isPicture(path) && response.headers.get('Content-Type')?.startsWith('image/')) {
+    const kept = response.clone();
+    event.waitUntil(caches.open(CACHE).then((cache) => cache.put(new URL(path, scope).href, kept)));
   }
+  return response;
 }
 
 async function latest(event, path) {

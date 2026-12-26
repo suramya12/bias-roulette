@@ -18,12 +18,12 @@ export function keyStep({ key, target, shiftKey, ctrlKey, altKey, metaKey }, hei
   return { ArrowDown: LINE, ArrowUp: -LINE, End: Infinity, Home: -Infinity }[key] ?? 0;
 }
 
-/** around: the element that holds the box and the controls next to it. */
+/** around: what holds the box and the controls next to it, such as the document. A box that is hidden does nothing. */
 export function scrollFromAround(around, box) {
   let goal = null, at = 0; // where a smooth scroll is going: a held key adds to that, not to the place it has reached
   box.addEventListener('scrollend', () => { goal = null; });
   around.addEventListener('keydown', (event) => {
-    if (event.defaultPrevented || box.contains(event.target)) return; // inside, the browser scrolls
+    if (event.defaultPrevented || !box.clientHeight || box.contains(event.target) || event.target.closest?.('dialog')) return; // inside, the browser scrolls
     const step = keyStep(event, box.clientHeight);
     if (!step) return;
     event.preventDefault();

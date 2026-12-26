@@ -92,7 +92,10 @@ test('same input, same bytes, also from a checkout with Windows line ends', asyn
 test('a changed file gets a new name, and so does everything that leads to it; the rest keeps its name', async (t) => {
   const next = await buildFiles({ root: await changed(t, { 'src/strikes.js': (code) => `${code}\nexport const added = 1;\n` }) });
   for (const file of ['src/strikes.js', 'pop/src/app.js', 'kpop/entry.js']) assert.notEqual(hashed(file, next), hashed(file), file);
-  for (const file of ['src/outfit.woff2', 'pop/styles.css', 'src/fx.js', 'pop/src/game.js']) assert.equal(hashed(file, next), hashed(file), file);
+  for (const file of ['src/fonts/InstrumentSans.woff2', 'pop/styles.css', 'src/sound.js', 'pop/src/game.js']) {
+    assert.ok(hashed(file), file);
+    assert.equal(hashed(file, next), hashed(file), file);
+  }
   assert.notEqual(next.build, site.build);
   assert.ok(text('kpop/index.html', next).includes(path.basename(hashed('kpop/entry.js', next))));
 });
@@ -167,19 +170,22 @@ test('the offline copy of a page holds all it needs and nothing of the other sid
     if (!address) continue;
     const others = Object.keys(DECKS).map((side) => `${side}/`).filter((side) => side !== address);
     for (const file of files) assert.ok(!others.some((side) => file.startsWith(side)) || /^pop\/(?:src\/|styles\.)/.test(file), `${address}: ${file}`);
-    for (const need of [`${address}data/data.json`, `${address}data/portraits.json`, hashed('pop/styles.css'), hashed('src/outfit.woff2'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
+    for (const need of [`${address}data/data.json`, `${address}data/portraits.json`, hashed('pop/styles.css'), hashed('src/look.css'), hashed('src/fonts/InstrumentSans.woff2'), hashed('pop/src/dial.js'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
       assert.ok(files.includes(need), `${address}: ${need}`);
     }
-    assert.ok(files.every((file) => !file.startsWith('landing-art/')), `${address}: pictures that only a style names are kept once seen`);
-    assert.equal(seen.length, 4, address);
+    assert.deepEqual(seen, [], address);
   }
 });
 
-test('phones get the small sleeve pictures', () => {
-  const small = [...text('index.html').matchAll(/<source media="\(max-width: 760px\)" srcset="(landing-art\/s\/[^"]+)">/g)].map((m) => m[1]);
-  assert.equal(small.length, 2);
-  for (const file of small) assert.ok(file in site.copies, file);
-  assert.ok(Object.keys(site.copies).every((file) => !/^landing-art\/[^s]/.test(file)), 'large pictures are not copied ahead');
+test('a picture that only a style names is kept once seen, not copied ahead', async (t) => {
+  const next = await buildFiles({ root: await changed(t, { 'pop/styles.css': (code) => `${code}\n.later { background: url(../icons/icon-192.png) }\n` }) });
+  const picture = hashed('icons/icon-192.png', next);
+  assert.ok(picture in next.copies);
+  for (const side of Object.keys(DECKS)) {
+    const { files, seen } = next.offline[`${side}/`];
+    assert.deepEqual(seen, [picture], side);
+    assert.ok(!files.includes(picture), side);
+  }
 });
 
 test('a folder with other files is left alone; an earlier build is replaced as a whole', async (t) => {

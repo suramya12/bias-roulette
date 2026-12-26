@@ -77,6 +77,11 @@ const passport = {
 
 const setting = (accept, raw = true) => ({ read: accept, merge: (here, file) => file, raw });
 const oneOf = (...values) => setting((text) => (values.includes(text) ? text : undefined));
+/** The last song that was spun, for the home page. */
+const last = setting((text) => {
+  const saved = parse(text), [song, artist] = [own(saved, 'song'), own(saved, 'artist')];
+  return [song, artist].every((name) => typeof name === 'string' && name && name.length <= 200) ? { song, artist } : undefined;
+}, false);
 const autoplay = setting((text) => {
   const saved = parse(text);
   return isObj(saved) ? { on: own(saved, 'on') === true, same: own(saved, 'same') === true } : undefined;
@@ -85,7 +90,8 @@ const autoplay = setting((text) => {
 export const KEYS = new Map([
   [PASSPORT, passport],
   ['bias-roulette.lastSide', oneOf(...Object.keys(SIDE_STORAGE))],
-  ['bias-roulette.round', oneOf('quick', 'full')],
+  ['bias-roulette.round', oneOf('quick', 'full')], // from before 2.0. Nothing reads it any more; it stays
+  ['bias-roulette.spin', oneOf('one', 'quick', 'full')],
   ['bias-roulette.collection', oldCards],
   ...Object.values(SIDE_STORAGE).flatMap((side) => [
     [`${side}.collection.v1`, cards],
@@ -94,6 +100,7 @@ export const KEYS = new Map([
     [`${side}.chartAuto`, oneOf('on', 'off')],
     [`${side}.range`, oneOf('10', '50', '100')],
     [`${side}.cup`, cupsRule],
+    [`${side}.last`, last],
   ]),
 ]);
 

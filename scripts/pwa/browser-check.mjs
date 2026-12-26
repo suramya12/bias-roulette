@@ -25,12 +25,14 @@ const [one, two, three, without] = await Promise.all([
 ]);
 const chrome = await launch();
 
-const SHOWN = `JSON.stringify({ version: document.querySelector('.version').textContent.trim(),
+const SHOWN = `JSON.stringify({ version: document.querySelector('.version').textContent.replace('Version', '').trim(),
   data: document.querySelector('#chartMethod').textContent.match(/for [\\d.]*\\d/)?.[0],
   style: getComputedStyle(document.documentElement).getPropertyValue('--release').trim() })`;
-const allOf = (version) => ({ version: `v${version}`, data: `for ${version}`, style: `"${version}"` });
+const allOf = (version) => ({ version, data: `for ${version}`, style: `"${version}"` });
 const TOP = 'pop/#top100';
-const READY = 'document.querySelector("#chart li") && !document.querySelector("#openBinder").disabled';
+const STARTED = 'document.querySelector("#tab-collection")?.disabled === false';
+const READY = `document.querySelector("#chart li") && ${STARTED}`;
+const HUB = 'document.querySelector("#hub")', LABEL = 'document.querySelector("#hubLabel").textContent';
 /** The page this tab is on is in the copy. */
 const COPIED = `(async () => !!navigator.serviceWorker.controller && !!await caches.match(location.origin + location.pathname))()`;
 const SIDES = ['kpop', 'pop', 'anime', 'bollywood'];
@@ -59,10 +61,13 @@ const checks = {
 
     site.root = two;
     assert.deepEqual(await shown(page, site.url + TOP), allOf('8.0.2'), 'first visit after the release');
-    assert.equal(await page.eval('document.querySelector("#binderCount").textContent'), '1', 'the collection is still there');
+    await page.eval('document.querySelector("#tab-collection").click()');
+    assert.equal(await page.eval('document.querySelector("#colCount").textContent'), '1', 'the collection is still there');
     const ids = await Promise.all([one, two, three].map(id));
     await page.until(`caches.keys().then((names) => names.some((name) => name.endsWith('${ids[1]}')))`);
-    await page.until(`(async () => (await fetch('../sw.js').then((r) => r.text())).includes('${ids[1]}') && (await navigator.serviceWorker.getRegistration()).waiting === null && (await navigator.serviceWorker.getRegistration()).installing === null)()`);
+    // Asked of the browser, not with a request: one every 50 ms would keep the old worker busy, and the new one waits until it is idle.
+    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting }) => !installing && !waiting)`);
+    assert.ok(await page.eval(`fetch('../sw.js').then((r) => r.text()).then((text) => text.includes('${ids[1]}'))`), 'the new worker is on the site');
     assert.deepEqual(await ACTIVE(page), ids.slice(0, 2), 'the build before is kept for open tabs');
     assert.equal(await other.eval(`fetch(${JSON.stringify(old)}).then((r) => r.status)`), 200, 'an open tab still gets its old files');
     assert.equal((await fetch(old)).status, 404, 'which the site itself no longer has');
@@ -86,7 +91,8 @@ const checks = {
         await page.until(COPIED, 20_000);
         await wait(500);
         const size = own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024;
-        assert.ok(size > 100 && size <= limit, `${at || 'home'}: ${size.toFixed(0)} KB, limit ${limit}`);
+        assert.ok(size > 50 && size <= limit, `${at || 'home'}: ${size.toFixed(0)} KB, limit ${limit}`);
+        console.log(`     ${at || 'home'}: ${size.toFixed(0)} KB on a first visit`);
         const named = own.log.filter(([, status]) => status === 200).map(([name]) => name);
         assert.equal(new Set(named).size, named.length, `${at || 'home'}: nothing is loaded twice`);
       } finally { await single.close(); await own.close(); }
@@ -101,7 +107,7 @@ const checks = {
     assert.match(await page.eval('document.querySelector("main").innerText'), /No connection\s+Anime opens without one after you have visited it once online/);
     assert.deepEqual(await page.eval('[...document.links].map((link) => link.textContent)'), ['Pop & Latin'], 'only what is there');
     await page.eval('document.links[0].click()');
-    await page.until(`location.pathname.endsWith('/pop/') && document.querySelector("#openBinder").disabled === false`);
+    await page.until(`location.pathname.endsWith('/pop/') && ${STARTED}`);
     await page.go(`${site.url}anime/`);
     assert.equal(await page.eval('document.title'), 'No connection · Bias Roulette');
     await page.eval('globalThis.same = true');
@@ -111,53 +117,47 @@ const checks = {
     assert.equal(await page.eval('globalThis.same'), true, 'a connection of a moment does not reload the page');
     await start();
     await page.offline(false);
-    await page.until('document.querySelector("#openBinder")?.disabled === false'); // it opens by itself
+    await page.until(STARTED); // it opens by itself
   },
 
-  async 'the start of a side lays out the page once, draws the wheel in two frames, and compares no names'({ site, visitor }) {
-    // Each of these took a phone 60 to 160 ms in one piece with the rest of the start.
+  async 'the start of a side measures nothing outside a frame, and compares no names'({ site, visitor }) {
+    // Measuring a page that is still empty costs nothing. After that, each of these took a phone 60 to 160 ms in one piece with the rest of the start.
     const page = await visitor.tab({ before: `(() => {
       window.early = [];
-      let frame = 0, turn = 0;
-      window.wheel = {}; // the frame in which each kind of drawing was first done
-      const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; turn++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
-      const note = (what) => { if (!frame) early.push(what + new Error().stack.split('\\n').slice(2, 5).join('')); };
+      let frame = 0;
+      const inFrame = (fn) => typeof fn === 'function' ? function (...args) { frame++; try { return fn.apply(this, args); } finally { frame--; } } : fn;
+      const note = (what) => { if (!frame && document.querySelector('.top')) early.push(what + new Error().stack.split('\\n').slice(2, 5).join('')); };
       for (const name of ['ResizeObserver', 'IntersectionObserver']) {
         const Old = window[name];
         window[name] = class extends Old { constructor(fn, ...rest) { super(inFrame(fn), ...rest); } };
       }
       const later = window.requestAnimationFrame;
       window.requestAnimationFrame = (fn) => later(inFrame(fn));
+      // The browser reports a new window size inside a frame. The phone it plays here sends one after every navigation, on a busy computer late.
+      const listen = window.addEventListener;
+      window.addEventListener = (type, fn, ...rest) => listen.call(window, type, type === 'resize' ? (event) => (event.isTrusted ? inFrame(fn) : fn)(event) : fn, ...rest);
       const style = window.getComputedStyle;
       window.getComputedStyle = (...args) => { note('getComputedStyle'); return style(...args); };
       const box = Element.prototype.getBoundingClientRect;
       Element.prototype.getBoundingClientRect = function () { note('getBoundingClientRect'); return box.call(this); };
       const width = Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth');
       Object.defineProperty(Element.prototype, 'clientWidth', { ...width, get() { note('clientWidth'); return width.get.call(this); } });
-      const pen = CanvasRenderingContext2D.prototype;
-      for (const name of ['clearRect', 'fillText']) {
-        const old = pen[name];
-        pen[name] = function (...args) { window.wheel[name] ??= turn; return old.apply(this, args); };
-      }
       const span = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { ...span, get() { note('offsetWidth'); return span.get.call(this); } });
-      // Not the page zoom: it reads the window before there is a page, and again when the window changes.
       const wide = Object.getOwnPropertyDescriptor(window, 'innerWidth');
-      Object.defineProperty(window, 'innerWidth', { ...wide, get() { if (document.querySelector('.top') && !/display-scale/.test(new Error().stack)) note('innerWidth'); return wide.get.call(window); } });
+      Object.defineProperty(window, 'innerWidth', { ...wide, get() { note('innerWidth'); return wide.get.call(window); } });
       const compare = String.prototype.localeCompare;
       String.prototype.localeCompare = function (...args) { if (!early.includes('localeCompare')) early.push('localeCompare'); return compare.apply(this, args); };
     })()` });
     await alone(page);
     for (const side of SIDES) {
       await page.go(`${site.url}${side}/#roulette`);
-      await page.until('!document.querySelector("#openBinder").disabled');
+      await page.until(STARTED);
       assert.deepEqual(await page.eval('early'), [], side);
-      await page.until(`(() => { const wheel = document.querySelector('.wheel-canvas'), at = wheel.width >> 1;
-        return wheel.getContext('2d').getImageData(at, at >> 1, 1, 1).data[3] === 255; })()`);
-      await page.until('wheel.fillText');
-      assert.ok(await page.eval('wheel.fillText > wheel.clearRect'), `${side}: the names have a frame of their own`);
+      await page.until(`(() => { const dial = document.querySelector('#dial'); // its face is there: the lower right corner is always on it
+        return dial.getContext('2d').getImageData(dial.width >> 1, dial.height - 2, 1, 1).data[3] === 255; })()`);
       await page.go(`${site.url}${side}/#top100`);
-      await page.until('!document.querySelector("#openBinder").disabled && document.querySelector("#ring .slot").style.transform');
+      await page.until(READY);
       assert.deepEqual(await page.eval('early'), [], `${side}, Top 100`);
     }
   },
@@ -174,32 +174,34 @@ const checks = {
       }).observe(document, { childList: true, subtree: true });
     })()` });
     await alone(page);
-    site.reply = async (rel) => { if (/outfit.*woff2/.test(rel)) await wait(500); return false; }; // later than all the scripts
+    site.reply = async (rel) => { if (/InstrumentSans.*woff2/.test(rel)) await wait(500); return false; }; // later than all the scripts
     await page.cdp('DOM.enable');
     await page.cdp('CSS.enable');
     for (const at of SIDES.flatMap((side) => [`${side}/#roulette`, `${side}/#top100`])) {
       await page.go(site.url + at);
-      await page.until('!!document.querySelector("#openBinder") && !document.querySelector("#openBinder").disabled');
-      assert.equal(await page.eval('window.fontThere'), 'Outfit loaded', `${at}: the font is there before the text`);
-      // The names of the songs in the ring are drawn by lot, and a few hold a sign that needs another font.
+      await page.until(STARTED);
+      assert.equal(await page.eval('window.fontThere'), 'Instrument Sans loaded', `${at}: the font is there before the text`);
+      // Rows of the chart that nobody has scrolled to are not laid out, and a few names in them hold a sign the font lacks.
+      await page.eval(`document.querySelectorAll('.top *, #hub *, .mode:not([hidden]) *').forEach((node) => { if (node.checkVisibility({ contentVisibilityAuto: true })) node.dataset.laidOut = ''; })`);
       const { root: doc } = await page.cdp('DOM.getDocument');
       const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
-      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: ':is(.top, .mode:not([hidden]), .title, .credits) :not(#ring *)' });
-      const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }) => fonts);
+      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '[data-laid-out]' });
+      const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }, i) => fonts.map((font) => ({ ...font, node: nodeIds[i] })));
+      for (const font of used) if (!font.isCustomFont) font.familyName += `: ${(await page.cdp('DOM.getOuterHTML', { nodeId: font.node })).outerHTML}`;
       assert.ok(used.length > 10, `${at}: text was looked at`);
       assert.deepEqual([...new Set(used.filter((font) => !font.isCustomFont).map((font) => font.familyName))], [], at);
     }
     const slow = await visitor.tab();
     await alone(slow);
-    site.reply = (rel) => /outfit.*woff2/.test(rel);
+    site.reply = (rel) => /InstrumentSans.*woff2/.test(rel);
     await slow.cdp('Network.setCacheDisabled', { cacheDisabled: true });
     await slow.cdp('Network.setBypassServiceWorker', { bypass: true });
     slow.go(`${site.url}pop/`).catch(() => {}); // the page never counts as loaded
-    await slow.until('location.pathname.endsWith("/pop/") && document.querySelector("#openBinder")?.disabled === false');
-    assert.equal(await slow.eval('document.fonts.check("1rem Outfit")'), false, 'the font is not there');
+    await slow.until('location.pathname.endsWith("/pop/") && document.querySelector("#tab-collection")?.disabled === false');
+    assert.equal(await slow.eval('document.fonts.check("1rem Instrument Sans")'), false, 'the font is not there');
   },
 
-  async 'without a connection every side opens, spins, pulls and shows the Collection'({ site, visitor, stop, start }) {
+  async 'without a connection every side opens, spins, picks and shows the Collection'({ site, visitor, stop, start }) {
     const page = await visitor.tab();
     await alone(page);
     await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -210,52 +212,62 @@ const checks = {
     await stop();
     await page.offline(true);
     await page.go(site.url);
-    await page.until('document.querySelectorAll(".stat:not([hidden])").length === 4');
-    await page.until('[...document.images].every((image) => image.complete && image.naturalWidth)');
+    await page.until('[...document.querySelectorAll(".band small")].filter((node) => /[0-9]/.test(node.textContent)).length === 4');
+    await page.until('document.querySelector(".offline-note")?.offsetHeight > 20');
     assert.match(await page.eval('document.querySelector(".offline-note").textContent'), /No connection.*videos/);
+    /** The line about the connection covers nothing: what is at the top begins under it. */
+    const clear = (what, where) => page.until(`document.querySelector('.offline-note').getBoundingClientRect().bottom <= document.querySelector('${what}').getBoundingClientRect().top`).catch(() => assert.fail(`${where}: the line covers ${what}`));
+    await clear('header button', 'home');
+    await clear('h1', 'home');
+    const windows = [[320, 640], [768, 1024], [844, 390], [1440, 900], [390, 844]];
+    const size = (width, height) => page.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
+    for (const [width, height] of windows) {
+      await size(width, height);
+      await clear('header button', `home at ${width}`);
+      await clear('h1', `home at ${width}`);
+      await page.until(`(() => { const [a, b] = ['header', 'h1'].map((s) => document.querySelector(s).getBoundingClientRect()); return a.bottom <= b.top || a.right <= b.left || b.bottom <= a.top; })()`).catch(() => assert.fail(`home at ${width}: the title and the links lie on each other`));
+    }
     for (const side of SIDES) {
       await page.go(`${site.url}${side}/#roulette`);
-      await page.until('document.querySelector(".mode:not([hidden]) .spin")');
+      await page.until(STARTED);
       await page.until('document.querySelector(".offline-note")?.offsetHeight > 20');
-      await page.eval('document.querySelector(".mode:not([hidden]) button.auto").click()');
-      await page.until('Number(document.querySelector("#binderCount").textContent) >= 2', 40_000);
-      await page.until(`${PLAYER} === 'No connection. Videos need one.'`);
-      assert.match(await page.eval('document.querySelector(".mode:not([hidden]) .now").textContent'), /^Your song: ./, `${side}: nothing is playing`);
+      for (const [width, height] of windows) {
+        await size(width, height);
+        await clear('#musicOpen', `${side} at ${width}`);
+        await clear('#tab-cup', `${side} at ${width}`);
+      }
+      assert.equal(await page.eval(LABEL), 'Spin');
+      await page.eval(`${HUB}.click()`);
+      await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
+      await clear('.mode:not([hidden]) .player', side);
+      assert.equal(await page.eval(LABEL), 'Spin again');
+      assert.doesNotMatch(await page.eval('document.querySelector(".mode:not([hidden])").innerText'), /playing/i, `${side}: nothing is said to play`);
       await page.eval('document.querySelector("#tab-top100").click()');
-      await page.until('document.querySelectorAll("#chart li").length >= 90 && !document.querySelector("#pull").disabled');
-      await page.eval('document.querySelector("#chartBox").open = true');
-      await page.until('document.querySelector("#chart .row-thumb").hidden'); // its picture did not come
+      await page.until('document.querySelectorAll("#chart li").length >= 90');
+      await page.until('document.querySelector("#chart img").style.visibility === "hidden"'); // its picture did not come
       assert.ok(await page.eval('document.querySelector("#chart .row-text").offsetWidth') > 100, `${side}: titles in the chart have their room`);
-      await page.eval('document.querySelector("#pull").click()');
-      await page.until('Number(document.querySelector("#binderCount").textContent) >= 2 && document.querySelector("#top100 .card")', 15_000);
-      await page.until(`${PLAYER} === 'No connection. Videos need one.'`);
-      assert.match(await page.eval('document.querySelector("#topAnnounce").textContent'), /^#\d+: ./, `${side}: nothing is playing`);
-      await page.eval('document.querySelector("#openBinder").click()');
-      await page.until('document.querySelector("#binder").open && document.querySelector("#binderGrid").childElementCount > 0');
+      await page.eval(`${HUB}.click()`);
+      await page.until(`document.querySelector('#tResult').offsetHeight > 0 && ${PLAYER} === 'No connection. Videos need one.'`, 15_000);
+      assert.match(await page.eval('document.querySelector("#topAnnounce").textContent'), /^No\. \d+, ./, `${side}: the song is announced`);
+      await page.eval('document.querySelector("#tab-collection").click()');
+      await page.until('document.querySelectorAll("#colWon > li").length === 1 && document.querySelector("#colCount").textContent === "1"');
+      await page.eval('document.querySelector("#tab-cup").click()');
+      await page.until('document.querySelectorAll(".cup-pair .cup-sleeve").length === 2');
     }
     await page.go(`${site.url}kpop`); // without the last slash, as people type it
-    await page.until('location.pathname.endsWith("/kpop/") && document.querySelector(".mode:not([hidden]) .spin")');
+    await page.until(`location.pathname.endsWith("/kpop/") && ${STARTED}`);
     assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);
     const missing = page.requests.filter((url) => url.startsWith(site.url) && !/build\.json|sw\.js/.test(url));
     assert.ok(missing.length > 50, 'the pages were loaded');
 
-    await page.eval('document.querySelector(".mode:not([hidden]) button.auto").click()');
+    await page.eval(`${HUB}.click()`);
     await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
     await start();
     await page.offline(false); // Chrome tells the page with an "online" event
     await page.until('document.querySelector(".offline-note").hidden');
+    await page.until('document.querySelector(".top").getBoundingClientRect().top === 0 && document.querySelector("#musicOpen").getBoundingClientRect().top < 20'); // and the page takes its room back
     // The player tries again by itself. YouTube is out of reach here, so it now says what it says for any video that fails.
     await page.until(`/^This video can't play here\\..*Watch on YouTube$/.test(${PLAYER})`);
-  },
-
-  async 'a large sleeve that was never shown has the small one in its place'({ site, visitor, stop }) {
-    const phone = await visitor.tab(), desk = await visitor.tab({ width: 1440, height: 900 });
-    await phone.go(site.url);
-    await phone.until(COPIED);
-    assert.ok(!phone.requests.some((url) => /landing-art\/kpop/.test(url)), 'a phone does not load the large pictures');
-    await stop();
-    await desk.go(site.url);
-    await desk.until('[...document.querySelectorAll(".artwork img")].every((image) => image.complete && image.naturalWidth === 512)');
   },
 
   async 'a slow answer does not keep the visitor waiting, and page and data stay of one build'({ site, visitor }) {

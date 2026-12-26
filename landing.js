@@ -1,257 +1,91 @@
+// The home page: four dials inside each other, one for each kind of music, one tick for each artist.
+// The first ticks are in colour: as many as there are artists in your collection.
 import * as passport from './src/passport.js';
-import { videoThumbnail } from './src/validation.js';
 import { shareCard } from './src/share-card.js';
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const SIDE_COLORS = { kpop: '#b693ff', pop: '#ffb020', anime: '#ff2d55', bollywood: '#22d3b0' };
-const SIDE_LABELS = { kpop: 'K-pop', pop: 'Pop', anime: 'Anime', bollywood: 'Bollywood' };
+const $ = (s) => document.querySelector(s), root = document.documentElement;
+const bands = [...document.querySelectorAll('.band')];
+const LABELS = Object.fromEntries(bands.map((band) => [band.dataset.side, band.querySelector('b').textContent]));
+const counts = { kpop: 170, pop: 164, anime: 285, bollywood: 100 }; // until data/landing.json is here
+const el = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 
-const cards = [...document.querySelectorAll('.stage-card')];
-const passportBar = document.getElementById('passportBar');
-const passportSheet = document.getElementById('passportSheet');
-const passportShare = document.getElementById('passportShare');
-const passportClose = document.getElementById('passportClose');
-const sheetRing = document.getElementById('sheetRing');
-const sheetNumbers = document.getElementById('sheetNumbers');
-const setsList = document.getElementById('setsList');
-
-const genre = document.querySelector('#genre');
-const record = document.querySelector('.record');
-const feature = document.querySelector('.feature');
-const counts = document.querySelector('.counts span');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let selected = cards[0];
-
-function select(card) {
-  if (!card || card === selected) return;
-  selected.setAttribute('aria-pressed', 'false');
-  card.setAttribute('aria-pressed', 'true');
-  selected = card;
-  const { side, description } = card.dataset;
-  document.body.dataset.side = side;
-  genre.textContent = card.querySelector('.label').textContent;
-  counts.textContent = card.querySelector('.stat').textContent || 'Music roulette';
-  document.querySelector('.copy p').textContent = description;
-  document.querySelector('.continue').href = side + '/#roulette';
-  document.querySelector('.charts').href = side + '/#top100';
-  const cover = card.querySelector('.card-face').cloneNode(true);
-  cover.className = 'artwork';
-  record.querySelector('.artwork').replaceWith(cover);
-  if (!reduced.matches && record.animate) {
-    record.animate([{transform:'translateX(5%) rotate(4deg)'}, {transform:'none'}],
-      { duration: 380, easing: 'cubic-bezier(.2,.85,.25,1)' });
-  }
-}
-
-function advance(offset, focus = false) {
-  select(cards[(cards.indexOf(selected) + offset + cards.length) % cards.length]);
-  if (focus) selected.focus();
-}
-
-for (const card of cards) {
-  card.addEventListener('click', () => select(card));
-  card.addEventListener('keydown', event => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
-    event.preventDefault();
-    advance(event.key === 'ArrowRight' ? 1 : -1, true);
+/** Each ring shows the same width of the page, so all four names stand on one line. */
+function place() {
+  const W = innerWidth, H = innerHeight, side = W > H * 1.05, short = side && H < 520;
+  const top = parseFloat(getComputedStyle(root).getPropertyValue('--safe-top')) || 0;
+  root.classList.toggle('side', side); root.classList.toggle('up', !side);
+  root.classList.toggle('short', short); root.classList.toggle('tight', !side && H < 720);
+  const first = side ? W * (short ? 0.38 : 0.4) : Math.max(208, H * 0.27) + top, gap = ((side ? W : H) - first) / 4;
+  const centre = first + gap * 3 + (side ? Math.max(H * 0.72, 380) : Math.max(W * 0.85, 330)), tick = 14;
+  root.style.setProperty('--home-w', `${first - (short ? 40 : 104)}px`);
+  root.style.setProperty('--band-size', `${Math.min(40, side ? (gap - (short ? 46 : 60)) / 5.3 : gap * 0.3)}px`);
+  root.style.setProperty('--band-w', `${gap - (short ? 40 : 60)}px`);
+  bands.forEach((band, k) => {
+    const R = centre - (first + gap * k), cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, step = 2 * Math.PI * r / counts[band.dataset.side];
+    Object.assign(band.style, { left: `${cx - R}px`, top: `${cy - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
+    const won = Math.min(counts[band.dataset.side], read(`${band.dataset.storage}.collection.v1`)?.a?.length || 0);
+    const [all, mine] = band.querySelectorAll('circle');
+    for (const [circle, width] of [[all, 1.5], [mine, 3]]) {
+      for (const [name, value] of Object.entries({ cx: R, cy: R, r, 'stroke-width': tick, transform: `rotate(${side ? 180 : -90} ${R} ${R})` })) circle.setAttribute(name, value);
+      circle.setAttribute('stroke-dashoffset', width / 2);
+      circle.setAttribute('stroke-dasharray', circle === all ? `${width} ${step - width}` : `${`${width} ${step - width} `.repeat(won)}0 ${2 * Math.PI * r}`);
+    }
+    mine.style.display = won ? '' : 'none';
   });
 }
-
-let touch;
-feature.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
-feature.addEventListener('touchend', e => {
-  if (!touch) return;
-  const dx = e.changedTouches[0].clientX - touch.clientX;
-  const dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) advance(dx < 0 ? 1 : -1);
-  touch = null;
-});
 
 function resume() {
-  try {
-    const last = localStorage.getItem('bias-roulette.lastSide');
-    select(cards.find(card => card.dataset.side === last));
-  } catch { /* Storage can be disabled. */ }
-  const count = passportBar.querySelector('b');
-  count.textContent = passport.summary().totalOwned.toLocaleString();
-  count.hidden = count.textContent === '0';
-  passportBar.setAttribute('aria-label', count.hidden ? 'Passport' : `Passport, ${count.textContent} cards collected`);
+  for (const band of bands) {
+    const last = read(`${band.dataset.storage}.last`);
+    band.querySelector('small').textContent = typeof last?.song === 'string' && typeof last.artist === 'string' ? `Last time: ${last.song}, ${last.artist}`
+      : band.dataset.count ?? '';
+  }
+  place();
 }
 
-document.querySelector('#surprise').addEventListener('click', () => {
-  const card = cards[Math.floor(Math.random() * cards.length)];
-  location.assign(card.dataset.side + '/#surprise');
-});
-const guide = document.querySelector('#guide');
-document.querySelector('#help').addEventListener('click', () => guide.showModal());
-guide.querySelector('button').addEventListener('click', () => guide.close());
-guide.addEventListener('click', event => { if (event.target === guide) guide.close(); });
-
-async function loadManifest(path) {
+async function loadCounts() {
   try {
-    const response = await fetch(new URL(path, import.meta.url));
-    if (!response?.ok) return;
-    const manifest = await response.json();
-    if (!manifest || typeof manifest !== 'object') return;
-    for (const card of cards) {
-      const stats = manifest[card.dataset.side]?.stats;
+    const response = await fetch(new URL('data/landing.json', import.meta.url));
+    const manifest = response.ok ? await response.json() : null;
+    for (const band of bands) {
+      const stats = manifest?.[band.dataset.side]?.stats;
       if (!Array.isArray(stats) || !stats.length) continue;
-      const stat = card.querySelector('.stat');
-      if (!stat) continue;
-      stat.textContent = stats.join(' · ');
-      stat.hidden = false;
-      if (card === selected) counts.textContent = stat.textContent;
+      counts[band.dataset.side] = Number.parseInt(stats[0], 10) || counts[band.dataset.side];
+      band.dataset.count = stats.join(', ');
     }
-  } catch {
-    // Keep the card's static text if a manifest is missing or unreadable.
-  }
+  } catch { /* The names alone are enough. */ }
+  resume();
 }
 
-function svgEl(tag, attrs = {}) {
-  const node = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-  return node;
+$('#surprise').addEventListener('click', () => location.assign(`${bands[Math.floor(Math.random() * bands.length)].dataset.side}/#surprise`));
+
+// ---------- the two sheets ----------
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('[data-close]')) dialog.close(); });
 }
-
-function buildRing(info) {
-  const svg = svgEl('svg', { class: 'passport-ring', viewBox: '0 0 44 44', width: 44, height: 44, 'aria-hidden': 'true' });
-  const r = 18;
-  const C = 2 * Math.PI * r;
-  const g = svgEl('g', { transform: 'rotate(-90 22 22)' });
-
-  const sumTotals = passport.SIDES.reduce((sum, side) => sum + (info.total[side] || 0), 0);
-  const activeSides = sumTotals > 0
-    ? passport.SIDES.filter((side) => (info.total[side] || 0) > 0)
-    : passport.SIDES;
-  const gap = activeSides.length > 1 ? 3 : 0;
-  const avail = Math.max(1, C - activeSides.length * gap);
-  let cursor = 0;
-
-  for (const side of activeSides) {
-    const sideTotal = info.total[side] || 0;
-    const share = sumTotals > 0 ? sideTotal / sumTotals : 1 / activeSides.length;
-    const arcLen = Math.max(1, avail * share);
-    const color = SIDE_COLORS[side];
-
-    g.append(svgEl('circle', {
-      cx: 22, cy: 22, r, fill: 'none', stroke: color, 'stroke-width': 3.5,
-      'stroke-opacity': 0.18, 'stroke-linecap': 'round',
-      'stroke-dasharray': `${arcLen.toFixed(2)} ${C.toFixed(2)}`,
-      'stroke-dashoffset': (-cursor).toFixed(2),
-    }));
-
-    const ratio = sideTotal > 0 ? Math.min(1, (info.owned[side] || 0) / sideTotal) : 0;
-    if (ratio > 0) {
-      const fillLen = Math.max(1.5, arcLen * ratio);
-      g.append(svgEl('circle', {
-        cx: 22, cy: 22, r, fill: 'none', stroke: color, 'stroke-width': 3.5,
-        'stroke-linecap': 'round',
-        'stroke-dasharray': `${fillLen.toFixed(2)} ${C.toFixed(2)}`,
-        'stroke-dashoffset': (-cursor).toFixed(2),
-      }));
-    }
-    cursor += arcLen + gap;
-  }
-
-  svg.append(g);
-  return svg;
-}
-
-async function openPassportSheet() {
-  if (!passportSheet) return;
-  const info = passport.summary();
-  sheetRing.replaceChildren(buildRing(info));
-  const parts = [`${info.totalOwned.toLocaleString()} ${info.totalOwned === 1 ? 'card' : 'cards'}`];
-  if (info.totalCards > 0) parts[0] += ` of ${info.totalCards.toLocaleString()}`;
-  if (info.streak.count > 0) parts.push(`${info.streak.count}-day streak`);
-  parts.push(`✦ ${info.dust.toLocaleString()} stardust (from duplicates)`);
-  sheetNumbers.textContent = parts.join(' · ');
-
-  setsList.replaceChildren(Object.assign(document.createElement('p'), { className: 'sets-empty', textContent: 'Loading sets…' }));
-  passportSheet.showModal();
-
-  const sets = await passport.loadSets();
-  if (!sets.length) {
-    setsList.replaceChildren(Object.assign(document.createElement('p'), { className: 'sets-empty', textContent: 'No sets available yet.' }));
-    return;
-  }
-
-  const rows = passport.setProgress(sets).map((set) => {
-    const row = document.createElement('article');
-    row.className = 'set-row' + (set.complete ? ' is-complete' : '');
-
-    const top = document.createElement('div');
-    top.className = 'set-top';
-
-    const titleWrap = document.createElement('div');
-    titleWrap.className = 'set-title-wrap';
-
-    const dots = document.createElement('span');
-    dots.className = 'set-dots';
-    const distinctSides = set.side === 'bridge'
-      ? [...new Set(set.items.map((i) => i.side))]
-      : [set.side];
-    for (const s of distinctSides) {
-      const dot = document.createElement('i');
-      dot.className = 'set-dot';
-      dot.style.setProperty('--dot', SIDE_COLORS[s] || '#f2c14e');
-      dots.append(dot);
-    }
-
-    const name = document.createElement('h4');
-    name.className = 'set-name';
-    name.textContent = set.name;
-    titleWrap.append(dots, name);
-
-    const status = document.createElement('span');
-    status.className = 'set-status';
-    status.textContent = set.complete ? 'Complete' : `${set.ownedCount} / ${set.totalCount}`;
-    top.append(titleWrap, status);
-
-    const blurb = document.createElement('p');
-    blurb.className = 'set-blurb';
-    blurb.textContent = set.blurb;
-
-    const bar = document.createElement('div');
-    bar.className = 'set-bar';
-    const fill = document.createElement('i');
-    fill.style.setProperty('--p', `${(set.ratio * 100).toFixed(1)}%`);
-    bar.append(fill);
-
-    const items = document.createElement('div');
-    items.className = 'set-items';
-    for (const item of set.items) {
-      if (item.owned) {
-        const thumb = document.createElement('img');
-        thumb.className = 'set-thumb';
-        thumb.alt = `${SIDE_LABELS[item.side] || item.side} song`;
-        thumb.loading = 'lazy';
-        thumb.decoding = 'async';
-        const src = videoThumbnail(item.id, 'mqdefault');
-        if (src) thumb.src = src;
-        items.append(thumb);
-      } else {
-        const missing = document.createElement('span');
-        missing.className = 'set-missing';
-        missing.style.setProperty('--side', SIDE_COLORS[item.side] || '#a9a3c4');
-        missing.textContent = SIDE_LABELS[item.side] || item.side;
-        items.append(missing);
-      }
-    }
-
-    row.append(top, blurb, bar, items);
+// The browser may keep this page as it is and bring it back with Back: without what was open over it.
+addEventListener('pagehide', () => { for (const open of document.querySelectorAll('dialog[open]')) open.close(); });
+$('#help').addEventListener('click', () => $('#guide').showModal());
+$('#passportBar').addEventListener('click', async () => {
+  const { totalOwned, totalCards } = passport.summary(), list = $('#setsList');
+  $('#sheetNumbers').textContent = `${totalOwned.toLocaleString('en')} ${totalCards ? `of ${totalCards.toLocaleString('en')} ` : ''}cards in your collection.`;
+  $('#passportSheet').showModal();
+  const sets = passport.setProgress(await passport.loadSets());
+  list.replaceChildren(...sets.map((set) => {
+    const row = el('li', set.complete ? 'complete' : '');
+    const missing = [...new Set(set.items.filter((item) => !item.owned).map((item) => LABELS[item.side]))].join(', ');
+    row.append(el('b', '', set.name), el('span', 'set-count', set.complete ? 'Complete' : `${set.ownedCount} of ${set.totalCount}`), el('span', 'set-text', set.complete || !missing ? set.blurb : `${set.blurb} Missing: ${missing}.`));
     return row;
-  });
-  setsList.replaceChildren(...rows);
-}
-
-passportBar?.addEventListener('click', openPassportSheet);
-passportShare?.addEventListener('click', async () => {
-  passportShare.disabled = true;
-  try { await shareCard(passport.summary()); } finally { passportShare.disabled = false; }
+  }));
+  if (!sets.length) list.replaceChildren(el('li', '', 'The sets did not load. Check the connection, then open this again.'));
 });
-passportClose?.addEventListener('click', () => passportSheet?.close());
-passportSheet?.addEventListener('click', (e) => { if (e.target === passportSheet) passportSheet.close(); });
+$('#passportShare').addEventListener('click', async ({ currentTarget: button }) => {
+  button.disabled = true;
+  try { await shareCard(passport.summary()); } finally { button.disabled = false; }
+});
+
+addEventListener('resize', place);
 addEventListener('pageshow', ({ persisted }) => { if (persisted) resume(); });
 resume();
-loadManifest('data/landing.json');
+loadCounts();

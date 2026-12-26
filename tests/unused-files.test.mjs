@@ -79,3 +79,11 @@ test('every script can load all its imports', { skip }, async () => {
   const source = ["import 'data:text/javascript,process.exit(0)';", ...scripts.map((file) => `import ${JSON.stringify(pathToFileURL(path.join(root, file)).href)};`)].join('\n');
   await promisify(execFile)(process.execPath, ['--input-type=module', '--eval', source], { cwd: root });
 });
+
+test('every file and folder the licence names is there, and so is the licence of each font', { skip }, () => {
+  const text = read('LICENSE'), named = [...text.matchAll(/(?<![\w/.])[\w./-]*(?:\/|\.(?:svg|png|js|json|txt|woff2|css|md))(?![\w/])/g)].map(([name]) => name).filter((name) => name !== '/');
+  assert.ok(named.includes('art/') && named.includes('favicon.svg'), named.join());
+  const missing = named.filter((name) => !files.some((file) => (name.endsWith('/') ? file.startsWith(name) || file.includes(`/${name}`) : file === name || file.endsWith(`/${name}`))));
+  assert.deepEqual(missing, []);
+  for (const font of files.filter((file) => /\.(woff2?|ttf|otf)$/.test(file))) assert.ok(named.includes(font), `${font} has a licence of its own: name it in LICENSE`);
+});

@@ -16,6 +16,10 @@ function show(on) {
     note.className = 'offline-note';
     note.setAttribute('role', 'status');
     document.body.prepend(note);
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--note', `${note.offsetHeight}px`);
+      dispatchEvent(new Event('resize')); // the page lays itself out again, in the room that is left
+    }).observe(note);
   }
   note.hidden = !on;
   note.textContent = on ? 'No connection. The game works, videos do not.' : '';

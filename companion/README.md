@@ -39,7 +39,7 @@ python3 -m venv .venv
 - **Save song** is under the player, with the format beside it.
 - **Saved songs** is in the header of every page. While songs are being saved it says how far they are, for example "Saving 2 of 12". It opens the queue and the history over the page: change the order, pause, cancel or retry, search what you saved, and open a file's folder.
 - **Collection** offers to save the songs you collected.
-- Your cards here are separate from those on the public site. There is no way to bring those here yet.
+- Your cards here are separate from those on the public site. To bring those here, open **Settings** there and choose **Save to a file**, then open the queue here and choose **Add a progress file**.
 
 Songs go to `Music/Bias Roulette`, one folder per genre. `--library DIR` picks another place. Close the companion whenever you like: the queue goes on at the next start.
 

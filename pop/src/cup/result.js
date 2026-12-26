@@ -1,11 +1,10 @@
 // A finished cup: the champion, the final four, the way to the title, the link and the picture to send,
 // and, when a friend's choices came with the cup, where the two of you agree.
 import { reduced } from '../cards.js';
-import { confetti } from '../../../src/fx.js';
 import { compare, ranking, result as resultOf, roundName } from './rules.js';
 import { encodeCup, linkTo } from './link.js';
 import { drawBracket } from './bracket.js';
-import { ICONS, button, creditOf, el, icon, picture, record, sleeveFace, spoken } from './parts.js';
+import { button, creditOf, el, picture, sleeveFace, spoken } from './parts.js';
 
 /**
  * Tell the page which songs a finished cup had, best first: event "bias:songs", detail { ids }.
@@ -15,7 +14,7 @@ export function announceSongs(host, ids) {
   host.dispatchEvent(new CustomEvent('bias:songs', { bubbles: true, detail: { ids } }));
 }
 
-export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
+export function createResult({ section, context, deck, onUndo, onPlay, onWatch }) {
   const { config, createPlayer } = context;
   const node = el('div', 'cup-result');
   node.hidden = true;
@@ -43,14 +42,13 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
     shown = { title, said, kind, cup, by, entrants, champion, end };
 
     const hero = el('div', 'cup-hero',
-      el('div', `cup-winner${champion.photo ? ' square' : ''}`, el('div', 'cup-cover', record(), el('div', 'cup-sleeve', picture(champion))), creditOf(champion)),
+      el('div', `cup-winner${champion.photo ? ' square' : ''}`, picture(champion), creditOf(champion)),
       el('div', 'cup-words', title, champion.by ? el('p', 'cup-by', champion.by) : null, champion.detail ? el('p', 'cup-by', champion.detail) : null, friend ? verdict({ cup, friend, entrants }) : null, actions, said));
 
-    if (peek) actions.append(button('pull', 'Play it yourself', onPlay));
+    if (peek) actions.append(button('text-btn pull', 'Play it yourself', onPlay));
     else actions.append(...sending(said, friend));
     if (champion.video) {
-      const play = button('ghost', '', () => watch(champion, video));
-      play.append(icon(ICONS.play), 'Play');
+      const play = button('text-btn', 'Play', () => watch(champion, video));
       play.setAttribute('aria-label', `Play ${spoken(champion)}`);
       actions.append(play);
     }
@@ -58,7 +56,7 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
     const four = el('ol', 'cup-four',
       small(entrants[end.runnerUp], 'Lost the final'), ...end.semis.map((slot) => small(entrants[slot], 'Lost the semi-final')));
     const path = el('ol', 'cup-path', ...end.path.map(({ size: left, beat }) => el('li', '', el('span', '', roundName(left)), el('span', 'cup-beat', 'beat ', el('b', '', entrants[beat].title)))));
-    const tree = el('details', 'chart-box cup-tree', el('summary', '', el('span', '', 'Bracket')));
+    const tree = el('details', 'cup-tree', el('summary', '', 'Bracket'));
     tree.addEventListener('toggle', () => { if (tree.open && tree.childElementCount === 1) tree.append(drawBracket(cup, entrants)); });
     const songs = el('div', 'cup-songs');
     node.append(hero, video,
@@ -66,11 +64,7 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
       el('div', 'cup-columns', block('Also in the final four', four), block('The way to the top', path)),
       songs, tree);
     if (!peek) {
-      const again = button('ghost', '', onFresh);
-      again.append(icon(ICONS.fresh), 'New cup');
-      const back = button('ghost', '', onUndo);
-      back.append(icon(ICONS.undo), 'Undo the final');
-      node.append(el('div', 'row-btns center cup-after', again, back));
+      node.append(el('div', 'cup-after', button('text-btn', 'Undo the final', onUndo)));
       if (kind === 'song') announceSongs(songs, ranking(cup).map((slot) => entrants[slot]).filter((who) => !who.gone).map((who) => who.id));
     }
     shown.about = `Play the same ${size} ${things} and see where we agree.`;
@@ -87,15 +81,14 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
       try { await navigator.clipboard.writeText(url); said.textContent = 'Link copied. Your friend plays the same cup and sees where you agree.'; }
       catch { field.focus(); field.select(); said.textContent = 'Copy the marked link.'; }
     };
-    const send = button('pull', '', async () => {
+    const send = button('text-btn pull', navigator.share ? (friend ? 'Send yours back' : 'Send to a friend') : 'Copy link', async () => {
       if (!navigator.share) { copy(); return; }
       try { await navigator.share({ url, text: `My ${config.label} champion: ${spoken(shown.champion)}. ${shown.about}` }); }
       catch (error) { if (error?.name !== 'AbortError') copy(); }
     });
-    send.append(icon(ICONS.link), navigator.share ? (friend ? 'Send yours back' : 'Send to a friend') : 'Copy link');
-    const save = button('ghost', '', async () => {
+    const save = button('text-btn', 'Save picture', async () => {
       save.setAttribute('aria-disabled', 'true');
-      said.textContent = 'Making the picture…';
+      said.textContent = 'Making the picture';
       try {
         const { savePicture } = await import('./image.js');
         said.textContent = await savePicture({ ...shown, url, config, things: deck.plural(kind) });
@@ -105,7 +98,6 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
       }
       save.removeAttribute('aria-disabled');
     });
-    save.append(icon(ICONS.image), 'Save picture');
     return [field, send, save];
   }
 
@@ -119,6 +111,7 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
     }
     video.querySelector('.now').replaceChildren('Playing ', el('b', '', who.kind === 'song' ? who.title : who.song.t), ` · ${who.kind === 'song' ? who.by : who.title}`);
     player.play(who.video);
+    onWatch();
     requestAnimationFrame(() => video.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' }));
   }
 
@@ -152,16 +145,11 @@ export function createResult({ context, deck, onUndo, onFresh, onPlay }) {
 
   return {
     node, clear, render,
-    focus() { shown?.title.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' }); },
+    focus() { shown?.title.focus({ preventScroll: true }); section.scrollTop = 0; },
     /** Right after the last choice, not when an old result is opened again. */
     celebrate(isNew) {
       if (!shown) return;
       if (isNew) shown.said.textContent = 'New in your collection.';
-      if (reduced.matches || document.hidden || node.closest('[hidden]')) return;
-      node.classList.add('fresh');
-      setTimeout(() => node.classList.remove('fresh'), 1600);
-      const layer = document.getElementById('fx'), box = node.querySelector('.cup-cover')?.getBoundingClientRect();
-      if (layer && box) confetti(layer, box.left + box.width / 2, box.top + box.height * 0.45, getComputedStyle(node).getPropertyValue('--tint').trim(), 1.6);
     },
     stop() { player?.pause(); },
     get hasPlayer() { return !!player; },

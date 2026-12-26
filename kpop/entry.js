@@ -19,18 +19,14 @@ function migrateCollection(data, key) {
 }
 
 start({
-  side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop', deck: 'idols',
-  deckNote: 'Spin for an idol, then for one of their songs.',
+  side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop',
   chartMethod: 'Score = (Spotify streams + official music video views) / 2.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.kpop.pool,
   prepare: (data) => migrateCollection(data, 'kpop.collection.v1'),
   artistModel: (a, portrait, songs) => ({
-    kind: 'artist', id: a.name, tier: G.artistRarity(a.power), title: a.name,
-    by: a.group || 'Soloist', gem: '\u26A1' + a.power,
+    kind: 'artist', id: a.name, title: a.name, by: a.group || 'Soloist', portrait,
     img: portrait?.img || (songs?.[0] ? videoThumbnail(songs[0].id) : undefined), yt: portrait ? !!portrait.mv : !!songs?.[0],
-    stats: [{ v: a.nBand, label: 'Group songs', n: true }, { v: a.nSolo, label: 'Solo songs', n: true }],
-    chips: G.artistKeywords(a, songs), flavour: G.artistFlavour(a), portrait,
   }),
   statStrip: (s) => [
     { label: 'Spotify streams', value: s.s > 0 ? G.fmt(s.s) : '' },

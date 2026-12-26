@@ -155,22 +155,14 @@ export async function buildFiles({ root, worker = true }) {
   // The copy for use without a connection, page by page: a visitor gets a copy of what they opened, and nothing else.
   //   files  what the page cannot do without. The visit has just loaded it, so keeping it moves next to nothing.
   //   seen   pictures that only a style names, for another side or another screen: kept if this browser showed them.
-  // A large sleeve picture is kept once it was shown; until then the small one stands in.
-  const small = {}, kept = new Map(), offline = {};
+  const kept = new Map(), offline = {};
   const address = (page) => page.replace(/(^|\/)index\.html$/, '$1');
   const manifest = JSON.parse(files.get('manifest.webmanifest'));
-  for (const file of used) {
-    const thumb = path.posix.join(path.posix.dirname(file), 's', path.posix.basename(file));
-    if (names.has(thumb) && used.has(thumb)) small[names.get(file)] = names.get(thumb);
-  }
   for (const page of pages) {
     const all = closure([page, ...(worker ? ['pwa/client.js'] : [])], deps).filter((file) => file !== page);
     const named = new Set(all.concat(page).filter((file) => kind(file) !== 'css').flatMap((file) => [...refs.get(file)]));
     const parts = { files: [...plain.get(page)], seen: [] };
-    for (const file of all) {
-      const name = names.get(file);
-      if (!(name in small)) parts[PICTURE.has(kind(file)) && !named.has(file) ? 'seen' : 'files'].push(name);
-    }
+    for (const file of all) parts[PICTURE.has(kind(file)) && !named.has(file) ? 'seen' : 'files'].push(names.get(file));
     for (const file of [...parts.files, ...parts.seen]) kept.set(file, out.get(file));
     kept.set(address(page), out.get(page));
     const name = manifest.shortcuts.find(({ url }) => url === address(page))?.name ?? manifest.name;
@@ -179,8 +171,8 @@ export async function buildFiles({ root, worker = true }) {
   const copies = Object.fromEntries([...kept].sort(([a], [b]) => byName(a, b)).map(([file, body]) => [file, sha(body).slice(0, 16)]));
   const code = (await readFile(worker ? WORKER : NO_WORKER, 'utf8')).replace(/\r\n/g, '\n');
   const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code).slice(0, 12);
-  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline, __SMALL__: small };
-  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES|SMALL)__/g, (key) => JSON.stringify(fill[key], null, 1)));
+  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline };
+  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES)__/g, (key) => JSON.stringify(fill[key], null, 1)));
   const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   out.set('build.json', `${JSON.stringify({ name: 'bias-roulette', version, build })}\n`);
   return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {} };

@@ -3,9 +3,7 @@ import assert from 'node:assert/strict';
 import { CREDIT_HOSTS, IMAGE_HOSTS, isCardArtPath, isVideoId, safeUrl, videoThumbnail } from '../src/validation.js';
 
 globalThis.matchMedia = () => ({ matches: false });
-globalThis.window = { matchMedia };
-globalThis.location = { search: '?lite=1' };
-globalThis.document = { documentElement: { classList: { toggle() {} } } };
+
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => null } });
 
@@ -38,7 +36,7 @@ test('card art paths use the song or idol directory and a relative WebP filename
 });
 
 test('Pop restores only its two own boolean autoplay flags', async () => {
-  const { normalizeAutoplay } = await import('../pop/src/roulette.js');
+  const { normalizeAutoplay } = await import('../pop/src/settings.js');
   assert.deepEqual(normalizeAutoplay({ on: true, same: false, extra: true }), { on: true, same: false });
   assert.deepEqual(normalizeAutoplay({ on: 'true', same: 1 }), { on: false, same: false });
   assert.deepEqual(normalizeAutoplay(Object.create({ on: true })), { on: false, same: false });

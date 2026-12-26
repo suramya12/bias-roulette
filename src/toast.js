@@ -1,19 +1,25 @@
-// Short messages. YouTube allows nothing over a player, so a message goes where every player is clear of it:
-// at the bottom, under the header, or in a corner beside the player. When no place is free it waits until one is.
-import { playerRects } from './fx.js';
+// Short messages. YouTube allows nothing over a player, so a message goes where every player is clear of it, and the lines
+// under the video and the word on the hub too: at the bottom, on the dial above that word, under the header, or in a corner beside the player.
+// When no place is free it waits until one is.
+
+/** What no message may cover: the video players, what stands under them, and the hub's word, as far as they are on screen, in window coordinates. */
+function takenRects() {
+  return [...document.querySelectorAll('.player, .watch-text, #hubLabel')].map((host) => host.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth);
+}
 
 const SHOW_MS = 3200, RETRY_MS = 250;
-const PLACES = ['bottom', 'top', 'right', 'left']; // styled in pop/styles.css
+const PLACES = ['bottom', 'dial', 'top', 'right', 'left']; // styled in look.css
 let waiting = [], shown = [], running = false;
 
-/** Move the stack to a place where no message touches a player. The current place wins, so it does not jump. */
+/** Move the stack to a place where no message touches any of these. The current place wins, so it does not jump. */
 function findPlace(host) {
-  const players = playerRects();
+  const taken = takenRects();
   return [host.dataset.at, ...PLACES].some((at) => {
     host.dataset.at = at;
     return !shown.some(({ node }) => {
       const box = node.getBoundingClientRect();
-      return players.some((r) => box.left < r.right && r.left < box.right && box.top < r.bottom && r.top < box.bottom);
+      return taken.some((r) => box.left < r.right && r.left < box.right && box.top < r.bottom && r.top < box.bottom);
     });
   });
 }

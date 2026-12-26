@@ -1,8 +1,8 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-// A window of 844 x 390 with the toast stack of pop/styles.css: 240 x 36 messages in one of four places.
-const SPOTS = { bottom: [302, 336], top: [302, 72], right: [588, 336], left: [16, 336] };
+// A window of 844 x 390 with the toast stack of src/look.css: 240 x 36 messages in one of five places.
+const SPOTS = { bottom: [302, 336], dial: [302, 290], top: [302, 72], right: [588, 336], left: [16, 336] };
 let players, frames, timers, now, host;
 class Node {
   remove() { host.children = host.children.filter((node) => node !== this); }
@@ -12,17 +12,11 @@ class Node {
   }
 }
 const rect = ([left, top, right, bottom]) => ({ left, top, right, bottom, width: right - left, height: bottom - top });
-globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
-globalThis.window = globalThis;
-globalThis.location = { search: '?lite=0' };
-globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-globalThis.addEventListener ??= () => {};
 globalThis.innerWidth = 844; globalThis.innerHeight = 390;
 globalThis.document = {
-  documentElement: { classList: { toggle() {} } },
   getElementById: (id) => (id === 'toastStack' ? host : null),
   createElement: () => new Node(),
-  querySelectorAll: (s) => (s === '.player' ? players.map((box) => ({ getBoundingClientRect: () => rect(box) })) : []),
+  querySelectorAll: (s) => (s.split(', ').includes('.player') ? players.map((box) => ({ getBoundingClientRect: () => rect(box) })) : []),
 };
 globalThis.requestAnimationFrame = (fn) => { frames.push(fn); };
 globalThis.performance = { now: () => now };
@@ -53,6 +47,12 @@ test('a message is at the bottom, goes after its time, and the next one starts t
   showToast('two'); assert.equal(host.dataset.at, 'top');
   players = []; later(3300);
   showToast('three'); assert.equal(host.dataset.at, 'bottom');
+});
+
+test('it goes above the word on the hub', () => {
+  players = [[360, 330, 480, 380]]; // whatever is taken: here the word
+  showToast('one');
+  assert.deepEqual([texts(), host.dataset.at], [['one'], 'dial']);
 });
 
 test('it moves out of the way of a player that scrolls under it', () => {

@@ -1,164 +1,145 @@
-// The Collection: a dialog with every card of this side. Cards you have open and play; the others show their backs.
-// Its content lives in <dialog id="binder"> (shell.js).
-import { makeCard, creditLine, reveal } from './cards.js';
-import { wheelSongs } from './game.js';
-import { scrollFromAround } from './scroll-keys.js';
+// The Collection: the whole dial, small, with what you have won in colour; then those, then the names still missing.
+// One card opens in place of the list, with its video or, for an artist, the songs of theirs you have.
+import { button, el } from './cards.js';
+import { createSmallDial } from './dial.js';
+import { songRarity, wheelSongs } from './game.js';
+import { bare, byLetter } from './type.js';
 
-const PAGE = 60; // cards per page: a large catalogue must not block the dialog or search on a slow phone
+const PAGE = 60; // cards at a time: a large collection must not block the page or the search on a slow phone
 
 /** Accent-free, case-free text for searching. */
 const fold = (s) => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 
-/** cards: () => ({ a: [artist names], s: [song ids] }), everything collected on this side. */
-export function createCollection({ context, cards }) {
-  const { config, deck, songsById, portraits, artistCard, songCard, createPlayer } = context;
-  const $ = (s) => document.querySelector(s);
-  const dialog = $('#binder'), body = $('#binderBody'), grid = $('#binderGrid'), more = $('#moreCards'), search = $('#binderSearch');
-  let sorted; // made when the dialog first opens: the first comparison of names alone takes a phone 60 ms
-  const byStrength = () => (sorted ??= [...deck.artists].sort((a, b) => b.power - a.power || a.name.localeCompare(b.name)));
-  const player = createPlayer($('#binderPlayer'));
-  let tab = 'a', ownedOnly = false, opened = null; // opened: the id of the card on show, else null
+const markup = () => `
+  <div class="col-list">
+    <div class="col-dial"><p><b id="colCount"></b> <span id="colOf"></span></p></div>
+    <div class="col-tools">
+      <div class="range" role="group" aria-label="Show"><button class="choice-btn" type="button" data-show="a" aria-pressed="true"></button><button class="choice-btn" type="button" data-show="s" aria-pressed="false">Songs</button></div>
+      <input type="search" id="colSearch" placeholder="Search" aria-label="Search the collection" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="hint" id="colNote" role="status" hidden></p>
+    <ul class="won-cards" id="colWon"></ul>
+    <button class="text-btn" id="colMore" type="button" hidden>Show more</button>
+    <h2 id="colMissingTitle">Not yet</h2>
+    <p class="missing" id="colMissing"></p>
+  </div>
+  <div class="watch col-item" id="colItem" hidden>
+    <button class="text-btn" id="colBack" type="button">Back to the collection</button>
+    <div id="colSlot" class="player-slot"><div class="player" id="colPlayer"></div></div>
+    <div class="watch-text"><h2></h2><p class="by"></p></div>
+    <ol class="rows" id="colSongs"></ol>
+  </div>`;
 
-  const idOf = (x) => (tab === 'a' ? x.name : x.id);
-  const haystack = (x) => fold(tab === 'a' ? x.name : [x.t, x.by, x.film].join(' '));
-  const byline = (song) => (song.by ? `${song.t} by ${song.by}` : song.t);
+let mode;
+export const collectionMode = {
+  id: 'collection', label: 'Collection', level: 'away', markup,
+  mount(section, context) { mode = createCollection(section, context); },
+  stop() { mode.stop(); },
+  resume() { mode.render(); },
+  refresh() { mode.render(); },
+};
+
+function createCollection(section, { config, deck, songsById, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
+  const $ = (s) => section.querySelector(s), desk = deskOf(section);
+  const artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
+  const player = createPlayer($('#colPlayer')), dial = createSmallDial();
+  $('.col-dial').prepend(dial.node);
+  $('[data-show=a]').textContent = `${config.noun[0].toUpperCase()}${config.noun.slice(1)}s`;
+  desk.level('away');
+  let show = 'a', opened = null; // opened: the id of the card on show
+
+  const idOf = (x) => (show === 'a' ? x.name : x.id), titleOf = (x) => (show === 'a' ? x.name : x.t);
+  const haystack = (x) => fold(show === 'a' ? `${x.name} ${x.group ?? ''}` : [x.t, x.by, x.film, x.show].join(' '));
 
   function render() {
-    const { a, s } = cards();
-    const have = new Set(tab === 'a' ? a : s), artists = byStrength();
-    const all = tab === 'a' ? artists : deck.songs;
-    $('#bA').textContent = `${artists.filter((x) => a.includes(x.name)).length}/${artists.length}`;
-    $('#bS').textContent = `${deck.songs.filter((x) => s.includes(x.id)).length}/${deck.songs.length}`;
-    $('#binderOwned').setAttribute('aria-pressed', String(ownedOnly));
-    for (const button of dialog.querySelectorAll('[data-bt]')) button.setAttribute('aria-pressed', String(button.dataset.bt === tab));
-    // Searching only looks through collected cards: an uncollected card is a face-down back.
-    const query = fold(search.value.trim());
-    const owned = all.filter((x) => have.has(idOf(x)));
-    const list = query ? owned.filter((x) => haystack(x).includes(query)) : ownedOnly ? owned : all;
-    const what = tab === 'a' ? `${config.noun}s` : 'songs';
-    const note = $('#binderEmpty');
-    note.hidden = !!owned.length && !!list.length;
-    if (query && owned.length) note.textContent = `No collected ${what} match “${search.value.trim()}”.`;
-    else note.textContent = `No ${what} collected yet. ${tab === 'a' ? 'Win a Roulette round' : 'Pull a Top 100 card or finish a Roulette round'} to add one.`;
+    const have = new Set(cards()[show]), all = show === 'a' ? artists : deck.songs;
+    const query = fold(search.value.trim()), found = query ? all.filter((x) => haystack(x).includes(query)) : all;
+    const won = found.filter((x) => have.has(idOf(x))), missing = found.filter((x) => !have.has(idOf(x)));
+    const what = show === 'a' ? `${config.noun}s` : 'songs';
+    $('#colCount').textContent = have.size.toLocaleString('en');
+    $('#colOf').textContent = `of ${all.length.toLocaleString('en')} ${what}`;
+    dial.draw({ count: all.length, won: (i) => have.has(idOf(all[i])) });
+    for (const node of section.querySelectorAll('[data-show]')) node.setAttribute('aria-pressed', String(node.dataset.show === show));
+    const note = $('#colNote');
+    note.hidden = have.size > 0 && !(query && !found.length);
+    note.textContent = query && !found.length ? `Nothing here is called “${search.value.trim()}”.` : `Every ${show === 'a' ? config.noun : 'song'} you land on is kept here.`;
 
     let cursor = 0;
-    function appendPage() {
-      const frag = document.createDocumentFragment();
-      for (const end = Math.min(cursor + PAGE, list.length); cursor < end; cursor++) {
-        const x = list[cursor];
-        frag.append(have.has(idOf(x)) ? ownedCard(x) : cardBack());
-      }
-      grid.append(frag);
-      more.hidden = cursor === list.length;
-    }
+    const page = () => {
+      grid.append(...won.slice(cursor, cursor += PAGE).map(openable));
+      more.hidden = cursor >= won.length;
+    };
     grid.replaceChildren();
-    more.onclick = appendPage;
-    appendPage();
+    grid.hidden = !won.length;
+    more.onclick = () => { const next = cursor; page(); grid.children[next]?.firstElementChild.focus(); };
+    page();
+    $('#colMissingTitle').hidden = $('#colMissing').hidden = !missing.length;
+    $('#colMissing').textContent = missing.map((x) => bare(titleOf(x))).join(', ');
   }
-
-  /** The back needs no picture, no numbers and no name. Its count is in the buttons above the grid. */
-  function cardBack() {
-    const card = makeCard({ kind: tab === 'a' ? 'artist' : 'song', tier: { id: 'locked' } }, { size: 'mini', faceDown: true, locked: true });
-    card.setAttribute('aria-hidden', 'true');
-    return card;
-  }
-  function ownedCard(x) {
-    const card = (tab === 'a' ? artistCard : songCard)(x, { size: 'mini' });
-    card.querySelector('.card-inner').setAttribute('aria-hidden', 'true'); // the button says it
-    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'card-open' });
-    button.setAttribute('aria-label', tab === 'a' ? `Open ${x.name}` : `Play ${byline(x)}`);
-    button.dataset.open = idOf(x);
-    button.addEventListener('click', () => { if (tab === 'a') openArtist(x); else openSong(x); });
-    card.append(button);
-    return card;
+  function openable(x) {
+    const node = button('card-open', '', () => (show === 'a' ? openArtist(x) : openSong(x)));
+    node.append((show === 'a' ? artistCard : songCard)(x));
+    node.dataset.open = idOf(x);
+    return el('li', '', node);
   }
 
   // ---------- one card ----------
   let scrolled = 0;
-  function show(id, card, extra) {
-    if (opened == null) scrolled = body.scrollTop;
+  function open(id, title, by) {
+    scrolled = section.scrollTop;
     opened = id;
-    dialog.classList.add('item-open');
-    $('#binderItem').hidden = false;
-    $('#binderCard').replaceChildren(card, ...extra);
-    body.scrollTop = 0;
-    reveal(card);
-    $('#binderBack').focus({ preventScroll: true });
+    $('.col-list').hidden = true;
+    $('#colItem').hidden = false;
+    $('#colItem h2').textContent = title;
+    $('#colItem .by').textContent = by;
+    section.scrollTop = 0;
+    $('#colBack').focus({ preventScroll: true });
   }
   function play(song) {
-    $('#binderSlot').hidden = false;
-    $('#binderNow').replaceChildren(Object.assign(document.createElement('b'), { textContent: song.t }), ` · ${song.by} · #${song.o}`);
-    for (const row of $('#binderSongs').children) row.classList.toggle('playing', row.dataset.id === song.id);
+    $('#colSlot').hidden = false;
+    for (const li of $('#colSongs').children) li.classList.toggle('playing', li.dataset.id === song.id);
     player.play(song.id);
   }
-  /** After a tap far down the list: bring the player back, its top first when it does not fit whole. */
-  function showSlot() {
-    const slot = $('#binderSlot'), at = slot.getBoundingClientRect(), view = body.getBoundingClientRect();
-    if (at.top < view.top || at.bottom > view.bottom) slot.scrollIntoView({ block: 'start' });
-  }
   function openSong(song) {
-    $('#binderSongs').hidden = true;
-    $('#binderSongs').replaceChildren();
-    $('#binderNote').hidden = true;
-    show(song.id, songCard(song, { size: 'big' }), []);
+    $('#colSongs').replaceChildren();
+    open(song.id, song.t, `${song.by}. No. ${song.o}, ${songRarity(song.o).label.toLowerCase()}`);
     play(song);
   }
   function openArtist(artist) {
-    const all = wheelSongs(artist, songsById, Infinity);
-    const have = new Set(cards().s);
-    const songs = all.filter((song) => have.has(song.id));
+    const all = wheelSongs(artist, songsById, Infinity), have = new Set(cards().s), mine = all.filter((song) => have.has(song.id));
     player.stop();
-    $('#binderSlot').hidden = true;
-    const note = $('#binderNote');
-    note.hidden = false;
-    note.textContent = songs.length
-      ? `${songs.length} of ${all.length} ${all.length === 1 ? 'song' : 'songs'} collected. Choose one to play it.`
-      : `No songs by ${artist.name} collected yet. Finish a Roulette round with this ${config.noun} to add one.`;
-    $('#binderSongs').hidden = !songs.length;
-    $('#binderSongs').replaceChildren(...songs.map((song) => {
-      const li = document.createElement('li');
+    $('#colSlot').hidden = true;
+    open(artist.name, artist.name, mine.length ? `${mine.length} of ${all.length} ${all.length === 1 ? 'song' : 'songs'}` : 'None of their songs yet');
+    $('#colSongs').replaceChildren(...mine.map((song) => {
+      const row = button('row', '', () => { play(song); section.scrollTop = 0; });
+      row.append(el('span', 'row-rank', String(song.o)), el('span', 'row-text', el('b', '', song.t), el('span', '', song.by)));
+      const li = el('li', '', row);
       li.dataset.id = song.id;
-      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'row' });
-      const rank = Object.assign(document.createElement('span'), { className: 'row-rank', textContent: song.o });
-      const text = Object.assign(document.createElement('span'), { className: 'row-text' });
-      text.append(Object.assign(document.createElement('b'), { textContent: song.t }), Object.assign(document.createElement('span'), { textContent: song.by }));
-      button.append(rank, text);
-      button.addEventListener('click', () => { play(song); showSlot(); });
-      li.append(button);
       return li;
     }));
-    show(artist.name, artistCard(artist, { size: 'big' }), [creditLine(portraits[artist.name])]);
   }
-  /** Back to the grid, at the same place and on the same card. */
-  function closeItem() {
-    if (opened == null) return;
+  function close() {
+    if (opened === null) return;
     const id = opened;
     opened = null;
     player.stop();
-    dialog.classList.remove('item-open');
-    $('#binderItem').hidden = true;
-    $('#binderCard').replaceChildren();
-    body.scrollTop = scrolled;
-    [...grid.querySelectorAll('.card-open')].find((button) => button.dataset.open === id)?.focus({ preventScroll: true });
+    $('#colItem').hidden = true;
+    $('.col-list').hidden = false;
+    section.scrollTop = scrolled;
+    [...grid.querySelectorAll('.card-open')].find((node) => node.dataset.open === id)?.focus({ preventScroll: true });
   }
-  $('#binderBack').addEventListener('click', closeItem);
-
-  // ---------- the dialog ----------
-  $('#openBinder').addEventListener('click', () => { render(); dialog.showModal(); });
-  $('#closeBinder').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
-  dialog.addEventListener('close', closeItem);
-  scrollFromAround(dialog, body);
-  // Escape goes back one step: from a card to the grid, from a search to all cards, then out.
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (opened != null) { e.preventDefault(); closeItem(); }
-    else if (e.target === search && search.value) { e.preventDefault(); search.value = ''; render(); }
+  $('#colBack').addEventListener('click', close);
+  // Escape goes back one step: from a card to the list, from a search to everything.
+  section.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (opened !== null) { event.preventDefault(); close(); } else if (event.target === search && search.value) { event.preventDefault(); search.value = ''; render(); }
   });
-  for (const button of dialog.querySelectorAll('[data-bt]')) button.addEventListener('click', () => { tab = button.dataset.bt; render(); });
-  $('#binderOwned').addEventListener('click', () => { ownedOnly = !ownedOnly; render(); });
+  for (const node of section.querySelectorAll('[data-show]')) node.addEventListener('click', () => { show = node.dataset.show; render(); });
   let timer = 0;
   search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
 
-  return { stop: () => player.pause() };
+  return {
+    render() { if (opened === null) render(); },
+    stop() { player.pause(); },
+  };
 }

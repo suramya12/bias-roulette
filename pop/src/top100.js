@@ -1,283 +1,202 @@
-// Top 100: pull a card from the ring, or tap a song in the chart. The card, the video and its numbers
-// appear under the ring. The ring itself is src/pull-machine.js.
+// Top 100: the chart, with the dial running through it. The hub picks one of the songs, a tap on a row plays that one.
+// Only what the dial picks goes into the collection.
 import * as G from './game.js';
-import { reveal, reduced } from './cards.js';
+import { button, byline, el, songModel } from './cards.js';
+import { bare, split } from './type.js';
 import { createTabGate } from './player.js';
-import { PullMachine } from '../../src/pull-machine.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
 
 const RANGES = [10, 50, 100];
+const LOOK = 900, UNREADABLE = 26;
 
 const markup = () => `
-  <p class="announce" id="topAnnounce" role="status" aria-live="polite">Loading…</p>
-  <div class="ring-stage">
-    <div class="ring" id="ring" aria-hidden="true"></div>
-    <button class="ring-hit" id="ringBtn" type="button" aria-label="Pull a card"></button>
-    <div class="floor" aria-hidden="true"></div>
-  </div>
-  <div class="range" role="group" aria-label="Pull from">
-    <span>Pull from</span>
-    <button class="chip-btn" id="r10" type="button" aria-pressed="false">Top 10</button>
-    <button class="chip-btn" id="r50" type="button" aria-pressed="false">Top 50</button>
-    <button class="chip-btn" id="r100" type="button" aria-pressed="true">Top 100</button>
-  </div>
-  <div class="row-btns center chart-actions">
-    <button class="pull" id="pull" type="button">Pull a card</button>
-    <label class="ghost switch chart-auto"><input id="chartAuto" type="checkbox"> Auto <span class="auto-state">off</span></label>
-  </div>
-  <div class="result" id="tResult" hidden>
-    <div class="big-slot" id="tCard"></div>
-    <div class="player-slot">
-      <div class="player" id="tPlayer"></div>
+  <p class="sr-only" id="topAnnounce" role="status"></p>
+  <div class="watch" id="tResult" hidden>
+    <div class="player-slot"><div class="player" id="tPlayer"></div></div>
+    <div class="watch-text">
+      <h2></h2>
+      <p class="by"></p>
+      <p class="new" hidden>New in your collection</p>
       <dl class="stats" id="tStats" hidden></dl>
-      <div class="row-btns result-actions">
-        <button class="pull" id="tAgain" type="button">Pull again</button>
-        <button class="ghost" id="tNext" type="button">Next</button>
-        <button class="ghost" id="tJump" type="button">Full chart</button>
-      </div>
+      <button class="text-btn" id="tNext" type="button"></button>
     </div>
   </div>
-  <details class="chart-box" id="chartBox">
-    <summary><span id="chartName"></span> <small>tap a song to play it · only pulls add cards to your collection</small></summary>
-    <p class="method" id="chartMethod"></p>
-    <ol class="chart" id="chart"></ol>
-  </details>`;
+  <div class="chart-head">
+    <div class="range" role="group" aria-label="Part of the chart">${RANGES.map((n) => `<button class="choice-btn" id="r${n}" type="button" aria-pressed="false">Top ${n}</button>`).join('')}</div>
+    <label class="tick"><input id="chartAuto" type="checkbox"><span>Keep playing</span></label>
+  </div>
+  <ol class="chart rows" id="chart"></ol>
+  <p class="method" id="chartMethod"></p>`;
 
 let mode;
 export const top100Mode = {
-  id: 'top100',
-  label: 'Top 100',
-  markup,
+  id: 'top100', label: 'Top 100', level: 'list', hub: 'Pick one', markup,
   mount(section, context) { mode = createTop100(section, context); },
   stop() { mode.stop(); },
-  /** '#surprise' on the landing page asks for one pull. */
+  /** '#surprise' on the home page asks for one pick. */
   resume(payload) { mode.resume(payload === 'surprise'); },
 };
 
-function createTop100(section, { config, data, win, songCard, sound, createPlayer }) {
-  const $ = (s) => section.querySelector(s);
-  const TOP = G.top100(data.songs);
+function createTop100(section, { config, data, win, sound, createPlayer, desk: deskOf }) {
+  const $ = (s) => section.querySelector(s), desk = deskOf(section);
+  const TOP = G.top100(data.songs), list = $('#chart'), result = $('#tResult');
   const away = () => !!section.closest('[hidden]');
-  const gate = createTabGate();     // the next Auto pull waits for the visitor to look at the tab again
-  const viewGate = createTabGate(); // and so does scrolling to a result
-  const scrollTo = (node, block) => node.scrollIntoView({ block, behavior: reduced.matches ? 'auto' : 'smooth' });
-  $('#chartName').textContent = `The all-time ${config.label} Top 100`;
-
-  const player = createPlayer($('#tPlayer'), {
-    onEnd: (token) => auto.end(token),
-    onFail: (token) => { showNow(false); auto.fail(token); },
-    onPlay: (token) => { showNow(true); auto.play(token); },
-    onBlocked: (token) => auto.blocked(token),
-  });
-  let autoOn = false;
-  try { autoOn = localStorage.getItem(config.storage + '.chartAuto') === 'on'; } catch {}
-  const autoInput = $('#chartAuto');
-  const autoState = (text) => { autoInput.nextElementSibling.textContent = text; };
-  const auto = createAutoAdvance({
-    enabled: autoOn, isActive: () => !away(),
-    advance: () => gate.run(() => machine.pull({ short: true })),
-    onPause: (paused) => {
-      autoState(paused ? 'paused' : auto.enabled ? 'on' : 'off');
-      if (paused) player.showAutoPaused(() => auto.resume()); else player.clearAutoPaused();
-    },
-  });
-  autoInput.checked = autoOn;
-  autoState(autoOn ? 'on' : 'off');
-  autoInput.addEventListener('change', () => {
-    try { localStorage.setItem(config.storage + '.chartAuto', autoInput.checked ? 'on' : 'off'); } catch {}
-    autoState(autoInput.checked ? 'on' : 'off');
-    auto.setEnabled(autoInput.checked);
-  });
-
+  const modelOf = (song) => (config.songModel ?? songModel)(song, { chart: true });
   const say = (text) => { $('#topAnnounce').textContent = text; };
-  let status = ''; // the line above the ring when no pull is running
-  const settle = (text) => { status = text; say(text); };
+  let turn = 0, phase = 'rest', skip = null, current = null; // phase: rest | spin | look
 
-  // "Pull from": the top 10, 50 or 100, remembered per side.
-  let range = 100;
-  try { const saved = Number(localStorage.getItem(config.storage + '.range')); if (RANGES.includes(saved)) range = saved; } catch {}
-  const pool = () => TOP.slice(0, range);
-  const intro = () => `Top ${range}: pull a card to play its video.`;
-  const renderRange = () => { for (const n of RANGES) $(`#r${n}`).setAttribute('aria-pressed', String(range === n)); };
-
-  const shown = new Set();
-  const pick = () => {
-    const song = G.dealRing(pool(), 1, shown)[0];
-    if (song) shown.add(song.id);
-    return song;
-  };
-  let quiet = false; // resetting the ring for another reason than a pull must not cancel Auto
-  function quietly(fn) { quiet = true; try { fn(); } finally { quiet = false; } }
-  const machine = new PullMachine({
-    ring: $('#ring'), hit: $('#ringBtn'), buttons: [$('#pull')], slots: () => (matchMedia('(max-width: 519.98px)').matches ? 10 : 12),
-    radius: (width, n) => Math.round((width / 2) / Math.tan(Math.PI / n) + 18),
-    renderSlot: (slot, song) => {
-      slot.classList.add('slot');
-      // The ring only needs a sleeve. Build the full collectible once, on reveal.
-      const cover = document.createElement('div');
-      cover.className = 'card sleeve';
-      const src = videoThumbnail(song.id, 'mqdefault');
-      if (src) {
-        const img = Object.assign(document.createElement('img'), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer' });
-        img.addEventListener('error', () => img.remove(), { once: true });
-        img.src = src;
-        cover.append(img);
-      }
-      cover.append(Object.assign(document.createElement('strong'), { textContent: song.t }));
-      cover.append(Object.assign(document.createElement('small'), { textContent: song.by }));
-      slot.replaceChildren(cover);
-    },
-    sound, tierOf: (song) => G.songRarity(song.o).id,
-    // The last video stays until the new card is there, but it goes quiet: the ring has its own sound.
-    onPull: () => { gate.cancel(); viewGate.cancel(); auto.invalidate(); player.pause(); player.clearAutoPaused(); },
-    onCancel: () => { if (!quiet) auto.invalidate(); },
-    say,
-    onLand: (song) => { say(`#${song.o} ${song.t} by ${song.by}!`); },
-    onReveal: (song, { short } = {}) => {
-      const token = machine.generation;
-      const isNew = win('song', song.id);
-      if (isNew) say(`#${song.o} ${song.t} by ${song.by}! New in your collection.`);
-      play(song, { pulled: !short, isNew, short, valid: () => machine.generation === token && machine.active });
-    },
+  const gate = createTabGate(); // the next song waits for the visitor to look at the tab again
+  const player = createPlayer($('#tPlayer'), {
+    onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token), onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
   });
-  machine.setPool(pool(), pick);
-  renderRange();
-  settle(intro());
-  for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
-    if (['spinning', 'landing', 'revealing'].includes(machine.state) || range === n) return;
-    range = n;
-    try { localStorage.setItem(config.storage + '.range', String(n)); } catch {}
-    shown.clear();
-    quietly(() => machine.setPool(pool(), pick));
-    renderRange();
-    settle(intro());
+  const autoKey = config.storage + '.chartAuto', rangeKey = config.storage + '.range', autoInput = $('#chartAuto');
+  try { autoInput.checked = localStorage.getItem(autoKey) === 'on'; } catch {}
+  const auto = createAutoAdvance({
+    enabled: autoInput.checked, isActive: () => !away(), advance: () => gate.run(() => pick()),
+    onPause: (paused) => (paused ? player.showAutoPaused(() => auto.resume()) : player.clearAutoPaused()),
+  });
+  autoInput.addEventListener('change', () => {
+    try { localStorage.setItem(autoKey, autoInput.checked ? 'on' : 'off'); } catch {}
+    auto.setEnabled(autoInput.checked, { start: phase === 'rest' });
   });
 
-  /** Stats strip under the player: whatever config.statStrip(song) returns, nothing otherwise. */
-  function renderStrip(song) {
-    const items = (config.statStrip?.(song) ?? []).filter((x) => x && x.value != null && x.value !== '');
-    const strip = $('#tStats');
-    strip.hidden = !items.length;
-    strip.replaceChildren(...items.map(({ label, value }) => {
-      const cell = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = value;
-      cell.append(dt, dd);
-      return cell;
-    }));
-  }
-  const nextOf = (song) => {
-    const i = TOP.findIndex((s) => s.id === song.id);
-    return i < 0 || TOP.length < 2 ? null : TOP[(i + 1) % TOP.length];
-  };
-  /** Auto leaves the page where it is while the player can be seen. YouTube allows no start off screen. */
-  function playerInView() {
-    const r = $('#tPlayer').getBoundingClientRect();
-    const top = Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0); // it may have scrolled away
-    return Math.min(r.bottom, innerHeight) - Math.max(r.top, top) > r.height * 0.7;
-  }
-
-  let current = null;
-  /** The line above the ring says "Now playing" only as long as that can be true. A pull that is running keeps its own words. */
-  function showNow(playing) {
-    const text = `${playing ? 'Now playing ' : ''}#${current.o}: ${current.t} by ${current.by}.`;
-    if (text === status) return;
-    const free = $('#topAnnounce').textContent === status;
-    status = text;
-    if (free) say(text);
-  }
-  function play(song, { pulled = false, isNew = false, short = false, valid = () => true } = {}) {
-    current = song;
-    const card = songCard(song, { size: 'big', chart: true });
-    const extra = [];
-    if (pulled) {
-      const stamp = document.createElement('div');
-      stamp.className = `stamp ${card.classList[1]}`;
-      stamp.textContent = `#${song.o} ${G.songRarity(song.o).label}${isNew ? ' · New' : ''}`;
-      extra.push(stamp);
-    }
-    $('#tResult').hidden = false;
-    $('#tCard').replaceChildren(card, ...extra);
-    const turn = () => { if (valid()) reveal(card); };
-    if (document.hidden) turn(); else requestAnimationFrame(turn);
-    renderStrip(song);
-    const next = nextOf(song);
-    $('#tNext').hidden = !next;
-    if (next) $('#tNext').textContent = `Next: #${next.o} ${next.t}`;
-    player.play(song.id, auto.begin());
-    settle(`Now playing #${song.o}: ${song.t} by ${song.by}.`);
-    section.querySelectorAll('#chart li').forEach((li) => li.classList.toggle('playing', li.dataset.id === song.id));
-    viewGate.run(() => { if (!away() && !(short && playerInView())) scrollTo($('#tResult'), 'start'); });
-  }
-  /** Play a chart song in the result block (a row tap or "Next"). */
-  function playFromChart(song) {
-    gate.cancel();
-    machine.cancel();
-    const token = machine.generation;
-    play(song, { valid: () => machine.generation === token && machine.active });
-  }
-  $('#tAgain').addEventListener('click', () => {
-    scrollTo($('.ring-stage'), 'center');
-    if (machine.state === 'spinning') machine.slamStop(); else machine.pull();
-  });
-  $('#tNext').addEventListener('click', () => { const next = current && nextOf(current); if (next) playFromChart(next); });
-  $('#tJump').addEventListener('click', () => {
-    $('#chartBox').open = true;
-    scrollTo($('#chartBox'), 'start');
-  });
-
-  function renderChart() {
-    const scoreOf = (s) => (config.score ? config.score(s) : G.score(s));
-    const topScore = Math.max(1, ...TOP.map(scoreOf));
-    const frag = document.createDocumentFragment();
-    for (const s of TOP) {
-      const li = document.createElement('li');
-      const tier = G.songRarity(s.o).id;
-      li.className = s.id === current?.id ? 'playing' : '';
-      if (typeof s.id === 'string') li.dataset.id = s.id;
-      li.innerHTML = `<button class="row" type="button"><span class="row-rank"></span><img class="row-thumb" alt="" width="64" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="row-text"><b></b><span></span></span><span class="row-score"><span class="bar"></span><small></small></span></button>`;
-      const rank = li.querySelector('.row-rank');
-      rank.textContent = s.o;
-      rank.classList.add(tier);
-      const src = videoThumbnail(s.id, 'mqdefault');
-      li.querySelector('img').addEventListener('error', e => { e.target.hidden = true; }, { once: true });
-      if (src) li.querySelector('img').src = src;
-      li.querySelector('.row-text b').textContent = s.t;
-      li.querySelector('.row-text span').textContent = s.by;
-      const bar = li.querySelector('.bar');
-      bar.classList.add(tier);
-      bar.style.setProperty('--w', `${Math.min(100, (scoreOf(s) / topScore) * 100).toFixed(1)}%`);
-      li.querySelector('small').textContent = config.chartScore ? config.chartScore(s) : (scoreOf(s) ? G.fmt(scoreOf(s)) + ' pts' : '');
-      li.querySelector('button').addEventListener('click', () => playFromChart(s));
-      frag.append(li);
-    }
-    $('#chart').replaceChildren(frag);
-  }
+  // ---------- the rows ----------
+  const scoreOf = (s) => (config.score ? config.score(s) : G.score(s));
+  list.replaceChildren(...TOP.map((song) => {
+    const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
+    const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+    img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
+    if (src) img.src = src;
+    row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),
+      el('span', 'row-score', config.chartScore ? config.chartScore(song) : scoreOf(song) ? `${G.fmt(scoreOf(song))} points` : ''));
+    const li = el('li', '', row);
+    li.dataset.id = song.id;
+    return li;
+  }));
   $('#chartMethod').textContent = config.chartMethod + (data.updated ? ` Data from ${data.updated}.` : '');
-  // A hundred rows, closed at first: build them when the ring is up and the page has a moment.
-  requestAnimationFrame(() => {
-    if (typeof requestIdleCallback === 'function') requestIdleCallback(renderChart, { timeout: 1500 });
-    else setTimeout(renderChart, 1);
+  /** Mark the row the pointer stands on, and keep it in sight. */
+  function follow(index, scroll = true) {
+    list.querySelector('.at')?.classList.remove('at');
+    const li = list.children[index];
+    li.classList.add('at');
+    if (!scroll) return;
+    const height = section.clientHeight, y = li.offsetTop - (height - li.offsetHeight) / 2;
+    section.scrollTop = Math.max(0, y);
+  }
+
+  // ---------- which part of the chart ----------
+  let range = 100;
+  try { const saved = Number(localStorage.getItem(rangeKey)); if (RANGES.includes(saved)) range = saved; } catch {}
+  const shown = new Set(); // picked in this visit: they come back when all have had their turn
+  function setRange(n) {
+    range = n;
+    shown.clear();
+    for (const one of RANGES) $(`#r${one}`).setAttribute('aria-pressed', String(range === one));
+    [...list.children].forEach((li, i) => { li.classList.toggle('outside', i >= range); });
+    const count = Math.min(range, TOP.length);
+    desk.engrave({
+      count, label: (i) => bare(TOP[i].t), full: (i) => `No. ${TOP[i].o}, ${TOP[i].t} by ${TOP[i].by}`,
+      mark: (i) => (i === 0 ? '1' : (i + 1) % (range === 10 ? 1 : range === 50 ? 5 : 10) === 0 ? String(i + 1) : null),
+    }, Math.min(desk.index, count - 1), { soft: true });
+  }
+  for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
+    if (phase !== 'rest' || range === n) return;
+    try { localStorage.setItem(rangeKey, String(n)); } catch {}
+    setRange(n);
+    say(`Top ${n}`);
   });
 
+  // ---------- pick one ----------
+  function press() {
+    if (phase === 'spin') desk.brake(); else if (phase === 'look') skip?.(); else pick();
+  }
+  async function pick(flick = 0) {
+    const song = G.deal(TOP.slice(0, range), 1, shown)[0], mine = ++turn;
+    if (!song) return;
+    shown.add(song.id);
+    gate.cancel(); auto.invalidate(); player.pause(); player.clearAutoPaused();
+    if (result.contains(document.activeElement)) desk.focusHub();
+    result.hidden = true;
+    phase = 'spin';
+    desk.busy = true;
+    desk.level('list');
+    desk.hub('Stop', press);
+    try {
+      const at = await desk.spinTo(TOP.indexOf(song), { least: Math.max(30, range === 100 ? 60 : 40), seconds: 2.8, flick });
+      if (at === null || mine !== turn) return;
+      follow(at, !away());
+      const isNew = win('song', song.id);
+      if (!away()) { desk.flood(); sound.chime(); }
+      if (!away() && !document.hidden) {
+        phase = 'look';
+        desk.hub('Skip', press);
+        await new Promise((done) => { const timer = setTimeout(end, LOOK); function end() { clearTimeout(timer); skip = null; done(); } skip = end; });
+        if (mine !== turn) return;
+      }
+      play(song, isNew);
+    } finally { if (mine === turn) desk.busy = false; }
+  }
+  Object.assign(desk.on, {
+    tick(index, speed) { if (phase !== 'rest' && speed < UNREADABLE) follow(index); },
+    flick(speed) { if (phase !== 'rest') return false; pick(speed); return true; },
+  });
+
+  // ---------- the video ----------
+  const nextOf = (song) => { const i = TOP.indexOf(song); return i < 0 || TOP.length < 2 ? null : TOP[(i + 1) % TOP.length]; };
+  function renderStrip(song) {
+    const items = (config.statStrip?.(song) ?? []).filter((x) => x && x.value != null && x.value !== ''), strip = $('#tStats');
+    strip.hidden = !items.length;
+    strip.replaceChildren(...items.map(({ label, value }) => el('div', '', el('dt', '', label), el('dd', '', value))));
+  }
+  function play(song, isNew = false) {
+    phase = 'rest';
+    current = song;
+    const [title, note] = split(song.t), heading = result.querySelector('h2'), next = nextOf(song);
+    heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
+    heading.classList.toggle('long', title.length > 22);
+    result.querySelector('.by').textContent = `No. ${song.o}, ${byline(modelOf(song))}`;
+    result.querySelector('.new').hidden = !isNew;
+    renderStrip(song);
+    $('#tNext').hidden = !next;
+    if (next) $('#tNext').textContent = `Next: ${bare(next.t)}`;
+    result.hidden = false;
+    for (const li of list.children) li.classList.toggle('playing', li.dataset.id === song.id);
+    desk.hub('Pick another', press, { dark: true });
+    section.scrollTop = 0;
+    const token = auto.begin();
+    if (away()) player.cue(song.id, token); else player.play(song.id, token);
+    say(`No. ${song.o}, ${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
+  }
+  /** A row, or Next. */
+  function playRow(song) {
+    turn++;
+    gate.cancel();
+    desk.cancel();
+    skip?.();
+    desk.busy = false;
+    const at = TOP.indexOf(song);
+    if (at < range) desk.goTo(at);
+    follow(at, false);
+    play(song);
+  }
+  $('#tNext').addEventListener('click', () => { const next = current && nextOf(current); if (next) playRow(next); });
+
+  setRange(range);
+  desk.hub('Pick one', press);
+  desk.level('list');
   return {
     stop() {
       gate.cancel();
-      viewGate.cancel();
       auto.setEnabled(auto.enabled, { start: false }); // drops a pending advance, keeps the video's attempt
-      quietly(() => machine.deactivate());
       player.pause();
+      desk.land();
+      skip?.();
     },
     resume(surprise) {
-      machine.activate();
-      say(status);
       if (!surprise) return;
-      // One pull per visit: a refresh or the back button must stay quiet.
-      history.replaceState(null, '', '#top100');
-      machine.pull();
+      history.replaceState(null, '', '#top100'); // one pick for each visit: a refresh or the back button stays quiet
+      pick();
     },
   };
 }

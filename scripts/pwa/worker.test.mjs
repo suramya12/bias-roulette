@@ -63,13 +63,13 @@ test('without an answer, or with an error of the server, the copy is shown and m
   assert.equal(await start({ caches: copies, network: down })('pop/data/data.json'), 'copy');
 });
 
-test('a large picture is kept once shown, a login page in its place is not', async () => {
-  const large = [...files.keys()].find((file) => /^landing-art\/[^/]+\.[0-9a-f]{10}\.webp$/.test(file));
-  for (const [type, kept] of [['image/webp', [HOST + large]], ['text/html', []]]) {
+test('a picture is kept once shown, a login page in its place is not', async () => {
+  const picture = [...files.keys()].find((file) => /^favicon\.[0-9a-f]{10}\.svg$/.test(file));
+  for (const [type, kept] of [['image/svg+xml', [HOST + picture]], ['text/html', []]]) {
     const put = [];
     const caches = { keys: async () => [], open: async () => ({ match: async () => undefined, put: async (url) => { put.push(url); } }) };
     const ask = start({ caches, network: () => new Response('body', { headers: { 'Content-Type': type } }) });
-    assert.equal(await ask(large), 'body');
+    assert.equal(await ask(picture), 'body');
     await new Promise(setImmediate);
     assert.deepEqual(put, kept, type);
   }

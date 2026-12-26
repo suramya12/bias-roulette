@@ -81,7 +81,7 @@ def test_the_companion_serves_everything_a_page_of_the_release_names(release):
         elif answer[0].split(";")[0] not in ("image/png", "image/webp", "font/woff2"):
             todo += references(path, answer[1].decode("utf-8"))
     assert lost == [], "named by a page and refused by the companion"
-    assert {".js", ".css", ".webp", ".woff2", ".svg"} <= {Path(path).suffix for path in seen}, "the way from the pages to their files was found"
+    assert {".js", ".css", ".woff2", ".svg"} <= {Path(path).suffix for path in seen}, "the way from the pages to their files was found"
 
 
 def test_the_companion_serves_the_files_of_the_site_archive_and_no_others(release):

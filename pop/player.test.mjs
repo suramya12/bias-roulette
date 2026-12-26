@@ -16,12 +16,12 @@ class Element {
   contains(node) { return node === this || node.dialog === this; }
   getBoundingClientRect() { const [left, top, right, bottom] = this.box; return { left, top, right, bottom, width: right - left, height: bottom - top }; }
 }
-let videos, announced, docListeners, mutated, dialogs, menus, intersect, header;
+let videos, announced, docListeners, mutated, dialogs, intersect;
 beforeEach(() => {
-  videos = []; announced = []; docListeners ??= {}; dialogs = []; menus = []; header = null;
+  videos = []; announced = []; docListeners ??= {}; dialogs = [];
   globalThis.document = {
-    hidden: false, body: {}, activeElement: null, createElement: () => new Element(), querySelector: (s) => (s === '.top' ? header : null),
-    querySelectorAll: (s) => (s.startsWith('dialog') ? dialogs : menus),
+    hidden: false, body: {}, activeElement: null, createElement: () => new Element(), querySelector: () => null,
+    querySelectorAll: () => dialogs,
     addEventListener: (name, fn) => (docListeners[name] ??= []).push(fn),
   };
   // The page is watched once per page load, so the callback is kept between tests.
@@ -163,7 +163,7 @@ test('a video still loading when the mode is left stays quiet', async () => {
   assert.equal(videos[0].pauses, 1, 'a late start behind another mode is paused');
 });
 
-test('a dialog or menu over the player pauses it, and closing goes on', async () => {
+test('a dialog over the player pauses it, and closing goes on', async () => {
   const { host, video } = await playing();
   const dialog = new Element();
   dialogs = [dialog]; mutated();
@@ -172,46 +172,8 @@ test('a dialog or menu over the player pauses it, and closing goes on', async ()
   assert.equal(video.plays, 2);
   video.emit('onStateChange', 1);
 
-  const menu = new Element();
-  menu.box = [500, 100, 700, 200]; menus = [menu]; mutated();
-  assert.equal(video.pauses, 1, 'a menu beside the player changes nothing');
-  menu.box = [300, 200, 500, 400]; mutated();
-  assert.equal(video.pauses, 2);
-  menus = [];
-  video.emit('onStateChange', 2); mutated();
-  assert.equal(video.plays, 3);
-
   host.dialog = dialog; dialogs = [dialog]; mutated();
-  assert.equal(video.pauses, 2, 'a player inside the dialog is not covered by it');
-});
-
-test('the page header makes room while a video passes its place, and only then', async () => {
-  const classes = new Set();
-  header = new Element();
-  header.box = [0, 0, 400, 70];
-  header.classList = { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)) };
-  const scroll = (host, top) => { host.box = [0, top, 400, top + 225]; for (const fn of docListeners.scroll) fn(); return classes.has('yield'); };
-  const { host, player, video } = await playing();
-  assert.equal(scroll(host, 100), false, 'below the header');
-  assert.equal(scroll(host, 69), true, 'one pixel under it');
-  assert.equal(scroll(host, -200), true);
-  assert.equal(scroll(host, -225), false, 'the video is gone: the header is back');
-  assert.equal(video.pauses, 0, 'and the video plays on');
-  scroll(host, 0);
-  player.stop();
-  assert.equal(classes.has('yield'), false, 'no video, no reason to move');
-
-  const inDialog = await playing();
-  inDialog.host.dialog = new Element();
-  assert.equal(scroll(inDialog.host, 20), false, 'a dialog is in front of the page header');
-
-  // A new video scrolls in from above: it has its place to itself when it starts.
-  const next = setup();
-  await next.player.play('BBBBBBBBBBB');
-  videos.at(-1).playVideo = () => { next.free = classes.has('yield'); };
-  next.host.box = [0, -20, 400, 205];
-  videos.at(-1).emit('onReady'); intersect(0.61);
-  assert.equal(next.free, true);
+  assert.equal(video.pauses, 1, 'a player inside the dialog is not covered by it');
 });
 
 test('a video paused by the visitor stays paused when a dialog closes', async () => {
