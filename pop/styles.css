@@ -179,7 +179,12 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .col-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 .col-tools input { flex: 1 1 160px; min-width: 0; min-height: 44px; border: 0; border-radius: 0; background: linear-gradient(var(--ink) 0 0) 0 calc(100% - 8px) / 100% 2px no-repeat; font-size: 17px; }
 .col-tools input::placeholder { color: var(--mid); opacity: 1; }
-#collection .hint { position: static; width: auto; margin-top: 16px; text-align: left; font-size: 20px; }
+#collection .hint { position: static; width: auto; margin-top: 16px; text-align: left; font-size: 20px; overflow-wrap: anywhere; } /* it may quote a very long word */
+#collection .hint.about { max-width: 640px; font-size: 15px; }
+#colRanking { margin-top: 16px; }
+#colRanking .row { grid-template-columns: 44px 96px minmax(0, 1fr); min-height: 72px; }
+#colRanking .row-rank { color: var(--ink); font-size: 28px; font-weight: 600; font-stretch: 75%; }
+#colRanking img { object-fit: cover; background: #000; }
 .won-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 16px; margin-top: 24px; }
 .card-open { display: block; width: 100%; }
 .card-open:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }

@@ -83,7 +83,7 @@ export function buildSettings(host, { config, settings, portraits }) {
     const answer = importAll(await chosen.text().catch(() => ''));
     file.value = '';
     if (!answer.ok) { said.textContent = answer.reason; return; }
-    said.textContent = answer.added ? `${answer.added} ${answer.added === 1 ? 'card' : 'cards'} added.` : 'Nothing new in this file.';
+    said.textContent = answer.added ? `${answer.added} ${answer.added === 1 ? 'card' : 'cards'} added.` : 'Restored. There was no new card in this file.';
     // The page reads what is saved when it loads.
     setTimeout(() => location.reload(), 1400);
   });
@@ -108,7 +108,7 @@ export function buildSettings(host, { config, settings, portraits }) {
 
   host.append(
     group('Each round', ...rounds), group('Playing', sound.row, keep.row, same.row),
-    el('section', '', el('h3', '', 'My collection'), el('p', '', 'It is kept in this browser. A file takes it to another one.'), el('p', 'pairs', save, restore), file, said),
+    el('section', '', el('h3', '', 'My collection'), el('p', '', 'Your cards, cups and settings are kept in this browser. A file takes them to another one.'), el('p', 'pairs', save, restore), file, said),
     el('section', '', el('h3', '', 'About'), about, credits, el('p', 'version', `Version ${VERSION}`)),
   );
 }

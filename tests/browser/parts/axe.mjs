@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
+import { dayOf } from '../../../src/daily.js';
+import { cupsOf } from '../choices.mjs';
 import { SIDES } from '../harness.mjs';
 
 // Accessibility rules of axe-core on every screen a visitor can open, at phone and laptop size.
@@ -32,6 +34,22 @@ export default [{
     await scan(page, 'home page');
     await click('#help');
     await scan(page, 'how to play');
+  },
+}, {
+  name: "axe: today's cup and your ranking",
+  seconds: 10, skip,
+  async run(page) {
+    const { evaluate, until, navigate } = page, songs = JSON.parse(await readFile(new URL('../../../anime/data/data.json', import.meta.url), 'utf8')).songs.filter((song) => song.o <= 24);
+    const now = new Date(), yesterday = dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12));
+    await navigate('');
+    await until('document.querySelector("#today a")');
+    await evaluate(`localStorage.setItem('bias-roulette.daily.v1', '{"v":1,"done":["${dayOf(now)}","${yesterday}"],"cups":{}}'); localStorage.setItem('anime.cup', ${JSON.stringify(cupsOf(songs, 4))}); 0`);
+    await navigate('?played');
+    await until('document.querySelector("#today small")');
+    await scan(page, 'home page with days in a row');
+    await navigate('anime/#collection=ranking');
+    await until('document.querySelectorAll("#colRanking li").length > 4');
+    await scan(page, 'your ranking');
   },
 }, ...SIDES.map((side) => ({
   name: `axe: ${side.id}`,

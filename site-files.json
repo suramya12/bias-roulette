@@ -19,6 +19,7 @@
   "src/passport.js",
   "src/passport-picture.js",
   "src/progress.js",
+  "src/ranking.js",
   "src/share-card.js",
   "src/share-picture.js",
   "src/sound.js",
