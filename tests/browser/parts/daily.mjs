@@ -267,10 +267,12 @@ export default [{
     const seen = await evaluate(`(async () => {
       const out = {};
       for (const id of ${JSON.stringify(own.map((set) => set.id))}) {
+        const page = document.querySelector('#colItem'), turned = async (hidden) => { while (page.hidden !== hidden) await new Promise((done) => setTimeout(done, 20)); }; // the first set waits for its songs
         document.querySelector('#colSets [data-open="' + id + '"]').click();
-        await new Promise(requestAnimationFrame);
+        await turned(false);
         out[id] = [...document.querySelectorAll('#colRest .name-btn')].map((node) => node.textContent.trim());
         document.querySelector('#colBack').click();
+        await turned(true);
         await new Promise((done) => setTimeout(done, 60));
       }
       return out;
