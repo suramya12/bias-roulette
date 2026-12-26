@@ -22,6 +22,7 @@ export function readColors(node = document.body) {
  *   count      how many ticks
  *   label(i)   the name at tick i
  *   mark(i)    optional: a letter or number that stands outside the rim at tick i, else null
+ *   won(i)     optional: the tick is long and in the colour, like on the small dial
  */
 export class Dial {
   /**
@@ -211,22 +212,23 @@ export class Dial {
     const smear = speed / 60 * 0.6 * pitch, short = clamp(pitch * 0.8, 9, 16), long = short * 2.1;
 
     // Ticks: long where a letter begins. A tick that moves is drawn as wide as its way in one frame, so nothing flickers.
-    const plain = [], marked = [], marks = [];
+    const plain = [], marked = [], marks = [], won = [];
     for (let k = Math.ceil(p - span); k <= Math.floor(p + span); k++) {
       const mark = band?.mark?.(mod(k, count)), a = a0 + dir * (k - p) * da;
-      (mark ? marked : plain).push(a);
+      (band?.won?.(mod(k, count)) ? won : mark ? marked : plain).push(a);
       if (mark) marks.push([mark, a, Math.abs(k - p) * pitch]);
     }
-    const ring = (list, length, width, alpha, blurred) => {
+    const ring = (list, length, width, alpha, blurred, color = ink) => {
       if (!list.length) return;
       const r = R - length / 2, half = (width + blurred) / 2 / r;
-      ctx.strokeStyle = ink; ctx.lineWidth = length; ctx.globalAlpha = Math.max(0.05, alpha * width / (width + blurred));
+      ctx.strokeStyle = color; ctx.lineWidth = length; ctx.globalAlpha = Math.max(0.05, alpha * width / (width + blurred));
       ctx.beginPath();
       for (const a of list) { ctx.moveTo(cx + r * Math.cos(a - half), cy + r * Math.sin(a - half)); ctx.lineTo(cx + r * Math.cos(a + half), cy + r * Math.sin(a + half)); }
       ctx.stroke();
     };
     ring(plain, short, 1.4, 0.55, Math.min(smear, pitch));
     ring(marked, long, 1.8, 0.55 + 0.45 * this.fade, smear);
+    ring(won, long, 3, this.fade, smear, colors.accent);
 
     const write = (text, r, a) => { ctx.save(); ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); ctx.rotate(a - a0); ctx.fillText(text, 0, 0); ctx.restore(); };
     ctx.textBaseline = 'middle';
@@ -277,6 +279,24 @@ export class Dial {
   }
 }
 
+/** A whole dial, still, on any canvas: its middle at x, y. colors: from readColors(). */
+export function drawWhole(ctx, { x: cx, y: cy, R, colors, count, won }) {
+  ctx.fillStyle = colors.face; ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+  const width = clamp(TAU * R / count * 0.34, R * 0.006, R * 0.014);
+  for (const mine of [false, true]) {
+    ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? width * 1.7 : width;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      if (!!won(i) !== mine) continue;
+      const a = TAU * i / count - Math.PI / 2, x = Math.cos(a), y = Math.sin(a), out = R * 0.955, long = R * (mine ? 0.2 : 0.055);
+      ctx.moveTo(cx + out * x, cy + out * y); ctx.lineTo(cx + (out - long) * x, cy + (out - long) * y);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
 /**
  * The whole dial, small and still, for the Collection: one tick for each name, the ones that are won long and in colour.
  * -> { node, draw({ count, won(i) }) }. The caller gives node its size, and may put a hub in its middle.
@@ -290,22 +310,10 @@ export function createSmallDial() {
     shown = what;
     const size = node.clientWidth;
     if (!shown || !size) return;
-    const dpr = Math.min(devicePixelRatio || 1, 3), ctx = node.getContext('2d'), colors = readColors(node), R = size / 2, { count, won } = shown;
+    const dpr = Math.min(devicePixelRatio || 1, 3), ctx = node.getContext('2d'), R = size / 2;
     node.width = node.height = Math.round(size * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = colors.face;
-    ctx.beginPath(); ctx.arc(R, R, R, 0, TAU); ctx.fill();
-    const width = clamp(TAU * R / count * 0.34, 1.1, 2.4);
-    for (const mine of [false, true]) {
-      ctx.strokeStyle = mine ? colors.accent : colors.ink; ctx.globalAlpha = mine ? 1 : 0.5; ctx.lineWidth = mine ? width * 1.7 : width;
-      ctx.beginPath();
-      for (let i = 0; i < count; i++) {
-        if (!!won(i) !== mine) continue;
-        const a = TAU * i / count - Math.PI / 2, x = Math.cos(a), y = Math.sin(a), out = R * 0.955, long = R * (mine ? 0.2 : 0.055);
-        ctx.moveTo(R + out * x, R + out * y); ctx.lineTo(R + (out - long) * x, R + (out - long) * y);
-      }
-      ctx.stroke();
-    }
+    drawWhole(ctx, { x: R, y: R, R, colors: readColors(node), ...shown });
   }
   new ResizeObserver(() => draw()).observe(node);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());

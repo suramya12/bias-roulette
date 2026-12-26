@@ -88,6 +88,9 @@ img { display: block; }
 .side #hub.long #hubLabel { font-size: min(24px, 2vw); }
 .short #hubLabel { font-size: 24px; }
 .short #hub.long #hubLabel { font-size: 18px; }
+#hub.lines #hubLabel { width: min-content; min-width: 6.2em; font-size: min(24px, 6.6vw); line-height: 1.08; text-align: center; white-space: normal; }
+.side #hub.lines #hubLabel { font-size: min(24px, 2vw); }
+.short #hub.lines #hubLabel { font-size: 18px; }
 #hub[aria-disabled=true] #hubLabel { opacity: .6; }
 .dark-hub { --hub: var(--dark); }
 .dark-hub #hub { background: var(--dark); color: var(--on-dark); }
