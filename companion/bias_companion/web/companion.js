@@ -110,7 +110,7 @@ function listen() {
 
 function mount() {
   document.body.append(status.spoken);
-  status.mount(document.querySelector('.top, body > header'));
+  status.mount(document.querySelector(HEADER));
   panel.mount();
   document.querySelector('.col-tools')?.after(collection.node); // goes with the list when one card is open
   document.querySelector('#tab-collection')?.addEventListener('click', () => { collection.reset(); collection.render(state); });
@@ -120,5 +120,15 @@ function mount() {
   addEventListener('pagehide', () => events.close());
   addEventListener('pageshow', (event) => { if (event.persisted) listen(); });
 }
-// The game draws its page from a module that runs after this one.
-addEventListener('DOMContentLoaded', mount, { once: true });
+// The game draws its page from a module that runs after this one, and that waits for its font first.
+const HEADER = '.top, body > header';
+function whenDrawn() {
+  if (document.querySelector(HEADER)) { mount(); return; }
+  const watch = new MutationObserver(() => {
+    if (!document.querySelector(HEADER)) return;
+    watch.disconnect();
+    mount();
+  });
+  watch.observe(document.body, { childList: true, subtree: true });
+}
+addEventListener('DOMContentLoaded', whenDrawn, { once: true });

@@ -23,7 +23,7 @@ const markup = () => `
     </div>
   </div>
   <div class="chart-head">
-    <div class="range" role="group" aria-label="Pick from">${RANGES.map((n) => `<button class="choice-btn" id="r${n}" type="button" aria-pressed="false">Top ${n}</button>`).join('')}</div>
+    <div class="range" role="group" aria-label="Part of the chart">${RANGES.map((n) => `<button class="choice-btn" id="r${n}" type="button" aria-pressed="false">Top ${n}</button>`).join('')}</div>
     <label class="tick"><input id="chartAuto" type="checkbox"><span>Keep playing</span></label>
   </div>
   <ol class="chart rows" id="chart"></ol>

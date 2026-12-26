@@ -177,7 +177,7 @@ async function checkPlace(page, home, place, state, words) {
         for (const one of header.children) {
           const box = one.getBoundingClientRect();
           if (!box.width) continue;
-          if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className);
+          if (box.left < 0 || box.right > innerWidth + 1) wrong.push('outside: ' + one.className + ', ' + Math.round(box.left) + ' to ' + Math.round(box.right) + ', room ' + header.dataset.coRoom);
           for (const button of one.querySelectorAll('button')) { const inner = button.getBoundingClientRect(); if (inner.width && (inner.left < box.left - 1 || inner.right > box.right + 1)) wrong.push('out of its group: ' + button.textContent.trim()); }
           if (one !== control && box.left < mine.right && mine.left < box.right && box.top < mine.bottom && mine.top < box.bottom) wrong.push('covered: ' + one.className);
         }
@@ -260,7 +260,9 @@ async function controls(companion) {
     for (let y = top - 260; y < top + 420; y += 40) {
       await ev(`document.querySelector('#top100').scrollTo({ top: ${y}, behavior: 'instant' })`); await frame();
       const [covers, where] = await ev(`(() => {
-        const video = document.querySelector('#tPlayer iframe').getBoundingClientRect(), one = document.querySelector('#openSaved').getBoundingClientRect(), header = document.querySelector('.top');
+        const whole = document.querySelector('#tPlayer iframe').getBoundingClientRect(), box = document.querySelector('#top100').getBoundingClientRect();
+        const video = { left: whole.left, right: whole.right, top: Math.max(whole.top, box.top), bottom: Math.min(whole.bottom, box.bottom) }; // what the box it scrolls in shows of it
+        const one = document.querySelector('#openSaved').getBoundingClientRect(), header = document.querySelector('.top');
         return [one.left < video.right && video.left < one.right && one.top < video.bottom && video.top < one.bottom, JSON.stringify([document.querySelector('#top100').scrollTop, header.className, header.getBoundingClientRect(), one, video])];
       })()`);
       assert.equal(covers, false, `${w} x ${h}: the control covers the video at ${where}`);

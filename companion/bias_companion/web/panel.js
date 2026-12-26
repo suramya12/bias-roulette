@@ -127,7 +127,7 @@ export function createPanel(onLook) {
     location.reload(); // the game reads its progress when it starts
   }));
   const progressBox = el('section', { hidden: true }, title('Progress from the public site'),
-    note('Your cards there and here are separate. Export your progress there, then add the file here. Nothing you have here is lost.'),
+    note('Your cards there and here are separate. Save them to a file there, in Settings, then add the file here. Nothing you have here is lost.'),
     el('div', { className: 'co-line' }, file, el('label', { className: 'co-btn', htmlFor: 'coProgress', textContent: 'Add a progress file' })));
 
   // ---------- where it all goes ----------
