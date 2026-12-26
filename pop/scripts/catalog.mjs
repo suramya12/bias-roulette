@@ -3,7 +3,7 @@
 // A line is never removed and its id never changes: visitors' saved cards are stored by video id.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { ROOT, key } from './lib.mjs';
+import { ROOT, fold, key } from './lib.mjs';
 
 const FILE = join(ROOT, 'data/catalog.json');
 export const KINDS = ['mv', 'performance', 'special', 'lyric', 'visualizer'];
@@ -37,6 +37,39 @@ export function problems({ songs }, acts) {
   }
   return out;
 }
+
+const flat = (s) => fold(s).replace(/[^a-z0-9\u0080-\uffff]+/g, '');
+const ALIASES = { pink: 'P!nk', cassie: 'Cassie Ventura', cherylcole: 'Cheryl', zaynmalik: 'ZAYN', laliesposito: 'Lali', lolaindigo: 'Lola Índigo' };
+const GUEST = /\s*[([]?\b(?:ft|feat|featuring)\b\.?.*$/i;
+const JOIN = /\s*[,&+/]\s*|\s+(?:x|and|y|e|vs\.?|con|with)\s+/i;
+
+/**
+ * The acts a YouTube title names as lead artists: "Lady Gaga, Bruno Mars - Die With A Smile" names two,
+ * "Song - A, B" as well; whoever stands behind "ft." is a guest and is left out. `acts` is the set of known act names.
+ */
+export function leadActs(title, acts) {
+  const byKey = new Map([...acts].map((a) => [flat(a), a]));
+  for (const [k, a] of Object.entries(ALIASES)) if (acts.has(a)) byKey.set(k, a);
+  const find = (text) => {
+    const words = text.replace(GUEST, '').trim();
+    if (byKey.has(flat(words))) return [byKey.get(flat(words))];
+    const parts = words.split(JOIN).filter(Boolean), out = [];
+    // "Selena Gomez & The Scene" is one act: the longest run of parts that is a name wins.
+    for (let i = 0; i < parts.length;) {
+      let n = parts.length - i;
+      while (n && !byKey.has(flat(parts.slice(i, i + n).join(' and '))) && !byKey.has(flat(parts.slice(i, i + n).join('')))) n--;
+      if (n) out.push(byKey.get(flat(parts.slice(i, i + n).join(' and '))) || byKey.get(flat(parts.slice(i, i + n).join(''))));
+      i += n || 1;
+    }
+    return [...new Set(out)];
+  };
+  const pieces = title.replace(/\s*[([](?!\s*(?:ft|feat|featuring)\b)[^)\]]*[)\]]/gi, ' ').split(/\s+[-–—|:]\s*|\s*[|]\s*|:\s+|\s+["“]/).map((p) => p.trim());
+  if (pieces.length < 2) return [];
+  return find(pieces[0]).length ? find(pieces[0]) : pieces.slice(1).map(find).find((l) => l.length) || [];
+}
+
+/** Titles that name a still or looping picture; "Official Visual" and "Vizualizer" are not music videos. */
+export const isVisualizer = (title) => /\bvi[sz]uali[sz](?:er|ador)\b|\bofficial visuals?\b|\(visuals?\)/i.test(title) && !/\bvideo\b/i.test(title.replace(/\bvisual video\b/i, ''));
 
 /** Three figures are all the page shows ("1.23B"); the rest would only make the file heavier. */
 export function round3(n) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { format, problems, readCatalog, round3, score, wheels } from '../scripts/catalog.mjs';
+import { format, isVisualizer, leadActs, problems, readCatalog, round3, score, wheels } from '../scripts/catalog.mjs';
 import { ALL, BANDS } from '../scripts/roster.mjs';
 import { readJSON } from '../scripts/lib.mjs';
 
@@ -62,4 +62,24 @@ test('a duet is on both wheels, a band song on the wheel of its members, nothing
   assert.deepEqual([zayn.nSolo, zayn.nBand], [2, 1]);
   assert.deepEqual(sia.songs, [ID(1)]);
   assert.deepEqual([band.nBand, band.nSolo], [2, 0]);
+});
+
+test('every lead act a video title names is found, guests are not', () => {
+  const lead = (title) => leadActs(title, acts);
+  assert.deepEqual(lead('Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video)'), ['Lady Gaga', 'Bruno Mars']);
+  assert.deepEqual(lead('BAD BUNNY x ROSALÍA - LA NOCHE DE ANOCHE (Official Video)'), ['Bad Bunny', 'ROSALÍA']);
+  assert.deepEqual(lead('Rihanna And Kanye West And Paul McCartney - FourFiveSeconds'), ['Rihanna', 'Kanye West', 'Paul McCartney']);
+  assert.deepEqual(lead('Jason Derulo - Swalla (feat. Nicki Minaj & Ty Dolla $ign) (Official Music Video)'), ['Jason Derulo']);
+  assert.deepEqual(lead('Katy Perry ft. Nicki Minaj - Swish Swish'), ['Katy Perry']);
+  assert.deepEqual(lead('Selena Gomez & The Scene - Naturally'), ['Selena Gomez & The Scene']);
+  assert.deepEqual(lead('Wisin & Yandel, Romeo Santos - Aullando'), ['Wisin & Yandel', 'Romeo Santos']);
+  assert.deepEqual(lead('Dos Días - Natanael Cano, Peso Pluma (Video Oficial)'), ['Natanael Cano', 'Peso Pluma']);
+  assert.deepEqual(lead('Pink, Nate Ruess - Just Give Me a Reason'), ['P!nk']);
+  assert.deepEqual(lead('Queen Naija - Medicine (Official Video)'), []);
+  assert.deepEqual(lead('Sia'), []);
+});
+
+test('a visualizer is told from a music video by its title', () => {
+  for (const t of ['Bebe Rexha - Time (Official Visual)', 'Jennifer Lopez - BIRTHDAY (Official Vizualizer)', 'KAROL G - Papasito (Visualizer)']) assert.ok(isVisualizer(t), t);
+  for (const t of ['Bebe Rexha - Sacrifice (Official Music Video)', 'Imagine Dragons - Visual (Official Video)']) assert.ok(!isVisualizer(t), t);
 });
