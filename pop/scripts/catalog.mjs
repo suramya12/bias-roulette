@@ -1,0 +1,115 @@
+// The song list of the Pop & Latin side (data/catalog.json): every song with an official video, one line each.
+//   { id, t: title, by: act, with: [other lead acts here], y: year, up: upload date, kind, ch: channel, v: views }
+// A line is never removed and its id never changes: visitors' saved cards are stored by video id.
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { ROOT, fold, key } from './lib.mjs';
+
+const FILE = join(ROOT, 'data/catalog.json');
+export const KINDS = ['mv', 'performance', 'special', 'lyric', 'visualizer'];
+
+/** Two songs are the same when act and title key agree. */
+export const songKey = (s) => `${s.by}|${key(s.t)}`;
+
+/** One song per line, acts and years in order, so a change shows as one line in a diff. */
+export function format({ asOf, songs }) {
+  const order = [...songs].sort((a, b) => a.by.localeCompare(b.by, 'en') || (b.y || 0) - (a.y || 0) || a.t.localeCompare(b.t, 'en') || (a.id < b.id ? -1 : 1));
+  const line = ({ id, t, by, with: others, y, up, kind, ch, v }) => JSON.stringify({ id, t, by, ...(others?.length && { with: others }), ...(y && { y }), ...(up && { up }), ...(kind && { kind }), ...(ch && { ch }), ...(v && { v }) });
+  return `{"asOf":${JSON.stringify(asOf)},"songs":[\n${order.map(line).join(',\n')}\n]}\n`;
+}
+
+export const readCatalog = async (file = FILE) => JSON.parse(await readFile(file, 'utf8'));
+export const writeCatalog = async (catalog, file = FILE) => writeFile(file, format(catalog));
+
+/** What is wrong with a catalog; an empty list when it can be used. `acts` is the set of known act names. */
+export function problems({ songs }, acts) {
+  const out = [], ids = new Map();
+  for (const s of songs) {
+    const name = `${s.by} - ${s.t} (${s.id})`;
+    if (!/^[\w-]{11}$/.test(s.id || '')) out.push(`${name}: not a video id`);
+    if (ids.has(s.id)) out.push(`${name}: the video is listed twice, also as ${ids.get(s.id)}`);
+    ids.set(s.id, name);
+    if (!s.t?.trim() || s.t !== s.t.trim() || /\s[-–|]$|[\u200b\u200c\u200e\u200f\u2060\ufeff]/.test(s.t)) out.push(`${name}: no clean title`);
+    if (/\b(?:official (?:music |lyric )?video|video oficial|visuali[sz]er|lyric video)\b/i.test(s.t)) out.push(`${name}: the title still says what kind of video it is`);
+    for (const a of [s.by, ...(s.with || [])]) if (!acts.has(a)) out.push(`${name}: unknown act ${a}`);
+    if (s.with?.includes(s.by)) out.push(`${name}: ${s.by} is named twice`);
+    if (s.kind && !KINDS.includes(s.kind)) out.push(`${name}: unknown kind ${s.kind}`);
+  }
+  return out;
+}
+
+const flat = (s) => fold(s).replace(/[^a-z0-9\u0080-\uffff]+/g, '');
+const ALIASES = { pink: 'P!nk', cassie: 'Cassie Ventura', cherylcole: 'Cheryl', zaynmalik: 'ZAYN', laliesposito: 'Lali', lolaindigo: 'Lola Índigo' };
+const GUEST = /\s*[([]?\b(?:ft|feat|featuring)\b\.?.*$/i;
+const JOIN = /\s*[,&+/]\s*|\s+(?:x|and|y|e|vs\.?|con|with)\s+/i;
+
+/**
+ * The acts a YouTube title names as lead artists: "Lady Gaga, Bruno Mars - Die With A Smile" names two,
+ * "Song - A, B" as well; whoever stands behind "ft." is a guest and is left out. `acts` is the set of known act names.
+ */
+export function leadActs(title, acts) {
+  const byKey = new Map([...acts].map((a) => [flat(a), a]));
+  for (const [k, a] of Object.entries(ALIASES)) if (acts.has(a)) byKey.set(k, a);
+  const find = (text) => {
+    const words = text.replace(GUEST, '').trim();
+    if (byKey.has(flat(words))) return [byKey.get(flat(words))];
+    const parts = words.split(JOIN).filter(Boolean), out = [];
+    // "Selena Gomez & The Scene" is one act: the longest run of parts that is a name wins.
+    for (let i = 0; i < parts.length;) {
+      let n = parts.length - i;
+      while (n && !byKey.has(flat(parts.slice(i, i + n).join(' and '))) && !byKey.has(flat(parts.slice(i, i + n).join('')))) n--;
+      if (n) out.push(byKey.get(flat(parts.slice(i, i + n).join(' and '))) || byKey.get(flat(parts.slice(i, i + n).join(''))));
+      i += n || 1;
+    }
+    return [...new Set(out)];
+  };
+  const pieces = title.replace(/\s*[([](?!\s*(?:ft|feat|featuring)\b)[^)\]]*[)\]]/gi, ' ').split(/\s+[-–—|:]\s*|\s*[|]\s*|:\s+|\s+["“]/).map((p) => p.trim());
+  if (pieces.length < 2) return [];
+  return find(pieces[0]).length ? find(pieces[0]) : pieces.slice(1).map(find).find((l) => l.length) || [];
+}
+
+/** Titles that name a still or looping picture; "Official Visual" and "Vizualizer" are not music videos. */
+export const isVisualizer = (title) => /\bvi[sz]uali[sz](?:er|ador|ar)\b|\bofficial visuals?\b|\(visuals?\)|\([áa]lbum visual\)/i.test(title) && !/\bvideo\b/i.test(title.replace(/\bvisual video\b/i, ''));
+
+/** Three figures are all the page shows ("1.23B"); the rest would only make the file heavier. */
+export function round3(n) {
+  if (!(n >= 1000)) return Math.round(n || 0);
+  const unit = 10 ** (Math.floor(Math.log10(n)) - 2);
+  return Math.round(n / unit) * unit;
+}
+
+/**
+ * The scored songs, best first. `streams(act, titleKey)` and `views(id)` answer with numbers or 0.
+ * An act and its title key have their streams counted once, for the video with the most views.
+ */
+export function score(songs, { streams, views }) {
+  const rows = songs.map((s) => ({ ...s, v: views(s.id) || s.v || 0 })).sort((a, b) => b.v - a.v);
+  const taken = new Set();
+  for (const s of rows) {
+    const k = songKey(s), others = (s.with || []).map((a) => streams(a, key(s.t)));
+    s.s = taken.has(k) ? 0 : Math.max(streams(s.by, key(s.t)), ...others, 0);
+    taken.add(k);
+  }
+  for (const s of rows) s.score = (s.s + s.v) / 2;
+  rows.sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
+  rows.forEach((s, i) => { s.o = i + 1; });
+  return rows;
+}
+
+/** Every artist card with the songs of its wheel: own songs, songs it leads with somebody, songs of its bands. */
+export function wheels(rows, roster) {
+  const of = new Map();
+  const add = (act, s) => { if (!of.has(act)) of.set(act, []); of.get(act).push(s); };
+  for (const s of rows) for (const a of [s.by, ...(s.with || [])]) add(a, s);
+  return roster.map((r) => {
+    const own = of.get(r.name) || [], seen = new Set(own.map((s) => s.id));
+    const band = r.bands.flatMap((b) => of.get(b) || []).filter((s) => !seen.has(s.id) && seen.add(s.id));
+    const sum = (list) => list.reduce((t, s) => t + s.score, 0);
+    const group = r.kind === 'group';
+    return {
+      name: r.name, weight: sum(own) + sum(band) / 3,
+      nBand: group ? own.length : band.length, nSolo: group ? 0 : own.length,
+      songs: [...own, ...band].sort((a, b) => a.o - b.o).map((s) => s.id),
+    };
+  });
+}
