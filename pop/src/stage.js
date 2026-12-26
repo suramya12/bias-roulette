@@ -49,11 +49,12 @@ const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const side = W > H * 1.05, short = side && H < 520, names = level === 'idle' || level === 'landed' ? 1 : 0;
   if (!side) {
-    const wide = W >= 600, tight = H < 720, head = 104 + top, hubTop = H - clamp(H * 0.2, 112, 184), R = Math.max(W * 1.25, 440);
-    const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), away: H + 60 }[level] ?? hubTop - 54;
+    const wide = W >= 600, tight = H < 720, head = 104 + top, R = Math.max(W * 1.25, 440), low = H < 800 && !names; // on a phone that is not tall the dial sinks when there is something to read above it
+    const hubTop = H - (low ? clamp(H * 0.12, 64, 88) : clamp(H * 0.2, 112, 184));
+    const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), away: H + 60 }[level] ?? hubTop - (low ? 40 : 54);
     const out = names ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
     return {
-      geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, names, out, label: wide ? 17 : 14, mark: 15, text: [W / 2, (hubTop + H) / 2] },
+      geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, names, out, label: wide ? 17 : 14, mark: 15, wordX: W / 2, wordY: (hubTop + H) / 2 },
       area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 48, 720), nameB: rim - out - 16, line: rim, pictureW: Math.min(W, 500) },
     };
   }
@@ -65,7 +66,7 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const nameX = level === 'landed' ? x + pictureW + (short ? 24 : 40) : x;
   return {
     geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, names: level === 'idle' ? 1 : 0, out: names ? rim - nameX : 16,
-      label: short ? 14 : 17, mark: short ? 14 : 17, text: [W - hubW / 2 + (short ? 4 : 8), line] },
+      label: short ? 14 : 17, mark: short ? 14 : 17, wordX: W - hubW / 2 + (short ? 4 : 8), wordY: line },
     area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - (short ? 34 : 42), /* the letters stand outside the rim */ h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
   };
 }
@@ -83,7 +84,7 @@ export function measure() {
 /** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
 export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
-  let current = null, area = null, text = [0, 0], pressed = -Infinity;
+  let current = null, area = null, pressed = -Infinity;
   const quiet = () => reduced.matches || document.hidden;
 
   const dial = new Dial(canvas, {
@@ -105,9 +106,9 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
       if (await moving(desk, dial.turning.settle()) !== null && moved) desk.on.turned?.(dial.turning.index);
     },
     tap(by) { if (current.on.turned) current.turn(by); else dial.turning.settle(); },
-    geo({ cx, cy, R, hub: radius, up }) {
+    geo({ cx, cy, R, hub: radius, up, wordX, wordY }) {
       Object.assign(hub.style, { left: `${cx - radius}px`, top: `${cy - radius}px`, width: `${radius * 2}px`, height: `${radius * 2}px` });
-      Object.assign(label.style, { left: `${text[0] - cx + radius}px`, top: `${text[1] - cy + radius}px` });
+      Object.assign(label.style, { left: `${wordX - cx + radius}px`, top: `${wordY - cy + radius}px` });
       Object.assign(tuner.style, { left: `${up ? cx : cx - R + 14}px`, top: `${up ? cy - R + 14 : cy}px` });
     },
   });
@@ -128,10 +129,10 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
 
   function place(ms = 0) {
     const { W, H } = view, { level } = current.state, { geo, area: box } = layout(level, W, H, view);
-    area = box; text = geo.text;
+    area = box;
     for (const name of ['side', 'short', 'tight']) root.classList.toggle(name, box[name]);
     root.classList.toggle('up', !box.side);
-    for (const [name, value] of Object.entries({ head: box.head, x: box.x, w: box.w, h: box.h, 'name-x': box.nameX, 'name-w': box.nameW, 'name-b': box.nameB, line: box.line, picture: box.pictureW, hub: hub.hidden ? 0 : W - geo.text[0] })) root.style.setProperty(`--${name}`, `${Math.round(value * 10) / 10}px`);
+    for (const [name, value] of Object.entries({ head: box.head, x: box.x, w: box.w, h: box.h, 'name-x': box.nameX, 'name-w': box.nameW, 'name-b': box.nameB, line: box.line, picture: box.pictureW, hub: hub.hidden ? 0 : W - geo.wordX, word: hub.hidden ? 0 : H - geo.wordY })) root.style.setProperty(`--${name}`, `${Math.round(value * 10) / 10}px`);
     tuner.setAttribute('aria-orientation', box.side ? 'vertical' : 'horizontal');
     dial.resize(W, H);
     dial.place(geo, ms);

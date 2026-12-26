@@ -1,0 +1,57 @@
+// The lines under the video in Spin: title, who it is by, "New in your collection", another song. All of them are in
+// sight when the video starts, on a small phone too. When they do not fit they first stand closer, then a long list of
+// names is counted ("and 3 more"), and the show a song is from, which was just on the dial, is left out. In a window that is still too low the last line fades out: the page goes on below.
+import { byline, el } from './cards.js';
+import { split } from './type.js';
+
+export const watchMarkup = `
+  <div class="watch" hidden>
+    <div class="player-slot"><div class="player"></div></div>
+    <div class="watch-text">
+      <h2></h2>
+      <p class="by"></p>
+      <div class="after"><p class="new" hidden>New in your collection</p><button class="text-btn another" type="button"></button></div>
+    </div>
+  </div>`;
+
+/** Who a song is by, in short: of many singers the first. A song from a show without the show: the dial just stood on it. */
+export function shortBy(song, model) {
+  const { singers = [] } = song;
+  return singers.length > 2 ? byline({ by: model.by, detail: `${singers[0]} and ${singers.length - 1} more` }) : singers.length ? byline(model) : model.by;
+}
+
+const written = new WeakMap(); // section -> what it says
+/** model: of the song (cards.js). another: the words on the button, or null when there is no other song. */
+export function writeWatch(section, { song, model, isNew, another }) {
+  const $ = (s) => section.querySelector(`.watch ${s}`), [title, note] = split(model.title), heading = $('h2');
+  heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
+  heading.classList.toggle('long', title.length > 22);
+  $('.new').hidden = !isNew;
+  $('.another').hidden = !another;
+  written.set(section, { by: [byline(model), byline(model), shortBy(song, model)], another });
+  dress(section, 0);
+}
+function dress(section, step) {
+  const { by, another } = written.get(section);
+  section.querySelector('.watch').classList.toggle('close', step > 0);
+  section.querySelector('.another').textContent = step ? 'Another song' : another;
+  section.querySelector('.by').textContent = by[step];
+}
+/** Make it fit into the section as it is now. For a video on screen: the page is laid out for it. */
+export function fitWatch(section) {
+  if (!written.has(section)) return;
+  for (let step = 0; step < 3; step++) {
+    dress(section, step);
+    if (section.scrollHeight <= section.clientHeight + 1) break;
+  }
+  hint(section);
+}
+/** Is there more below? */
+function hint(section) {
+  section.classList.toggle('more', section.scrollHeight - section.clientHeight - section.scrollTop > 4);
+}
+/** Once: the hint follows the scrolling, and what the player writes under itself. */
+export function followWatch(section) {
+  section.addEventListener('scroll', () => hint(section), { passive: true });
+  new ResizeObserver(() => hint(section)).observe(section.querySelector('.watch'));
+}

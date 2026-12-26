@@ -65,7 +65,7 @@ export function creditLine(portrait) {
   const href = safeUrl(portrait.page, CREDIT_HOSTS), text = portrait.author;
   if (!portrait.mv) p.append('Photo: ');
   p.append(href ? Object.assign(el('a', '', text), { href, target: '_blank', rel: 'noopener noreferrer' }) : text);
-  if (!portrait.mv) p.append(`, ${portrait.license}, cropped`);
+  if (!portrait.mv) p.append(', ', el('span', 'licence', portrait.license), ', cropped');
   return p;
 }
 

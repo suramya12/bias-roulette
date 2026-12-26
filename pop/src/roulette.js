@@ -6,11 +6,12 @@
 // moves (stage.js), so leaving the page or the mode in the middle never changes a result: the round ends unseen, and its
 // video waits, silent, for the visitor to come back.
 import * as G from './game.js';
-import { byline, el, reduced, songModel } from './cards.js';
-import { bare, byLetter, fitName, initial, split } from './type.js';
+import { el, reduced, songModel } from './cards.js';
+import { bare, byLetter, fitName, initial } from './type.js';
 import { createPicture, photoOf } from './picture.js';
 import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
+import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
 
@@ -26,15 +27,7 @@ const markup = () => `
     <p class="name"></p>
     <p class="pairs aside" hidden><button class="text-btn rest" type="button">Can’t choose</button><button class="text-btn restart" type="button">Start over</button></p>
   </div>
-  <div class="watch" hidden>
-    <div class="player-slot"><div class="player"></div></div>
-    <div class="watch-text">
-      <h2></h2>
-      <p class="by"></p>
-      <p class="new" hidden>New in your collection</p>
-      <button class="text-btn another" type="button"></button>
-    </div>
-  </div>
+  ${watchMarkup}
   <p class="sr-only said" role="status"></p>`;
 
 let game;
@@ -55,6 +48,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   const readout = $('.readout'), nameNode = $('.name'), hint = $('.hint'), over = $('.over'), take = $('.take');
   const picture = createPicture();
   readout.prepend(picture.node);
+  followWatch(section);
   if (!artists.length) {
     hint.textContent = `There are no ${noun}s here yet.`;
     return { stop() {} };
@@ -84,8 +78,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
   function room() {
     const { side, short, tight, wide, head, nameW, nameB } = desk.area;
     if (!side) {
-      const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60;
-      if (list) return { w: nameW, h: nameB - head - list - 40, top: 100 };
+      const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60 + (over.textContent ? 28 : 0); // with the two buttons under it
+      if (list) return { w: nameW, h: nameB - head - list, top: 100 };
       return landed ? { w: nameW, h: block || Math.max(56, Math.min(150, innerHeight * 0.17)), top: wide ? 144 : tight ? 72 : 120 } : { w: nameW, h: nameB - head - 60, top: wide ? 200 : 144 };
     }
     return { w: nameW, h: nameB - head - (short ? 36 : 56), top: short ? 88 : 200 };
@@ -140,6 +134,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
       return true;
     },
     place() {
+      if (phase === 'watch' && !away()) fitWatch(section);
       const { text } = shown;
       if (!text) return;
       if (artist && readout.classList.contains('landed') && !readout.classList.contains('duel')) setArtist();
@@ -302,17 +297,12 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     if (mine !== turn) return;
     phase = 'watch';
     screen(true);
-    const [title, note] = split(song.t), heading = $('.watch h2');
-    heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
-    heading.classList.toggle('long', title.length > 22);
-    $('.watch .by').textContent = byline(model);
-    $('.watch .new').hidden = !isNew;
-    const other = $('.another');
-    other.hidden = songsOf(artist).length < 2;
-    other.textContent = noun === 'title' ? 'Another song from it' : artist.name.length > 16 ? 'Another of their songs' : `Another ${artist.name} song`;
+    const another = noun === 'title' ? 'Another song from it' : artist.name.length > 16 ? 'Another of their songs' : `Another ${artist.name} song`;
+    writeWatch(section, { song, model, isNew, another: list > 1 ? another : null });
     desk.hub('Spin again', press, { dark: true });
     desk.level('watch');
     section.scrollTop = 0;
+    fitWatch(section);
     engrave(bandOf.artists(), artists.indexOf(artist), { soft: true });
     say(`${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
     // The visitor may have gone to another mode during the round: never start sound in a hidden section.
@@ -367,10 +357,11 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     const best = Math.max(1, ...duel.hits);
     $('.finalists').replaceChildren(...Array.from({ length: duel.needed }, (_, f) => {
       if (f >= duel.fin.length) return el('li', 'empty', `Finalist ${f + 1}`);
+      const words = bare(nameOf(items[duel.fin[f]])), name = el('b', words.length > 20 ? 'long' : '', words);
       const marks = el('span', 'hits', ...Array.from({ length: duel.target }, (_, k) => el('i', k < duel.hits[f] ? 'on' : '')));
       marks.setAttribute('role', 'img');
       marks.setAttribute('aria-label', `${duel.hits[f]} of ${duel.target}`);
-      return el('li', duel.hits[f] === best ? 'lead' : '', el('b', '', bare(nameOf(items[duel.fin[f]]))), marks);
+      return el('li', duel.hits[f] === best ? 'lead' : '', name, marks);
     }));
   }
   /** One spin of the showdown. */
@@ -380,8 +371,8 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     const pace = fast ? { least: 12, seconds: 0.9 } : drawing ? { least: Math.min(40, items.length * 2), seconds: 2.6, flick } : { least: 12, seconds: 2, flick };
     if (!await spin(at, mine, pace)) return;
     const name = nameOf(items[event.index]);
-    setName(name);
     renderDuel();
+    setName(name); // the room it has depends on the list
     if (!unseen()) sound.clack();
     if (event.won) {
       if (!fast) await look(LOOK_SONG);

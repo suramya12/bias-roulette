@@ -51,8 +51,8 @@ export class Dial {
   }
 
   /**
-   * Go to another place: { up, cx, cy, R, hub, pitch, names, out, label, mark }. up: the pointer is at the top, else at
-   * the left. hub: radius of the hub. pitch: pixels between ticks. names: 0 or 1. out: how far the pointer sticks out.
+   * Go to another place: { up, cx, cy, R, hub, pitch, names, out, label, mark, wordX, wordY }. up: the pointer is at the top, else at
+   * the left. hub: radius of the hub. pitch: pixels between ticks. names: 0 or 1. out: how far the pointer sticks out. wordX, wordY: the middle of the hub's word.
    */
   place(geo, ms = 0) {
     this.names = null; // the pointer draws back at once: where it was there may be a video now
@@ -110,7 +110,7 @@ export class Dial {
     let more = this.turning.frame(now);
     if (this.tween) {
       const { from, to, t0, ms } = this.tween, t = clamp((now - t0) / ms, 0, 1), e = 1 - (1 - t) ** 4, geo = { ...to };
-      for (const key of ['cx', 'cy', 'R', 'hub', 'pitch', 'names', 'out']) geo[key] = from[key] + (to[key] - from[key]) * e;
+      for (const key of ['cx', 'cy', 'R', 'hub', 'pitch', 'names', 'out', 'wordX', 'wordY']) geo[key] = from[key] + (to[key] - from[key]) * e;
       this.geo = geo;
       if (t === 1) this.tween = null; else more = true;
       this.hooks.geo?.(geo);

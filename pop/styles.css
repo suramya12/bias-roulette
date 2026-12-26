@@ -46,15 +46,17 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tight .landed .picture { margin-bottom: 8px; }
 .tight .landed .over { font-size: 17px; }
 .side .landed .picture { position: absolute; right: calc(100% + 40px); bottom: calc(var(--line) - var(--head) - var(--h) + 40px); width: var(--picture); }
-.side .landed .picture-box { flex: none; aspect-ratio: 4 / 5; }
-.side .landed .picture figcaption { width: max-content; max-width: calc(var(--w) - var(--x)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, or the picture would move up into the header */
+.side .landed .words .picture-box { flex: none; aspect-ratio: 4 / 5; }
+.side .landed .photo { height: calc(var(--picture) * 1.25 + 18px); } /* 4:5 with a credit of one line; a second line takes its height from the foot of the photo, not from the header */
+.side .landed .picture figcaption { width: max-content; max-width: calc(var(--w) - var(--x)); }
 .short .landed .picture { right: calc(100% + 24px); bottom: calc(var(--line) - var(--head) - var(--h) + 16px); }
 
 /* A showdown: the finalists where the picture was. */
 .finalists { text-align: left; }
-.finalists li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; border-top: 1px solid var(--rule); font-size: 17px; }
+.finalists li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; padding: 4px 0; border-top: 1px solid var(--rule); font-size: 17px; }
 .finalists li:last-child { border-bottom: 1px solid var(--rule); }
-.finalists b { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.finalists b { min-width: 0; font-weight: 500; line-height: 1.2; overflow-wrap: break-word; text-wrap: balance; }
+.finalists .long { font-stretch: 75%; }
 .finalists .lead b { font-weight: 600; }
 .finalists .empty { color: var(--mid); }
 .hits { display: flex; flex: none; gap: 8px; }
@@ -67,8 +69,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .up .duel :is(.over, .hint) { order: 2; }
 .up .duel .name { order: 3; padding: 0; }
 .tight .finalists li { min-height: 28px; font-size: 15px; }
+:is(.tight, .short) .finalists li { padding: 2px 0; }
+:is(.tight, .short) .finalists b { line-height: 1.1; }
 .tight .duel .text-btn { font-size: 15px; }
-.side .duel .finalists { position: absolute; right: calc(100% + 40px); bottom: 0; width: var(--picture); }
+/* It stands on the line of the pointer. When long names make it higher than the room above that line, it goes on below. */
+.side .duel .finalists { --room: calc(var(--line) - var(--head) - 8px); position: absolute; right: calc(100% + 40px); top: calc(100% - var(--room)); display: flex; flex-direction: column; justify-content: flex-end; width: var(--picture); min-height: var(--room); }
 .side .finalists li { min-height: 48px; font-size: 20px; }
 .side .duel .aside { position: absolute; left: 0; top: calc(100% + 16px); white-space: nowrap; }
 .short .duel .finalists { right: calc(100% + 24px); }
@@ -76,23 +81,35 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* ---------- watch ---------- */
 .up .watch .player-slot { width: min(100%, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; }
+/* The window is too low for all of it: the last line in sight fades, and the page scrolls. This stays under the video. */
+.more .watch-text::after { content: ""; position: sticky; bottom: 0; display: block; height: 40px; margin-top: -40px; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
 .up .watch-text { width: min(100% - 48px, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; padding: 16px 0; }
 .up:not(.tight) .player-slot:has(.auto-paused, .tap-to-play) :is(.auto-paused, .tap-to-play) { margin-inline: 24px; }
-.tight .watch-text { width: calc(100% - 48px); padding-top: 8px; }
-.tight .watch-text .new { margin-top: 4px; }
+.tight .watch .player-slot { width: min(100%, max(356px, (var(--h) - 180px) * 16 / 9)); } /* 356 is 200 high */
+.tight .watch-text { width: calc(100% - 48px); padding: 8px 0 0; }
+.tight .watch-text .new { margin-top: 8px; }
 .tight .watch-text .text-btn { margin-top: 0; }
 .tight .watch-text h2 { font-size: 28px; }
 .tight .watch-text h2.long { font-size: 20px; font-stretch: 75%; }
 .tight .watch-text .by { margin-top: 4px; font-size: 17px; }
-.side .watch { width: min(100% - var(--x) - 40px, max(280px, (var(--h) - 190px) * 16 / 9)); margin-left: var(--x); padding-bottom: 24px; }
+.side .watch { width: min(100% - var(--x) - 40px, max(280px, (var(--h) - 236px) * 16 / 9)); margin-left: var(--x); padding-bottom: 24px; }
 .side .watch-text { position: relative; padding-top: 24px; }
 .side .watch-text h2 { font-size: 56px; }
 .side .watch-text h2.long { font-size: 40px; }
-.short .watch { display: grid; grid-template-columns: minmax(200px, max(280px, (var(--h) - 24px) * 16 / 9)) minmax(140px, 1fr); gap: 16px; width: auto; margin-right: 8px; }
+.short .watch { display: grid; grid-template-columns: minmax(200px, max(280px, (var(--h) - 24px) * 16 / 9)) minmax(min(140px, 100% - 216px), 1fr); gap: 16px; width: auto; margin-right: 8px; }
 .short .watch-text { padding-top: 0; }
 .short .watch-text :is(h2, h2.long) { font-size: 20px; line-height: 1.15; }
 .short .watch-text .by { margin-top: 4px; font-size: 15px; }
 .short .watch-text .text-btn { font-size: 15px; }
+/* The same lines closer together, where they do not fit (watch.js). */
+.mode .close .watch-text { padding-top: 8px; }
+.mode .close .watch-text h2 { font-size: 20px; line-height: 1.1; }
+.side:not(.short) .close .watch-text h2 { font-size: 40px; }
+.side:not(.short) .close .watch-text h2.long { font-size: 28px; }
+.mode .close .watch-text .by { margin-top: 0; font-size: 15px; }
+.mode .close .watch-text .new { margin-top: 0; font-size: 14px; }
+.mode .close .watch-text .text-btn { margin-top: 0; font-size: 15px; }
+.close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 
 /* ---------- top 100 ---------- */

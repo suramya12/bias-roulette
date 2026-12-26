@@ -54,18 +54,18 @@ export function fitName(text, { w, h, top = 200 }) {
   const key = [text, Math.round(w), Math.round(h), top].join('/');
   if (fitted.has(key)) return fitted.get(key);
   const [main, note] = split(text), extra = note ? 44 : 0;
-  let best = null;
+  let best = null, measure;
   for (const long of [false, true]) {
     if (long && best?.size >= 54) break; // condensed only when it helps to read it
     for (const size of SIZES) {
       if (size > top || size <= best?.size) continue;
       const pen = penWith(`600 ${long ? 'condensed ' : ''}${size}px ${FAMILY}`);
-      const measure = (t) => pen.measureText(t).width - t.length * size * (long ? TIGHT_LONG : TIGHT) + size * 0.05;
+      measure = (t) => pen.measureText(t).width - t.length * size * (long ? TIGHT_LONG : TIGHT) + size * 0.05;
       const lines = balanced(main, w, measure);
       if (lines && lines.length <= (size >= 100 ? 2 : 4) && lines.length * size * 1.02 + extra <= h) { best = { size, lines, long, note }; break; }
     }
   }
-  best ??= { size: 22, lines: [main], long: true, note };
+  best ??= { size: 22, lines: balanced(main, w, measure) ?? [main], long: true, note }; // no room at all: never out at the side
   if (fitted.size > 400) fitted.clear();
   fitted.set(key, best);
   return best;
