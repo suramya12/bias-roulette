@@ -134,6 +134,9 @@ async function init(data) {
   // ---------- modes ----------
   reportPassport();
   const context = Object.freeze({
+    // How a mode asks for songs. Not every song has to be in memory: wait for the answer, and look nothing up in `data` yourself.
+    //   top: the Top 100, in rank order. songsOf(artist): the songs of one artist. allSongs(): every song that can be won here.
+    top: Object.freeze(G.top100(data.songs)), songsOf: async (artist) => songsOf(artist), allSongs: async () => deck.songs,
     side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear(), onGone: keepFocus }), desk: (section) => stage.desk(section),
