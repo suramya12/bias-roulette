@@ -13,7 +13,8 @@ import { announceVideo } from '../../src/events.js';
 
 /** Certainly no connection. `true` promises nothing: a cable is not yet the internet. */
 const offline = () => navigator.onLine === false;
-const VISIBLE = 0.6; // YouTube asks for more than half
+// YouTube asks for more than half
+const VISIBLE = 0.6;
 const ENDED = 0, PLAYING = 1, PAUSED = 2, BUFFERING = 3;
 const players = new Set();
 const recheck = () => { for (const player of players) player.check(); };
@@ -31,19 +32,22 @@ function watchPage() {
 const covered = (host) => [...document.querySelectorAll('dialog[open]')].some((dialog) => !dialog.contains(host));
 
 /**
- * Run fn now, or when the tab is on screen again. The newest call replaces one that still waits.
+ * Run fn now, or when the tab is on screen again and no sheet is open over it. The newest call replaces one that still waits.
  * Used for everything that must not happen behind the visitor's back: the next Auto round, scrolling.
  */
 export function createTabGate() {
   let waiting = null;
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !waiting) return;
+  function look() {
+    if (!waiting || document.hidden || document.querySelector('dialog[open]')) return;
     const fn = waiting;
     waiting = null;
     fn();
-  });
+  }
+  document.addEventListener('visibilitychange', look);
+  // after the sheet itself has heard of it: what was changed in it counts
+  document.addEventListener('close', () => setTimeout(look), true);
   return {
-    run(fn) { waiting = null; if (document.hidden) waiting = fn; else fn(); },
+    run(fn) { waiting = fn; look(); },
     cancel() { waiting = null; },
   };
 }
@@ -51,14 +55,19 @@ export function createTabGate() {
 export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart, onGone } = {}) {
   let player = null, generation = 0, pauseMessage = null, tapButton = null, observer = null;
   let ready = false;
-  let share = 0;       // how much of the player is on screen, 0 to 1
-  let wanted = false;  // play() was asked and has not started
-  let asked = false;   // YouTube was told to play, and not told to pause since
-  let held = false;    // paused here because something opened over it
+  // how much of the player is on screen, 0 to 1
+  let share = 0;
+  // play() was asked and has not started
+  let wanted = false;
+  // YouTube was told to play, and not told to pause since
+  let asked = false;
+  // paused here because something opened over it
+  let held = false;
   const visible = () => share > VISIBLE - 0.01 && !document.hidden && !host.closest('[hidden]');
 
   function clearAutoPaused() {
-    if (pauseMessage?.contains(document.activeElement)) onGone?.(); // Resume was pressed, and goes away
+    // Resume was pressed, and goes away
+    if (pauseMessage?.contains(document.activeElement)) onGone?.();
     pauseMessage?.remove(); pauseMessage = null;
   }
   function clearTap() {
@@ -114,7 +123,8 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart, 
       if (!valid() || failed) return;
       failed = true;
       stop();
-      generation = mine; // still this attempt: only its iframe is gone
+      // still this attempt: only its iframe is gone
+      generation = mine;
       const box = document.createElement('div');
       box.className = 'fallback';
       const text = document.createElement('p');
@@ -135,7 +145,8 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart, 
       onFail?.(token, { code });
     };
     if (!playable) return Promise.resolve().then(() => fail(2));
-    if (offline()) return Promise.resolve().then(() => fail('offline')); // YouTube's frame would stay empty and say nothing
+    // YouTube's frame would stay empty and say nothing
+    if (offline()) return Promise.resolve().then(() => fail('offline'));
     wanted = autoplay;
     let YT;
     try { YT = await loadApi(); } catch { fail('api'); return; }
@@ -157,7 +168,8 @@ export function createPlayer(host, { onEnd, onFail, onPlay, onBlocked, onStart, 
             if (!valid() || failed) return;
             if (e.data === ENDED || e.data === PAUSED) asked = false;
             if (e.data === ENDED) onEnd?.(token);
-            if (e.data === PLAYING || e.data === BUFFERING) asked = true; // also when started in the player itself
+            // also when started in the player itself
+            if (e.data === PLAYING || e.data === BUFFERING) asked = true;
             if (e.data !== PLAYING) return;
             clearTap();
             wanted = held = false;

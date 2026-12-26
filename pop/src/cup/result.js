@@ -92,8 +92,8 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     field.setAttribute('aria-label', 'Link to this cup');
     field.addEventListener('focus', () => field.select());
     shown.field = field;
-    // Today's cup is still to be played by whoever reads this, so it names no song.
-    const text = () => (today ? `Bias Roulette, ${config.label} cup of ${today.day}. ${shown.about}` : `My ${config.label} champion: ${spoken(shown.champion)}. ${shown.about}`);
+    // Today's cup is still to be played by whoever reads this, so it names no song. A champion who left the deck has no name.
+    const text = () => `${today ? `Bias Roulette, ${config.label} cup of ${today.day}. ` : shown.champion.gone ? '' : `My ${config.label} champion: ${spoken(shown.champion)}. `}${shown.about}`;
     const copy = async () => {
       try { await navigator.clipboard.writeText(today ? `${text()}\n${url}` : url); tell(`${today ? 'Text and link' : 'Link'} copied. Your friend plays the same cup and sees where you agree.`); } catch { field.focus(); tell('Copy the marked link.'); }
     };
@@ -115,7 +115,8 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
       }
       save.removeAttribute('aria-disabled');
     });
-    return [send, save];
+    // a picture of nobody is not one to keep
+    return shown.champion.gone ? [send] : [send, save];
   }
   /** A short answer under the buttons. isNew: with the mark of something that was won. */
   function tell(text, isNew = false) {

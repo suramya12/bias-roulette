@@ -86,3 +86,15 @@ test('a message a player pushed away comes back only when it was hardly seen', (
   players = []; later(250); later(250);
   assert.deepEqual(texts(), []);
 });
+
+test('two at once where there is room for one: they come one after the other', () => {
+  players = [[0, 116, 844, 390]]; // free: the first line at the top, 72 to 108, and nothing for a second one
+  showToast('one'); showToast('two');
+  later(16);
+  assert.deepEqual([texts(), host.dataset.at], [['one'], 'top']);
+  for (let i = 0; i < 12; i++) { later(250); assert.deepEqual([texts(), host.dataset.at], [['one'], 'top'], 'it stands still meanwhile'); }
+  later(250); later(16);
+  assert.deepEqual([texts(), host.dataset.at], [['two'], 'top']);
+  later(3300);
+  assert.deepEqual([texts(), frames.length + timers.length], [[], 0]);
+});

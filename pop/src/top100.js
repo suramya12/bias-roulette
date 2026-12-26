@@ -68,7 +68,7 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
   const numbers = (song) => [['Spotify streams', song.s], ['Video views', song.v]].filter(([, n]) => n > 0).map(([what, n]) => [what, G.fmt(n)]);
   function fill(li, song) {
     const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
-    const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+    const img = Object.assign(el('img'), { alt: '', width: 128, height: 72, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
     if (src) img.src = src;
     row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),

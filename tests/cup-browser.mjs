@@ -387,6 +387,10 @@ try {
         if (kind && side === 'pop') await page.until(`$('.cup-pair .photo,.cup-pair .words')`, 'photos');
         for (const played of long ? [0, 1, 2] : [0, 12, 14]) {
           while ((await page.played()) < played) await page.choose(played % 4 ? 0 : 1);
+          // The smallest phone on its side: whole titles, nothing on top of each other, and the page may scroll by a line.
+          await page.size(568, 320);
+          await noOverflow(page, `${side} ${kind} ${played} 568x320`); await noCutText(page, `${side} ${kind} ${played} 568x320`);
+          await page.shot(`small-${side}-${kind}-${long ? 'long' : 'drawn'}-${played}`);
           for (const [w, h] of SIZES) {
             await page.size(w, h);
             const where = `${long ? (kind ? 'shortest ' : long === 2 ? 'longest makers, ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
@@ -396,6 +400,8 @@ try {
             const pictures = await page.ev(`$$('.cup-pair .cup-picture').map(n=>{const r=n.getBoundingClientRect();return {w:r.width,h:r.height,left:r.left}})`);
             if (!kind) for (const { w: wide, h: high } of pictures) assert.ok(Math.abs(wide / high - 16 / 9) < 0.02, `${where}: a still is whole, ${wide}x${high}`);
             if (side === 'kpop' && !long && w === 390 && h === 844) assert.ok(pictures.every((r) => r.w >= 325 && r.left === 24), `${where}: as wide as the page, ${pictures[0].w}`);
+            // On a wide window two stills stand one above the other, as large as the height allows, not small side by side.
+            if (!kind && w === 1440) assert.ok(pictures.every((r) => r.w >= 560 && r.left === pictures[0].left), `${where}: ${pictures.map((r) => r.w)} wide`);
             await page.tap('.cup-play', played ? 1 : 0);
             await page.until(`$('.cup .player')`);
             assert.equal(await page.ev(`$$('.cup-pair .cup-picture').filter(__shown).length`), 0, `${where}: no picture beside its video`);
@@ -612,20 +618,30 @@ try {
 
     async 'a choice takes less than 400 ms, and a double tap is one choice'() {
       const page = await cupOn('kpop', { calm: false });
-      await sleep(500);
-      const took = [];
-      for (let i = 0; i < 6; i++) {
-        took.push(await page.ev(`new Promise((done)=>{const from=performance.now(),was=$('.cup-pair strong').textContent;$$('.cup-pair .cup-sleeve')[${i % 2}].click();
-          const look=()=>{if(!$('.won')&&$('.cup-pair strong').textContent!==was&&!$$('.cup-side').some(n=>n.getAnimations().length))done(performance.now()-from);else requestAnimationFrame(look)};requestAnimationFrame(look)})`));
-        await sleep(120);
+      const took = { 'Quarter-final': [], 'Semi-final': [], Final: [] };
+      for (let cup = 0; cup < 3; cup++) {
+        await page.draw(8);
+        await sleep(500);
+        // From one choice to the frame in which nothing on the page moves any more and the next choice counts: a finger that
+        // taps in every frame finds that out. Then the second choice is taken back.
+        for (let i = 0; i < 6; i++) {
+          const [ms, round] = await page.ev(`new Promise((done)=>{const from=performance.now(),picks=()=>JSON.parse(localStorage.getItem('kpop.cup')).cups[0].picks.length,n=picks(),tap=()=>$$('.cup-pair .cup-sleeve')[${i % 2}].click();tap();
+            const look=()=>{const round=$('.cup-round').textContent;if(!$('.cup-stage').getAnimations({subtree:true}).length){tap();if(picks()===n+2)return done([performance.now()-from,round])}requestAnimationFrame(look)};requestAnimationFrame(look)})`);
+          took[round].push(ms);
+          await sleep(500);
+          await page.tap('.cup-undo');
+          await sleep(300);
+        }
       }
-      assert.ok(Math.min(...took) < 400, `the fastest of ${took.map(Math.round)} ms`); // a busy computer makes single ones longer
-      const n = (await page.saved('kpop'))[0].picks.length;
+      for (const [round, all] of Object.entries(took)) {
+        const list = all.map(Math.round).sort((a, b) => a - b), middle = list[list.length >> 1]; // a busy computer makes single ones longer
+        console.log(`     into the ${round}: ${list.join(', ')} ms`);
+        assert.ok(list.length >= 3 && middle < 400, `into the ${round}: ${list} ms`);
+      }
       const quick = await cupOn('kpop'); // without motion the next pair is there at once, under the same finger
       await sleep(300);
       await quick.ev(`{const b=$('.cup-pair .cup-sleeve');b.click();b.click()}`);
       assert.equal((await quick.saved('kpop'))[0].picks, '0');
-      assert.equal(n, 6);
       for (const p of [page, quick]) clean(p, 'weight');
     },
 
@@ -671,6 +687,24 @@ try {
       assert.equal(await late.ev(`$('.cup-score b').textContent`), '3 of 3');
       assert.equal((await late.ev('__songs'))[0].length, 7);
       clean(late, 'gone');
+      // The champion left the deck: a place that says so, in the size of the picture, and nothing to save.
+      const won = await cupOn('kpop', {}, `#cup=${encodeCup('song', createCup(['AAAAA', ...known.slice(1, 8)], [0, 0, 0, 0, 0, 0, 0]))}`);
+      await won.tap('.cup-opening .text-btn');
+      await won.until(`__shown($('.cup-result'))`);
+      for (const [w, h] of [[390, 844], [320, 568], [1440, 900], [844, 390]]) {
+        await won.size(w, h);
+        assert.deepEqual(await won.ev(`$$('.cup-pic.left').map(n=>[n.textContent,n.offsetWidth>=80&&n.offsetHeight>=60])`), [['Gone', true], ['Gone', true]], `the champion, and its card among the final four ${w}`);
+        assert.equal(await won.ev(`$('.cup-result .cup-large').innerText.split(/\\s+/).join(' ').trim()`), 'No longer in the deck');
+        await noCutText(won, `gone champion ${w}`); await noOverflow(won, `gone champion ${w}`);
+        await won.shot(`gone-champion-${w}`);
+      }
+      assert.equal(await won.ev(`$$('.cup-save').length`), 0);
+      await won.tap('.cup-actions .pull');
+      await won.until(`__shown($('.cup-pair'))`);
+      assert.equal(await won.ev(`$('.cup-pic.left').textContent`), 'Gone');
+      await won.shot('gone-entry');
+      await scan(won, 'an entry that left the deck');
+      clean(won, 'gone champion');
     },
 
     async 'too few songs: the largest cup that can be drawn, the reason for the rest, and a sentence when there is none'() {

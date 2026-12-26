@@ -9,6 +9,8 @@ import { buildSettings, createSettings } from './settings.js';
 import { openCatalogue } from './load.js';
 import { createSavedCards } from './saved-cards.js';
 import { scrollFromAround } from './scroll-keys.js';
+import { createWheel } from './picks/wheel.js';
+import { byLetter } from './type.js';
 import { Sound } from '../../src/sound.js';
 import { isVideoId } from '../../src/validation.js';
 import * as passport from '../../src/passport.js';
@@ -27,7 +29,8 @@ export async function start(options) {
   config = options;
   try { localStorage.setItem('bias-roulette.lastSide', config.side); } catch {}
   await ownFont();
-  await pause(); // the shell and its first layout are a task of their own, apart from the scripts
+  // the shell and its first layout are a task of their own, apart from the scripts
+  await pause();
   const view = measure();
   renderShell(config);
   settings = createSettings(config);
@@ -110,12 +113,16 @@ async function init(whole) {
     reportPassport();
     return isNew;
   }
+  // ---------- which artists the dial has (picks/wheel.js) ----------
+  const wheelKey = config.storage + '.wheel.v1';
+  const wheel = createWheel({ key: wheelKey, artists: byLetter(artists, (a) => a.name), cards, known: catalogue.known, allSongs });
   /** Cards from another tab, or from before this page went into the back/forward cache. */
   function refresh() {
     saved.sync();
+    wheel.sync();
     getMode(current).refresh?.();
   }
-  addEventListener('storage', (e) => { if (e.key === KEY) refresh(); });
+  addEventListener('storage', (e) => { if (e.key === KEY) refresh(); else if (e.key === wheelKey) wheel.sync(); });
 
   // ---------- cards ----------
   const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], []));
@@ -155,7 +162,7 @@ async function init(whole) {
   reportPassport();
   const context = Object.freeze({
     side: config.side, config, deck: Object.freeze({ artists }), top: catalogue.top, counts, updated: catalogue.updated,
-    songsOf, allSongs, songById, portraits, photos, settings, round: settings.round, win, cards,
+    songsOf, allSongs, songById, portraits, photos, settings, round: settings.round, win, cards, wheel,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
     sound, songCard, artistCard, desk: (section) => stage.desk(section),
     createPlayer: (host, on) => createPlayer(host, {
@@ -177,7 +184,8 @@ async function init(whole) {
       mounted.add(id);
       const section = document.getElementById(id);
       getMode(id).mount(section, context);
-      scrollFromAround(document, section); // the header and the hub do not scroll: their scrolling keys go to the section
+      // the header and the hub do not scroll: their scrolling keys go to the section
+      scrollFromAround(document, section);
     }
     getMode(id).resume(payload);
   }
@@ -195,10 +203,12 @@ async function init(whole) {
   });
 
   // ---------- start ----------
-  await pause(); // nothing below may be cut in two: a listener that is there needs a mode that is there
+  // nothing below may be cut in two: a listener that is there needs a mode that is there
+  await pause();
   addEventListener('hashchange', () => {
     setMode(parseHash(location.hash));
-    const { activeElement: held } = document; // the browser drops the focus when the address changes, with Back too
+    // the browser drops the focus when the address changes, with Back too
+    const { activeElement: held } = document;
     if (held === document.body || !held.checkVisibility()) keepFocus();
   });
   addEventListener('pagehide', () => getMode(current).stop());

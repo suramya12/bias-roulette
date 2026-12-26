@@ -24,25 +24,26 @@ export function byLetter(items, nameOf) {
     .sort(([a, x], [b, y]) => (a < b ? -1 : a > b ? 1 : x < y ? -1 : x > y ? 1 : 0)).map(([, , item]) => item);
 }
 
-/** Lines no wider than `width`, or null when one word is too wide. */
-function wrap(text, width, measure) {
+/** Lines no wider than `width`. A word that is wider gets a line of its own, or, with `whole`, there is no answer: null. */
+export function linesOf(text, width, measure, { whole = false } = {}) {
   const lines = [];
   for (const word of text.split(' ')) {
-    const next = lines.length ? `${lines.at(-1)} ${word}` : word;
+    const next = `${lines.at(-1)} ${word}`;
     if (lines.length && measure(next) <= width) lines[lines.length - 1] = next;
-    else if (measure(word) > width) return null;
+    else if (whole && measure(word) > width) return null;
     else lines.push(word);
   }
   return lines;
 }
+const WHOLE = { whole: true };
 
 /** The same number of lines, as even as they can be: no word stands alone below. */
 function balanced(text, width, measure) {
-  let lines = wrap(text, width, measure);
+  let lines = linesOf(text, width, measure, WHOLE);
   if (!lines || lines.length === 1) return lines;
   let low = width / 2, high = width;
   for (let i = 0; i < 7; i++) {
-    const mid = (low + high) / 2, next = wrap(text, mid, measure);
+    const mid = (low + high) / 2, next = linesOf(text, mid, measure, WHOLE);
     if (next?.length === lines.length) { high = mid; lines = next; } else low = mid;
   }
   return lines;
@@ -96,7 +97,7 @@ function even(words, rows) {
 /**
  * Titles as a poster in a box of w x h.
  * Up to six: each has its own lines, as large as the width allows. More: one running text.
- * -> { size?, blocks: [{ at, size, lines }] }   at: the index of the title
+ * -> { size?, more?, blocks: [{ at, size, lines }] }   at: the index of the title. more: not all of them fit, even in the smallest type
  */
 export function fitPoster(titles, { w, h, max = 220 }) {
   if (titles.length > 6) {
@@ -104,10 +105,10 @@ export function fitPoster(titles, { w, h, max = 220 }) {
     while (high - low > 0.5) {
       const size = (low + high) / 2;
       const pen = penWith(posterFont(size));
-      const lines = wrap(titles.join('  ').split(' ').filter(Boolean).join(' '), w, (t) => pen.measureText(t).width - t.length * size * POSTER.tight);
+      const lines = linesOf(titles.join('  ').split(' ').filter(Boolean).join(' '), w, (t) => pen.measureText(t).width - t.length * size * POSTER.tight, WHOLE);
       if (lines && lines.length * size * 1.02 <= h) { best = size; low = size; } else high = size;
     }
-    return { size: Math.floor(best ?? 12), blocks: titles.map((title, at) => ({ at, lines: [title] })) };
+    return { size: Math.floor(best ?? 12), more: !best, blocks: titles.map((title, at) => ({ at, lines: [title] })) };
   }
   const sets = titles.map((title) => {
     const words = title.split(' ');

@@ -1,17 +1,9 @@
 // Bias Cup as a mode (../modes.js has the interface). The game itself is in view.js and loads with its
 // styles when a visitor opens the tab, so the other modes pay nothing for it.
 import { button, el } from '../cards.js';
+import { loadStyles } from '../styles.js';
 
 let game = null;
-
-function styles() {
-  return new Promise((resolve, reject) => {
-    const link = Object.assign(el('link'), { rel: 'stylesheet', href: new URL('./cup.css', import.meta.url).href });
-    link.addEventListener('load', resolve, { once: true });
-    link.addEventListener('error', () => { link.remove(); reject(new Error('Could not load the styles of the cup')); }, { once: true });
-    document.head.append(link);
-  });
-}
 
 export const cupMode = {
   id: 'cup',
@@ -21,7 +13,7 @@ export const cupMode = {
     let wanted = null, stopped = false, view = null;
     const load = async () => {
       try {
-        const [{ createView }] = await Promise.all([import('./view.js'), styles()]);
+        const [{ createView }] = await Promise.all([import('./view.js'), loadStyles(new URL('./cup.css', import.meta.url).href)]);
         view = createView(section, context);
         if (!stopped) view.resume(wanted);
       } catch (error) {

@@ -120,6 +120,8 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
     allSongs,
     /** One song by its id, or undefined when it is not in the deck. */
     songById: async (id) => { if (!songs.has(id)) await allSongs(); return songs.get(id); },
+    /** The same without waiting: undefined also means that it is not here yet. */
+    known: (id) => songs.get(id),
     /** Is this song in the deck? null: nobody can say before all of them are here. */
     has: (id) => (songs.has(id) ? true : all ? false : null),
     /** Is everything in this browser already, so that asking for it costs the visitor nothing? */

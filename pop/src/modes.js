@@ -52,6 +52,8 @@
 //                 Put a card in the Collection and save it. kind is 'artist' (id: its name) or 'song'.
 //     owns(kind, id) -> boolean
 //     cards() -> { a: [artist names], s: [song ids] }: what is won and still in the deck.
+//     wheel       Which artists the visitor wants on the dial (picks/wheel.js): all, pool(), mine(), has(name), mark(name, on),
+//                 on, left, use({ on, left }), onChange(fn). Spin and the Cup draw from pool().
 //     sound       The shared Sound: tick(), clack(), chime(), fanfare(tier), unlock(). Silent when off.
 //     songCard(song), artistCard(artist) -> element
 //                 Picture and name, as in the Collection.

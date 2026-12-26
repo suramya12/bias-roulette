@@ -44,7 +44,7 @@ function drawBracket(cup, entrants) {
   return node;
 }
 
-/** onStart(kind, size), onBack(): go on with the cup that waits. */
+/** onStart(kind, size, from), onBack(): go on with the cup that waits. */
 export function createSheet({ deck, onStart, onBack }) {
   const title = el('h2'), body = el('div');
   title.id = 'cupSheetTitle';
@@ -52,7 +52,8 @@ export function createSheet({ deck, onStart, onBack }) {
   const node = el('dialog', 'sheet cup-sheet', el('div', 'sheet-head', title, button('text-btn', 'Close', close)), body);
   node.setAttribute('aria-labelledby', title.id);
   node.addEventListener('click', (event) => { if (event.target === node) close(); });
-  let kind = 'song', size = 16;
+  // from: the best known ones, or the artists of my wheel. ready: the songs of my wheel are there. null: they did not load
+  let kind = 'song', size = 16, from = 'all', chosen = false, ready = false;
 
   /** One of a few. off(value) -> why it cannot be chosen, or null. */
   function range(label, values, chosen, words, choose, off = () => null) {
@@ -67,17 +68,26 @@ export function createSheet({ deck, onStart, onBack }) {
     group.setAttribute('aria-label', label);
     return group;
   }
-  const fresh = el('section');
+  const fresh = el('section'), start = button('text-btn cup-start', '', () => { if (start.getAttribute('aria-disabled') === 'true') return; close(); onStart(kind, size, from); });
   function drawFresh() {
     const at = [...fresh.querySelectorAll('button')].indexOf(document.activeElement);
-    const short = (n) => (n > deck.count(kind) ? `A cup of ${n} needs ${n} ${deck.plural(kind)}. There are ${deck.count(kind)}.` : null);
-    const change = (next) => { ({ kind = kind, size = size } = next); size = deck.fits(kind, size) ?? size; drawFresh(); };
-    const why = SIZES.map(short).find(Boolean);
+    const n = deck.count(kind, from), short = (most) => (most > n ? `A cup of ${most} needs ${most} ${deck.plural(kind)}. ${from === 'mine' ? `Your wheel has ${n || 'none'}` : `There are ${n}`}.` : null);
+    const change = (next) => {
+      ({ kind = kind, size = size, from = from } = next);
+      // My wheel can have too few artists for a cup, and songs enough.
+      if (next.from && !deck.fits(kind, size, from)) kind = kind === 'song' ? 'artist' : 'song';
+      size = deck.fits(kind, size, from) ?? size;
+      drawFresh();
+    };
+    const why = SIZES.map(short).find(Boolean), none = !deck.fits(kind, size, from);
     fresh.replaceChildren(el('h3', '', 'New cup'),
-      range('Of what', ['song', 'artist'], () => kind, deck.label, (value) => change({ kind: value }), (value) => (deck.fits(value) ? null : 'none')),
+      range('Of what', ['song', 'artist'], () => kind, deck.label, (value) => change({ kind: value }), (value) => (deck.fits(value, Infinity, from) ? null : 'none')),
       range('How many', SIZES, () => size, String, (value) => change({ size: value }), short),
-      ...(why ? [el('p', 'cup-why', why)] : []),
-      button('text-btn cup-start', `Draw ${size} ${deck.plural(kind)}`, () => { close(); onStart(kind, size); }));
+      ...(deck.mine.any ? [range('From', ['all', 'mine'], () => from, (value) => (value === 'mine' ? deck.wheelName : `Top ${deck.count(kind)}`), (value) => { chosen = true; change({ from: value }); }, (value) => (value === 'mine' && !ready ? 'not loaded' : null))] : []),
+      ...(ready === null ? [el('p', 'cup-why', 'The songs of your wheel did not load.')] : why ? [el('p', 'cup-why', why)] : []),
+      start);
+    start.textContent = `Draw ${size} ${deck.plural(kind)}`;
+    start.setAttribute('aria-disabled', String(none));
     fresh.querySelectorAll('button')[at]?.focus({ preventScroll: true });
   }
 
@@ -87,7 +97,12 @@ export function createSheet({ deck, onStart, onBack }) {
       kind = game.kind;
       size = game.cup.entrants.length;
       title.textContent = `Cup of ${size} ${deck.plural(kind)}`;
+      // Until something else is chosen here, a cup is drawn from what the dial of Spin has.
+      const { any, on } = deck.mine, wanted = any && (chosen ? from === 'mine' : on);
+      from = 'all';
+      ready = false;
       drawFresh();
+      if (any) deck.gather().then(() => { ready = true; if (wanted && (deck.fits('song', 8, 'mine') || deck.fits('artist', 8, 'mine'))) { from = 'mine'; if (!deck.fits(kind, 8, from)) kind = kind === 'song' ? 'artist' : 'song'; size = deck.fits(kind, size, from); } }, () => { ready = null; }).then(drawFresh);
       body.replaceChildren(
         ...(waiting ? [el('section', '', el('h3', '', 'Last cup'), el('p', '', placeOf(waiting.cup)), button('text-btn cup-back', 'Go on with it', () => { close(); onBack(); }))] : []),
         fresh, drawBracket(game.cup, entrants));

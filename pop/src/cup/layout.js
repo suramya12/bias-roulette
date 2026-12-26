@@ -30,12 +30,26 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
     const text = inner - PLAY, top = 22, w = Math.min(inner, (room - 8 - Math.max(44, measure(text, top))) / ratio);
     return { rows: true, beside, w, h: w * ratio, text, top, gap, lead: 0 };
   }
+  // The smallest phones on their side: side by side a title would have less room than one word takes.
+  if (short && (inner - 24) / 2 - PLAY < 90) {
+    const w = Math.min(inner * 0.45, (area.h - head - 16) / 2 / ratio);
+    return { rows: true, beside: true, w, h: w * ratio, text: inner - w - NEAR, top: 22, gap: 8, lead: 0 };
+  }
   // side by side, and the text beside each photo: under it there is no room
   if (short && people) {
     const half = (inner - 24) / 2, w = Math.min(half * 0.5, (area.h - head - 8) / ratio);
     return { rows: false, beside: true, w, h: w * ratio, text: half - w - NEAR, top: 22, gap: 24, lead: 0 };
   }
   const gap = 24, top = short ? 22 : 40, most = (inner - gap) / 2;
+  // Stills are wide and low: side by side they are small and leave half of the window empty. One above the other they are
+  // up to twice as large, and stand as their names do on the dial: the first above the pointer, the second below it.
+  if (!short && !people) {
+    const w = Math.min((area.h - head - gap - 16) / 2 / ratio, inner - NEAR - 8 - 240), h = w * ratio, text = inner - w - NEAR - 8, large = h > 250 && text > 300 ? 56 : 40;
+    if (w > most * 1.1 && PLAY + measure(text, large) <= h) {
+      const lead = clamp(line - headerH - head - h - gap / 2, 0, Math.max(0, area.h - head - 2 * h - gap - 16));
+      return { rows: true, beside: true, w, h, text, top: large, gap, lead };
+    }
+  }
   // The text is as wide as its picture, and the picture as high as the text leaves room for: two rounds settle it.
   let w = most;
   for (let i = 0; i < 2; i++) w = clamp((area.h - head - 16 - Math.max(44, measure(w - PLAY, top)) - credit) / ratio, 120, most);

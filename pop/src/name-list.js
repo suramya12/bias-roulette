@@ -7,7 +7,8 @@ const CHUNK = 120, AHEAD = 1200;
 
 /**
  * box: the element the names go into. root: what scrolls. press(item) runs when a name is pressed.
- * -> show(items): items are { text, by, under, ...whatever press needs }. under: a letter or a word the names after it stand under.
+ * -> show(items): items are { text, by, under, on, ...whatever press needs }. under: a letter or a word the names after it stand under.
+ * on: true or false for a name that is switched on and off.
  */
 export function createNameList(box, root, press) {
   let items = [], drawn = 0, group = null, under = null;
@@ -24,6 +25,7 @@ export function createNameList(box, root, press) {
       const node = el('button', 'name-btn', item.text, item.by ? el('small', '', ` ${item.by}`) : null);
       node.type = 'button';
       node.dataset.at = drawn++;
+      if (item.on !== undefined) node.setAttribute('aria-pressed', String(item.on));
       group.append(node);
     }
     if (end.isConnected) end.before(next); else box.append(next, end);
