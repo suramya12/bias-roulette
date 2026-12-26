@@ -34,7 +34,13 @@ Open the address it prints. To play on a phone on the same Wi-Fi, run `npm run l
 npm test
 ```
 
-runs the game-logic tests, and `npm run check:data` looks through the songs, photos and sets.
+runs the game-logic tests.
+
+```sh
+npm run check:data
+```
+
+says whether the songs can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet. Run it after every change to the data.
 
 ## Files
 
@@ -90,7 +96,7 @@ Photos are freely licensed pictures from Wikimedia Commons, with the photographe
 - **Pop & Latin**: see [`pop/README.md`](pop/README.md). `node scripts/chart.mjs --fresh` inside `pop/` rebuilds everything from kworb.net.
 - **Anime**: append lines to `anime/data/seeds/*.txt`, then `npm run anime:resolve`. On a fresh clone add `-- --trust-catalog` so only the new lines are searched. Then `npm run data:anime-engine`.
 - **Bollywood**: append rows to `bollywood/data/seeds.csv`, then `npm run bollywood:resolve`. Only new rows are searched; `-- --retry-dropped` searches the dropped songs again and `-- --refresh` searches everything.
-- After any of these, `npm run landing` refreshes the counts on the home page, and `npm run check:data` says whether the data can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet.
+- After any of these, `npm run landing` refreshes the counts on the home page.
 
 ## Deploy
 
