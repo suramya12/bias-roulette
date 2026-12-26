@@ -32,10 +32,6 @@ export default [{
     await scan(page, 'home page');
     await click('#help');
     await scan(page, 'how to play');
-    await click('#guide [data-close]');
-    await click('#passportBar');
-    await until('document.querySelectorAll("#setsList li").length > 0');
-    await scan(page, 'Passport');
   },
 }, ...SIDES.map((side) => ({
   name: `axe: ${side.id}`,

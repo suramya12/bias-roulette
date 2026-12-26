@@ -6,9 +6,10 @@ const WIDE = [[1024, 768], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440],
 const ALL = [[320, 640], [390, 844], [768, 1024], ...WIDE];
 const LAST = { kpop: ['Whiplash', 'Karina'], encore: ["Can't Get You Out of My Head", 'Kylie Minogue'], anime: ['Zankyosanka', 'Demon Slayer: Kimetsu no Yaiba Entertainment District Arc'], bolly: ['Kesariya', 'Alia Bhatt'] };
 const again = 'dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))';
+const READY = '[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4';
 const open = async ({ navigate, until, evaluate }) => {
   await navigate('');
-  await until('[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4');
+  await until(READY);
   await evaluate('document.fonts.ready.then(() => true)');
 };
 /** Another window, and the rings are where they belong in it. */
@@ -133,5 +134,31 @@ export default [{
       const box = await evaluate(`(() => { const r = document.querySelector('#today a').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { hit: hit?.closest('#today') !== null, height: r.height, right: r.right }; })()`);
       assert.ok(box.hit && box.height >= 44 && box.right <= at[0], `${at}: ${JSON.stringify(box)}`);
     }
+  },
+}, {
+  name: 'home: Collection leads to the one of the side that was played last',
+  seconds: 4,
+  async run(page) {
+    const { evaluate, navigate, until, click, text } = page;
+    await open(page);
+    const leads = () => evaluate(`document.querySelector('#collection').getAttribute('href')`);
+    assert.equal(await leads(), 'kpop/#collection', 'nothing was played yet');
+    await evaluate(`localStorage.setItem('bias-roulette.lastSide', 'elsewhere')`);
+    await navigate('?again');
+    await until(READY);
+    assert.equal(await leads(), 'kpop/#collection', 'a damaged value leads nowhere else');
+    await navigate('bollywood/#roulette');
+    await until(`document.querySelector('#roulette .hint')?.textContent`);
+    await navigate('?played');
+    await until(READY);
+    assert.equal(await leads(), 'bollywood/#collection');
+    await fit(page, [390, 844]);
+    const box = await evaluate(`(() => { const { width, height, y } = document.querySelector('#collection').getBoundingClientRect(), help = document.querySelector('#help').getBoundingClientRect(); return { width, height, off: y - help.y }; })()`);
+    assert.ok(box.width >= 44 && box.height >= 44 && Math.abs(box.off) < 1, JSON.stringify(box));
+    const look = (id) => evaluate(`(() => { const s = getComputedStyle(document.querySelector('${id}')); return [s.color, s.fontSize, s.fontWeight, s.textDecorationLine]; })()`);
+    assert.deepEqual(await look('#collection'), await look('#help'), 'two words of one kind');
+    await click('#collection');
+    await until(`location.pathname.endsWith('/bollywood/') && document.querySelector('section#collection')?.hidden === false && document.querySelector('#colMissing')?.textContent`);
+    assert.equal(await text('h1'), 'Bollywood Collection');
   },
 }];

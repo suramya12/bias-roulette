@@ -1,11 +1,8 @@
 // The home page: four dials inside each other, one for each kind of music, one tick for each artist.
 // The first ticks are in colour: as many as there are artists in your collection.
-import * as passport from './src/passport.js';
-import { shareCard } from './src/share-card.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const bands = [...document.querySelectorAll('.band')];
-const LABELS = Object.fromEntries(bands.map((band) => [band.dataset.side, band.querySelector('b').textContent]));
 const counts = {}; // side -> how many artists, from data/landing.json
 const el = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
@@ -70,7 +67,7 @@ function place() {
   for (const line of long) line.classList.add(line.classList.contains('by') ? 'sr-only' : 'long');
 }
 
-/** Under each name: what you got there last, or how much there is. */
+/** Under each name: what you got there last, or how much there is. Your collection is the one of the side you were on last. */
 function resume() {
   for (const band of bands) {
     const last = read(`${band.dataset.storage}.last`), played = typeof last?.song === 'string' && typeof last.artist === 'string';
@@ -79,6 +76,9 @@ function resume() {
     if (played) first.prepend(el('span', 'when', 'Last time: '));
     band.querySelector('small').replaceChildren(first, el('span', 'comma', two && ', '), el('span', played ? 'by' : 'count', two));
   }
+  let last = null;
+  try { last = localStorage.getItem('bias-roulette.lastSide'); } catch { /* the first side, then */ }
+  $('#collection').href = `${(bands.find((band) => band.dataset.side === last) ?? bands[0]).dataset.side}/#collection`;
   place();
 }
 
@@ -100,43 +100,28 @@ $('#surprise').addEventListener('click', () => location.assign(`${bands[Math.flo
 
 // ---------- into a side: its ring becomes the dial of the next page, and with Back the dial becomes the ring (look.css) ----------
 const ringOf = (url) => url && bands.find((band) => new URL(band.href).pathname === new URL(url).pathname);
+/** The Collection has a small dial of its own, somewhere else: that page comes at once. */
+const apart = (url) => !!url && new URL(url).hash.startsWith('#collection');
 addEventListener('pageswap', ({ activation, viewTransition }) => {
+  if (apart(activation?.entry?.url)) { viewTransition?.skipTransition(); return; }
   const band = viewTransition && ringOf(activation?.entry?.url);
   if (band) band.style.viewTransitionName = 'ring';
 });
 addEventListener('pagereveal', ({ viewTransition }) => {
   for (const band of bands) band.style.viewTransitionName = '';
-  const band = viewTransition && ringOf(globalThis.navigation?.activation?.from?.url);
+  const from = globalThis.navigation?.activation?.from?.url, band = viewTransition && ringOf(from);
+  if (apart(from)) { viewTransition?.skipTransition(); return; }
   if (!band) return;
   band.style.viewTransitionName = 'ring';
   viewTransition.finished.finally(() => { band.style.viewTransitionName = ''; });
 });
 
-// ---------- the two sheets ----------
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('[data-close]')) dialog.close(); });
-}
+// ---------- how to play ----------
+const guide = $('#guide');
+guide.addEventListener('click', (event) => { if (event.target === guide || event.target.closest('[data-close]')) guide.close(); });
 // The browser may keep this page as it is and bring it back with Back: without what was open over it.
-addEventListener('pagehide', () => { for (const open of document.querySelectorAll('dialog[open]')) open.close(); });
-$('#help').addEventListener('click', () => $('#guide').showModal());
-$('#passportBar').addEventListener('click', async () => {
-  const { totalOwned, totalCards } = passport.summary(), list = $('#setsList');
-  $('#sheetNumbers').textContent = `${totalOwned.toLocaleString('en')} ${totalCards ? `of ${totalCards.toLocaleString('en')} ` : ''}cards in your collection.`;
-  $('#passportShare').hidden = !totalOwned;
-  $('#passportSheet').showModal();
-  const sets = passport.setProgress(await passport.loadSets());
-  list.replaceChildren(...sets.map((set) => {
-    const row = el('li', set.complete ? 'complete' : '');
-    const missing = [...new Set(set.items.filter((item) => !item.owned).map((item) => LABELS[item.side]))].join(', ');
-    row.append(el('b', '', set.name), el('span', 'set-count', set.complete ? 'Complete' : `${set.ownedCount} of ${set.totalCount}`), el('span', 'set-text', set.complete || !missing ? set.blurb : `${set.blurb} Missing: ${missing}.`));
-    return row;
-  }));
-  if (!sets.length) list.replaceChildren(el('li', '', 'The sets did not load. Check the connection, then open this again.'));
-});
-$('#passportShare').addEventListener('click', async ({ currentTarget: button }) => {
-  button.disabled = true;
-  try { await shareCard(passport.summary()); } finally { button.disabled = false; }
-});
+addEventListener('pagehide', () => guide.close());
+$('#help').addEventListener('click', () => guide.showModal());
 
 addEventListener('resize', place);
 addEventListener('pageshow', ({ persisted }) => {

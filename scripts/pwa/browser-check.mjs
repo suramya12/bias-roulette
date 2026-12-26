@@ -244,6 +244,10 @@ const checks = {
     await page.until('document.querySelectorAll(".band").length === 4 && "moved" in window');
     assert.equal(await page.eval('moved'), true, 'and back');
     await page.until('[...document.querySelectorAll(".band")].every((band) => !band.style.viewTransitionName)');
+    await wait(400);
+    await page.eval('document.querySelector("#collection").click()');
+    await page.until('location.hash === "#collection" && "moved" in window');
+    assert.notEqual(await page.eval('moved'), true, 'the dial of the Collection stands elsewhere: nothing flies there');
     await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     assert.equal(await press(1), false, 'with reduced motion');
     assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);

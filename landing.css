@@ -68,6 +68,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .home-text p { margin-top: 16px; }
 .side .home-line { margin-top: 8px; }
 .side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); }
+a.settings-open { display: inline-flex; align-items: center; text-decoration: none; } /* a word like the button beside it */
 .side:not(.short) .settings-open { font-size: 17px; }
 @media (min-width: 1920px) { .side:not(.short) :is(.home-line, .settings-open) { font-size: 20px; } }
 .short .home-text, .short header { left: calc(24px + var(--safe-left)); }
@@ -76,8 +77,3 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .short .home-line { gap: 16px; }
 
 .sheet p + p { margin-top: 16px; }
-.sets li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
-.sets b { font-size: 17px; }
-.set-count { color: var(--mid); }
-.complete .set-count { font-weight: 600; }
-.set-text { grid-column: 1 / -1; color: var(--mid); }

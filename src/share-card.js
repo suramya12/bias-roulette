@@ -80,8 +80,3 @@ const address = () => (location.host + new URL(location.href).pathname).replace(
 export async function shareResult({ side, name, song, by }) {
   return hand(await drawCard({ lead: 'I got', name, word: song, by, side, address: address() }), `bias-roulette-${side}.png`, `I got ${bare(name)}: ${bare(song)}`);
 }
-/** The Passport of the home page. */
-export async function shareCard({ totalOwned, totalCards }) {
-  const number = (n) => n.toLocaleString('en');
-  return hand(await drawCard({ lead: 'I have', name: number(totalOwned), word: totalOwned === 1 ? 'card' : 'cards', by: totalCards ? `of ${number(totalCards)}` : '', address: address() }), 'bias-roulette-passport.png', 'Bias Roulette Passport');
-}
