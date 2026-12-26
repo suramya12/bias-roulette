@@ -6,10 +6,10 @@ import { codeOf } from '../pop/src/cup/link.js';
 import { bracket, choose, createCup, isDone, match } from '../pop/src/cup/rules.js';
 
 /** Songs with a number; the visitor likes the lower one better, `wrong` of the time not. */
-function visitor(seed = 1, wrong = 0) {
-  const random = () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822519) + 1 >>> 0) / 2 ** 32), names = Array.from({ length: 100 }, (_, i) => codeOf(`song ${i}`)), of = new Map(names.map((code, i) => [code, i]));
+function visitor(seed = 1, wrong = 0, count = 100) {
+  const random = () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822519) + 1 >>> 0) / 2 ** 32), names = Array.from({ length: count }, (_, i) => codeOf(`song ${i}`)), of = new Map(names.map((code, i) => [code, i]));
   const play = (codes) => { let cup = createCup(codes); while (!isDone(cup)) { const [a, b] = match(cup).pair.map((slot) => of.get(cup.entrants[slot])); cup = choose(cup, (a < b) !== (random() < wrong) ? 0 : 1); } return { kind: 'song', cup }; };
-  const some = (size, from = 100) => { const all = names.slice(0, from), out = []; while (out.length < size) out.push(...all.splice(Math.floor(random() * all.length), 1)); return out; };
+  const some = (size, from = count) => { const all = names.slice(0, from), out = []; while (out.length < size) out.push(...all.splice(Math.floor(random() * all.length), 1)); return out; };
   return { play, some, of, random };
 }
 const orderOf = ({ rows }) => rows.map(({ code, place }) => `${place} ${code}`);
@@ -95,9 +95,11 @@ test('the cup keeps which matches the dial decided, also after one is taken back
   assert.equal(readCups('{"v":1,"cups":[{"cup":"' + `1.s.${done.cup.entrants.join('')}` + '","picks":"01","dial":"0x"}]}')[0].dial, undefined);
 });
 
-test('forty cups of 32 are ranked within a frame or two', () => {
-  const { play, some } = visitor(4, 0.2), games = Array.from({ length: 40 }, () => play(some(32)));
-  const start = performance.now();
-  rank(games);
-  assert.ok(performance.now() - start < 200, `${performance.now() - start} ms`);
+test('the work does not explode: ten times the cups a browser keeps, with a thousand songs, are ranked all the same', () => {
+  // Half a second on a laptop, and the forty that are kept a tenth of one. The limit is far above what a slow and busy computer
+  // needs, so it says nothing about speed. A method that compares every choice with every other one takes minutes.
+  const { play, some } = visitor(4, 0.2, 1000), games = Array.from({ length: 400 }, () => play(some(32)));
+  const start = performance.now(), { choices, rows } = rank(games), took = performance.now() - start;
+  assert.deepEqual([choices, rows.length], [400 * 31, 1000]);
+  assert.ok(took < 20_000, `${Math.round(took)} ms`);
 });
