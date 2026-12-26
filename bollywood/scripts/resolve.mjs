@@ -121,16 +121,17 @@ for (const [key, group] of groups) {
   const kept = keptSongs.get(key), prior = oldDropped.find(l => l.startsWith(prefix(seed)));
   // --retry-dropped never brings back a song that was taken out by hand.
   const wasDropped = prior && (!RETRY || /Removed by hand after review\.$/.test(prior)) ? prior : null;
+  // A checked video goes before what is there, so that a correction in the two lists reaches the data.
+  const pick = picks.get(key);
+  if (pick) {
+    if (used.has(pick.id)) throw new Error(`picks.csv: ${seed.song} | ${seed.film} uses ${pick.id}, which another song has`);
+    used.add(pick.id); output.push(entry(key, group, pick)); continue;
+  }
   if (kept) {
     used.add(kept.id);
     output.push({ key, group, song: { ...kept, stars: starsOf(group) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
-  }
-  const pick = picks.get(key);
-  if (pick) {
-    if (used.has(pick.id)) throw new Error(`picks.csv: ${seed.song} | ${seed.film} uses ${pick.id}, which another song has`);
-    used.add(pick.id); output.push(entry(key, group, pick)); continue;
   }
   if (wasDropped) { dropped.push({ seed, line: wasDropped }); continue; }
   // Resolved last time but no longer in data.json: taken out by hand after review, so it stays out.

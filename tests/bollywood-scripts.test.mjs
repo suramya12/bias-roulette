@@ -20,8 +20,11 @@ async function resolve(t, seeds, picks) {
   await mkdir(join(root, 'data'));
   await writeFile(join(root, 'data/seeds.csv'), SEEDS + seeds);
   if (picks !== undefined) await writeFile(join(root, 'data/picks.csv'), PICKS + picks);
-  await run(process.execPath, [resolver], { env: { ...process.env, BOLLY_ROOT: root, BOLLY_OUT: root } });
-  return JSON.parse(await readFile(join(root, 'data/data.json'), 'utf8'));
+  const again = async () => {
+    await run(process.execPath, [resolver], { env: { ...process.env, BOLLY_ROOT: root, BOLLY_OUT: root } });
+    return JSON.parse(await readFile(join(root, 'data/data.json'), 'utf8'));
+  };
+  return Object.assign(await again(), { root, again });
 }
 
 test('a checked video of picks.csv is used without a search', async (t) => {
@@ -31,6 +34,9 @@ test('a checked video of picks.csv is used without a search', async (t) => {
   assert.deepEqual(data.songs.map((s) => [s.t, s.id, s.v, s.o]), [['Gamma', 'videoid0002', 300, 1], ['Beta', 'videoid0001', 200, 2], ['Alpha', 'videoid0000', 100, 3]]);
   assert.deepEqual(data.artists.map((a) => [a.name, a.songs]), [['Star', ['videoid0000', 'videoid0001', 'videoid0002']]]);
   assert.deepEqual(data.songs[0].singers, ['One', 'Two']);
+  // Singers corrected in the seed list reach the data on the next run.
+  await writeFile(join(data.root, 'data/seeds.csv'), SEEDS + songs.map((s) => seed('Star', s).replace('One, Two', 'Four')).join(''));
+  assert.deepEqual((await data.again()).songs.map((s) => [s.id, s.singers]), data.songs.map((s) => [s.id, ['Four']]));
 });
 
 test('picks.csv with an incomplete row, a song twice or a video twice stops the run', async (t) => {

@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 1568 / 1568; resolved 1245; flagged 4; dropped 323.
+Processed 1573 / 1573; resolved 1250; flagged 4; dropped 323.
 Artists: stars 114; voices 0; dropped 11.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -931,7 +931,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Yeshanagula | The Paradise: JqFzhcWo3EU | Saregama Telugu | Yeshanagula \| The Paradise \| Nani \| Keerthy Suresh \| Anirudh Ravichander \| Srikanth Odela
 - Tu Mil Jaaye | King: BPZkZpGMpXA | T-Series | KING: Tu Mil Jaaye \| Shah Rukh Khan, Deepika \| Sachin-Jigar, Arijit, Ed Sheeran, Madhubanti, Kumaar
 - Radhimaa | Single: jR3rWCBeO6M | Think Music India | @SaiAbhyankkar - Radhimaa \(Music Video\) \| Bhagyashri Borse \| Vivek \| Thejo Bharathwaj \| Think Indie
-- Tera Mera Rishta - New Version | Awarapan 2: 6rvUyBiBtik | Sony Music India | Tera Mera Rishta - New Version \| Awarapan 2 \| Emraan, Disha \| Mithoon, Saaj, Sayeed, Mustafa
+- Tera Mera Rishta \(New Version\) | Awarapan 2: 6rvUyBiBtik | Sony Music India | Tera Mera Rishta - New Version \| Awarapan 2 \| Emraan, Disha \| Mithoon, Saaj, Sayeed, Mustafa
 - Chunnari Chunnari | Hai Jawani Toh Ishq Hona Hai: J\_d\_Q3pTYcc | Tips Official | Chunnari Chunnari - Let’s Go \| Hai Jawani Toh Ishq Hona Hai \| Varun, Mrunal, Pooja \| Akshay & IP
 - Naal Nachna | Dhurandhar: TFTnJzWRTJ8 | Saregama Music | Naal Nachna \| Dhurandhar \| Ranveer Singh, Sara Arjun, Shashwat Sachdev, Afsana Khan, Reble, Irshad
 - Yeh Awarapan | Awarapan 2: I9tX-lFUTrw | Sony Music India | Yeh Awarapan \| Emraan Hashmi, Disha Patani \| Vishesh Bhatt \| Amaal, Arijit, Rashmi Virag\| Awarapan 2
@@ -972,7 +972,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kya Kamaal Hai | Main Vaapas Aaunga: DELSFv0g7q0 | Tips Official | Kya Kamaal Hai \| Main Vaapas Aaunga \|@diljitdosanjh @ARRahman, Imtiaz Ali, Irshad K,Vedang, Sharvari
 - Ya Baba | Single: 1ZL5TreJAHk | T-Series | YA BABA \(Official Video\) - NORA FATEHI \| SANJOY \| SHILPA RAO \| VAYU \| BHUSHAN KUMAR
 - Choozay | Udta Teer: Z6R6-ovTuQU | Sony Music India | Choozay \| Udta Teer \| Ayushmann Khurrana, Sara Ali Khan \| Emiway Bantai, Sachin-Jigar, Amitabh B.
-- Ishq Kameena 2.0 \(Composed by Lijo George\) | Baby Do Die Do: \_vfY0gCSP64 | Tips Official | Ishq Kameena 2.0 \| Baby Do Die Do \| Huma, Rachit \| Lijo, Anu \| Sonu, Alka, Akasa, Mohsin, Dee,Sameer
+- Ishq Kameena 2.0 | Baby Do Die Do: \_vfY0gCSP64 | Tips Official | Ishq Kameena 2.0 \| Baby Do Die Do \| Huma, Rachit \| Lijo, Anu \| Sonu, Alka, Akasa, Mohsin, Dee,Sameer
 - Hellallallo | Peddi: bqJPbn7l3Lg | T-Series | PEDDI: Hellallallo \(Song\) Hindi \| Ram Charan\| Buchi Babu\| Shruthi Haasan\| Janhvi Kapoor\| AR Rahman
 - Hai Jawani Toh Ishq Hona Hai \(Title Track\) | Hai Jawani Toh Ishq Hona Hai: PmgJNi0ksjI | Tips Official | Hai Jawani Toh Ishq Hona Hai - Title Track \| Varun, Mrunal, Pooja \| Anu M, Javed - Mohsin, Sameer A
 - Anjaana Anjaani | The Paradise: ehuDqQBVq40 | Saregama Telugu | Anjaana Anjaani - Video Song \| The Paradise \| Nani, Kayadu Lohar \| Anirudh Ravichander \| Srikanth
@@ -980,7 +980,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Ee Manase | Ustaad Bhagat Singh: -xB\_Nnm7CHU | Lahari Music | Ee Manase Video Song \| Ustaad Bhagat Singh \| Power Star Pawan Kalyan, Sreeleela \| Harish Shankar
 - Aasa Aththan | Pocket Novel: x\_gMjS-JiJ0 | Think Music India | Aasa Aththaan Video Song \| Pocket Novel \| TK \| GV Prakash \| Vijay Sethupathi \| Malavika \| Wamiqa
 - Raavana Mavandaa | Jana Nayagan: ZL9HgvQZe8k | T-Series | Raavana Mavandaa \(Full Video\) \| Hon’ble CM Vijay \| Jana Nayagan \| Pooja Hegde \| H Vinoth \| Anirudh
-- Piya Ghar Aaya - Homecoming | Awarapan 2: VbTVR-RDVqc | Sony Music India | Piya Ghar Aaya - Homecoming \| Awarapan 2 \| Emraan Hashmi, Disha Patani, Puran Gabbi\| Akhil Sachdeva
+- Piya Ghar Aaya | Awarapan 2: VbTVR-RDVqc | Sony Music India | Piya Ghar Aaya - Homecoming \| Awarapan 2 \| Emraan Hashmi, Disha Patani, Puran Gabbi\| Akhil Sachdeva
 - Touch Buddy | Dacoit: A Love Story: o9vEfB1GNio | Sony Music India | Touch Buddy \| Dacoit \| Pawan Singh, Jonita, Bheems, Vayu \| Adivi Sesh, Mrunal Thakur
 - Bhabhi Tabaahi | Nayyi Navelli: OUyKuFu5RNs | Zee Music Company | Bhabhi Tabaahi - Nayyi Navelli \| Yami Gautam, Addinath \| Neeti M, GV Prakash Kumar, Vayu \| Balaji M
 - Enakena | Love Insurance Kompany: wEBQqQ8apdI | Sony Music South | Enakena Music Video \|Love Insurance Kompany\|Pradeep Ranganathan\|Anirudh\|Vignesh Shivan\|Lalit Kumar
@@ -1006,7 +1006,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Uyir Pathikaama | Vaa Vaathiyaar: KqpWxzX-sGw | Think Music India | Uyir Pathikaama \| Vaa Vaathiyaar \| Karthi, Krithi Shetty \| Santhosh Narayanan \| Nalan Kumarasamy
 - Thalapathy Kacheri | Jana Nayagan: muGu6ObWM14 | T-Series | Jana Nayagan: Thalapathy Kacheri 8K Song \| Thalapathy Vijay\| H Vinoth\| Anirudh\| Pooja Hegde\| KVN
 - Padosan | Hai Jawani Toh Ishq Hona Hai: i5BrH7ZIeFM | Tips Official | Padosan \| Hai Jawani Toh Ishq Hona Hai \| Mouni Roy, Jimmy S \| WNC \|Madhubanti B, Divya Kumar, Jairaj
-- VaareVaa VaareVaa | Lenin: JCnJqPeUEdc | T-Series Telugu | Full Video: VaareVaa VaareVaa \| Lenin \| Akhil Akkineni,Bhagyashri B \| Thaman S \| Murali Kishor A
+- Vaare Vaa Vaare Vaa | Lenin: JCnJqPeUEdc | T-Series Telugu | Full Video: VaareVaa VaareVaa \| Lenin \| Akhil Akkineni,Bhagyashri B \| Thaman S \| Murali Kishor A
 - Kaun Hai Woh | Baby Do Die Do: 7QJnXJmNp3w | Tips Official | Kaun Hai Woh \| Baby Do Die Do \| Huma Qureshi, Rachit \| Mohit Chauhan, Arjun Iyer, Christina, WB Sam
 - Kattazhagi | Idhayam Murali: L6aovNAS4Uk | Think Music India | Kattazhagi - Video Song \| Idhayam Murali \| Atharvaa \| Thaman S \| Kayadu Lohar \| Aakash Baskaran
 - Konichiwa | Ek Din: LX\_JEmuegnY | Zee Music Company | Konichiwa - Ek Din \| Sai Pallavi & Junaid Khan \| Arijit Singh, Ram Sampath, Irshad, Neha K, Rishi S
@@ -1021,7 +1021,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Haaniya | Alpha: lR5aQMAl36k | YRF | Haaniya Song \| ALPHA \| Alia Bhatt, Sharvari \| Rohansh & Abeer \| Vishal Dadlani \| Kumaar
 - Ek Din \(Title Track\) | Ek Din: WwJrYr72Yuw | Zee Music Company | Arijit Singh x Aamir Khan \| 𝗘𝗸 𝗗𝗶𝗻 – 𝗧𝗶𝘁𝗹𝗲 𝗧𝗿𝗮𝗰𝗸 \| Sai Pallavi, Junaid Khan \| Ram Sampath, Irshad K
 - Champagne | Alpha: YwlndOd4xLE | YRF | Champagne Song \| ALPHA \| Sharvari \| Rohansh & Abeer \| Akasa \| Anvitaa Dutt
-- Annayya Paanam lo | Bhogi: wPvVsH6tezQ | Aditya Music | Annayya Paanam lo Video Song \| BHOGI \| Sharwanand, Anupama \| Sampath Nandi \| Bheems Ceciroleo
+- Annayya Paanam Lo | Bhogi: wPvVsH6tezQ | Aditya Music | Annayya Paanam lo Video Song \| BHOGI \| Sharwanand, Anupama \| Sampath Nandi \| Bheems Ceciroleo
 - Tumhare Liye | Awarapan 2: 8Mj-MjMFDxc | Sony Music India | Tumhare Liye Duet \| Awarapan 2 \| Emraan Hashmi, Disha Patani \|Shreya Ghoshal, Aaryam, Wasif, Sachin
 - Sahana Sahana | The RajaSaab: Gp0QGBbo0CQ | T-Series | Sahana Sahana Song \(Hindi\) - The RajaSaab \| Prabhas \| Nidhhi \| Maruthi \| Thaman \| Vishal M \| Kumaar
 - Jo Bhi Hona Hai Ho Jayega | Student of the Year: After Dark: OX1gVvfhqXw | Sony Music India | Jo Bhi Hona Hai Ho Jayega \| Student Of The Year - After Dark \| Shanaya Kapoor \| Chaar Diwaari, Samad
@@ -1034,7 +1034,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Wajah Bewajah | Do Deewane Seher Mein: 7do7gNJJhRI | Saregama Music | Wajah Bewajah \| DDSM \| Siddhant Chaturvedi, Mrunal Thakur, Shreyas Puranik, Vishal Mishra, Kumaar
 - Idhayaa | Idhayam Murali: TLFPhWGEhKA | Think Music India | Idhayaa \| Idhayam Murali \| Atharvaa \| Thaman S \| Aakash Baskaran \| Preity \| Kayadu \| Niharika NM
 - Andama Chandama | Dada: W45pVour10c | Zee Music South | Andama Chandama Lyrical - Dada \| God Of Masses \| Kajal Aggarwal \| Thaman S \|Mohit Chauhan & Anjana S
-- Love-u Love-u Kaatteri | Immortal: -vlnhbtkyhw | Think Music India | Love-U Love-U Kaatteri \| Immortal \| GV Prakash,Kayadu Lohar \| Sam CS \| Mariyappan Chinna \| Arunkumar
+- Love U Love U Kaatteri | Immortal: -vlnhbtkyhw | Think Music India | Love-U Love-U Kaatteri \| Immortal \| GV Prakash,Kayadu Lohar \| Sam CS \| Mariyappan Chinna \| Arunkumar
 - Yenati Varamo Nuvvu | Mysaa: XFSj4sYCqvw | T-Series Telugu | Yenati Varamo Nuvvu \(Lyrical\) \| Mysaa \| Rashmika \| Rawindra Pulle \| Jakes Bejoy \| UnFormula Films
 - Mu Dha La Li | Vaa Vaathiyaar: mDFGW7H\_gU8 | Think Music India | Mu Dha La Li \| Vaa Vaathiyaar \| Karthi \| Krithi Shetty \| Santhosh Narayanan \| Nalan Kumarasamy
 - Bachke Ji Bachke | Jawaak: FCCFLI629Xs | Speed Records | Bachke Ji Bachke \| Jawaak Title Track \| Ammy Virk \| Neeru Bajwa \| Latest Punjabi Song 2026
@@ -1250,6 +1250,11 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Unnai Arinthaal | Vaa Vaathiyaar: -GOStWvR3L8 | Saregama Tamil | Unnai Arinthaal \| Vaa Vaathiyaar \| Karthi \| Krithi Shetty \| Nalan \| Santhosh Narayanan
 - O Mere Balam | Welcome to the Jungle: I-2Oik3R2N0 | Junglee Music | O Mere Balam \| Welcome To The Jungle \| Akshay Kumar \| Kavya Kriti, Saket B \| Anand Raaj Anand
 - Yaari Ve | Single: \_CL01OCTPO8 | Junglee Music | Yaari Ve \| Meet Bros, Prakriti Kakar \| Lauren Gottlieb \| Adil Shaikh \| Love Song
+- Sheeshe Wali Chunni | Single: AWruapvge9A | T-Series | SHEESHE WALI CHUNNI \(Video Song\) YO YO HONEY SINGH \| SHEHNAAZ GILL \| GIRIK AMAN \| GLORY \| BHUSHAN K
+- Sithira Puthiri | Single: PqVvrF7pwDQ | Think Music India | @SaiAbhyankkar - Sithira Puthiri \(Music Video\) \| Meenakshi Chaudhary\| Akshay Sundher \| Think Indie
+- Usey Kehna | Tere Ishk Mein: NxvpPfp3Gc4 | T-Series | Usey Kehna: Tere Ishk Mein \| Dhanush, Kriti \| AR Rahman, Nitesh, Jonita, Irshad\| Aanand LR,Bhushan K
+- Adhi Dha Surprisu | Robinhood: X2G8YEYKI38 | Sony Music South | Adhi Dha Surprisu Video \| Robinhood \| Nithiin, Sreeleela, Ketika Sharma, Venky Kudumula, GV Prakash
+- Ishq Mera | Single: SO65SR0vD8s | T-Series | Ishq Mera\(Official Music Video\): Jubin Nautiyal\|Esha Gupta\|Akashdeep S\|Arif K \|Mukund S \|Bhushan K
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
