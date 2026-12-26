@@ -2,7 +2,8 @@
 //   cup     The entrants, as in a link without choices (link.js).
 //   picks   What was chosen so far: '0110…'. Shorter than the cup while it is being played.
 //   by      Who plays it: the mark in the links this browser makes of this cup (link.js).
-//   from    'mine' when it was drawn from the visitor's wheel: the next new cup is too. Not there for the best known ones.
+//   from    Which wheel it was drawn from, for the next new cup: 'mine', the marked artists, or 'spin', whoever is on the dial
+//           of Spin. Not there for the best known ones.
 //   friend  The link that brought this cup here, with the friend's choices. For the comparison.
 // Finished cups stay in the list: a friend who sends the same cup back is compared at once.
 // Whatever is stored goes through the same reader as a link, so a damaged value is dropped, never used.
@@ -19,7 +20,7 @@ function read(entry) {
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
-  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend, ...(entry.from === 'mine' ? { from: 'mine' } : {}) };
+  return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, friend, ...(['mine', 'spin'].includes(entry.from) ? { from: entry.from } : {}) };
 }
 
 /** Text -> [{ kind, cup, friend }], newest first. Anything unusable is left out. */

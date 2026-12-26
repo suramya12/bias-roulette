@@ -91,7 +91,7 @@ function createRoulette(section, context) {
   let band = null;
 
   // ---------- keep playing ----------
-  // the next round waits for the visitor to look at the tab again
+  // the next round waits for the visitor to look at the tab again, and to close a sheet
   const gate = createTabGate();
   const player = createPlayer($('.player'), {
     onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token), onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
@@ -100,7 +100,7 @@ function createRoulette(section, context) {
     enabled: settings.keep.on, isActive: () => !away(), advance: () => gate.run(playOn),
     onPause: (paused) => (paused ? player.showAutoPaused(() => auto.resume()) : player.clearAutoPaused()),
   });
-  settings.on('keep', ({ on }) => { if (on !== auto.enabled) auto.setEnabled(on, { start: phase === 'watch' }); });
+  settings.on('keep', ({ on }) => { if (!on) gate.cancel(); if (on !== auto.enabled) auto.setEnabled(on, { start: phase === 'watch' }); });
   settings.on('round', () => { if (phase === 'idle' && !group) idle(); });
   const mark = createMark($('.mark'), wheel);
   wheel.onChange(() => {
@@ -592,6 +592,8 @@ function createRoulette(section, context) {
     if (slices.length > 1) {
       say('Spinning');
       over.textContent = '';
+      // what is drawn is among these picks: none can be changed any more
+      hide($('.group-aside'));
       group.at = drawTick(slices, each);
       if (!await spin(group.at, mine, { least: 40, seconds: 3.4, flick })) return;
     }

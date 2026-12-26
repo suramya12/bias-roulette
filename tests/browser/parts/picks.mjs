@@ -277,6 +277,59 @@ const cupAgain = {
   },
 };
 
+const cupSource = {
+  name: 'wheel: a new cup is drawn from the wheel that the last one came from',
+  seconds: 40,
+  async run(page) {
+    const { evaluate, until, click, text } = page, side = SIDES[0], store = `${side.storage}.wheel.v1`, { artists } = await deckOf(side.id);
+    const [one, two] = artists.filter((a) => a.songs.length >= 10), left = artists.slice(-10), done = artists.slice(0, -10);
+    const of = (list) => { const codes = new Set(list.flatMap((a) => a.songs).map(codeOf)); return (code) => codes.has(code); };
+    const change = (value) => evaluate(`(() => { localStorage.setItem('${store}', ${JSON.stringify(JSON.stringify(value))}); dispatchEvent(new StorageEvent('storage', { key: '${store}' })); })()`);
+    const all = (names, more = {}) => wheelOf(names, { on: 'all', ...more }), toasts = () => evaluate('[...document.querySelectorAll(".toast")].map((n) => n.textContent).filter((words) => words.includes("This cup"))');
+    const another = async () => { await finish(page); await delay(500); await click('#hub'); await until(`${label} !== 'New cup'`); return (await newest(page, side)).codes; };
+    const first = async (wheel, cards, words) => {
+      await visit(page, side, { [store]: wheel, [`${side.storage}.collection.v1`]: cards, [`${side.storage}.cup`]: { v: 1, cups: [] } }, 'cup');
+      await until(cupReady);
+      await click('.cup-more');
+      await until(`document.querySelector(".cup-sheet [aria-label=From] [aria-pressed=true]")?.textContent === ${JSON.stringify(words)}`);
+      await press(page, '8');
+      await press(page, 'Draw 8 songs');
+      return (await newest(page, side)).codes;
+    };
+    const cards = { a: done.map((a) => a.name), s: done.flatMap((a) => a.songs) };
+    // From all of them, unfinished only. Then everybody is on the dial again: not the marked ones, and not the Top 100.
+    for (const names of [[], [one.name]]) {
+      assert.ok((await first(all(names, { left: true }), cards, 'All idols, unfinished')).every(of(left)));
+      await change(all(names));
+      const drawn = await another();
+      assert.ok(drawn.some(of(done.filter((a) => a !== one))), `${names.length} marked: from everybody`);
+      assert.deepEqual(await toasts(), [], 'there is nothing to explain');
+      // Also after the filter is on again: the cup still goes with the dial of Spin.
+      await change(all(names, { left: true }));
+      assert.ok((await another()).every(of(left)), `${names.length} marked: unfinished only again`);
+    }
+    // Spin has my wheel now: so has the cup, and it says so once.
+    await change(wheelOf([one.name]));
+    assert.ok((await another()).every(of([one])));
+    assert.deepEqual(await toasts(), ['This cup is from My wheel, like Spin.']);
+    // From my wheel, and Spin has all of them, unfinished only: still my wheel, without what is finished.
+    await first(wheelOf([one.name, two.name]), { a: [one.name], s: one.songs }, 'My wheel');
+    await change(all([one.name, two.name], { left: true }));
+    assert.ok((await another()).every(of([two])), 'the marked one who is not finished');
+    // Too few are left.
+    const few = artists.find((a) => a.songs.length < 8), rest = artists.filter((a) => a !== few);
+    await first(all([], { left: true }), { a: [], s: [] }, 'All idols, unfinished');
+    await finish(page);
+    await evaluate(`localStorage.setItem('${side.storage}.collection.v1', ${JSON.stringify(JSON.stringify({ a: rest.map((a) => a.name), s: rest.flatMap((a) => a.songs) }))})`);
+    await page.navigate(`${side.id}/?few#cup`);
+    await until(`${label} === 'New cup'`);
+    await delay(500);
+    await click('#hub');
+    await until(`document.querySelector('.cup-opening').checkVisibility()`);
+    assert.equal(await text('.cup-text'), `A cup of 8 needs 8 songs. Your wheel has ${few.songs.length}.`);
+  },
+};
+
 const cupLeft = {
   name: 'wheel: a cup is drawn from what the dial of Spin has, unfinished only too',
   seconds: 20,
@@ -374,6 +427,81 @@ const changed = {
     await large('No picks');
     await click('.leave');
     await large(`${artists.length} ${side.noun}s`);
+  },
+};
+
+/** From here on a round follows a video by itself. */
+const keepSpinning = async ({ click }) => { await click('#settingsOpen'); await click('#settings input[name=keep]'); await click('#settings [data-close]'); };
+
+const during = {
+  name: 'together: no pick can be taken back while the dial turns',
+  seconds: 25,
+  async run(page) {
+    const { evaluate, until, click, text } = page, side = SIDES[0], { artists } = await deckOf(side.id);
+    await visit(page, side, { [`${side.storage}.collection.v1`]: { a: [artists[0].name], s: [] } });
+    await keepSpinning(page);
+    await click('.which');
+    await until(sheet);
+    await press(page, 'Decide together');
+    const open = 'document.querySelector(".together-sheet")?.open', back = () => evaluate(`document.querySelector('.picked .text-btn').click()`);
+    await until(open);
+    // Two that differ, so that the dial has something to decide.
+    for (const [n, { name }] of artists.slice(0, 2).entries()) {
+      await type(page, '.together-sheet .pick-search', name);
+      await until(`document.querySelector('.pick-found .row')`);
+      await evaluate(`document.querySelector('.pick-found .row').click()`);
+      await until(`document.querySelectorAll('.picked .text-btn').length === ${n + 1}`);
+    }
+    await press(page, 'Everybody has picked');
+    await until(`${closed} && ${label} === 'Spin'`);
+    await page.motion('no-preference');
+    await evaluate(`document.querySelector('.change').focus()`);
+    await click('#hub');
+    await until(`${label} === "Stop"`);
+    assert.deepEqual(await evaluate(`[document.querySelector('.group-aside').checkVisibility(), document.activeElement.id, document.querySelectorAll('.votes li').length]`), [false, 'hub', 2], 'the picks stand, and there is no way to change them');
+    for (const at of WINDOWS) { await page.size(at); await fits(page, `the dial turns at ${at.join('x')}`); await page.shot(`together-spin-${at.join('x')}`); }
+    await page.size(WINDOWS[0]);
+    await page.motion('reduce');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    // The video ends or fails while the sheet is open: the next spin waits, and has what stands in the sheet when it closes.
+    await evaluate(`__emit('onError', 101)`);
+    await click('.watch .another');
+    await until(open);
+    await evaluate('__due()');
+    await delay(600);
+    assert.deepEqual([await evaluate(label), await evaluate('document.querySelector(".watch").checkVisibility()')], ['Spin again', true], 'no spin behind the sheet');
+    await back();
+    await back();
+    await press(page, 'Close');
+    await until(`${closed} && document.querySelector('.name').textContent.trim() === 'No picks'`);
+    await delay(600);
+    assert.deepEqual([await evaluate(label), await evaluate('__yt.length')], ['Pick more', 1], 'nobody has a pick, so nothing plays');
+    // The wheel is the same: who is taken off it in the sheet is not on the next spin.
+    await click('.leave');
+    await until(`${label} === 'Spin'`);
+    await click('#hub');
+    await until('__yt.length === 2 && __yt[1].plays === 1');
+    const last = artists.at(-1);
+    await evaluate(`__emit('onError', 101)`);
+    await click('.which');
+    await until(sheet);
+    await evaluate('__due()');
+    await delay(600);
+    assert.equal(await evaluate(label), 'Spin again', 'no spin behind the sheet of the wheel');
+    await type(page, '.wheel-sheet .pick-search', last.name);
+    await until(`document.querySelectorAll('.wheel-names button').length === 1`);
+    await evaluate(`document.querySelector('.wheel-names button').click()`);
+    await press(page, 'Close');
+    await until('__yt.length === 3 && __yt[2].plays === 1');
+    assert.ok(last.songs.includes(await evaluate('__yt[2].videoId')), 'it goes on by itself, with the wheel as it is now');
+    // Switched off in Settings while it waited there.
+    await evaluate(`__emit('onError', 101)`);
+    await click('#settingsOpen');
+    await evaluate('__due()');
+    await click('#settings input[name=keep]');
+    await click('#settings [data-close]');
+    await delay(600);
+    assert.deepEqual([await evaluate(label), await evaluate('__yt.length')], ['Spin again', 3], 'switched off is off');
   },
 };
 
@@ -533,4 +661,4 @@ const smallest = {
   },
 };
 
-export default [first, smallest, ...wheels, marking, watching, counts, unfinished, cup, cupAgain, cupLeft, ...together, changed, pictures];
+export default [first, smallest, ...wheels, marking, watching, counts, unfinished, cup, cupAgain, cupSource, cupLeft, ...together, changed, during, pictures];

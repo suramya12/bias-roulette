@@ -318,20 +318,24 @@ export function createView(section, context) {
     wheel.cancel();
     sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
   }
-  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from } : {}) });
+  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : {}) });
   function start(kind, size, from = 'all') {
     const next = draw(kind, deck.fits(kind, size, from), from);
     whenLoaded(songsFor([next]), () => { store.open(next); begin('New cup. '); });
   }
-  /** Another one like the cup on screen. One from the wheel is drawn from the wheel as it is now, which may have changed. */
+  /** Another one like the cup on screen. One from a wheel is drawn from the same wheel as it is now, which may have changed. */
   function again() {
     const { kind, cup, from } = game(), size = cup.entrants.length, best = `Top ${deck.count(kind)}`;
-    if (from !== 'mine') { start(kind, size); return; }
-    if (!deck.mine.any) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
-    whenLoaded(() => [deck.gather()], () => {
-      if (deck.fits(kind, size, from) === size) { start(kind, size, from); return; }
+    if (!from) { start(kind, size); return; }
+    if (from === 'mine' && !deck.marked) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
+    whenLoaded(() => [deck.gather(from)], () => {
+      if (deck.fits(kind, size, 'mine') === size) {
+        start(kind, size, 'mine');
+        if (deck.source !== from) showToast('This cup is from My wheel, like Spin.');
+        return;
+      }
       open({
-        large: 'Your wheel is too small', small: true, text: `A cup of ${size} needs ${size} ${deck.plural(kind)}. Your wheel has ${deck.count(kind, from) || 'none'}.`,
+        large: 'Your wheel is too small', small: true, text: `A cup of ${size} needs ${size} ${deck.plural(kind)}. Your wheel has ${deck.count(kind, 'mine') || 'none'}.`,
         hub: best, act: () => start(kind, size), other: [button('text-btn', 'Choose another cup', openSheet)],
       });
       drawn = '';

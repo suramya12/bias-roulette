@@ -60,6 +60,8 @@ test('a cup from the wheel is still one after a reload, and only that is stored'
   const damaged = JSON.parse(saved.get('t.cup'));
   damaged.cups.forEach((entry) => { entry.from = 'elsewhere'; });
   assert.ok(readCups(JSON.stringify(damaged)).every((one) => !('from' in one)));
+  store.open({ ...game('c', [1]), from: 'spin' });
+  assert.equal(createStore('t.cup').current().from, 'spin', 'which of the two wheels it was');
 });
 
 test("the friend's choices stay with the cup", () => {

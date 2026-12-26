@@ -31,19 +31,22 @@ function watchPage() {
 const covered = (host) => [...document.querySelectorAll('dialog[open]')].some((dialog) => !dialog.contains(host));
 
 /**
- * Run fn now, or when the tab is on screen again. The newest call replaces one that still waits.
+ * Run fn now, or when the tab is on screen again and no sheet is open over it. The newest call replaces one that still waits.
  * Used for everything that must not happen behind the visitor's back: the next Auto round, scrolling.
  */
 export function createTabGate() {
   let waiting = null;
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !waiting) return;
+  function look() {
+    if (!waiting || document.hidden || document.querySelector('dialog[open]')) return;
     const fn = waiting;
     waiting = null;
     fn();
-  });
+  }
+  document.addEventListener('visibilitychange', look);
+  // after the sheet itself has heard of it: what was changed in it counts
+  document.addEventListener('close', () => setTimeout(look), true);
   return {
-    run(fn) { waiting = null; if (document.hidden) waiting = fn; else fn(); },
+    run(fn) { waiting = fn; look(); },
     cancel() { waiting = null; },
   };
 }
