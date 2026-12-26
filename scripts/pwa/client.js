@@ -40,8 +40,14 @@ if (!navigator.onLine || 'offline' in document.documentElement.dataset) check();
 
 // The copy waits until the page is done, and is not made for visitors who asked their browser to save data.
 if ('serviceWorker' in navigator && !navigator.connection?.saveData) {
+  // Once every song of a side is there, the page says so (pop/src/app.js), and the worker keeps those too.
+  let whole = false;
+  addEventListener('catalogue', () => { whole = true; keep(); });
   // Asks the worker to keep the page this visitor is on. It answers for the first time once it has taken over the page.
-  const keep = () => navigator.serviceWorker.controller?.postMessage('keep this page');
+  const keep = () => {
+    navigator.serviceWorker.controller?.postMessage('keep this page');
+    if (whole) navigator.serviceWorker.controller?.postMessage('keep the rest');
+  };
   const start = () => {
     navigator.serviceWorker.addEventListener('controllerchange', keep);
     return navigator.serviceWorker.register(new URL('sw.js', site), { updateViaCache: 'none' })

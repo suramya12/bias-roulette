@@ -4,7 +4,7 @@
 // watch, cup, collection. No photo of a person and no still of a video is in them: names stand where photos would be, and
 // every video has a drawn stand-in. Nothing is asked of another site. The dice are loaded, so the same lists give the same
 // pictures.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launch, wait } from './pwa/chrome.mjs';
 import { root, temporary } from './pwa/copy-source.mjs';
@@ -66,9 +66,11 @@ const SETTLED = 'document.fonts.status === "loaded" && [...document.images].ever
 const temp = await temporary(), output = path.join(temp.folder, 'site');
 await buildSite({ root, output, worker: false });
 const site = await servePages({ root: output }), chrome = await launch(), strangers = new Set();
-site.reply = (file, response) => { // no photos: the page goes on with names, as it does when they do not load
-  if (!/portraits[^/]*\.json$/.test(file ?? '')) return false;
-  response.writeHead(200, { 'Content-Type': 'application/json' }).end('{}');
+site.reply = async (file, response) => { // no photos: the page goes on with names, as it does for an artist without one
+  const [, part] = /\/data\/(photos|artists)\b.*\.json$/.exec(file ?? '') ?? [];
+  if (!part) return false;
+  const { photo, ...songs } = part === 'artists' ? JSON.parse(await readFile(path.join(output, file), 'utf8')) : {};
+  response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(songs));
   return true;
 };
 try {

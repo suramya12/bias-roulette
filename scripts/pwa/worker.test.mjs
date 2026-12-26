@@ -7,16 +7,17 @@ import { buildFiles } from './site.mjs';
 
 const { files } = await buildFiles({ root });
 const HOST = 'https://example.org/bias-roulette/';
+const data = (part, side = 'pop') => [...files.keys()].find((file) => file.startsWith(`${side}/data/${part}.`) && /\.[0-9a-f]{10}\.json$/.test(file));
 const style = [...files.keys()].find((file) => /^landing\.[0-9a-f]{10}\.css$/.test(file));
 
 /**
  * Start sw.js. `ask(address, mode)` is a request of a page: the text of the answer, or null when the worker keeps out of it.
  * `ask.keep(address)` is the message of a page that wants to be in the copy.
  */
-function start({ caches, network }) {
+function start({ caches, network, saveData = false }) {
   const listeners = {};
   vm.runInNewContext(files.get('sw.js'), {
-    self: { location: new URL('sw.js', HOST), addEventListener: (type, listen) => { listeners[type] = listen; } },
+    self: { location: new URL('sw.js', HOST), navigator: { connection: { saveData } }, skipWaiting() {}, addEventListener: (type, listen) => { listeners[type] = listen; } },
     caches, URL, Response, crypto, setTimeout: (done) => setTimeout(done, 20),
     Request: class { constructor(request, init) { Object.assign(this, request, init); } },
     fetch: async (request) => network(request),
@@ -26,11 +27,12 @@ function start({ caches, network }) {
     listeners.fetch({ request: { url: new URL(address, HOST).href, mode, method }, clientId: 'a', resultingClientId: 'b', waitUntil() {}, respondWith: (promise) => { answer = promise; } });
     return answer && (await answer).text();
   };
-  ask.keep = async (address) => {
+  ask.keep = async (address, data = 'keep this page') => {
     let done;
-    listeners.message({ source: { url: new URL(address, HOST).href }, waitUntil: (promise) => { done = promise; } });
+    listeners.message({ data, source: { url: new URL(address, HOST).href }, waitUntil: (promise) => { done = promise; } });
     await done;
   };
+  ask.install = async () => { let done; listeners.install({ waitUntil: (promise) => { done = promise; } }); await done; };
   return ask;
 }
 /** Working storage: `kept` is what is in it. */
@@ -48,19 +50,19 @@ const broken = { keys: async () => { throw new Error('storage'); }, open: async 
 const online = () => new Response('from the site');
 const down = () => { throw new TypeError('Failed to fetch'); };
 
-test('pages and data come from the site, also when there is a copy', async () => {
-  const ask = start({ caches: holding({ [`${HOST}pop/`]: '<html>copy', [`${HOST}pop/data/data.json`]: 'copy' }), network: online });
+test('pages and lists come from the site, also when there is a copy', async () => {
+  const ask = start({ caches: holding({ [`${HOST}pop/`]: '<html>copy', [`${HOST}data/sets.json`]: 'copy' }), network: online });
   assert.equal(await ask('pop/#top100', { mode: 'navigate' }), 'from the site');
   assert.equal(await ask('pop/index.html?x=1', { mode: 'navigate' }), 'from the site');
-  assert.equal(await ask('pop/data/data.json'), 'from the site');
+  assert.equal(await ask('data/sets.json'), 'from the site');
 });
 
 test('without an answer, or with an error of the server, the copy is shown and marked', async () => {
-  const copies = holding({ [`${HOST}pop/`]: '<html lang="en">copy', [`${HOST}pop/data/data.json`]: 'copy' });
+  const copies = holding({ [`${HOST}pop/`]: '<html lang="en">copy', [`${HOST}data/sets.json`]: 'copy' });
   for (const network of [down, () => new Response('', { status: 503 }), () => new Promise(() => {})]) {
     assert.equal(await start({ caches: copies, network })('pop/', { mode: 'navigate' }), '<html data-offline lang="en">copy');
   }
-  assert.equal(await start({ caches: copies, network: down })('pop/data/data.json'), 'copy');
+  assert.equal(await start({ caches: copies, network: down })('data/sets.json'), 'copy');
 });
 
 test('a picture is kept once shown, a login page in its place is not', async () => {
@@ -80,7 +82,7 @@ test('a page that asks for it is copied with its own data, and no other side is 
   const ask = start({ caches: store, network: (request) => { asked.push(request); return published(request); } });
   await ask.keep('pop/#top100');
   const kept = [...store.kept.keys()].map((url) => url.slice(HOST.length));
-  assert.ok(kept.includes('pop/data/data.json') && kept.some((file) => /^pop\/src\/app\./.test(file)));
+  assert.ok(kept.includes(data('start')) && kept.some((file) => /^pop\/src\/app\./.test(file)));
   assert.equal(kept.at(-1), 'pop/', 'the page goes in last, so a copy that was cut short is never shown');
   assert.ok(![...kept, ...asked.map((url) => url.slice(HOST.length))].some((file) => /^(?:kpop|anime|bollywood)\//.test(file)));
   asked.length = 0;
@@ -90,6 +92,41 @@ test('a page that asks for it is copied with its own data, and no other side is 
   assert.deepEqual(asked, []);
 });
 
+test('the songs of a side are copied when its page says they are there, and an update brings them along', async () => {
+  const store = storage(), asked = [], later = [data('songs'), data('photos')].map((file) => HOST + file);
+  const network = (request) => { asked.push(request.url ?? request); return published(request); };
+  const ask = start({ caches: store, network });
+  await ask.keep('pop/');
+  assert.ok(!later.some((url) => store.kept.has(url)), 'the page alone does not bring them');
+  await ask.keep('pop/', 'keep the rest');
+  assert.ok(later.every((url) => store.kept.has(url)));
+  assert.ok(store.kept.has(`${HOST}pop/rest`), 'with a mark that all of them are there');
+  assert.equal(await start({ caches: store, network: down })(data('songs')), files.get(data('songs')));
+  asked.length = 0;
+  await ask.keep('pop/', 'keep the rest');
+  assert.deepEqual(asked, [], 'once');
+
+  // The next build finds an earlier copy. Who had the songs gets them again; who had only the page gets the page.
+  for (const [had, wanted] of [[[...later, `${HOST}pop/rest`], true], [[], false]]) {
+    const old = new Map([[`${HOST}pop/`, new Response('old')], ...had.map((url) => [url, new Response('old')])]), now = new Map();
+    const caches = { keys: async () => ['bias-roulette /bias-roulette/ old'], open: async (name) => storage(name.endsWith(' old') ? old : now).open() };
+    await start({ caches, network }).install();
+    assert.equal(now.has(`${HOST}pop/`), true);
+    assert.deepEqual(later.map((url) => now.has(url)), [wanted, wanted]);
+  }
+});
+
+test('who saves data keeps the songs they have, and an update does not fetch new ones', async () => {
+  for (const same of [true, false]) {
+    const body = (file) => (same ? files.get(file) : 'of the build before');
+    const old = new Map([[`${HOST}pop/`, new Response('old')], [`${HOST}pop/rest`, new Response('old')], ...['songs', 'photos'].flatMap((part) => (same ? [[HOST + data(part), new Response(body(data(part)))]] : []))]), now = new Map(), asked = [];
+    const caches = { keys: async () => ['bias-roulette /bias-roulette/ old'], open: async (name) => storage(name.endsWith(' old') ? old : now).open() };
+    await start({ caches, saveData: true, network: (request) => { asked.push(request.url ?? request); return published(request); } }).install();
+    assert.equal(now.has(HOST + data('songs')), same);
+    assert.ok(!asked.some((url) => /data\/(?:songs|photos)/.test(url)));
+  }
+});
+
 test('when the site has another build by now, the copy stops at the page and stays out of use', async () => {
   const store = storage(), asked = [];
   const newer = (request) => { asked.push(request); return new Response('<html>of another build'); };
@@ -97,7 +134,7 @@ test('when the site has another build by now, the copy stops at the page and sta
   assert.equal(store.kept.size, 0);
   assert.deepEqual(new Set(asked), new Set([`${HOST}pop/`]));
   // Cut short halfway: files without their page are not a copy.
-  await start({ caches: store, network: async (request) => { await new Promise(setImmediate); return /portraits/.test(request) ? down() : published(request); } }).keep('pop/');
+  await start({ caches: store, network: async (request) => { await new Promise(setImmediate); return /data\/start/.test(request) ? down() : published(request); } }).keep('pop/');
   while (!store.kept.size) await new Promise(setImmediate); // the other files are still on their way
   assert.ok(!store.kept.has(`${HOST}pop/`));
 });
@@ -119,7 +156,7 @@ test('damaged storage never stands between a visitor and the site', async () => 
   const ask = start({ caches: broken, network: online });
   assert.equal(await ask('pop/', { mode: 'navigate' }), 'from the site');
   assert.equal(await ask(style), 'from the site');
-  assert.equal(await ask('pop/data/data.json'), 'from the site');
+  assert.equal(await ask('data/sets.json'), 'from the site');
   await assert.rejects(start({ caches: broken, network: down })('pop/', { mode: 'navigate' }), /Failed to fetch/);
 });
 
