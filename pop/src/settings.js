@@ -32,7 +32,7 @@ export function createSettings(config) {
   return settings;
 }
 
-const ABOUT = { quick: 'Three finalists. The first to two wins.', full: 'Five finalists. The first to three wins.' };
+const ABOUT = { quick: 'Up to three finalists. The first to two wins.', full: 'Up to five finalists. The first to three wins.' };
 
 /** The content of <dialog id="settings">. portraits: { name: portrait }, filled when they have loaded. */
 export function buildSettings(host, { config, settings, portraits }) {

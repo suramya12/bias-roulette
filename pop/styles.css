@@ -40,7 +40,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side .take { align-self: flex-start; }
 .side .base { position: absolute; left: 0; top: calc(100% + 24px); display: block; width: min(100%, 480px); }
 .side .hint { font-size: 20px; }
-.side:not(.short) .which { margin-top: 8px; font-size: 20px; }
+.side:not(.short) .base .which { margin-top: 8px; font-size: 20px; }
 .short .base { top: calc(100% + 16px); }
 .short .hint { font-size: 15px; }
 
@@ -127,9 +127,13 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .watch .another { margin-right: 16px; } /* Share is beside it, or below */
 .watch .share { margin-right: 16px; }
 .mark.on { text-decoration: underline 3px var(--accent); }
-.close .after .another { margin-right: 0; }
+.close .after :is(.another, .share) { margin-right: 0; }
 .close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
+/* On the lowest phones (watch.js) one short word is the way to the wheel. */
+.low .after { column-gap: 8px; }
+.low .mark, .low .which span, .lowest .new { display: none; }
+.low .which::before { content: "Wheel"; }
 
 /* ---------- a name from the collection, while a round or a video is here ---------- */
 /* A question: as high as it is, so that what it is about stays in sight. */

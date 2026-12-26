@@ -1,8 +1,9 @@
-// The lines under the video in Spin: title, who it is by, "New in your collection", another song, Share. All of them are in
+// The lines under the video in Spin: title, who it is by, "New in your collection", another song, Share, "Add to my wheel"
+// and the word that opens the sheet of the wheel (roulette.js puts it there). All of them are in
 // sight when the video starts, on a small phone too. When they do not fit they first stand closer, then "New" stands for
 // "New in your collection", so that the last line stays one line, then a long list of names is counted ("and 3 more"), and
-// the show a song is from, which was just on the dial, is left out. In a window that is still too low the last line fades
-// out: the page goes on below.
+// the show a song is from, which was just on the dial, is left out. On the lowest phones "Add to my wheel" goes, because the
+// sheet can do that too, the way to it is called "Wheel", and at last "New" goes. In a window that is still too low the last line fades out: the page goes on below.
 import { byline, el } from './cards.js';
 import { split } from './type.js';
 
@@ -36,15 +37,16 @@ export function writeWatch(section, { song, model, isNew, another }) {
 }
 function dress(section, step) {
   const { by, another } = written.get(section);
-  section.querySelector('.watch').classList.toggle('close', step > 0);
+  const { classList } = section.querySelector('.watch');
+  for (const [i, name] of [[1, 'close'], [4, 'low'], [5, 'lowest']]) classList.toggle(name, step >= i);
   section.querySelector('.another').textContent = step ? 'Another song' : another;
   section.querySelector('.new').textContent = step > 1 ? 'New' : 'New in your collection';
-  section.querySelector('.by').textContent = by[step];
+  section.querySelector('.by').textContent = by[Math.min(step, 3)];
 }
 /** Make it fit into the section as it is now. For a video on screen: the page is laid out for it. */
 export function fitWatch(section) {
   if (!written.has(section)) return;
-  for (let step = 0; step < 4; step++) {
+  for (let step = 0; step < 6; step++) {
     dress(section, step);
     if (section.scrollHeight <= section.clientHeight + 1) break;
   }

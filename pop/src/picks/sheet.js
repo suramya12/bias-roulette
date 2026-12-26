@@ -49,14 +49,19 @@ function build({ config, wheel }) {
     if (noun === 'title') none.textContent = none.textContent.replace('Nobody', 'Nothing');
     names([...own.map(item('Yours')), ...rest.map(item(query ? 'Found' : null))]);
   }
+  /** How many the dial has with this wheel, and what that means. Without the finished ones, when they are left out. */
+  function chance(on, whole) {
+    const n = wheel.pool(on).length, count = n === whole ? n : `${n || 'None'} of ${whole}`;
+    return !n ? `${count} left to spin.` : n === 1 ? `${count} ${whole === 1 ? noun : many}. The dial goes straight to ${noun === 'title' ? 'its' : 'their'} songs.` : `${count} ${many}, each with the same chance.`;
+  }
   function draw() {
-    const marked = wheel.mine().length, whole = wheel.on === 'mine' ? marked : wheel.all.length;
+    const marked = wheel.mine().length;
     all.input.checked = wheel.on === 'all';
     mine.input.checked = wheel.on === 'mine';
     left.input.checked = wheel.left;
-    all.text.textContent = `${wheel.all.length} ${many}, each with the same chance.`;
-    mine.text.textContent = !marked ? 'Empty so far. Press names below.' : marked === 1 ? `1 ${noun}. The dial goes straight to ${noun === 'title' ? 'its' : 'their'} songs.` : `${marked} ${many}, each with the same chance.`;
-    left.text.textContent = `Leaves out ${many} of whom you have won everything.`.replace('titles of whom', 'titles of which') + (wheel.left ? ` ${wheel.pool().length} of ${whole} are on the dial.` : '');
+    all.text.textContent = chance('all', wheel.all.length);
+    mine.text.textContent = marked ? chance('mine', marked) : 'Empty so far. Press names below.';
+    left.text.textContent = `Leaves out ${many} of whom you have won everything.`.replace('titles of whom', 'titles of which');
   }
   wheel.onChange(() => { if (node.open) draw(); });
   let timer = 0;

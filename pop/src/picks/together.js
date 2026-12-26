@@ -3,12 +3,12 @@
 import { button, el, songModel } from '../cards.js';
 import { bare } from '../type.js';
 import { createSearch } from './search.js';
-import { LEAST, MOST, personOf } from './votes.js';
+import { LEAST, MOST, given, personOf } from './votes.js';
 
 let sheet = null;
 /**
- * picks: what was picked so far (votes.js). onChange(picks): after every pick, so that closing the sheet loses nothing.
- * onDone(picks): to the dial. onLeave(): back to the wheel, or null when there is nothing to leave.
+ * picks: a place for each person, as onChange gave them. onChange(picks): after every pick, so that closing the sheet loses
+ * nothing. onClose(): the sheet is gone. onDone(): to the dial. onLeave(): back to the wheel, or null when there is nothing to leave.
  */
 export function openTogether(context, options) { (sheet ??= build(context))(options); }
 
@@ -32,23 +32,23 @@ function build({ config, wheel, allSongs, songsOf }) {
   });
   const found = el('ul', 'rows pick-found'), none = el('p', 'pick-none'), picked = el('ol', 'rows picked');
   none.setAttribute('role', 'status');
-  const done = button('text-btn together-done', '', () => { const all = full(); node.close(); options.onDone(all); });
+  const done = button('text-btn together-done', '', () => { node.close(); options.onDone(); });
   const leave = button('text-btn', 'Back to the wheel', () => { node.close(); options.onLeave(); });
   const choose = el('div', 'together-choose', field, surprise), foot = el('p', 'pairs together-foot', done, leave);
   node.append(el('div', 'sheet-head', title, button('text-btn', 'Close', () => node.close())), lead, choose, none, found, picked, foot);
   node.addEventListener('click', ({ target }) => { if (target === node) node.close(); });
+  node.addEventListener('close', () => options.onClose());
   document.body.append(node);
 
   // picks: one place for each person. A pick that was taken back leaves its place empty, and it is that person's turn again.
   let picks = [], options = null, find = null, turn = 0;
-  const full = () => picks.filter((one) => one.id !== undefined);
   const nextUp = () => { const empty = picks.findIndex((one) => one.id === undefined); return empty < 0 ? picks.length : empty; };
   const ofSong = (song) => ({ kind: 'song', id: song.id, title: bare(song.t), by: (config.songModel ?? songModel)(song, {}).by });
   const ofArtist = (artist) => ({ kind: 'artist', id: artist.name, title: bare(artist.name), by: its });
   const failed = () => { none.hidden = false; none.textContent = 'The songs did not load. Check the connection, then try again.'; };
 
   function draw() {
-    const at = nextUp(), count = full().length, who = personOf(picks[at] ?? {}, at).replace(/^Person/, 'person');
+    const at = nextUp(), count = given(picks).length, who = personOf(picks[at] ?? {}, at).replace(/^Person/, 'person');
     title.textContent = at >= MOST ? `All ${MOST} have picked` : !count && !picks.length ? 'Decide together' : at < picks.length ? `${who[0].toUpperCase()}${who.slice(1)} picks again` : `Pass the phone to ${who}`;
     lead.hidden = picks.length > 0;
     choose.hidden = at >= MOST;

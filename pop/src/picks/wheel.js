@@ -29,6 +29,9 @@ export function unfinished(artists, cards) {
   return artists.filter((artist) => !have.a.has(artist.name) || artist.songs.some((id) => !have.s.has(id)));
 }
 
+/** Which wheel is on, in a few words, on Spin and in the Cup. */
+export const nameOf = ({ on, left }, noun) => (on === 'mine' ? 'My wheel' : `All ${noun}s`) + (left ? ', unfinished' : '');
+
 /**
  * key: where it is stored. artists: everybody on the side, in the order of the dial (wheel.all). cards(): what is won.
  * onChange(fn): after a change here or in another tab.
@@ -68,8 +71,8 @@ export function createWheel({ key, artists, cards, storage = globalThis.localSto
     },
     /** use({ on, left }): which artists the dial has. */
     use(what) { change(() => what); },
-    /** Who is on the dial. May be nobody: nothing is marked, or everything of them is won. */
-    pool() { const all = state.on === 'mine' ? wheel.mine() : artists; return state.left ? unfinished(all, cards()) : all; },
+    /** Who is on the dial, or would be with the other wheel. May be nobody: nothing is marked, or everything of them is won. */
+    pool(on = state.on) { const all = on === 'mine' ? wheel.mine() : artists; return state.left ? unfinished(all, cards()) : all; },
     onChange(fn) { listeners.push(fn); },
     /** Another tab changed it, or the page came back. */
     sync() { const before = JSON.stringify(state); read(); if (JSON.stringify(state) !== before) tell(); },

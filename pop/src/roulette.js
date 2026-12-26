@@ -16,7 +16,8 @@ import { createTabGate } from './player.js';
 import { ROUNDS } from './round.js';
 import { fitWatch, followWatch, watchMarkup, writeWatch } from './watch.js';
 import { decoded, ownerOf } from './deck.js';
-import { bandOf as votesOf, drawTick, namedBy, slicesOf } from './picks/votes.js';
+import { LEAST, bandOf as votesOf, drawTick, given, namedBy, slicesOf } from './picks/votes.js';
+import { nameOf as wheelName } from './picks/wheel.js';
 import { createMark } from './picks/mark.js';
 import { openTogether, openWheel } from './picks/open.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
@@ -83,7 +84,7 @@ function createRoulette(section, context) {
   let artist = null, song = null;
   // the songs of the artist
   let theirs = [];
-  // friends decide together: { picks, slices, each, at }. draft: what they picked before the first spin
+  // friends decide together: { from, picks, slices, each, at }. draft: a place for each of them, as the sheet has it. from: the draft that is on the dial
   let group = null, draft = [];
   // the showdown: its rules, what it spins over, and which half it is
   let duel = null, items = null, stage = 'artist';
@@ -102,7 +103,12 @@ function createRoulette(section, context) {
   settings.on('keep', ({ on }) => { if (on !== auto.enabled) auto.setEnabled(on, { start: phase === 'watch' }); });
   settings.on('round', () => { if (phase === 'idle' && !group) idle(); });
   const mark = createMark($('.mark'), wheel);
-  wheel.onChange(() => { if (phase === 'idle' && !group) idle(); });
+  wheel.onChange(() => {
+    if (group) return;
+    if (phase === 'idle') idle();
+    // the video stays, and the next spin is with this wheel
+    if (phase === 'watch') { showWhich(); fitWatch(section); if (wheel.pool().includes(artist)) behind(); }
+  });
 
   // ---------- what is written large ----------
   // block: on a phone, the height that the name has under the picture
@@ -211,7 +217,12 @@ function createRoulette(section, context) {
     setHint('');
     readout.className = 'readout';
   }
-  const RULES = { quick: 'Three finalists. The first to two wins, then their songs.', full: 'Five finalists. The first to three wins, then their songs.' };
+  const NUMBER = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+  /** What a spin does. A small wheel has fewer finalists. */
+  function rules(count) {
+    const { finalists, target } = ROUNDS[settings.round];
+    return finalists ? `${NUMBER[Math.min(finalists, count)]} finalists. The first to ${NUMBER[target].toLowerCase()} wins, then ${of} songs.` : `Spin picks ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}, then ${noun === 'title' ? 'a song from it' : 'one of their songs'}.`;
+  }
   const of = noun === 'title' ? 'its' : 'their';
   function idle() {
     phase = 'idle';
@@ -232,15 +243,19 @@ function createRoulette(section, context) {
       return;
     }
     desk.hub('Spin', press);
-    setHint(one ? `The one ${noun} on your wheel. Spin picks one of ${of} songs.` : RULES[settings.round] ?? `Spin picks ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}, then ${noun === 'title' ? 'a song from it' : 'one of their songs'}.`);
+    setHint(one ? `The one ${noun} on your wheel. Spin picks one of ${of} songs.` : rules(pool.length));
     setName(one ? one.name : `${pool.length} ${noun}s`);
   }
-  /** Which wheel is on, and the way to change it. Before the first spin there is nothing to choose from yet: the screen has Spin. */
+  /**
+   * Which wheel is on, and the way to change it. Before the first spin there is nothing to choose from yet: the screen has
+   * Spin. With a video it stands under it. The picks of friends have a way of their own.
+   */
   function showWhich() {
     const { a, s } = cards(), known = a.length || s.length || wheel.on === 'mine' || wheel.left || wheel.mine().length;
-    const words = wheel.on === 'mine' ? 'My wheel' : `All ${noun}s`;
-    which.firstElementChild.textContent = wheel.left ? `${words}, unfinished` : words;
-    which.hidden = !known;
+    const place = $(phase === 'watch' ? '.after' : '.base');
+    if (which.parentNode !== place) place.append(which);
+    which.firstElementChild.textContent = wheelName(wheel, noun);
+    which.hidden = !known || !!group;
   }
   const openSheet = () => openWheel(context, { onTogether: gather });
   which.addEventListener('click', openSheet);
@@ -400,17 +415,21 @@ function createRoulette(section, context) {
     const another = noun === 'title' ? 'Another song from it' : singer.length > 16 ? 'Another of their songs' : `Another ${artist?.name} song`;
     writeWatch(section, { song, model, isNew, another: group ? 'Change picks' : list > 1 ? another : null });
     mark(artist);
+    showWhich();
     desk.hub('Spin again', press, { dark: true });
     desk.level('watch');
     section.scrollTop = 0;
     fitWatch(section);
     if (group) engrave(bandOf.votes(group.slices, group.each), group.at, { soft: true });
-    else { const list = around(artist); if (list.length > 1) engrave(bandOf.artists(list), list.indexOf(artist), { soft: true }); }
+    else behind();
     say(`${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
     // The visitor may have gone to another mode during the round: never start sound in a hidden section.
     const token = auto.begin();
     if (away()) player.cue(song.id, token); else player.play(song.id, token);
   }
+
+  /** The wheel turns to the artist whose video plays. */
+  function behind() { const list = around(artist); if (list.length > 1) engrave(bandOf.artists(list), list.indexOf(artist), { soft: true }); }
 
   /** The visitor chose the name: one of their songs. */
   function choose(next) {
@@ -516,9 +535,18 @@ function createRoulette(section, context) {
   }
   $('.rest').addEventListener('click', () => { if (phase === 'next') run(rest); });
   // ---------- friends decide together ----------
-  /** The sheet in which everybody picks. Until somebody spins, what is here stays. */
+  const fromDraft = () => { const picks = given(draft); return { from: draft, picks, slices: slicesOf(picks) }; };
+  /** The sheet in which everybody picks. What was changed in it counts, however it is closed. */
   function gather() {
-    openTogether(context, { picks: group?.picks ?? draft, onChange: (picks) => { draft = picks.map((one) => ({ ...one })); }, onDone: (picks) => { restart(picks); desk.focusHub(); }, onLeave: group ? leave : null });
+    openTogether(context, {
+      picks: draft, onChange: (picks) => { draft = picks.map((one) => ({ ...one })); }, onDone: () => { restart(true); desk.focusHub(); }, onLeave: group ? leave : null,
+      onClose() {
+        if (!group || group.from === draft) return;
+        group = { ...group, ...fromDraft() };
+        // a video stays: the next spin is with the new picks
+        if (phase === 'idle') gathered();
+      },
+    });
   }
   function leave() { draft = []; restart(); desk.focusHub(); }
   $('.change').addEventListener('click', gather);
@@ -534,8 +562,9 @@ function createRoulette(section, context) {
     screen(false);
     reset();
     group.each = eachOf(group.picks);
+    const enough = group.picks.length >= LEAST;
     // in the middle of the first one
-    group.at = Math.floor(group.slices[0].votes * group.each / 2);
+    group.at = enough ? Math.floor(group.slices[0].votes * group.each / 2) : 0;
     readout.classList.add('duel', 'group');
     const list = $('.finalists'), { picks, slices } = group;
     list.classList.add('votes');
@@ -549,15 +578,17 @@ function createRoulette(section, context) {
     }));
     list.hidden = $('.group-aside').hidden = false;
     desk.on.turned = null;
-    engrave(bandOf.votes(slices, group.each), group.at, { soft: true });
-    desk.hub(slices.length > 1 ? 'Spin' : 'Play', press);
+    engrave(enough ? bandOf.votes(slices, group.each) : bandOf.nobody(), group.at, { soft: true });
+    desk.hub(!enough ? 'Change picks' : slices.length > 1 ? 'Spin' : 'Play', enough ? press : gather);
     desk.level(desk.area?.side ? 'idle' : 'landed', 420);
-    if (slices.length > 1) setName(`${picks.length} picks`); else { over.textContent = 'You all picked'; setName(slices[0].pick.title); }
+    if (!enough) { over.textContent = 'It takes two'; setName(picks.length ? '1 pick' : 'No picks'); } else if (slices.length > 1) setName(`${picks.length} picks`); else { over.textContent = 'You all picked'; setName(slices[0].pick.title); }
   }
   /** The spin: a vote is drawn, and the slice it belongs to is the one at the pointer. */
   async function decide(mine, flick) {
     if (phase !== 'idle') gathered();
     const { slices, picks, each } = group;
+    // some were taken back
+    if (picks.length < LEAST) return;
     if (slices.length > 1) {
       say('Spinning');
       over.textContent = '';
@@ -586,7 +617,7 @@ function createRoulette(section, context) {
   }
 
   /** Drop the round that runs: the dial has the wheel again, or the picks of friends. */
-  function restart(picks = null) { group = picks && { picks, slices: slicesOf(picks) }; turn++; gate.cancel(); auto.invalidate(); player.clearAutoPaused(); desk.cancel(); skip?.(); desk.busy = false; if (group) gathered(); else idle(); }
+  function restart(together = false) { group = together ? fromDraft() : null; turn++; gate.cancel(); auto.invalidate(); player.clearAutoPaused(); desk.cancel(); skip?.(); desk.busy = false; if (group) gathered(); else idle(); }
   $('.restart').addEventListener('click', () => { restart(); desk.focusHub(); });
 
   /** The video has ended: the next one, without a press. */

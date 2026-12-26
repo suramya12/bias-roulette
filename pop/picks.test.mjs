@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bandOf, drawTick, LEAST, MOST, namedBy, slicesOf } from './src/picks/votes.js';
-import { createWheel, joinWheels, normalizeWheel, unfinished } from './src/picks/wheel.js';
+import { bandOf, drawTick, given, LEAST, MOST, namedBy, slicesOf } from './src/picks/votes.js';
+import { createWheel, joinWheels, nameOf, normalizeWheel, unfinished } from './src/picks/wheel.js';
 import { createSearch } from './src/picks/search.js';
 
 const song = (id, title = id) => ({ kind: 'song', id, title });
@@ -49,6 +49,14 @@ test('who named it, in words', () => {
   assert.equal(namedBy(slicesOf([song('x')])[0], [song('x')]), 'Person 1');
 });
 
+test('a pick that was taken back leaves the others the number they had', () => {
+  const picks = given([{}, song('b'), { name: 'Cleo' }, song('d'), { ...song('b'), name: 'Eve' }]), [b, d] = slicesOf(picks);
+  assert.equal(picks.length, 3);
+  assert.equal(namedBy(b, picks), 'Person 2 and Eve');
+  assert.equal(namedBy(d, picks), 'Person 4');
+  assert.deepEqual([b.votes, d.votes], [2, 1]);
+});
+
 // ---------- my wheel ----------
 const KEY = 'test.wheel.v1';
 const makeStorage = (start) => { const map = new Map(start === undefined ? [] : [[KEY, typeof start === 'string' ? start : JSON.stringify(start)]]); return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), get saved() { return JSON.parse(map.get(KEY)); }, raw: () => map.get(KEY) }; };
@@ -93,6 +101,12 @@ test('only artists of whom something is not won yet', () => {
   assert.deepEqual(wheel.pool(), []);
   wheel.mark('Artist 1');
   assert.deepEqual(wheel.pool().map(({ name }) => name), ['Artist 1']);
+  assert.equal(wheel.pool('all').length, people.length - 1, 'and what the other wheel would have');
+  assert.equal(wheel.on, 'mine', 'without turning it on');
+});
+
+test('the wheel has one name, on Spin and in the Cup', () => {
+  assert.deepEqual([['all', false], ['all', true], ['mine', false], ['mine', true]].map(([on, left]) => nameOf({ on, left }, 'star')), ['All stars', 'All stars, unfinished', 'My wheel', 'My wheel, unfinished']);
 });
 
 test('two tabs lose nothing of each other, and tell the page', () => {
