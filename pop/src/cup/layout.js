@@ -4,6 +4,8 @@
 const RAIL = 4, NEAR = 16;
 // "Play" beside a title, with its space
 const PLAY = 60;
+// a picture is a button too: room for a thumb
+const THUMB = 44;
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
 /** Everything above the pictures: round, bar and the space under it. large: a semi-final or the final. */
@@ -27,8 +29,10 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
       const w = Math.min(inner * (people ? 0.52 : 0.7), room / ratio);
       return { rows: true, beside, w, h: w * ratio, text: inner - w - NEAR, top: people && !wide ? 28 : 40, gap, lead: 0 };
     }
-    const text = inner - PLAY, top = 22, w = Math.min(inner, (room - 8 - Math.max(44, measure(text, top))) / ratio);
-    return { rows: true, beside, w, h: w * ratio, text, top, gap, lead: 0 };
+    const text = inner - PLAY, top = 22, left = room - 8 - Math.max(44, measure(text, top));
+    // Two lines of title over three of makers, on the smallest phone: what the pictures miss comes from the space between the two.
+    const more = clamp(THUMB - left, 0, gap / 2 - 1), w = Math.min(inner, (left + more) / ratio);
+    return { rows: true, beside, w, h: w * ratio, text, top, gap: gap - 2 * more, lead: 0 };
   }
   // side by side, and the text beside each photo: under it there is no room
   if (short && people) {
