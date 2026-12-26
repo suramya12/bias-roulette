@@ -40,17 +40,23 @@ export function collectible(data, pool) {
  * That way nothing can depend on a list that is not there yet on the published site.
  */
 export function shelve(data, pool) {
-  const { artists, songs } = collectible(data, pool), byId = new Map(songs.map((s) => [s.id, s]));
-  for (const s of songs) s.of = [];
+  const byId = new Map(data.songs.map((s) => [s.id, s])), artists = pool(data.artists.filter((a) => a.songs.length));
+  const winnable = new Set(top100(data.songs));
+  for (const s of data.songs) s.of = [];
   for (const a of artists) {
-    const mine = wheelSongs(a, byId, Infinity);
-    for (const s of mine) s.of.push(a);
-    a.n = mine.length;
+    a.n = 0;
+    for (const id of a.songs) {
+      const s = byId.get(id);
+      if (!s || s.of.at(-1) === a) continue; // no such song, or twice in the list
+      s.of.push(a);
+      winnable.add(s);
+      a.n++;
+    }
     delete a.songs;
     delete a.main; // these two say who is on the dial: everybody here
     delete a.deck;
   }
-  return { artists, songs };
+  return { artists, songs: [...winnable].sort((a, b) => a.o - b.o) };
 }
 
 /** The songs of each artist, best-known first: the order of `songs`. */

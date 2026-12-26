@@ -47,7 +47,9 @@ test('the parts of a side, put together by the page, are the same catalogue as t
   t.after(() => { globalThis.fetch = before; });
   globalThis.fetch = async (url) => new Response(site.files.get(url.slice(address.length)));
   for (const [side, { pool }] of Object.entries(DECKS)) {
-    const full = shelve(await json(`${side}/data/data.json`), pool), photos = JSON.parse(text(`${side}/data/portraits.json`)), lists = shelves(full.songs);
+    const rules = collectible(await json(`${side}/data/data.json`), pool), full = shelve(await json(`${side}/data/data.json`), pool);
+    assert.deepEqual([full.artists.map((a) => a.name), full.songs.map((s) => s.id)], [rules.artists.map((a) => a.name), rules.songs.map((s) => s.id)], `${side}: what the page works with is what can be won`);
+    const photos = JSON.parse(text(`${side}/data/portraits.json`)), lists = shelves(full.songs);
     const parts = await openCatalogue({ pool, start: address + startOf(side) });
     assert.deepEqual(parts.counts, { artists: full.artists.length, songs: full.songs.length }, side);
     assert.deepEqual(parts.artists.map(({ name, n, power }) => [name, n, power]), full.artists.map(({ name, n, power }) => [name, n, power]), side);
