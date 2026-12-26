@@ -58,8 +58,8 @@ export function heroLayout(area, { people, below }) {
   const { side, short, tight, wide, x, w: W, h: H } = area;
   if (!side) {
     const least = tight ? 56 : 96, most = H - below - least;
-    // From edge to edge, or as wide as the text at most: nothing in between.
-    const shape = people ? 1 / 1.6 : 9 / 16;
+    // From edge to edge, or as wide as the text at most: nothing in between. A photo is never so low that a chin is cut off.
+    const shape = people ? 0.8 : 9 / 16;
     let h = Math.max(120, Math.min(most, W * (people ? 0.9 : shape))), w = Math.min(W, h / shape);
     if (w < W - 1) { w = Math.min(w, W - 2 * x); if (!people) h = w * shape; }
     return { beside: false, w, h, x: w < W - 1 ? 0 : -x, name: { w: W - 2 * x, h: Math.min(H - below - h, wide ? 220 : 190), top: wide ? 144 : 120 } };
