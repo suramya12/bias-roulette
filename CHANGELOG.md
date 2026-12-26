@@ -11,7 +11,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - **My wheel.** Put the artists you like on a wheel of your own, or leave out those of whom you have every song. A cup can be drawn from it too.
 - **Decide together.** 2 to 12 people around one phone name a song or an artist each, and the dial decides. What several people name has the larger share.
 - **Ranking.** The songs you chose in cups, in your order. It appears in the Collection after 20 choices in two cups.
-- **Showdowns are an option now.** Three or five finalists and the first to two or three hits: choose it in Settings, under the round.
+- **Showdowns are an option now.** A spin goes straight to one artist and one song. In Settings you can have the finalists back: up to three and the first to two hits, or up to five and the first to three.
 - **Pictures to send** of a spin, a cup and your collection, all in one style.
 
 ### Look
