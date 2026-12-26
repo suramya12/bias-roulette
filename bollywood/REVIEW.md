@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 2895 / 2895; resolved 2602; flagged 4; dropped 293.
-Artists: stars 138; voices 0; dropped 13.
+Processed 3043 / 3043; resolved 2754; flagged 4; dropped 289.
+Artists: stars 139; voices 0; dropped 14.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -716,6 +716,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Befikra | Single: fUC6LJEbwHo | T-Series | Befikra FULL VIDEO SONG \| Tiger Shroff, Disha Patani \| Meet Bros ADT \| Sam Bombay
 - Ra Ra Rakkamma | Vikrant Rona: YbuyYh-uUuc | T-Series | Ra Ra Rakkamma Hindi \(Full Video Song\) \| Vikrant Rona \| Kichcha Sudeep \|Jacqueline \| Anup Bhandari
 - Disco Disco | A Gentleman: I5SzASOuZVA | T-Series | Disco Disco: A Gentleman - Sundar, Susheel, Risky \| Sidharth,Jacqueline \| Sachin-Jigar\|Benny,Shirley
+- Yimmy Yimmy | Single: OzI9M74IfR0 | Play DMF | Yimmy Yimmy - Tayc \| Shreya Ghoshal \| Jacqueline Fernandez \| Rajat N \| Rana \| Nyadjiko \| Anshul Garg
 - Naach Meri Rani | Single: TCx1yMegJ4A | T-Series | Naach Meri Rani: Guru Randhawa Feat. Nora Fatehi \| Tanishk Bagchi \| Nikhita Gandhi \| Bhushan Kumar
 - Dance Meri Rani | Single: G-XMiVMlLRI | T-Series | DANCE MERI RANI: Guru Randhawa Ft Nora Fatehi \| Tanishk, Zahrah \| Rashmi Virag, Bosco \| Bhushan K
 - Manohari | Baahubali: The Beginning: P-B3DF-yaiQ | Zee Music Company | Nora Fatehi 💃 \| Manohari Song \| Baahubali The Beginning \| Prabhas \| 8K Video
@@ -929,6 +930,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Sorry Bol | Jaat: BOCPN4qk5qk | Zee Music Company | Sorry Bol \(Touch Kiya\) \| JAAT \| Sunny Deol \| Urvashi Rautela \| Randeep\| Thaman S, Madhubanti, Shahid
 - Bijuria | Sunny Sanskari Ki Tulsi Kumari: nYLkyW2dDXU | Sony Music India | Bijuria \| Varun Dhawan, Janhvi Kapoor \| Sonu, Tanishk, Ravi, Asees \| Sunny Sanskari Ki Tulsi Kumari
 - Panwadi | Sunny Sanskari Ki Tulsi Kumari: usVq\_4K\_m\_w | Sony Music India | Panwadi \| Sunny Sanskari Ki Tulsi Kumari \| Varun, Janhvi, Rohit, Sanya\| A.P.S,Khesari Lal,Masoom,Dev
+- Ishq Manzoor | Sunny Sanskari Ki Tulsi Kumari: CmbsfW0Ckb4 | Sony Music India | Ishq Manzoor \| SSKTK \| Varun, Janhvi, Sanya, Rohit \| A.P.S, Jairaj, Amit, Nakash, Shreya, Antara
 - Pardesiya | Param Sundari: N4wK3NtVRT0 | Universal Music India | Pardesiya - Param Sundari \| Sidharth M, Janhvi K \| Sachin-Jigar, Sonu Nigam, Krishnakali, Amitabh B
 - Bheegi Saree | Param Sundari: Aa2ZpTBmzlw | Universal Music India | Bheegi Saree - Param Sundari \| Sidharth, Janhvi \| Sachin-Jigar, Adnan Sami, Shreya Ghoshal, Amitabh
 - Pehla Tu Duja Tu | Son of Sardaar 2: -l9cw02Epio | T-Series | SON OF SARDAAR 2 \| Pehla Tu Duja Tu \(Song\) \| Ajay Devgn \| Mrunal Thakur \| Vishal Mishra \| Jaani
@@ -936,6 +938,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Aavan Jaavan | War 2: enjkcCdAlXc | YRF | Aavan Jaavan Song \| WAR 2 \| Hrithik Roshan, Kiara Advani \| Pritam, Arijit Singh, Nikhita \| Amitabh B
 - Raat Bhar | De De Pyaar De 2: pDpZjSX\_Tdo | T-Series | Raat Bhar – De De Pyaar De 2 \| Ajay, Rakul, Meezaan \| Payal D, Aditya D, Aditya R, Kumaar \| 14th Nov
 - Roop Di Rani | Pati Patni Aur Woh Do: F7kP6phFY5M | T-Series | ROOP DI RANI \(Song\) \| PATI PATNI AUR WOH DO \| Ayushmann,Wamiqa,Sara,Rakul,Guru R,Tanishk,Heer,Rajesh
+- Channa Tu Bemisal | Mere Husband Ki Biwi: WCaMiA\_RM04 | Jjust Music | Channa Tu Bemisal\|Mere Husband Ki Biwi\| Jubin N, Bhoomi T, Tanishk B\|Arjun K, Rakulpreet S, Bhumi P
+- Rabba Mereya | Mere Husband Ki Biwi: PCILAgR3q9Y | Jjust Music | Rabba Mereya\| Mere Husband Ki Biwi\| Vishal M\| Arjun K, Rakulpreet S, Bhumi P\| Mudassar A
 - Tere Ishk Mein | Tere Ishk Mein: 2gWbNcgZFM0 | T-Series | Tere Ishk Mein \(Song\) \| Dhanush, Kriti S \| AR Rahman, Arijit Singh, Irshad K \| Aanand LR \| Bhushan K
 - Aashiqon Ki Colony | O'Romeo: FWHcd8TH7dE | T-Series | O'Romeo: Aashiqon Ki Colony \| Shahid K, Disha P \| Sajid N \| Vishal B \| Gulzar \| Madhubanti \| Javed A
 - Ishq Ka Fever | O'Romeo: SAz5dqeWzyk | T-Series | O’Romeo: Ishq Ka Fever \| Shahid K, Triptii D \| Sajid N \| Vishal B \| Gulzar \| Arijit S \| 13th Feb
@@ -2607,6 +2611,154 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Deewana | Bombay Stories: RjqVu-at2LI | Panorama Music | Deewana \(Song\) \| Bombay Stories \| Mouni Roy, Anupriya Goenka, Shoib Nikash Shah \| Amir Ali, Rahhat
 - Sunlo Tumhe Hum | Captain Miller: jvDdLJXswdo | Saregama Music | Sunlo Tumhe Hum - Video \| Captain Miller \| Dhanush, Priyanka Mohan \| GV Prakash \| Pooja Tiwari \| SJF
 - Makkamishi | Brother: w8SbmXQIaW0 | Think Music India | Makkamishi - Think Fan Club \| Brother \| Jayam Ravi,Priyanka Mohan \|Harris Jayaraj \| Paal Dabba
+- Ek Deewane Ki Deewaniyat | Ek Deewane Ki Deewaniyat: Qo4IOTAbGAM | Play DMF | DEEWANIYAT Title Track - Ek Deewane Ki Deewaniyat \| Harshvardhan Sonam \| Vishal ,KaushikGuddu,Kunaal
+- Golden Sparrow | Nilavuku En Mel Ennadi Kobam: 1seR\_ckLXz4 | Wunderbar Films | Golden Sparrow - Video Song \| Dhanush \| Priyanka Mohan \| Pavish \| Anikha \| GV Prakash \#NEEK
+- Tum Se | Teri Baaton Mein Aisa Uljha Jiya: Nnop2walGmM | T-Series | Tum Se\(Full Video\): Shahid, Kriti \| Sachin-Jigar,Raghav,Varun,Indraneel \|Teri Baaton Mein Uljha Jiya
+- Bol Kaffara Kya Hoga | Ek Deewane Ki Deewaniyat: r\_lxE7kF0Fo | Play DMF | Bol Kaffara Kya Hoga - Ek Deewane Ki Deewaniyat \| Harshvardhan, Sonam \| Chetas, Neha, Farhan, Lijo
+- Besos | Single: U3vONIizYG8 | Play DMF | BESOS - Jacqueline Fernandez & Shikhar Dhawan \| Shreya Ghoshal & Karl Wine \| Freebot \| Rajat \|Anshul
+- Aankh | Single: gdOvWaJn\_RU | Warner Music India | AANKH \| Official Music Video \| Sunidhi Chauhan, Rusha & Blizza \| Feat. Sanya Malhotra
+- Mera Hua | Ek Deewane Ki Deewaniyat: Ej6BjRFRYks | Play DMF | MERA HUA - Ek Deewane Ki Deewaniyat \| Harshvardhan Rane & Sonam Bajwa\| Annkur \| Sachin \| Anshul Garg
+- Ram Siya Ram | Adipurush: GXWfue9VhTY | T-Series | Ram Siya Ram \(Hindi\) Adipurush \| Prabhas \| Sachet-Parampara, Manoj Muntashir S \| Om Raut \| Bhushan K
+- Dil Dil Dil | Ek Deewane Ki Deewaniyat: fXkh3VufNe8 | Play DMF | DIL DIL DIL - Ek Deewane Ki Deewaniyat \| Harshvardhan & Sonam \| Sunidhi \| Divya \| Rajat \| Anu
+- Kudiyee Ni Teri | Selfiee: V5cV30yFXLA | Play DMF | Kudiyee Ni Teri \(Selfiee\) – Akshay Kumar \| Mrunal Thakur \| The PropheC \| Tanishk B \| Zahrah S Khan
+- Celebration of Varisu | Varisu: A02eBMAPh34 | T-Series Tamil | Full Video: Celebration Of Varisu \| Varisu \| Thalapathy Vijay, Rashmika Mandanna \| Thaman S
+- Homa Dol | Single: 585Qf14SM0g | Play DMF | Homa Dol - Saad Lamjarred \| Neeti Mohan \| Elli AvrRam \| Rajat Nagpal \| Anshul Garg
+- Jalsa 2.0 | Mission Raniganj: 2EdgAic4nao | Jjust Music | JALSA 2.0 \| Akshay K & Parineeti C \| Satinder Sartaaj \| Prem&Hardeep \| Mission Raniganj \|Jjust Music
+- Zaalima | Single: qb\_ks6D6Q4E | Play DMF | Zaalima - DYSTINCT \| Shreya Ghoshal \| Mouni Roy \| Rajat Nagpal \| Rana Sotal \| Anshul Garg
+- Tumse Behtar | Sunny Sanskari Ki Tulsi Kumari: MivKhlsMKL0 | Sony Music India | Tumse Behtar \| Varun D, Janhvi K, Sanya M, Rohit S \| Tanishk B, Arijit S, Manoj M \| SSKTK
+- Kaattuchembakam | Pallichattambi: kzpS-A3QJqE | Sony Music Malayalam | Pallichattambi - Kaattuchembakam Video Song \|Tovino, Kayadu \| Dijo Jose\| Jakes Bejoy \| Vishal Mishra
+- Pyaar Aata Hai | Single: W\_1taX0Pvh4 | Play DMF | PYAAR AATA HAI - Rito Riba & Shreya Ghoshal \| Ishaan Khatter & Tara Sutaria \| Rajat N\| Rana \| Anshul
+- Bezaf | Single: 6VU1sqC4n9g | Play DMF | BEZAF - Saad Lamjarred \| Neha Kakkar \| Shehnaaz Gill \| Rajat Nagpal \| Charif Bennis \| Anshul Garg
+- Teri Laal Chunariya | Single: 9Z0JfAclHYQ | DRJ Records | Teri Laal Chunariya \| Pawan Singh \| Sunny Leone \| Javed-Mohsin \| Rashmi Virag \| Jyotica T \| New Song
+- Ya Ya Yadava | Premalu: 9-rkz2JuAxc | Sony Music South | Premalu - Devaragam 2.0 Ya Ya Yadava \| Naslen \| Mamitha \| Girish AD \| Bhavana Studios
+- Naa Pushde | Single: MucyfTEc47I | Desi Music Factory | NAA PUSHDE - Fukra Insaan & Avneet Kaur \| Saivi Fareed \| Anshul Garg
+- Galatta | Aavesham: kYGJjrLtxQI | Think Music India | Galatta\|Aavesham\|Jithu Madhavan\|Fahadh Faasil\|Sushin Shyam,Paal Dabba,Vinayak\| Nazriya\|Anwar Rasheed
+- Tauba Meri Tauba | Single: 4vp5vDalW8c | DRJ Records | Tauba Meri Tauba Song \| Mamta Sharma \| Urvashi Rautela \| Sharad Malhotra \| Badash \| Navjit Buttar
+- Sharab | Single: N9YIDXwrFeE | Play DMF | SHARAB - Himesh Reshammiya \| Manushi Chhillar \| Rajat N \| GROSSOMODDO \| Dawty \| Rana \| Anshul Garg
+- Tere Dil Mein | Single: OhlC5hWXk6Y | Play DMF | TERE DIL MEIN - Rito Riba \| Elvish Yadav & Jannat Zubair \| Rajat Nagpal \| Rana Sotal \| Anshul Garg
+- Halki Halki Si | Single: Kopk726EziE | Play DMF | Halki Halki Si - Hina Khan \| Munawar Faruqui \| Asees Kaur \| Saaj Bhatt \| Sanjeev \| Anshul Garg
+- Dhivara | Baahubali: The Epic: k55g2zx1ceI | Lahari Music | Dhivara Full Video Song \| Baahubali - The Beginning \| Prabhas, Tamannaah Bhatia \| \| MM Keeravani
+- Pathikichu | Vidaamuyarchi: Vt2CiopGsnM | Sony Music South | Pathikichu Video Song \| Vidaamuyarchi \| Ajith Kumar \| Trisha \| Anirudh Ravichander
+- Keemti | Mission Raniganj: VbSJ6fhsHZw | Jjust Music | Keemti \| Mission Raniganj :The Great Bharat Rescue \| Akshay Kumar, Parineeti Chopra\| Vishal Mishra
+- Chill Mardi | Sardaar Ji 3: x-PvBG9akKQ | White Hill Music | DILJIT DOSANJH: CHILL MARDI \(Official Video\) JAANI \| Hania Aamir \| Diljit Dosanjh Punjabi Song 2025
+- Daaru Mukgi | Sardaar Ji 3: m-emfIulcmY | White Hill Music | DILJIT DOSANJH : DAARU MUKGI \(Official Video\) Jasmeen Akhtar \| Hania Aamir \| SARDAAR JI 3 Songs
+- Mukke Paye Si | Single: Ww5u5UAWIts | DM - Desi Melodies | B Praak - Mukke Paye Si \| Sunny Kaushal \| Neha Sharma \| Sagar \| Bunny \| Arvvindr S Khaira
+- Dhup Lagdi | Single: DSxzMAJ4BBU | Play DMF | Dhup Lagdi - Shehnaaz Gill \| Sunny Singh \| Udaar \| Aniket Shukla \| Anshul Garg
+- Sridevi Chiranjeevi | Waltair Veerayya: k7HBWY1J6KI | Sony Music South | Waltair Veerayya - Sridevi Chiranjeevi Video \| Megastar Chiranjeevi, Shruti Haasan, DSP, Bobby Kolli
+- Silsila | Dhoom Dhaam: vngIRWdwObE | Panorama Music | Dhoom Dhaam - Silsila \| Arijit Singh, Jonita Gandhi, Shor Police, Siddhant,Yami Gautam,Pratik Gandhi
+- Bade Din Huye | Love in Vietnam: wgkfceZRgN4 | DRJ Records | Bade Din Huye - Video \| Shantanu M, Avneet K, Kha Ngan, Armaan Malik, Amaal Mallik, Rashmi Virag
+- Jaazbati Hai Dil | Do Aur Do Pyaar: OZ7KnuhpDwI | Panorama Music | Jazbaati Hai Dil \| Do Aur Do Pyaar \| Vidya B, Pratik G, Ileana D,Sendhil \| Armaan M, Ananya B, LO/ST
+- Ikk Vaari | Mere Husband Ki Biwi: KtfQm4nC9bI | Jjust Music | Ikk Vaari \| Mere Husband Ki Biwi\| Tanishk B, Romy\| Bosco\| Arjun K, Rakulpreet S, Bhumi P\| Mudassar A
+- Who Rules The World | The Royals: CuuUIHje4rE | Ishtar Music | Who Rules The World \| The Royals \| Ishaan Khatter & Bhumi Pednekar \| Anish, Sukriti Bhardwaj & Harsh
+- Kya Hua | Blackout: Ez7NrwCcMTA | Panorama Music | Kya Hua \(Song\) - Vishal Mishra \| Blackout \| Vikrant Massey, Sunil Grover, Mouni Roy \| Karan, Saurabh
+- Hum Bas Tere Hain | Ek Deewane Ki Deewaniyat: os0Cz8wHAow | Play DMF | Hum Bas Tere Hain - Ek Deewane Ki Deewaniyat \| Harshvardhan & Sonam \| B Praak, Rahul, Rish & Prince
+- Ullaasam | Saripodhaa Sanivaaram: 7lFAh\_BR3\_E | Sony Music South | Saripodhaa Sanivaaram - Ullaasam Video Song \| Nani \| Priyanka Mohan \| Jakes Bejoy \| Vivek Athreya
+- Tu Hai Kahaan | Do Aur Do Pyaar: z84PoIyiwdg | Panorama Music | Tu Hai Kahaan \| Do Aur Do Pyaar \| Vidya Balan, Pratik Gandhi \| The Local Train ft. Lucky Ali
+- Jeena Nahi | Love in Vietnam: JVQaXik-39I | DRJ Records | Jeena Nahi - Video Song \| Shantanu M, Avneet K, Kha Ngan, Armaan Malik, Amaal Mallik, Rashmi Virag
+- Suro Suro | Ayalaan: --fb7XKlJwY | Sony Music South | Ayalaan - Suro Suro Video \| Sivakarthikeyan, Rakul Preet Singh \| @ARRahman \| R.Ravikumar
+- Banje Daaru | Single: OhScU8J36zY | Humble Music | Banje Daaru \(Official Video\) \| Shehnaaz Gill \| Kaptaan \| Punjabi Songs 2026
+- Zaar Zaar | Single: fgqsmCMbl-M | Ishtar Music | Zaar Zaar \(Official Video\) \| Feat. Elli AvrRam \| Rusha & Blizza, Neeti Mohan, Farhan Khan
+- Saasu Maa | Single: guyRr0FVJmk | DM - Desi Melodies | Jyoti Nooran - Saasu Maa \| Aditi Rao Hydari \| Anjumm Shharma \| Jaani \| Arvvindr S Khaira
+- Saahaan Wargiye | Single: PjSvoUZiZ7o | Humble Music | Saahaan Wargiye \(Official Video\) \| Gippy Grewal \| Shehnaaz Gill \| Roach Killa \| Deep Jandu
+- Prologue Theme | Sardar 2: dXqOYGqLsdA | Sony Music South | Sardar 2 - Prologue \| Karthi \| SJ Suryah \| Malavika Mohanan \| Ashika Ranganath \| PS Mithran \| Sam CS
+- Tu Dikhayi De | Single: vmVCHRHBkGg | Indie Music Label | Tu Dikhayi De Offical Music Video \| Nia Sharma \| Nakash Aziz \| Indie Music Label \| New Song
+- Sa Ri Ma Pa | Saripodhaa Sanivaaram: SIJODb2lanU | Sony Music South | Saripodhaa Sanivaaram - Sa Ri Ma Pa Video \| Nani \| Priyanka Mohan \| Jakes Bejoy \| Vivek Athreya
+- Pasoorian | Sardaar Ji 3: TCRyjfH9WHg | White Hill Music | DILJIT DOSANJH : PASOORIAN \(Full Video\) MixSingh \| Happy Raikoti \| Neeru Bajwa \| Hania Aamir
+- Roohdaari | Fateh: etG8g0Pxwj0 | Zee Music Company | Roohdaari \| Fateh \| Sonu Sood & Jacqueliene Fernandez \| Jubin Nautiyal, Vivek Hariharan, Mandeep
+- Dil Banaane Waaleya | Fighter: RKK0oNVuc1I | T-Series | Dil Banaane Waaleya \(Full Video\): Hrithik Roshan,Deepika,Anil K, Arijit Singh,Jonita,Vishal-Sheykhar
+- Burrah Burrah | Love in Vietnam: I\_-u8XfzKww | DRJ Records | Burrah Burrah - Video \| Meet Bros, Malkit S, Ninja, Harshdeep K, Shantanu M, Avneet Kaur, Kha Ngan
+- Oh Mahiya | Manamey: Ktc-jw3iJwM | Sony Music South | Oh Mahiya Video Song \| Manamey \| Sharwanand, KrithiShetty \| Hesham Abdul Wahab
+- How are You | Dhoom Dhaam: pPTxKv533sE | Panorama Music | How Are You \| Dhoom Dhaam \| Yami Gautam, Pratik Gandhi, Shor Police, Benny, Romy, Asees, Siddhant
+- Ta Ra Ta Ra Ta | Do Aur Do Pyaar: 8Nv8ouSLPb8 | Panorama Music | TA RA TA RA TA \| Do Aur Do Pyaar \| Vidya B, Pratik G, Ileana D, Sendhil R \| Vishal Dadlani \|Subhajit
+- Bhaga Bhaga | Saripodhaa Sanivaaram: dep8\_yovDQY | Sony Music South | Saripodhaa Sanivaaram - Bhaga Bhaga Lyrical \| Nani \| Priyanka Mohan \| Jakes Bejoy \| Vivek Athreya
+- Peg Pugg Laake | Nikka Zaildar 4: 2i4K6nUpTFc | White Hill Music | AMMY VIRK: PEG PUGG LAAKE \| Nikka Zaildar 4 \| Sonam Bajwa \| Punjabi Song \#punjabisongs
+- Adayein Teri | The Royals: 26JU\_9YYsi0 | Ishtar Music | Adayein Teri \| The Royals \| Ishaan Khatter & Nora Fatehi \| RUUH, JOH, Neeti Mohan & Savera
+- Gedi | Single: Uh1YU\_E\_Lu0 | Humble Music | Gedi \(Official Video\) \| Gippy Grewal \| Ft. Sargun Mehta \| Ride With Me \| Punjabi Song
+- Akhan Ch Vasavan | Nikka Zaildar 4: YIxtXZDoz6s | White Hill Music | AKHAN CH VASAVAN: Ammy Virk \| Punjabi Song \| Sonam Bajwa \| Nikka Zaildar 4 \#punjabimusic
+- Har Safar Mein Humsafar | Kis Kisko Pyaar Karoon 2: VjbTW5MB36M | Ishtar Music | Har Safar Mein Humsafar \| Kapil Sharma, Warina Hussain \| Sonu Nigam \| Kis Kisko Pyaar Karoon 2 💖
+- Netru Varai | Siren: 2UJy433tEpc | Sony Music South | Siren - Netru Varai \| Jayam Ravi \| Anupama Parameshwaran \| G.V. Prakash Kumar \| Thamarai
+- Perseverance Theme | Vidaamuyarchi: FOwoOGjyd0Q | Sony Music South | Vidaamuyarchi - Perseverance Theme Video \| Car Fight \| Ajith Kumar \| Anirudh Ravichander
+- Vechi Seyyuthey | Petta Rap: U-xT0HnnK3I | T-Series Tamil | Vechi Seyyuthey Video Song \| Petta Rap \| Prabhu Deva,Sunny Leone \| D.Imman \| SJ Sinu \| Jobi P Sam
+- First Day First Show | Andhra King Taluka: S2k4AKZg-0w | T-Series Telugu | Full Video: First Day First Show \| Andhra King Taluka \| Ram Pothineni,Bhagyashri \| Vivek-Mervin
+- Thaniye | Vidaamuyarchi: sT2libp1tfU | Sony Music South | Vidaamuyarchi - Thaniye Video \| Ajith Kumar \| Trisha \| Anirudh Ravichander \| Magizh Thirumeni
+- Udd Jaavan | Do You Wanna Partner: dST6vYVJ47c | Ishtar Music | Udd Jaavan \| Do You Wanna Partner \| @TamannaahSpeaks, Diana Penty \| @royaljasleen @RonitVinta
+- Jab Bhi Naachey | Luv Ki Arrange Marriage: mgg09dYR3PY | Ishtar Music | Jab Bhi Naachey \(Video\)Luv Ki Arrange Marriage \| Sunny, Avneet, Nakash Aziz, Amol-Abhishek \| 14 June
+- Aankhein Chaar | Tu Yaa Main: 4VNhQN1jlWw | Ishtar Music | Aankhein Chaar 4K Song \| Tu Yaa Main \| Shanaya, Adarsh \| Bappi Lahiri, Kishore K \| Pextyle \| Bejoy N
+- Gulledu Gulledu | Mechanic Rocky: EcvJGETT\_Jg | Sony Music South | Gulledu Gulledu Video \| Mechanic Rocky \| Vishwaksen, Meenakshi \| Ravi Teja M \| Ram Talluri \| Jakes B
+- Ishq Ki Chhav Tale | Luv Ki Arrange Marriage: URJUKuvoPjg | Ishtar Music | Ishq Ki Chhav Tale \| Luv Ki Arrange Marriage \| Sunny Singh, Avneet Kaur\|Salman,Prini Siddhant,Arafat
+- Naam Kar Mere | Single: 3S-z7UCnkgs | DRJ Records | Naam Kar Mere - Song \| Laqshay Kapoor \| Pranutan Bahl \| Akashdeep \| Shloke L \| Dibya C \| Kiran Kumar
+- Aalapikkey Ummak | Vaa Vaathiyaar: jnaBTHudzWc | Think Music Telugu | Alaapikkey Ummak \| Annagaru Vostaru \| Karthi \| Krithi Shetty \| Santhosh Narayanan \| Nalan Kumarasamy
+- Vera Level Sago | Ayalaan: 3AELLyL8mcA | Sony Music South | Ayalaan - Vera Level Sago Video \| Sivakarthikeyan, Rakul Preet Singh \| @ARRahman \| R.Ravikumar
+- Kannamma | Siren: qYW1kqA-cqE | Sony Music South | Siren - Kannamma Video \| Jayam Ravi \| Anupama Parameshwaran \| Keerthy Suresh \| G.V. Prakash Kumar
+- Kannae Chella Kannae | Mission: Chapter 1: 4Kgd2RzCeXo | Sony Music South | Mission Chapter 1 - Kannae Chella Kannae Video \| Arun Vijay, Amy Jackson \| Vijay \| G.V.Prakash Kumar
+- Teri Pehli Nazar | Love in Vietnam: ErPO5PTHde4 | DRJ Records | Teri Pehli Nazar - Love In Vietnam \| Raghav Chaitanya, Devv Sadaana, Kunaal Vermaa, Shantanu, Avneet
+- Chahe Jo Ho | Love in Vietnam: k-X4Psdl8hA | DRJ Records | Chahe Jo Ho Song \| Love In Vietnam \| Jubin Nautiyal \| Shantanu M, Avneet K, Kha Ngan \| Aamir Ali
+- Bairagi | Luv Ki Arrange Marriage: z5a8pUPeT20 | Ishtar Music | Bairagi \| Luv Ki Arrange Marriage \| Sunny, Avneet \| Amit Gupta, Sadhu Tiwari, Rohit Sharma
+- Kooriye | Single: nCqgV\_GEnGU | Salim Sulaiman Music | Kooriye \| Raj Pandit \| IP Singh \| Zoya Afroz \| Tushar Mahajan \| Merchant Records \| New Hindi Song
+- Haseeno | Dhoom Dhaam: H8xKMx7-LyI | Panorama Music | Haseeno \(Song\) \| Dhoom Dhaam \| Yami Gautam, Pratik Gandhi \| Shor Police, Vishal Dadlani, Siddhant
+- Dil Deewana | The Royals: dwrMIlDECSE | Ishtar Music | Dil Deewana \| The Royals \| Ishaan Khatter & Bhumi Pednekar \| RUUH, JOH, Sukriti Kakar
+- Dil Samajhdaar | Luv Ki Arrange Marriage: d\_kKMX\_oYJg | Ishtar Music | Dil Samajhdaar \(Song\) \| Sukhwinder Singh Jaidev Kumar Kumaar \|Sunny, Avneet \|Luv Ki Arrange Marriage
+- Kalala Ala Nuvvu Kadhilaavuga | Manamey: oYhPSQkfYFk | Sony Music South | Kalala Ala Nuvvu Kadhilaavuga Video Song \| Manamey \| Sharwanand, KrithiShetty \| Hesham Abdul Wahab
+- Ishqa | Do You Wanna Partner: OYiCabB\_2IE | Ishtar Music | Ishqa Music Video \| Do You Wanna Partner \| @TamannaahSpeaks, Diana Penty \| Rajan Batra, Harsh
+- Nomilala | Uppu Kappurambu: MJzKGlMjcqw | Ishtar Music | Nomilala \(Lyrical Video\) \| Uppu Kappurambu \| Keerthy Suresh, Suhas \| Sweekar Agasthi, Sean Roldan
+- Uppu Kappurambu | Uppu Kappurambu: TtXwPimQoGg | Ishtar Music | Uppu Kappurambu \(Title Track\) - Lyrical \| Keerthy Suresh, Suhas \| Sweekar Agasthi, Anthony Daasan
+- Adapilla | Crazy Kalyanam: n1iH4JaPq6A | Think Music Telugu | Adapilla Video Song \| Crazy Kalyanam \| Anupama \| Akhil Raj \| Suresh Bobbili \| Badrappa Gajula
+- Rona Taqdeer | Fateh: wgJDjdJht\_E | Zee Music Company | Rona Taqdeer \| Fateh \| Sonu Sood & Jacqueliene Fernandez \| B Praak \| Shabbir Ahmed \| Ajay Pal Sharma
+- I Am Ready | Love in Vietnam: Yj9bD8c8-Z8 | DRJ Records | I Am Ready - Love In Vietnam \| Meet Bros, Malkit Singh, Kanika Kapoor, Kumaar, Shantanu M, Avneet K
+- Oh Manamey | Manamey: AYdPeHIxoRo | Sony Music South | Oh Manamey Video Song \| Manamey \| Sharwanand, KrithiShetty \| Hesham Abdul Wahab
+- Ika Na Maate | Manamey: LWjNgJdZz\_A | Sony Music South | Manamey - Ika Na Maate Video Song \| Sharwanand, KrithiShetty \| Sriram Adittya \| Hesham Abdul Wahab
+- Garam Garam | Saripodhaa Sanivaaram: fGfugiUBPYQ | Sony Music South | SARIPODHAA SANIVAARAM - Garam Garam Video - Nani \| Priyanka \| Jakes Bejoy \| Vivek Athreya
+- Yaadunaavo | Uppu Kappurambu: Kt3nXAAga44 | Ishtar Music | Yaadunaavo \(Lyrical Video\) \|Uppu Kappurambu \|Keerthy Suresh, Suhas \|Sweekar Agasthi \|Anurag Kulkarni
+- Ghodi | Luv Ki Arrange Marriage: 1AaSomadRys | Ishtar Music | Ghodi \| Luv Ki Arrange Marriage \| Meet Bros, Piyush M, Chaitalee C, Shabbir Ahmed \| Sunny, Avneet
+- Athiloka Komalangi Bhuvipaina Manase | Manamey: AFPF-\_km5os | Sony Music South | Athiloka Komalangi Bhuvipaina Manase Video \| Manamey \| Sharwanand, KrithiShetty \| Hesham Abdul Wahab
+- Needi Naadi O Chiru Lokam | Kishkindhapuri: iTZIK9ulM4Y | Junglee Music Telugu | Needi Naadi O Chiru Lokam \| Kishkindhapuri \| Bellamkonda Sreenivas \| Anupama \| Chaitan Bharadwaj
+- Undipove Naathone | Kishkindhapuri: -UMQHKK3SUw | Junglee Music Telugu | Undipove Naathone - Full Video \| Kishkindhapuri \| Bellamkonda Sreenivas \| Anupama \| ChaitanBharadwaj
+- Sammohana | Manamey: qSx\_BJAeDHI | Sony Music South | Manamey - Sammohana Video Song \| Sharwanand, KrithiShetty \| Sriram Adittya \| Hesham Abdul Wahab
+- Malupero | Saripodhaa Sanivaaram: itaqDciKKlA | Sony Music South | Saripodhaa Sanivaaram - Malupero Video Song \| Nani \| Priyanka Mohan \| Jakes Bejoy \| Vivek Athreya
+- Sawariya Ji | Mere Husband Ki Biwi: 0KSHoh4v9CI | Jjust Music | Sawariya Ji \| Mere Husband Ki Biwi\| Sohail S, Varsha S\| Arjun K, Rakulpreet S, Bhumi P
+- Tappa Tappa | Manamey: VgiBNNOEiKA | Sony Music South | Tappa Tappa Video Song \| Manamey \| Sharwanand, KrithiShetty \| Sriram Adittya \| Hesham Abdul Wahab
+- Adi Aathi | Siren: YeyitFIzWEU | Sony Music South | Siren - Adi Aathi Video \| Jayam Ravi \| Anupama Parameshwaran \| Keerthy Suresh \| G.V. Prakash Kumar
+- Dil Mere Naam | Ek Deewane Ki Deewaniyat: IBhRAQExQVk | Play DMF | DIL MERE NAAM - Ek Deewane Ki Deewaniyat \| Sonu Nigam \| Harshvardhan & Sonam \| Rahul \| Prince
+- Pattudala | Vidaamuyarchi: zQinNctyo-U | Sony Music South | Pattudala Video \| Ajith Kumar \| Anirudh Ravichander \| Trisha
+- Malli Ela | Mechanic Rocky: 2NBDzVed0AI | Sony Music South | Malli Ela Video \| Mechanic Rocky \| Vishwaksen, Meenakshi \| Ravi Teja M \| Ram Talluri \| Jakes Bejoy
+- Ya Khudaya | Love in Vietnam: 3EsXqaU28SY | DRJ Records | Ya Khudaya \(Song\) Love In Vietnam \| Altamash Faridi, Rashid Khan, Shantanu M, Avneet Kaur, Kha Ngan
+- Alasendravanka | Crazy Kalyanam: X4d3DYxqa\_E | Think Music Telugu | Alasendravanka Video Song \| Crazy Kalyanam \| Anupama \| Akhil Raj \| Suresh Bobbili \| Badrappa Gajula
+- Veta Vinodham | Saripodhaa Sanivaaram: wuJcLrtcLt0 | Sony Music South | Saripodhaa Sanivaaram - Veta Vinodham Video \| Nani \| Priyanka Mohan \| Jakes Bejoy \| Vivek Athreya
+- Johnny Johnny Yes Papa | Manamey: V6md-8fFfoA | Sony Music South | Johnny Johnny Yes Papa Video Song \| Manamey \| Sharwanand, KrithiShetty \| Hesham Abdul Wahab
+- Kanda Chubha | Dhoom Dhaam: Zi1u04xH7ss | Panorama Music | Kanda Chubha \(Song\) \| Dhoom Dhaam \| Yami Gautam, Pratik Gandhi \| Shor Police, Sonu Kakkar, Ricardo
+- Aa Bhi Jaa | Do Aur Do Pyaar: 5yeWaa7utv8 | Panorama Music | Aa Bhi Jaa \| Do Aur Do Pyaar \| Vidya Balan, Pratik Gandhi, Ileana D, Sendhil R \| When Chai Met Toast
+- Chor | Blackout: 0bBMUtBDnxs | Panorama Music | Vishal Mishra - Chor \(Song\) \| Blackout \| Vikrant Massey, Mouni Roy, Sunil Grover \| Suraj Jagan
+- Kanaa | Lockdown: H6qADERZgI4 | Lyca Productions | LockDown - Kanaa Lyric Video \| Anupama Parameswaran \| AR Jeeva \| NR Raghunanthan \| Subaskaran \|Lyca
+- Jean | Single: r2iEdRH1vb8 | Humble Music | Jean \| Gippy Grewal \|Neeru Bajwa\|Jatinder Shah \| Afsana Khan\|Happy Raikoti
+- Nee Sneham | Manamey: d2GvOMRoVzY | Sony Music South | Nee Sneham Video Song \| Manamey \| Sharwanand, KrithiShetty \| Sriram Adittya \| Hesham Abdul Wahab
+- Junior Anthem | Junior: 12B-wOZwgao | Aditya Music Kannada | Junior Anthem Full Video Song \(Kannada\) \| Kireeti, Sreeleela \| Radha Krishna \| Devi Sri Prasad
+- Teri Meri Ye Kahaani | Do Aur Do Pyaar: ab7DNIIfe6g | Panorama Music | TERI MERI YE KAHAANI \| Do Aur Do Pyaar \| Vidya Balan, Pratik Gandhi \| Abhishek - Ananya, Vivek
+- Do Kinare | Do Aur Do Pyaar: w8mG2w\_JZV4 | Panorama Music | Do Kinaare - Do Aur Do Pyaar \| Vidya Balan, Pratik Gandhi \| Abhishek - Ananya \| Shubham S, Manoj Y
+- Chalu | Andhra King Taluka: 5uGfDTdzYkg | T-Series Telugu | Chalu Lyrical Video \| Andhra King Taluka \| Ram Pothineni, Bhagyashri \| Vivek-Mervin \| Mahesh Babu
+- Ayyadari | Crazy Kalyanam: P2Xj7jpA088 | Think Music Telugu | Ayyadari Video Song \| Crazy Kalyanam \| Anupama, Akhil \| Suresh Bobbili \| Badrappa Gajula
+- Oh Bangaru Bomma | Crazy Kalyanam: -cUTu9MmRbM | Think Music Telugu | Oh Bangaru Bomma Song \| Crazy Kalyanam \| Anupama \| Suresh Bobbili \| Badrappa Gajula
+- Dheeroddharanam | Kishkindhapuri: w6ByRaBWoBM | Junglee Music Telugu | Dheeroddharanam - Full Video \| Kishkindhapuri \| Bellamkonda Sreenivas \| Anupama \| Chaitan Bharadwaj
+- Aagayam Odanju | Siren: tUj-Ey6IOWo | Sony Music South | Siren - Aagayam Odanju Video \| Jayam Ravi \| Keerthy Suresh \| G.V. Prakash Kumar
+- Sankellu | Crazy Kalyanam: y\_Lbv2OGCB4 | Think Music Telugu | Sankellu Video Song \| Crazy Kalyanam \| Anupama \| Akhil Raj \| Suresh Bobbili \| Badrappa Gajula
+- Lava Lava | Lockdown: 02AUtB51c0U | Lyca Productions | Lockdown Movie Song \| Lava Lava Lyric Video \| Anupama \| AR Jeeva \| Siddharth Vipin \| Subaskaran
+- Waaheguru Kahey Mann Mera | Fateh: IOnJUJg4WZM | Zee Music Company | Waaheguru Kahey Mann Mera - Fateh \| Sonu Sood, Jacqueliene Fernandez \|Sukhwinder Singh \|Haroon-Gavin
+- Ulta Palta | Mechanic Rocky: -G6GjreEIoU | Sony Music South | Ulta Palta Video \| Mechanic Rocky \| Vishwaksen, Meenakshi \| Ravi Teja M \| Ram Talluri \| Jakes B
+- The Andhagan Anthem | Andhagan: u7Xe-gzeDvQ | Sony Music South | The Andhagan Anthem Video Song l Prashanth, Anirudh, VijaySethupathi, Simran, Thiagarajan, SanthoshN
+- Kaka Dhoom Dhamaka | Crazy Kalyanam: y9ScyiIQsB8 | Think Music Telugu | Kaka Dhoom Dhamaka Video \| Crazy Kalyanam \| Anupama, Tharun Bhascker \|Suresh Bobbili\|Badrappa Gajula
+- Maaveerane | Pallichattambi: hlwN7Iy53bU | Sony Music South | Maaveerane - The World of Pallichattambi Video Song \| Tovino, Kayadu \| Dijo JoseAntony, Jakes Bejoy
+- Gediyaan | Do You Wanna Partner: 30wZO83ASiw | Ishtar Music | Gediyaan \| Do You Wanna Partner \| @TamannaahSpeaks, Diana Penty Abhinsane, Tarun, 3bhk \#punjabisong
+- Kol Kol | Do You Wanna Partner: Pit6dxcyiyU | Ishtar Music | KOL KOL Music Video \| Do You Wanna Partner \| @TamannaahSpeaks, Diana Penty \| Juss, MixSingh
+- O Jaana | Raaz 2: ZtH\_gstKiD8 | Vishesh Films | O Jaana Full Video - Raaz 2 Movie \| Kangana Ranaut, Emraan Hashmi \| KK \| Raju Singh\| Mahesh Bhatt
+- Jahaan Jism | Bombay Stories: Niv4MutfAJM | Panorama Music | Jahaan Jism \(Song\) \| Bombay Stories \| Mouni Roy, Anupriya Goenka, Tani Deol \| Rahhat Shah Kazmi
+- Khudgarziyaan | Daadi Ki Shaadi: 5Hj3P0kv\_xw | Warner Music India | Khudgarziyaan \| Daadi Ki Shaadi \| Neetu Kapoor, Riddhima Kapoor, Rekha Bharadwaj, Joi Barua
+- Achamae Achamae | Mission: Chapter 1: QEPF2kN2nh8 | SonyMusicSouthVEVO | Mission Chapter 1 - Achamae Achamae Video \| Arun Vijay \| G.V.Prakash Kumar
+- Kattu Kattu Bandi Kattu | Crazy Kalyanam: K8ncg37tctE | Think Music Telugu | Kattu Kattu Bandi Kattu Video Song \| Crazy Kalyanam \| Anupama \| Akhil Raj \| Suresh Bobbili
+- Mashooka | Party Anthem: X7wLYRS4whw | Jjust Music | Mashooka \| Lyrical \| Rakul Preet Singh \| Tanishk Bagchi, Dev Negi & Asees Kaur \| Party Anthem 2025
+- Naina More | Bombay Stories: JsKL0yF0Ak0 | Panorama Music | Naina More \(Song\) Bombay Stories \| Mouni Roy, Anupriya Goenka, Shoib Nikash Shah \| Amir Ali, Rahhat
+- Mizhiyile Sooryanum | JSK: Janaki V v/s State of Kerala: YewHslXgwV4 | Zee Music South | Mizhiyile Sooryanum \| Janaki V v/s State of Kerala \| Suresh Gopi, Anupama P \| Gireesh N \| Full Song
+- Jee Le Zindagi | Do You Wanna Partner: d-Q-fwg3rXQ | Ishtar Music | Jee Le Zindagi \| Visualizer \| Do You Wanna Partner \| @TamannaahSpeaks Diana Penty \| Ashim Kemson
+- Ae Ki Kargi Tu | Do You Wanna Partner: eUMOfoWirAc | Ishtar Music | Ae Ki Kargi Tu \| Visualizer \| @TamannaahSpeaks, Diana Penty \| Knockout, Bro-G
+- What Is It You Think | 105 Minuttess: tzTNSIZw2X8 | Panorama Music | What Is It You Think \(Lyrical Video\) \| One Not Five \(105\) \| Hansika Motwani \| Sam C.S. \| Lavita Lobo
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -2795,7 +2947,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Right Here Right Now | Bluffmaster\!: No candidate passed channel, identity, duration and embed checks.
 - Dil Toh Bachcha Hai Ji | Ishqiya: No candidate passed channel, identity, duration and embed checks.
 - Tilasmi Bahein | Heeramandi: No candidate passed channel, identity, duration and embed checks.
-- Yimmy Yimmy | Single: No candidate passed channel, identity, duration and embed checks.
 - Ayyayo | Aadukalam: No candidate passed channel, identity, duration and embed checks.
 - Yathe Yathe | Aadukalam: No candidate passed channel, identity, duration and embed checks.
 - Rocket Saiyyan | Shubh Mangal Saavdhan: No candidate passed channel, identity, duration and embed checks.
@@ -2903,10 +3054,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Karuppu Perazhaga | Kanchana: No candidate passed channel, identity, duration and embed checks.
 - Cham Cham Karta Hai | English Babu Desi Mem: No candidate passed channel, identity, duration and embed checks.
 - Mhare Hiwda Mein Naache Mor | Hum Saath-Saath Hain: No candidate passed channel, identity, duration and embed checks.
-- Ishq Manzoor | Sunny Sanskari Ki Tulsi Kumari: No candidate passed channel, identity, duration and embed checks.
 - Dheeme Dheeme 2.0 | Pati Patni Aur Woh Do: No candidate passed channel, identity, duration and embed checks.
-- Channa Tu Bemisal | Mere Husband Ki Biwi: No candidate passed channel, identity, duration and embed checks.
-- Rabba Mereya | Mere Husband Ki Biwi: No candidate passed channel, identity, duration and embed checks.
 - Deewaniyat | Ek Deewane Ki Deewaniyat: No candidate passed channel, identity, duration and embed checks.
 
 ## Dropped artists (fewer than 3 resolved songs)
@@ -2915,7 +3063,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Lauren Gottlieb (stars): 2
 - Neelam Kothari (stars): 1
 - Neha Dhupia (stars): 2
-- Pranutan Bahl (stars): 2
 - Angira Dhar (stars): 1
 - Poonam Dhillon (stars): 1
 - Minissha Lamba (stars): 1
@@ -2923,5 +3070,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Ramya Krishnan (stars): 1
 - Amrita Singh (stars): 1
 - Pooja Bhatt (stars): 1
+- Jannat Zubair (stars): 1
+- Zoya Afroz (stars): 1
 
 ## Unknown channels
