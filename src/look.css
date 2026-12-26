@@ -135,6 +135,7 @@ img { display: block; }
 .picture img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; opacity: 0; }
 .picture img.ready { opacity: 1; transition: opacity .16s; } /* whole, not from the top down as it comes in */
 .picture figcaption, .credit { overflow-wrap: anywhere; color: var(--mid); font-size: 14px; line-height: 1.3; }
+.licence { white-space: nowrap; }
 .picture figcaption:empty { display: none; }
 .picture figcaption a, .credit a { text-decoration: underline 1px var(--rule); text-underline-offset: 3px; }
 .words .picture-box { padding: 24px; color: var(--on-sleeve); }
@@ -156,7 +157,7 @@ img { display: block; }
 .watch-text h2 { font-size: 40px; line-height: 1.04; overflow-wrap: anywhere; }
 .watch-text h2.long { font-size: 28px; line-height: 1.12; }
 .watch-text h2 small { font-size: .6em; font-weight: 500; letter-spacing: -.01em; color: var(--mid); }
-.watch-text .by { margin-top: 8px; color: var(--mid); font-size: 20px; line-height: 1.3; }
+.watch-text .by { overflow-wrap: anywhere; margin-top: 8px; color: var(--mid); font-size: 20px; line-height: 1.3; }
 .watch-text .new { margin-top: 16px; padding-left: 8px; border-left: 4px solid var(--accent); font-size: 15px; font-weight: 600; line-height: 20px; }
 .watch-text .text-btn { margin-top: 8px; text-wrap: balance; }
 
@@ -184,7 +185,8 @@ img { display: block; }
 /* ---------- short messages (src/toast.js picks a place where no video is) ---------- */
 .toast-stack { position: fixed; z-index: 20; display: grid; gap: 8px; width: max-content; max-width: min(340px, calc(100% - 48px)); pointer-events: none; }
 .toast-stack[data-at=bottom] { left: 24px; bottom: 24px; }
+.toast-stack[data-at=dial] { left: 50%; bottom: calc(var(--word, 0px) + 32px); transform: translateX(-50%); } /* the word is 34px high */
 .toast-stack[data-at=top] { left: 24px; top: calc(var(--head, 104px) + 8px); }
 .toast-stack[data-at=right] { right: 24px; top: calc(var(--head, 104px) + 8px); max-width: 180px; }
 .toast-stack[data-at=left] { left: 24px; top: 40%; max-width: 180px; }
-.toast { padding: 8px 16px; background: var(--ink); color: var(--ground); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.toast { padding: 8px 16px; background: var(--ink); color: var(--ground); outline: 1px solid var(--ground); text-wrap: balance; font-size: 15px; font-weight: 600; line-height: 1.3; }
