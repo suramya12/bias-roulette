@@ -38,9 +38,9 @@ export const top100Mode = {
   resume(payload) { mode.resume(payload && decoded(payload)); },
 };
 
-function createTop100(section, { config, data, win, sound, createPlayer, desk: deskOf }) {
+function createTop100(section, { config, data, top: TOP, win, sound, createPlayer, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
-  const TOP = G.top100(data.songs), list = $('#chart'), result = $('#tResult');
+  const list = $('#chart'), result = $('#tResult');
   const away = () => !!section.closest('[hidden]');
   const modelOf = (song) => (config.songModel ?? songModel)(song, { chart: true });
   const say = (text) => { $('#topAnnounce').textContent = text; };
@@ -68,7 +68,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   const numbers = (song) => [['Spotify streams', song.s], ['Video views', song.v]].filter(([, n]) => n > 0).map(([what, n]) => [what, G.fmt(n)]);
   function fill(li, song) {
     const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
-    const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+    const img = Object.assign(el('img'), { alt: '', width: 128, height: 72, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
     if (src) img.src = src;
     row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),

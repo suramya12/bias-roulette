@@ -232,7 +232,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     $('#colSongs').hidden = !list.length;
     $('#colSongs').replaceChildren(...list.map(({ id, song, title, by, press, href }) => {
       const row = href ? Object.assign(el('a', 'row'), { href }) : button('row', '', press);
-      const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', src: videoThumbnail(id, 'mqdefault') });
+      const img = Object.assign(el('img'), { alt: '', width: 128, height: 72, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', src: videoThumbnail(id, 'mqdefault') });
       img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
       row.append(img, el('span', 'row-text', el('b', '', bare(title)), by ? el('span', '', by) : null));
       const li = el('li', '', row);
