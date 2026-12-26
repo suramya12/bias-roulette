@@ -1,6 +1,5 @@
 import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
-import * as G from '../pop/src/game.js';
 import { videoThumbnail } from '../src/validation.js';
 
 start({
@@ -15,6 +14,4 @@ start({
     kind: 'artist', id: a.name, title: a.name, by: 'Star', portrait,
     img: portrait?.img || (songs?.[0] ? videoThumbnail(songs[0].id) : undefined), yt: portrait ? !!portrait.mv : !!songs?.[0],
   }),
-  score: (s) => s.v,
-  statStrip: (s) => [{ label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' }],
 });

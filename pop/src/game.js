@@ -1,21 +1,5 @@
 // Game rules: pure functions, no DOM. Tested with `node --test`.
 
-export const TIERS = [
-  { id: 'legendary', label: 'Legendary', max: 10 },
-  { id: 'epic', label: 'Epic', max: 30 },
-  { id: 'rare', label: 'Rare', max: 100 },
-  { id: 'common', label: 'Common', max: Infinity },
-];
-
-/** Rarity of a song from its overall rank (1 = biggest song of the genre). */
-export const songRarity = (overall) => TIERS.find((t) => overall <= t.max);
-
-/** Average of the streams and views that exist; a missing stat is skipped, never NaN. */
-export function score(s) {
-  const have = [s?.s, s?.v].filter((n) => Number.isFinite(n) && n > 0);
-  return have.length ? have.reduce((a, b) => a + b, 0) / have.length : 0;
-}
-
 /** 1234567890 -> "1.23B". */
 export function fmt(n) {
   if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 1 : 2) + 'B';
@@ -38,16 +22,6 @@ export function hash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
   return h >>> 0;
-}
-
-/** Seeded RNG (mulberry32) so tests are repeatable; the app passes Math.random. */
-export function rng(seed) {
-  return () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 export function shuffle(list, rand = Math.random) {

@@ -40,7 +40,7 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
   globalThis.clearTimeout = (id) => timers.delete(id);
   const settle = () => new Promise((done) => setImmediate(done));
   const fire = async () => { const [id, timer] = timers.entries().next().value; timers.delete(id); timer.fn(); await settle(); return timer.ms; };
-  const songs = [1, 2, 3].map((o) => ({ id: 'song' + o, t: 'Song ' + o, by: 'Artist', o, s: 0, v: 0 }));
+  const songs = [1, 2, 3].map((o) => ({ id: 'song' + o, t: 'Song ' + o, by: 'Artist', o, s: 0, v: 7 }));
   // The dial: a spin lands when the test says so, or at once.
   const desk = {
     on: {}, index: 0, spins: 0, hold: false, engrave(band) { this.band = band; }, level() {}, flood() {}, focusHub() {}, brake() {},
@@ -52,7 +52,7 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
     showAutoPaused(resume) { this.resume = resume; }, clearAutoPaused() { this.resume = null; } };
   try {
     mode.mount(section, {
-      config: { storage: 'test', chartMethod: 'Method.', statStrip: () => [{ label: 'Views', value: '1' }, { label: 'Score', value: '' }] },
+      config: { storage: 'test', chartMethod: 'Method.' },
       data: { songs, updated: 'today' }, win: () => true, sound: { chime() {} }, desk: () => desk,
       createPlayer: (host, callbacks) => Object.assign(p, { callbacks }),
     });
@@ -110,9 +110,9 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
     assert.equal(p.cues.length, 1);
     section.hidden = false; mode.resume(null); desk.hold = false;
     assert.equal(desk.label, 'Pick another');
-    // The result: empty numbers are left out, Next walks the chart and comes round, the range is remembered.
+    // The result: a number nobody has counted (0 streams) is left out, Next walks the chart and comes round, the range is remembered.
     const strip = get('#tStats');
-    assert.equal(strip.hidden, false); assert.equal(strip.children.length, 1);
+    assert.equal(strip.hidden, false); assert.deepEqual(strip.children.map((group) => group.children.map((node) => node.children[0])), [['Video views', '7']]);
     get('#chart').children[0].children[0]?.click();
     const walk = () => { get('#tNext').click(); return p.plays.at(-1).id; };
     while (walk() !== 'song3');

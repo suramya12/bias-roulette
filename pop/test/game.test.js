@@ -2,15 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as G from '../src/game.js';
 
-test('rarity tiers follow overall rank', () => {
-  assert.equal(G.songRarity(1).id, 'legendary');
-  assert.equal(G.songRarity(10).id, 'legendary');
-  assert.equal(G.songRarity(11).id, 'epic');
-  assert.equal(G.songRarity(30).id, 'epic');
-  assert.equal(G.songRarity(31).id, 'rare');
-  assert.equal(G.songRarity(100).id, 'rare');
-  assert.equal(G.songRarity(101).id, 'common');
-});
+/** The same row of random numbers every time (mulberry32). */
+const rng = (seed) => () => {
+  seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 
 test('number formatting', () => {
   assert.equal(G.fmt(9_169_793_729), '9.17B');
@@ -38,7 +36,7 @@ test('wheelSongs dedupes and caps', () => {
 });
 
 test('no song is dealt twice before all had their turn, and then they come back', () => {
-  const pool = Array.from({ length: 20 }, (_, i) => ({ id: 's' + i })), rand = G.rng(7), shown = new Set();
+  const pool = Array.from({ length: 20 }, (_, i) => ({ id: 's' + i })), rand = rng(7), shown = new Set();
   let last = null;
   for (let round = 0; round < 3; round++) {
     const seen = new Set();
@@ -54,7 +52,7 @@ test('no song is dealt twice before all had their turn, and then they come back'
 });
 
 test('Duel: draw 5 distinct finalists, then first to 3 wins', () => {
-  const d = new G.Duel(100, { rand: G.rng(7) });
+  const d = new G.Duel(100, { rand: rng(7) });
   for (let k = 0; k < 5; k++) assert.equal(d.spin().kind, 'draw');
   assert.equal(new Set(d.fin).size, 5);
   assert.equal(d.phase, 'duel');
@@ -66,7 +64,7 @@ test('Duel: draw 5 distinct finalists, then first to 3 wins', () => {
 });
 
 test('Duel: a Quick round draws 3 finalists, then first to 2 wins', () => {
-  const d = new G.Duel(100, { finalists: 3, target: 2, rand: G.rng(7) });
+  const d = new G.Duel(100, { finalists: 3, target: 2, rand: rng(7) });
   assert.equal(d.needed, 3);
   for (let i = 0; i < 3; i++) assert.equal(d.spin().kind, 'draw');
   assert.equal(d.phase, 'duel');
@@ -77,21 +75,14 @@ test('Duel: a Quick round draws 3 finalists, then first to 2 wins', () => {
 });
 
 test('Duel: small pools draw everything, one item wins at once', () => {
-  const d = new G.Duel(3, { rand: G.rng(1) });
+  const d = new G.Duel(3, { rand: rng(1) });
   for (let k = 0; k < 3; k++) d.spin();
   assert.equal(d.phase, 'duel');
   assert.equal(new G.Duel(1).winner, 0);
 });
 
-test('score averages the stats that exist and never returns NaN', () => {
-  assert.equal(G.score({ s: 4, v: 2 }), 3);
-  assert.equal(G.score({ v: 2 }), 2);
-  assert.equal(G.score({ s: 6, v: 0 }), 6);
-  assert.equal(G.score({}), 0);
-});
-
 test('Duel: every name has the same chance in a draw, and every finalist in the showdown', () => {
-  const N = 30000, first = new Array(10).fill(0), hits = new Array(3).fill(0), rand = G.rng(3);
+  const N = 30000, first = new Array(10).fill(0), hits = new Array(3).fill(0), rand = rng(3);
   for (let i = 0; i < N; i++) {
     const d = new G.Duel(10, { finalists: 3, target: 2, rand });
     first[d.spin().index]++;

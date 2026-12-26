@@ -43,9 +43,11 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   const away = () => !!section.closest('[hidden]');
   const modelOf = (song) => (config.songModel ?? songModel)(song, { chart: true });
   const say = (text) => { $('#topAnnounce').textContent = text; };
-  let turn = 0, phase = 'rest', skip = null, current = null; // phase: rest | spin | look
+  // phase: rest | spin | look.
+  let turn = 0, phase = 'rest', skip = null, current = null;
 
-  const gate = createTabGate(); // the next song waits for the visitor to look at the tab again
+  // The next song waits for the visitor to look at the tab again.
+  const gate = createTabGate();
   const player = createPlayer($('#tPlayer'), {
     onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token), onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
   });
@@ -62,15 +64,14 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
 
   // ---------- the rows ----------
   /** What the rank is made of. A number that nobody has counted is left out. */
-  const numbers = (song) => [['Spotify streams', song.s], ['video views', song.v]].filter(([, n]) => n > 0)
-    .map(([what, n]) => el('span', '', el('b', '', G.fmt(n)), ' ', el('small', '', what)));
+  const numbers = (song) => [['Spotify streams', song.s], ['Video views', song.v]].filter(([, n]) => n > 0).map(([what, n]) => [what, G.fmt(n)]);
   list.replaceChildren(...TOP.map((song) => {
     const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
     const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
     if (src) img.src = src;
     row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),
-      el('span', 'row-numbers', ...numbers(song)));
+      el('span', 'row-numbers', ...numbers(song).map(([what, n]) => el('span', '', el('b', '', n), ' ', el('small', '', what)))));
     const li = el('li', '', row);
     li.dataset.id = song.id;
     return li;
@@ -81,7 +82,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     list.querySelector('.at')?.classList.remove('at');
     list.children[index]?.classList.add('at');
   }
-  let mine = 0; // where this page scrolled to by itself
+  // Where this page scrolled to by itself.
+  let mine = 0;
   /** Mark it and bring it to the height of the pointer. */
   function follow(index) {
     mark(index);
@@ -105,7 +107,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   // ---------- which part of the chart ----------
   let range = 100;
   try { const saved = Number(localStorage.getItem(rangeKey)); if (RANGES.includes(saved)) range = saved; } catch {}
-  const shown = new Set(); // picked in this visit: they come back when all have had their turn
+  // Picked in this visit: they come back when all have had their turn.
+  const shown = new Set();
   function setRange(n) {
     range = n;
     shown.clear();
@@ -156,7 +159,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     } finally { if (mine === turn) desk.busy = false; }
   }
   Object.assign(desk.on, {
-    tick(index, speed) { if (speed < UNREADABLE && !away()) follow(index); }, // a spin that slows down, or a hand
+    // A spin that slows down, or a hand.
+    tick(index, speed) { if (speed < UNREADABLE && !away()) follow(index); },
     turned(index) { follow(index); },
     flick(speed) { if (phase !== 'rest') return false; pick(speed); return true; },
   });
@@ -165,9 +169,9 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   /** The row below, round again after the last one on show. */
   const nextOf = (song) => { const i = TOP.indexOf(song), count = Math.min(i < range ? range : 100, TOP.length); return i < 0 || count < 2 ? null : TOP[(i + 1) % count]; };
   function renderStrip(song) {
-    const items = (config.statStrip?.(song) ?? []).filter((x) => x && x.value != null && x.value !== ''), strip = $('#tStats');
+    const items = [...numbers(song), ...(config.moreStats?.(song) ?? [])], strip = $('#tStats');
     strip.hidden = !items.length;
-    strip.replaceChildren(...items.map(({ label, value }) => el('div', '', el('dt', '', label), el('dd', '', value))));
+    strip.replaceChildren(...items.map(([what, n]) => el('div', '', el('dt', '', what), el('dd', '', n))));
   }
   function play(song, isNew = false) {
     phase = 'rest';
@@ -208,14 +212,16 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   return {
     stop() {
       gate.cancel();
-      auto.setEnabled(auto.enabled, { start: false }); // drops a pending advance, keeps the video's attempt
+      // Drops a pending advance, keeps the video's attempt.
+      auto.setEnabled(auto.enabled, { start: false });
       player.pause();
       desk.land();
       skip?.();
     },
     resume(surprise) {
       if (!surprise) return;
-      history.replaceState(null, '', '#top100'); // one pick for each visit: a refresh or the back button stays quiet
+      // One pick for each visit: a refresh or the back button stays quiet.
+      history.replaceState(null, '', '#top100');
       pick();
     },
   };

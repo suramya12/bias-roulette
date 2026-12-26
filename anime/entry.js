@@ -1,6 +1,5 @@
 import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
-import * as G from '../pop/src/game.js';
 import { videoThumbnail } from '../src/validation.js';
 
 const USE = { OP: 'OP', ED: 'ED', IN: 'Insert', MV: 'MV' };
@@ -18,9 +17,5 @@ start({
     const best = [...songs].sort((x, y) => (y.v || 0) - (x.v || 0))[0];
     return { kind: 'artist', id: a.name, title: a.name, by: /animated music video/i.test(a.name) ? 'Animated MV' : 'Anime', img: best && videoThumbnail(best.id), yt: true };
   },
-  score: (s) => s.v,
-  statStrip: (s) => [
-    { label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' },
-    { label: 'Year', value: s.year ? String(s.year) : '' },
-  ],
+  moreStats: (s) => (s.year ? [['Year', String(s.year)]] : []),
 });
