@@ -31,7 +31,8 @@ export function parseCsv(text) {
   return lines.map((line) => Object.fromEntries(names.map((name, i) => [name.replaceAll(' ', '_'), line[i] ?? ''])));
 }
 const cell = (text) => (/[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text);
-const plain = (text) => text.replace(/\s+/g, ' ').trim(), key = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+/** Without the marks of a wiki: [[Page|Name]] is Name. */
+const plain = (text) => text.replace(/\[\[(?:[^|]*?\|)?([\s\S]*?)\]\](?!\])/g, '$1').replace(/\s+/g, ' ').trim(), key = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
 /** What the list says of one song, or null when it is none of its business: the game has it, or it is no song. */
 export function entry(side, row) {

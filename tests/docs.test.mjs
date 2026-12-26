@@ -103,7 +103,8 @@ test('every file, command, link and heading that a document names is there', { s
   assert.ok(documents.includes('README.md') && documents.includes('companion/README.md'));
   assert.deepEqual(documents.flatMap((file) => lost(file, file === 'CHANGELOG.md' ? newest(read(file)).text : read(file), repo)), []);
   for (const form of files.filter((file) => file.startsWith('.github/ISSUE_TEMPLATE/'))) {
-    for (const [name] of read(form).matchAll(/[\w./-]+\.md\b/g)) assert.ok(files.includes(name), `${form}: ${name}`);
+    assert.deepEqual(lost(form, read(form), repo), []); // a form has no folder of its own on the site: a link in it is a whole address
+    assert.doesNotMatch(read(form), /\]\((?!https:)/, form);
   }
 });
 
@@ -135,6 +136,13 @@ test('the check of the documents finds one broken thing of each kind, and lets t
     assert.match(found[0], says);
   }
   assert.deepEqual(newest('# Changelog\n\n## 2\nA\n### Removed\n- `x.js`\n### New\nB\n\n## 1\nC\n'), { text: '## 2\nA\n### New\nB\n\n', removed: '### Removed\n- `x.js`\n' });
+});
+
+test('the numbers of songs in the README are those of the home page', () => {
+  const text = read('README.md');
+  for (const [side, { stats }] of Object.entries(JSON.parse(read('data/landing.json')))) {
+    assert.equal(text.match(new RegExp(`<!-- ${side} -->(.*?)<!-- -->`))?.[1], stats.join(', '), `${side}: run npm run landing`);
+  }
 });
 
 // "npm run x -- --option" hands the option to the last program of the line only: "a && b" would leave a without it, and say nothing.

@@ -4,7 +4,7 @@ title: "Problem: "
 body:
   - type: markdown
     attributes:
-      value: A way for other web pages or people to get at the companion does not belong here. See SECURITY.md.
+      value: A way for other web pages or people to get at the companion does not belong here. [SECURITY.md](https://github.com/suramya12/bias-roulette/blob/main/SECURITY.md) says where it does.
   - type: dropdown
     id: where
     attributes:

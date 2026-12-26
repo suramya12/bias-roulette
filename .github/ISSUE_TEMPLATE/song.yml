@@ -34,7 +34,7 @@ body:
       label: Link to the official video
       description: >-
         On the channel of the artist, the label, the film or the distributor. A song without an official video cannot be added.
-        It may be in docs/songs-left-out.md already.
+        [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names what was looked for already.
       placeholder: https://www.youtube.com/watch?v=...
   - type: textarea
     id: more

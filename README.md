@@ -6,7 +6,7 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/artist-dark.webp">
-  <img src="docs/pictures/artist-light.webp" alt="The dial has landed on an artist: the name in large letters, a photo, and the names of the neighbours on the dial" width="1280">
+  <img src="docs/pictures/artist-light.webp" alt="The dial has landed on an artist: the name in large letters beside a photo, and the edge of the dial on the right" width="1280">
 </picture>
 
 <sub><!-- photos -->Photo of Taylor Swift: [iHeartRadioCA](https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png), CC BY 3.0<!-- --></sub>
@@ -36,7 +36,7 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 
 | Home | Spin | Cup | Top 100 | Collection |
 |---|---|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp"><img src="docs/pictures/home-light.webp" alt="Home page: four dials, one inside the other" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/spin-dark.webp"><img src="docs/pictures/spin-light.webp" alt="Spin on a phone: the dial at rest" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/cup-dark.webp"><img src="docs/pictures/cup-light.webp" alt="Cup on a phone: two songs to choose from" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/top100-dark.webp"><img src="docs/pictures/top100-light.webp" alt="Top 100 on a phone: large ranks beside the dial" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/collection-dark.webp"><img src="docs/pictures/collection-light.webp" alt="Collection on a phone: what is won and what is missing" width="150"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp"><img src="docs/pictures/home-light.webp" alt="Home page: four dials, one below the other" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/spin-dark.webp"><img src="docs/pictures/spin-light.webp" alt="Spin on a phone: the dial at rest" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/cup-dark.webp"><img src="docs/pictures/cup-light.webp" alt="Cup on a phone: two songs to choose from" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/top100-dark.webp"><img src="docs/pictures/top100-light.webp" alt="Top 100 on a phone: large ranks beside the dial" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/collection-dark.webp"><img src="docs/pictures/collection-light.webp" alt="Collection on a phone: what is won and what is missing" width="150"></picture> |
 
 In these pictures drawn dials stand in for the stills of the videos. In the game you see the real ones.
 

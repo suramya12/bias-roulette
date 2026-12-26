@@ -178,10 +178,10 @@ A set is a list of songs to complete in the Collection. Add it to `data/sets-sou
 
 ```text
 {
-  "id": "kpop-first-of-summer",
+  "id": "kpop-out-in-july",
   "side": "kpop",
-  "name": "First of Summer",
-  "blurb": "Singles that came out in June",
+  "name": "Out in July",
+  "blurb": "Songs that came out in July",
   "songs": [
     { "side": "kpop", "artist": "SHINee", "song": "Lucifer", "id": "Dww9UjJ4Dt8" },
     ...
@@ -273,7 +273,7 @@ The comment at the top of [`pop/src/modes.js`](pop/src/modes.js) describes all o
 
 `pop/src/player.js` keeps to them for every mode.
 
-**Privacy.** The site has no server, no cookies and no statistics. It contacts YouTube for videos and their pictures, Wikimedia for photos, and nobody else.
+**Privacy.** The site has no server of its own, sets no cookies and counts nobody. It contacts YouTube for videos and their pictures, Wikimedia for photos, and nobody else.
 
 **Weight.** A visitor loads at most 260 KB up to the first video, also with 10,000 songs on a side.
 

@@ -20,6 +20,13 @@ test('the list names a song once, with its film or show, and leaves out what the
   assert.equal(leftOut('kpop', [{ artist: 'EXO', song: 'Haka', released: '', status: 'no official video', remark: 'album track or recording' }]).albumTracks, 1);
 });
 
+test('the marks of a wiki are taken off a name', () => {
+  const named = (artist) => leftOut('anime', [{ artist, song: 'X', released: '', status: 'no official video', remark: 'Show OP' }]).list[0].artist;
+  assert.equal(named('[[［Alexandros］|[Alexandros]]]'), '[Alexandros]');
+  assert.equal(named('[[澤野弘之|SawanoHiroyuki[nZk]]]:Laco'), 'SawanoHiroyuki[nZk]:Laco');
+  assert.equal(named('[[LiSA]]'), 'LiSA');
+});
+
 test('the page and the lists beside it say the same', async () => {
   const counts = JSON.parse(await read('docs/songs-left-out/counts.json')), text = await read('docs/songs-left-out.md');
   for (const side of Object.keys(counts)) {
