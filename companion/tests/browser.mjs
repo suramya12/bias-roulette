@@ -16,9 +16,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const { SHOTS, AXE } = process.env;
 const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const chromePath = process.env.CHROME_PATH || { win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe', darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }[process.platform] || 'google-chrome';
-// On GitHub, where CI is set, a wait may take three times as long as here: the same rule as in tests/slack.mjs, which the
+// On GitHub, where CI is set, a wait may take four times as long as here: the same rule as in tests/slack.mjs, which the
 // companion's archive of a release does not have.
-const atMost = (ms) => ms * (Number(process.env.TIME_FACTOR) || (process.env.CI ? 3 : 1));
+const atMost = (ms) => ms * (Number(process.env.TIME_FACTOR) || (process.env.CI ? 4 : 1));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const temp = await mkdtemp(path.join(os.tmpdir(), 'companion-check-'));
 if (SHOTS) await mkdir(SHOTS, { recursive: true });

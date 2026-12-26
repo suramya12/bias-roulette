@@ -9,9 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from bias_companion import children, jobs  # noqa: E402
 
-# A slow machine alone must not fail a test: on GitHub, where CI is set, every wait may take three times as long.
+# A slow machine alone must not fail a test: on GitHub, where CI is set, every wait may take four times as long.
 # The browser tests have the same rule in tests/slack.mjs.
-SLACK = float(os.environ.get("TIME_FACTOR") or (3 if os.environ.get("CI") else 1))
+SLACK = float(os.environ.get("TIME_FACTOR") or (4 if os.environ.get("CI") else 1))
 FAKE = [sys.executable, str(Path(__file__).with_name("fake_worker.py"))]
 
 

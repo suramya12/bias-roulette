@@ -1,36 +1,49 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 (2026-12-27)
 
-### Design
-- A new interface on all four sides. One dial with every artist on it stands at the edge of the window, and one round button does what comes next. There are four places, always in the same order: Spin, Cup, Top 100, Collection. Light and dark follow the device.
-- One press of Spin reaches the video: an artist, then one of their songs. The showdowns with finalists are in Settings. What you chose there before stays saved, but everybody starts with one spin.
-- An artist without a photo is shown by their song titles, and the dial picks one of exactly these.
-- The dial can be thrown, or turned to a name to choose that one. That artist is not added to the collection; the song the dial then picks is.
-- Settings hold the round, sound, Keep playing, photo credits, and saving or restoring the collection.
-- Top 100: large ranks, and the Spotify streams and video views behind each one in place of a score. The dial and the list are one thing: scroll and the dial follows, turn the dial and the list follows.
-- Collection: what you won as pictures, the rest as a list of names. A name leads to Spin with the dial on it, and asks first when a showdown or a video is there. One search finds artists and songs, and every artist, song and set has a page with an address, so Back returns to the same place. A song of an artist who is not on the dial leads to its row in the Top 100.
-- An artist's page has one action: a spin for one of their songs.
-- Sets are in the Collection of each side, with their songs, won and not won. What is said of them is now a plain fact.
-- "Save as a picture" is there from the first card on, and shows the dials of all four sides.
-- Stage pictures, particles, confetti, the pull machine and foil cards are gone, and with them their files.
+A new game on the old collection: one dial, a Cup to play and to send, your own wheel, and it works without a connection. Every card you have won is still there.
 
-### Today's cup and your ranking
-- Every day has one cup of eight songs, the same for everybody, and each day another side has it. The home page leads to it, then names your champion and counts the days in a row. The text to send names no song.
-- Ranking, in the Collection: the songs you chose in cups, in your order. It is there from 20 choices in two cups on. A match that the dial decided does not count as your choice.
-- The pictures of a spin, a cup and the collection share one style.
-- A backup also holds your cups and the days in a row. When two browsers together have more than 40 cups of a side, the newest of both are kept and Settings says how many were left out.
+### Play
+- **One dial for everything.** It carries every artist of a side and stands at the edge of the window, with one round button that does what comes next. One press picks an artist, then one of their songs, and the video plays. Press again and the dial stops within a second. Throw it by hand, or turn it to a name and choose that one.
+- **Cup.** 8, 16 or 32 songs or artists, two at a time, and you choose the one that stays. A finished cup has a link: a friend plays the same one and sees where you agree. A cup you leave waits for you.
+- **Today's cup.** Eight songs, the same for everybody, from another side each day. The home page names your champion and counts the days in a row. The text to send gives nothing away.
+- **My wheel.** Put the artists you like on a wheel of your own, or leave out those of whom you have every song. A cup can be drawn from it too.
+- **Decide together.** 2 to 12 people around one phone name a song or an artist each, and the dial decides. What several people name has the larger share.
+- **Ranking.** The songs you chose in cups, in your order. It appears in the Collection after 20 choices in two cups.
+- **Showdowns are an option now.** Three or five finalists and the first to two or three hits: choose it in Settings, under the round.
+- **Pictures to send** of a spin, a cup and your collection, all in one style.
 
-### Without a connection
-- The site keeps a copy of itself in the browser: every side you have opened starts, spins and shows the collection without a connection. Videos need one, and a line at the top says so.
-- It can be installed from the browser as an app.
-- The songs of a side come after its first video, and are kept too from then on. Before that, a side opens without a connection and shows its artists and its Top 100.
+### Look
+- New on every page, light and dark as your device has it. There are four places, always in the same order: Spin, Cup, Top 100, Collection.
+- Top 100: large ranks, with the Spotify streams and video views behind each. The list and the dial move together.
+- Collection: what you won as pictures, what is missing as names. One search finds artists and songs, and every artist, song and set has a page of its own. The Passport is part of it now.
+- An artist without a photo is shown by their song titles.
+- Everything works with the keyboard, at a width of 320 pixels and with reduced motion, and axe, a checker for accessibility, finds no serious fault.
+- Gone: the pull machine, stage pictures, particles, confetti and foil cards.
 
-### Large catalogues
-- A page loads its artists and its Top 100 first, the songs of an artist while the dial turns, and every other song after the first video. A first visit up to that video stays under 260 KB on every side, also with 10,000 songs.
-- When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
-- Shows with names of up to 100 letters fit: three lines among the finalists, and in the Cup a song's show and singers are there to the last word.
-- `npm run check:data` tells whether the data of all four sides can be published.
+### On your device
+- The site can be installed as an app. A side you have opened once starts, spins and shows your collection without a connection; the videos need one, and a line at the top says so.
+- A first visit loads at most 260 KB up to the first video, also when a side has 10,000 songs.
+- *Save to a file* in Settings holds your cards, cups, ranking and days in a row, and brings them to another browser. Of more than 40 cups of a side the newest are kept.
+- The video player keeps to YouTube's rules: nothing lies over it, and a video starts by itself only while you can see it.
+
+### The companion
+- New and optional: a program for your own computer that runs the game there and can save songs as files. It is not part of the site. Downloading from YouTube is against YouTube's terms unless the video's licence or its owner allows it, and most music videos do not. Read `companion/README.md` before you use it.
+
+### For developers
+- `CONTRIBUTING.md` is new: set-up, checks, how to add a song, an artist, a photo or a set, how to write a mode, and how a release is made.
+- Node.js 22 or newer. `npm test` runs every test; `test:browser`, `test:cup` and `test:offline` run the game in Chrome.
+- `npm run check:data` says whether the songs can be published. `npm run landing` also writes the numbers in `README.md`.
+- The build cuts each side's data into parts that load when they are needed. A mode asks for songs with `songsOf` and `allSongs`, which are promises. `pop/src/modes.js` describes all a mode gets.
+- Every pull request is checked by GitHub Actions. The site is published from there as well, so Settings, Pages, Source has to be "GitHub Actions". A tag makes a draft release.
+- The code is under the MIT licence. Artwork, photos and song data are not covered by it.
+- `npm run anime:resolve -- --trust-catalog` works: npm gave the option to another program before, and every song was searched again. For the same reason `npm run pop:resolve` no longer fetches photos; that is `npm run pop:portraits`.
+
+### Removed
+- `pop/package.json` and `pop/scripts/serve.mjs`: `npm start` in the main folder serves all sides.
+- `src/identity.css`, `src/outfit.woff2`, `src/art.js`, `src/pull-machine.js`, `src/wheel.js`, `src/fx.js`, `landing-art/` and other files of the old look.
+- `anime/src/`, the old Anime page, and `anime/DESIGN.md` and `anime/briefs/`, which described it.
 
 ## 1.2.0 (2026-12-13)
 

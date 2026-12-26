@@ -315,6 +315,7 @@ export async function main(args = process.argv.slice(2)) {
   const options = parseArgs(args);
   if (options.help) { console.log(usage); return; }
   await runResolver(options);
+  console.log('Next: npm run data:anime-engine, npm run landing, npm run check:data');
 }
 
 if (process.argv[1] && pathToFileURL(resolvePath(process.argv[1])).href === import.meta.url) {

@@ -23,7 +23,7 @@ const targets = [...SIZES, [320, 640], [768, 1024]].map((at) => ({
   name: `hands: every control answers ${at.join('x')}`,
   seconds: 12,
   async run(page) {
-    const { evaluate, until, click, size } = page, name = at.join('x');
+    const { evaluate, until, caught, click, size } = page, name = at.join('x');
     const check = async (screen) => { await delay(60); assert.deepEqual(await evaluate('__targets()'), [], `${name}, ${screen}`); };
     await size(at);
     await open(page, `kpop/?hands=${at[0]}#roulette`);
@@ -34,8 +34,7 @@ const targets = [...SIZES, [320, 640], [768, 1024]].map((at) => ({
       await check(`turned to ${artist}`);
     }
     await click('.take');
-    await until(`${label} === 'Skip'`);
-    assert.equal((await evaluate('document.querySelector(".name").textContent')).trim(), 'Kazuha', `${name}: a press in the middle of "Choose Kazuha" chooses`);
+    assert.equal((await caught(`${label} === 'Skip'`, 'document.querySelector(".name").textContent')).trim(), 'Kazuha', `${name}: a press in the middle of "Choose Kazuha" chooses`);
     await until('__yt.length === 1');
     await check('a video');
     for (const sheet of ['music', 'settings']) {

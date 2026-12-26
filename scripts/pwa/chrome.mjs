@@ -43,7 +43,7 @@ export async function launch() {
   };
   const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
     const id = ++serial;
-    const timer = setTimeout(() => { waiting.delete(id); reject(new Error(`No answer from Chrome: ${method}`)); }, 30_000);
+    const timer = setTimeout(() => { waiting.delete(id); reject(new Error(`No answer from Chrome: ${method}`)); }, atMost(30_000));
     waiting.set(id, { method, resolve, reject, timer });
     socket.send(JSON.stringify({ id, method, params, sessionId }));
   });
@@ -92,7 +92,7 @@ export async function launch() {
       };
       /** Cut this tab off from every network, other sites included. */
       page.offline = (offline) => cdp('Network.emulateNetworkConditions', { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-      page.shot = async () => Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64');
+      page.shot = async (as = { format: 'png' }) => Buffer.from((await cdp('Page.captureScreenshot', as)).data, 'base64');
       page.close = async () => { listeners.delete(listen); await send('Target.closeTarget', { targetId }); };
       return page;
     }

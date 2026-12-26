@@ -2,105 +2,76 @@
 
 **Play it: <https://suramya12.github.io/bias-roulette/>**
 
-One dial with every artist on it. Press Spin: it lands on an artist, then on one of their songs, and the music video plays in the page. Static site, no dependencies, no build step.
+A dial with hundreds of artists on it. Press Spin: it lands on one of them, then on one of their songs, and the music video plays in the page. It is free and needs no account.
 
-## Four sides, one site
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/artist-dark.webp">
+  <img src="docs/pictures/artist-light.webp" alt="The dial has landed on an artist: the name in large letters, a photo, and the names of the neighbours on the dial" width="1280">
+</picture>
 
-| Side | Where | What |
+<sub><!-- photos -->Photo of Taylor Swift: [iHeartRadioCA](https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png), CC BY 3.0<!-- --></sub>
+
+## Four sides
+
+| Side | On the dial | Today |
 |---|---|---|
-| **K-pop** | [`kpop/`](kpop/) | Idols and their songs, all-time K-pop Top 100 |
-| **Pop & Latin** | [`pop/`](pop/README.md) | English and Latin artists, Pop & Latin Top 100 |
-| **Anime** | [`anime/`](anime/README.md) | Series, films and animated MVs, Top 100 by views |
-| **Bollywood** | [`bollywood/`](bollywood/) | 100 actresses and the songs picturised on them, Top 100 by views |
-
-The home page has one dial for each side, one inside the other, with a tick for every artist. **Surprise me** picks a Top 100 song from one of them. All four sides run on one engine (`pop/src/`); the name of the music at the top left switches between them and stays in the same mode.
+| [K-pop](https://suramya12.github.io/bias-roulette/kpop/) | Idols, with the songs of their groups and their own | <!-- kpop -->170 idols, 1,234 songs<!-- --> |
+| [Pop & Latin](https://suramya12.github.io/bias-roulette/pop/) | Artists, most of whom sing in English or Spanish | <!-- pop -->164 artists, 1,794 songs<!-- --> |
+| [Anime](https://suramya12.github.io/bias-roulette/anime/) | Series and films, with their openings, endings and insert songs, and animated music videos | <!-- anime -->285 titles, 434 songs<!-- --> |
+| [Bollywood](https://suramya12.github.io/bias-roulette/bollywood/) | Film stars, with the songs filmed on them | <!-- bollywood -->100 stars, 918 songs<!-- --> |
 
 ## What there is to do
 
-- **Spin**: the dial picks an artist, then one of their songs, and the video plays. Press again while it turns to stop it within a second. Throw the dial by hand, or turn it to a name and choose that one. In **Settings** a round can be a showdown: three finalists and the first to two hits, or five finalists and the first to three.
-- **Cup**: two songs at a time, you choose the one that stays. The finished cup has a link: a friend plays the same one and sees where you agree.
-- **Top 100**: the chart, with the streams and views behind each rank. The dial runs along the list as you scroll, and turning it scrolls the list. Let it pick one, or tap a row.
-- **Collection**: every artist and song the dial landed on, and the names still missing; a name takes you to Spin with the dial on it. Each artist has a page with their songs. Sets are lists of songs to complete, some of them across all four sides. **Save as a picture** draws your four dials.
+**Spin.** One press picks an artist and a song. Press again and the dial stops within a second. You can also throw the dial, or turn it to a name and choose that one.
 
-## Run it
+- *My wheel* has only the artists you put on it. *Unfinished only* leaves out those of whom you have every song.
+- *Decide together* is for 2 to 12 people around one phone. Each names a song or an artist, and the dial decides.
+- In Settings a spin can become a showdown between finalists, and *Keep spinning* goes on by itself when a video ends.
 
-```bash
+**Cup.** Two songs at a time, and you choose the one that stays. Send the finished cup to a friend: they play the same one and see where you agree. *Today's cup* has eight songs, the same for everybody, and a new one comes every day.
+
+**Top 100.** The chart of each side, with the streams and views behind every place. Tap a song to play it.
+
+**Collection.** Every artist and song the dial landed on, and what is still missing. Sets are lists of songs to complete. After a few cups there is also *Ranking*, your own order of the songs you chose.
+
+| Home | Spin | Cup | Top 100 | Collection |
+|---|---|---|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp"><img src="docs/pictures/home-light.webp" alt="Home page: four dials, one inside the other" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/spin-dark.webp"><img src="docs/pictures/spin-light.webp" alt="Spin on a phone: the dial at rest" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/cup-dark.webp"><img src="docs/pictures/cup-light.webp" alt="Cup on a phone: two songs to choose from" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/top100-dark.webp"><img src="docs/pictures/top100-light.webp" alt="Top 100 on a phone: large ranks beside the dial" width="150"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/collection-dark.webp"><img src="docs/pictures/collection-light.webp" alt="Collection on a phone: what is won and what is missing" width="150"></picture> |
+
+In these pictures drawn dials stand in for the stills of the videos. In the game you see the real ones.
+
+## Keep it on your phone
+
+The site can be installed: *Add to Home Screen* or *Install* in the browser's menu. A side you have opened once also starts without a connection. Only the videos need one.
+
+Your collection is saved in your browser and nowhere else. To take it to another device, use *Save to a file* in Settings here, and *Restore from a file* there.
+
+## Run it at home
+
+With [Node.js](https://nodejs.org/) 22 or newer:
+
+```sh
+git clone https://github.com/suramya12/bias-roulette.git
+cd bias-roulette
 npm start
 ```
 
-Open the address it prints. To play on a phone on the same Wi-Fi, run `npm run lan` in place of `npm start` and open the phone address it prints. YouTube needs the page served over HTTP or HTTPS.
+Open the address it prints. There is nothing to install first. `npm run lan` in place of `npm start` also prints an address for a phone on the same Wi-Fi.
 
-```bash
-npm test
-```
+To put it on a server of your own, run `npm run build` and publish the folder `.cache/site`. Any web server will do.
 
-runs the game-logic tests.
+## More
 
-```sh
-npm run check:data
-```
+- **A song is wrong or missing, or something does not work:** [tell us](https://github.com/suramya12/bias-roulette/issues/new/choose)
+- **Add a song, an artist or a set, or change the game:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Which songs are not here, and why:** [Songs left out](docs/songs-left-out.md)
+- **Each side's data:** [K-pop](kpop/README.md), [Pop & Latin](pop/README.md), [Anime](anime/README.md), [Bollywood](bollywood/README.md)
+- **Save songs on your own computer:** [the companion](companion/README.md), an optional program you run yourself
+- **What is new:** [CHANGELOG.md](CHANGELOG.md)
+- **Report a security problem:** [SECURITY.md](SECURITY.md)
 
-says whether the songs can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet. Run it after every change to the data.
+## Whose is what
 
-## Files
+A fan project, not affiliated with any artist, label or studio. The videos play in YouTube's own player. Photos are from Wikimedia Commons, and the game names each photographer. Streams and views come from [kworb.net](https://kworb.net/) and YouTube.
 
-| Path | What it is |
-|---|---|
-| `index.html`, `landing.css`, `landing.js` | Home page for all four sides. |
-| `src/look.css`, `src/fonts/` | The look every page shares: colours, type, and the parts that are the same everywhere. |
-| `pop/src/`, `pop/styles.css` | The engine and styles every side runs on. Each side's `entry.js` configures it. `stage.js` is the dial and the hub, `modes.js` the interface every mode has. |
-| `kpop/index.html`, `kpop/entry.js` | K-pop page and its engine settings. |
-| `data/cardart.json`, `art/` | Illustrated K-pop card covers and their index. |
-| `data/roster.json` | Groups, shared song sets and idols. Edit songs here. |
-| `data/overrides.json` | Your manual video picks. Never written by scripts. |
-| `data/videos.json`, `data/dropped.json` | Generated by the resolver. Don't edit. |
-| `REVIEW.md`, `DROPPED.md` | Generated reports: every match, and what was left out. |
-| `src/catalog.js` | The songs of each idol in the roster, for the scripts. |
-| `data/portraits.json` | Idol photos from Wikimedia Commons with credits (built by `scripts/portraits.mjs`). |
-| `scripts/resolve.mjs`, `scripts/serve.mjs` | Video resolver, local server. |
-
-## Changing songs or videos
-
-1. Edit `data/roster.json` (add a title to a group's `songs`, a `sets` entry, or an idol's `solo`).
-2. Run `npm run resolve`. It needs yt-dlp (`pip install yt-dlp`). Only new songs are searched.
-3. Read `REVIEW.md`. Flagged rows are listed first.
-4. To fix a match, add a line to `data/overrides.json` and run `npm run resolve` again:
-
-```json
-"IVE | LOVE DIVE": "https://youtu.be/Y8JFxS1HlDo",
-"SOME ARTIST | Some Song": null
-```
-
-A link forces that video; `null` drops the song. Other options: `--refresh` (search everything again), `--retry-dropped`, `--recheck-flagged`, `--only "text"`.
-
-The resolver rejects audio, lyric, visualizer, teaser, practice, live and broadcast uploads, prefers verified artist or label channels, and checks YouTube's embed page to see whether the video may play on other sites. Region locks can't be seen from one location; the player shows a "Watch on YouTube" link when a video fails.
-
-## Autoplay
-
-**Keep playing** in Settings: when a video ends, the next spin starts by itself. With **Same idol** it takes another of their songs, never the one that just played; an idol with one song gets a new idol instead. Top 100 has its own switch. All of it is remembered in the browser.
-
-A video that can't play here is skipped after 4 s. After 3 in a row it stops and shows **Resume**. If the browser blocks autoplay, a **Tap to play** button appears. In a hidden tab the next video waits until you are back.
-
-## Top 100 and photos
-
-The Top 100 is ranked by the average of Spotify streams (all versions of the song) and official music video views on YouTube. `npm run charts` rebuilds the numbers from kworb.net (pages cached in `.cache/`; add `-- --fresh` for today's). It prints songs it could not match, so you can add video ids to `EXTRA_VIDEOS`.
-
-Photos are freely licensed pictures from Wikimedia Commons, with the photographer and the licence under each. An artist without a usable photo is shown by their song titles. `npm run portraits` refreshes `data/portraits.json`: it only accepts a Wikipedia article about that person (not their group) and an image hosted on Commons.
-
-## Testing the player
-
-`http://localhost:5173/kpop/?forceVideo=VIDEO_ID` plays that ID on every result. `IX1dkYoLHVs` (age-restricted) and `_k7gZaDjTTM` (embedding blocked) show the fallback. Old root links with `forceVideo` or a K-pop hash redirect to `kpop/`.
-
-## Other sides' songs
-
-- **Pop & Latin**: see [`pop/README.md`](pop/README.md). `node scripts/chart.mjs --fresh` inside `pop/` rebuilds everything from kworb.net.
-- **Anime**: append lines to `anime/data/seeds/*.txt`, then `npm run anime:resolve`. On a fresh clone add `-- --trust-catalog` so only the new lines are searched. Then `npm run data:anime-engine`.
-- **Bollywood**: append rows to `bollywood/data/seeds.csv`, then `npm run bollywood:resolve`. Only new rows are searched; `-- --retry-dropped` searches the dropped songs again and `-- --refresh` searches everything.
-- After any of these, `npm run landing` refreshes the counts on the home page.
-
-## Deploy
-
-The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder. It also cuts each side into parts, so that a page loads its artists and its Top 100 first and every other song when it is needed: a first visit up to the first video stays under 260 KB, also with 10,000 songs on a side. With the root as it is, a page loads the whole `data.json` instead, and works the same.
-
-- **GitHub Pages**: Settings, Pages, Deploy from branch, `main`, `/ (root)`.
-- **Netlify or Cloudflare Pages**: connect the repo with `npm run build` as the build command and `.cache/site` as the output folder, or no build command and the root as output folder.
+The code is under the MIT licence. Artwork, photos and song data are not: [LICENSE](LICENSE) says what that means.

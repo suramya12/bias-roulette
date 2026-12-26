@@ -181,6 +181,14 @@ export async function openPage(chrome, { origin, shots, live = false }) {
     do { if (await evaluate(expression)) return; await delay(40); } while (Date.now() < end);
     throw new Error(`Waited ${timeout / 1000} s for ${expression}\n${JSON.stringify(page.errors)}\n${await evaluate('JSON.stringify({ url: location.href, state: document.readyState, text: document.body?.innerText.slice(0, 1200) })')}`);
   };
+  /**
+   * What the expression gives at the moment when the condition comes true, both read in the page. For what stands there only a
+   * second, as the artist does before the song: a slow computer can need longer than that for the next question from here.
+   */
+  const caught = (condition, expression) => evaluate(`new Promise((done, fail) => {
+    const end = performance.now() + ${atMost(30000)}, look = () => { if (${condition}) done(${expression}); else if (performance.now() > end) fail(new Error('It never came')); else requestAnimationFrame(look); };
+    look();
+  })`);
   /** What the expression gives this many milliseconds from now. The page keeps the time: an answer may be on its way much longer. */
   const later = (ms, expression) => evaluate(`new Promise((done) => setTimeout(done, ${ms})).then(() => (${expression}))`);
   const size = async ([width, height], mobile = height !== 900 && width < 1000) => {
@@ -201,7 +209,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   let compare; // an empty page: the game's own content policy allows no data: requests
 
   Object.assign(page, {
-    evaluate, until, later, size, motion, mouse, key, screenshot,
+    evaluate, until, caught, later, size, motion, mouse, key, screenshot,
     doubleClick: (point) => doubleClick(evaluate, point),
     navigate: (to) => cdp('Page.navigate', { url: origin + to }),
     text: (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent`),

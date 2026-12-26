@@ -1,53 +1,39 @@
-# Bias Roulette: Anime
+# Anime
 
-The third side: anime openings, endings and insert songs, plus animated music videos (KPop Demon Hunters, K/DA, Linkin Park…) behind an on/off switch. The unit is always the song, never the show. The design is in [`DESIGN.md`](DESIGN.md); build briefs are in [`briefs/`](briefs/).
+Openings, endings and insert songs, songs of animated films, and animated music videos. A name on the dial is a show or a film, not a singer. `entry.js` holds the settings of this side; the game itself is in [`pop/src/`](../pop/src/). The steps to add a song are in [CONTRIBUTING.md](../CONTRIBUTING.md#anime).
 
-## The page
+| File | What it is |
+|---|---|
+| `data/seeds/*.txt` | Edit these. One line for each song |
+| `data/overrides.json` | Edit this. Videos chosen by hand: an id for a song, `null` to leave it out. No script writes it |
+| `data/channels.json` | Edit this. Channels that count as official (`trusted`), and channels that are never used (`blocked`) |
+| `data/kinds.json` | Edit this. The groups of songs, and the seed file of each |
+| `data/catalog.json`, `data/runtime.json`, `REVIEW.md` | Written by `npm run anime:resolve`: every song with its videos. The report has the problems first |
+| `data/data.json` | What the game loads. Written by `npm run data:anime-engine` |
+| `data/health.json` | Written by `npm run anime:health` |
 
-Open `/anime/` after `npm start`. Pull a song from the ring; use OP, ED and Insert chips or the small **+ Animated MVs** switch to filter. **Auto** chains songs, and **⇄ Version** switches copies from the start. Failed copies fall through to a backup; after three failed songs in a row, Auto pauses with **Resume**. The browser remembers filters, Auto, sound, preferred copies and local copy strikes.
+## A line for a song
 
-## Add songs
-
-Append one line per song to a seed list. Nothing else needs editing.
-
-- `data/seeds/themes.txt`: `Artist | Song | Show | OP|ED|IN | year [| aka Other name; Another]`
-- `data/seeds/animated-mv.txt`: `Artist | Song | Source | MV | year [| aka …]`
-
-`aka` names make search work for what people actually call a song (FLOW's "GO!!!" is "Fighting Dreamers" to most fans).
-
-A new group of extras (say game music videos) = one line in `data/kinds.json` plus its own seed file. Its on/off switch will appear on the page by itself.
-
-## Find videos
-
-```bash
-npm run anime:resolve
+```text
+Artist | Song | Show | OP, ED or IN | year | aka Other name; Another
 ```
 
-Only new or changed lines are searched (`-- --refresh` re-searches all, `-- --only "text"` one song). It reads YouTube's own pages, about one request every 2.5 s, and backs off when YouTube pushes back. Pages are cached in `anime/.cache/` (not committed).
+The last part is optional. It holds the names people really use: FLOW's "GO!!!" is "Fighting Dreamers" to most.
 
-Each song keeps up to **4 copies**, best first: official creditless, official TV cut, official MV, then fan uploads. Every copy must:
+## Finding videos
 
-- pass the junk filter (no AMVs, covers, nightcore, sped-up, lyric, "1 hour" versions…);
+`npm run anime:resolve -- --trust-catalog` looks for new and changed lines and leaves the rest as it is. `--only "text"` takes only songs with this text, `--refresh` looks for all of them again. YouTube is asked once every 2.5 seconds.
+
+A song keeps up to four videos, so that another one can step in. The order is: official without credits, official as on television, official music video, upload by a fan. Each has to
+
+- be the song itself: no covers, no fan edits, no other speed, no loops;
 - be allowed to play on other sites;
-- be **HD** (720p or better, read from the video's own format list).
+- be at least 720 lines high.
 
-A fan upload also needs **1M+ views or 3+ years online**. "Official" means the channel is listed in `data/channels.json` → `trusted` (reviewed by hand); `blocked` channels (cover bands, re-uploaders) are never used.
+An upload by a fan also needs a million views or three years online.
 
-Results: `data/catalog.json` (what the page reads) and `REVIEW.md` (problems first). Manual picks go in `data/overrides.json` (`"Artist | Song": "VIDEO_ID"`, or `null` to drop a song); scripts never write it.
+## Videos that disappear
 
-## Keep it healthy
+`npm run anime:health` looks at every video again. One that is gone, private or closed to other sites is taken out at once. Any other failure counts, and after the third one the video is taken out. Trouble with our own connection does not count, and neither does a video that is closed in some countries. What was taken out is not chosen again. A song without any video left waits in `REVIEW.md`.
 
-```bash
-npm run anime:health
-```
-
-Re-checks every stored copy and logs it in `data/health.json`:
-
-- **Booted at once**: video removed, private, account closed, or embedding switched off.
-- **Strikes**: other failures count 1 per check; **3 strikes in total** (not in a row) and the copy is booted.
-- Our own network or throttling problems never count, and region blocks never ban a video for everyone.
-- Booted videos are never picked again. Songs below 4 copies get refilled; a song with none is set aside in `REVIEW.md` (its seed line stays, so a later run can try again).
-
-## First test (2026-11-17)
-
-40 songs (32 anime themes from 1981 to 2023, 8 animated MVs): **39 playable**, 29 with all 4 HD copies. Set aside: "God knows..." (no HD copy that passes the rules).
+The Top 100 counts the views of the video. Nothing here counts streams.

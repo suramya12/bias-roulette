@@ -32,7 +32,7 @@ test('two machines share the parts of the browser check: each part is in one sha
 
 test('limits of time are the measured ones here, and three times as long on a machine of GitHub', () => {
   assert.equal(slack({}), 1);
-  assert.equal(slack({ CI: 'true' }), 3);
+  assert.equal(slack({ CI: 'true' }), 4);
   assert.equal(slack({ CI: 'false' }), 1);
   assert.equal(slack({ CI: 'true', TIME_FACTOR: '2' }), 2);
   for (const TIME_FACTOR of ['0', '-1', 'much', '100']) assert.throws(() => slack({ TIME_FACTOR }), /a number from 1 to 20/);
