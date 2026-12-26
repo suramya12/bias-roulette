@@ -73,14 +73,14 @@ export function createPanel(onLook) {
   const history = createList(attempt);
   const search = el('input', { type: 'search', placeholder: 'Search saved songs', 'aria-label': 'Search saved songs', autocomplete: 'off', spellcheck: false });
   const groups = ['saved', 'unsaved'].map((group) => {
-    const node = button('', () => { shown.group = group; shown.jobs = []; load(); });
+    const node = button('', () => { shown.group = group; shown.jobs = []; load(); }, 'co-btn choice-btn');
     node.dataset.group = group;
     return node;
   });
   const retryAll = button('Retry all', act('queue/retry'));
   const nothing = note();
   const moreHistory = button('Show more', () => load(shown.jobs.length, 50));
-  const historyBox = el('section', {}, el('div', { className: 'co-head' }, title('History'), ...groups, retryAll),
+  const historyBox = el('section', {}, el('div', { className: 'co-head' }, title('Saved so far'), ...groups, retryAll),
     search, history.node, nothing, moreHistory);
   const shown = { group: 'saved', jobs: [], more: false };
   let turn = 0;
@@ -109,7 +109,7 @@ export function createPanel(onLook) {
 
   // ---------- the Collection, on all sides ----------
   const all = createBulk(() => collected(), (n) => `all ${songs(n)}`);
-  const allBox = el('section', {}, title('Your Collection'), note('Every song card you have, from all four genres.'), all.node);
+  const allBox = el('section', {}, title('Your Collection'), note('Every song you won, on all four sides.'), all.node);
 
   // ---------- progress from the public site ----------
   const file = el('input', { type: 'file', accept: '.json,application/json', className: 'co-file', id: 'coProgress' });
@@ -127,7 +127,7 @@ export function createPanel(onLook) {
     location.reload(); // the game reads its progress when it starts
   }));
   const progressBox = el('section', { hidden: true }, title('Progress from the public site'),
-    note('Your cards there and here are separate. Save them to a file there, in Settings, then add the file here. Nothing you have here is lost.'),
+    note('What you won there is kept there. Save it to a file in its Settings, then add the file here. Nothing you have here is lost.'),
     el('div', { className: 'co-line' }, file, el('label', { className: 'co-btn', htmlFor: 'coProgress', textContent: 'Add a progress file' })));
 
   // ---------- where it all goes ----------
@@ -136,8 +136,8 @@ export function createPanel(onLook) {
 
   // ---------- the sheet ----------
   const close = button('Close', () => node.close());
-  const node = el('dialog', { className: 'co-panel', id: 'saved', 'aria-labelledby': 'savedTitle' },
-    el('div', { className: 'co-title' }, el('h2', { id: 'savedTitle', textContent: 'Saved songs' }), close),
+  const node = el('dialog', { className: 'sheet co-panel', id: 'saved', 'aria-labelledby': 'savedTitle' },
+    el('div', { className: 'sheet-head co-title' }, el('h2', { id: 'savedTitle', textContent: 'Saved songs' }), close),
     el('div', { className: 'co-body' }, gone, hold, problems, said, queueBox, historyBox, allBox, progressBox, placeBox));
   node.addEventListener('click', (event) => { if (event.target === node) node.close(); }); // beside the sheet
   node.addEventListener('close', () => { calm(); say(''); });

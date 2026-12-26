@@ -3,7 +3,7 @@
 import { el, OPEN } from './parts.js';
 
 const SEEN = 'bias-roulette.companion.seen'; // the finished batch the user has looked at
-const icon = (path) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+const icon = (path) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">${path}</svg>`;
 const ICONS = {
   save: icon('<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>'),
   hold: icon('<path d="M9 5v14m6-14v14" stroke-width="2.6"/>'),

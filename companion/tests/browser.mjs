@@ -244,6 +244,8 @@ async function controls(companion) {
   await wait('document.querySelector(".co-now .co-row").dataset.status === "paused"');
   await focused('/^Resume$/', 'after Pause');
   assert.equal(await ev('document.querySelector("#openSaved").title'), 'Paused · 1 left');
+  await width(390); await frame(); await frame();
+  assert.deepEqual(await ev(`['#tPlayer', '.co-save', '.co-now .co-name'].map((one) => Math.round(document.querySelector(one).getBoundingClientRect().left))`), [0, 24, 24], 'the player has the width of the phone, the words under it start with the title');
   await sizes('player-paused', '.co-now');
   await press('Enter');
   await wait('document.querySelector(".co-now .co-row").dataset.status === "done"');
@@ -310,7 +312,7 @@ async function controls(companion) {
   // ---------- order, hold ----------
   await sheet();
   const queued = (n) => `[...document.querySelectorAll("#saved .co-row[data-status=queued]")].at(${n})`;
-  await ev(`window.__moved = ${queued(-1)}; window.__name = __moved.querySelector('b').textContent; __moved.querySelector('.co-icon').focus()`);
+  await ev(`window.__moved = ${queued(-1)}; window.__name = __moved.querySelector('b').textContent; __moved.querySelector('.co-first').focus()`);
   await press('Enter');
   await wait('__moved === document.querySelector("#saved .co-row[data-status=queued]")');
   assert.equal(await ev('__moved.contains(document.activeElement)'), true, 'the focus moves with the song');
