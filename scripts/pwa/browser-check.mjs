@@ -5,7 +5,9 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { codeOf, encodeCup } from '../../pop/src/cup/link.js';
 import { createCup } from '../../pop/src/cup/rules.js';
-import { DECKS, collectible } from '../../pop/src/deck.js';
+import { DECKS, collectible, ownerOf } from '../../pop/src/deck.js';
+import { dayOf, sideOf } from '../../src/daily.js';
+import { cupsOf } from '../../tests/browser/choices.mjs';
 import { launch, wait } from './chrome.mjs';
 import { copySource, root, temporary } from './copy-source.mjs';
 import { LARGE, grown } from './large.mjs';
@@ -395,6 +397,77 @@ const checks = {
     await page.until(`${LABEL} === 'Try again'`);
     await spin(page);
     assert.equal(await text('#hubLabel'), 'Spin again');
+  },
+
+  async 'without a connection the cup of the day, the ranking, the sets and the pictures are all there after a complete visit'({ site, visitor, stop }) {
+    const page = await visitor.tab({ before: `{ const click = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) window.saved = this.download; else click.call(this); }; }` }); // a picture is not put on this computer
+    const side = sideOf(dayOf()), storage = { kpop: 'kpop', pop: 'encore', anime: 'anime', bollywood: 'bolly' }[side];
+    const { songs, artists } = collectible(JSON.parse(await readFile(path.join(root, `${side}/data/data.json`), 'utf8')), DECKS[side].pool);
+    const all = new Map(songs.map((song) => [song.id, song])), { sets } = JSON.parse(await readFile(path.join(root, 'data/sets.json'), 'utf8'));
+    const set = sets.find((one) => one.side === side && one.items.every(({ id }) => all.has(id) && ownerOf(all.get(id), artists))), song = all.get(set.items.at(-1).id);
+    await alone(page);
+    await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await page.go(site.url);
+    await page.until(COPIED);
+    await page.go(`${site.url}${side}/`);
+    await page.until(COPIED);
+    await page.until(STARTED);
+    await spin(page);
+    await page.until(WHOLE);
+    // Four cups were played, half of them with songs from below the Top 100.
+    await page.eval(`localStorage.setItem('${storage}.cup', ${JSON.stringify(cupsOf([...songs.slice(0, 12), ...songs.slice(-12)], 4))})`);
+    await stop();
+    await page.offline(true);
+
+    await page.go(site.url);
+    await page.until('!!document.querySelector("#today:not([hidden]) a")');
+    await page.eval('document.querySelector("#today a").click()');
+    await page.until(`location.pathname.endsWith('/${side}/') && document.querySelectorAll('.cup-pair .cup-sleeve strong').length === 2`);
+    const picks = `JSON.parse(localStorage.getItem('${storage}.cup')).cups[0].picks.length`;
+    for (let n = 0; n < 7; n++) await page.until(`(() => { const n = () => ${picks}; if (n() === ${n} && !document.querySelector('.won')) document.querySelector('.cup-pair .cup-sleeve').click(); return n() === ${n + 1}; })()`);
+    await page.until('!!document.querySelector(".cup-result h2")?.getClientRects().length');
+    assert.equal(await page.eval('document.querySelector(".cup-over").textContent'), 'Today’s champion');
+    await page.eval('document.querySelector(".cup-save").click()');
+    await page.until('window.saved');
+    assert.equal(await page.eval('document.querySelector(".cup-said").textContent'), 'Picture saved.');
+
+    await page.go(`${site.url}${side}/?ranking#collection=ranking`);
+    await page.until('document.querySelectorAll("#colRanking li").length > 4');
+    await page.go(`${site.url}${side}/?set#collection=${encodeURIComponent(`t.${set.id}`)}`);
+    await page.until('document.querySelector("#colItem")?.hidden === false');
+    await page.eval(`[...document.querySelectorAll('#colRest .name-btn')].find((node) => node.textContent.startsWith(${JSON.stringify(song.t.split(' (')[0])})).click()`);
+    await page.until(`!document.querySelector('#roulette').hidden && document.querySelector('.take').checkVisibility()`);
+    assert.equal(await page.eval('document.querySelector("#tuner").getAttribute("aria-valuetext")'), ownerOf(song, artists).name);
+    await page.eval('document.querySelector(".take").click()');
+    await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
+    await page.eval('window.saved = null; document.querySelector(".mode:not([hidden]) .share").click()');
+    await page.until('window.saved');
+    await page.eval('window.saved = null; document.querySelector("#tab-collection").click()');
+    await page.until('document.querySelector("#colPicture")?.hidden === false');
+    await page.eval('document.querySelector("#colPicture").click()');
+    await page.until('window.saved');
+    await page.go(site.url);
+    await page.until(`(() => { const [day] = Object.values(JSON.parse(localStorage.getItem('bias-roulette.daily.v1')).cups); return !!day.champion && document.querySelector('#today').textContent.includes(day.champion); })()`);
+    assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);
+  },
+
+  async 'without a connection a side that was only opened plays the cup of the day and ranks its songs'({ site, visitor, stop }) {
+    const page = await visitor.tab(), side = sideOf(dayOf()), storage = { kpop: 'kpop', pop: 'encore', anime: 'anime', bollywood: 'bolly' }[side];
+    const { songs } = collectible(JSON.parse(await readFile(path.join(root, `${side}/data/data.json`), 'utf8')), DECKS[side].pool);
+    await alone(page);
+    await page.go(`${site.url}${side}/`);
+    await page.until(COPIED);
+    await page.eval(`localStorage.setItem('${storage}.cup', ${JSON.stringify(cupsOf(songs.slice(0, 24), 4))})`);
+    await stop();
+    await page.offline(true);
+    await page.go(`${site.url}${side}/?today#cup=today`);
+    await page.until('document.querySelectorAll(".cup-pair .cup-sleeve strong").length === 2');
+    await page.go(`${site.url}${side}/?ranking#collection=ranking`);
+    await page.until('document.querySelectorAll("#colRanking li").length > 4');
+    // With songs from further down it needs all of them, and says so.
+    await page.eval(`localStorage.setItem('${storage}.cup', ${JSON.stringify(cupsOf([...songs.slice(0, 12), ...songs.slice(-12)], 4))})`);
+    await page.go(`${site.url}${side}/?more#collection=ranking`);
+    await page.until('/^The songs did not load\\. Check the connection, then try again/.test(document.querySelector("#colNote")?.textContent ?? "")');
   },
 
   async 'links and cards from before the site had parts still lead to their songs'({ site, visitor }) {
