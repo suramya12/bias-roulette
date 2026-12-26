@@ -38,9 +38,9 @@ export const top100Mode = {
   resume(payload) { mode.resume(payload && decoded(payload)); },
 };
 
-function createTop100(section, { config, data, win, sound, createPlayer, desk: deskOf }) {
+function createTop100(section, { config, top: TOP, updated, win, sound, createPlayer, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
-  const TOP = G.top100(data.songs), list = $('#chart'), result = $('#tResult');
+  const list = $('#chart'), result = $('#tResult');
   const away = () => !!section.closest('[hidden]');
   const modelOf = (song) => (config.songModel ?? songModel)(song, { chart: true });
   const say = (text) => { $('#topAnnounce').textContent = text; };
@@ -82,7 +82,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     for (const end = Math.min(filled + 10, TOP.length); filled < end; filled++) fill(list.children[filled], TOP[filled]);
     if (filled < TOP.length) setTimeout(some);
   })();
-  $('#chartMethod').textContent = config.chartMethod + (data.updated ? ` Data from ${data.updated}.` : '');
+  $('#chartMethod').textContent = config.chartMethod + (updated ? ` Data from ${updated}.` : '');
   /** Mark the row the pointer stands on. */
   function mark(index) {
     list.querySelector('.at')?.classList.remove('at');

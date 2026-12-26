@@ -10,8 +10,11 @@ export const UNREAD = {
   artists: ['latin', 'bias', 'nBand', 'nSolo', 'color'],
   songs: ['latin', 'band', 'composer', 'stars', 'backups'],
   songsOutsideTop100: ['s', 'v'],
+  portraits: ['file'],
 };
-const without = (x, fields) => Object.fromEntries(Object.entries(x).filter(([key]) => !fields.includes(key)));
+export const without = (x, fields) => Object.fromEntries(Object.entries(x).filter(([key]) => !fields.includes(key)));
+
+export const songOnPage = (song, inTop) => without(song, inTop ? UNREAD.songs : [...UNREAD.songs, ...UNREAD.songsOutsideTop100]);
 
 /** A side's data.json with only what can be won there: `won` is collectible(data, pool) from pop/src/deck.js. */
 export function slimData(data, won) {
@@ -19,14 +22,14 @@ export function slimData(data, won) {
   return {
     ...data,
     artists: data.artists.filter((a) => artists.has(a)).map((a) => without(a, UNREAD.artists)),
-    songs: data.songs.filter((s) => songs.has(s)).map((s) => without(s, top.has(s) ? UNREAD.songs : [...UNREAD.songs, ...UNREAD.songsOutsideTop100])),
+    songs: data.songs.filter((s) => songs.has(s)).map((s) => songOnPage(s, top.has(s))),
   };
 }
 
 /** Portraits (and their credits) of the artists that are left. */
 export function slimPortraits(portraits, data) {
   const names = new Set(data.artists.map((a) => a.name));
-  return Object.fromEntries(Object.entries(portraits).filter(([name]) => names.has(name)));
+  return Object.fromEntries(Object.entries(portraits).filter(([name]) => names.has(name)).map(([name, portrait]) => [name, without(portrait, UNREAD.portraits)]));
 }
 
 const BEFORE_REGEX = /(?:^|[(,=:[!&|?{};+\-*%~^<>]|\b(?:return|typeof|case|in|of|do|else|void|delete|await|yield))$/;

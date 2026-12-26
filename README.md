@@ -36,6 +36,12 @@ npm test
 
 runs the game-logic tests.
 
+```sh
+npm run check:data
+```
+
+says whether the songs can be published: broken or doubled videos, titles with "(Official Video)" in them, photos without a credit, sets nobody can finish, songs of the last release that are gone, and how much a visitor has to load. It needs no internet. Run it after every change to the data.
+
 ## Files
 
 | Path | What it is |
@@ -94,7 +100,7 @@ Photos are freely licensed pictures from Wikimedia Commons, with the photographe
 
 ## Deploy
 
-The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder.
+The repository root is the site: every path is relative and `.nojekyll` makes GitHub Pages serve the files as they are. `npm run build` copies only the files the browser needs into `.cache/site` if you would rather publish a trimmed folder. It also cuts each side into parts, so that a page loads its artists and its Top 100 first and every other song when it is needed: a first visit up to the first video stays under 260 KB, also with 10,000 songs on a side. With the root as it is, a page loads the whole `data.json` instead, and works the same.
 
 - **GitHub Pages**: Settings, Pages, Deploy from branch, `main`, `/ (root)`.
 - **Netlify or Cloudflare Pages**: connect the repo with `npm run build` as the build command and `.cache/site` as the output folder, or no build command and the root as output folder.

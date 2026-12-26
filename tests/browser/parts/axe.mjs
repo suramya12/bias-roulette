@@ -80,6 +80,7 @@ export default [{
     await scan(page, 'a set');
     await click('#colBack');
     await click('[data-show=s]');
+    await until('document.querySelector("#colWon .card-open")');
     await click('#colWon .card-open');
     await until('__yt.length === 3');
     await scan(page, 'a song in the Collection');

@@ -10,13 +10,17 @@ import { button, byline, el, inSight, songModel } from './cards.js';
 import { videoThumbnail } from '../../src/validation.js';
 import { createSmallDial } from './dial.js';
 import { decoded, ownerOf } from './deck.js';
-import { wheelSongs } from './game.js';
 import { createNameList } from './name-list.js';
 import { createPicture } from './picture.js';
 import { bare, byLetter, initial, split } from './type.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
+// ms: only when the songs take longer than this, the page says that they are on their way.
+const SLOW = 400;
+const pause = () => new Promise((done) => setTimeout(done));
+// Songs that are made ready for a search in one piece of work.
+const PIECE = 1000;
 // Cards at a time, and how many of the first ones at once: a large collection must not block the page or the search on a slow phone.
 const PAGE = 60, FIRST = 24;
 const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
@@ -60,10 +64,10 @@ export const collectionMode = {
   refresh() { mode.refresh(); },
 };
 
-function createCollection(section, { side, config, deck, songsById, portraits, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
+function createCollection(section, { side, config, deck, counts, songsOf, allSongs, songById, portraits, photos, artistCard, songCard, createPlayer, cards, desk: deskOf }) {
   const $ = (s) => section.querySelector(s), desk = deskOf(section);
   const { noun } = config, artists = byLetter(deck.artists, (a) => a.name), search = $('#colSearch'), more = $('#colMore'), grid = $('#colWon');
-  const modelOf = (song) => (config.songModel ?? songModel)(song, {}), songsOf = (artist) => wheelSongs(artist, songsById, Infinity);
+  const modelOf = (song) => (config.songModel ?? songModel)(song, {});
   const player = createPlayer($('#colPlayer')), dial = createSmallDial(), setDial = createSmallDial(), picture = createPicture();
   $('.col-face').prepend(dial.node);
   $('#colSet').prepend(setDial.node);
@@ -92,6 +96,36 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   let sets = [], later = 0;
   passport.loadSets().then((all) => { sets = all.filter((set) => set.side === side || set.side === 'bridge'); if (show === 't') { drawn = null; refresh(); } });
 
+  // ---------- what is not here yet ----------
+  // Every song, best-known first, once a list or a search has asked for them. asking: they are on their way, late: for longer than
+  // SLOW. failed: they did not come.
+  let songs = null, asking = false, late = false, failed = false;
+  async function getSongs() {
+    asking = true;
+    failed = false;
+    const slow = setTimeout(() => { late = true; drawn = null; if (opened === null) render(); }, SLOW);
+    try { songs = await allSongs(); } catch { failed = true; }
+    clearTimeout(slow);
+    asking = late = false;
+    drawn = null;
+    await pause(); // reading thousands of songs and drawing them are two pieces of work: a press in between is heard
+    if (opened === null) render();
+    // What a search compares is made ready now, a piece at a time, and not at the first letter.
+    if (songs) for (let i = 0; i < songs.length; i += PIECE) { await pause(); for (const song of songs.slice(i, i + PIECE)) found('s', song, ''); }
+  }
+  // Raised when something else is opened: a page that comes after that is not shown.
+  let turn = 0;
+  /** What stands behind an address, or null when there is no such page. It fails when the songs for it do not come. */
+  async function pageOf(address) {
+    const [, kind, id] = /^([ast])\.(.*)$/s.exec(address) ?? [];
+    if (kind === 't') {
+      const set = passport.setProgress(sets).find((one) => one.id === id);
+      return set ? { set, known: new Map(await Promise.all(set.items.filter((item) => item.side === side).map(async (item) => [item.id, await songById(item.id)]))) } : null;
+    }
+    const song = kind === 's' ? await songById(id) : null, artist = song ? ownerOf(song, artists) : kind === 'a' ? artists.find((a) => a.name === id) : null;
+    return song || artist ? { song, artist, all: artist ? await songsOf(artist) : [song] } : null;
+  }
+
   // ---------- the lists ----------
   const haystack = new Map();
   const found = (kind, x, query) => {
@@ -104,23 +138,26 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     // Nothing is won yet: the page is an invitation, and the hub leads to Spin.
     if (opened === null) hub(none ? { label: 'Spin', press: () => { location.hash = 'roulette'; } } : null);
     section.classList.toggle('empty', none && opened === null);
+    // Won artists stand here with their photo, and a list or a search of songs needs every song.
+    if (mine.a.length && config.photos !== false) photos().catch(() => {});
+    if ((show === 's' || query) && !songs && !asking && !failed) getSongs();
     const now = JSON.stringify([show, query, mine.a.length, mine.s.length, show === 't' && progress.map((set) => set.ownedCount)]);
     if (now === drawn) return;
     const same = drawn && JSON.parse(drawn), keep = same?.[0] === show && same[1] === query ? grid.children.length : 0;
     drawn = now;
 
     if (none) desk.engrave({ count: artists.length, label: (i) => bare(artists[i].name), mark: (i) => (i && initial(artists[i].name) === initial(artists[i - 1].name) ? null : initial(artists[i].name)) });
-    const all = { a: artists, s: deck.songs, t: progress }[show], own = show === 't' ? (set) => set.complete : show === 'a' ? (x) => have.a.has(x.name) : (x) => have.s.has(x.id);
-    const won = all.filter(own).length;
+    const all = { a: artists, s: songs ?? [], t: progress }[show], total = show === 's' ? counts.songs : all.length, own = show === 't' ? (set) => set.complete : show === 'a' ? (x) => have.a.has(x.name) : (x) => have.s.has(x.id);
+    const won = show === 's' ? mine.s.length : all.filter(own).length;
     $('#colCount').textContent = count(won);
-    $('#colOf').textContent = `of ${count(all.length)} ${show === 'a' ? `${noun}s` : show === 's' ? 'songs' : 'sets'}`;
-    dial.draw({ count: Math.max(1, all.length), won: (i) => !!all[i] && own(all[i]) });
+    $('#colOf').textContent = `of ${count(total)} ${show === 'a' ? `${noun}s` : show === 's' ? 'songs' : 'sets'}`;
+    dial.draw({ count: Math.max(1, total), won: (i) => !!all[i] && own(all[i]) });
     $('#colPicture').hidden = none;
     for (const node of section.querySelectorAll('[data-show]')) node.setAttribute('aria-pressed', String(!query && node.dataset.show === show));
 
     // A search goes through artists and songs alike, won or not.
-    const lists = query ? { a: artists.filter((x) => found('a', x, query)), s: deck.songs.filter((x) => found('s', x, query)) }
-      : { a: show === 'a' ? artists : [], s: show === 's' ? deck.songs : [] };
+    const lists = query ? { a: artists.filter((x) => found('a', x, query)), s: (songs ?? []).filter((x) => found('s', x, query)) }
+      : { a: show === 'a' ? artists : [], s: show === 's' ? songs ?? [] : [] };
     const cardsOf = [...lists.a.filter((x) => have.a.has(x.name)).map((artist) => ({ artist })), ...lists.s.filter((x) => have.s.has(x.id)).map((song) => ({ song }))];
     const names = [
       ...lists.a.filter((x) => !have.a.has(x.name)).map((artist) => ({ artist, text: bare(artist.name), under: query ? plural : initial(artist.name) })),
@@ -129,7 +166,11 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     const isSets = show === 't' && !query, note = $('#colNote');
     note.hidden = true;
     const say = (text) => { note.hidden = false; note.textContent = text; };
-    if (query && !cardsOf.length && !names.length) say(`Nothing here is called “${search.value.trim()}”.`);
+    if (!songs && (show === 's' || query)) {
+      if (late) say('Getting the songs');
+      if (failed) say('The songs did not load. Check the connection, then ');
+      if (failed) note.append(button('text-btn', 'try again', () => { search.focus({ preventScroll: true }); drawn = null; failed = false; render(); }));
+    } else if (query && !cardsOf.length && !names.length) say(`Nothing here is called “${search.value.trim()}”.`);
     else if (!query && none) say(show === 't' ? 'Win every song of a set to finish it.' : `Each ${noun} and song that Spin lands on is kept here.`);
     else if (!query && !cardsOf.length && !isSets) say(`No ${show === 'a' ? noun : 'song'} won yet.`);
 
@@ -178,26 +219,30 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   }
   /** A step into a page. The list before it stays in the history. */
   function go(address, node) {
-    from = node;
-    height = heightOf(node);
-    history.pushState({ list: true }, '', `#collection=${encodeURIComponent(address)}`);
-    open(address);
+    open(address, false, () => {
+      from = node;
+      height = heightOf(node);
+      history.pushState({ list: true }, '', `#collection=${encodeURIComponent(address)}`);
+    });
   }
-  /** again: the page is there, and something was won since. -> false when there is no such page */
-  function open(address, again = false) {
-    const [, kind, id] = /^([ast])\.(.*)$/s.exec(address) ?? [];
-    const what = kind === 'a' ? { artist: artists.find((a) => a.name === id) } : kind === 's' ? { song: deck.songs.find((s) => s.id === id) } : { set: passport.setProgress(sets).find((set) => set.id === id) };
-    if (kind === 's' && what.song) what.artist = ownerOf(what.song, artists);
-    if (!what[{ a: 'artist', s: 'song', t: 'set' }[kind]]) return false;
+  /** again: the page is there, and something was won since. arrive(): what comes with it is here. -> false when there is no such page */
+  async function open(address, again = false, arrive = null) {
+    const mine = ++turn, slow = setTimeout(() => { if (mine === turn) showToast('Getting the songs'); }, SLOW);
+    let what = null;
+    try { what = await pageOf(address); } catch { if (mine === turn) showToast('The songs did not load. Check the connection, then try again.'); }
+    clearTimeout(slow);
+    if (mine !== turn) return true; // something else is there by now
+    if (!what) return false;
+    arrive?.();
     won = wonNow();
-    if (again) { if (what.set) openSet(what.set, true); else openArtist(what, true); return true; }
+    if (again) { if (what.set) openSet(what, true); else openArtist(what, true); return true; }
     if (opened === null) scrolled = section.scrollTop;
     opened = address;
     player.stop();
     $('.col-list').hidden = true;
     $('#colItem').hidden = false;
     section.classList.remove('empty');
-    if (what.set) openSet(what.set); else openArtist(what);
+    if (what.set) openSet(what); else openArtist(what);
     section.scrollTop = 0;
     if (from) $('#colBack').focus({ preventScroll: true });
     return true;
@@ -249,8 +294,8 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     if (artist) picture.show(artist, portraits[artist.name], songs); else picture.hide();
   }
 
-  function openArtist({ artist, song }, again = false) {
-    const all = artist ? songsOf(artist) : [song], have = new Set(cards().s), mine = all.filter((x) => have.has(x.id));
+  function openArtist({ artist, song, all }, again = false) {
+    const have = new Set(cards().s), mine = all.filter((x) => have.has(x.id));
     const its = noun === 'title' ? 'its' : 'their';
     hubOf = artist ? { label: all.length === 1 ? `Spin for ${its} song` : `Spin for one of ${its === 'its' ? 'its songs' : 'theirs'}`, press: () => toSpin(`spin.${artist.name}`) }
       : { label: 'Top 100', press: () => toChart(song) }; // a song of nobody on the dial comes from there
@@ -263,7 +308,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     face(artist, all);
     head(artist.name, mine.length ? `${mine.length} of ${all.length} ${all.length === 1 ? 'song' : 'songs'}` : `None of ${its} ${all.length === 1 ? '1 song' : `${all.length} songs`} yet`);
   }
-  function openSet(set, again = false) {
+  function openSet({ set, known }, again = false) {
     hubOf = null;
     hub(null);
     const watching = again && !$('#colSlot').hidden;
@@ -272,7 +317,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     $('#colSet b').textContent = set.ownedCount;
     $('#colSet span').textContent = `of ${set.totalCount} songs`;
     setDial.draw({ count: set.items.length, won: (i) => i < set.ownedCount });
-    const mixed = set.side === 'bridge', nameOf = (item) => { const song = item.side === side ? songsById.get(item.id) : null; return { song, title: song?.t ?? item.t ?? 'A song', by: [song?.by ?? item.by, mixed ? LABELS[item.side] : ''].filter(Boolean).join(', ') }; };
+    const mixed = set.side === 'bridge', nameOf = (item) => { const song = item.side === side ? known.get(item.id) : null; return { song, title: song?.t ?? item.t ?? 'A song', by: [song?.by ?? item.by, mixed ? LABELS[item.side] : ''].filter(Boolean).join(', ') }; };
     // Songs of another side are there, not here: a link leads to them.
     rows(set.items.filter((item) => item.owned).map((item) => { const one = nameOf(item); return { ...one, id: item.id, press: () => play(one.song), href: one.song ? null : `../${item.side}/#collection=s.${item.id}` }; }));
     names(set.items.filter((item) => !item.owned).map((item) => { const one = nameOf(item); return { ...one, text: bare(one.title), away: one.song ? null : `../${item.side}/#roulette=s.${item.id}` }; }));
@@ -281,6 +326,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
 
   function close() {
     if (opened === null) return;
+    turn++;
     const id = opened.slice(2);
     opened = null;
     player.stop();
@@ -311,6 +357,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     if (opened !== null) { event.preventDefault(); back(); } else if (event.target === search && search.value) { event.preventDefault(); search.value = ''; render(); }
   });
   function choose(list) {
+    turn++;
     show = list;
     search.value = '';
     render();
@@ -327,6 +374,13 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   function refresh() {
     if (opened === null) render(); else if (won !== wonNow()) open(opened, true);
   }
+  /** A page from the address. The list stands there until it comes, and when it does not. */
+  async function openLink(address) {
+    if (opened === null && drawn === null) render();
+    if (address.startsWith('t.') && !sets.length) await passport.loadSets();
+    if (section.closest('[hidden]') || await open(address)) return;
+    if (opened !== null) close(); else render();
+  }
   return {
     refresh,
     resume(payload) {
@@ -338,10 +392,9 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
       if (!payload && opened !== null && back) { history.replaceState(null, '', `#collection=${encodeURIComponent(opened)}`); refresh(); return; }
       if (payload && payload === opened) { refresh(); return; }
       const list = { songs: 's', sets: 't' }[payload];
-      if (payload && !list && open(payload)) return;
-      if (payload && !list && payload.startsWith('t.') && !sets.length) { passport.loadSets().then(() => { if (opened === null && !section.closest('[hidden]')) open(payload); }); }
+      if (payload && !list) { openLink(payload); return; }
       if (opened !== null) close(); else if (list) choose(list); else render();
     },
-    stop() { left = opened !== null; player.pause(); },
+    stop() { turn++; left = opened !== null; player.pause(); },
   };
 }

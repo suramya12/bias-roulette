@@ -14,10 +14,18 @@ const SIDES = [
   { id: 'bollywood', label: 'Bollywood', storage: 'bolly', color: '#06805a' },
 ];
 
-async function json(path) {
+async function load(path) {
   const response = await fetch(new URL(path, import.meta.url));
   if (!response.ok) throw new Error(`Could not load ${path}`);
-  return response.json();
+  return response;
+}
+const json = async (path) => (await load(path)).json();
+/** Who is on the dial of a side. Its page says where the first part of its catalogue is (pop/src/load.js); a plain copy has one file. */
+async function artistsOf({ id }) {
+  const page = new DOMParser().parseFromString(await (await load(`../${id}/`)).text(), 'text/html');
+  const start = page.querySelector('#catalogue')?.getAttribute('href');
+  if (start) return (await json(`../${id}/${start}`)).artists;
+  return DECKS[id].pool((await json(`../${id}/data/data.json`)).artists.filter((a) => a.songs.length));
 }
 const saved = (storage) => {
   let cards = null;
@@ -30,10 +38,9 @@ const saved = (storage) => {
 export async function dials() {
   const counts = await json('../data/landing.json');
   return Promise.all(SIDES.map(async (side) => {
-    const { artists: mine, songs } = saved(side.storage), { noun, pool } = DECKS[side.id];
+    const { artists: mine, songs } = saved(side.storage), { noun } = DECKS[side.id];
     if (!mine.size) return { ...side, noun, count: parseInt(counts[side.id].stats[0].replace(/\D/g, ''), 10), won: [], owned: 0, songs };
-    const { artists } = await json(`../${side.id}/data/data.json`);
-    const won = byLetter(pool(artists.filter((a) => a.songs.length)), (a) => a.name).map((a) => mine.has(a.name));
+    const won = byLetter(await artistsOf(side), (a) => a.name).map((a) => mine.has(a.name));
     return { ...side, noun, count: won.length, won, owned: won.filter(Boolean).length, songs };
   }));
 }

@@ -6,7 +6,7 @@ start({
   side: 'bollywood', label: 'Bollywood', noun: 'star', storage: 'bolly',
   chartMethod: 'Ranked by official video views.',
   pool: DECKS.bollywood.pool,
-  prepare: (data) => { for (const s of data.songs) s.by = (s.singers || []).join(' · '); },
+  prepare: (song) => { song.by = (song.singers || []).join(' · '); },
   songModel: (s) => ({
     kind: 'song', id: s.id, title: s.t, by: [s.film, s.year].filter(Boolean).join(' \u00B7 '), detail: (s.singers || []).join(' \u00B7 '), img: videoThumbnail(s.id), yt: true,
   }),

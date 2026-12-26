@@ -31,10 +31,20 @@
 //   context (one frozen object, the same for every mode)
 //     side        'kpop' | 'pop' | 'anime' | 'bollywood'
 //     config      What the side's entry file passed to start(): label, noun, storage, chartMethod ...
-//     data        The side's data.json: { artists, songs, updated }
-//     deck        { artists, songs }: what can be won here (deck.js). Songs are in rank order.
-//     songsById   Map(id -> song), over all of data.songs
-//     portraits   { artist name: portrait }. Empty at first, filled in place when it has loaded.
+//
+//     Not every song is in memory (load.js): what is here at the start is ready, the rest comes when it is asked for.
+//     Each of these promises can fail, without a connection. Then say so in a plain line, with one way to go on, and ask again.
+//     deck.artists    The artists on the dial. n: how many songs they have.
+//     top             The Top 100, in rank order. The songs have all their numbers.
+//     counts          { artists, songs }: how many can be won here.
+//     updated         The date of the data.
+//     songsOf(artist) -> promise of their songs, best-known first. Their photo, if they have one, is in `portraits` then.
+//     allSongs()      -> promise of every song that can be won here, best-known first. For a search or a list of songs.
+//     songById(id)    -> promise of one song, or of undefined when it is not in the deck (any more).
+//     photos()        -> promise that all of `portraits` is here. For a list of artists.
+//     portraits       { artist name: portrait }, filled in place.
+//     A song has `of`: its artists on the dial. ownerOf() in deck.js picks the one it belongs to.
+//
 //     settings    { round, keep, sound, on(name, fn), set(name, value) }: what the visitor chose (settings.js).
 //     round       'one' | 'quick' | 'full': settings.round when the page opened.
 //     desk(section) -> the dial and the hub of this mode. stage.js describes it.

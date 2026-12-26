@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { DECKS, collectible } from '../../pop/src/deck.js';
+import { DECKS, collectible, shelve, shelves } from '../../pop/src/deck.js';
+import { openCatalogue } from '../../pop/src/load.js';
 import { copySource, root, temporary } from './copy-source.mjs';
 import { kind, mapRefs, target } from './refs.mjs';
 import { buildFiles, buildSite } from './site.mjs';
@@ -12,6 +13,8 @@ const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'u
 const site = await buildFiles({ root });
 const text = (file, from = site) => from.files.get(file).toString();
 const hashed = (file, from = site) => [...from.files.keys()].find((name) => name.replace(/\.[0-9a-f]{10}(\.\w+)$/, '$1') === file && name !== file);
+/** The first part of a side's catalogue: the page names it. */
+const startOf = (side, from = site) => target(`${side}/index.html`, text(`${side}/index.html`, from).match(/id="catalogue" href="([^"]+)"/)[1]);
 const pages = ['index.html', ...Object.keys(DECKS).map((side) => `${side}/index.html`)];
 
 const quoted = (name) => `'${name}'`; // file names in made-up code, so that no search takes them for real ones
@@ -34,8 +37,32 @@ test('the published data gives the same wheel, Collection and Top 100, without t
     assert.equal(slim.songs.length, collectible(full, pool).songs.length, side);
     assert.equal(slim.updated, full.updated);
     const photos = await json(`${side}/data/portraits.json`), kept = JSON.parse(text(`${side}/data/portraits.json`));
-    for (const { name } of slim.artists) assert.deepEqual(kept[name], photos[name], name);
+    for (const { name } of slim.artists) if (photos[name]) { const { file, ...rest } = photos[name]; assert.deepEqual(kept[name], rest, name); } else assert.equal(kept[name], undefined, name);
     assert.ok(Object.keys(kept).every((name) => slim.artists.some((artist) => artist.name === name)), side);
+  }
+});
+
+test('the parts of a side, put together by the page, are the same catalogue as the file in the repository', async (t) => {
+  const address = 'https://example.org/', before = globalThis.fetch;
+  t.after(() => { globalThis.fetch = before; });
+  globalThis.fetch = async (url) => new Response(site.files.get(url.slice(address.length)));
+  for (const [side, { pool }] of Object.entries(DECKS)) {
+    const rules = collectible(await json(`${side}/data/data.json`), pool), full = shelve(await json(`${side}/data/data.json`), pool);
+    assert.deepEqual([full.artists.map((a) => a.name), full.songs.map((s) => s.id)], [rules.artists.map((a) => a.name), rules.songs.map((s) => s.id)], `${side}: what the page works with is what can be won`);
+    const photos = JSON.parse(text(`${side}/data/portraits.json`)), lists = shelves(full.songs);
+    const parts = await openCatalogue({ pool, start: address + startOf(side) });
+    assert.deepEqual(parts.counts, { artists: full.artists.length, songs: full.songs.length }, side);
+    assert.deepEqual(parts.artists.map(({ name, n, power }) => [name, n, power]), full.artists.map(({ name, n, power }) => [name, n, power]), side);
+    // One artist after the other first, so that nothing comes from the whole.
+    for (const [i, artist] of parts.artists.entries()) {
+      assert.deepEqual((await parts.songsOf(artist)).map((s) => s.id), lists.get(full.artists[i]).map((s) => s.id), artist.name);
+      assert.deepEqual(parts.portraits[artist.name], photos[artist.name], artist.name);
+    }
+    const songs = await parts.allSongs(), shown = ({ id, t: title, by, o, film, show, singers, year, of }) => ({ id, title, by, o, film, show, singers, year, of: of.map((a) => a.name) });
+    assert.deepEqual(songs.map(shown), full.songs.map(shown), side);
+    assert.deepEqual(parts.top.map(({ s, v }) => [s, v]), full.songs.filter((s) => s.o <= 100).map(({ s, v }) => [s, v]), `${side}: the numbers of the Top 100`);
+    await parts.photos();
+    assert.deepEqual({ ...parts.portraits }, photos, side);
   }
 });
 
@@ -43,7 +70,7 @@ test('slim data keeps the order and drops only what cannot be won and what no pa
   const data = { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'], color: '#fff' }, { name: 'B', songs: ['2'] }], songs: [{ id: '3', o: 1, s: 8, v: 9, latin: true }, { id: '2', o: 2, v: 7 }, { id: '1', o: 101, s: 6, v: 5, year: 2008, band: true }] };
   const slim = slimData(data, { artists: [data.artists[0]], songs: [data.songs[2], data.songs[0]] });
   assert.deepEqual(slim, { updated: 'x', artists: [{ name: 'A', songs: ['1', '3'] }], songs: [{ id: '3', o: 1, s: 8, v: 9 }, { id: '1', o: 101, year: 2008 }] });
-  assert.deepEqual(slimPortraits({ B: 1, A: 2 }, slim), { A: 2 });
+  assert.deepEqual(slimPortraits({ B: { img: 1 }, A: { img: 2, file: 3 } }, slim), { A: { img: 2 } });
 });
 
 test('comments are found, and look-alikes in strings, templates and expressions are not', () => {
@@ -119,10 +146,11 @@ test('every address in a published page, script and style leads to a published f
 
 test('a page asks early for its data and its scripts, once each', () => {
   for (const page of pages) {
-    const early = [...text(page).matchAll(/<link rel="(preload|modulepreload)" href="([^"]+)"/g)].map((m) => target(page, m[2]));
+    const early = [...text(page).matchAll(/<link rel="(preload|modulepreload)"(?: id="catalogue")? href="([^"]+)"/g)].map((m) => target(page, m[2]));
     assert.equal(new Set(early).size, early.length, page);
     assert.ok(early.every((file) => site.files.has(file)), page);
-    if (page !== 'index.html') for (const name of ['data', 'portraits']) assert.ok(early.includes(page.replace('index.html', `data/${name}.json`)), page);
+    // Of the catalogue only the first part: the rest would keep a phone from its first spin.
+    if (page !== 'index.html') assert.deepEqual(early.filter((file) => /\/data\//.test(file)), [startOf(path.dirname(page))]);
   }
 });
 
@@ -148,7 +176,8 @@ test('the build stops at an import it cannot follow', async (t) => {
 
 test('the public site has no word about programs that belong to this repository only', () => {
   for (const [file, body] of site.files) {
-    if (typeof body === 'string') assert.doesNotMatch(body, /companion|yt-dlp/i, file);
+    // A song or a photographer may be called anything: in the data only the name of the tool counts.
+    if (typeof body === 'string') assert.doesNotMatch(body, /\bdata\//.test(file) ? /yt-dlp/i : /companion|yt-dlp/i, file);
   }
 });
 
@@ -196,13 +225,16 @@ test('an address that leads nowhere gets a page of the site: one file, with link
 
 test('the offline copy of a page holds all it needs and nothing of the other sides', () => {
   assert.deepEqual(Object.keys(site.offline).sort(), ['', 'anime/', 'bollywood/', 'kpop/', 'pop/']);
-  for (const [address, { name, files, seen }] of Object.entries(site.offline)) {
+  for (const [address, { name, files, seen, later }] of Object.entries(site.offline)) {
     assert.ok(name, address);
-    for (const file of [address, ...files, ...seen]) assert.ok(file in site.copies, `${address}: ${file}`);
-    if (!address) continue;
+    for (const file of [address, ...files, ...seen, ...later]) assert.ok(file in site.copies, `${address}: ${file}`);
+    if (!address) { assert.deepEqual(later, []); continue; }
+    // The songs and the photos come after the first video, and the copy knows them apart from what the page starts with.
+    assert.deepEqual(later.map((file) => file.replace(/\.[0-9a-f]{10}/, '')), [`${address}data/songs.json`, ...(address === 'anime/' ? [] : [`${address}data/photos.json`])]);
+    assert.ok(!files.some((file) => later.includes(file) || /data\/(?:data|portraits)\.json$/.test(file)), address);
     const others = Object.keys(DECKS).map((side) => `${side}/`).filter((side) => side !== address);
     for (const file of files) assert.ok(!others.some((side) => file.startsWith(side)) || /^pop\/(?:src\/|styles\.)/.test(file), `${address}: ${file}`);
-    for (const need of [`${address}data/data.json`, `${address}data/portraits.json`, hashed('pop/styles.css'), hashed('src/look.css'), hashed('src/fonts/InstrumentSans.woff2'), hashed('pop/src/dial.js'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
+    for (const need of [startOf(address.slice(0, -1)), hashed('pop/styles.css'), hashed('src/look.css'), hashed('src/fonts/InstrumentSans.woff2'), hashed('pop/src/dial.js'), hashed('pop/src/app.js'), hashed('pwa/client.css')]) {
       assert.ok(files.includes(need), `${address}: ${need}`);
     }
     assert.deepEqual(seen, [], address);

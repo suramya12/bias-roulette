@@ -99,9 +99,9 @@ export default [{
     // Thrown: that is a spin, with a draw of its own.
     await drag(6, -40, 0);
     await until(`${label} === "Stop"`);
-    await until(`${label} === "Skip"`);
-    const [won] = await evaluate('JSON.parse(localStorage.getItem("kpop.collection.v1")).a');
-    assert.equal(await evaluate(pointer), won, 'a thrown dial lands on what was drawn');
+    // The name stands there for a second, and then the dial goes on to the song: the page itself looks, in that second.
+    const [landed, won] = await evaluate(`new Promise((done) => { const look = () => (${label} === 'Skip' ? done([${pointer}, JSON.parse(localStorage.getItem('kpop.collection.v1')).a[0]]) : requestAnimationFrame(look)); look(); })`);
+    assert.equal(landed, won, 'a thrown dial lands on what was drawn');
   },
 }, {
   name: 'dial: double press, a showdown, the music sheet',
@@ -151,7 +151,7 @@ export default [{
       await until('document.querySelector(".name")?.textContent');
       assert.equal(await evaluate(`(() => {
         const tuner = document.querySelector('#tuner');
-        for (let i = 0; i < 400 && tuner.getAttribute('aria-valuetext') !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && tuner.getAttribute('aria-valuetext') !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
         window.__posters = [];
         new MutationObserver(() => { const list = document.querySelector('.picture .poster'); if (list) __posters.push({ songs: list.children.length, says: list.dataset.count ?? null }); })
           .observe(document.querySelector('.picture'), { childList: true, subtree: true });
@@ -180,7 +180,9 @@ export default [{
     const both = await evaluate('JSON.parse(localStorage.getItem("kpop.collection.v1"))');
     assert.ok(both.a.includes('IU') && both.s.includes('AAAAAAAAAAA') && both.s.includes(await evaluate('__yt[0].videoId')), 'cards stored since the page loaded are kept: ' + JSON.stringify(both));
     // The unknown song stays saved and is not counted: one artist, one song.
-    assert.equal(await evaluate('(p => p.owned.kpop === 2 && p.ids.kpop.includes("AAAAAAAAAAA"))(JSON.parse(localStorage.getItem("bias-roulette.passport.v1")))'), true, 'the Passport counts them');
+    // The published page learns which songs there are once the first video was there.
+    await evaluate('__emit("onStateChange", 1)');
+    await until('(p => p.owned.kpop === 2 && p.ids.kpop.includes("AAAAAAAAAAA"))(JSON.parse(localStorage.getItem("bias-roulette.passport.v1")))');
     await click('#tab-collection');
     assert.equal(await text('#colCount'), '1');
     await click('[data-show=s]');

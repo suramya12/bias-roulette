@@ -372,23 +372,24 @@ try {
     async 'both choices are whole and can be tapped, in every window, with and without a video'() {
       // Each list once with a cup that was drawn, and once with its longest titles: what fits there fits always.
       // The idols with the shortest names too: a name of two letters is still as wide as a thumb.
-      const longest = async (side) => {
+      // by: the longest line about who made a song, in place of the longest title
+      const longest = async (side, by) => {
         const { songs } = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool);
-        return `#cup=${encodeCup('song', createCup([...songs].sort((a, b) => b.t.length - a.t.length).slice(0, 16).map((song) => codeOf(song.id))))}`;
+        return `#cup=${encodeCup('song', createCup([...songs].sort((a, b) => (by ? `${b.show}${b.by}`.length - `${a.show}${a.by}`.length : b.t.length - a.t.length)).slice(0, 16).map((song) => codeOf(song.id))))}`;
       };
       const shortest = async (side) => {
         const { artists } = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool);
         return `#cup=${encodeCup('artist', createCup([...artists].sort((a, b) => a.name.length - b.name.length).slice(0, 16).map((artist) => codeOf(artist.name))))}`;
       };
-      for (const [side, kind, long] of [['kpop', 0], ['anime', 1], ['pop', 1], ['bollywood', 0, 1], ['anime', 0, 1], ['pop', 0, 1], ['kpop', 0, 1], ['kpop', 1, 1]]) {
-        const page = await cupOn(side, {}, long ? await (kind ? shortest : longest)(side) : undefined);
+      for (const [side, kind, long] of [['kpop', 0], ['anime', 1], ['pop', 1], ['bollywood', 0, 1], ['anime', 0, 1], ['anime', 0, 2], ['pop', 0, 1], ['kpop', 0, 1], ['kpop', 1, 1]]) {
+        const page = await cupOn(side, {}, long ? await (kind ? shortest : longest)(side, long === 2) : undefined);
         if (kind && !long) await page.draw(16, 1);
         if (kind && side === 'pop') await page.until(`$('.cup-pair .photo,.cup-pair .words')`, 'photos');
         for (const played of long ? [0, 1, 2] : [0, 12, 14]) {
           while ((await page.played()) < played) await page.choose(played % 4 ? 0 : 1);
           for (const [w, h] of SIZES) {
             await page.size(w, h);
-            const where = `${long ? (kind ? 'shortest ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
+            const where = `${long ? (kind ? 'shortest ' : long === 2 ? 'longest makers, ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
             await bothInView(page, where); await noOverflow(page, where); await noCutText(page, where);
             // One of these has no photo: the songs stand there in small type.
             if (kind && long && w < 390) await scan(page, where);
@@ -976,17 +977,16 @@ try {
       assert.ok(await friend.ev(sleeve), '"Play it yourself" leads to the first sleeve');
       assert.equal(await friend.ev(`$('.cup').scrollTop`), 0);
 
-      // Photos that arrive late draw the match again under the visitor's hands.
+      // Photos that are slow: the cup says that it is coming, and the keyboard goes on at its first sleeve.
       const late = await open('bollywood/#cup', { before: `const real=window.fetch;window.fetch=async(u,...r)=>{if(/portrait/.test(String(u?.url??u)))await new Promise(go=>{window.__photos=go});return real(u,...r)};` });
       late.store = STORE.bollywood;
       await late.ready();
       await late.draw(16, 1);
-      await late.ev(`$('.cup-play').focus()`);
+      await late.until(`$('#hubLabel').textContent==='Loading'&&/Getting the cup/.test($('.cup-opening').textContent)`, 'it says so');
       assert.equal(await late.ev(`!!$('.cup-pair .photo')`), false, 'no photos yet');
-      await late.until(`window.__photos`);
       await late.ev(`__photos()`);
-      await late.until(`$('.cup-pair .photo')`, 'the photos are there');
-      assert.ok(await late.ev(`document.activeElement===$('.cup-play')`), 'the focus is still on Play');
+      await late.until(`__shown($('.cup-pair'))&&$('.cup-pair .photo')`, 'the photos are there');
+      assert.ok(await late.ev(sleeve), 'the keyboard is in the cup');
       for (const p of [page, friend, late]) clean(p, 'focus');
     },
   };
@@ -1000,7 +1000,9 @@ try {
       await page.draw(32, 1);
       assert.equal(await page.ev(`$('.cup-round').textContent`), 'Round of 32');
       if (side !== 'anime') {
-        await page.until(`$('.cup-pair .photo')`, 'photos');
+        // Not every artist has a photo: on to a pair where one has.
+        await page.until(`$('.cup-pair .photo,.cup-pair .words')`, 'the first pair');
+        while (!(await page.ev(`!!$('.cup-pair .photo')`)) && (await page.played()) < 30) await page.choose(0);
         await page.until(`$('.cup-foot .credit a')`, 'a credit beside a photo');
       }
       await noOverflow(page, `${side} artists`); await noCutText(page, `${side} artists`);

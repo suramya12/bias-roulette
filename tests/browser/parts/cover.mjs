@@ -100,6 +100,7 @@ const collection = SIZES.map((at) => ({
     await navigate(`kpop/?list=${at[0]}#collection`);
     await until('document.querySelector("#colWon .card-open")');
     await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
+    await until('!document.querySelector("#colItem").hidden');
     assert.ok(await evaluate('document.querySelectorAll("#colSongs .row").length') > 20);
     await click('#colSongs li:last-child .row');
     await until('__yt.length === 1 && __yt[0].plays === 1');
@@ -146,13 +147,16 @@ const collection = SIZES.map((at) => ({
     await evaluate('document.querySelector("#colSearch").focus()');
     await key('PageDown');
     assert.ok(await settled('top > 100') > 100, `${name}: Page Down scrolls from the search field`);
+    await until('!document.querySelector("#colMissingTitle").hidden');
     await click('#colMissingTitle');
     await scrolls('after a press on a title');
     await click('[data-show=a]');
+    await until('document.querySelector(`#colWon [data-open="${sessionStorage.getItem("star")}"]`)');
     await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
     assert.equal(await evaluate('document.activeElement.id'), 'colBack');
     await scrolls('the songs of an artist');
     await key('Escape');
+    await until('document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.className]'), [true, 'card-open'], `${name}: Escape goes back to the card`);
   },
 }));

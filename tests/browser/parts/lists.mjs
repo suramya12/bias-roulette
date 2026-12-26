@@ -93,6 +93,16 @@ export default [...SIZES.map((at) => ({
     assert.ok(seen.rows.some((rank) => Math.abs(rank - 1 - seen.now) <= 1), JSON.stringify(seen));
   },
 }, {
+  name: 'lists: a tab answers as soon as a side can be spun, however long the browser looks in its cache', seconds: 3,
+  async run(page) {
+    const { evaluate, until, cdp } = page;
+    await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'if (globalThis.caches) caches.match = () => new Promise(() => {});' });
+    await open(page, kpop, '#roulette');
+    await evaluate('document.querySelector("#tab-top100").click()');
+    await until(chartReady, 3000);
+    assert.equal(await evaluate('document.querySelector("#top100").checkVisibility()'), true);
+  },
+}, {
   name: 'lists: Back returns to the same place of the Collection', seconds: 12,
   async run(page) {
     const { evaluate, until, click, key, size } = page;
@@ -104,6 +114,7 @@ export default [...SIZES.map((at) => ({
     const height = `document.querySelector('[data-open="${last}"]').getBoundingClientRect().top`, place = await evaluate(height);
     assert.ok(await evaluate(`${box}.scrollTop`) > 100);
     await click(`[data-open="${last}"]`);
+    await until('!document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate(state), [false, `#collection=${encodeURIComponent(`a.${last}`)}`]);
     assert.equal(await evaluate(`${box}.scrollTop`), 0);
     const same = async (how) => {
@@ -155,6 +166,7 @@ export default [...SIZES.map((at) => ({
     // A song: the dial stands on the artist, and the line names the song.
     await click('#tab-collection');
     await click('[data-show=s]');
+    await until('document.querySelector("#colMissing .name-btn")');
     const song = await evaluate('document.querySelector("#colMissing .name-btn").firstChild.textContent.trim()');
     await evaluate('document.querySelector("#colMissing .name-btn").click()');
     await until('!document.querySelector("#roulette").hidden || !document.querySelector("#top100").hidden');
@@ -163,6 +175,7 @@ export default [...SIZES.map((at) => ({
     const own = all.artists.filter((a) => a.songs.length > 3 && (a.main ?? true))[0];
     await open(page, side, '#collection', { a: [own.name], s: [] });
     await click('#colWon .card-open');
+    await until('!document.querySelector("#colItem").hidden');
     assert.match(await text('#colItem .by'), /^None of (their|its) \d+ songs yet$/);
     assert.equal(await evaluate('document.querySelectorAll("#colRest .name-btn").length > 1'), true);
     for (const at of [[320, 640], [844, 390], [1440, 900], [390, 844]]) {
@@ -401,6 +414,7 @@ export default [...SIZES.map((at) => ({
     await type(missing.name.toUpperCase());
     assert.ok((await text('#colMissing')).includes(missing.name));
     await type(song.t);
+    await until('document.querySelector("#colMissing").childElementCount > 0');
     assert.ok((await text('#colMissing')).includes(song.t.replace(/ \(.*/, '')), await text('#colMissing'));
     await type(star.name);
     assert.equal(await evaluate(`!!document.querySelector('#colWon [data-open="${star.name}"]')`), true, 'and what is won');
@@ -415,6 +429,7 @@ export default [...SIZES.map((at) => ({
     const { evaluate, until, key, click } = page, [, pop] = SIDES, box = 'document.querySelector("#collection")';
     await open(page, pop, '#collection', { a: ['Nobody'], s: [] });
     await click('[data-show=s]');
+    await until('document.querySelector("#colMissing .name-btn")');
     const count = +(await page.text('#colOf')).replace(/\D/g, ''), names = 'document.querySelectorAll("#colMissing .name-btn").length';
     assert.ok(count > 500 && await evaluate(names) < 500, 'a long list begins with the first names');
     await delay(300); // the height is known with the next picture

@@ -20,6 +20,8 @@ import { fitName } from '../type.js';
 const LEAVE = 150, ENTER = 200;
 // ms: how long the answer of the dial stands
 const SAID = 1000;
+// how long nothing is said while a cup comes
+const SLOW = 400;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 200;
 
@@ -66,6 +68,16 @@ export function createView(section, context) {
   const game = () => store.current();
   const load = () => { entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
   const now = () => match(game().cup);
+  let asked = 0;
+  /** Go on once everybody in this cup is known: at once most of the time, else when they have come. */
+  function whenKnown({ kind, cup }, then) {
+    const mine = ++asked, go = (act) => () => { clearTimeout(slow); if (mine === asked) act(); };
+    if (deck.knows(kind, cup.entrants)) { then(); return; }
+    const slow = setTimeout(go(() => open({ large: 'Getting the cup', small: true, hub: 'Loading' })), screen ? SLOW : 0);
+    deck.know(kind, cup.entrants).then(go(then), go(() => {
+      open({ large: 'This cup did not load', small: true, text: 'Check the connection, then try again.', hub: 'Try again', act: () => whenKnown({ kind, cup }, then) });
+    }));
+  }
 
   /** One side of the match. The elements stay for the whole cup, so the keyboard stays where it is. */
   function createSide(side) {
@@ -100,11 +112,11 @@ export function createView(section, context) {
     const who = m.pair.map((slot) => entrants[slot]), people = deck.people(game().kind), large = m.size <= 4;
     const small = area.side && !area.short ? 17 : 15, line = small === 17 ? 24 : 20;
     // Film and singers in a narrow letter where that saves a line, which goes to the picture, or where a word needs it.
-    const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.side ? 3 : 2, wide, long) }; };
+    const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.wide && !area.side ? 5 : 4, wide, long) }; };
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
-    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, narrow: area.w < 350, under: !!film.under })) stage.classList.toggle(name, on);
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);
@@ -332,10 +344,7 @@ export function createView(section, context) {
   }
   /** The cup in the store comes on screen, because a button was pressed. */
   function begin(words) {
-    load();
-    bareAddress();
-    play(words);
-    whenPhotos();
+    whenKnown(game(), () => { load(); bareAddress(); play(words); });
   }
   function play(words) {
     peek = false;
@@ -358,18 +367,6 @@ export function createView(section, context) {
     if (busy || player || peek || screen === 'opening' || result.hasPlayer || !entrants.length || away()) return;
     if (store.refresh()) catchUp();
   });
-
-  /** Artist photos load after the game. A cup that is faster than they are gets them when they are there. */
-  let photoTimer = null;
-  function whenPhotos(tries = 20) {
-    clearTimeout(photoTimer);
-    if (game()?.kind !== 'artist' || !deck.waitsForPhotos() || !tries) return;
-    photoTimer = setTimeout(() => {
-      if (deck.waitsForPhotos()) { whenPhotos(tries - 1); return; }
-      load();
-      if (!busy && !wheel.rolling && !player && screen !== 'opening') render();
-    }, 250);
-  }
 
   // ---------- the opening: something to say before the first match ----------
   let said = null;
@@ -426,19 +423,19 @@ export function createView(section, context) {
     return { note: own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : '' };
   }
 
-  return {
-    resume(payload) {
-      let link = {};
-      if (payload) {
-        if (peek) { peek = false; drawn = ''; }
-        link = openLink(payload);
-        if (link.broken) bareAddress();
-      } else store.refresh();
-      if (!game()) {
-        const size = deck.fits('song', 16);
-        if (!size) { openEmpty(); return; }
-        draw('song', size);
-      }
+  function resume(payload) {
+    let link = {};
+    if (payload) {
+      if (peek) { peek = false; drawn = ''; }
+      link = openLink(payload);
+      if (link.broken) bareAddress();
+    } else store.refresh();
+    if (!game()) {
+      const size = deck.fits('song', 16);
+      if (!size) { openEmpty(); return; }
+      draw('song', size);
+    }
+    whenKnown(game(), () => {
       const { cup, friend } = game();
       if (drawn !== stateOf(game()) || link.broken) {
         load();
@@ -449,13 +446,19 @@ export function createView(section, context) {
       }
       if (link.note) result.note(link.note);
       if (!link.broken && (!payload || isDone(cup))) share();
-      whenPhotos();
+    });
+  }
+
+  return {
+    /** The codes in a link say nothing by themselves: what stands behind them comes first. */
+    resume(payload) {
+      const link = payload && decodeCup(payload);
+      if (link?.ok) whenKnown(link, () => resume(payload)); else resume(payload);
     },
     /** Off screen. An answer on screen is finished at once; a dial that turns is called off, nothing is chosen. */
     stop() {
       if (busy) { clearTimeout(busy); finishAnswer(); }
       if (wheel.rolling) { wheel.cancel(); render(); }
-      clearTimeout(photoTimer);
       player?.pause();
       result.stop();
     },

@@ -1,5 +1,4 @@
 // Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
-import * as G from '../game.js';
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
 import { FAMILY, bare, fitName, fitPoster } from '../type.js';
 import { linesOf } from '../dial.js';
@@ -18,11 +17,11 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
  * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
+ * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know().
  */
-export function createDeck({ config, deck, songsById, portraits }) {
-  const chart = deck.songs.filter((s) => s.o <= 100);
+export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) {
   const pools = {
-    song: { items: deck.songs, id: (s) => s.id, best: chart, key: (s) => s.by },
+    song: { items: top, id: (s) => s.id, best: top, key: (s) => s.by },
     artist: {
       items: deck.artists, id: (a) => a.name,
       best: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS),
@@ -31,6 +30,17 @@ export function createDeck({ config, deck, songsById, portraits }) {
   };
   const byCode = Object.fromEntries(Object.entries(pools).map(([kind, { items, id }]) => [kind, new Map(items.map((item) => [codeOf(id(item)), item]))]));
   const noun = { song: 'song', artist: config.noun };
+  const lists = new Map(); // artist -> their songs
+  let whole = false;       // every song is in byCode
+  const artistOf = (code) => byCode.artist.get(code);
+  /** Can entrant() say who all of these are, or that they are gone? */
+  const knows = (kind, codes) => (kind === 'song' ? whole || codes.every((code) => byCode.song.has(code)) : codes.every((code) => !artistOf(code) || lists.has(artistOf(code))));
+  /** Fetch what is missing for that. */
+  async function know(kind, codes) {
+    if (knows(kind, codes)) return;
+    if (kind === 'song') { for (const song of await allSongs()) byCode.song.set(codeOf(song.id), song); whole = true; return; }
+    await Promise.all(codes.map(artistOf).filter((artist) => artist && !lists.has(artist)).map(async (artist) => { lists.set(artist, await songsOf(artist)); }));
+  }
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
@@ -42,7 +52,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
       const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
-    const songs = G.wheelSongs(item, songsById, 99), portrait = portraits[item.name], [song] = songs;
+    const songs = lists.get(item), portrait = portraits[item.name], [song] = songs;
     const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
@@ -52,7 +62,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
     };
   }
   return {
-    entrant,
+    entrant, knows, know,
     plural: (kind) => `${noun[kind]}s`,
     label: (kind) => capital(`${noun[kind]}s`),
     people: (kind) => kind === 'artist' && config.photos !== false,
@@ -61,7 +71,6 @@ export function createDeck({ config, deck, songsById, portraits }) {
     count: (kind) => pools[kind].best.length,
     fits: (kind, size = Infinity) => SIZES.findLast((n) => n <= size && n <= pools[kind].best.length) ?? null,
     draw: (kind, size, rand) => drawEntrants(pools[kind].best, size, pools[kind].key, rand).map((item) => codeOf(pools[kind].id(item))),
-    waitsForPhotos: () => config.photos !== false && !Object.keys(portraits).length,
   };
 }
 

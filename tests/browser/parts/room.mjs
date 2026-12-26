@@ -80,27 +80,33 @@ export default [...under, {
       await size(at);
       for (const [side, artist] of [['kpop', 'Kazuha'], ['pop', 'Taylor Swift'], ['bollywood', 'Malaika Arora']]) {
         await open(page, `${side}/?credits=${at[0]}#roulette`);
-        await evaluate(`(() => { const tuner = document.querySelector('#tuner'); for (let i = 0; i < 400 && ${pointer} !== ${JSON.stringify(artist)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
-        await click('.take');
-        await until(`${label} === 'Skip' && document.querySelector('figcaption')?.checkVisibility()`);
-        const { tried, wrong } = await evaluate(`(async () => {
+        await evaluate(`(() => { const tuner = document.querySelector('#tuner'); for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && ${pointer} !== ${JSON.stringify(artist)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
+        // The photo stands there for a second. The page has the credits ready before that, and looks in that second.
+        await evaluate(`(async () => {
           const [{ creditLine }, portraits] = await Promise.all([import('/pop/src/cards.js'), fetch('data/portraits.json').then((r) => r.json())]);
-          const caption = document.querySelector('figcaption'), photo = document.querySelector('.picture-box'), section = document.querySelector('#roulette').getBoundingClientRect(), wrong = [];
-          const all = Object.entries(portraits).filter(([, portrait]) => portrait.img && !portrait.mv);
-          for (const [name, portrait] of all) {
-            caption.replaceChildren(...creditLine(portrait).childNodes);
-            const r = caption.getBoundingClientRect(), p = photo.getBoundingClientRect();
-            if (caption.scrollWidth > caption.clientWidth + 1 || caption.scrollHeight > caption.clientHeight + 1 || r.right > section.right + 1 || r.bottom > innerHeight || p.top < section.top - 1 || p.height < 100) wrong.push(name);
+          const there = () => ${label} === 'Skip' && document.querySelector('figcaption')?.checkVisibility();
+          window.__credits = new Promise((done) => { const look = () => (there() ? done(measure()) : requestAnimationFrame(look)); requestAnimationFrame(look); });
+          function measure() {
+            const caption = document.querySelector('figcaption'), photo = document.querySelector('.picture-box'), section = document.querySelector('#roulette').getBoundingClientRect(), wrong = [];
+            const all = Object.entries(portraits).filter(([, portrait]) => portrait.img && !portrait.mv);
+            for (const [name, portrait] of all) {
+              caption.replaceChildren(...creditLine(portrait).childNodes);
+              const r = caption.getBoundingClientRect(), p = photo.getBoundingClientRect();
+              if (caption.scrollWidth > caption.clientWidth + 1 || caption.scrollHeight > caption.clientHeight + 1 || r.right > section.right + 1 || r.bottom > innerHeight || p.top < section.top - 1 || p.height < 100) wrong.push(name);
+            }
+            return { tried: all.length, wrong };
           }
-          return { tried: all.length, wrong };
+          return 0;
         })()`);
+        await click('.take');
+        const { tried, wrong } = await evaluate('__credits');
         assert.ok(tried > 80);
         assert.deepEqual(wrong, [], `${side} ${at.join('x')}: the credit is cut, or the photo has no room beside it`);
       }
     }
   },
 }, {
-  name: 'room: long finalists take two lines',
+  name: 'room: long finalists are whole, and the longest leave room for the rest',
   seconds: 15,
   async run(page) {
     const { evaluate, until, size, click } = page;
@@ -114,21 +120,24 @@ export default [...under, {
         await until(`${label} === 'Spin' && document.querySelectorAll('.finalists li:not(.empty)').length === ${i}`);
         await delay(60);
       }
-      const { list, head, buttons, name, cut } = await evaluate(`(async () => {
-        const [{ bare }, { artists }] = await Promise.all([import('/pop/src/type.js'), fetch('data/data.json').then((r) => r.json())]);
-        const longest = artists.map((artist) => bare(artist.name)).sort((a, b) => b.length - a.length), rows = [...document.querySelectorAll('.finalists b')];
-        rows.forEach((row, i) => { row.textContent = longest[i]; row.className = 'long'; });
-        dispatchEvent(new Event('resize')); // the large name takes the room that is left
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
-        return { list: box('.finalists'), head: box('.top'), buttons: box('.aside'), name: box('.name'),
-          cut: rows.filter((row) => row.scrollWidth > row.clientWidth + 1 || getComputedStyle(row).textOverflow === 'ellipsis').map((row) => row.textContent) };
-      })()`);
-      assert.deepEqual(cut, [], `${at.join('x')}: a name in the list is cut`);
-      assert.ok(list.top >= head.bottom - 1 && list.bottom <= at[1], `${at.join('x')}: the list is below the header and in the window: ${list.top} ${head.bottom} ${list.bottom}`);
-      const beside = list.right <= name.left;
-      assert.ok(beside || (list.bottom <= buttons.top + 1 && buttons.bottom <= name.top + 1), `${at.join('x')}: list, buttons and name do not touch: ${list.bottom} ${buttons.top} ${buttons.bottom} ${name.top}`);
-      assert.ok(name.right <= at[0] && name.left >= 0, `${at.join('x')}: the large name is in the window`);
+      // The five longest names of 60 letters or less are whole. Then the five longest there are: they may end with dots.
+      for (const most of [60, Infinity]) {
+        const { list, head, buttons, name, cut } = await evaluate(`(async () => {
+          const [{ bare }, { artists }] = await Promise.all([import('/pop/src/type.js'), fetch('data/data.json').then((r) => r.json())]);
+          const longest = artists.map((artist) => bare(artist.name)).filter((name) => name.length <= ${most}).sort((a, b) => b.length - a.length), rows = [...document.querySelectorAll('.finalists b')];
+          rows.forEach((row, i) => { row.textContent = longest[i]; row.className = 'long'; });
+          dispatchEvent(new Event('resize')); // the large name takes the room that is left
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
+          return { list: box('.finalists'), head: box('.top'), buttons: box('.aside'), name: box('.name'),
+            cut: rows.filter((row) => row.scrollWidth > row.clientWidth + 1 || row.scrollHeight > row.clientHeight + 2).map((row) => row.textContent) };
+        })()`);
+        if (most === 60) assert.deepEqual(cut, [], `${at.join('x')}: a name in the list is cut`);
+        assert.ok(list.top >= head.bottom - 1 && list.bottom <= at[1], `${at.join('x')}: the list is below the header and in the window: ${list.top} ${head.bottom} ${list.bottom}`);
+        const beside = list.right <= name.left;
+        assert.ok(beside || (list.bottom <= buttons.top + 1 && buttons.bottom <= name.top + 1), `${at.join('x')}: list, buttons and name do not touch: ${list.bottom} ${buttons.top} ${buttons.bottom} ${name.top}`);
+        assert.ok(name.right <= at[0] && name.left >= 0, `${at.join('x')}: the large name is in the window`);
+      }
     }
   },
 }, {

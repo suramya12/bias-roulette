@@ -26,9 +26,11 @@ export default SIDES.map((side) => ({
     // The Collection has every card. A collected song opens with the keyboard, plays, and Escape goes back to it.
     await evaluate('document.querySelector("#tab-collection").focus()');
     await key('Enter');
+    await until('document.querySelector("#colCount")?.textContent && document.querySelector("#colWon .card-open")');
     assert.equal(await text('#colCount'), String(saved.a.length), `${side.id}: same number of ${side.noun}s`);
     assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.a.length);
     await evaluate('document.querySelector("[data-show=s]").focus()'); await key(' ');
+    await until(`document.querySelectorAll("#colWon .card-open").length === ${saved.s.length}`, 8000).catch(() => {}); // the songs may still have to come
     assert.equal(await text('#colCount'), String(saved.s.length), `${side.id}: same number of songs`);
     assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.s.length, `${side.id}: every song is there`);
     await key('Tab'); await key('Tab'); await key('Tab'); // past Sets and the search
@@ -40,9 +42,11 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
     await checkShown(`${side.id} Collection`);
     await key('Escape');
+    await until('document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
     await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
     await click('#colWon .card-open');
+    await until('!document.querySelector("#colItem").hidden');
     assert.match(await text('#colItem .by'), /^(\d+ of \d+ songs?|None of (their|its) \d+ songs? yet)$/);
     await key('Escape');
     // A whole showdown with Space and Enter only: choose it in Settings, then the hub until the video is there.

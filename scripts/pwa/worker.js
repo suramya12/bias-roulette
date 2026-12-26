@@ -2,6 +2,8 @@
 //
 // It holds the pages this visitor opened, each with everything it needs. A page is copied when it asks for it
 // (client.js), after it has loaded: nearly all of it is in the browser by then, so a visit costs no second download.
+// The songs of a side are large and come after the first video. The page says when they are there, and then they are copied
+// too. Before that, a side opens without a connection and shows its artists and its Top 100, but Spin has no songs to pick.
 //
 // The rule that keeps an old version from getting stuck: this worker never decides which version a visitor sees.
 //   - A page always comes from the network. The copy is used only when there is no answer within WAIT, or none at all.
@@ -13,7 +15,7 @@
 const BUILD = __BUILD__;
 /** What may be kept: address -> start of its SHA-256. A page has the address of its folder. */
 const COPIES = __COPIES__;
-/** The pages: address -> its name, the files it needs, and pictures that are kept if this browser has seen them. */
+/** The pages: address -> its name, the files it needs, pictures that are kept if this browser has seen them, and what comes later. */
 const PAGES = __PAGES__;
 /** The page for no connection and no copy (plain.html), with its words still open. */
 const OFFLINE = __OFFLINE__;
@@ -66,6 +68,18 @@ async function copyPage(cache, address, earlier) {
   await Promise.all(PAGES[address].seen.map((path) => keep(path, true).catch(() => {})));
   await cache.put(new URL(address, scope).href, page);
 }
+/** This is in the copy when every song of the side is. */
+const restOf = (address) => `${address}rest`;
+/** Copy the songs and photos of a side. free: only what is here already, because the visitor saves data. */
+async function copyRest(cache, address, earlier, free = false) {
+  if (!PAGES[address].later.length || await has(cache, restOf(address))) return;
+  for (const path of PAGES[address].later) {
+    if (await has(cache, path)) continue;
+    if (free && !(await Promise.all(earlier.map((old) => has(old, path)))).includes(true)) return;
+    await cache.put(new URL(path, scope).href, await get(path, earlier));
+  }
+  await cache.put(new URL(restOf(address), scope).href, new Response(BUILD));
+}
 const has = async (cache, path) => !!await cache.match(new URL(path, scope).href);
 const openAll = async () => Promise.all((await ourCaches()).map((name) => caches.open(name)));
 
@@ -76,6 +90,8 @@ self.addEventListener('install', (event) => {
     await Promise.all(Object.keys(PAGES).map(async (address) => {
       const kept = await Promise.all(earlier.map((old) => has(old, address)));
       if (kept.includes(true)) await copyPage(cache, address, earlier);
+      const rest = await Promise.all(earlier.map((old) => has(old, restOf(address))));
+      if (rest.includes(true)) await copyRest(cache, address, earlier, !!self.navigator?.connection?.saveData);
     }));
     await cache.put(DONE, new Response(BUILD));
     await self.skipWaiting();
@@ -96,14 +112,14 @@ self.addEventListener('activate', (event) => {
 
 const copying = new Map(); // two tabs may ask for the same page
 self.addEventListener('message', (event) => {
-  const address = pathOf(event.source.url);
+  const address = pathOf(event.source.url), rest = event.data === 'keep the rest', key = rest ? restOf(address) : address;
   if (!(address in PAGES)) return;
-  if (!copying.has(address)) {
-    copying.set(address, (async () => copyPage(await caches.open(CACHE), address, await openAll()))()
+  if (!copying.has(key)) {
+    copying.set(key, (async () => (rest ? copyRest : copyPage)(await caches.open(CACHE), address, await openAll()))()
       .catch(() => {}) // the next visit tries again
-      .finally(() => copying.delete(address)));
+      .finally(() => copying.delete(key)));
   }
-  event.waitUntil(copying.get(address));
+  event.waitUntil(copying.get(key));
 });
 
 /** A file from this build's copy, or for a hashed name from any copy: the name says what is in it. */
