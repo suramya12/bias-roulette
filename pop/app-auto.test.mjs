@@ -53,7 +53,7 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
   try {
     mode.mount(section, {
       config: { storage: 'test', chartMethod: 'Method.' },
-      data: { songs, updated: 'today' }, win: () => true, sound: { chime() {} }, desk: () => desk,
+      top: songs, updated: 'today', win: () => true, sound: { chime() {} }, desk: () => desk,
       createPlayer: (host, callbacks) => Object.assign(p, { callbacks }),
     });
     mode.resume(null);

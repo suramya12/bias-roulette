@@ -34,8 +34,8 @@ export function createSettings(config) {
 
 const ABOUT = { quick: 'Three finalists. The first to two wins.', full: 'Five finalists. The first to three wins.' };
 
-/** The content of <dialog id="settings">. portraits: { name: portrait }, filled when they have loaded. */
-export function buildSettings(host, { config, settings, portraits }) {
+/** The content of <dialog id="settings">. photos(): a promise of { name: portrait }. */
+export function buildSettings(host, { config, settings, photos }) {
   const { noun } = config, article = /^[aeiou]/.test(noun) ? 'an' : 'a', theirs = noun === 'title' ? 'a song from it' : 'one of their songs';
   const option = (type, name, value, title, text) => {
     const input = el('input'), row = el('label', `opt ${type}`, input, el('b', '', title), el('span', '', text));
@@ -91,15 +91,19 @@ export function buildSettings(host, { config, settings, portraits }) {
   // ---------- where it all comes from ----------
   const about = el('p', '', 'A fan project, not affiliated with any artist or label. Videos play from YouTube. ');
   if (config.source) about.append('Stream and view counts: ', Object.assign(el('a', '', config.source.name), { href: config.source.href, target: '_blank', rel: 'noopener noreferrer' }), '. ');
-  const photos = config.photos !== false;
-  if (photos) about.append('Photos: Wikimedia Commons, each under its own licence.');
+  const hasPhotos = config.photos !== false;
+  if (hasPhotos) about.append('Photos: Wikimedia Commons, each under its own licence.');
   const credits = el('details', '', el('summary', '', 'Photo credits'), Object.assign(el('ul'), { id: 'creditList' }));
   credits.id = 'credits';
-  credits.hidden = !photos;
+  credits.hidden = !hasPhotos;
   /** Several hundred links: built when somebody wants to see them. */
-  credits.addEventListener('toggle', () => {
+  credits.addEventListener('toggle', async () => {
     const list = credits.querySelector('ul');
-    if (!credits.open || list.children.length) return;
+    if (!credits.open || list.children.length > 1) return;
+    list.replaceChildren(el('li', '', 'Loading'));
+    let portraits;
+    try { portraits = await photos(); } catch { /* said below */ }
+    if (!portraits) { list.replaceChildren(el('li', '', 'They did not load. Check the connection, then open this again.')); return; }
     list.replaceChildren(...Object.entries(portraits).filter(([, p]) => p).sort(([a], [b]) => a.localeCompare(b)).map(([name, p]) => {
       const href = safeUrl(p.page, CREDIT_HOSTS), text = p.mv ? 'still from an official music video' : `${p.author}, ${p.license}`;
       return el('li', '', `${name}: `, href ? Object.assign(el('a', '', text), { href, target: '_blank', rel: 'noopener noreferrer' }) : text, p.mv ? '' : ' (cropped)');

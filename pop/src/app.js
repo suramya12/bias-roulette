@@ -1,13 +1,12 @@
-// Starts a side: loads its data, builds the context every mode gets, and switches between the modes.
+// Starts a side: opens its catalogue (load.js), builds the context every mode gets, and switches between the modes.
 // The modes are in modes.js, with the interface they share. The dial and the hub they stand on are in stage.js.
-import * as G from './game.js';
 import { artistModel, button, el, makeCard, setCardImage, songModel } from './cards.js';
 import { createPlayer } from './player.js';
 import { getMode, listModes, parseHash } from './modes.js';
 import { renderShell, showMode } from './shell.js';
 import { createStage, measure } from './stage.js';
 import { buildSettings, createSettings } from './settings.js';
-import { collectible } from './deck.js';
+import { openCatalogue } from './load.js';
 import { createSavedCards } from './saved-cards.js';
 import { scrollFromAround } from './scroll-keys.js';
 import { Sound } from '../../src/sound.js';
@@ -16,8 +15,7 @@ import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
 const $ = (s) => document.querySelector(s);
-let config, stage, sound, settings;
-const portraits = Object.create(null);
+let config, stage, sound, settings, catalogue;
 
 /** What had the keyboard goes away: the keyboard goes on at the hub or, where there is none, at the tab of the mode. */
 function keepFocus() {
@@ -35,7 +33,7 @@ export async function start(options) {
   settings = createSettings(config);
   sound = new Sound(settings.sound);
   settings.on('sound', (on) => { sound.enabled = on; if (on) sound.unlock(); });
-  buildSettings($('#settingsBody'), { config, settings, portraits });
+  buildSettings($('#settingsBody'), { config, settings, photos: () => catalogue?.photos().then(() => catalogue.portraits) });
   stage = createStage({ canvas: $('#dial'), hub: $('#hub'), tuner: $('#tuner') }, { sound, view });
   // The dial stands where the mode wants it, before there is anything to put on it.
   for (const { id, level = 'list', hub = '' } of listModes()) { const desk = stage.desk({ id }); desk.level(level); desk.hub(hub, null, { off: true }); }
@@ -43,24 +41,15 @@ export async function start(options) {
   await boot();
 }
 
-async function loadJson(path) {
-  const response = await fetch(path, { cache: 'no-cache' });
-  if (!response.ok) throw new Error(`Could not load ${path}`);
-  return response.json();
-}
-
-let portraitsReady;
 async function boot() {
   const tabs = [...document.querySelectorAll('.top .toggle button')];
-  portraitsReady = loadJson('data/portraits.json').catch(() => null);
   tabs.forEach((tab) => { tab.disabled = true; });
   const loading = el('p', 'notice loading', 'Loading');
   $('main').append(loading);
-  let data;
+  const whole = { reached() {} }; // what happens when every song is here: init() says it
   try {
-    data = await loadJson('data/data.json');
-    if (!Array.isArray(data?.artists) || !Array.isArray(data?.songs)) throw new Error('Invalid game data');
-    config.prepare?.(data);
+    catalogue = await openCatalogue({ pool: config.pool, prepare: config.prepare, onWhole: () => whole.reached() });
+    await config.carryOver?.(catalogue);
   } catch (error) {
     console.warn(`Could not load ${config.label ?? 'Pop'} game data.`, error);
     loading.remove();
@@ -73,7 +62,7 @@ async function boot() {
   }
   await pause();
   loading.remove();
-  await init(data);
+  await init(whole);
   tabs.forEach((tab) => { tab.disabled = false; });
 }
 
@@ -90,26 +79,28 @@ const ownFont = () => Promise.race([
   new Promise((resolve) => { setTimeout(resolve, FONT_WAIT); }),
 ]);
 
-async function init(data) {
-  const songsById = new Map(data.songs.map((s) => [s.id, s]));
-  const songsOf = (a) => G.wheelSongs(a, songsById, 99);
+/** ms: the first video has the connection to itself for a moment. */
+const AFTER_VIDEO = 2500;
+
+async function init(whole) {
   // What can be won here (deck.js): the artists on the dial and every song a mode can award.
   // The Collection and the Passport count against this, like the home page does.
-  const deck = collectible(data, config.pool);
+  const { artists, portraits, counts, songsOf, allSongs, songById } = catalogue;
 
   // ---------- collected cards (localStorage) ----------
   const KEY = config.storage + '.collection.v1';
   const saved = createSavedCards(KEY);
   // A card whose song or artist left the catalogue stays saved, and is not counted:
   // it comes back when a later data update brings the song back.
-  const inDeck = { artist: new Set(deck.artists.map((a) => a.name)), song: new Set(deck.songs.map((s) => s.id)) };
+  // Which songs left is known when all of them are here (null until then). Nearly all are still there, so until then they count.
+  const names = new Set(artists.map((a) => a.name));
   const cards = () => {
     const { a, s } = saved.cards();
-    return { a: a.filter((n) => inDeck.artist.has(n)), s: s.filter((id) => inDeck.song.has(id)) };
+    return { a: a.filter((n) => names.has(n)), s: s.filter((id) => catalogue.has(id) !== false) };
   };
   function reportPassport() {
     const { a, s } = cards();
-    passport.report(config.side, { owned: a.length + s.length, total: deck.artists.length + deck.songs.length, ids: saved.cards().s.filter(isVideoId) });
+    passport.report(config.side, { owned: a.length + s.length, total: counts.artists + counts.songs, ids: saved.cards().s.filter(isVideoId) });
     passport.loadSets().then((sets) => {
       for (const set of passport.checkSets(sets).completed) showToast(`Set complete: ${set.name}`);
     });
@@ -127,24 +118,54 @@ async function init(data) {
   addEventListener('storage', (e) => { if (e.key === KEY) refresh(); });
 
   // ---------- cards ----------
-  const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], songsOf(a)));
+  const artistCard = (a) => makeCard((config.artistModel ?? artistModel)(a, portraits[a.name], []));
   const songCard = (s) => makeCard((config.songModel ?? songModel)(s, {}));
+
+  /** Every photo. Cards drawn before the photos were there show a name: they get their photo now. */
+  const photos = () => catalogue.photos().then(() => {
+    document.querySelectorAll('.card[data-kind="artist"]').forEach((card) => {
+      const portrait = portraits[card.dataset.id];
+      if (portrait?.img && !portrait.mv && !card.querySelector('.pic img')) setCardImage(card, { kind: 'artist', title: card.dataset.id, img: portrait.img });
+    });
+  });
+
+  let current = null; // the mode on screen
+  // ---------- the rest of the catalogue ----------
+  // It comes by itself once a video plays: until then the connection is for what the visitor waits for. Also when the video
+  // failed, or somebody without YouTube would never have a Collection for the train. Who saves data gets it only on a press.
+  let asked = false;
+  const rest = () => {
+    if (asked) return;
+    asked = true;
+    Promise.all([allSongs(), photos()]).then(
+      () => { dispatchEvent(new Event('catalogue')); }, // for the offline copy (scripts/pwa/client.js)
+      () => { asked = false; }, // the next video tries again, and so does whoever needs it
+    );
+  };
+  const saving = () => !!navigator.connection?.saveData;
+  const afterVideo = () => { if (!asked && !saving()) setTimeout(rest, AFTER_VIDEO); };
+  whole.reached = () => {
+    reportPassport();
+    if (current) getMode(current).refresh?.();
+    if (!saving()) rest(); // the photos too
+  };
 
   await pause();
   // ---------- modes ----------
   reportPassport();
   const context = Object.freeze({
-    // How a mode asks for songs. Not every song has to be in memory: wait for the answer, and look nothing up in `data` yourself.
-    //   top: the Top 100, in rank order. songsOf(artist): the songs of one artist. allSongs(): every song that can be won here.
-    top: Object.freeze(G.top100(data.songs)), songsOf: async (artist) => songsOf(artist), allSongs: async () => deck.songs,
-    side: config.side, config, data, deck, songsById, portraits, settings, round: settings.round, win, cards,
+    side: config.side, config, deck: Object.freeze({ artists }), top: catalogue.top, counts, updated: catalogue.updated,
+    songsOf, allSongs, songById, portraits, photos, settings, round: settings.round, win, cards,
     owns: (kind, id) => saved.cards()[kind === 'artist' ? 'a' : 's'].includes(id),
-    sound, songCard, artistCard, createPlayer: (host, on) => createPlayer(host, { ...on, onStart: () => stage.clear(), onGone: keepFocus }), desk: (section) => stage.desk(section),
+    sound, songCard, artistCard, desk: (section) => stage.desk(section),
+    createPlayer: (host, on) => createPlayer(host, {
+      ...on, onStart: () => stage.clear(), onGone: keepFocus,
+      onPlay: (...of) => { afterVideo(); on?.onPlay?.(...of); }, onFail: (...of) => { afterVideo(); on?.onFail?.(...of); },
+    }),
     /** What a spin came to, as a picture to send: { name, song, by }. Its code comes when it is asked for. -> what to tell the visitor */
     share: async (result) => (await import('../../src/share-card.js')).shareResult({ side: config.side, ...result }),
   });
   const mounted = new Set();
-  let current = null;
   function setMode({ id, payload = null }) {
     const previous = current;
     current = id;
@@ -173,16 +194,6 @@ async function init(data) {
     });
   });
 
-  portraitsReady.then((index) => {
-    if (!index || typeof index !== 'object' || Array.isArray(index)) return;
-    Object.assign(portraits, index);
-    // Cards drawn before the photos were there show a name: give them their photo.
-    document.querySelectorAll('.card[data-kind="artist"]').forEach((card) => {
-      const portrait = portraits[card.dataset.id];
-      if (portrait?.img && !portrait.mv) setCardImage(card, { kind: 'artist', title: card.dataset.id, img: portrait.img });
-    });
-  });
-
   // ---------- start ----------
   await pause(); // nothing below may be cut in two: a listener that is there needs a mode that is there
   addEventListener('hashchange', () => {
@@ -193,4 +204,6 @@ async function init(data) {
   addEventListener('pagehide', () => getMode(current).stop());
   addEventListener('pageshow', (e) => { if (e.persisted) { refresh(); setMode(parseHash(location.hash)); } });
   setMode(parseHash(location.hash));
+  // What is here from an earlier visit costs nothing, so then every song is known from the start.
+  if (await catalogue.stored().catch(() => false)) ('requestIdleCallback' in globalThis ? requestIdleCallback : setTimeout)(rest);
 }
