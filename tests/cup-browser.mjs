@@ -494,6 +494,7 @@ try {
             const where = `${side}, match, ${one ? 'second' : 'first'}, ${w}x${h}`, button = `$$('.cup-pair .cup-play')[${one}]`;
             await blocked(page, button, where);
             // On the smallest phone on its side the page scrolls, with this button and without it.
+            if (w === 320) await scan(page, where);
             const fits = h > 320;
             if (fits) await bothInView(page, where);
             if (side === 'kpop') await page.shot(`blocked-match-${one}-${w}x${h}`);
@@ -546,6 +547,7 @@ try {
             await blocked(tab, `$('.cup-result .cup-play')`, where);
             assert.deepEqual(await tab.ev(`(()=>{const r=$('.cup .tap-to-play').getBoundingClientRect();return $$('.cup-words :is(h2,p,button,input)').filter(n=>n.getClientRects().length).filter(n=>{const o=n.getBoundingClientRect();return o.left<r.right-1&&o.right>r.left+1&&o.top<r.bottom-1&&o.bottom>r.top+1}).map(n=>n.className||n.tagName)})()`), [], `${where}: no words on the button`);
             await tab.shot(`blocked-champion-${kind ? 'idol' : 'song'}-${who}-${w}x${h}`);
+            if (w === 320) await scan(tab, where);
             await tapped(tab, where);
             await tab.tap('.cup-result .cup-play');
           }
