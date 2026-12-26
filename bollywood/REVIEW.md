@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 1628 / 1628; resolved 1305; flagged 4; dropped 323.
+Processed 1642 / 1642; resolved 1319; flagged 4; dropped 323.
 Artists: stars 117; voices 0; dropped 11.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -1310,6 +1310,20 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Marjaana | Baaghi 4: qhYi4mBfO2k | T-Series | Baaghi 4: Marjaana \(Song\) \| Tiger Shroff, Harnaaz, Sanjay D, Sonam B \| B Praak, Siddhaant, Sameer
 - Yaar Bichhda | Tehran: Fu75AckmoKc | Zee Music Company | Yaar Bichhda - Tehran \| John Abraham, Madhurima, Neeru Bajwa, Manushi \| Tanishk B, Afsana K, Irshad
 - Rasiya Balama | Mastiii 4: F0QC7jkogbc | Zee Music Company | Rasiya Balama - Mastiii 4\| Riteish, Vivek, Aftab, Tusshar,Elnaaz,Shreya,Ruhii\| Payal,Sanjeev Darshan
+- Galatfehmi | Nadaaniyan: ISTuc98ffS4 | Sony Music India | Galatfehmi \| Nadaaniyan \| Khushi Kapoor, Ibrahim Ali Khan \|Sachin-Jigar, Tushar, Madhubanti, Amitabh
+- Ranagalam | Good Bad Ugly: auyA6GVHbbI | T-Series Tamil | Full Video: Ranagalam \| Good Bad Ugly \| Ajith \| Trisha \| G V Prakash \| Adhik Ravichandran
+- Bas Tera Pyaar Hai | Deva: lqpjk13p77M | Zee Music Company | Bas Tera Pyaar Hai - Deva \| Shahid Kapoor & Pooja Hegde \| Vishal Mishra \| Raj Shekhar
+- Yaad Aate Hain | 120 Bahadur: SfVlHgHmcAE | Zee Music Company | Yaad Aate Hain - 120 Bahadur \| Farhan Akhtar & Raashii Khanna \| Amit Trivedi \| Javed Akhtar
+- Kaun Kinna Zaroori Si | Loveyapa: -PhFFeyOLgY | Zee Music Company | Kaun Kinna Zaroori Si - Loveyapa \| Junaid Khan, Khushi Kapoor \| Vishal M, Suyyash-Siddharth, Dhrruv
+- Sohna Mukhda | Single: y2NgVXmDZv8 | T-Series | Sohna Mukhda \(Official Video\): Aparshakti Khurana, Anupama Parameswaran \| Rochak Kohli \| Bhushan K
+- One In Crore | Mastiii 4: F7lIVLIqEM0 | Zee Music Company | One In Crore - Mastiii 4 \| Riteish,Vivek,Aftab,Arshad,Elnaaz,Shreya,Ruhii,Nargis\| Meet Bros,Mellow D
+- Mere Murshid Mere Yaara | Sarzameen: Db5PpWOH7Z8 | Saregama Music | Mere Murshid Mere Yaara \| Sarzameen \| Prithviraj S, Kajol, Ibrahim Ali Khan, Vishal Mishra, Jaani
+- Jaragandi | Game Changer: h-hj5UAa3qQ | Saregama Telugu | Jaragandi - Video Song \| Game Changer \| Ram Charan \| Kiara Advani \| Shankar \| Thaman S
+- Enna Sugam | Idli Kadai: NsHWT6H3Gbs | Saregama Tamil | Enna Sugam - Video Song \| Idli Kadai \| Dhanush, Nithya Menen \| GV Prakash Kumar
+- Dove Bhaina | Phaphey Kuttniyan: HZ6BZEDGrXc | Speed Records | Dove Bhaina \| Nachhatar Gill \| Neeru Bajwa \| Tania \| Phaphey Kuttniyan \| Latest Punjabi Song 2025
+- Bawaria | Dhadak 2: 0ttXMfckx1c | Zee Music Company | Bawaria \| Dhadak 2 \| Siddhant C, Triptii Dimri \| Tanishk Bagchi, Jubin Nautiyal, Suvarna T, Ozil D
+- Ve Mahiya | Sarzameen: u\_VaB8uXypA | Saregama Music | Ve Mahiya \| Sarzameen \| Prithviraj S, Kajol, Ibrahim Ali Khan, B Praak, Vishal K, Kausar M,25th July
+- Dil Abhi Bhara Nahin | Single: KIluU8dVuEo | Saregama Music | Dil Abhi Bhara Nahin ft. Aditi Rao Hydari & Siddharth \| Indriya by Aditya Birla Jewellery
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
