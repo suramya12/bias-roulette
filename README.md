@@ -72,7 +72,7 @@ says whether the songs can be published: broken or doubled videos, titles with "
 "SOME ARTIST | Some Song": null
 ```
 
-A link forces that video; `null` drops the song. Other options: `--refresh` (search everything again), `--retry-dropped`, `--recheck-flagged`, `--only "text"`.
+A link forces that video; `null` drops the song. Other options: `--refresh` (search everything again), `--retry-dropped`, `--recheck-flagged`, `--only "text"`, `--checked facts.json` (links in `overrides.json` whose videos were already checked are not looked up again; the format is in `scripts/checked.mjs`).
 
 The resolver rejects audio, lyric, visualizer, teaser, practice, live and broadcast uploads, prefers verified artist or label channels, and checks YouTube's embed page to see whether the video may play on other sites. Region locks can't be seen from one location; the player shows a "Watch on YouTube" link when a video fails.
 

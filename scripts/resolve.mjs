@@ -5,6 +5,7 @@
 //   node scripts/resolve.mjs --retry-dropped search dropped songs again
 //   node scripts/resolve.mjs --recheck-flagged  search flagged matches again
 //   node scripts/resolve.mjs --only "IVE"    limit to keys containing the text
+//   node scripts/resolve.mjs --checked facts.json  overrides checked before are not looked up again (scripts/checked.mjs)
 //
 // Uses yt-dlp when installed, with a paced YouTube page fallback.
 // Manual fixes live in data/overrides.json and always win.
@@ -17,6 +18,7 @@ import { extractInitialData, playability, videosFromSearch } from '../anime/scri
 import { createPageLoader } from '../anime/scripts/resolve.mjs';
 import { allSongs } from '../src/catalog.js';
 import { isVideoId } from '../src/validation.js';
+import { checkedFacts } from './checked.mjs';
 import { MAX_BYTES, TIMEOUT_MS, safeFetch } from './safe-fetch.mjs';
 import { escapeMarkdown as esc } from './safe-text.mjs';
 import { writeVideoIds } from './video-ids.mjs';
@@ -28,6 +30,7 @@ const P = (f) => path.join(root, f);
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].toLowerCase() : null;
+const checked = await checkedFacts(args);
 const CONCURRENCY = 5;
 
 const readJson = async (f, fallback) => {
@@ -223,7 +226,8 @@ async function resolveSong(song, { search, checkEmbed, requireEvidence }) {
 async function resolveOverride(key, value) {
   const id = parseId(value);
   if (!id) return { drop: `override value "${value}" is not a YouTube URL or ID` };
-  const [meta, st] = await Promise.all([oembed(id), embedStatus(id)]);
+  const known = checked.get(id);
+  const [meta, st] = known ? [known, known.ok ? 'ok' : 'blocked'] : await Promise.all([oembed(id), embedStatus(id)]);
   const flags = [];
   if (st === 'blocked') flags.push('EMBEDDING BLOCKED - will show the Watch on YouTube link');
   return { video: { id, title: meta.title || '(title unavailable)', channel: meta.channel || '', flags, source: 'override' } };
