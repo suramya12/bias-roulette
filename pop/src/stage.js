@@ -14,7 +14,8 @@
 //
 // desk
 //   engrave(band, at = 0, { soft })  Put names on the dial (dial.js, "band"). soft: fade from the names that are there.
-//   level(name, ms = 520)            How much of the dial is seen: one of LEVELS below.
+//   level(name, ms = 520)            How much of the dial is seen: one of LEVELS below. pair: only its edge, with room on it
+//                                    for a few names in zones (dial.js, "zone").
 //   hub(label, press, { off, dark }) The main button. press(event) runs on a click, and on a press on a turning dial.
 //                                    off: nothing to do now. dark: a video plays, the lights go down.
 //   spinTo(index, { least, seconds, flick })  Turn to a drawn result. flick: the speed of a hand, instead of a push.
@@ -37,7 +38,8 @@
 import { Dial, readColors, reduced } from './dial.js';
 import { mod } from './spin-motion.js';
 
-const LEVELS = ['idle', 'landed', 'watch', 'list', 'away'];
+const LEVELS = ['idle', 'landed', 'watch', 'list', 'pair', 'away'];
+const LONG = 33.6; // a marked tick, in pixels
 const DOUBLE = 450; // ms: so far apart are two presses that both count
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
@@ -48,27 +50,27 @@ const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
  *    nameX, nameW, nameB (where the name ends below), line (the height of the pointer) and pictureW }
  */
 export function layout(level, W, H, { top = 0, left = 0 } = {}) {
-  const side = W > H * 1.05, short = side && H < 520, names = level === 'idle' || level === 'landed' ? 1 : 0;
+  const side = W > H * 1.05, short = side && H < 520, pair = level === 'pair', names = level === 'idle' || level === 'landed' || pair ? 1 : 0, long = pair ? 20 : LONG;
   if (!side) {
     const wide = W >= 600, tight = H < 720, head = 104 + top, R = Math.max(W * 1.25, 440), low = H < 800 && !names; // on a phone that is not tall the dial sinks when there is something to read above it
-    const hubTop = H - (low ? clamp(H * 0.12, 64, 88) : clamp(H * 0.2, 112, 184));
-    const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), away: H + 60 }[level] ?? hubTop - (low ? 40 : 54);
-    const out = names ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
+    const hubTop = H - (pair ? clamp(H * 0.128, 72, 132) : low ? clamp(H * 0.12, 64, 88) : clamp(H * 0.2, 112, 184));
+    const rim = { idle: Math.max(H * 0.55, head + 150), landed: hubTop - (tight ? 72 : 86), pair: hubTop - (wide ? 58 : 50), away: H + 60 }[level] ?? hubTop - (low ? 40 : 54);
+    const out = names && !pair ? (tight ? 30 : 40) : 12, x = wide ? 48 : 24;
     return {
-      geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, names, out, label: wide ? 17 : 14, mark: 15, wordX: W / 2, wordY: (hubTop + H) / 2 },
+      geo: { up: true, cx: W / 2, cy: rim + R, R, hub: rim + R - (level === 'away' ? H + 90 : hubTop), pitch: wide ? 24 : 20, long, names, out, label: wide ? 17 : 14, mark: 15, wordX: W / 2, wordY: (hubTop + H) / 2 },
       area: { side, short, tight, wide, head, x, w: W, h: (level === 'away' ? H : rim - out - 8) - head, nameX: x, nameW: Math.min(W - 48, 720), nameB: rim - out - 16, line: rim, pictureW: Math.min(W, 500) },
     };
   }
-  const head = (short ? 56 : 88) + top, hubW = short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
+  const head = (short ? 56 : 88) + top, hubW = pair ? clamp(W * 0.145, 132, 236) : short ? Math.max(140, W * 0.17) : Math.min(236, W * 0.165), hubX = W - hubW;
   const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = (short ? 24 : 64) + left, edge = hubX - (short ? 44 : 72);
-  const rim = { idle: W * 0.61, away: W + 60 }[level] ?? edge;
+  const rim = { idle: W * 0.61, pair: hubX - long - 24 - clamp(W * 0.078, 72, 132), away: W + 60 }[level] ?? edge;
   // A photo is 500 pixels wide, so it is never shown larger.
   const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 44 : 64)) * 0.8); // with room for the line under it
   const nameX = level === 'landed' ? x + pictureW + (short ? 24 : 40) : x;
   return {
-    geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, names: level === 'idle' ? 1 : 0, out: names ? rim - nameX : 16,
+    geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, long, names: level === 'idle' || pair ? 1 : 0, out: names && !pair ? rim - nameX : 16,
       label: short ? 14 : 17, mark: short ? 14 : 17, wordX: W - hubW / 2 + (short ? 4 : 8), wordY: line },
-    area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - (short ? 34 : 42), /* the letters stand outside the rim */ h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
+    area: { side, short, tight: false, wide: true, head, x, w: level === 'away' ? W : rim - (pair ? 40 : short ? 34 : 42), /* the letters stand outside the rim */ h: H - head, nameX, nameW: rim - nameX - (level === 'idle' ? 56 : 28), nameB: line, line, pictureW },
   };
 }
 

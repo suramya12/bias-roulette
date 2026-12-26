@@ -1,9 +1,12 @@
-// Pieces that the match, the bracket and the result share. All text from the data goes in with textContent.
+// Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
 import * as G from '../game.js';
-import { artistModel, button, creditLine, el, songModel } from '../cards.js';
-import { IMAGE_HOSTS, safeUrl, videoThumbnail } from '../../../src/validation.js';
+import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
+import { FAMILY, bare, fitName, fitPoster } from '../type.js';
+import { linesOf } from '../dial.js';
+import { photoOf } from '../picture.js';
+import { videoThumbnail } from '../../../src/validation.js';
 import { codeOf } from './link.js';
-import { drawEntrants } from './rules.js';
+import { SIZES, drawEntrants } from './rules.js';
 
 export { button, el };
 
@@ -12,12 +15,14 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 /**
  * What a cup can be drawn from, and what stands behind each code of a link.
- * An entrant: { code, kind, id, title, by, detail, video, still | photo, credit }, or { code, gone: true, title }
- * for one that is not in the deck any more.
+ * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
+ * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
+ * the deck any more.
  */
 export function createDeck({ config, deck, songsById, portraits }) {
+  const chart = deck.songs.filter((s) => s.o <= 100);
   const pools = {
-    song: { items: deck.songs, id: (s) => s.id, best: deck.songs.filter((s) => s.o <= 100), key: (s) => s.by },
+    song: { items: deck.songs, id: (s) => s.id, best: chart, key: (s) => s.by },
     artist: {
       items: deck.artists, id: (a) => a.name,
       best: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS),
@@ -29,49 +34,117 @@ export function createDeck({ config, deck, songsById, portraits }) {
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) return { code, kind, gone: true, title: 'No longer in the deck' };
-    const songs = kind === 'artist' ? G.wheelSongs(item, songsById, 99) : null;
-    const portrait = kind === 'artist' ? portraits[item.name] : null;
-    const m = kind === 'song' ? (config.songModel ?? songModel)(item, {}) : (config.artistModel ?? artistModel)(item, portrait, songs);
-    const song = songs ? songs[0] : item;
+    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
+    if (kind === 'song') {
+      const model = (config.songModel ?? songModel)(item, {});
+      // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
+      const from = item.show ?? item.film ?? '', { singers = [] } = item, singer = singers.length > 2 ? `${singers[0]} and ${singers.length - 1} more` : item.by?.replaceAll(' \u00B7 ', ', ');
+      const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
+      return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
+    }
+    const songs = G.wheelSongs(item, songsById, 99), portrait = portraits[item.name], [song] = songs;
+    const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
     return {
-      code, kind, id: m.id, title: m.title, detail: m.detail,
-      by: songs && !item.group ? `“${song.t}”` : m.by, // a kind ("Star", "Solo artist") says nothing here; the song that plays does
-      video: song.id, song,
-      ...(m.yt ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo: safeUrl(m.img, IMAGE_HOSTS), portrait }),
+      code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
+      // a kind ("Star", "Solo artist") says nothing here; the song that plays does
+      by: item.group ? model.by : bare(song.t),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {
-    entrant, noun,
+    entrant,
     plural: (kind) => `${noun[kind]}s`,
     label: (kind) => capital(`${noun[kind]}s`),
+    people: (kind) => kind === 'artist' && config.photos !== false,
     has: (kind, code) => byCode[kind].has(code),
+    /** How many a cup of this kind can be drawn from, and the largest cup that is not larger than `size`, or null. */
+    count: (kind) => pools[kind].best.length,
+    fits: (kind, size = Infinity) => SIZES.findLast((n) => n <= size && n <= pools[kind].best.length) ?? null,
     draw: (kind, size, rand) => drawEntrants(pools[kind].best, size, pools[kind].key, rand).map((item) => codeOf(pools[kind].id(item))),
     waitsForPhotos: () => config.photos !== false && !Object.keys(portraits).length,
   };
 }
 
-/** The picture of an entrant: a video still, whole and untouched, or a photo. */
-export function picture(who, { small = false } = {}) {
-  const box = el('span', `cup-pic${who.photo ? ' photo' : ''}`);
-  const src = who.still ?? (small ? who.photo?.replace(/\/(960|500)px-/, '/330px-') : who.photo);
-  if (!src) return box;
-  const img = el('img');
-  Object.assign(img, { alt: '', decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
-  img.addEventListener('error', () => img.remove(), { once: true });
+// ---------- pictures ----------
+/** The words of a black sleeve: the titles of an artist, or one name, as large as they go. */
+function words(box, titles, { w, h }) {
+  const pad = Math.min(w, h) < 180 ? 8 : 16, { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
+  const list = el('span', size ? 'poster running' : 'poster', ...blocks.flatMap(({ at, size: own, lines }) => {
+    const line = el('span', '', ...lines.flatMap((part, i) => (i && !size ? [el('br'), part] : [part])));
+    if (own) line.style.fontSize = `${own}px`;
+    line.classList.toggle('dim', !!size && at % 2 === 1);
+    return size ? [line, ' '] : [line];
+  }));
+  if (size) list.style.fontSize = `${size}px`;
+  box.classList.add('words');
+  box.style.padding = `${pad}px`;
+  box.replaceChildren(list);
+}
+const pictureOf = (who) => who.still ?? who.photo;
+const image = () => Object.assign(new Image(), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
+/** Half of the screens show more pixels than the small still has. The large one is there for nine videos in ten. */
+function sharpen(img, who, w) {
+  if (!who.still || w * devicePixelRatio < 400 || navigator.connection?.saveData) return;
+  const large = image();
+  // Only the same picture: where there is no large one YouTube sends a grey stand-in, and an old video may have another shape.
+  large.addEventListener('load', () => { if (large.naturalWidth >= 640 && Math.abs(large.naturalWidth / large.naturalHeight - 16 / 9) < 0.02) large.decode().then(() => img.isConnected && img.replaceWith(large), () => {}); }, { once: true });
+  large.src = who.still.replace('mqdefault', 'maxresdefault');
+}
+/** Put the picture of an entrant into a box of this size: a still, whole and untouched, a photo, or the words. */
+export function fill(box, who, size) {
+  const src = pictureOf(who), plain = () => words(box, who.songs ?? [who.name.toUpperCase()], size);
+  box.classList.remove('words');
+  box.classList.toggle('photo', !!who.photo);
+  box.style.padding = '';
+  // the words are below already
+  if (who.gone) { box.replaceChildren(); return; }
+  if (!src) { plain(); return; }
+  const img = image();
+  img.addEventListener('error', () => { if (img.isConnected) plain(); }, { once: true });
+  img.addEventListener('load', () => sharpen(img, who, size.w), { once: true });
   img.src = src;
-  box.append(img);
-  return box;
+  box.replaceChildren(img);
 }
+/** Ask for a picture before it is needed. */
+export const preload = (who) => { if (pictureOf(who)) image().src = pictureOf(who); };
 
-/** What is printed on a sleeve: picture, title, artist. */
-export function sleeveFace(who, options) {
-  const text = el('span', 'cup-text', el('strong', '', who.title));
-  if (who.by) text.append(el('small', '', who.by));
-  if (who.detail) text.append(el('small', 'cup-detail', who.detail));
-  return [picture(who, options), text];
+/** Who took the photo and under which licence, in two parts: on a phone each has a line of its own, and only a long name is cut. */
+export function creditOf(who) {
+  if (!who.photo) return null;
+  const line = creditLine(who.portrait), from = el('span', 'cup-from'), rest = el('span'), licence = line.querySelector('.licence'), link = line.querySelector('a');
+  if (link) link.title = link.textContent;
+  let part = from;
+  for (const node of [...line.childNodes]) { if (node === licence) part = rest; part.append(node); }
+  line.append(from, rest);
+  return line;
 }
-export const creditOf = (who) => (who.photo && who.portrait ? creditLine(who.portrait) : null);
-
+export const card = (who) => makeCard(who.model);
 /** "Dynamite by BTS", for screen readers and labels. */
-export const spoken = (who) => (who.by && who.kind === 'song' ? `${who.title} by ${who.by}` : who.title);
+export const spoken = (who) => (who.kind === 'song' && who.song?.by ? `${who.title} by ${who.song.by}` : who.title);
+
+// ---------- text that is measured before it is on the page ----------
+const pen = document.createElement('canvas').getContext('2d');
+/** How many lines this text takes. Infinity: one of its words is wider than a line. */
+export function linesIn(text, w, font) {
+  pen.font = `${font} ${FAMILY}`;
+  const lines = linesOf(pen, text, w);
+  return lines.some((line) => pen.measureText(line).width > w) ? Infinity : lines.length;
+}
+/** Lengths in pixels for the styles: { pw: 120 } -> --pw. Rounded down, so that two that fit side by side still do. */
+export const setSizes = (node, sizes) => { for (const [name, value] of Object.entries(sizes)) node.style.setProperty(`--${name}`, `${Math.floor(value * 10) / 10}px`); };
+/** What the button beside a video says. */
+export function setPlay(node, on, who) {
+  node.textContent = on ? 'Close' : 'Play';
+  node.setAttribute('aria-label', `${node.textContent} ${spoken(who)}`);
+}
+/** From here to its place. For animate(). */
+export const slide = (from) => [{ transform: from, opacity: 0 }, { transform: 'none', opacity: 1 }];
+export const EASE = 'cubic-bezier(.2,.8,.3,1)';
+/** The title of an entrant in a column: one line when it fits at the size of a phone, two when it is large. -> as fitName() */
+export const titleIn = (who, w, top) => fitName(who.name, { w, h: top * (top < 40 ? 1.1 : 2.1), top });
+/** Lines as they were measured, for an element whose text does not wrap by itself. */
+export function writeLines(node, { size, lines, long }) {
+  node.classList.toggle('long', long);
+  node.style.fontSize = `${size}px`;
+  node.replaceChildren(...lines.flatMap((line, i) => [...(i ? [' '] : []), el('span', '', line)]));
+}

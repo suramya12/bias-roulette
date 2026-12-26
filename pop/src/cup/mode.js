@@ -1,10 +1,12 @@
 // Bias Cup as a mode (../modes.js has the interface). The game itself is in view.js and loads with its
 // styles when a visitor opens the tab, so the other modes pay nothing for it.
+import { button, el } from '../cards.js';
+
 let game = null;
 
 function styles() {
   return new Promise((resolve, reject) => {
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('./cup.css', import.meta.url).href });
+    const link = Object.assign(el('link'), { rel: 'stylesheet', href: new URL('./cup.css', import.meta.url).href });
     link.addEventListener('load', resolve, { once: true });
     link.addEventListener('error', () => { link.remove(); reject(new Error('Could not load the styles of the cup')); }, { once: true });
     document.head.append(link);
@@ -13,8 +15,8 @@ function styles() {
 
 export const cupMode = {
   id: 'cup',
-  label: 'Cup', level: 'list', hub: 'Can’t choose',
-  markup: () => '<p class="cup-load" role="status"></p>',
+  label: 'Cup', level: 'pair', hub: 'Can’t choose',
+  markup: () => '<p class="cup-load" role="status" hidden></p>',
   mount(section, context) {
     let wanted = null, stopped = false, view = null;
     const load = async () => {
@@ -24,9 +26,13 @@ export const cupMode = {
         if (!stopped) view.resume(wanted);
       } catch (error) {
         console.warn('Could not load the cup.', error);
-        const retry = Object.assign(document.createElement('button'), { className: 'text-btn', type: 'button', textContent: 'Retry' });
+        const notice = section.querySelector('.cup-load');
+        if (!notice) return;
+        notice.hidden = false;
+        notice.classList.add('notice');
+        const retry = button('text-btn', 'Retry');
         retry.addEventListener('click', load, { once: true });
-        section.querySelector('.cup-load')?.replaceChildren('The cup did not load. Check the connection, then ', retry);
+        notice.replaceChildren(el('strong', '', 'The cup did not load.'), ' Check the connection, then ', retry);
       }
     };
     game = {
