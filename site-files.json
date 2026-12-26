@@ -13,6 +13,7 @@
   "src/fonts/",
   "src/look.css",
   "src/auto-advance.js",
+  "src/daily.js",
   "src/events.js",
   "src/landing-redirect.js",
   "src/passport.js",
