@@ -2,7 +2,8 @@
 // A few hundred names at a time cost a slow phone less than one frame can be late without being noticed; 1,800 at once do not.
 import { el } from './cards.js';
 
-const CHUNK = 120, AHEAD = 1200; // names at a time, and how many pixels before the end the next ones come
+// Names at a time, and how many pixels before the end the next ones come.
+const CHUNK = 120, AHEAD = 1200;
 
 /**
  * box: the element the names go into. root: what scrolls. press(item) runs when a name is pressed.
@@ -42,7 +43,8 @@ export function createNameList(box, root, press) {
     stretch();
     if (atEnd) root.scrollTop = root.scrollHeight;
     if (!near) return;
-    watch.unobserve(end); // told again when the end is still near
+    // Told again when the end is still near.
+    watch.unobserve(end);
     if (drawn < items.length) watch.observe(end);
   }, { root, rootMargin: `0px 0px ${AHEAD}px` });
   box.addEventListener('click', ({ target }) => { const node = target.closest('.name-btn'); if (node) press(items[node.dataset.at], node); });

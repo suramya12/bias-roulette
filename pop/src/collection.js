@@ -17,12 +17,14 @@ import { bare, byLetter, initial, split } from './type.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
-const PAGE = 60; // cards at a time: a large collection must not block the page or the search on a slow phone
+// Cards at a time: a large collection must not block the page or the search on a slow phone.
+const PAGE = 60;
 const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
 
 /** Accent-free, case-free text for searching. */
 const fold = (s) => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
-const count = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ','); // toLocaleString takes 80 ms on a slow phone the first time
+// toLocaleString takes 80 ms on a slow phone the first time.
+const count = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 
 const markup = () => `
   <div class="col-list">
@@ -77,10 +79,14 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   };
   const missing = createNameList($('#colMissing'), section, spinFor), rest = createNameList($('#colRest'), section, spinFor);
 
-  let show = 'a';       // which list: a, s or t
-  let opened = null;    // the address of the page on show: 'a.IU'
-  let left = false;     // the visitor went to another mode with this page open
-  let drawn = null;     // what the list shows: nothing is drawn again without a reason
+  // Which list: a, s or t.
+  let show = 'a';
+  // The address of the page on show: 'a.IU'.
+  let opened = null;
+  // The visitor went to another mode with this page open.
+  let left = false;
+  // What the list shows: nothing is drawn again without a reason.
+  let drawn = null;
   let sets = [];
   passport.loadSets().then((all) => { sets = all.filter((set) => set.side === side || set.side === 'bridge'); if (show === 't') { drawn = null; refresh(); } });
 
@@ -157,8 +163,10 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
 
   // ---------- the page of one artist, song or set ----------
   const wonNow = () => { const { a, s } = cards(); return a.length + s.length; };
-  let won = 0; // how many cards there were when the page was drawn
-  let scrolled = 0, height = 0, from = null; // where the list was, which button opened this page, and how high that stood
+  // How many cards there were when the page was drawn.
+  let won = 0;
+  // Where the list was, which button opened this page, and how high that stood.
+  let scrolled = 0, height = 0, from = null;
   const heightOf = (node) => node.getBoundingClientRect().top;
   function hub(what) {
     desk.hub(what?.label ?? '', what?.press ?? null, { dark: !!what?.dark });
@@ -198,7 +206,8 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     h2.classList.toggle('long', name.length > 22);
     $('#colItem .by').textContent = by;
   }
-  let hubOf = null; // the hub of this page, which goes dark while a video is there
+  // The hub of this page, which goes dark while a video is there.
+  let hubOf = null;
   let current = null;
   const markPlaying = () => { for (const li of $('#colSongs').children) li.classList.toggle('playing', li.dataset.id === current.id); };
   function play(song) {
@@ -276,11 +285,13 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     render();
     section.scrollTop = scrolled;
     const back = from?.isConnected ? from : [...section.querySelectorAll('.col-list [data-open]')].find((node) => node.dataset.open === id);
-    if (from && back) section.scrollTop += heightOf(back) - height; // cards out of sight have an estimated height, so the number alone is not the place
+    // Cards out of sight have an estimated height, so the number alone is not the place.
+    if (from && back) section.scrollTop += heightOf(back) - height;
     from = null;
     (back ?? $('[data-show][aria-pressed=true]') ?? search).focus({ preventScroll: true });
   }
-  let came = null; // what has the keyboard then: the browser moves it to the section, because the address names it
+  // What has the keyboard then: the browser moves it to the section, because the address names it.
+  let came = null;
   /** Out of the page: the same as Back in the browser, when that leads to the list. */
   function back() {
     const listed = history.state?.list;

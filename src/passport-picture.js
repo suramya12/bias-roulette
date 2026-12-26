@@ -5,7 +5,8 @@ import { drawWhole } from '../pop/src/dial.js';
 import { byLetter } from '../pop/src/type.js';
 
 const W = 1080, H = 1350, FONT = '"Instrument Sans", system-ui, sans-serif';
-const COLORS = { ground: '#e6e8ea', face: '#f8f9f9', ink: '#14171a', mid: '#53595f' }; // the same picture for everybody, in the light
+// The same picture for everybody, in the light.
+const COLORS = { ground: '#e6e8ea', face: '#f8f9f9', ink: '#14171a', mid: '#53595f' };
 const SIDES = [
   { id: 'kpop', label: 'K-pop', storage: 'kpop', color: '#d81e62' },
   { id: 'pop', label: 'Pop & Latin', storage: 'encore', color: '#cf4206' },
