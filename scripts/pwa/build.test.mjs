@@ -162,6 +162,32 @@ test('the manifest and its icons', async () => {
   }
 });
 
+test('the pictures of the project have the size and the colours they say', async () => {
+  const size = (png) => `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+  assert.equal(size(site.files.get('og.png')), '1200x630');
+  const home = text('index.html');
+  for (const [name, content] of [['width', 1200], ['height', 630]]) assert.ok(home.includes(`property="og:image:${name}" content="${content}"`), name);
+  assert.equal(size(await readFile(path.join(root, '.github/social-preview.png'))), '1280x640', 'the size GitHub asks for');
+  // The first thing an installed copy shows is its background: that of the page, not a dark flash before a light one.
+  const manifest = JSON.parse(text('manifest.webmanifest')), ground = home.match(/theme-color" content="(#\w+)" media="\(prefers-color-scheme: light\)"/)[1];
+  assert.deepEqual([manifest.background_color, manifest.theme_color], [ground, ground]);
+  assert.match(await readFile(path.join(root, 'src/look.css'), 'utf8'), new RegExp(`--ground: ${ground}`));
+});
+
+test('an address that leads nowhere gets a page of the site: one file, with links to every side', () => {
+  const page = text('404.html'), base = new URL(text('index.html').match(/og:url" content="([^"]+)"/)[1]).pathname;
+  assert.doesNotMatch(page, /{{|<script/, 'every place is filled, and it needs no script');
+  // It is shown at any address, so nothing in it may be relative.
+  const named = [...page.matchAll(/(?:href="|url\(")([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(named.length >= 7);
+  for (const name of named) {
+    assert.ok(name.startsWith(base), name);
+    const file = name.slice(base.length);
+    assert.ok(site.files.has(/(?:^|\/)$/.test(file) ? `${file}index.html` : file), name);
+  }
+  assert.deepEqual([...page.matchAll(/<a href="[^"]+">([^<]+)/g)].map((m) => m[1]), ['Home', 'K-pop', 'Pop &amp; Latin', 'Anime', 'Bollywood']);
+});
+
 test('the offline copy of a page holds all it needs and nothing of the other sides', () => {
   assert.deepEqual(Object.keys(site.offline).sort(), ['', 'anime/', 'bollywood/', 'kpop/', 'pop/']);
   for (const [address, { name, files, seen }] of Object.entries(site.offline)) {

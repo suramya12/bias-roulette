@@ -108,6 +108,11 @@ test('a side that was never visited says so without a connection, and leads to t
   const text = await start({ caches: store, network: down })('kpop/', { mode: 'navigate' });
   assert.match(text, /K-pop opens without one after you have visited it once online/);
   assert.deepEqual([...text.matchAll(/<a href="([^"]+)">([^<]+)/g)].map((m) => m.slice(1)), [['/bias-roulette/pop/', 'Pop &amp; Latin']]);
+  assert.match(text, /<html lang="en" data-side="kpop">/, 'in the colour of the side that was asked for');
+  assert.doesNotMatch(text, /{{|undefined/);
+  const none = await start({ caches: storage(), network: down })('', { mode: 'navigate' });
+  assert.match(none, /The home page opens without one/);
+  assert.doesNotMatch(none, /{{|undefined|Ready now|<li>/, 'nothing is ready yet, and nothing says it is');
 });
 
 test('damaged storage never stands between a visitor and the site', async () => {

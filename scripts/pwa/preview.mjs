@@ -36,7 +36,8 @@ export async function servePages({ root, port = 0, base = '/bias-roulette/' }) {
     if (file !== site.root && !file.startsWith(site.root + path.sep)) return end(404);
     let body;
     try { body = await readFile(file); } catch (error) {
-      return end(...(error.code === 'EISDIR' ? [301, { Location: `${pathname}/` }] : [404]));
+      if (error.code === 'EISDIR') return end(301, { Location: `${pathname}/` });
+      return end(404, { 'Content-Type': TYPES['.html'] }, await readFile(path.join(site.root, '404.html')).catch(() => ''));
     }
     const type = path.extname(file), tag = `"${createHash('sha256').update(body).digest('hex').slice(0, 16)}"`;
     const headers = { 'Content-Type': TYPES[type] ?? 'application/octet-stream', ETag: tag };

@@ -60,6 +60,7 @@ body > header[data-co-room*="2"]:not(.top) { gap: 8px; }
 .co-name b::after { content: " "; }
 .co-text { display: block; margin-top: 4px; color: var(--mid); font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .co-row:is([data-status=failed], [data-status=missing]) .co-text { color: var(--ink); }
+.co-btn:not(.choice-btn):focus-visible { outline-offset: 0; } /* clear of the line above */
 .co-actions { margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 24px; }
 .co-row progress { display: block; width: 100%; height: 3px; margin-top: 8px; border: 0; appearance: none; background: var(--rule); }
 .co-row progress::-webkit-progress-bar { background: var(--rule); }
@@ -80,6 +81,7 @@ html:has(.co-panel[open]) { overflow: hidden; } /* the page behind it stays wher
 .co-body section:first-of-type:not([hidden]), .co-body section[hidden]:first-of-type + section { margin-top: 16px; }
 .co-body section h3 { flex: 1 0 100%; margin: 0; }
 .co-body section .co-text { font-size: 14px; }
+.co-body section .co-head h3 { margin-bottom: 4px; }
 .co-head { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: center; }
 .co-body section:first-of-type h3 { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .co-head .choice-btn { font-variant-numeric: tabular-nums; }

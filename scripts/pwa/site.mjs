@@ -3,12 +3,14 @@
 //     and a new build can never meet an old file; every file is also there under its own name, for older links
 //   - each side's data holds only the songs that can be won
 //   - pages say up front what they will need (preload)
+//   - 404.html is for an address that leads nowhere (plain.mjs)
 //   - sw.js keeps a copy of the pages a visitor opened, for use without a connection (worker.js explains how)
 // Same input, same bytes: nothing here depends on the time, the computer or the order of a folder listing.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { basePath, plainPages } from './plain.mjs';
 import { kind, mapRefs, namesIn, relative, target } from './refs.mjs';
 import { comments, dropComments, slimData, slimPortraits } from './slim.mjs';
 
@@ -161,7 +163,8 @@ export async function buildFiles({ root, worker = true }) {
   const kept = new Map(), offline = {};
   const address = (page) => page.replace(/(^|\/)index\.html$/, '$1');
   const manifest = JSON.parse(files.get('manifest.webmanifest'));
-  for (const page of pages) {
+  const place = (page) => manifest.shortcuts.findIndex(({ url }) => url === address(page)); // home first, then the sides as the game lists them
+  for (const page of [...pages].sort((a, b) => place(a) - place(b))) {
     const all = closure([page, ...added], deps).filter((file) => file !== page);
     const named = new Set(all.concat(page).filter((file) => kind(file) !== 'css').flatMap((file) => [...refs.get(file)]));
     const parts = { files: [...plain.get(page)], seen: [] };
@@ -173,9 +176,13 @@ export async function buildFiles({ root, worker = true }) {
   }
   const copies = Object.fromEntries([...kept].sort(([a], [b]) => byName(a, b)).map(([file, body]) => [file, sha(body).slice(0, 16)]));
   const code = (await readFile(worker ? WORKER : NO_WORKER, 'utf8')).replace(/\r\n/g, '\n');
-  const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code).slice(0, 12);
-  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline };
-  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES)__/g, (key) => JSON.stringify(fill[key], null, 1)));
+  const { offline: noConnection, notFound } = await plainPages({
+    base: basePath(files.get('index.html')), font: names.get('src/fonts/InstrumentSans.woff2'), icon: names.get('favicon.svg'), sides: manifest.shortcuts,
+  });
+  out.set('404.html', notFound);
+  const build = sha([...out].map(([file, body]) => `${file} ${sha(body)}\n`).sort().join('') + code + noConnection).slice(0, 12);
+  const fill = { __BUILD__: build, __COPIES__: copies, __PAGES__: offline, __OFFLINE__: noConnection };
+  out.set('sw.js', dropComments(code).replace(/__(?:BUILD|COPIES|PAGES|OFFLINE)__/g, (key) => JSON.stringify(fill[key], null, 1)));
   const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   out.set('build.json', `${JSON.stringify({ name: 'bias-roulette', version, build })}\n`);
   return { files: new Map([...out].sort(([a], [b]) => byName(a, b))), build, copies: worker ? copies : {}, offline: worker ? offline : {} };
