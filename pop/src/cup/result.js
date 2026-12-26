@@ -41,14 +41,14 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     const said = el('p', 'cup-said');
     said.setAttribute('role', 'status');
     const box = el('div', 'cup-pic'), screen = el('div', 'cup-screen', box), actions = el('div', 'pairs cup-actions');
-    shown = { title, name, said, screen, box, kind, cup, by, entrants, champion, end, people, compared: !!friend };
+    shown = { title, name, said, screen, box, peek, kind, cup, by, entrants, champion, end, people, compared: !!friend };
 
     const play = champion.video ? button('text-btn cup-play', '', () => watch(champion)) : null;
     if (play) setPlay(play, false, champion);
     shown.play = play;
     actions.append(...(peek ? [button('text-btn pull', 'Play it yourself', onPlay)] : sending(friend)), ...(play ? [play] : []));
     const verdict = friend ? el('p', 'cup-agree', agreeIn(compared(cup, friend, entrants), entrants[resultOf(friend).champion])) : null;
-    const hero = el('div', 'cup-hero', screen, el('div', 'cup-words', title, champion.by ? el('p', 'cup-by', champion.by) : null, verdict, actions, said, people ? creditOf(champion) : null));
+    const hero = el('div', 'cup-hero', screen, el('div', 'cup-words', title, champion.by ? el('p', 'cup-by', champion.by) : null, verdict, actions, shown.field ?? null, said, people ? creditOf(champion) : null));
 
     const path = el('ol', 'cup-path', ...end.path.map(({ size: left, beat }) => el('li', '', el('span', '', roundName(left)), el('span', 'cup-beat', 'beat ', el('b', '', entrants[beat].name)))));
     const songs = el('div', 'cup-songs');
@@ -66,10 +66,10 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
   function lay() {
     const area = context.desk(section).area;
     if (!shown || !area) return;
-    const { champion, people, compared: both, name, box } = shown, tight = area.tight || area.short;
+    const { champion, people, compared: both, name, box, peek } = shown, tight = area.tight || area.short;
     // What stands with the name: the line above it, who it is by, the buttons and what they say.
-    const below = (tight ? 122 : 160) + (champion.by ? (tight ? 24 : 32) : 0) + (both ? (tight ? 48 : 64) : 0) + (people && !area.side ? 24 : 0);
-    const at = heroLayout(area, { people, below });
+    const below = (tight ? 122 : 160) + (peek ? 0 : 44) + (champion.by ? (tight ? 24 : 32) : 0) + (both ? (tight ? 48 : 64) : 0) + (people && !area.side ? 24 : 0);
+    const at = heroLayout(area, { people: people && !player, below, film: !!player });
     setSizes(node, { hw: at.w, hh: at.h, hx: at.x ?? 0 });
     node.classList.toggle('beside', at.beside);
     writeLines(name, fitName(champion.name, at.name));
@@ -78,15 +78,14 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   // ---------- link and picture ----------
   function sending(friend) {
-    const { said, kind, cup, by } = shown;
+    const { kind, cup, by } = shown;
     const url = linkTo(encodeCup(kind, cup, by), { page: location, published: document.querySelector('meta[property="og:url"]')?.content });
+    const field = Object.assign(el('input', 'cup-link'), { type: 'text', readOnly: true, value: url });
+    field.setAttribute('aria-label', 'Link to this cup');
+    field.addEventListener('focus', () => field.select());
+    shown.field = field;
     const copy = async () => {
-      try { await navigator.clipboard.writeText(url); tell('Link copied. Your friend plays the same cup and sees where you agree.'); } catch {
-        const field = Object.assign(el('input', 'cup-link'), { type: 'text', readOnly: true, value: url });
-        field.setAttribute('aria-label', 'Link to this cup');
-        said.replaceChildren('Copy this link. ', field);
-        field.select();
-      }
+      try { await navigator.clipboard.writeText(url); tell('Link copied. Your friend plays the same cup and sees where you agree.'); } catch { field.focus(); tell('Copy the marked link.'); }
     };
     const send = button('text-btn pull', friend ? 'Send yours back' : 'Send to a friend', async () => {
       if (!navigator.share) { copy(); return; }
@@ -123,11 +122,10 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     screen.replaceChildren(host);
     setPlay(play, on, who);
     node.classList.toggle('has-video', on);
-    if (on) {
-      section.scrollTop = 0;
-      player = createPlayer(host);
-      player.play(who.video);
-    }
+    if (on) player = createPlayer(host);
+    // the size first, then the video
+    lay();
+    if (on) { section.scrollTop = 0; player.play(who.video); }
     onWatch(on);
   }
 

@@ -1,4 +1,4 @@
-// Behind the name of the round: another cup (how many, of what), the way back to one that was begun, and the bracket.
+// Behind "Cups": another cup (how many, of what), the way back to one that was begun, and the bracket.
 // Also what it shares with the other screens: the bar with one mark for every match, and pairs of names.
 import { SIZES, bracket, match, matchCount, roundName } from './rules.js';
 import { button, el } from './parts.js';

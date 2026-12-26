@@ -3,7 +3,7 @@
 // only motion, so a reload or another mode in the middle of it loses nothing.
 //
 // One of three screens is there: an opening (a friend's cup, a link that does not work), the match, or the result. On all
-// of them the hub is the one thing to press. What is needed now and then is in the sheet behind the name of the round.
+// of them the hub is the one thing to press. What is needed now and then is in the sheet behind "Cups".
 import { reduced } from '../cards.js';
 import { showToast } from '../../../src/toast.js';
 import { choose, createCup, isDone, match, roundName, undo } from './rules.js';
@@ -22,7 +22,6 @@ const LEAVE = 150, ENTER = 200;
 const SAID = 1000;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 200;
-const CHEVRON = '<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
 export function createView(section, context) {
   const { config, sound, win, createPlayer } = context, desk = context.desk(section);
@@ -33,16 +32,14 @@ export function createView(section, context) {
   // ---------- the page ----------
   const live = el('p', 'sr-only');
   live.setAttribute('role', 'status');
-  const round = el('span'), more = button('cup-round', '', openSheet);
-  more.append(round);
-  more.insertAdjacentHTML('beforeend', CHEVRON);
+  const heading = el('h2', 'cup-round'), more = button('text-btn cup-more', 'Cups', openSheet);
   more.setAttribute('aria-haspopup', 'dialog');
-  const count = el('span', 'cup-count'), corner = el('span', 'cup-corner'), heading = el('h2', '', more);
+  const count = el('span', 'cup-count'), corner = el('span', 'cup-corner');
   const undoButton = button('text-btn cup-undo', 'Undo', takeBack), lastButton = button('text-btn cup-last', 'Last cup', goBack);
   const rail = createRail(), sides = [0, 1].map(createSide);
   const video = el('div', 'cup-video'), pair = el('div', 'cup-pair', sides[0].node, sides[1].node);
   video.hidden = true;
-  const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner), rail.node, video, pair);
+  const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner, more), rail.node, video, pair);
   const opening = el('div', 'cup-opening');
   const wheel = createWheel(desk, { onPress: () => cannotChoose() });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
@@ -95,7 +92,6 @@ export function createView(section, context) {
   // ---------- one match ----------
   const say = (text) => { live.textContent = text; };
   const place = ({ index, of }) => (of === 1 ? '' : `${index + 1} of ${of}`);
-  const question = () => (game().kind === 'song' ? 'Which one stays?' : config.noun === 'title' ? 'Which one next?' : 'Whose video next?');
 
   /** Everything that depends on the window: from numbers alone, before the browser lays anything out. */
   function lay() {
@@ -108,7 +104,7 @@ export function createView(section, context) {
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
-    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large })) stage.classList.toggle(name, on);
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, narrow: area.w < 350, slim: area.w < 300 })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);
@@ -165,7 +161,7 @@ export function createView(section, context) {
     result.clear();
     show('match');
     const m = match(cup), gone = m.pair.map((slot) => entrants[slot].gone);
-    round.textContent = roundName(m.size);
+    heading.textContent = roundName(m.size);
     count.replaceChildren(...(place(m) ? [el('span', 'sr-only', 'Match '), place(m)] : []));
     rail.render(cup);
     turnCorner();
@@ -199,8 +195,7 @@ export function createView(section, context) {
     const next = game().cup.picks.length ? undoButton : store.waiting() ? lastButton : null;
     if (next && corner.firstChild === next) return;
     if (next === lastButton) lastButton.setAttribute('aria-label', `Last cup. ${placeOf(store.waiting().cup)}`);
-    corner.replaceChildren(next ?? question());
-    stage.classList.toggle('is-first', !next);
+    corner.replaceChildren(next ?? el('span', 'cup-ask', 'Choose one'));
   }
 
   /** The next two come in from their sides, and the last rounds announce themselves. */

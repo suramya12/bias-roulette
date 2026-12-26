@@ -115,9 +115,9 @@ try {
         await until(`(()=>{const c=()=>JSON.parse(localStorage.getItem('${page.store}.cup')).cups[0].picks.length;if(c()===${n})$$('.cup-pair .cup-sleeve')[${side}].click();return c()===${n + 1}})()`, `choice ${n + 1} counts`);
         await until(`!$('.won')||__shown($('.cup-result'))`, 'the next match');
       },
-      /** Behind the name of the round: another cup, of songs (0) or of artists (1). */
+      /** Behind "Cups": another cup, of songs (0) or of artists (1). */
       async draw(size, kind = 0) {
-        await page.tap('.cup-round');
+        await page.tap('.cup-more');
         await page.until(`$('.cup-sheet').open`);
         await page.ev(`$$('.cup-sheet .choice-btn')[${kind}].click();$$('.cup-sheet .choice-btn').find(b=>b.textContent==='${size}').click();$('.cup-start').click()`);
         assert.equal(await page.played(), 0);
@@ -179,7 +179,7 @@ try {
       await page.press('Enter');
       await page.ready();
       assert.equal(await page.ev(`$('.cup-round').textContent`), 'Round of 16');
-      assert.match(await page.ev(`$('.cup-head').innerText`), /Match\s+1 of 8\s+Which one stays\?/, 'where we are, and what to do');
+      assert.match(await page.ev(`$('.cup-head').innerText`), /^Round of 16\s+Match\s+1 of 8\s+Choose one\s+Cups$/, 'where we are, what to do, and the way to other cups');
       for (let i = 0; i < 9 && !(await page.ev(`document.activeElement.matches('.cup-sleeve')`)); i++) await page.press('Tab');
       assert.ok(await page.ev(`document.activeElement.matches('.cup-sleeve:focus-visible')&&getComputedStyle(document.activeElement.closest('.cup-side')).outlineStyle==='solid'`), 'the focus is on a choice and can be seen around all of it');
       const blank = decodeCup((await page.saved('kpop'))[0].cup).cup;
@@ -207,6 +207,9 @@ try {
       assert.ok(link.endsWith(`/kpop/#cup=${mine}`) && !link.includes('localhost'), link);
       assert.ok(await page.ev(`document.activeElement.matches('.cup-result h2')`), 'the focus goes to the champion');
       assert.ok(await page.ev(`$$('.cup-screen,.cup-large,.cup-actions button').filter(__shown).every(n=>{const r=n.getBoundingClientRect(),b=$('.cup').getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1})`), 'picture, name and buttons are on the first screen of a phone');
+      assert.equal(await page.ev(`$('.cup-link').value`), link, 'the link stands there to be seen, not only behind a button');
+      const linkInView = `(()=>{const n=$('.cup-link'),r=n.getBoundingClientRect(),b=$('.cup').getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===n})()`;
+      assert.ok(await page.ev(linkInView), 'result and link are on the first screen of a phone');
       assert.equal((await page.ev('__songs')).length, 1);
       assert.equal(new Set((await page.ev('__songs'))[0]).size, 16);
       const champion = await page.ev(`$('.cup-result .cup-large').textContent`);
@@ -230,6 +233,7 @@ try {
       assert.deepEqual(theirs, first, 'the same eight pairs in the same order');
       // Counted by hand: mine 0 1 1 0 1 0 1 1, the friend's 1 0 0 1 0 0 1 0. Equal at the sixth and the seventh.
       assert.equal(await friend.ev(`$('.cup-score b').textContent`), '2 of 8');
+      assert.ok(await friend.ev(linkInView), 'the link is on the first screen beside a comparison too');
       const mineToo = await friend.ev(`$('.cup-result .cup-large').textContent`);
       assert.deepEqual(await friend.ev(`$$('.cup-both .cup-cards li').map(n=>[n.querySelector('.cup-whose').textContent,n.querySelector('strong').textContent])`),
         mineToo === champion ? [['Both of you', champion]] : [['You', mineToo], ['Your friend', champion]]);
@@ -245,6 +249,7 @@ try {
       await peek.tap('.cup-opening button');
       assert.equal(await peek.ev(`$('.cup-result .cup-large').textContent`), champion);
       assert.match(await peek.ev(`$('.cup-result .cup-over').textContent`), /friend’s champion/);
+      assert.equal(await peek.ev(`$$('.cup-link').length`), 0, 'a result that is not mine has no link of mine');
       assert.equal(await peek.ev(`localStorage.getItem('kpop.collection.v1')`), null, 'looking at a result wins nothing');
       assert.deepEqual(await peek.ev('__songs'), []);
       await peek.tap('.cup-actions .pull');
@@ -393,6 +398,82 @@ try {
       }
     },
 
+    async 'the video of the champion is as large as YouTube asks, in every window, alone and beside a friend\'s choices'() {
+      const wide = [...SIZES, [360, 640], [375, 667], [667, 375], [568, 320], [700, 600]];
+      const seen = (page) => page.ev(`(()=>{const r=$('.cup-screen .player').getBoundingClientRect(),b=$('.cup').getBoundingClientRect();
+        const at=[.05,.3,.5,.7,.95].flatMap(x=>[.05,.3,.5,.7,.95].map(y=>[r.left+r.width*x,r.top+r.height*y])).filter(([x,y])=>x>0&&x<innerWidth&&y>b.top&&y<b.bottom&&document.elementFromPoint(x,y)?.closest('.player'));
+        const over=$$('.cup-words :is(h2,p,button,input)').filter(n=>n.getClientRects().length).filter(n=>{const o=n.getBoundingClientRect();return o.left<r.right-1&&o.right>r.left+1&&o.top<r.bottom-1&&o.bottom>r.top+1}).map(n=>n.className||n.tagName);
+        return {w:r.width,h:r.height,free:at.length/25,over}})()`);
+      const large = (box, where) => assert.ok(box.w >= 200 && box.h >= 200 && box.free > 0.5 && !box.over.length, `${where}: ${JSON.stringify(box)}`);
+      const picture = `(()=>{const r=$('.cup-screen').getBoundingClientRect();return [r.width,r.height]})()`;
+      for (const kind of [0, 1]) {
+        const page = await cupOn('kpop');
+        await page.draw(8, kind);
+        await page.finish((i) => i % 2);
+        const friend = await cupOn('kpop', {}, `#cup=${await page.link()}`);
+        await friend.tap('#hub');
+        await friend.until(`__shown($('.cup-pair'))`);
+        await friend.finish(() => 0);
+        for (const [who, tab] of [['alone', page], ['comparison', friend]]) {
+          await tab.front();
+          for (const [w, h] of wide) {
+            const where = `${kind ? 'idol' : 'song'}, ${who}, ${w}x${h}`;
+            await tab.size(w, h);
+            const was = await tab.ev(picture);
+            await tab.tap('.cup-result .cup-play');
+            // The size counts from the moment playback is asked for.
+            large(await seen(tab), `${where}, before it starts`);
+            await tab.until(`__players.at(-1)?.playing`);
+            large(await seen(tab), where);
+            await noOverflow(tab, `${where} video`); await noCutText(tab, `${where} video`);
+            await tab.shot(`champion-video-${kind ? 'idol' : 'song'}-${who}-${w}x${h}`);
+            await tab.tap('.cup-result .cup-play');
+            assert.deepEqual(await tab.ev(picture), was, `${where}: closed, the picture is as it was`);
+          }
+          // A phone that is turned while the video plays.
+          await tab.size(390, 844);
+          await tab.tap('.cup-result .cup-play');
+          await tab.until(`__players.at(-1)?.playing`);
+          for (const [w, h] of wide) { await tab.size(w, h); large(await seen(tab), `turned to ${w}x${h}, ${who}`); }
+          clean(tab, who);
+          await tab.close();
+        }
+      }
+    },
+
+    async 'where we are and the way to other cups are there at every width, in every round'() {
+      const wide = [[280, 653], [320, 640], [360, 640], [375, 667], [379, 800], [390, 844], [412, 915], [568, 320], [667, 375], [700, 600], [844, 390], [768, 1024], [1024, 768], [1440, 900]];
+      for (const [side, kind] of [['kpop', 0], ['anime', 1]]) {
+        const page = await cupOn(side);
+        const look = async (what, count) => {
+          for (const [w, h] of wide) {
+            await page.size(w, h);
+            const where = `${side}, ${what}, ${w}x${h}`;
+            assert.equal(await page.ev(`__shown($('.cup-count'))?$('.cup-count').lastChild.textContent:'hidden'`), count, `${where}: the count`);
+            assert.deepEqual(await page.ev(`(()=>{const box=$('.cup-head').getBoundingClientRect(),bad=[],all=['.cup-round','.cup-count','.cup-corner>*','.cup-more'].map(s=>[s,$(s)]).filter(([,n])=>__shown(n)).map(([s,n])=>{const r=document.createRange();r.selectNodeContents(n);const a=[...r.getClientRects()].filter(b=>b.width>1);return [s,Math.min(...a.map(b=>b.left)),Math.max(...a.map(b=>b.right))]});
+              all.forEach(([s,l,r],i)=>{if(l<box.left-1||r>box.right+1)bad.push(s+' sticks out');if(i&&l<all[i-1][2]+6)bad.push(s+' runs into '+all[i-1][0])});
+              const more=$('.cup-more').getBoundingClientRect();if(document.elementFromPoint(more.left+more.width/2,more.top+more.height/2)!==$('.cup-more'))bad.push('Cups takes no tap');
+              return bad})()`), [], `${where}: one line, nothing over another`);
+            await page.shot(`head-${side}-${what.replaceAll(' ', '-')}-${w}`);
+          }
+          await page.size(390, 844);
+        };
+        await look('first match', '1 of 8');
+        await page.choose(0);
+        await look('second match', '2 of 8');
+        await page.draw(32, kind);
+        await look('32 with a cup that waits', '1 of 16');
+        for (let i = 0; i < 15; i++) await page.choose(i % 2);
+        await look('32 at its longest', '16 of 16');
+        await page.draw(8, kind);
+        await look('quarter-final', '1 of 4');
+        for (let i = 0; i < 4; i++) await page.choose(i % 2);
+        await look('semi-final', '1 of 2');
+        assert.equal(await page.ev(`$('.cup-more').textContent`), 'Cups');
+        clean(page, side);
+      }
+    },
+
     async 'a video that fails, or no connection: nothing says that it plays, and the choice stays open'() {
       const page = await cupOn('kpop');
       await page.tap('.cup-play', 0);
@@ -477,7 +558,7 @@ try {
 
     async 'too few songs: the largest cup that can be drawn, the reason for the rest, and a sentence when there is none'() {
       const page = await cupOn('kpop', { before: slim(20) });
-      await page.tap('.cup-round');
+      await page.tap('.cup-more');
       const sizes = () => page.ev(`$$('.cup-sheet .choice-btn').slice(2).map(b=>b.getAttribute('aria-disabled')==='true'?b.textContent+' off':b.textContent)`);
       assert.deepEqual(await sizes(), ['8', '16', '32 off']);
       assert.match(await page.ev(`$('.cup-why').textContent`), /^A cup of 32 needs 32 songs\. There are \d+\.$/);
@@ -527,10 +608,11 @@ try {
       const hash = (await page.ev('location.hash')).slice(5);
       assert.equal(await page.link(), hash);
       assert.match(await page.ev(`$('.cup-said').textContent`), /^Link copied/);
-      // Where the clipboard is closed the link is shown, to be copied by hand.
+      // Where the clipboard is closed the link is marked, to be copied by hand.
       await page.ev(`navigator.clipboard.writeText=async()=>{throw new Error('no')};$('.cup-actions .pull').click()`);
-      await page.until(`$('.cup-link')`);
-      assert.ok((await page.ev(`$('.cup-link').value`)).endsWith(hash));
+      await page.until(`document.activeElement===$('.cup-link')`);
+      assert.ok((await page.ev(`$('.cup-link').value.slice($('.cup-link').selectionStart,$('.cup-link').selectionEnd)`)).endsWith(hash), 'all of it');
+      assert.equal(await page.ev(`$('.cup-said').textContent`), 'Copy the marked link.');
       clean(page, 'picture');
     },
 
@@ -642,7 +724,7 @@ try {
       await page.go(`kpop/#cup=${link}`); await page.ready();
       await page.tap('#hub'); await page.draw(16);
       assert.match(await page.ev(`$('.cup-last').getAttribute('aria-label')`), /at match 10 of 15/, 'after a new draw');
-      await page.tap('.cup-round');
+      await page.tap('.cup-more');
       assert.match(await page.ev(`$('.cup-sheet').innerText`), /Last cup\s+It stands at match 10 of 15\.\s+Go on with it/, 'and in the sheet');
       await page.press('Escape');
       await page.ev(`${back}.click()`);
@@ -702,13 +784,13 @@ try {
       for (const p of [a, b, c, d]) clean(p, 'own and returned links');
     },
 
-    async 'the sheet behind the round: the bracket so far, and another cup'() {
+    async 'the sheet behind "Cups": the bracket so far, and another cup'() {
       const page = await cupOn('pop', { width: 1440, height: 900 });
       for (let i = 0; i < 9; i++) await page.choose(i % 2);
-      await page.ev(`$('.cup-round').focus()`);
+      await page.ev(`$('.cup-more').focus()`);
       await page.press('Enter');
       await page.until(`$('.cup-sheet').open`);
-      assert.equal(await page.ev(`$('.cup-round').getAttribute('aria-haspopup')`), 'dialog');
+      assert.equal(await page.ev(`$('.cup-more').getAttribute('aria-haspopup')`), 'dialog');
       assert.deepEqual(await page.ev(`$$('.cup-bracket section').map(s=>[s.querySelector('h3').textContent,s.querySelectorAll('li').length,s.querySelectorAll('.chosen').length,s.querySelectorAll('.next').length])`), [['Quarter-final', 4, 1, 1], ['Round of 16', 8, 8, 0]]);
       assert.deepEqual(await page.ev(`[...$('.cup-bracket .next').querySelectorAll('span')].map(n=>n.textContent)`), await page.pair(), 'the match of now is marked');
       for (const [w, h] of SIZES) { await page.size(w, h); await noOverflow(page, `sheet ${w}`); await noCutText(page, `sheet ${w}`); await page.shot(`sheet-${w}x${h}`); }
@@ -720,7 +802,7 @@ try {
       assert.deepEqual(await page.pair(), before, 'and nothing is drawn yet');
       await page.press('Escape');
       await page.until(`!$('.cup-sheet').open`);
-      assert.ok(await page.ev(`document.activeElement===$('.cup-round')`), 'back where it was opened');
+      assert.ok(await page.ev(`document.activeElement===$('.cup-more')`), 'back where it was opened');
       assert.equal(await page.played(), 9);
       clean(page, 'sheet');
     },

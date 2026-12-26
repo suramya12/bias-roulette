@@ -12,17 +12,16 @@
 .cup-stage { padding-top: var(--lead); }
 .cup-stage.has-video { padding-top: var(--vlead); }
 .cup-head { display: flex; align-items: center; height: var(--headline); }
-.cup-head h2 { font-size: 20px; letter-spacing: -.01em; white-space: nowrap; }
-.large .cup-head h2 { font-size: 40px; letter-spacing: -.035em; }
-@media (min-width: 700px) { .up .large .cup-head h2 { font-size: 56px; } }
-.side:not(.short, .tight) .large .cup-head h2 { font-size: 72px; }
-.large .cup-round svg { width: 18px; height: 12px; margin-top: 8px; }
-.cup-round { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.cup-round svg { flex: none; }
-@media (max-width: 379px) { .large .cup-count { display: none; } }
-.cup-count { margin-left: 16px; color: var(--mid); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cup-corner { margin-left: auto; padding-left: 8px; color: var(--mid); font-size: 15px; white-space: nowrap; }
-.cup-corner .text-btn { justify-content: flex-end; color: var(--ink); }
+/* The round gives way in a narrow window: the count, "Undo" and "Cups" are always there. */
+.cup-head h2 { font-size: clamp(15px, var(--w) * .05, 20px); letter-spacing: -.01em; white-space: nowrap; }
+.large .cup-head h2 { font-size: clamp(17px, (var(--w) - 180px) / 6, var(--top, 40px)); letter-spacing: -.035em; }
+@media (min-width: 700px) { .up .large { --top: 56px; } }
+.side:not(.short, .tight) .large { --top: 72px; }
+.cup-count { margin-left: 8px; color: var(--mid); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cup-corner { margin: 0 16px 0 auto; padding-left: 8px; color: var(--mid); font-size: 15px; white-space: nowrap; }
+.cup-head .text-btn { justify-content: flex-end; color: var(--ink); font-size: 15px; }
+.narrow .cup-ask { display: none; }
+.slim .cup-head { font-stretch: 75%; }
 .cup-rail { display: flex; gap: 8px; }
 .cup-rail span { display: flex; flex: 1 1 0; gap: 2px; min-width: 0; }
 .cup-rail i { flex: 1 1 0; height: 4px; background: var(--rule); }
@@ -85,7 +84,7 @@
 /* ---------- a video: the player once, the choices as two lines ---------- */
 .cup-video { width: var(--vw); margin-top: 8px; }
 .up .cup-video { margin-inline: calc((100% - var(--vw)) / 2); }
-.cup .player { height: var(--vh); min-height: 0; aspect-ratio: auto; }
+.cup .player { height: var(--vh); aspect-ratio: auto; }
 .has-video :is(.cup-picture, .credit) { display: none; }
 .has-video .cup-pair { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; }
 .has-video .cup-side { position: relative; display: block; }
@@ -119,8 +118,6 @@
 @media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
 
 /* ---------- something to say first: a friend's cup, a link that does not work ---------- */
-.is-first .cup-count { display: var(--count, inline); }
-@media (max-width: 379px) { .is-first { --count: none; } }
 .cup-opening { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 var(--m) 16px; text-align: center; }
 .cup-over { color: var(--mid); font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
 .cup-large { font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
@@ -145,7 +142,7 @@
 :is(.tight, .short) .cup-actions .text-btn { font-size: 15px; }
 .cup-said { min-height: 20px; font-size: 15px; line-height: 20px; }
 .cup-said.new { padding-left: 8px; border-left: 4px solid var(--accent); font-weight: 600; }
-.cup-link { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; font-size: 15px; text-overflow: ellipsis; }
+.cup-link { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mid); font-size: 17px; text-overflow: ellipsis; }
 .cup-words .credit { margin-top: 8px; }
 .beside .cup-hero { display: grid; grid-template-columns: var(--hw) minmax(0, 1fr); column-gap: 40px; align-items: center; }
 .beside .cup-words { margin-top: 0; }

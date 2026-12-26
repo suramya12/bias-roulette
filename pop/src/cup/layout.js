@@ -48,27 +48,34 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
 /** The player, with the two choices under it, or beside it on a phone on its side. -> { w, h, lead: as in matchLayout() } */
 export function videoLayout(area) {
   const { side, short, tight, x, head: headerH, line } = area, { head } = headOf(area, false);
-  if (short) { const w = clamp((area.h - head - 8) * 16 / 9, 200, area.w - x - 16 - 150); return { w, h: Math.max(200, w * 9 / 16), lead: 0 }; }
+  if (short) { const w = clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, area.w - x - 16 - 150)); return { w, h: Math.max(200, w * 9 / 16), lead: 0 }; }
   const full = side ? area.w - x : area.w, h = Math.max(200, Math.min(full * 9 / 16, area.h - head - (side ? 112 : tight ? 104 : 136)));
   return { w: Math.min(full, h * 16 / 9), h, lead: side ? clamp(line - headerH - h / 2 - head, 0, Math.max(0, area.h - head - h - 112)) : 0 };
 }
 
-/** The picture of a champion, and the room for the name under or beside it. x: where the picture begins, from the text. */
-export function heroLayout(area, { people, below }) {
+/**
+ * The picture of a champion, and the room for the name under or beside it. x: where the picture begins, from the text.
+ * film: the video stands there instead. It is never under 200 by 200: where that leaves no room for the words, the page scrolls.
+ */
+export function heroLayout(area, { people, below, film }) {
   const { side, short, tight, wide, x, w: W, h: H } = area;
   if (!side) {
-    const least = tight ? 56 : 96, most = H - below - least;
+    const least = tight ? 56 : 96, most = film && !wide ? W : H - below - least;
     // From edge to edge, or as wide as the text at most: nothing in between. A photo is never so low that a chin is cut off.
     const shape = people ? 0.8 : 9 / 16;
-    let h = Math.max(120, Math.min(most, W * (people ? 0.9 : shape))), w = Math.min(W, h / shape);
+    let h = Math.max(film ? 200 : 120, Math.min(most, W * (people ? 0.9 : shape))), w = Math.min(W, h / shape);
     if (w < W - 1) { w = Math.min(w, W - 2 * x); if (!people) h = w * shape; }
-    return { beside: false, w, h, x: w < W - 1 ? 0 : -x, name: { w: W - 2 * x, h: Math.min(H - below - h, wide ? 220 : 190), top: wide ? 144 : 120 } };
+    return { beside: false, w, h, x: w < W - 1 ? 0 : -x, name: { w: W - 2 * x, h: Math.max(40, Math.min(H - below - h, wide ? 220 : 190)), top: wide ? 144 : 120 } };
   }
   const inner = W - x;
+  if (short && film) {
+    const w = Math.min(inner, 356), left = inner - w - 24, beside = left > 140;
+    return { beside, w, h: 200, name: { w: beside ? left : inner, h: Math.max(40, H - below - 24), top: 40 } };
+  }
   if (people || short) {
     const h = Math.min(H - (short ? 40 : 64), people ? Math.min(625, inner * 0.56) : inner * 0.44 * 9 / 16), w = people ? h * 0.8 : h * 16 / 9;
     return { beside: true, w, h, name: { w: inner - w - (short ? 24 : 40), h: H - below - 24, top: short ? 62 : 120 } };
   }
-  const h = Math.min(inner * 9 / 16, H - below - 112);
-  return { beside: false, w: h * 16 / 9, h, name: { w: inner, h: Math.min(H - below - h, 200), top: 144 } };
+  const h = Math.max(film ? 200 : 0, Math.min(inner * 9 / 16, H - below - 112));
+  return { beside: false, w: Math.min(inner, h * 16 / 9), h, name: { w: inner, h: Math.max(40, Math.min(H - below - h, 200)), top: 144 } };
 }
