@@ -48,10 +48,11 @@ const BEFORE = `(() => {
 
 const HUB = '!document.querySelector("#hub").disabled', TEXT = (selector) => `[...document.querySelectorAll('${selector}')].some((node) => node.checkVisibility() && node.textContent.trim())`;
 const POINTER = 'document.querySelector("#tuner").getAttribute("aria-valuetext")';
-/** A collection of a while: every fourth artist and the first songs. Its sets are shown, because each photo of an artist would need a credit. */
+/** A collection of a while: every fourth artist, the first songs and some whole sets. The sets are shown, because each photo of an artist would need a credit. */
 const collect = (side, storage) => `(async () => {
-  const { artists, songs } = await (await fetch('${side}/data/data.json')).json();
-  localStorage.setItem('${storage}.collection.v1', JSON.stringify({ a: artists.filter((_, i) => i % 4 === 0).map((a) => a.name), s: songs.slice(0, 90).map((s) => s.id) }));
+  const load = async (file) => (await fetch(file)).json(), { artists, songs } = await load('${side}/data/data.json');
+  const done = (await load('data/sets.json')).sets.filter((set) => set.side === '${side}').slice(1, 4).flatMap((set) => set.items.map((item) => item.id));
+  localStorage.setItem('${storage}.collection.v1', JSON.stringify({ a: artists.filter((_, i) => i % 4 === 0).map((a) => a.name), s: [...new Set([...done, ...songs.slice(0, 90).map((s) => s.id)])] }));
 })()`;
 
 /** The artist on the first picture. Their photo has to be under a licence that asks for a credit and no more. */
@@ -72,7 +73,7 @@ const SCREENS = {
   async spin(page, url) { await page.go(`${url}kpop/#roulette`); await page.until(`${HUB} && ${TEXT('.hint')}`); },
   async cup(page, url) { await page.go(`${url}anime/#cup`); await page.until(`${HUB} && ${TEXT('.cup-pair')}`); },
   async top100(page, url) { await page.go(`${url}kpop/#top100`); await page.until(TEXT('#chart li')); },
-  async collection(page, url) { await page.go(url); await page.eval(collect('bollywood', 'bolly')); await page.go(`${url}bollywood/#collection=sets`); await page.until(TEXT('#collection li')); },
+  async collection(page, url) { await page.go(url); await page.eval(collect('bollywood', 'bolly')); await page.go(`${url}bollywood/#collection=sets`); await page.until(TEXT('#collection li')); await wait(500); await page.until('!document.querySelector(".toast")'); },
 };
 const PICTURES = [['artist', DESKTOP], ['home', PHONE], ['spin', PHONE], ['cup', PHONE], ['top100', PHONE], ['collection', PHONE]];
 const SETTLED = 'document.fonts.status === "loaded" && [...document.images].every((image) => image.complete || !image.checkVisibility() || image.getBoundingClientRect().top > innerHeight) && document.getAnimations().every((motion) => motion.playState !== "running")';
