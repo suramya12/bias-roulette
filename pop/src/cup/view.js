@@ -10,16 +10,18 @@ import { choose, createCup, isDone, match, roundName, undo } from './rules.js';
 import { decodeCup, encodeCup } from './link.js';
 import { createStore, keyOf } from './store.js';
 import { createWheel } from './wheel.js';
-import { createRail } from './bracket.js';
 import { createResult } from './result.js';
-import { createSheet, placeOf } from './sheet.js';
+import { createRail, createSheet, placeOf } from './sheet.js';
 import { headOf, matchLayout, videoLayout } from './layout.js';
-import { button, createDeck, creditOf, el, fill, linesIn, preload, spoken, titleIn, writeLines } from './parts.js';
+import { EASE, button, createDeck, creditOf, el, fill, linesIn, preload, setPlay, setSizes, slide, spoken, titleIn, writeLines } from './parts.js';
 import { fitName } from '../type.js';
 
-const LEAVE = 150, ENTER = 200;     // ms: the one that is out goes, the next two come. Together under 400
-const SAID = 1000;                  // ms: how long the answer of the dial stands
-const GUARD = 200;                  // a second tap meant for the last pair must not choose from the new one
+// ms: the one that is out goes, the next two come. Together under 400
+const LEAVE = 150, ENTER = 200;
+// ms: how long the answer of the dial stands
+const SAID = 1000;
+// a second tap meant for the last pair must not choose from the new one
+const GUARD = 200;
 const CHEVRON = '<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
 export function createView(section, context) {
@@ -27,7 +29,6 @@ export function createView(section, context) {
   const deck = createDeck(context), store = createStore(config.storage + '.cup');
   const away = () => !!section.closest('[hidden]');
   const still = () => reduced.matches || document.hidden || away();
-  const hear = (name, ...args) => { if (!away()) sound[name](...args); };
 
   // ---------- the page ----------
   const live = el('p', 'sr-only');
@@ -46,7 +47,7 @@ export function createView(section, context) {
   const wheel = createWheel(desk, { onPress: () => cannotChoose() });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
   const again = () => { const { kind, cup } = game(); start(kind, cup.entrants.length); };
-  const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: play, onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
+  const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
   section.replaceChildren(live, opening, stage, result.node, sheet.node);
   section.classList.add('cup');
 
@@ -54,12 +55,17 @@ export function createView(section, context) {
   desk.on.flick = (speed) => { if (screen !== 'match' || desk.state.off || busy) return false; cannotChoose(speed); return true; };
   desk.on.place = () => { wheel.place(); if (screen === 'match') lay(); else if (screen === 'over') result.lay(); else if (screen === 'opening') layOpening(); };
 
-  let screen = null;      // 'opening' | 'match' | 'over'
-  let entrants = [];      // by slot
-  let peek = false;       // looking at a friend's result without having played
-  let busy = null;        // the timer that ends the answer on screen
+  // 'opening' | 'match' | 'over'
+  let screen = null;
+  // by slot
+  let entrants = [];
+  // looking at a friend's result without having played
+  let peek = false;
+  // the timer that ends the answer on screen
+  let busy = null;
   let openAt = 0;
-  let player = null, inside = -1; // inside: the side whose video is in the player
+  // inside: the side whose video is in the player
+  let player = null, inside = -1;
   const game = () => store.current();
   const load = () => { entrants = game().cup.entrants.map((code) => deck.entrant(game().kind, code)); };
   const now = () => match(game().cup);
@@ -74,7 +80,8 @@ export function createView(section, context) {
     const title = el('strong'), by = el('small'), sleeve = button('cup-sleeve', '', () => pick(side));
     sleeve.append(el('span', 'cup-verb', 'Choose '), title, ' ', by);
     sleeve.addEventListener('keydown', (event) => {
-      if (event.repeat && event.key !== 'Tab') event.preventDefault(); // a held Enter is one choice
+      // a held Enter is one choice
+      if (event.repeat && event.key !== 'Tab') event.preventDefault();
       const other = { ArrowLeft: 0, ArrowUp: 0, ArrowRight: 1, ArrowDown: 1 }[event.key];
       if (other === undefined) return;
       event.preventDefault();
@@ -96,19 +103,18 @@ export function createView(section, context) {
     if (!area || !m) return;
     const who = m.pair.map((slot) => entrants[slot]), people = deck.people(game().kind), large = m.size <= 4;
     const small = area.side && !area.short ? 17 : 15, line = small === 17 ? 24 : 20;
-    // Film and singers in a narrow letter where that saves a line: the line goes to the picture.
+    // Film and singers in a narrow letter where that saves a line, which goes to the picture, or where a word needs it.
     const byIn = (one, w) => { const [wide, long] = ['400', '400 condensed'].map((font) => (one.by ? linesIn(one.by, w, `${font} ${small}px`) : 0)); return { long: long < wide, lines: Math.min(area.side ? 3 : 2, wide, long) }; };
     const measure = (w, top) => Math.max(...who.map((one) => { const { size, lines } = titleIn(one, w, top); return Math.ceil(lines.length * size * 1.06) + byIn(one, w).lines * line; }));
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area);
-    for (const [name, value] of Object.entries({ pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead })) stage.style.setProperty(`--${name}`, `${Math.floor(value * 10) / 10}px`);
-    stage.classList.toggle('rows', box.rows);
-    stage.classList.toggle('beside', box.beside);
-    stage.classList.toggle('large', large);
+    setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
+    for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large })) stage.classList.toggle(name, on);
     sides.forEach(({ title, by, box: frame }, i) => {
       writeLines(title, titleIn(who[i], box.text, box.top));
       by.classList.toggle('long', byIn(who[i], box.text).long);
-      if (frame.dataset.of !== `${who[i].code}${box.w}${box.h}${!!who[i].photo}`) fill(frame, who[i], box);
-      frame.dataset.of = `${who[i].code}${box.w}${box.h}${!!who[i].photo}`;
+      const of = `${who[i].code}${box.w}${box.h}${!!who[i].photo}`;
+      if (frame.dataset.of !== of) fill(frame, who[i], box);
+      frame.dataset.of = of;
     });
   }
 
@@ -126,9 +132,12 @@ export function createView(section, context) {
     video.hidden = true;
     video.replaceChildren();
     stage.classList.remove('has-video');
-    sides.forEach(({ node, play }, side) => { node.classList.remove('playing'); play.textContent = 'Play'; labelPlay(side); });
+    showPlaying();
   }
-  const labelPlay = (side) => { const m = entrants.length ? now() : null; if (m) sides[side].play.setAttribute('aria-label', `${inside === side ? 'Close' : 'Play'} ${spoken(entrants[m.pair[side]])}`); };
+  function showPlaying() {
+    const m = entrants.length ? now() : null;
+    sides.forEach(({ node, play }, i) => { node.classList.toggle('playing', i === inside); if (m) setPlay(play, i === inside, entrants[m.pair[i]]); });
+  }
 
   /** What is on screen, to see whether a cup has changed since. */
   const stateOf = ({ kind, cup, friend }) => [keyOf({ kind, cup }), cup.picks.join(''), friend?.picks.join('')].join();
@@ -166,10 +175,11 @@ export function createView(section, context) {
       line.textContent = who.by ?? '';
       sleeve.setAttribute('aria-disabled', off);
       picture.classList.toggle('off', off === 'true');
-      picture.setAttribute('aria-label', `Choose ${who.title}`); // for tools that read the page: a screen reader has the title below
+      // for tools that read the page: a screen reader has the title below
+      picture.setAttribute('aria-label', `Choose ${who.title}`);
       play.hidden = !!who.gone;
-      labelPlay(side);
-      foot.querySelector('.credit')?.remove(); // Play itself stays where it is, or it would lose the focus
+      // Play itself stays where it is, or it would lose the focus
+      foot.querySelector('.credit')?.remove();
       const credit = creditOf(who);
       if (credit) foot.append(credit);
     });
@@ -187,7 +197,7 @@ export function createView(section, context) {
   /** In the corner: what to do, until something was done; then the way back. */
   function turnCorner() {
     const next = game().cup.picks.length ? undoButton : store.waiting() ? lastButton : null;
-    if (next ? corner.firstChild === next : false) return;
+    if (next && corner.firstChild === next) return;
     if (next === lastButton) lastButton.setAttribute('aria-label', `Last cup. ${placeOf(store.waiting().cup)}`);
     corner.replaceChildren(next ?? question());
     stage.classList.toggle('is-first', !next);
@@ -195,9 +205,9 @@ export function createView(section, context) {
 
   /** The next two come in from their sides, and the last rounds announce themselves. */
   function meet(size) {
-    const rows = stage.classList.contains('rows'), easing = 'cubic-bezier(.2,.8,.3,1)';
-    sides.forEach(({ node }, side) => node.animate([{ transform: rows ? 'translateX(40px)' : `translateX(${side ? 40 : -40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: ENTER, easing }));
-    if (size <= 4 && now().index === 0) heading.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing });
+    const rows = stage.classList.contains('rows');
+    sides.forEach(({ node }, side) => node.animate(slide(`translateX(${rows || side ? 40 : -40}px)`), { duration: ENTER, easing: EASE }));
+    if (size <= 4 && now().index === 0) heading.animate(slide('translateY(16px)'), { duration: 380, easing: EASE });
   }
 
   function announce(before = '') {
@@ -212,7 +222,8 @@ export function createView(section, context) {
     const m = now(), who = entrants[m.pair[side]], other = entrants[m.pair[1 - side]];
     if (who.gone && !other.gone) { say('This one is no longer in the deck, so the other one stays.'); return; }
     sound.unlock();
-    wheel.cancel(); // a tap on a picture while the dial turns: the visitor knew after all
+    // a tap on a picture while the dial turns: the visitor knew after all
+    wheel.cancel();
     const cup = choose(game().cup, side), last = isDone(cup);
     if (!store.update({ cup })) { catchUp(); return; }
     let isNew = false;
@@ -221,7 +232,7 @@ export function createView(section, context) {
     sides.forEach(({ node }, i) => { node.classList.remove('lit'); node.classList.add(i === side ? 'won' : 'lost'); });
     rail.render(cup);
     say(last ? `${who.title} wins the cup` : byWheel ? `The dial says ${who.title}` : `${who.title} stays`);
-    hear(last ? 'chime' : 'clack');
+    if (!away()) sound[last ? 'chime' : 'clack']();
     if (!still()) navigator.vibrate?.(last ? [30, 40, 70] : 12);
     finishAnswer = () => {
       const from = last && !still() ? sides[side].box.getBoundingClientRect() : null;
@@ -230,7 +241,6 @@ export function createView(section, context) {
       else announce(`${who.title} stays. `);
     };
     if (byWheel) { busy = setTimeout(leave, SAID, side); return; }
-    if (still()) { finishAnswer(); return; }
     leave(side);
   }
   let finishAnswer = null;
@@ -238,7 +248,7 @@ export function createView(section, context) {
   function leave(side) {
     if (still()) { finishAnswer(); return; }
     const { node: out } = sides[1 - side], rows = stage.classList.contains('rows');
-    out.animate([{ transform: 'none', opacity: getComputedStyle(out).opacity }, { transform: rows ? 'translateX(-40px)' : `translateX(${side ? -40 : 40}px)`, opacity: 0 }], { duration: LEAVE - 20, easing: 'ease-in', fill: 'forwards' });
+    out.animate([{ transform: 'none' }, { transform: `translateX(${rows || side ? -40 : 40}px)`, opacity: 0 }], { duration: LEAVE - 20, easing: 'ease-in', fill: 'forwards' });
     sides[side].picture.animate([{ transform: 'scale(1)' }, { transform: 'scale(.975)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: LEAVE, easing: 'ease-out' });
     busy = setTimeout(finishAnswer, LEAVE);
   }
@@ -257,13 +267,11 @@ export function createView(section, context) {
     wheel.rest();
     say('The dial turns. Choose one yourself to stop it.');
     const side = await wheel.spin({ flick: Number(flick) || 0, onSide: (at) => sides.forEach(({ node }, i) => node.classList.toggle('lit', i === at)) });
-    if (side === null) { // called off, by a tap on a picture, by Play, or by a new screen
-      if (!busy) sides.forEach(({ node }) => node.classList.remove('lit'));
-      return;
-    }
-    if (away()) { render(); return; }
-    pick(side, true);
+    // called off, by a tap on a picture, by Play, or by a new screen
+    if (side === null) { if (!busy) unlight(); } else if (away()) render(); else pick(side, true);
   }
+
+  const unlight = () => sides.forEach(({ node }) => node.classList.remove('lit'));
 
   function takeBack() {
     if (busy || !game().cup.picks.length) return;
@@ -289,7 +297,8 @@ export function createView(section, context) {
       player = createPlayer(host);
     }
     inside = side;
-    sides.forEach(({ node, play }, i) => { node.classList.remove('lit'); node.classList.toggle('playing', i === side); play.textContent = i === side ? 'Close' : 'Play'; labelPlay(i); });
+    unlight();
+    showPlaying();
     player.play(entrants[now().pair[side]].video);
   }
   function closeVideo() {
@@ -302,38 +311,37 @@ export function createView(section, context) {
     wheel.cancel();
     sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
   }
+  const draw = (kind, size) => store.open({ kind, cup: createCup(deck.draw(kind, size)), friend: null });
   function start(kind, size) {
-    peek = false;
-    store.open({ kind, cup: createCup(deck.draw(kind, deck.fits(kind, size))), friend: null });
-    load();
-    bareAddress();
-    render({ enter: true, focus: true });
-    announce('New cup. ');
-    whenPhotos();
+    draw(kind, deck.fits(kind, size));
+    begin('New cup. ');
   }
   /** Go on with the cup that was begun and left. */
   function goBack() {
     const waiting = store.waiting();
     if (!waiting) return;
-    peek = false;
     store.open(store.find(waiting) ?? waiting);
+    begin();
+  }
+  /** The cup in the store comes on screen, because a button was pressed. */
+  function begin(words) {
     load();
     bareAddress();
-    render({ enter: true, focus: true });
-    announce();
+    play(words);
     whenPhotos();
   }
-  function play() {
+  function play(words) {
     peek = false;
     render({ enter: true, focus: true });
-    announce();
+    announce(words);
   }
 
   /** Another tab played this cup. Show where it is now; the longer game is never replaced by an older screen. */
   function catchUp() {
     showToast('This cup went on in another tab.');
     render({ focus: section.contains(document.activeElement) && !stage.contains(document.activeElement) });
-    if (now() && decodeCup(location.hash.slice(5)).by === game().by) bareAddress(); // my finished cup, reopened over there
+    // my finished cup, reopened over there
+    if (now() && decodeCup(location.hash.slice(5)).by === game().by) bareAddress();
     share();
     announce();
   }
@@ -380,7 +388,7 @@ export function createView(section, context) {
   function openFriend() {
     const { kind, cup } = game();
     open({
-      over: 'A friend sent you a cup', large: `${cup.entrants.length} ${deck.plural(kind)}`, text: 'Choose for yourself, then see where you agree.', hub: 'Start', act: play,
+      over: 'A friend sent you a cup', large: `${cup.entrants.length} ${deck.plural(kind)}`, text: 'Choose for yourself, then see where you agree.', hub: 'Start', act: () => play(),
       other: [button('text-btn', 'Just show their result', () => { peek = true; render({ focus: true }); }), ...goOn()],
     });
   }
@@ -388,7 +396,7 @@ export function createView(section, context) {
   function openBroken(reason) {
     const [, large, text = ''] = /^(.+?)\.(?: (.+))?$/.exec(reason) ?? [null, reason];
     const { cup } = game(), begun = cup.picks.length > 0;
-    open({ large, text, small: true, hub: isDone(cup) ? 'Your cup' : begun ? 'Go on' : 'New cup', act: () => { render({ enter: true, focus: true }); share(); announce(); } });
+    open({ large, text, small: true, hub: isDone(cup) ? 'Your cup' : begun ? 'Go on' : 'New cup', act: () => { play(); share(); } });
   }
   function openEmpty() {
     const n = deck.count('song');
@@ -422,7 +430,7 @@ export function createView(section, context) {
       if (!game()) {
         const size = deck.fits('song', 16);
         if (!size) { openEmpty(); return; }
-        store.open({ kind: 'song', cup: createCup(deck.draw('song', size)), friend: null });
+        draw('song', size);
       }
       const { cup, friend } = game();
       if (drawn !== stateOf(game()) || link.broken) {

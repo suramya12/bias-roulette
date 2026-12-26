@@ -13,7 +13,8 @@ export const KEEP = 40;
 function read(entry) {
   const blank = decodeCup(entry?.cup);
   if (!blank.ok || blank.cup.picks.length) return null;
-  if (typeof entry.picks !== 'string' || !/^[01]*$/.test(entry.picks)) return null; // a pattern alone lets the number 1 through
+  // a pattern alone lets the number 1 through
+  if (typeof entry.picks !== 'string' || !/^[01]*$/.test(entry.picks)) return null;
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
@@ -53,7 +54,8 @@ function longer(here, there) {
  */
 export function createStore(key) {
   let cups = [];
-  let unsaved = false; // storage is full or blocked: what is in memory is ahead of it
+  // storage is full or blocked: what is in memory is ahead of it
+  let unsaved = false;
   const stored = () => { try { return readCups(localStorage.getItem(key)); } catch { return []; } };
   const refresh = () => {
     const all = stored(), [mine] = cups;

@@ -2,6 +2,7 @@
 import * as G from '../game.js';
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
 import { FAMILY, bare, fitName, fitPoster } from '../type.js';
+import { linesOf } from '../dial.js';
 import { photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
 import { codeOf } from './link.js';
@@ -15,7 +16,7 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
 /**
  * What a cup can be drawn from, and what stands behind each code of a link.
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
- * people: shown as a photo, still | photo | songs: without either }, or { code, gone: true, title } for one that is not in
+ * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
  */
 export function createDeck({ config, deck, songsById, portraits }) {
@@ -33,7 +34,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) return { code, kind, gone: true, title: 'No longer in the deck', name: 'No longer in the deck', model: { kind, title: 'No longer in the deck' } };
+    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
@@ -45,12 +46,13 @@ export function createDeck({ config, deck, songsById, portraits }) {
     const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
-      by: item.group ? model.by : bare(song.t), // a kind ("Star", "Solo artist") says nothing here; the song that plays does
-      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { people: true, photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
+      // a kind ("Star", "Solo artist") says nothing here; the song that plays does
+      by: item.group ? model.by : bare(song.t),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {
-    entrant, noun,
+    entrant,
     plural: (kind) => `${noun[kind]}s`,
     label: (kind) => capital(`${noun[kind]}s`),
     people: (kind) => kind === 'artist' && config.photos !== false,
@@ -78,30 +80,33 @@ function words(box, titles, { w, h }) {
   box.style.padding = `${pad}px`;
   box.replaceChildren(list);
 }
+const pictureOf = (who) => who.still ?? who.photo;
+const image = () => Object.assign(new Image(), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
 /** Half of the screens show more pixels than the small still has. The large one is there for nine videos in ten. */
 function sharpen(img, who, w) {
   if (!who.still || w * devicePixelRatio < 400 || navigator.connection?.saveData) return;
-  const large = Object.assign(new Image(), { decoding: 'async', referrerPolicy: 'no-referrer', alt: '', draggable: false });
+  const large = image();
   // Only the same picture: where there is no large one YouTube sends a grey stand-in, and an old video may have another shape.
   large.addEventListener('load', () => { if (large.naturalWidth >= 640 && Math.abs(large.naturalWidth / large.naturalHeight - 16 / 9) < 0.02) large.decode().then(() => img.isConnected && img.replaceWith(large), () => {}); }, { once: true });
   large.src = who.still.replace('mqdefault', 'maxresdefault');
 }
 /** Put the picture of an entrant into a box of this size: a still, whole and untouched, a photo, or the words. */
 export function fill(box, who, size) {
-  const src = who.still ?? who.photo, plain = () => words(box, who.songs ?? [who.name.toUpperCase()], size);
+  const src = pictureOf(who), plain = () => words(box, who.songs ?? [who.name.toUpperCase()], size);
   box.classList.remove('words');
   box.classList.toggle('photo', !!who.photo);
   box.style.padding = '';
-  if (who.gone) { box.replaceChildren(); return; } // the words are below already
+  // the words are below already
+  if (who.gone) { box.replaceChildren(); return; }
   if (!src) { plain(); return; }
-  const img = Object.assign(el('img'), { alt: '', decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
+  const img = image();
   img.addEventListener('error', () => { if (img.isConnected) plain(); }, { once: true });
   img.addEventListener('load', () => sharpen(img, who, size.w), { once: true });
   img.src = src;
   box.replaceChildren(img);
 }
 /** Ask for a picture before it is needed. */
-export const preload = (who) => { const src = who.still ?? who.photo; if (src) Object.assign(new Image(), { referrerPolicy: 'no-referrer', src }); };
+export const preload = (who) => { if (pictureOf(who)) image().src = pictureOf(who); };
 
 /** Who took the photo and under which licence, in two parts: on a phone each has a line of its own, and only a long name is cut. */
 export function creditOf(who) {
@@ -118,18 +123,23 @@ export const card = (who) => makeCard(who.model);
 export const spoken = (who) => (who.kind === 'song' && who.song?.by ? `${who.title} by ${who.song.by}` : who.title);
 
 // ---------- text that is measured before it is on the page ----------
-let pen = null;
-/** How many lines this text takes, in words. */
+const pen = document.createElement('canvas').getContext('2d');
+/** How many lines this text takes. Infinity: one of its words is wider than a line. */
 export function linesIn(text, w, font) {
-  pen ??= document.createElement('canvas').getContext('2d');
   pen.font = `${font} ${FAMILY}`;
-  let lines = 1, line = '';
-  for (const word of String(text).split(' ')) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && pen.measureText(next).width > w) { lines++; line = word; } else line = next;
-  }
-  return lines;
+  const lines = linesOf(pen, text, w);
+  return lines.some((line) => pen.measureText(line).width > w) ? Infinity : lines.length;
 }
+/** Lengths in pixels for the styles: { pw: 120 } -> --pw. Rounded down, so that two that fit side by side still do. */
+export const setSizes = (node, sizes) => { for (const [name, value] of Object.entries(sizes)) node.style.setProperty(`--${name}`, `${Math.floor(value * 10) / 10}px`); };
+/** What the button beside a video says. */
+export function setPlay(node, on, who) {
+  node.textContent = on ? 'Close' : 'Play';
+  node.setAttribute('aria-label', `${node.textContent} ${spoken(who)}`);
+}
+/** From here to its place. For animate(). */
+export const slide = (from) => [{ transform: from, opacity: 0 }, { transform: 'none', opacity: 1 }];
+export const EASE = 'cubic-bezier(.2,.8,.3,1)';
 /** The title of an entrant in a column: one line when it fits at the size of a phone, two when it is large. -> as fitName() */
 export const titleIn = (who, w, top) => fitName(who.name, { w, h: top * (top < 40 ? 1.1 : 2.1), top });
 /** Lines as they were measured, for an element whose text does not wrap by itself. */

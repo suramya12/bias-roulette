@@ -1,7 +1,9 @@
 // How large the two pictures of a match are, and where they stand. Pure numbers: nothing here reads the page, so a match
 // can be drawn without the browser laying it out twice. The box comes from the stage (../stage.js, "area").
-const RAIL = 4, NEAR = 16;          // the bar under the round, the space beside a picture
-const PLAY = 60;                    // "Play" beside a title, with its space
+// the bar under the round, the space beside a picture
+const RAIL = 4, NEAR = 16;
+// "Play" beside a title, with its space
+const PLAY = 60;
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 
 /** Everything above the pictures: round, bar and the space under it. large: a semi-final or the final. */
@@ -28,7 +30,8 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
     const text = inner - PLAY, top = 22, w = Math.min(inner, (room - 8 - Math.max(44, measure(text, top))) / ratio);
     return { rows: true, beside, w, h: w * ratio, text, top, gap, lead: 0 };
   }
-  if (short && people) { // side by side, and the text beside each photo: under it there is no room
+  // side by side, and the text beside each photo: under it there is no room
+  if (short && people) {
     const half = (inner - 24) / 2, w = Math.min(half * 0.5, (area.h - head - 8) / ratio);
     return { rows: false, beside: true, w, h: w * ratio, text: half - w - NEAR, top: 22, gap: 24, lead: 0 };
   }

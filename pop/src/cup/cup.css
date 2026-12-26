@@ -44,8 +44,9 @@
 .cup-pic img { width: 100%; height: 100%; }
 .cup-pic.photo img { object-fit: cover; object-position: 50% 8%; }
 .cup-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding-top: 8px; }
-.cup-sleeve { min-height: 44px; }
-.cup-sleeve strong { display: inline-block; line-height: 1.06; letter-spacing: -.035em; } /* as fitName() measures it */
+.cup-sleeve { min-width: 44px; min-height: 44px; }
+/* as fitName() measures it */
+.cup-sleeve strong { display: inline-block; line-height: 1.06; letter-spacing: -.035em; }
 .cup-sleeve strong span, .cup-large span { display: block; white-space: nowrap; }
 :is(.cup-sleeve strong, .cup-large).long { font-stretch: 75%; letter-spacing: -.02em; }
 .cup-sleeve small.long { font-stretch: 75%; }
@@ -56,10 +57,8 @@
 .cup-verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cup-sleeve:focus-visible { outline: none; }
 .cup-side:has(.cup-sleeve:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
-:is(.lit, .won) .cup-picture::after { transform: translateY(100%); }
-.cup-side:active .cup-picture:not(.off)::after { transform: translateY(100%); }
-.cup-stage:has(.lit) .cup-side:not(.lit) { opacity: .45; }
-.lost { opacity: .45; }
+:is(.lit .cup-picture, .won .cup-picture, .cup-side:active .cup-picture:not(.off))::after { transform: translateY(100%); }
+.cup-stage:has(.lit) .cup-side:not(.lit), .lost { opacity: .45; }
 
 :is(.up, .tight, .short) .cup-pair { margin-top: 8px; }
 /* The text beside its picture: photos of artists, and stills on an upright tablet. */
@@ -86,35 +85,34 @@
 .cup-video { width: var(--vw); margin-top: 8px; }
 .up .cup-video { margin-inline: calc((100% - var(--vw)) / 2); }
 .cup .player { height: var(--vh); min-height: 0; aspect-ratio: auto; }
-.has-video .cup-picture, .has-video .credit { display: none; }
+.has-video :is(.cup-picture, .credit) { display: none; }
 .has-video .cup-pair { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; }
 .has-video .cup-side { position: relative; display: block; }
 .has-video .cup-side + .cup-side { border-top: 1px solid var(--rule); }
 .has-video .cup-foot { display: grid; align-items: center; min-height: 60px; padding: 4px 0; }
-.has-video .cup-verb { position: static; width: auto; height: auto; clip-path: none; color: var(--mid); font-size: 17px; }
-.has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-size: 17px !important; font-stretch: 100%; line-height: 1.2; }
+/* --size: verb and title. The title brings a size of its own for its place under a picture. */
+.has-video { --size: 20px; }
+:is(.tight, .short) .has-video { --size: 15px; }
+.has-video :is(.cup-verb, .cup-sleeve strong) { font-size: var(--size) !important; }
+.has-video .cup-verb { position: static; width: auto; height: auto; clip-path: none; color: var(--mid); }
+.has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-stretch: 100%; line-height: 1.2; }
 .has-video .cup-sleeve strong span { display: inline; white-space: normal; }
 .has-video .cup-foot .cup-play { justify-content: flex-end; margin-top: 0; }
 .has-video .cup-sleeve small { -webkit-line-clamp: 1; font-size: 15px; line-height: 20px; }
 .has-video .playing::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
 .up:not(.tight) .has-video .cup-foot { min-height: 76px; }
-.up:not(.tight) .has-video :is(.cup-verb, .cup-sleeve strong) { font-size: 20px !important; }
 .tight .has-video .cup-foot { min-height: 48px; padding: 0; }
 /* On a small phone name and maker run on, in three lines at most: a long name takes its room from the maker. */
 .tight:not(.short) .has-video .cup-sleeve { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; line-height: 18px; }
-.tight:not(.short) .has-video :is(.cup-verb, .cup-sleeve strong) { font-size: 15px !important; line-height: 18px; }
-.tight:not(.short) .has-video .cup-sleeve small { display: inline; line-height: 18px; }
+.tight:not(.short) .has-video .cup-sleeve :is(.cup-verb, strong, small) { line-height: 18px; }
+.tight:not(.short) .has-video .cup-sleeve small { display: inline; }
 .tight:not(.short) .has-video .cup-sleeve small::before { content: " "; }
 .side:not(.short) .has-video .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: var(--vw); margin-top: 16px; }
 .side:not(.short) .has-video .cup-side + .cup-side { border-top: 0; }
-.side:not(.short) .has-video :is(.cup-verb, .cup-sleeve strong) { font-size: 20px !important; }
 .short .has-video { display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); column-gap: 16px; align-content: start; }
 .short .has-video :is(.cup-head, .cup-rail) { grid-column: 1 / -1; }
-.short .has-video :is(.cup-video, .cup-pair) { margin-top: 8px; }
 .short .has-video .cup-foot { grid-template-columns: minmax(0, 1fr); padding: 0; }
-.short .has-video .cup-sleeve small { -webkit-line-clamp: 1; }
 .short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
-.short .has-video :is(.cup-verb, .cup-sleeve strong) { font-size: 15px !important; }
 .short .has-video .cup-foot .cup-play { justify-content: flex-start; }
 .short .has-video .playing::before { left: -8px; }
 @media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
@@ -126,17 +124,16 @@
 .cup-over { color: var(--mid); font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
 .cup-large { font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
 .cup-text { margin-top: 16px; color: var(--mid); text-wrap: balance; }
-.cup-opening .pairs { justify-content: center; margin-top: 8px; }
-.side .cup-opening { align-items: flex-start; height: calc((var(--line, 0px) - var(--head)) * 2); padding: 0 0 0 var(--x); text-align: left; }
-.side .cup-opening { height: calc(100% - var(--head)); }
-.side .cup-opening .pairs { justify-content: flex-start; }
+.cup-opening .pairs { margin-top: 8px; }
+.up .cup-opening .pairs { justify-content: center; }
+.side .cup-opening { align-items: flex-start; height: calc(100% - var(--head)); padding: 0 0 0 var(--x); text-align: left; }
 .side:not(.short) .cup-text { font-size: 20px; }
 
 /* ---------- the champion ---------- */
 .cup-result { padding-bottom: 40px; }
-.cup-screen { width: var(--hw); height: var(--hh); }
+.cup-screen { width: var(--hw); height: var(--hh); margin-left: var(--hx); }
+.cup-screen .cup-pic { transform-origin: 0 0; }
 .cup-screen .player { height: 100%; }
-.cup-screen { margin-left: var(--hx); }
 .cup-words { margin-top: 16px; }
 .cup-words h2 { outline: none; }
 .cup-words .cup-over { display: block; font-size: 17px; }

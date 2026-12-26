@@ -3,9 +3,9 @@
 import { reduced } from '../cards.js';
 import { compare, ranking, result as resultOf, roundName } from './rules.js';
 import { encodeCup, linkTo } from './link.js';
-import { matchList } from './bracket.js';
+import { matchList } from './sheet.js';
 import { heroLayout } from './layout.js';
-import { button, card, creditOf, el, fill, spoken, writeLines } from './parts.js';
+import { EASE, button, card, creditOf, el, fill, setPlay, setSizes, slide, spoken, writeLines } from './parts.js';
 import { fitName } from '../type.js';
 
 /**
@@ -43,12 +43,12 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     const box = el('div', 'cup-pic'), screen = el('div', 'cup-screen', box), actions = el('div', 'pairs cup-actions');
     shown = { title, name, said, screen, box, kind, cup, by, entrants, champion, end, people, compared: !!friend };
 
-    const play = champion.video ? button('text-btn cup-play', 'Play', () => watch(champion)) : null;
-    play?.setAttribute('aria-label', `Play ${spoken(champion)}`);
+    const play = champion.video ? button('text-btn cup-play', '', () => watch(champion)) : null;
+    if (play) setPlay(play, false, champion);
     shown.play = play;
     actions.append(...(peek ? [button('text-btn pull', 'Play it yourself', onPlay)] : sending(friend)), ...(play ? [play] : []));
     const verdict = friend ? el('p', 'cup-agree', agreeIn(compared(cup, friend, entrants), entrants[resultOf(friend).champion])) : null;
-    const hero = el('div', `cup-hero${people ? ' people' : ''}`, screen, el('div', 'cup-words', title, champion.by ? el('p', 'cup-by', champion.by) : null, verdict, actions, said, people ? creditOf(champion) : null));
+    const hero = el('div', 'cup-hero', screen, el('div', 'cup-words', title, champion.by ? el('p', 'cup-by', champion.by) : null, verdict, actions, said, people ? creditOf(champion) : null));
 
     const path = el('ol', 'cup-path', ...end.path.map(({ size: left, beat }) => el('li', '', el('span', '', roundName(left)), el('span', 'cup-beat', 'beat ', el('b', '', entrants[beat].name)))));
     const songs = el('div', 'cup-songs');
@@ -70,9 +70,7 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
     // What stands with the name: the line above it, who it is by, the buttons and what they say.
     const below = (tight ? 122 : 160) + (champion.by ? (tight ? 24 : 32) : 0) + (both ? (tight ? 48 : 64) : 0) + (people && !area.side ? 24 : 0);
     const at = heroLayout(area, { people, below });
-    node.style.setProperty('--hw', `${Math.floor(at.w)}px`);
-    node.style.setProperty('--hh', `${Math.floor(at.h)}px`);
-    node.style.setProperty('--hx', `${at.x ?? 0}px`);
+    setSizes(node, { hw: at.w, hh: at.h, hx: at.x ?? 0 });
     node.classList.toggle('beside', at.beside);
     writeLines(name, fitName(champion.name, at.name));
     fill(box, champion, at);
@@ -119,26 +117,18 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   // ---------- the champion's video, in the place of the picture ----------
   function watch(who) {
-    const { screen, box, play } = shown;
-    if (player) {
-      player.destroy();
-      player = null;
-      screen.replaceChildren(box);
-      play.textContent = 'Play';
-      play.setAttribute('aria-label', `Play ${spoken(who)}`);
-      node.classList.remove('has-video');
-      onWatch(false);
-      return;
-    }
-    const host = el('div', 'player');
+    const { screen, box, play } = shown, on = !player, host = on ? el('div', 'player') : box;
+    player?.destroy();
+    player = null;
     screen.replaceChildren(host);
-    node.classList.add('has-video');
-    play.textContent = 'Close';
-    play.setAttribute('aria-label', `Close ${spoken(who)}`);
-    section.scrollTop = 0;
-    player = createPlayer(host);
-    player.play(who.video);
-    onWatch(true);
+    setPlay(play, on, who);
+    node.classList.toggle('has-video', on);
+    if (on) {
+      section.scrollTop = 0;
+      player = createPlayer(host);
+      player.play(who.video);
+    }
+    onWatch(on);
   }
 
   // ---------- you and your friend ----------
@@ -148,8 +138,8 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
   function agreement({ cup, friend, entrants }) {
     const { first, of, same, champion, four: common } = compared(cup, friend, entrants);
     const theirs = entrants[resultOf(friend).champion], yours = entrants[resultOf(cup).champion];
-    const word = ({ mine, theirs: other }, side) => (mine === side && other === side ? { word: 'Both' } : mine === side ? { word: 'You' } : other === side ? { word: 'Friend' } : null);
-    const score = el('p', 'cup-score', el('b', '', `${same} of ${of}`), ` first picks are the same. ${common ? `You have ${common} of the final four in common.` : 'You have none of the final four in common.'}`);
+    const word = ({ mine, theirs: other }, side) => { const who = (mine === side) + 2 * (other === side); return who ? { word: ['You', 'Friend', 'Both'][who - 1] } : null; };
+    const score = el('p', 'cup-score', el('b', '', `${same} of ${of}`), ` first picks are the same. You have ${common || 'none'} of the final four in common.`);
     return [el('div', 'cup-columns cup-both',
       block('You and your friend', score, cards(champion ? [[yours, 'Both of you']] : [[yours, 'You'], [theirs, 'Your friend']])),
       block('The first round', matchList(first, (slot) => entrants[slot].name, word, ({ counted }) => (counted ? null : 'Not counted: one of them is no longer in the deck'))))];
@@ -157,16 +147,16 @@ export function createResult({ section, context, deck, onUndo, onPlay, onSheet, 
 
   return {
     node, clear, render, lay, four,
-    note: (text) => tell(text),
+    note: tell,
     focus() { shown?.title.focus({ preventScroll: true }); section.scrollTop = 0; },
     /** Right after the last choice, not when an old result is opened again: the picture grows from where it stood in the final. */
     celebrate(isNew, from) {
       if (!shown) return;
       if (isNew) tell('New in your collection', true);
       if (!from || reduced.matches || !from.width) return;
-      const to = shown.box.getBoundingClientRect(), easing = 'cubic-bezier(.2,.8,.2,1)';
-      shown.box.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 420, easing });
-      shown.title.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 120, easing, fill: 'backwards' });
+      const to = shown.box.getBoundingClientRect(), easing = EASE;
+      shown.box.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transform: 'none' }], { duration: 420, easing });
+      shown.title.animate(slide('translateY(16px)'), { duration: 300, delay: 120, easing, fill: 'backwards' });
     },
     stop() { player?.pause(); },
     get hasPlayer() { return !!player; },

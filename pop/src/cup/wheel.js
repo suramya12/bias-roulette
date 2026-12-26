@@ -3,9 +3,12 @@
 
 /** desk: the dial and the hub (../stage.js). onPress: the hub at rest was pressed. */
 export function createWheel(desk, { onPress }) {
-  let follow = null, run = 0, names = [], zone = 0, look = {}, stand = null; // stand: the name at the pointer, null: between two
-  const ticks = () => (desk.area?.side ? 4 : 8); // how many ticks one name has: about as wide as a name, or as high as its lines
-  const owner = (i) => (Math.floor(i / zone) + 1) % names.length; // the first name is the one before the pointer: left, or above
+  // stand: the name at the pointer, null: between two
+  let follow = null, run = 0, names = [], zone = 0, look = {}, stand = null;
+  // how many ticks one name has: about as wide as a name, or as high as its lines
+  const ticks = () => (desk.area?.side ? 4 : 8);
+  // the first name is the one before the pointer: left, or above
+  const owner = (i) => (Math.floor(i / zone) + 1) % names.length;
   const rest = () => desk.hub('Can’t choose', onPress, look);
   const middle = (n) => ((n + names.length - 1) % names.length) * zone + zone / 2;
   function engrave(soft) {
@@ -26,7 +29,8 @@ export function createWheel(desk, { onPress }) {
     async spin({ onSide, flick = 0, rand = Math.random }) {
       const side = rand() < 0.5 ? 0 : 1, mine = ++run, { count } = desk.state.band;
       const zones = Array.from({ length: count / zone }, (_, z) => z).filter((z) => owner(z * zone) === side);
-      const target = zones[Math.floor(rand() * zones.length)] * zone + 1 + Math.floor(rand() * (zone - 1)); // never on a border
+      // never on a border
+      const target = zones[Math.floor(rand() * zones.length)] * zone + 1 + Math.floor(rand() * (zone - 1));
       follow = onSide;
       desk.busy = true;
       desk.hub('Stop', () => desk.brake());
