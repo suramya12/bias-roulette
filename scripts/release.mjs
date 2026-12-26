@@ -26,7 +26,7 @@ export function notesFor(changelog, version) {
   return notes + '\n';
 }
 
-/** A tag names the version that package.json and the footer of the site show. */
+/** A tag names the version that package.json and Settings show. */
 export function checkVersion(tag, { packageJson, versionJs }) {
   const version = tag?.match(/^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)$/)?.[1];
   if (!version) throw new Error(`"${tag ?? ''}" is not a version tag. Use one like v2.0.0.`);

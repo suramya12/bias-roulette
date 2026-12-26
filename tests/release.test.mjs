@@ -26,6 +26,16 @@ test('release notes are the text under the version in the changelog, and nothing
   for (const version of ['2.0', '3.0.0', '1.1.1']) assert.throws(() => notesFor(changelog, version), /has no text under/);
 });
 
+test('package.json, package-lock.json, src/version.js and the changelog name the same version', async () => {
+  const read = (file) => readFile(path.join(root, file), 'utf8'), packageJson = await read('package.json'), { version } = JSON.parse(packageJson), lock = JSON.parse(await read('package-lock.json'));
+  assert.equal(checkVersion(`v${version}`, { packageJson, versionJs: await read('src/version.js') }), version);
+  assert.deepEqual([lock.version, lock.packages[''].version], [version, version]);
+  // "Unreleased" may stand above it between two releases.
+  const [newest] = [...(await read('CHANGELOG.md')).matchAll(/^## (.+)$/gm)].map((match) => match[1]).filter((heading) => heading !== 'Unreleased');
+  assert.match(newest, /^\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)$/);
+  assert.equal(newest.split(' ')[0], version);
+});
+
 /** A folder with these files (path -> text), removed after the test. */
 async function folderWith(t, files) {
   const folder = await mkdtemp(path.join(os.tmpdir(), 'bias-release-test-'));
