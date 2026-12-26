@@ -26,6 +26,7 @@ export default SIDES.map((side) => ({
     // The Collection has every card. A collected song opens with the keyboard, plays, and Escape goes back to it.
     await evaluate('document.querySelector("#tab-collection").focus()');
     await key('Enter');
+    await until('document.querySelector("#colCount")?.textContent && document.querySelector("#colWon .card-open")');
     assert.equal(await text('#colCount'), String(saved.a.length), `${side.id}: same number of ${side.noun}s`);
     assert.equal(await evaluate('document.querySelectorAll("#colWon .card-open").length'), saved.a.length);
     await evaluate('document.querySelector("[data-show=s]").focus()'); await key(' ');
@@ -41,6 +42,7 @@ export default SIDES.map((side) => ({
     assert.equal(await evaluate('__yt[0].videoId'), opened, `${side.id}: the card plays its song`);
     await checkShown(`${side.id} Collection`);
     await key('Escape');
+    await until('document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.dataset.open, !!__yt[0].destroyed]'), [true, opened, true], `${side.id}: Escape goes back to the card`);
     await evaluate('document.querySelector("[data-show=a]").focus()'); await key(' ');
     await click('#colWon .card-open');

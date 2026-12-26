@@ -156,6 +156,7 @@ const collection = SIZES.map((at) => ({
     assert.equal(await evaluate('document.activeElement.id'), 'colBack');
     await scrolls('the songs of an artist');
     await key('Escape');
+    await until('document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate('[document.querySelector("#colItem").hidden, document.activeElement.className]'), [true, 'card-open'], `${name}: Escape goes back to the card`);
   },
 }));
