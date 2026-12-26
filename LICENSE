@@ -28,8 +28,7 @@ The licence above is for the code: scripts, pages, styles, tests and their
 documentation. These parts of the repository are not covered by it, and it
 gives you no right to use them:
 
-- Artwork: the pictures in art/, landing-art/ and icons/, og.png and
-  favicon.svg.
+- Artwork: the pictures in art/ and icons/, og.png and favicon.svg.
 - Photos and video thumbnails that the site shows. They belong to their
   photographers and owners. The photographer and licence of each photo are in
   the portraits.json files and on the site.
@@ -40,5 +39,6 @@ gives you no right to use them:
 - Names and trademarks of artists, groups, labels, shows and films. This is a
   fan project and is not affiliated with any of them.
 
-The Outfit typeface (src/outfit.woff2) has its own licence, the SIL Open Font
-License 1.1, in src/outfit-LICENSE.txt.
+The Instrument Sans typeface (src/fonts/InstrumentSans.woff2) is not under the
+licence above either. It has its own, the SIL Open Font License 1.1, in
+src/fonts/InstrumentSans-OFL.txt.
