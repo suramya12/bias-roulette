@@ -3,6 +3,7 @@
 // of the page, at rest. A video still is drawn whole, with nothing on it. A photo carries its author and licence, like on the page.
 import { spoken } from './parts.js';
 import { Dial, linesOf } from '../dial.js';
+import { photoOf } from '../picture.js';
 import { FAMILY, POSTER, fitName, fitPoster } from '../type.js';
 
 const W = 1080, H = 1350, PAD = 72, RIM = 1124;
@@ -21,7 +22,7 @@ async function fetchImage(src, smallest = 1) {
   return img.complete && img.naturalWidth >= smallest ? img : null;
 }
 /** YouTube has a large still for most videos. For the others it sends a grey stand-in of 120 pixels. */
-const pictureOf = async (who) => (who.still ? await fetchImage(who.still.replace('mqdefault', 'maxresdefault'), 640) ?? fetchImage(who.still) : fetchImage(who.photo));
+const pictureOf = async (who) => (who.still ? await fetchImage(who.still.replace('mqdefault', 'maxresdefault'), 640) ?? fetchImage(who.still) : fetchImage(photoOf(who.portrait)));
 
 /**
  * The dial of the page (../dial.js) on a picture, and the hub with two lines, which on the page is a button.
@@ -57,7 +58,7 @@ export function drawDial(ctx, { w, h, top, depth = 104, R = 1300, names, word, s
 
 /** The picture at the top. -> its height */
 function drawTop(ctx, who, img) {
-  if (img && who.photo) {
+  if (img && who.portrait) {
     // Not as wide as the picture: a face would end at the lips. Who took it stands beside it, as in a match.
     const w = 760, h = 660, { naturalWidth: nw, naturalHeight: nh } = img, k = Math.max(w / nw, h / nh), { author, license } = who.portrait ?? {};
     ctx.drawImage(img, (nw - w / k) / 2, (nh - h / k) * 0.08, w / k, h / k, 0, 0, w, h);

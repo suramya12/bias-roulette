@@ -284,12 +284,12 @@ function createRoulette(section, { config, deck, songsOf, songById, portraits, e
       if (mine !== turn) return null;
       over.textContent = subtitle(artist);
       return list;
-    } catch {
+    } catch ({ old }) {
       if (mine !== turn) return null;
       phase = 'lost';
-      over.textContent = 'The songs did not load. Check the connection.';
+      over.textContent = old ? 'The songs have changed since you opened this page.' : 'The songs did not load. Check the connection.';
       say(over.textContent);
-      desk.hub('Try again', press);
+      if (old) desk.hub('Reload', () => location.reload()); else desk.hub('Try again', press);
       return null;
     } finally { clearTimeout(slow); }
   }

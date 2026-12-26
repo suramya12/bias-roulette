@@ -45,13 +45,20 @@ export function matchLayout(area, { people, large, credit = 0, measure }) {
   return { rows: false, beside: false, w, h, text: w - PLAY, top, gap, lead };
 }
 
-/** The player, with the two choices under it, or beside it on a phone on its side. -> { w, h, lead: as in matchLayout() } */
-export function videoLayout(area) {
+/**
+ * The player, with the two choices under it, or beside it on a phone on its side.
+ * words(w, snug) -> how high both choices are together, in a column w wide beside the video.
+ * -> { w, h, lead: as in matchLayout(), snug: "Play" has no line of its own there }
+ */
+export function videoLayout(area, words) {
   const { side, short, tight, x, head: headerH, line } = area, { head } = headOf(area, false);
   if (short) {
     // The smallest phones have no room for words beside a video: there they stand under it, and the page scrolls.
-    const inner = area.w - x, under = inner - 200 < 130, w = under ? inner : clamp((area.h - head - 8) * 16 / 9, 200, Math.max(200, inner - 16 - 150));
-    return { w, h: Math.max(200, w * 9 / 16), lead: 0, under };
+    const inner = area.w - x, under = inner - 200 < 130, room = area.h - head - 8, most = under ? inner : clamp(room * 16 / 9, 200, Math.max(200, inner - 16 - 150));
+    // Long titles take their room from the video, as long as that is 200 high. When that is not enough, "Play" gives up its line.
+    const fit = (snug, least) => { for (let w = most; w >= Math.min(most, least); w -= 8) if (words(inner - w - 16, snug) <= room) return w; return null; };
+    const plain = under ? most : fit(false, 356), w = plain ?? fit(true, 300) ?? most;
+    return { w, h: Math.max(200, w * 9 / 16), lead: 0, under, snug: plain === null };
   }
   const full = side ? area.w - x : area.w, h = Math.max(200, Math.min(full * 9 / 16, area.h - head - (side ? 112 : tight ? 104 : 136)));
   return { w: Math.min(full, h * 16 / 9), h, lead: side ? clamp(line - headerH - h / 2 - head, 0, Math.max(0, area.h - head - h - 112)) : 0 };

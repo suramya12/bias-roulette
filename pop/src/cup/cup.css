@@ -119,6 +119,12 @@
 .short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
 .short .has-video .cup-foot .cup-play { justify-content: flex-start; }
 .short .has-video .tap-to-play { justify-self: start; width: auto; }
+/* Titles that leave no line for it: "Play" stands at the end of the line that says who made the song, and is a thumb high below that. */
+.short .has-video.snug .cup-foot { grid-template-columns: minmax(0, 1fr) auto; }
+.short .has-video.snug .cup-sleeve { grid-area: 1 / 1 / 2 / 3; padding-bottom: 24px; }
+.short .has-video.snug .cup-sleeve small { min-height: 20px; margin-right: 56px; font-stretch: 75%; }
+.short .has-video.snug .cup-foot :is(.cup-play, .tap-to-play) { grid-area: 1 / 2; align-self: end; align-items: flex-start; justify-content: flex-end; min-height: 44px; }
+.short .has-video.snug .tap-to-play { width: 44px; }
 .short .has-video .playing::before { left: -8px; }
 @media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
 

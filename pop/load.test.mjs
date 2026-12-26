@@ -121,6 +121,34 @@ test('a page that is older than the last release goes on with the plain file', a
   assert.deepEqual((await side.songById('deep')).of, [side.artists[0]], 'only artists this page has on its dial');
 });
 
+test('an artist who is gone since the page was opened has no songs, however often one asks, and only a reload helps', async (t) => {
+  const next = data(), cleo = next.artists.findIndex((a) => a.name === 'Cleo');
+  next.artists.splice(cleo, 1);
+  /** The page is open, then the next release comes: every part has another name. first: what the page had asked for before. */
+  async function outdated(first = async () => {}) {
+    const net = network(t, published()), side = await openCatalogue({ pool, start: START });
+    await first(side);
+    net.files = { 'https://example.org/pop/data/data.json': structuredClone(next) };
+    return side;
+  }
+  const gone = (problem) => /No songs of Cleo/.test(problem.message) && problem.old === true;
+  for (const [when, first] of Object.entries({ 'nothing before': undefined, 'every photo before': (side) => side.photos() })) {
+    const side = await outdated(first);
+    for (const attempt of [1, 2, 3]) await assert.rejects(side.songsOf(side.artists[2]), gone, `${when}, attempt ${attempt}`);
+    assert.deepEqual(ids(await side.songsOf(side.artists[1])), ['best', 'mid'], 'the others are there');
+  }
+  // Every song came from the plain file already, for a list.
+  const side = await outdated();
+  await side.allSongs();
+  await assert.rejects(side.songsOf(side.artists[2]), gone);
+
+  // Without a connection asking again does help.
+  const net = network(t, published(), { down: ['artists/', 'songs.'] }), offline = await openCatalogue({ pool, start: START });
+  await assert.rejects(offline.songsOf(offline.artists[2]), (problem) => !problem.old);
+  net.down = [];
+  assert.deepEqual(ids(await offline.songsOf(offline.artists[2])), ['deep']);
+});
+
 test('what a slow part costs: the one who asked hears of it after ten seconds, not never', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   network(t, published());

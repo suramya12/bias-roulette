@@ -208,6 +208,119 @@ const checks = {
     }
   },
 
+  async 'before the first video the Cup and the Collection ask for light photos only, and the photos as they are come after it'({ site }) {
+    const stores = { kpop: 'kpop', pop: 'encore', bollywood: 'bolly' };
+    for (const side of Object.keys(stores)) {
+      const portraits = await portraitsOf(one, side), data = JSON.parse(await readFile(path.join(one, side, 'data/data.json'), 'utf8'));
+      const withPhoto = collectible(data, DECKS[side].pool).artists.map((a) => a.name).filter((name) => portraits[name] && !portraits[name].mv);
+      const heavy = withPhoto.filter((name) => portraits[name].light === null), light = withPhoto.filter((name) => portraits[name].light > 0 && !portraits[name].img.includes(`/${portraits[name].light}px-`));
+      assert.ok(heavy.length >= 2 && light.length >= 6, `${side}: ${heavy.length} heavy and ${light.length} light photos`);
+      const photoOf = (name) => new URL(portraits[name].img).href, lightOnes = (names) => names.map((name) => lightOf(portraits[name])).sort();
+      const visitor = await chrome.visitor();
+      try {
+        // A friend's link to a cup of artists, in a browser that was never here.
+        const page = await visitor.tab();
+        await alone(page);
+        const cup = [light[0], heavy[0], light[1], light[2], light[3], light[4], light[5], heavy[1]];
+        await page.go(`${site.url}${side}/#cup=${encodeCup('artist', createCup(cup.map(codeOf)))}`);
+        const pair = `document.querySelectorAll('.cup-pair .cup-pic:is(.photo, .words)').length === 2`, count = '[...document.querySelectorAll(".cup-rail .done")].length';
+        const pick = async (done) => { await page.until(`(() => { if (${count} < ${done}) document.querySelector('.cup-pair .cup-sleeve').click(); return ${count} === ${done} && !document.querySelector('.won'); })()`); await wait(300); };
+        await page.until(pair);
+        await wait(500);
+        assert.deepEqual(photosOf(page).sort(), lightOnes([light[0]]), `${side}: the first two, and nobody else yet`);
+        // That there is no connection to Wikimedia makes a poster of the light one too. The other one is a poster without having asked.
+        assert.match(await page.eval(`document.querySelectorAll('.cup-pair .cup-pic')[1].className`), /words/, `${side}, ${heavy[0]}: the songs stand there`);
+        await pick(1);
+        assert.deepEqual(photosOf(page).sort(), lightOnes(light.slice(0, 5)), `${side}: the second match, and the third before it is there`);
+        await page.eval(`document.querySelector('.cup-pair .cup-play').click()`);
+        await page.until(`/^This video can't play here/.test(document.querySelector('.cup .player')?.textContent)`, 40_000);
+        page.requests.length = 0;
+        await pick(2);
+        assert.deepEqual(photosOf(page).slice(0, 2).sort(), [light[3], light[4]].map(photoOf).sort(), `${side}: after a video, as they are`);
+        assert.deepEqual(page.errors.filter((text) => !/ERR_BLOCKED_BY_CLIENT|Failed to load/.test(text)), []);
+        await page.close();
+      } finally { await visitor.close(); }
+
+      // The page of an artist, and the cards of the ones that are won.
+      const second = await chrome.visitor();
+      try {
+        const page = await second.tab({ before: `if (location.protocol === 'http:') localStorage.setItem('${stores[side]}.collection.v1', ${JSON.stringify(JSON.stringify({ a: [light[0], heavy[0]], s: [] }))});` });
+        await alone(page);
+        for (const [name, asked] of [[light[0], lightOnes([light[0]])], [heavy[0], []]]) {
+          page.requests.length = 0;
+          await page.go(`${site.url}${side}/#collection=${encodeURIComponent(`a.${name}`)}`);
+          await page.until(`!document.querySelector('#colItem').hidden && document.querySelector('#colItem h2').textContent && !document.querySelector('#collection .picture').hidden`);
+          await wait(300);
+          assert.deepEqual(photosOf(page).filter((url) => !url.includes('/330px-') || asked.includes(url)), asked, `${side}: the page of ${name}`);
+        }
+        page.requests.length = 0;
+        await page.go(`${site.url}${side}/#collection`);
+        await page.until(`document.querySelectorAll('#colWon .card').length === 2`);
+        await wait(800);
+        const card = [new URL(photoAt(portraits[light[0]].img, 330)).href];
+        assert.deepEqual(photosOf(page), card, `${side}: the cards`);
+        await page.eval('document.querySelector("#tab-roulette").click()');
+        await spin(page);
+        page.requests.length = 0;
+        await page.eval('document.querySelector("#tab-collection").click()');
+        for (const end = Date.now() + 15_000; Date.now() < end && !photosOf(page).length;) await wait(100);
+        assert.ok(photosOf(page).some((url) => decodeURIComponent(url).includes(decodeURIComponent(photoOf(heavy[0]).split('/').at(-1)).replace(/^\d+px-/, ''))), `${side}, ${heavy[0]}: the card has its photo after a video`);
+      } finally { await second.close(); }
+    }
+  },
+
+  async 'an artist who is gone since this page was opened: Spin and the Collection offer a reload, the Cup goes on'({ site }) {
+    const stores = { kpop: 'kpop', pop: 'encore', anime: 'anime', bollywood: 'bolly' };
+    for (const side of SIDES) {
+      const data = JSON.parse(await readFile(path.join(one, side, 'data/data.json'), 'utf8')), top = new Set(data.songs.filter((s) => s.o <= 100).map((s) => s.id));
+      const { artists } = collectible(data, DECKS[side].pool), gone = artists.find((a) => a.songs.every((id) => !top.has(id))), others = artists.filter((a) => a !== gone).slice(0, 7);
+      const next = JSON.stringify({ ...data, artists: data.artists.filter((a) => a !== gone), songs: data.songs.filter((s) => !gone.songs.includes(s.id)) });
+      /** A page is open, and then the next release comes: the parts that this page knows are gone. */
+      const outdated = async (act) => {
+        const visitor = await chrome.visitor(); // of its own: what the offline copy has kept of the old songs can still be used
+        try {
+          const page = await visitor.tab({ before: `if (location.protocol === 'http:') localStorage.setItem('${stores[side]}.collection.v1', ${JSON.stringify(JSON.stringify({ a: [gone.name], s: [] }))});` });
+          await alone(page);
+          await page.go(`${site.url}${side}/#roulette`);
+          await page.until(STARTED);
+          site.reply = (rel, res) => {
+            if (new RegExp(`^${side}/data/(artists/|songs\\.)`).test(rel ?? '')) { res.writeHead(404).end(); return true; }
+            if (rel === `${side}/data/data.json`) { res.writeHead(200, { 'Content-Type': 'application/json' }).end(next); return true; }
+            return false;
+          };
+          await act(page);
+          assert.deepEqual(page.errors.filter((text) => !/404|ERR_BLOCKED_BY_CLIENT|Failed to load/.test(text)), [], side);
+        } finally { site.reply = null; await visitor.close(); }
+      };
+      const reloaded = async (page, press) => { site.reply = null; await page.eval('globalThis.__old = true'); await page.eval(press); await page.until(`!globalThis.__old && ${STARTED}`); };
+
+      await outdated(async (page) => {
+        await page.eval(`location.hash = 'roulette=' + encodeURIComponent(${JSON.stringify(`a.${gone.name}`)})`);
+        await page.until(`!document.querySelector('#roulette .take').hidden`);
+        await page.eval(`document.querySelector('#roulette .take').click()`);
+        await page.until(`${LABEL} === 'Reload'`);
+        assert.equal(await page.eval(`document.querySelector('#roulette .over').textContent`), 'The songs have changed since you opened this page.');
+        await reloaded(page, `${HUB}.click()`);
+        assert.equal(await page.eval(LABEL), 'Spin', `${side}: a page that can spin`);
+      });
+      await outdated(async (page) => {
+        await page.eval('document.querySelector("#tab-collection").click()');
+        await page.until(`document.querySelector('#colWon .card-open')`);
+        await page.eval(`document.querySelector('#colWon .card-open').click()`);
+        await page.until(`!document.querySelector('#colNote').hidden && document.activeElement.textContent === 'reload it'`);
+        assert.equal(await page.eval(`document.querySelector('#colNote').textContent`), 'The songs have changed since you opened this page. To see them, reload it');
+        await reloaded(page, 'document.activeElement.click()');
+      });
+      await outdated(async (page) => {
+        await page.eval(`location.hash = '#cup=${encodeCup('artist', createCup([gone, ...others].map((a) => codeOf(a.name))))}'`);
+        await page.until(`document.querySelectorAll('.cup-pair .cup-sleeve strong span').length >= 2`);
+        assert.equal(await page.eval(`document.querySelector('.cup-pair .gone .cup-sleeve strong')?.textContent.replace(/\\s+/g, ' ')`), 'No longer in the deck');
+        const played = `document.querySelectorAll('.cup-rail .done').length`;
+        await page.until(`(() => { if (!${played}) document.querySelectorAll('.cup-pair .cup-sleeve')[1].click(); return ${played} === 1 && !document.querySelector('.won, .cup-pair .gone'); })()`);
+      });
+    }
+  },
+
   async 'the start of a side measures nothing outside a frame, and compares no names'({ site, visitor }) {
     // Measuring a page that is still empty costs nothing. After that, each of these took a phone 60 to 160 ms in one piece with the rest of the start.
     const page = await visitor.tab({ before: `(() => {

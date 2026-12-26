@@ -15,6 +15,9 @@ export function lightPhotoOf(portrait) {
   return photoOf(portrait?.light ? { ...portrait, img: photoAt(portrait.img, portrait.light) } : portrait);
 }
 
+/** The same for a card: what it shows (cards.js), with the light photo or with none. */
+export const lighten = (model, portrait) => (photoOf(portrait) ? { ...model, img: lightPhotoOf(portrait) } : model);
+
 export function createPicture() {
   const box = el('div', 'picture-box'), caption = el('figcaption');
   const node = el('figure', 'picture', box, caption);

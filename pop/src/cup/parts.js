@@ -2,7 +2,7 @@
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
 import { FAMILY, bare, fitName, fitPoster } from '../type.js';
 import { linesOf } from '../dial.js';
-import { photoOf } from '../picture.js';
+import { lighten, lightPhotoOf, photoOf } from '../picture.js';
 import { videoThumbnail } from '../../../src/validation.js';
 import { codeOf } from './link.js';
 import { SIZES, drawEntrants } from './rules.js';
@@ -19,7 +19,7 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
  * the deck any more.
  * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know().
  */
-export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) {
+export function createDeck({ config, deck, top, portraits, songsOf, allSongs, early }) {
   const pools = {
     song: { items: top, id: (s) => s.id, best: top, key: (s) => s.by },
     artist: {
@@ -39,12 +39,12 @@ export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) 
   async function know(kind, codes) {
     if (knows(kind, codes)) return;
     if (kind === 'song') { for (const song of await allSongs()) byCode.song.set(codeOf(song.id), song); whole = true; return; }
-    await Promise.all(codes.map(artistOf).filter((artist) => artist && !lists.has(artist)).map(async (artist) => { lists.set(artist, await songsOf(artist)); }));
+    await Promise.all(codes.map(artistOf).filter((artist) => artist && !lists.has(artist)).map(async (artist) => { lists.set(artist, await songsOf(artist).catch((problem) => { if (problem.old) return []; throw problem; })); }));
   }
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
-    if (!item) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
+    if (!item || (kind === 'artist' && !lists.get(item).length)) { const title = 'No longer in the deck'; return { code, kind, gone: true, title, name: title, model: { kind, title } }; }
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
@@ -53,12 +53,14 @@ export function createDeck({ config, deck, top, portraits, songsOf, allSongs }) 
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
     const songs = lists.get(item), portrait = portraits[item.name], [song] = songs;
-    const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
+    // Before the first video a photo comes in a light size, or the songs stand there. A picture to send is drawn from the photo as it is.
+    const light = early(), own = (config.artistModel ?? artistModel)(item, portrait, songs), model = light ? lighten(own, portrait) : own;
+    const photo = light ? lightPhotoOf(portrait) : photoOf(portrait);
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
       // a kind ("Star", "Solo artist") says nothing here; the song that plays does
       by: item.group ? model.by : bare(song.t),
-      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photo ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photoOf(portrait) ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {

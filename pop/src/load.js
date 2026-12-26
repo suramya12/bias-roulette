@@ -113,17 +113,22 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
         // And the whole may come first, when the first video was a moment ago. Then only the photo can still be missing.
         const whole = songsHere.then(() => within(PHOTOS, Promise.race([own, photosHere]))).catch(() => {});
         await within(PART, Promise.race([own, whole]));
-        if (!lists.has(artist)) throw new Error(`No songs of ${artist.name}`);
       });
     }
-    return lists.get(artist) ?? [];
+    // With every song here and none of theirs, the page is older than the last release, in which they are gone. Asking again
+    // would bring the same, and a new page does not have them on its dial.
+    if (!lists.has(artist)) throw Object.assign(new Error(`No songs of ${artist.name}`), { old: !!start && !!all });
+    return lists.get(artist);
   }
 
   return {
     artists, top, updated: head.updated, counts: Object.freeze({ artists: artists.length, songs: head.count }),
     /** { name: portrait }, filled as the parts come. photos() brings all of them. */
     portraits, photos,
-    /** The songs of one artist, best-known first. If they have a photo, it is in `portraits` by then. */
+    /**
+     * The songs of one artist, best-known first, and never none. If they have a photo, it is in `portraits` by then.
+     * It fails when they do not come. The error has `old` when only a reload helps: the site has other songs by now.
+     */
     songsOf,
     /** Every song that can be won here, best-known first. */
     allSongs,

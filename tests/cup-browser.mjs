@@ -412,6 +412,36 @@ try {
       }
     },
 
+    async 'titles of sixty and seventy letters leave both choices in sight beside a video, on a phone on its side'() {
+      // As long as the longest two of the catalogue were on 27 December 2026, whatever is in it today.
+      const LONG = ['Everything was fine because I met you in a world that was nothing special', "You're so lonely now, so you need me back by your side again"];
+      for (const side of Object.keys(STORE)) {
+        const ids = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool).songs.slice(0, 16).map((song) => song.id);
+        const before = `{const ids=${JSON.stringify(ids)},long=${JSON.stringify(LONG)},real=window.fetch;window.fetch=async(u,...r)=>{const answer=await real(u,...r);if(!/data\\/data\\.json/.test(String(u?.url??u)))return answer;
+          const data=await answer.json();for(const s of data.songs){const i=ids.indexOf(s.id);if(i>=0)s.t=long[i%2]}return new Response(JSON.stringify(data))}}`;
+        const page = await cupOn(side, { width: 844, height: 390, before }, `#cup=${encodeCup('song', createCup(ids.map(codeOf)))}`);
+        assert.deepEqual((await page.pair()).map((text) => text.replace(/\s+/g, ' ')), LONG, side);
+        for (const one of [0, 1]) for (const [w, h] of [[844, 390], [932, 430], [667, 375]]) {
+          await page.size(w, h);
+          const where = `${side}, ${one ? 'second' : 'first'}, ${w}x${h}`;
+          await page.tap('.cup-play', one);
+          await page.until(`__players.at(-1)?.playing`);
+          await bothInView(page, where); await noOverflow(page, where); await noCutText(page, where);
+          const box = await page.ev(`(()=>{const r=$('.cup .player').getBoundingClientRect();return [r.width,r.height]})()`);
+          assert.ok(box.every((x) => x >= 200), `${where}: the player is ${box}`);
+          await page.shot(`long-${side}-${one}-${w}x${h}`);
+          await page.tap('.cup-play', one);
+          await blocked(page, `$$('.cup-pair .cup-play')[${one}]`, where);
+          await bothInView(page, `${where}, blocked`);
+          await page.shot(`long-blocked-${side}-${one}-${w}x${h}`);
+          await tapped(page, where);
+          await page.tap('.cup-play', one);
+        }
+        clean(page, side);
+        await page.close();
+      }
+    },
+
     async 'one player for a match, large enough and in view, gone after the match'() {
       for (const [w, h] of [[390, 844], [844, 390], [1440, 900], [320, 640], [768, 1024], [360, 640], [375, 667], [390, 664], [667, 375], [568, 320]]) {
         const page = await cupOn('anime', { width: w, height: h });

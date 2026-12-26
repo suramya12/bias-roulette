@@ -39,6 +39,7 @@
 //     counts          { artists, songs }: how many can be won here.
 //     updated         The date of the data.
 //     songsOf(artist) -> promise of their songs, best-known first. Their photo, if they have one, is in `portraits` then.
+//                     An error with `old`: the site has other songs since this page was opened. Offer a reload, not another try.
 //     allSongs()      -> promise of every song that can be won here, best-known first. For a search or a list of songs.
 //     songById(id)    -> promise of one song, or of undefined when it is not in the deck (any more).
 //     photos()        -> promise that all of `portraits` is here. For a list of artists.
