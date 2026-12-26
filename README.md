@@ -34,11 +34,15 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 
 **Collection.** Every artist and song the dial landed on, and what is still missing. Sets are lists of songs to complete. After a few cups there is also *Ranking*, your own order of the songs you chose.
 
-| Home | Spin | Cup | Top 100 | Collection |
-|---|---|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp"><img src="docs/pictures/home-light.webp" alt="Home page: four dials, one below the other" width="135"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/spin-dark.webp"><img src="docs/pictures/spin-light.webp" alt="Spin on a phone: the dial at rest" width="135"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/cup-dark.webp"><img src="docs/pictures/cup-light.webp" alt="Cup on a phone: two songs to choose from" width="135"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/top100-dark.webp"><img src="docs/pictures/top100-light.webp" alt="Top 100 on a phone: large ranks beside the dial" width="135"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/collection-dark.webp"><img src="docs/pictures/collection-light.webp" alt="Collection on a phone: what is won and what is missing" width="135"></picture> |
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp"><img src="docs/pictures/home-light.webp" alt="Home page: four dials, one below the other" width="145"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/spin-dark.webp"><img src="docs/pictures/spin-light.webp" alt="Spin on a phone: the dial at rest" width="145"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/cup-dark.webp"><img src="docs/pictures/cup-light.webp" alt="Cup on a phone: two songs to choose from" width="145"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/top100-dark.webp"><img src="docs/pictures/top100-light.webp" alt="Top 100 on a phone: large ranks beside the dial" width="145"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/collection-dark.webp"><img src="docs/pictures/collection-light.webp" alt="Collection on a phone: what is won and what is missing" width="145"></picture>
+</p>
 
-In these pictures drawn dials stand in for the stills of the videos. In the game you see the real ones.
+Home, Spin, Cup, Top 100 and Collection on a phone. Drawn dials stand in for the stills of the videos. In the game you see the real ones.
 
 ## Keep it on your phone
 
