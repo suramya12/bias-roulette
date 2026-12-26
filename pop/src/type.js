@@ -97,7 +97,7 @@ function even(words, rows) {
 /**
  * Titles as a poster in a box of w x h.
  * Up to six: each has its own lines, as large as the width allows. More: one running text.
- * -> { size?, blocks: [{ at, size, lines }] }   at: the index of the title
+ * -> { size?, more?, blocks: [{ at, size, lines }] }   at: the index of the title. more: not all of them fit, even in the smallest type
  */
 export function fitPoster(titles, { w, h, max = 220 }) {
   if (titles.length > 6) {
@@ -108,7 +108,7 @@ export function fitPoster(titles, { w, h, max = 220 }) {
       const lines = linesOf(titles.join('  ').split(' ').filter(Boolean).join(' '), w, (t) => pen.measureText(t).width - t.length * size * POSTER.tight, WHOLE);
       if (lines && lines.length * size * 1.02 <= h) { best = size; low = size; } else high = size;
     }
-    return { size: Math.floor(best ?? 12), blocks: titles.map((title, at) => ({ at, lines: [title] })) };
+    return { size: Math.floor(best ?? 12), more: !best, blocks: titles.map((title, at) => ({ at, lines: [title] })) };
   }
   const sets = titles.map((title) => {
     const words = title.split(' ');

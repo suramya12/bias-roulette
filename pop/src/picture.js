@@ -17,8 +17,9 @@ export function createPicture() {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
     const style = getComputedStyle(box), pad = parseFloat(style.paddingLeft);
-    const { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
+    const { size, more, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
     const list = el('ul', size ? 'poster running' : 'poster');
+    list.classList.toggle('more', !!more);
     if (size) list.style.fontSize = `${size}px`;
     else if (blocks.reduce((sum, one) => sum + one.size * one.lines.length, 0) < (h - pad * 2) * 0.72) {
       // Too few words to fill it: they stand at the bottom, like the title on a sleeve.
@@ -33,6 +34,11 @@ export function createPicture() {
     }));
     list.classList.toggle('picking', lit >= 0);
     box.replaceChildren(list);
+    reach(list);
+  }
+  /** The song at the pointer is in sight, also when the poster has more songs than room. */
+  function reach(list) {
+    if (list.classList.contains('more')) list.scrollTop = lit < 0 ? 0 : Math.max(0, list.children[lit].offsetTop - list.clientHeight / 3);
   }
   function words(songs, one = false) {
     picked = one;
@@ -67,6 +73,7 @@ export function createPicture() {
       const list = box.firstElementChild;
       list?.classList.toggle('picking', index >= 0);
       [...list?.children ?? []].forEach((li, i) => li.classList.toggle('lit', i === index));
+      if (list) reach(list);
     },
     get words() { return !!titles; },
     /** The one that was picked, as large as it goes. */
