@@ -106,6 +106,18 @@ export default [...targets, {
     await click('#tab-cup');
     await until('document.querySelector(".cup-play")');
     await seen('Cup', `document.querySelector('.cup .won')`, 4);
+    // Pressed the moment the next two are there: the dial is not a second tap on a sleeve, so its answer counts at once.
+    await until(`!document.querySelector('.cup .won')`);
+    await evaluate(`new Promise((done) => {
+      const hub = document.querySelector('#hub'), cup = document.querySelector('.cup');
+      let shown = !cup.querySelector('.won'), matches = 0;
+      new MutationObserver((_, watcher) => {
+        const won = !!cup.querySelector('.won');
+        if (won) shown = false;
+        else if (!shown) { shown = true; if (++matches === 3) { watcher.disconnect(); done(); } else queueMicrotask(() => hub.click()); }
+      }).observe(cup, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      hub.click();
+    })`);
   },
 }, {
   name: 'hands: the song that plays is the one at the pointer',

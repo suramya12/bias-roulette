@@ -177,7 +177,7 @@ export function createView(section, context) {
   }
 
   function pick(side, byWheel = false) {
-    if (busy || performance.now() < openAt || isDone(game().cup)) return;
+    if (busy || (!byWheel && performance.now() < openAt) || isDone(game().cup)) return;
     const m = now(), who = entrants[m.pair[side]], other = entrants[m.pair[1 - side]];
     if (who.gone && !other.gone) { ask.textContent = 'This one is no longer in the deck, so the other one stays.'; return; }
     sound.unlock();
