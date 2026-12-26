@@ -10,6 +10,10 @@
 - Settings hold the round, sound, Keep playing, photo credits, and saving or restoring the collection.
 - Stage pictures, particles, confetti, the pull machine and foil cards are gone, and with them their files.
 
+### Without a connection
+- The site keeps a copy of itself in the browser: every side you have opened starts, spins and shows the collection without a connection. Videos need one, and a line at the top says so.
+- It can be installed from the browser as an app.
+
 ## 1.2.0 (2026-12-13)
 
 ### Design
