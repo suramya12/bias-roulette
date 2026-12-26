@@ -64,7 +64,7 @@ export default [{
     await until('__yt.length === 1 && __yt[0].plays === 1');
     await scan(page, 'a video');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await scan(page, 'Top 100');
     await click('#hub');
     await until('__yt.length === 2 && __yt[1].plays === 1');

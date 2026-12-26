@@ -7,7 +7,7 @@ import { SIDES, SIZES, delay } from '../harness.mjs';
 
 const { sets } = JSON.parse(await readFile(new URL('../../../data/sets.json', import.meta.url), 'utf8'));
 const label = 'document.querySelector("#hubLabel").textContent', pointer = 'document.querySelector("#tuner").getAttribute("aria-valuetext")';
-const chartReady = 'document.querySelectorAll("#chart li").length >= 90';
+const chartReady = 'document.querySelectorAll("#chart .row").length >= 90';
 /** A side with these cards, then a page of it. The query makes it a new page load. */
 let load = 0;
 async function open({ evaluate, navigate, until }, side, hash, cards) {

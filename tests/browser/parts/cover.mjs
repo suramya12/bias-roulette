@@ -11,7 +11,7 @@ const cover = SIZES.map((at) => ({
     await size(at);
     await motion('no-preference');
     await navigate(`kpop/?cover=${at[0]}#top100`);
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     // Every song completes a set, so that each pick has something to say. Fetched when the page starts.
     await evaluate(`localStorage.clear()`);
     const { identifier } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{

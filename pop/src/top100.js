@@ -65,17 +65,22 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   // ---------- the rows ----------
   /** What the rank is made of. A number that nobody has counted is left out. */
   const numbers = (song) => [['Spotify streams', song.s], ['Video views', song.v]].filter(([, n]) => n > 0).map(([what, n]) => [what, G.fmt(n)]);
-  list.replaceChildren(...TOP.map((song) => {
+  function fill(li, song) {
     const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
     const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
     if (src) img.src = src;
     row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),
       el('span', 'row-numbers', ...numbers(song).map(([what, n]) => el('span', '', el('b', '', n), ' ', el('small', '', what)))));
-    const li = el('li', '', row);
-    li.dataset.id = song.id;
-    return li;
-  }));
+    li.append(row);
+  }
+  list.replaceChildren(...TOP.map((song) => { const li = el('li'); li.dataset.id = song.id; return li; }));
+  // The first rows at once, the others a few at a time: all of them together keep a slow phone busy for a quarter of a second.
+  let filled = 0;
+  (function some() {
+    for (const end = Math.min(filled + 10, TOP.length); filled < end; filled++) fill(list.children[filled], TOP[filled]);
+    if (filled < TOP.length) setTimeout(some);
+  })();
   $('#chartMethod').textContent = config.chartMethod + (data.updated ? ` Data from ${data.updated}.` : '');
   /** Mark the row the pointer stands on. */
   function mark(index) {

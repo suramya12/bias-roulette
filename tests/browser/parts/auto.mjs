@@ -12,7 +12,7 @@ export default SIDES.map((side) => ({
   async run({ evaluate, until, navigate, click, key, shot, size }) {
     const name = side.id;
     await navigate(`${name}/#top100`);
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     assert.equal(await evaluate('__yt.length'), 0, `${name}: restored mode is silent`);
     await evaluate(`document.querySelector('#chartAuto').click()`);
     await until('__yt.length === 1');

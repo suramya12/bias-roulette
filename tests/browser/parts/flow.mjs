@@ -58,7 +58,7 @@ export default SIDES.map((side) => ({
     assert.equal(await count('#colWon > li'), 120);
     // Top 100: the hub reaches the video, the numbers and Next.
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     assert.equal(await text('h1'), `${side.label} Top 100`, `${side.id}: Top 100 heading`);
     assert.deepEqual(await evaluate('[...document.querySelectorAll(".sides a")].map(a => a.getAttribute("href"))'),
       links('top100', side.id).map((entry) => entry.split('|')[1]), `${side.id}: the music sheet keeps the mode`);

@@ -17,8 +17,8 @@ import { bare, byLetter, initial, split } from './type.js';
 import * as passport from '../../src/passport.js';
 import { showToast } from '../../src/toast.js';
 
-// Cards at a time: a large collection must not block the page or the search on a slow phone.
-const PAGE = 60;
+// Cards at a time, and how many of the first ones at once: a large collection must not block the page or the search on a slow phone.
+const PAGE = 60, FIRST = 24;
 const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
 
 /** Accent-free, case-free text for searching. */
@@ -87,7 +87,7 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
   let left = false;
   // What the list shows: nothing is drawn again without a reason.
   let drawn = null;
-  let sets = [];
+  let sets = [], later = 0;
   passport.loadSets().then((all) => { sets = all.filter((set) => set.side === side || set.side === 'bridge'); if (show === 't') { drawn = null; refresh(); } });
 
   // ---------- the lists ----------
@@ -132,11 +132,12 @@ function createCollection(section, { side, config, deck, songsById, portraits, a
     else if (!query && !cardsOf.length && !isSets) say(`No ${show === 'a' ? noun : 'song'} won yet.`);
 
     let cursor = 0;
-    const page = (size = PAGE) => { grid.append(...cardsOf.slice(cursor, cursor += size).map(openable)); more.hidden = cursor >= cardsOf.length; };
+    const page = (size) => { grid.append(...cardsOf.slice(cursor, cursor += size).map(openable)); more.hidden = cursor < PAGE || cursor >= cardsOf.length; };
+    clearTimeout(later);
     grid.replaceChildren();
     grid.hidden = !cardsOf.length;
-    more.onclick = () => { const next = cursor; page(); grid.children[next]?.firstElementChild.focus(); };
-    page(Math.max(PAGE, keep));
+    more.onclick = () => { const next = cursor; page(PAGE); grid.children[next]?.firstElementChild.focus(); };
+    if (keep) page(Math.max(PAGE, keep)); else { page(FIRST); later = setTimeout(page, 0, PAGE - FIRST); }
     $('#colMissingTitle').hidden = $('#colMissing').hidden = !names.length;
     missing(names);
     $('#colSets').hidden = !isSets;

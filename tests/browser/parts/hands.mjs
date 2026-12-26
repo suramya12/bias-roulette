@@ -66,7 +66,7 @@ export default [...targets, {
       await size(at);
       for (const side of ['kpop', 'pop', 'anime', 'bollywood']) {
         await navigate(`${side}/?cut=${at[0]}#top100`);
-        await until(`location.search === '?cut=${at[0]}' && location.pathname === '/${side}/' && document.querySelectorAll('#chart li').length >= 90`);
+        await until(`location.search === '?cut=${at[0]}' && location.pathname === '/${side}/' && document.querySelectorAll('#chart .row').length >= 90`);
         await evaluate('document.querySelectorAll("#chart li").forEach((row) => { row.style.contentVisibility = "visible"; }); 0');
         assert.deepEqual(await cut('#chart .row-text > *'), [], `${side} at ${at.join('x')}: every title and every name in the chart`);
       }
@@ -122,7 +122,7 @@ export default [...targets, {
     };
     await seen('Spin', '__yt.length === 1', 8); // the artist, their songs, the song, the artist again, each said twice at most
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     await seen('Top 100', '__yt.length === 2', 4);
     await click('#tab-cup');
     await until('document.querySelector(".cup-play")');
@@ -165,7 +165,7 @@ export default [...targets, {
     }
     await motion('reduce');
     await click('#tab-top100');
-    await until('document.querySelectorAll("#chart li").length >= 90');
+    await until('document.querySelectorAll("#chart .row").length >= 90');
     for (let round = 1; round <= 3; round++) {
       const from = await evaluate('__yt.length');
       await click('#hub');
