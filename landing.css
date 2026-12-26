@@ -15,8 +15,9 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 /* The days in a row: under the line, and out of the way of everything. Where there is no room only a screen reader has them. */
 #today small { position: absolute; left: 0; top: 36px; padding: 0; color: var(--mid); font-size: 14px; white-space: nowrap; }
 #today.under a { overflow: visible; font-stretch: 100%; }
+#today.under .long .whose { font-stretch: 75%; }
 #today.under .colon { position: absolute; opacity: 0; }
-#today.under .whose { position: absolute; left: 0; top: 34px; width: 100%; color: var(--mid); font-size: 14px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+#today.under .whose { position: absolute; left: 0; top: 34px; width: calc(100% + 16px); color: var(--mid); font-size: 14px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
 #today.under small { top: 52px; }
 
 /* The dials are larger than the window: without this box a phone would zoom out to show them. */
@@ -107,7 +108,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .home-text h1 { align-self: end; }
 .side .home-text p { margin-top: 16px; }
 .side .home-line { margin-top: 8px; }
-.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); flex-wrap: wrap; row-gap: 0; max-width: var(--home-w); } /* a third word goes to the next line, not over the first ring */
+.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(16px + var(--safe-top)); flex-wrap: wrap; row-gap: 0; max-width: calc(var(--head) - var(--safe-left)); } /* a word that would lie over the first ring goes to the next line */
 a.settings-open { display: inline-flex; align-items: center; text-decoration: none; } /* a word like the button beside it */
 .side:not(.short) .settings-open { font-size: 17px; }
 @media (min-width: 1920px) { .side:not(.short) :is(.home-line, .settings-open) { font-size: 20px; } }

@@ -67,8 +67,10 @@ function place() {
   // One line under the name, or room for the singer on a second one: 32 px from the ring to the name, 4 to the lines, 4 below.
   const one = !side && (flat || root.classList.contains('tight') && rooms[0] - POINTER < 40 + name() + 2.6 * small);
   root.classList.toggle('one', one);
+  // How wide the header may be: up there the first ring has already gone back a little.
+  const rise = H / 2 - (short ? 48 : 60), far = centre - first, head = centre - Math.sqrt(Math.max(0, far * far - rise * rise)) - (short ? 24 : 64) - 8;
   const set = {
-    'home-w': `${room}px`, title: `${!side ? (W < 600 ? 40 : 56) : title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`,
+    head: `${head}px`, 'home-w': `${room}px`, title: `${!side ? (W < 600 ? 40 : 56) : title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`,
     'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, text: `${short ? 17 : W >= 1920 ? 28 : side || W >= 600 ? 20 : 17}px`, small: `${small}px`, page: `${H}px`,
   };
   for (const [name, value] of Object.entries(set)) root.style.setProperty(`--${name}`, value);
@@ -114,7 +116,12 @@ function placeToday() {
   link.classList.remove('long');
   if (link.scrollWidth > link.clientWidth) link.classList.add('long');
   // Beside the rings there is little room to the right of "Surprise me", and enough below.
-  if (link.scrollWidth > link.clientWidth && root.classList.contains('side')) $('#today').classList.add('under');
+  if (link.scrollWidth > link.clientWidth && root.classList.contains('side')) {
+    $('#today').classList.add('under');
+    const whose = $('#today .whose');
+    link.classList.remove('long');
+    link.classList.toggle('long', whose.scrollWidth > whose.clientWidth);
+  }
   if (!row) return;
   row.classList.remove('sr-only');
   const box = row.getBoundingClientRect(), first = bands[0].querySelector('i').getBoundingClientRect(), side = root.classList.contains('side');
