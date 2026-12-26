@@ -71,6 +71,18 @@ export default [{
     await scan(page, 'Top 100 result and chart');
     await click('#tab-collection');
     await scan(page, 'Collection');
+    // Nobody is won here: a name that is chosen by hand is not a card.
+    await evaluate(`fetch('data/data.json').then((r) => r.json()).then(({ artists }) => { location.hash = 'collection=' + encodeURIComponent('a.' + artists.find((a) => a.songs.length > 2).name); })`);
+    await until('!document.querySelector("#colItem").hidden');
+    await scan(page, 'an artist in the Collection');
+    await click('#colBack');
+    await click('[data-show=t]');
+    await until('document.querySelector("#colSets .row")');
+    await scan(page, 'the sets');
+    await click('#colSets .row');
+    await until('!document.querySelector("#colItem").hidden');
+    await scan(page, 'a set');
+    await click('#colBack');
     await click('[data-show=s]');
     await click('#colWon .card-open');
     await until('__yt.length === 3');

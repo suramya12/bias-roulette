@@ -6,6 +6,7 @@
 //   npm run test:browser -- --live          real YouTube, by hand: needs the internet
 // CHROME_PATH chooses the browser. Screenshots, also of every failure: .cache/hangout-check/
 // To add a check, put a file in tests/browser/parts/. It exports a list of { name, seconds, run(page) }.
+// One that measures time says `alone: true`: it runs after all the others.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
@@ -64,8 +65,9 @@ try {
   server = await startServer(site);
   chrome = await startChrome(path.join(shots, 'profile'));
   // The longest first, so that no long part is left alone at the end.
-  const queue = chosen.toSorted((a, b) => b.seconds - a.seconds);
+  const queue = chosen.filter((part) => !part.alone).sort((a, b) => b.seconds - a.seconds);
   await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => { while (queue.length) await runPart(queue.shift()); }));
+  for (const part of chosen.filter((one) => one.alone)) await runPart(part); // they measure time, so nothing else runs beside them
 } finally {
   await chrome?.stop();
   server?.stop();

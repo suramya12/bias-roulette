@@ -220,7 +220,7 @@ export default [...SIZES.map((at) => ({
     assert.deepEqual(await evaluate('__csp'), []);
   },
 }, {
-  name: 'lists: a long list opens and scrolls without a long wait on a slow phone', seconds: 1, // begins last, when most of the computer is free
+  name: 'lists: a long list opens and scrolls without a long wait on a slow phone', seconds: 60, alone: true,
   async run(page) {
     const { evaluate, size, cdp, until } = page;
     await size([390, 844]);
@@ -228,7 +228,7 @@ export default [...SIZES.map((at) => ({
     for (const side of SIDES) {
       const all = await data(side), cards = { a: all.artists.map((a) => a.name), s: all.songs.map((s) => s.id) };
       for (const [what, mine] of [['nothing won', null], ['everything won', cards]]) {
-        // Other parts use the same computer, so a wait has to come back in each of five runs to count.
+        // Other programs use the same computer, so a wait has to come back in each of five runs to count.
         let longest = null;
         for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= 200); run++) {
           await open(page, side, '#roulette', mine);
