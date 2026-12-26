@@ -30,6 +30,8 @@ test('a broken line is named', () => {
   assert.equal(bad({ t: 'Song (Official Video)' }), 1);
   assert.equal(bad({ by: 'Nobody' }), 1);
   assert.equal(bad({ with: ['Nobody'] }), 1);
+  assert.equal(bad({ t: 'Song -' }), 1);
+  assert.equal(bad({ t: '\u2060Song' }), 1);
   assert.equal(problems({ songs: [{ id: ID(1), t: 'A', by: 'Adele' }, { id: ID(1), t: 'B', by: 'Adele' }] }, acts).length, 1);
 });
 
@@ -80,6 +82,6 @@ test('every lead act a video title names is found, guests are not', () => {
 });
 
 test('a visualizer is told from a music video by its title', () => {
-  for (const t of ['Bebe Rexha - Time (Official Visual)', 'Jennifer Lopez - BIRTHDAY (Official Vizualizer)', 'KAROL G - Papasito (Visualizer)']) assert.ok(isVisualizer(t), t);
+  for (const t of ['Bebe Rexha - Time (Official Visual)', 'Jennifer Lopez - BIRTHDAY (Official Vizualizer)', 'KAROL G - Papasito (Visualizer)', 'Becky G - SI SI (Álbum Visual)', 'Beéle - mi refe (Visualizar)']) assert.ok(isVisualizer(t), t);
   for (const t of ['Bebe Rexha - Sacrifice (Official Music Video)', 'Imagine Dragons - Visual (Official Video)']) assert.ok(!isVisualizer(t), t);
 });

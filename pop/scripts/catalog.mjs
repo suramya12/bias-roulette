@@ -29,7 +29,7 @@ export function problems({ songs }, acts) {
     if (!/^[\w-]{11}$/.test(s.id || '')) out.push(`${name}: not a video id`);
     if (ids.has(s.id)) out.push(`${name}: the video is listed twice, also as ${ids.get(s.id)}`);
     ids.set(s.id, name);
-    if (!s.t?.trim() || s.t !== s.t.trim()) out.push(`${name}: no clean title`);
+    if (!s.t?.trim() || s.t !== s.t.trim() || /\s[-–|]$|[\u200b\u200c\u200e\u200f\u2060\ufeff]/.test(s.t)) out.push(`${name}: no clean title`);
     if (/\b(?:official (?:music |lyric )?video|video oficial|visuali[sz]er|lyric video)\b/i.test(s.t)) out.push(`${name}: the title still says what kind of video it is`);
     for (const a of [s.by, ...(s.with || [])]) if (!acts.has(a)) out.push(`${name}: unknown act ${a}`);
     if (s.with?.includes(s.by)) out.push(`${name}: ${s.by} is named twice`);
@@ -69,7 +69,7 @@ export function leadActs(title, acts) {
 }
 
 /** Titles that name a still or looping picture; "Official Visual" and "Vizualizer" are not music videos. */
-export const isVisualizer = (title) => /\bvi[sz]uali[sz](?:er|ador)\b|\bofficial visuals?\b|\(visuals?\)/i.test(title) && !/\bvideo\b/i.test(title.replace(/\bvisual video\b/i, ''));
+export const isVisualizer = (title) => /\bvi[sz]uali[sz](?:er|ador|ar)\b|\bofficial visuals?\b|\(visuals?\)|\([áa]lbum visual\)/i.test(title) && !/\bvideo\b/i.test(title.replace(/\bvisual video\b/i, ''));
 
 /** Three figures are all the page shows ("1.23B"); the rest would only make the file heavier. */
 export function round3(n) {
