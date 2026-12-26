@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 1573 / 1573; resolved 1250; flagged 4; dropped 323.
-Artists: stars 114; voices 0; dropped 11.
+Processed 1628 / 1628; resolved 1305; flagged 4; dropped 323.
+Artists: stars 117; voices 0; dropped 11.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -1255,6 +1255,61 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Usey Kehna | Tere Ishk Mein: NxvpPfp3Gc4 | T-Series | Usey Kehna: Tere Ishk Mein \| Dhanush, Kriti \| AR Rahman, Nitesh, Jonita, Irshad\| Aanand LR,Bhushan K
 - Adhi Dha Surprisu | Robinhood: X2G8YEYKI38 | Sony Music South | Adhi Dha Surprisu Video \| Robinhood \| Nithiin, Sreeleela, Ketika Sharma, Venky Kudumula, GV Prakash
 - Ishq Mera | Single: SO65SR0vD8s | T-Series | Ishq Mera\(Official Music Video\): Jubin Nautiyal\|Esha Gupta\|Akashdeep S\|Arif K \|Mukund S \|Bhushan K
+- Tu Meri Main Tera Main Tera Tu Meri \(Title Track\) | Tu Meri Main Tera Main Tera Tu Meri: K6nBBkWXT-8 | Saregama Music | Tu Meri Main Tera Main Tera Tu Meri - Title Track \| Kartik Aaryan, Ananya Panday, Vishal-Sheykhar
+- Dil Thaam Ke | Maalik: renPiAWIaew | Tips Official | Dil Thaam Ke \| Maalik \| Rajkummar Rao, Huma Qureshi \| Sachin-Jigar \| Rashmeet K, Rana M, Amitabh B
+- Qayamat | Housefull 5: s06y3qa3fEQ | T-Series | Qayamat \(Song\): Akshay,Abhishek,Riteish,Jacqueline,Sonam,Nargis \|Sajid N \|Tarun \| Housefull 5
+- Ethana Saami | Idli Kadai: xpWqfS8Su\_Y | Saregama Tamil | Ethana Saami - Video Song \| Idli Kadai \| Dhanush \| Rajkiran \| GV Prakash Kumar
+- Dum Dum | Single: sd1XTaoYTl4 | T-Series | DUM DUM \(Official Video\): Ft. Jacqueline Fernandez \| Jaani \| Asees Kaur \| Bunny \| Bhushan Kumar
+- Teri Yaadein | Single: 9vETi6ld38g | T-Series | TERI YAADEIN \(SONG\): YO YO HONEY SINGH \| GRINI \| NARGIS FAKHRI \| BHUSHAN KUMAR \| GLORY
+- Dil-E-Nadaan | Housefull 5: VOOqOpvWQNs | T-Series | DIL E NADAAN \(Song\): Akshay,Abhishek,Riteish,Jacqueline,Sonam,Nargis \|Sajid N \|Tarun \| Housefull 5
+- Akeli Laila | Baaghi 4: OUkmLbySAjc | T-Series | Baaghi 4: Akeli Laila \(Song\) \| Tiger S,Sonam B,Sanjay D \| Payal,Aditya,Paradox \| Sajid N,A. Harsha
+- Maaye | Sky Force: D0PlQhBsR1o | Saregama Music | Maaye \| Sky Force \| Akshay Kumar, Veer P, Sara Ali Khan, Nimrat Kaur, Tanishk Bagchi, B Praak, Manoj
+- Chor Bazari Phir Se | Bhool Chuk Maaf: w\_EQg4TO1Nc | Sony Music India | Chor Bazari Phir Se \| Bhool Chuk Maaf \| Rajkummar, Wamiqa \| Pritam, Tanishk, Irshad, Neeraj, Sunidhi
+- Bam Bam Bhole | Sikandar: INSOyREDJ7k | Zee Music Company | Bam Bam Bhole \| Sikandar \| Salman Khan & Rashmika Mandanna \| Pritam \| Shaan & Dev Negi
+- Nazara | Aankhon Ki Gustaakhiyan: kXprtJltwvk | Zee Music Company | Nazara - Aankhon Ki Gustaakhiyan \| Vikrant Massey & Shanaya Kapoor \| Vishal Mishra
+- Raaj Karega Maalik | Maalik: sq2MVbuHs-M | Tips Official | Raaj Karega Maalik \| Maalik \| Rajkummar Rao, Manushi Chhillar \|Sachin–Jigar\|Akasa, MC SQUARE\|Amitabh
+- Yendi Vittu Pona | Dragon: V8Yv8F6KiG0 | Think Music India | Yendi Vittu Pona - Video \| Dragon \| STR \| Pradeep, Anupama \| Ashwath Marimuthu \| Leon James \| AGS
+- Naa Koduka | Kuberaa: llhrIVWjU5I | Aditya Music | Naa Koduka Full Video Song \| Kuberaa \| Nagarjuna \| Dhanush \| Rashmika \| Sekhar Kammula \| DSP
+- Sar Aankhon Pe Mere | Sitaare Zameen Par: JSndrGYjPy4 | Zee Music Company | Sar Aankhon Pe Mere \| Sitaare Zameen Par \| Aamir Khan, Genelia Deshmukh \| Arijit Singh, SEL, Amitabh
+- Loveyapa Ho Gaya | Loveyapa: 5JOvMP7PMow | Zee Music Company | Loveyapa Ho Gaya \| Loveyapa \| Khushi K, Junaid K \| Nakash, Madhubanti, White Noise Collectives\|Bosco
+- Ishq Mein | Nadaaniyan: hrr41U4fj54 | Sony Music India | Ishq Mein \| Nadaaniyan \| Khushi Kapoor, Ibrahim Ali Khan \| Sachin-Jigar, Sachet, Asees, Amitabh
+- Ishq Bukhaar | Tehran: P0Ak8c0aD\_I | Zee Music Company | Ishq Bukhaar - Tehran \| John Abraham, Elnaaz Norouzi \| Tanishk B, Shreya Ghoshal, B Praak, Irshad K
+- OG Sambavam | Good Bad Ugly: 5\_pNYak1\_Tg | T-Series Tamil | Full Video: OG SAMBAVAM \| Good Bad Ugly \| Ajith \| Trisha \| G V Prakash \| Adhik Ravichandran
+- Sitaare Zameen Par | Sitaare Zameen Par: q7MpzJQiJr8 | Zee Music Company | Sitaare Zameen Par - Title Track \| Aamir Khan, Genelia \| Siddharth, Shankar M, Divya K, SEL, Amitabh
+- Naamumkin | Maalik: aVHfeUDGWKE | Tips Official | Naamumkin \| Maalik \| Rajkummar Rao, Manushi Chhillar,Sachin–Jigar, Shreya Ghoshal, Varun J,Amitabh B
+- Thennaadu | Bison Kaalamaadan: OC8ufhB8Msg | Think Music India | Thennaadu Song \| Bison Kaalamaadan \| Dhruv, Anupama \| Mari Selvaraj \| Nivas K Prasanna \| Satyan
+- Sultana | Be Happy: rdJLNSCq3UE | T-Series | Sultana \(Video Song\): Nora Fatehi \| Prabhu Deva \| Be Happy \| Mika Singh \| Sunidhi Chauhan \| Harsh
+- Hridayam Lopala | Kingdom: Q1iskzwrcFU | Aditya Music | Hridayam Lopala Full Video Song\| Kingdom \| Vijay Deverakonda,Bhagyashri \|Anirudh Ravichander \|Gowtam
+- Birangay | Azaad: WZWIa2H3Wio | Zee Music Company | Birangay \| Azaad \| Aaman Devgan & Rasha Thadani \| Amit Trivedi, Meenal Jain, Amitabh \| Abhishek K
+- Poyiraa Mama | Kuberaa: 8PQNsHGhm2w | Aditya Music | Poyiraa Mama Full Video Song \| Kuberaa \| Dhanush, Nagarjuna, Rashmika \| Sekhar Kammula \| DSP
+- Enjaami Thandhaane | Idli Kadai: MWCl\_PBkAnY | Saregama Tamil | Enjaami Thandhaane - Video Song \| Idli Kadai \| Dhanush, Nithya Menen \| GV Prakash Kumar \| Arivu
+- 3 Shaukk | De De Pyaar De 2: clhmbfZW-Io | T-Series | 3 Shaukk \(Song\) – De De Pyaar De 2 \| Ajay D, Rakul S, Meezaan J \| Avvy Sra, Karan Aujla, Jaani
+- Nachdi | Son of Sardaar 2: wLGL61iwo7k | T-Series | SON OF SARDAAR 2 \| Nachdi \(Song\) \| Ajay Devgn \| Mrunal Thakur \| Neha Kakkar
+- Yen Paattan Saami Varum | Idli Kadai: jIai4JRYYWA | Saregama Tamil | Yen Paattan Saami Varum - Video Song \| Idli Kadai \| Dhanush, Nithya Menen \| GV Prakash Kumar
+- Rehna Kol | Loveyapa: OTUpZk4Uiik | Zee Music Company | Rehna Kol - Loveyapa \|Khushi Kapoor,Junaid Khan \|Jubin Nautiyal, Zahrah SK \|Mellow D, Tanishk Bagchi
+- When And Where | Ikk Kudi: hJHAiR7DYQA | Speed Records | When And Where : Yo Yo Honey Singh \| Shehnaaz Gill \| Ikk Kudi \| New Punjabi Song 2025
+- Hum Dono | Tu Meri Main Tera Main Tera Tu Meri: iVcS3k0HuXY | Saregama Music | Hum Dono \| Tu Meri Main Tera Main Tera Tu Meri \| Kartik A, Ananya, Shekhar, Shruti, Vishal, Anvitaa
+- Chinni Gundelo | Andhra King Taluka: PmuQDnWT-WI | T-Series Telugu | Chinni Gundelo 8K Video \| Andhra King Taluka \| Ram Pothineni \| Bhagyashri Borse \| Mahesh Babu P
+- Son of Sardaar 2 \(Title Track\) | Son of Sardaar 2: Pml6Q7mhrDg | T-Series | SON OF SARDAAR 2 \(Title Track\): Ajay Devgn \| Neeru Bajwa \| Romy, Sudhir Yaduvanshi \| Harsh Upadhyay
+- Duniya Alag | Dhadak 2: gsM0YSX\_fqA | Zee Music Company | Duniya Alag \| Dhadak 2 \| Siddhant C, Triptii Dimri \| Arijit Singh, Shreyas P, Siddharth-Garima
+- Ajeeb-O-Gareeb | Azaad: Tq52ew1vM4I | Zee Music Company | Ajeeb O Gareeb \| Azaad \| Aaman D, Rasha Thadani\| Arijit Singh, Hansika, Amit T, Amitabh \| Abhishek K
+- Shubh Mangalam | Sitaare Zameen Par: SsvtdokuJlk | Zee Music Company | Shubh Mangalam \| Sitaare Zameen Par \| Aamir Khan, Genelia Deshmukh \| Shankar Mahadevan, Amitabh, SEL
+- Ae Mere Watan Ke Logon | Sky Force: cQ9LZLn2848 | Saregama Music | Ae Mere Watan Ke Logon \| Sky Force \| Akshay Kumar, Veer P, Sara, Nimrat, Lata Mangeshkar, Tanishk B
+- Kya Meri Yaad Aati Hai | Sky Force: FV75VtKjiEk | Saregama Music | Kya Meri Yaad Aati Hai \| Sky Force \| Akshay Kumar, Veer P, Sara, Nimrat, Tanishk, Vishal M, Irshad
+- Pyaar Mein Hain Hum | Single: TKyDCwRQMLg | T-Series | Pyaar Mein Hain Hum \(Video Song\): Pawan Singh \| Zareen Khan \| Payal Dev \| Kunaal Vermaa \| Bhushan K
+- Baabul Ve | De De Pyaar De 2: RGHP\_g0W810 | T-Series | Baabul Ve \(Full Video\)– De De Pyaar De 2 \| Rakul S, R. Madhavan \| Shreya Ghoshal, Payal-Aditya D
+- Kali Shakti | Maa: SvhpHIcy2R0 | T-Series | KALI SHAKTI \(Song\): KAJOL \| MAA \| USHA UTHUP \| HARSH UPADHYAY \| PRANAV VATSA \| 27th June 2025
+- The Po Po Song | Son of Sardaar 2: KNjm7YhOgwI | T-Series | SON OF SARDAAR 2 \| THE PO PO SONG \| Ajay Devgn \| Mrunal Thakur \| Guru Randhawa \| Tanishk Bagchi
+- Jaadu | Jewel Thief: tAjL6yAiJ4c | T-Series | Jewel Thief: Jaadu \| Saif Ali Khan \| Jaideep Ahlawat \| Nikita D \| OAFF, Savera, Raghav \| Kumaar
+- Namo Namah Shivaya | Thandel: eBIyfsFEV5I | Aditya Music | Namo Namah Shivaya Full Video Song \| Thandel \| Naga Chaitanya, Sai Pallavi \| Jonnavithula \| DSP
+- Sawariya Tera | Bhool Chuk Maaf: xj\_aM4GWrQk | Sony Music India | Sawariya Tera \| Bhool Chuk Maaf \| Rajkummar, Wamiqa \| Tanishk, Irshad, Raghav, Varun, Pravesh
+- Kannadi Poove | Retro: QNdtanXFNFw | T-Series Tamil | Full Video: Kannadi Poove - RETRO \| Suriya \| Karthik Subbaraj \| Pooja Hegde \| Santhosh Narayanan
+- Tenu Zyada Mohabbat | Tu Meri Main Tera Main Tera Tu Meri: Zkxqy33NGm0 | Saregama Music | Tenu Zyada Mohabbat \| TMMTMTTM \| Kartik Aaryan, Ananya Panday \| Vishal-Sheykhar, Talwiinder, Kumaar
+- Vinveli Nayaga | Thug Life: tRsRQfHewbw | Saregama Tamil | Vinveli Nayaga - Shruti Haasan Performance \| Thug Life \| Kamal Haasan \| Mani Ratnam \|STR \| AR Rahman
+- Chandaniya | Single: cpE2NpxN4JI | T-Series | CHANDANIYA \(Song\) \| Ashish Chanchlani, Elli AvrRam \| Mithoon, Vishal Mishra, Sayeed Q \| Bhushan K
+- Marjaana | Baaghi 4: qhYi4mBfO2k | T-Series | Baaghi 4: Marjaana \(Song\) \| Tiger Shroff, Harnaaz, Sanjay D, Sonam B \| B Praak, Siddhaant, Sameer
+- Yaar Bichhda | Tehran: Fu75AckmoKc | Zee Music Company | Yaar Bichhda - Tehran \| John Abraham, Madhurima, Neeru Bajwa, Manushi \| Tanishk B, Afsana K, Irshad
+- Rasiya Balama | Mastiii 4: F0QC7jkogbc | Zee Music Company | Rasiya Balama - Mastiii 4\| Riteish, Vivek, Aftab, Tusshar,Elnaaz,Shreya,Ruhii\| Payal,Sanjeev Darshan
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -1594,10 +1649,10 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Diana Penty (stars): 1
 - Ayesha Takia (stars): 1
 - Mandy Takhar (stars): 2
-- Elnaaz Norouzi (stars): 1
 - Warina Hussain (stars): 1
 - Shirley Setia (stars): 1
 - Sargun Mehta (stars): 1
 - Lauren Gottlieb (stars): 1
+- Nikita Dutta (stars): 1
 
 ## Unknown channels
