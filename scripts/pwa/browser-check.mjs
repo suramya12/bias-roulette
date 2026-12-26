@@ -206,6 +206,31 @@ const checks = {
     assert.equal(await slow.eval('document.fonts.check("1rem Instrument Sans")'), false, 'the font is not there');
   },
 
+  async 'from the home page into a side the ring becomes the dial, every time, and never with reduced motion'({ site, visitor }) {
+    // Chrome drops the transition when it reaches the body before it knows the styles: scripts/pwa/early.js holds it back.
+    const page = await visitor.tab({ width: 1440, height: 900, before: `addEventListener('pagereveal', ({ viewTransition }) => {
+      window.moved = viewTransition ? viewTransition.ready.then(() => document.getAnimations().some((a) => a.effect.pseudoElement === '::view-transition-group(ring)'), String) : false; });
+      addEventListener('pagehide', () => { delete window.moved; });` });
+    await alone(page);
+    const press = async (k) => {
+      await page.go(site.url);
+      await page.until('[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4');
+      const point = await page.eval(`(() => { const r = document.querySelectorAll('.band b')[${k}].getBoundingClientRect(); return { x: r.x + 20, y: r.y + 60 }; })()`);
+      for (const type of ['mousePressed', 'mouseReleased']) await page.cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount: 1, ...point });
+      await page.until(`location.pathname.endsWith('/${SIDES[k]}/') && ${STARTED}`);
+      await page.until('"moved" in window');
+      return page.eval('moved');
+    };
+    for (let i = 0; i < 8; i++) assert.equal(await press(i % 4), true, `${SIDES[i % 4]}, visit ${i + 1}`);
+    await page.eval('history.back()');
+    await page.until('document.querySelectorAll(".band").length === 4 && "moved" in window');
+    assert.equal(await page.eval('moved'), true, 'and back');
+    await page.until('[...document.querySelectorAll(".band")].every((band) => !band.style.viewTransitionName)');
+    await page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    assert.equal(await press(1), false, 'with reduced motion');
+    assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);
+  },
+
   async 'without a connection every side opens, spins, picks and shows the Collection'({ site, visitor, stop, start }) {
     const page = await visitor.tab();
     await alone(page);

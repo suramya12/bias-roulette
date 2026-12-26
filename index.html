@@ -22,6 +22,7 @@
   <title>Bias Roulette</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="src/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/landing.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="src/look.css">
   <link rel="stylesheet" href="landing.css">
   <script type="module" src="landing.js"></script>
@@ -35,7 +36,8 @@
     <div class="home-text">
       <h1>Bias Roulette</h1>
       <p>Choose your music. The dial picks the song.</p>
-      <button class="text-btn" id="surprise" type="button">Surprise me</button>
+      <!-- #today: one link or button for the cup of the day. The line is there already, so nothing moves when it comes. -->
+      <div class="home-line"><button class="text-btn" id="surprise" type="button">Surprise me</button><span id="today"></span></div>
     </div>
     <nav class="bands" aria-label="Music">
       <a class="band" data-side="kpop" data-storage="kpop" href="kpop/#roulette"><svg aria-hidden="true"><circle></circle><circle class="won"></circle></svg><i></i><span class="band-text"><b>K-pop</b> <small></small></span></a>
@@ -46,11 +48,10 @@
   </main>
   <dialog class="sheet" id="guide" aria-labelledby="guideTitle">
     <div class="sheet-head"><h2 id="guideTitle">How to play</h2><button class="text-btn" type="button" data-close>Close</button></div>
-    <section><h3>Spin</h3><p>Press Spin, or throw the dial. It lands on an artist, then on one of their songs, and the video plays. Press again to stop the dial early. You can also turn it to a name yourself and choose that one.</p></section>
-    <section><h3>Showdown</h3><p>In Settings a round can be a showdown: several finalists, and the first one the dial hits often enough wins.</p></section>
-    <section><h3>Cup</h3><p>Two songs at a time, and you choose the one that stays. Send the finished cup to a friend and see where you agree.</p></section>
-    <section><h3>Top 100</h3><p>The most played songs of your music. Tap one, or let the dial pick.</p></section>
-    <section><h3>Collection</h3><p>Every artist and song you land on is kept in this browser. Settings can save it to a file.</p></section>
+    <p>Press the coloured button to spin, or throw the dial with your hand. A second press stops it early.</p>
+    <p>Turn the dial slowly to a name, and you can choose that one.</p>
+    <p>In a cup you choose between two songs until one is left. Send it to a friend and see where you agree.</p>
+    <p>What you land on stays in this browser. Settings can save it to a file.</p>
   </dialog>
   <dialog class="sheet" id="passportSheet" aria-labelledby="passportTitle">
     <div class="sheet-head"><h2 id="passportTitle">Passport</h2><button class="text-btn" id="passportClose" type="button" data-close>Close</button></div>
