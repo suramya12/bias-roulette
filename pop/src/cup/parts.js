@@ -15,7 +15,7 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
 /**
  * What a cup can be drawn from, and what stands behind each code of a link.
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
- * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
+ * still, or for a person photo, fullPhoto: the same photo as it is, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
  * Songs of the Top 100 are here at once. Others, and the songs and photos of artists, have to come first: know().
  */
@@ -55,12 +55,12 @@ export function createDeck({ config, deck, top, portraits, songsOf, allSongs, ea
     const songs = lists.get(item), portrait = portraits[item.name], [song] = songs;
     // Before the first video a photo comes in a light size, or the songs stand there. A picture to send is drawn from the photo as it is.
     const light = early(), own = (config.artistModel ?? artistModel)(item, portrait, songs), model = light ? lighten(own, portrait) : own;
-    const photo = light ? lightPhotoOf(portrait) : photoOf(portrait);
+    const fullPhoto = photoOf(portrait), photo = light ? lightPhotoOf(portrait) : fullPhoto;
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
       // a kind ("Star", "Solo artist") says nothing here; the song that plays does
       by: item.group ? model.by : bare(song.t),
-      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, portrait: photoOf(portrait) ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
+      ...(config.photos === false ? { still: videoThumbnail(song.id, 'mqdefault') } : { photo, fullPhoto, portrait: fullPhoto ? portrait : null, songs: songs.map((s) => bare(s.t).toUpperCase()) }),
     };
   }
   return {
