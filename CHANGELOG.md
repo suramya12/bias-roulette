@@ -23,6 +23,7 @@
 ### Large catalogues
 - A page loads its artists and its Top 100 first, the songs of an artist while the dial turns, and every other song after the first video. A first visit up to that video stays under 260 KB on every side, also with 10,000 songs.
 - When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
+- Shows with names of up to 100 letters fit: three lines among the finalists, and in the Cup a song's show and singers are there to the last word.
 - `npm run check:data` tells whether the data of all four sides can be published.
 
 ## 1.2.0 (2026-12-13)
