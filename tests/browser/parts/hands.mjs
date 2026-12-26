@@ -57,6 +57,27 @@ const targets = [...SIZES, [320, 640], [768, 1024]].map((at) => ({
 }));
 
 export default [...targets, {
+  name: 'hands: no title and no credit is cut',
+  seconds: 20,
+  async run(page) {
+    const { evaluate, until, size, navigate } = page;
+    const cut = (selector) => evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].filter((node) => node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent)`);
+    for (const at of [[320, 640], [390, 844], [844, 390]]) {
+      await size(at);
+      for (const side of ['kpop', 'pop', 'anime', 'bollywood']) {
+        await navigate(`${side}/?cut=${at[0]}#top100`);
+        await until(`location.search === '?cut=${at[0]}' && location.pathname === '/${side}/' && document.querySelectorAll('#chart li').length >= 90`);
+        await evaluate('document.querySelectorAll("#chart li").forEach((row) => { row.style.contentVisibility = "visible"; }); 0');
+        assert.deepEqual(await cut('#chart .row-text > *'), [], `${side} at ${at.join('x')}: every title and every name in the chart`);
+      }
+      await open(page, `kpop/?credit=${at[0]}#roulette`);
+      await turnTo(page, 'Kazuha');
+      await page.click('.take');
+      await until(`${label} === 'Skip' && document.querySelector('figcaption')?.checkVisibility()`);
+      assert.deepEqual(await cut('figcaption, figcaption *:not(a)'), [], `at ${at.join('x')}: the credit of the photo`);
+    }
+  },
+}, {
   name: 'hands: the keyboard goes on when its control goes away',
   seconds: 20,
   async run(page) {

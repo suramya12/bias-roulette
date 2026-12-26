@@ -101,8 +101,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tick input { width: 18px; height: 18px; accent-color: var(--accent); }
 /* A hundred rows: those out of sight cost the first layout nothing. Their height is known, so nothing moves when they come. */
 .chart li { content-visibility: auto; contain-intrinsic-height: 89px; }
-.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); height: 88px; padding: 0 24px; } /* two lines for the title and two for who it is by */
+.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); min-height: 88px; padding: 4px 24px; } /* two lines for the title and two for who it is by; the few that need more make the row higher */
 .chart .row-text { line-height: 1.2; text-wrap: balance; }
+.chart .row-text > * { display: block; }
 .tight .chart .row { grid-template-columns: 36px 80px minmax(0, 1fr); column-gap: 8px; }
 .tight .chart img { width: 80px; height: 45px; }
 .chart img { width: 96px; height: 54px; object-fit: cover; background: #000; }
@@ -115,7 +116,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side :is(.chart-head, .method) { padding-inline: var(--x) 40px; }
 .side .chart { padding: 0 40px 0 calc(var(--x) - 24px); }
 .side .chart li { contain-intrinsic-height: 93px; border-image: linear-gradient(90deg, transparent 24px, var(--rule) 24px) 1; } /* the line begins where the text does, the mark of the row stands before it */
-.side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 16px; height: 92px; padding-right: 0; }
+.side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 16px; min-height: 92px; padding-right: 0; }
 .side .chart .row-rank { font-size: 40px; }
 .side .chart img { width: 128px; height: 72px; }
 .side .chart b { font-size: 20px; }
