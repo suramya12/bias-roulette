@@ -80,6 +80,10 @@
 .gone .cup-sleeve strong { color: var(--mid); }
 
 /* One above the other. */
+.short .rows .cup-sleeve small { -webkit-line-clamp: 5; font-stretch: 75%; } /* it scrolls, and nothing is cut */
+.short .rows .cup-foot { row-gap: 0; }
+.short .rows .cup-side:has(.cup-sleeve:focus-visible) { outline-offset: -3px; }
+.side:not(.short) .rows.beside .cup-side { column-gap: 24px; }
 .rows .cup-pair { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- a video: the player once, the choices as two lines ---------- */

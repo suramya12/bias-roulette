@@ -1,5 +1,4 @@
 // Pieces that the match, the sheet and the result share. All text from the data goes in with textContent.
-import * as G from '../game.js';
 import { artistModel, button, creditLine, el, makeCard, songModel } from '../cards.js';
 import { FAMILY, bare, fitName, fitPoster, linesOf } from '../type.js';
 import { photoOf } from '../picture.js';
@@ -17,19 +16,27 @@ const capital = (text) => text[0].toUpperCase() + text.slice(1);
  * An entrant: { code, kind, id, title, name: the title without its bracket, by, video, song, model: for a card,
  * still, or for a person photo, portrait, and songs to stand in for them }, or { code, gone: true, title } for one that is not in
  * the deck any more.
+ *
+ * Not every song is in memory. need() asks for what some entrants are made of, gather() for the songs of my wheel; what is
+ * known already is not asked for again. from: 'all', the best known ones of the side, or 'mine', the artists of my wheel.
  */
-export function createDeck({ config, deck, songsById, portraits }) {
-  const chart = deck.songs.filter((s) => s.o <= 100);
-  const pools = {
-    song: { items: deck.songs, id: (s) => s.id, best: chart, key: (s) => s.by },
-    artist: {
-      items: deck.artists, id: (a) => a.name,
-      best: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS),
-      key: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name),
-    },
+export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portraits }) {
+  const idOf = { song: (s) => s.id, artist: (a) => a.name }, keyOf = { song: (s) => s.by, artist: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name) };
+  const byCode = { song: new Map(), artist: new Map(deck.artists.map((a) => [codeOf(a.name), a])) };
+  const best = { song: top, artist: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS) };
+  const noun = { song: 'song', artist: config.noun }, theirs = new Map(); // theirs: the songs of an artist, as far as they were asked for
+  let everything = false;
+  const learn = (songs) => { for (const song of songs) byCode.song.set(codeOf(song.id), song); };
+  learn(top);
+  async function ask(artists) {
+    const lists = await Promise.all(artists.map((artist) => songsOf(artist)));
+    lists.forEach((songs, i) => { theirs.set(artists[i], songs); learn(songs); });
+  }
+  const mine = () => (wheel.on === 'mine' ? wheel.pool() : wheel.mine());
+  const pool = (kind, from) => {
+    if (from !== 'mine') return best[kind];
+    return kind === 'artist' ? mine() : [...new Set(mine().flatMap((artist) => theirs.get(artist) ?? []))].sort((a, b) => a.o - b.o);
   };
-  const byCode = Object.fromEntries(Object.entries(pools).map(([kind, { items, id }]) => [kind, new Map(items.map((item) => [codeOf(id(item)), item]))]));
-  const noun = { song: 'song', artist: config.noun };
 
   function entrant(kind, code) {
     const item = byCode[kind].get(code);
@@ -41,7 +48,7 @@ export function createDeck({ config, deck, songsById, portraits }) {
       const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
-    const songs = G.wheelSongs(item, songsById, 99), portrait = portraits[item.name], [song] = songs;
+    const songs = theirs.get(item), portrait = portraits[item.name], [song] = songs;
     const model = (config.artistModel ?? artistModel)(item, portrait, songs), photo = photoOf(portrait);
     return {
       code, kind, id: model.id, title: model.title, name: bare(model.title), model, video: song.id, song,
@@ -56,10 +63,19 @@ export function createDeck({ config, deck, songsById, portraits }) {
     label: (kind) => capital(`${noun[kind]}s`),
     people: (kind) => kind === 'artist' && config.photos !== false,
     has: (kind, code) => byCode[kind].has(code),
+    /** -> a promise when something has to be loaded before these entrants can be shown, or null. */
+    need(kind, codes) {
+      if (kind === 'song') return everything || codes.every((code) => byCode.song.has(code)) ? null : allSongs().then((songs) => { learn(songs); everything = true; });
+      const missing = codes.map((code) => byCode.artist.get(code)).filter((artist) => artist && !theirs.has(artist));
+      return missing.length ? ask(missing) : null;
+    },
+    /** My wheel: is there one, does the dial of Spin have it, and its songs. */
+    get mine() { return { any: mine().length > 0, on: wheel.on === 'mine' }; },
+    gather: () => ask(mine().filter((artist) => !theirs.has(artist))),
     /** How many a cup of this kind can be drawn from, and the largest cup that is not larger than `size`, or null. */
-    count: (kind) => pools[kind].best.length,
-    fits: (kind, size = Infinity) => SIZES.findLast((n) => n <= size && n <= pools[kind].best.length) ?? null,
-    draw: (kind, size, rand) => drawEntrants(pools[kind].best, size, pools[kind].key, rand).map((item) => codeOf(pools[kind].id(item))),
+    count: (kind, from) => pool(kind, from).length,
+    fits: (kind, size = Infinity, from = 'all') => { const n = pool(kind, from).length; return SIZES.findLast((one) => one <= size && one <= n) ?? null; },
+    draw: (kind, size, from) => drawEntrants(pool(kind, from), size, keyOf[kind]).map((item) => codeOf(idOf[kind](item))),
     waitsForPhotos: () => config.photos !== false && !Object.keys(portraits).length,
   };
 }
@@ -67,13 +83,14 @@ export function createDeck({ config, deck, songsById, portraits }) {
 // ---------- pictures ----------
 /** The words of a black sleeve: the titles of an artist, or one name, as large as they go. */
 function words(box, titles, { w, h }) {
-  const pad = Math.min(w, h) < 180 ? 8 : 16, { size, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
+  const pad = Math.min(w, h) < 180 ? 8 : 16, { size, more, blocks } = fitPoster(titles, { w: w - pad * 2, h: h - pad * 2 });
   const list = el('span', size ? 'poster running' : 'poster', ...blocks.flatMap(({ at, size: own, lines }) => {
     const line = el('span', '', ...lines.flatMap((part, i) => (i && !size ? [el('br'), part] : [part])));
     if (own) line.style.fontSize = `${own}px`;
     line.classList.toggle('dim', !!size && at % 2 === 1);
     return size ? [line, ' '] : [line];
   }));
+  list.classList.toggle('more', !!more);
   if (size) list.style.fontSize = `${size}px`;
   box.classList.add('words');
   box.style.padding = `${pad}px`;

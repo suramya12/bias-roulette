@@ -40,12 +40,15 @@ export function createView(section, context) {
   const video = el('div', 'cup-video'), pair = el('div', 'cup-pair', sides[0].node, sides[1].node);
   video.hidden = true;
   const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner, more), rail.node, video, pair);
-  const opening = el('div', 'cup-opening');
+  const opening = el('div', 'cup-opening'), loading = el('p', 'notice loading', 'Loading the songs');
+  stage.hidden = opening.hidden = loading.hidden = true;
   const wheel = createWheel(desk, { onPress: () => cannotChoose() });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
-  const again = () => { const { kind, cup } = game(); start(kind, cup.entrants.length); };
+  // where the last cup of this visit was drawn from
+  let source = 'all';
+  const again = () => { const { kind, cup } = game(), size = cup.entrants.length; start(kind, size, deck.fits(kind, size, source) === size ? source : 'all'); };
   const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
-  section.replaceChildren(live, opening, stage, result.node, sheet.node);
+  section.replaceChildren(live, loading, opening, stage, result.node, sheet.node);
   section.classList.add('cup');
 
   desk.on.tick = (index) => wheel.tick(index);
@@ -318,17 +321,33 @@ export function createView(section, context) {
     wheel.cancel();
     sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
   }
-  const draw = (kind, size) => store.open({ kind, cup: createCup(deck.draw(kind, size)), friend: null });
-  function start(kind, size) {
-    draw(kind, deck.fits(kind, size));
-    begin('New cup. ');
+  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null });
+  function start(kind, size, from = 'all') {
+    source = from;
+    const next = draw(kind, deck.fits(kind, size, from), from);
+    whenLoaded([next], () => { store.open(next); begin('New cup. '); });
+  }
+  /**
+   * Songs come when they are asked for. The screen stays as it is until those of these cups are there, and then() runs at
+   * once when they are. Only the last question counts.
+   */
+  let asked = 0;
+  function whenLoaded(cups, then) {
+    const mine = ++asked, waits = cups.map(({ kind, cup }) => deck.need(kind, cup.entrants)).filter(Boolean);
+    if (!waits.length) { then(); return; }
+    loading.hidden = screen !== null;
+    Promise.all(waits).then(() => { if (mine === asked) { loading.hidden = true; then(); } }, (error) => {
+      console.warn('Could not load the songs of a cup.', error);
+      if (mine !== asked) return;
+      loading.hidden = true;
+      open({ large: 'The songs did not load', small: true, text: 'Check the connection.', hub: 'Try again', act: () => whenLoaded(cups, then) });
+      drawn = '';
+    });
   }
   /** Go on with the cup that was begun and left. */
   function goBack() {
     const waiting = store.waiting();
-    if (!waiting) return;
-    store.open(store.find(waiting) ?? waiting);
-    begin();
+    if (waiting) whenLoaded([waiting], () => { store.open(store.find(waiting) ?? waiting); begin(); });
   }
   /** The cup in the store comes on screen, because a button was pressed. */
   function begin(words) {
@@ -410,7 +429,7 @@ export function createView(section, context) {
     open({ large: 'Not enough songs', small: true, text: `A cup needs 8. There ${n === 1 ? 'is' : 'are'} ${n || 'none'} here yet.`, hub: 'New cup' });
   }
 
-  // ---------- links ----------
+  // ---------- links, and coming to this mode ----------
   /** A link in the address: open the cup it names. -> what is wrong with it (broken), or what to say about it (note). */
   function openLink(payload) {
     const link = decodeCup(payload);
@@ -426,33 +445,40 @@ export function createView(section, context) {
     return { note: own && link.cup.picks.join() !== mine.cup.picks.join() ? 'This is your own link, from before you changed this cup.' : '' };
   }
 
+  /** What this mode shows when a visitor comes to it. The songs of the cup, and of the one in the link, are there. */
+  function resume(payload) {
+    let link = {};
+    if (payload) {
+      if (peek) { peek = false; drawn = ''; }
+      link = openLink(payload);
+      if (link.broken) bareAddress();
+    } else store.refresh();
+    if (!game()) {
+      const size = deck.fits('song', 16);
+      if (!size) { openEmpty(); return; }
+      store.open(draw('song', size));
+    }
+    const { cup, friend } = game();
+    if (drawn !== stateOf(game()) || link.broken) {
+      load();
+      if (link.broken) { drawn = ''; openBroken(link.broken); } else if (friend && !cup.picks.length) { drawn = stateOf(game()); openFriend(); } else {
+        render({ enter: !isDone(cup) });
+        announce();
+      }
+    }
+    if (link.note) result.note(link.note);
+    if (!link.broken && (!payload || isDone(cup))) share();
+    whenPhotos();
+  }
   return {
     resume(payload) {
-      let link = {};
-      if (payload) {
-        if (peek) { peek = false; drawn = ''; }
-        link = openLink(payload);
-        if (link.broken) bareAddress();
-      } else store.refresh();
-      if (!game()) {
-        const size = deck.fits('song', 16);
-        if (!size) { openEmpty(); return; }
-        draw('song', size);
-      }
-      const { cup, friend } = game();
-      if (drawn !== stateOf(game()) || link.broken) {
-        load();
-        if (link.broken) { drawn = ''; openBroken(link.broken); } else if (friend && !cup.picks.length) { drawn = stateOf(game()); openFriend(); } else {
-          render({ enter: !isDone(cup) });
-          announce();
-        }
-      }
-      if (link.note) result.note(link.note);
-      if (!link.broken && (!payload || isDone(cup))) share();
-      whenPhotos();
+      const link = payload ? decodeCup(payload) : {};
+      whenLoaded([link.ok && link, game()].filter(Boolean), () => resume(payload));
     },
     /** Off screen. An answer on screen is finished at once; a dial that turns is called off, nothing is chosen. */
     stop() {
+      asked++;
+      loading.hidden = true;
       if (busy) { clearTimeout(busy); finishAnswer(); }
       if (wheel.rolling) { wheel.cancel(); render(); }
       clearTimeout(photoTimer);

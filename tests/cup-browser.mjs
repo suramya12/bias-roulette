@@ -386,6 +386,10 @@ try {
         if (kind && side === 'pop') await page.until(`$('.cup-pair .photo,.cup-pair .words')`, 'photos');
         for (const played of long ? [0, 1, 2] : [0, 12, 14]) {
           while ((await page.played()) < played) await page.choose(played % 4 ? 0 : 1);
+          // The smallest phone on its side: whole titles, nothing on top of each other, and the page may scroll by a line.
+          await page.size(568, 320);
+          await noOverflow(page, `${side} ${kind} ${played} 568x320`); await noCutText(page, `${side} ${kind} ${played} 568x320`);
+          await page.shot(`small-${side}-${kind}-${long ? 'long' : 'drawn'}-${played}`);
           for (const [w, h] of SIZES) {
             await page.size(w, h);
             const where = `${long ? (kind ? 'shortest ' : 'longest ') : ''}${side} ${kind ? 'artists' : 'songs'} ${played} ${w}x${h}`;
@@ -395,6 +399,8 @@ try {
             const pictures = await page.ev(`$$('.cup-pair .cup-picture').map(n=>{const r=n.getBoundingClientRect();return {w:r.width,h:r.height,left:r.left}})`);
             if (!kind) for (const { w: wide, h: high } of pictures) assert.ok(Math.abs(wide / high - 16 / 9) < 0.02, `${where}: a still is whole, ${wide}x${high}`);
             if (side === 'kpop' && !long && w === 390 && h === 844) assert.ok(pictures.every((r) => r.w >= 325 && r.left === 24), `${where}: as wide as the page, ${pictures[0].w}`);
+            // On a wide window two stills stand one above the other, as large as the height allows, not small side by side.
+            if (!kind && w === 1440) assert.ok(pictures.every((r) => r.w >= 560 && r.left === pictures[0].left), `${where}: ${pictures.map((r) => r.w)} wide`);
             await page.tap('.cup-play', played ? 1 : 0);
             await page.until(`$('.cup .player')`);
             assert.equal(await page.ev(`$$('.cup-pair .cup-picture').filter(__shown).length`), 0, `${where}: no picture beside its video`);
