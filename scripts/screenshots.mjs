@@ -55,8 +55,8 @@ const collect = (side, storage) => `(async () => {
   localStorage.setItem('${storage}.collection.v1', JSON.stringify({ a: artists.filter((_, i) => i % 4 === 0).map((a) => a.name), s: [...new Set([...done, ...songs.slice(0, 90).map((s) => s.id)])] }));
 })()`;
 
-/** The artist on the first picture. Their photo has to be under a licence that asks for a credit and no more. */
-const STAR = { side: 'pop', name: 'Taylor Swift' };
+/** The artist on the first picture. Their photo has to be under a licence that asks for a credit and no more, and light enough to come before the first video. */
+const STAR = { side: 'pop', name: 'Lady Gaga' };
 const SCREENS = {
   async artist(page, url) {
     await page.go(`${url}${STAR.side}/#roulette`);
@@ -79,7 +79,8 @@ const PICTURES = [['artist', DESKTOP], ['home', PHONE], ['spin', PHONE], ['cup',
 const SETTLED = 'document.fonts.status === "loaded" && [...document.images].every((image) => image.complete || !image.checkVisibility() || image.getBoundingClientRect().top > innerHeight) && document.getAnimations().every((motion) => motion.playState !== "running")';
 
 const portrait = JSON.parse(await readFile(path.join(root, `${STAR.side}/data/portraits.json`), 'utf8'))[STAR.name];
-if (!/^(?:CC BY(?: \d\.\d)?|CC0|Public domain)$/.test(portrait?.license ?? '')) throw new Error(`The photo of ${STAR.name} is under "${portrait?.license}". Choose another artist at the top of scripts/screenshots.mjs`);
+if (!/^(?:CC BY(?: \d\.\d)?|CC0|Public domain)$/.test(portrait?.license ?? '')) throw new Error(`The photo of ${STAR.name} is under "${portrait?.license}". Choose another artist: STAR in scripts/screenshots.mjs`);
+if (!JSON.parse(await readFile(path.join(root, 'data/photo-weights.json'), 'utf8'))[portrait.file]) throw new Error(`The photo of ${STAR.name} is too heavy to be there before the first video, or not weighed yet (npm run photos). Choose another artist: STAR in scripts/screenshots.mjs`);
 
 const temp = await temporary(), output = path.join(temp.folder, 'site');
 await buildSite({ root, output, worker: false });
