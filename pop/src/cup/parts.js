@@ -24,7 +24,8 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
   const idOf = { song: (s) => s.id, artist: (a) => a.name }, keyOf = { song: (s) => s.by, artist: (a) => (a.group && a.group !== 'Solo' ? a.group : a.name) };
   const byCode = { song: new Map(), artist: new Map(deck.artists.map((a) => [codeOf(a.name), a])) };
   const best = { song: top, artist: [...deck.artists].sort((a, b) => b.power - a.power).slice(0, TOP_ARTISTS) };
-  const noun = { song: 'song', artist: config.noun }, theirs = new Map(); // theirs: the songs of an artist, as far as they were asked for
+  // theirs: the songs of an artist, as far as they were asked for
+  const noun = { song: 'song', artist: config.noun }, theirs = new Map();
   let everything = false;
   const learn = (songs) => { for (const song of songs) byCode.song.set(codeOf(song.id), song); };
   learn(top);

@@ -22,8 +22,10 @@ import { openTogether, openWheel } from './picks/open.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
 
-const LOOK = 1250, LOOK_SONG = 750;  // ms: how long a result stands before it goes on by itself
-const UNREADABLE = 26;               // names a second
+// ms: how long a result stands before it goes on by itself
+const LOOK = 1250, LOOK_SONG = 750;
+// names a second
+const UNREADABLE = 26;
 
 const markup = () => `
   <div class="readout">
@@ -60,7 +62,8 @@ const any = (list) => list[Math.floor(Math.random() * list.length)];
 function createRoulette(section, context) {
   const { config, portraits, settings, win, cards, wheel, songsOf, allSongs, sound, createPlayer, share, desk: deskOf } = context;
   const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
-  const away = () => !!section.closest('[hidden]'); // another mode is on screen
+  // another mode is on screen
+  const away = () => !!section.closest('[hidden]');
   const unseen = () => away() || document.hidden;
   const readout = $('.readout'), nameNode = $('.name'), hint = $('.hint'), over = $('.over'), take = $('.take'), which = $('.which');
   const picture = createPicture();
@@ -71,17 +74,24 @@ function createRoulette(section, context) {
     return { stop() {}, resume() {} };
   }
 
-  let turn = 0;           // see above
-  let phase = 'idle';     // idle | spin | look (a result stands) | next (a showdown waits for a press) | watch
-  let skip = null;        // ends a look
+  // goes up whenever a round begins or is dropped: what still waits for an older one stops there
+  let turn = 0;
+  // idle | spin | look (a result stands) | next (a showdown waits for a press) | watch
+  let phase = 'idle';
+  // ends a look
+  let skip = null;
   let artist = null, song = null;
-  let theirs = [];        // the songs of the artist
-  let group = null, draft = []; // friends decide together: { picks, slices, each, at }. draft: what they picked before the first spin
-  let duel = null, items = null, stage = 'artist'; // the showdown: its rules, what it spins over, and which half it is
+  // the songs of the artist
+  let theirs = [];
+  // friends decide together: { picks, slices, each, at }. draft: what they picked before the first spin
+  let group = null, draft = [];
+  // the showdown: its rules, what it spins over, and which half it is
+  let duel = null, items = null, stage = 'artist';
   let band = null;
 
   // ---------- keep playing ----------
-  const gate = createTabGate(); // the next round waits for the visitor to look at the tab again
+  // the next round waits for the visitor to look at the tab again
+  const gate = createTabGate();
   const player = createPlayer($('.player'), {
     onEnd: (token) => auto.end(token), onFail: (token) => auto.fail(token), onPlay: (token) => auto.play(token), onBlocked: (token) => auto.blocked(token),
   });
@@ -95,11 +105,13 @@ function createRoulette(section, context) {
   wheel.onChange(() => { if (phase === 'idle' && !group) idle(); });
 
   // ---------- what is written large ----------
-  let shown = { text: '', at: 0 }, block = 0; // block: on a phone, the height that the name has under the picture
+  // block: on a phone, the height that the name has under the picture
+  let shown = { text: '', at: 0 }, block = 0;
   function room() {
     const { side, short, tight, wide, head, nameW, nameB } = desk.area;
     if (!side) {
-      const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60 + (over.textContent ? 28 : 0); // with the two buttons under it
+      // with the two buttons under it
+      const landed = desk.state.level === 'landed', list = $('.finalists').hidden ? 0 : $('.finalists').offsetHeight + 60 + (over.textContent ? 28 : 0);
       if (list) return { w: nameW, h: nameB - head - list, top: 100 };
       return landed ? { w: nameW, h: block || Math.max(56, Math.min(150, innerHeight * 0.17)), top: wide ? 144 : tight ? 72 : 120 } : { w: nameW, h: nameB - head - 60, top: wide ? 200 : 144 };
     }
@@ -112,7 +124,8 @@ function createRoulette(section, context) {
     const { size, lines, long, note } = fitName(fast && stage === 'artist' ? initial(text) : text, room());
     nameNode.className = `name${fast ? ' fast' : ''}${long ? ' long' : ''}`;
     nameNode.style.fontSize = `${size}px`;
-    nameNode.replaceChildren(...lines.flatMap((line, i) => [i ? ' ' : '', el('span', '', line)]), ...(note ? [' ', el('span', 'note', note)] : [])); // the spaces are for a reader
+    // the spaces are for a reader
+    nameNode.replaceChildren(...lines.flatMap((line, i) => [i ? ' ' : '', el('span', '', line)]), ...(note ? [' ', el('span', 'note', note)] : []));
   }
   /** The name of the artist who was landed on. It sets the size of the picture until the video is there. */
   function setArtist() {
@@ -163,7 +176,8 @@ function createRoulette(section, context) {
     place() {
       if (phase === 'watch' && !away()) fitWatch(section);
       const level = desk.area.side ? 'idle' : 'landed';
-      if (stage === 'votes' && phase !== 'watch' && desk.state.level !== level) { if (phase === 'idle' && !desk.busy) gathered(); else desk.level(level); return; } // turned on its side
+      // turned on its side
+      if (stage === 'votes' && phase !== 'watch' && desk.state.level !== level) { if (phase === 'idle' && !desk.busy) gathered(); else desk.level(level); return; }
       const { text } = shown;
       if (!text) return;
       if (artist && readout.classList.contains('landed') && !readout.classList.contains('duel')) setArtist();
@@ -277,7 +291,8 @@ function createRoulette(section, context) {
     auto.invalidate();
     player.clearAutoPaused();
     desk.busy = true;
-    desk.on.turned = null; // only at rest can a name be chosen by hand
+    // only at rest can a name be chosen by hand
+    desk.on.turned = null;
     try { await work(mine); } catch (error) {
       if (mine !== turn) return;
       console.warn('The round could not go on.', error);
@@ -294,7 +309,8 @@ function createRoulette(section, context) {
     song = null;
     screen(false);
     reset();
-    if (pool.length === 1) { // nothing to draw: straight to their songs
+    // nothing to draw: straight to their songs
+    if (pool.length === 1) {
       const [one] = pool, songs = await songsOf(one);
       if (mine === turn && await meet(one, mine, { songs, ms: settings.round === 'one' ? 0 : LOOK })) await afterArtist(mine);
       return;
@@ -312,14 +328,16 @@ function createRoulette(section, context) {
     setName(band.full(desk.index), UNREADABLE + 1);
     say('Spinning');
     const next = any(pool), songs = songsOf(next);
-    songs.catch(() => {}); // it is told below, when the dial has stopped
+    // it is told below, when the dial has stopped
+    songs.catch(() => {});
     preload(next);
     if (!await spin(pool.indexOf(next), mine, { least: 60, seconds: 3.4, flick })) return;
     if (!await meet(next, mine, { songs: await songs })) return;
     await songSpin(mine);
   }
 
-  const pictures = new Map(); // keeps a picture that is on its way
+  // keeps a picture that is on its way
+  const pictures = new Map();
   function preload(next) {
     const src = photoOf(portraits[next.name]);
     if (!src || pictures.has(src)) return;
@@ -364,12 +382,15 @@ function createRoulette(section, context) {
   /** given: friends named this song, and the dial chose between them. It was not won. */
   async function finish(winner, mine, { given = false } = {}) {
     song = winner;
-    const singer = artist ? bare(artist.name) : song.by; // a song of nobody on the wheel can be named too
+    // a song of nobody on the wheel can be named too
+    const singer = artist ? bare(artist.name) : song.by;
     try { localStorage.setItem(config.storage + '.last', JSON.stringify({ song: bare(song.t), artist: singer })); } catch { /* the home page says how many there are instead */ }
     const isNew = !given && win('song', song.id), list = theirs.length, model = (config.songModel ?? songModel)(song, {});
-    if (given) await look(LOOK); // it stands there, with who named it
+    // it stands there, with who named it
+    if (given) await look(LOOK);
     else if (picture.words) picture.only(song); else { over.textContent = singer; setName(song.t); }
-    if (!given && (list > 1 || !picture.words)) { // a poster of one title has been there for a while
+    // a poster of one title has been there for a while
+    if (!given && (list > 1 || !picture.words)) {
       if (!away()) { desk.flood(); sound.chime(); }
       await look(LOOK_SONG);
     }
@@ -401,7 +422,8 @@ function createRoulette(section, context) {
     const singers = noun === 'title' ? song.singers?.join(', ') : '';
     button.disabled = true;
     try { say(await share({ name: artist?.name ?? song.by, song: song.t, by: singers })); button.textContent = 'Share'; }
-    catch { say('The picture did not come out.'); button.textContent = 'Try again'; } // no connection, and it was never asked for before
+    // no connection, and it was never asked for before
+    catch { say('The picture did not come out.'); button.textContent = 'Try again'; }
     button.disabled = false;
     if (document.activeElement === document.body) button.focus({ preventScroll: true });
   });
@@ -463,7 +485,8 @@ function createRoulette(section, context) {
     if (!await spin(at, mine, pace)) return;
     const name = nameOf(items[event.index]);
     renderDuel();
-    setName(name); // the room it has depends on the list
+    // the room it has depends on the list
+    setName(name);
     if (!unseen()) sound.clack();
     if (event.won) {
       if (!fast) await look(LOOK_SONG);
@@ -511,7 +534,8 @@ function createRoulette(section, context) {
     screen(false);
     reset();
     group.each = eachOf(group.picks);
-    group.at = Math.floor(group.slices[0].votes * group.each / 2); // in the middle of the first one
+    // in the middle of the first one
+    group.at = Math.floor(group.slices[0].votes * group.each / 2);
     readout.classList.add('duel', 'group');
     const list = $('.finalists'), { picks, slices } = group;
     list.classList.add('votes');
@@ -583,7 +607,8 @@ function createRoulette(section, context) {
     if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
   }
   const ask = $('dialog');
-  let yes = null; // what a yes does
+  // what a yes does
+  let yes = null;
   function askFirst(next, spins, act) {
     const name = bare(next.name), video = phase === 'watch', go = spins ? `spin for ${name}` : `go to ${name}`;
     $('#dropTitle').textContent = group ? 'Drop your picks?' : video ? 'Leave this video?' : 'End this showdown?';
@@ -597,21 +622,25 @@ function createRoulette(section, context) {
     const act = target.closest('.yes') && yes;
     if (target !== ask && !target.closest('button')) return;
     ask.close();
-    desk.focusHub(); // the dialog gives the keyboard back to what had it, which may be the tab of the Collection
+    // the dialog gives the keyboard back to what had it, which may be the tab of the Collection
+    desk.focusHub();
     act?.();
   });
-  ask.addEventListener('close', () => { yes = null; desk.focusHub(); }); // Escape comes here only
+  // Escape comes here only
+  ask.addEventListener('close', () => { yes = null; desk.focusHub(); });
 
   idle();
   return {
     async resume(payload) {
       if (!payload) return;
-      history.replaceState(history.state, '', '#roulette'); // once for each press: a refresh or the back button stays quiet
+      // once for each press: a refresh or the back button stays quiet
+      history.replaceState(history.state, '', '#roulette');
       const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], mine = turn;
       const wanted = what === 's' ? (await allSongs().catch(() => [])).find((one) => one.id === name) : null;
       if (mine !== turn || away()) return;
       const next = wanted ? ownerOf(wanted, wheel.all) : wheel.all.find((a) => a.name === name);
-      if (!next) { if (wanted) location.replace(`#top100=${encodeURIComponent(`s.${wanted.id}`)}`); return; } // a song of nobody on the dial is won there
+      // a song of nobody on the dial is won there
+      if (!next) { if (wanted) location.replace(`#top100=${encodeURIComponent(`s.${wanted.id}`)}`); return; }
       const spins = what === 'spin', act = () => { restart(); if (spins) choose(next); else show(next, wanted); };
       // A spin takes the place of the video, like "Spin again" does.
       if (phase === 'watch' ? !spins || group : duel || group) askFirst(next, spins, act); else act();
@@ -620,7 +649,8 @@ function createRoulette(section, context) {
     stop() {
       ask.close();
       gate.cancel();
-      auto.setEnabled(settings.keep.on, { start: false }); // drops a pending advance, keeps the video's attempt
+      // drops a pending advance, keeps the video's attempt
+      auto.setEnabled(settings.keep.on, { start: false });
       player.pause();
       desk.land();
       skip?.();

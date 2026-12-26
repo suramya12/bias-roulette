@@ -7,7 +7,8 @@
 // Other tabs write the same key, so what is stored is read again before every change.
 
 export const VERSION = 1;
-const LONGEST = 200, MOST = 5000; // characters in a name, and names: more is not from this page
+// characters in a name, and names: more is not from this page
+const LONGEST = 200, MOST = 5000;
 
 /** What is stored, checked. A damaged value gives an empty wheel, and undefined when it is from a later version. */
 export function normalizeWheel(value) {
@@ -34,10 +35,12 @@ export function unfinished(artists, cards) {
  */
 export function createWheel({ key, artists, cards, storage = globalThis.localStorage }) {
   const known = new Map(artists.map((artist) => [artist.name, artist])), listeners = [];
-  let state = normalizeWheel(null), later = false; // later: what is stored is from a later version of the game and is left alone
+  // later: what is stored is from a later version of the game and is left alone
+  let state = normalizeWheel(null), later = false;
   function read() {
     let text = null;
-    try { text = storage.getItem(key); } catch { return; } // blocked: what this page knows counts
+    // blocked: what this page knows counts
+    try { text = storage.getItem(key); } catch { return; }
     if (text === null) return;
     let value = null;
     try { value = JSON.parse(text); } catch { /* damaged */ }
