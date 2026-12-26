@@ -90,6 +90,7 @@ const checks = {
         await wait(500);
         const size = own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024;
         assert.ok(size > 50 && size <= limit, `${at || 'home'}: ${size.toFixed(0)} KB, limit ${limit}`);
+        console.log(`     ${at || 'home'}: ${size.toFixed(0)} KB on a first visit`);
         const named = own.log.filter(([, status]) => status === 200).map(([name]) => name);
         assert.equal(new Set(named).size, named.length, `${at || 'home'}: nothing is loaded twice`);
       } finally { await single.close(); await own.close(); }
