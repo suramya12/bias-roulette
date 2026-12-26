@@ -13,6 +13,8 @@ Append one line per song to a seed list. Nothing else needs editing.
 - `data/seeds/themes.txt`: `Artist | Song | Show | OP|ED|IN | year [| aka Other name; Another]`
 - `data/seeds/animated-mv.txt`: `Artist | Song | Source | MV | year [| aka …]`
 
+If you already know the official video, put its id at the end of the line and nothing is searched: `… | OP | 2026 | aka 飛ぶ時 | yt ARj1adoUoEU` (up to four ids, separated by `;`). Such a copy must be on a channel listed in `data/channels.json` and must play on other sites; it may be below 720p, because old official videos often are.
+
 `aka` names make search work for what people actually call a song (FLOW's "GO!!!" is "Fighting Dreamers" to most fans).
 
 A new group of extras (say game music videos) = one line in `data/kinds.json` plus its own seed file. Its on/off switch will appear on the page by itself.
@@ -33,7 +35,7 @@ Each song keeps up to **4 copies**, best first: official creditless, official TV
 
 A fan upload also needs **1M+ views or 3+ years online**. "Official" means the channel is listed in `data/channels.json` → `trusted` (reviewed by hand); `blocked` channels (cover bands, re-uploaders) are never used.
 
-Results: `data/catalog.json` (what the page reads) and `REVIEW.md` (problems first). Manual picks go in `data/overrides.json` (`"Artist | Song": "VIDEO_ID"`, or `null` to drop a song); scripts never write it.
+Results: `data/catalog.json` (what the page reads) and `REVIEW.md` (problems first). The first copy of a song never changes while it still plays, because saved cards are stored by its video id. Manual picks go in `data/overrides.json` (`"Artist | Song": "VIDEO_ID"`, or `null` to drop a song); scripts never write it.
 
 ## Keep it healthy
 

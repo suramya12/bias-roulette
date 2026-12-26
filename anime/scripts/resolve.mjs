@@ -151,7 +151,31 @@ async function manualPick(seed, id, channels, loadPage, checked, health) {
   }
 }
 
-export async function resolveSeed(seed, { channels, overrides, loadPage, checked, health = {}, existing = [] }) {
+// Copies named in the seed line itself ("yt ID; ID"). Somebody looked at them, so title words and picture size
+// don't decide. They must still play here and be on a reviewed channel.
+async function pickedCopies(seed, { channels, loadPage, checked, health, existing, main }) {
+  const copies = new Map(existing.filter(v => !health[v.id]?.booted && !Object.hasOwn(channels.blocked ?? {}, v.channelId))
+    .map(v => [v.id, { ...v, source: copySource(v, channels) }]));
+  const problems = [];
+  let complete = true;
+  for (const id of seed.picked) {
+    if (health[id]?.booted) { problems.push(`${id}: booted by health`); continue; }
+    try {
+      const html = await loadPage(watchURL(id));
+      const { status, embed } = playability(html);
+      if (status !== 'OK' || embed !== true) { copies.delete(id); problems.push(`${id}: not playable (${status}, embed=${embed})`); continue; }
+      const video = { id, title: '', channel: '', channelId: '', seconds: 0, ...watchMetadata(html, checked) };
+      if (copySource(video, channels) !== 'official') { copies.delete(id); problems.push(`${id}: channel ${video.channelId} is not in channels.json`); continue; }
+      const { kind } = classify(video, seed, channels);
+      copies.set(id, pickedVideo(video, kind === 'other' ? 'mv' : kind, checked, channels));
+    } catch (error) { complete = false; problems.push(`${id}: ${error.message}`); }
+  }
+  const videos = orderCopies([...copies.values()], main), video = videos[0] ?? null;
+  if (!video) problems.unshift('set aside: no picked copy works');
+  return { videos, video, flag: problems.join('; ') || null, complete };
+}
+
+export async function resolveSeed(seed, { channels, overrides, loadPage, checked, health = {}, existing = [], main }) {
   const key = `${seed.artist} | ${seed.title}`;
   if (Object.hasOwn(overrides, key)) {
     const result = await manualPick(seed, overrides[key], channels, loadPage, checked, health);
@@ -162,6 +186,7 @@ export async function resolveSeed(seed, { channels, overrides, loadPage, checked
     }
     return result;
   }
+  if (seed.picked) return pickedCopies(seed, { channels, loadPage, checked, health, existing, main });
   const candidates = new Map(), errors = [];
   for (const query of queriesFor(seed)) {
     try {
@@ -191,7 +216,7 @@ export async function resolveSeed(seed, { channels, overrides, loadPage, checked
       copies.set(candidate.id, pickedVideo(exact, kind, checked, channels));
     } catch (error) { errors.push(`watch failed (${candidate.id}): ${error.message}`); }
   }
-  const videos = orderCopies([...copies.values()]), video = videos[0] ?? null;
+  const videos = orderCopies([...copies.values()], main), video = videos[0] ?? null;
   const flags = video ? [] : ['set aside: no eligible HD copy'];
   if (video?.kind === 'mv' && seed.kind === 'theme') flags.push('mv used for a theme');
   if (errors.length) flags.push(...new Set(errors));
@@ -277,7 +302,7 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
     const hasOverride = Object.hasOwn(overrides, overrideKey);
     const oldCopies = orderCopies((hasOverride && overrides[overrideKey] === null ? [] : old?.videos ?? (old?.video ? [old.video] : []))
       .filter(v => !health[v.id]?.booted && !Object.hasOwn(channels.blocked ?? {}, v.channelId))
-      .map(v => ({ ...v, source: copySource(v, channels) })));
+      .map(v => ({ ...v, source: copySource(v, channels) })), old?.video?.id);
     const selected = !only || [seed.artist, seed.title, seed.show ?? seed.source, seed.kind, ...seed.aliases]
       .join(' | ').toLowerCase().includes(only.toLowerCase());
     const sameSeed = old && JSON.stringify(seedFields(old)) === JSON.stringify(seed);
@@ -294,7 +319,7 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
       continue;
     }
     log(`Resolving ${seed.artist} | ${seed.title}`);
-    const { videos, video, flag, complete } = await resolveSeed(seed, { channels, overrides, loadPage: loader, checked: now(), health, existing: oldCopies });
+    const { videos, video, flag, complete } = await resolveSeed(seed, { channels, overrides, loadPage: loader, checked: now(), health, existing: oldCopies, main: old?.video?.id });
     songs.push({ ...seed, videos, video, flag });
     // Failed requests are retryable on the next run; successful no-match results
     // are incremental and require --refresh or a seed/policy change to retry.

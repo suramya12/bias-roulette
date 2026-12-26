@@ -141,6 +141,42 @@ test('manual drop never fetches; manual picks bypass searches but still check em
   assert.match(blocked.flag, /override not playable: LOGIN_REQUIRED/);
 });
 
+test('picked videos are checked without a search: playable, reviewed channel, any picture size', async () => {
+  const page = (channelId, embed = true, height = 480) => `var ytInitialPlayerResponse = ${JSON.stringify({
+    playabilityStatus: { status: 'OK', playableInEmbed: embed },
+    videoDetails: { title: '歌詞ビデオ', author: 'Label', channelId, lengthSeconds: '240', viewCount: '5' },
+    streamingData: { formats: [{ width: 640, height, qualityLabel: `${height}p` }] } })};`;
+  const picked = { ...seed, picked: [id(1), id(2), id(3)] };
+  const pages = { [id(1)]: page('stranger'), [id(2)]: page('reviewed', false), [id(3)]: page('reviewed') }, calls = [];
+  const run = extra => resolveSeed(picked, { channels, overrides: {}, checked, loadPage: async url => {
+    calls.push(url); return pages[url.slice(-11)];
+  }, ...extra });
+  const result = await run();
+  assert.equal(calls.some(url => url.includes('/results?')), false);
+  assert.deepEqual(result.videos.map(v => [v.id, v.kind, v.source, v.hd]), [[id(3), 'mv', 'official', false]]);
+  assert.match(result.flag, /00000000001: channel stranger is not in channels\.json/);
+  assert.match(result.flag, /00000000002: not playable/);
+  const booted = await run({ health: { [id(3)]: { booted: { at: checked, reason: 'gone' } } } });
+  assert.equal(booted.video, null);
+  const saved = video(9, { kind: 'mv' });
+  assert.equal((await run({ existing: [saved], main: saved.id })).video.id, saved.id);
+});
+
+test('a newly reviewed channel never changes the video a saved card points to', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'anime-main-'));
+  await mkdir(join(root, 'data', 'seeds'), { recursive: true });
+  const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
+  await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
+  await put('seeds/themes.txt', 'TK from Ling tosite sigure | unravel | Tokyo Ghoul | OP | 2014');
+  await put('overrides.json', {}); await put('health.json', {});
+  await put('channels.json', { trusted: { reviewed: 'Reviewed', label: 'Label' }, blocked: {}, knownNames: [] });
+  const saved = video(1, { kind: 'tv', channelId: 'fan', source: 'fan' }), other = video(2, { kind: 'creditless', channelId: 'label', source: 'fan' });
+  await put('catalog.json', { songs: [{ ...seed, videos: [saved, other], video: saved, flag: null }] });
+  const catalog = await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } });
+  assert.equal(catalog.songs[0].video.id, saved.id);
+  assert.deepEqual(catalog.songs[0].videos.map(v => v.source), ['fan', 'official']);
+});
+
 test('network failures remain visible and retryable', async () => {
   const result = await resolveSeed(seed, { channels, overrides: {}, checked, loadPage: async () => { throw new Error('offline'); } });
   assert.equal(result.complete, false);
