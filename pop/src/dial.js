@@ -11,6 +11,23 @@ const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 const smooth = (x, from, to) => { const t = clamp((x - from) / (to - from), 0, 1); return t * t * (3 - 2 * t); };
 const turnOf = (angle) => angle - TAU * Math.round(angle / TAU); // the short way round
 
+// ---------- text in the font that ctx has ----------
+/** Lines no wider than `room`. A word that is wider gets a line of its own. */
+export function linesOf(ctx, text, room) {
+  const lines = [];
+  for (const word of text.split(' ')) {
+    const next = `${lines.at(-1)} ${word}`;
+    if (lines.length && ctx.measureText(next).width <= room) lines[lines.length - 1] = next; else lines.push(word);
+  }
+  return lines;
+}
+/** The beginning of a text that is wider than `room`, with an ellipsis. */
+function shorten(ctx, text, room) {
+  let short = text;
+  while (short.length > 1 && ctx.measureText(`${short}…`).width > room) short = short.slice(0, -1).trimEnd();
+  return `${short}…`;
+}
+
 /** The colours of the page as it is now: they come from src/look.css. */
 export function readColors(node = document.body) {
   const css = getComputedStyle(node), get = (name) => css.getPropertyValue(name).trim();
@@ -230,7 +247,6 @@ export class Dial {
     ring(plain, short, 1.4, 0.55, Math.min(smear, pitch));
     ring(marked, long, 1.8, 0.55 + 0.45 * this.fade, smear);
 
-    const write = (text, r, a) => { ctx.save(); ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); ctx.rotate(a - a0); ctx.fillText(text, 0, 0); ctx.restore(); };
     ctx.textBaseline = 'middle';
 
     // Letters stand outside the rim, like the scale of a receiver. They make room for the pointer.
@@ -239,7 +255,7 @@ export class Dial {
       const alpha = smooth(far, 24, 44) * (1 - blur) * this.fade * 0.78;
       if (alpha < 0.02) continue;
       ctx.globalAlpha = alpha;
-      write(text, R + geo.mark * (up ? 1 : 1.05), a);
+      this.#write(text, R + geo.mark * (up ? 1 : 1.05), a);
     }
 
     // Names near the pointer. The one at the pointer is the large one on the page.
@@ -258,7 +274,7 @@ export class Dial {
         const alpha = show * there * (1 - far / near) ** 1.25 * (up ? 1 : smooth(far, 0.35, 1));
         if (alpha < 0.03) continue;
         ctx.globalAlpha = alpha;
-        write(L.width[i] > (up ? 180 : room) ? this.#cut(L, i, up ? 180 : room) : L.text[i], r, a0 + dir * (k - p) * da);
+        this.#write(L.width[i] > (up ? 180 : room) ? this.#cut(L, i, up ? 180 : room) : L.text[i], r, a0 + dir * (k - p) * da);
       }
     }
 
@@ -269,10 +285,15 @@ export class Dial {
     }
     ctx.globalAlpha = 1;
   }
+  /** Text on the rim, in the place where it can be read at the pointer. */
+  #write(text, r, a, y = 0) {
+    const { ctx, geo: { cx, cy, up } } = this;
+    ctx.save(); ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); ctx.rotate(a + (up ? Math.PI / 2 : -Math.PI)); ctx.fillText(text, 0, y); ctx.restore();
+  }
   /** One name for each zone. The one at the pointer, or the two when it stands between them, are read first. */
   #zones(show, ink) {
     if (show < 0.02) return;
-    const { ctx, geo, band, w, h } = this, { cx, cy, R, hub, up, pitch, long, label } = geo, { zone, count } = band, { p } = this.turning;
+    const { ctx, geo, band, w, h } = this, { R, hub, up, pitch, long, label } = geo, { zone, count } = band, { p } = this.turning;
     const room = up ? Math.min(w / 2, zone * pitch) - 20 : R - hub - long - 24, r = R - long - 10 - (up ? label * 0.6 : 0), da = pitch / R, a0 = up ? -Math.PI / 2 : Math.PI;
     const near = (up ? w : h) / 2 / pitch + zone, cache = this.names ??= new Map();
     ctx.fillStyle = ink; ctx.textAlign = up ? 'center' : 'left';
@@ -281,31 +302,23 @@ export class Dial {
       if (!cache.has(name)) cache.set(name, this.#lines(name, room, up ? 1 : 3, label));
       const { font, lines } = cache.get(name), a = a0 + (up ? 1 : -1) * (at - p) * da;
       ctx.font = font; ctx.globalAlpha = show * (1 - 0.7 * smooth(far, 0.5, 0.95));
-      ctx.save(); ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); ctx.rotate(a - a0);
-      lines.forEach((line, i) => ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * label * 1.1));
-      ctx.restore();
+      lines.forEach((line, i) => this.#write(line, r, a, (i - (lines.length - 1) / 2) * label * 1.1));
     }
   }
   /** A name in at most `most` lines: condensed when that helps, and only then cut. */
   #lines(name, room, most, size) {
-    const { ctx } = this;
-    for (const style of ['600', '600 condensed']) {
-      const font = ctx.font = `${style} ${size}px ${FONT}`, lines = [''], wide = (text) => ctx.measureText(text).width > room;
-      for (const word of name.split(' ')) { const next = `${lines.at(-1)} ${word}`.trim(); if (lines.at(-1) && wide(next)) lines.push(word); else lines[lines.length - 1] = next; }
-      const fits = lines.length <= most && !lines.some(wide);
-      if (fits) return { font, lines };
-      if (style === '600') continue;
-      const cut = (text) => { let short = text; while (short.length > 1 && wide(short + '…')) short = short.slice(0, -1).trimEnd(); return short + '…'; };
-      return { font, lines: lines.length > most ? [...lines.slice(0, most - 1).map((line) => (wide(line) ? cut(line) : line)), cut(lines.slice(most - 1).join(' '))] : lines.map((line) => (wide(line) ? cut(line) : line)) };
+    const { ctx } = this, wide = (text) => ctx.measureText(text).width > room;
+    let font, lines;
+    for (const style of ['', 'condensed ']) {
+      font = ctx.font = `600 ${style}${size}px ${FONT}`;
+      lines = linesOf(ctx, name, room);
+      if (lines.length <= most && !lines.some(wide)) return { font, lines };
     }
+    return { font, lines: [...lines.slice(0, most - 1), lines.slice(most - 1).join(' ')].filter(Boolean).map((line) => (wide(line) ? shorten(ctx, line, room) : line)) };
   }
   #cut(L, i, room) {
     L.cut ??= new Map();
-    if (!L.cut.has(i)) {
-      let text = L.text[i];
-      while (text.length > 4 && this.ctx.measureText(text + '…').width > room) text = text.slice(0, -1).trimEnd();
-      L.cut.set(i, text + '…');
-    }
+    if (!L.cut.has(i)) L.cut.set(i, shorten(this.ctx, L.text[i], room));
     return L.cut.get(i);
   }
 }
