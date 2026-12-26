@@ -20,6 +20,9 @@ const article = { Govinda: 'Govinda (actor)', Mukesh: 'Mukesh (singer)', Shaan: 
   'Mandakini': 'Mandakini (actress)',
   'Simran': 'Simran (actress)',
   'Rambha': 'Rambha (actress)',
+  'Neetu Singh': 'Neetu Kapoor',
+  'Tina Munim': 'Tina Ambani',
+  'Tania': 'Tania (actress)',
 };
 const AGENT = 'music-catalogue-check/1.0';
 let last = 0;
