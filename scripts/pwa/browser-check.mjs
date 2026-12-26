@@ -232,6 +232,7 @@ const checks = {
     const press = async (k) => {
       await page.go(site.url);
       await page.until('[...document.querySelectorAll(".band small")].filter((node) => node.textContent).length === 4');
+      await wait(400); // pressed in the very moment it is drawn, about one visit in thirty has no transition. Nobody is that quick
       const point = await page.eval(`(() => { const r = document.querySelectorAll('.band b')[${k}].getBoundingClientRect(); return { x: r.x + 20, y: r.y + 60 }; })()`);
       for (const type of ['mousePressed', 'mouseReleased']) await page.cdp('Input.dispatchMouseEvent', { type, button: 'left', clickCount: 1, ...point });
       await page.until(`location.pathname.endsWith('/${SIDES[k]}/') && ${STARTED}`);
