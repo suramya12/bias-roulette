@@ -1,0 +1,119 @@
+// The catalogue of a side: its artists, its Top 100 and its songs. With thousands of songs a page cannot wait for all of
+// them, so the published site has each side in parts (scripts/pwa/parts.mjs), and they come when they are needed:
+//
+//   start     Every artist with what the dial shows, the Top 100, and how many songs there are. With the page.
+//   artists   One small file for each artist: their songs and their photo. When the dial begins to turn to them.
+//   songs     Every song that is not in the Top 100. After the first video, or when a visitor asks for a list of songs.
+//   photos    Every photo with its credit. With the songs, or when a visitor asks for a list of artists.
+//
+// `npm start` and any other plain copy of the repository have no such parts. There everything comes from data.json and
+// portraits.json, and looks the same from outside. The build says which it is, with <link id="catalogue"> in the page.
+import { shelve, shelves } from './deck.js';
+
+// ms: how long to wait. A spin turns for three seconds and shows the artist for another one; after PART it says that nothing came.
+const WHOLE = 60_000, PART = 10_000;
+// On a plain copy the photos are one file that comes by itself, and no song waits longer for it than this.
+const PHOTOS = 2000;
+
+async function getJson(address, ms, options) {
+  const response = await fetch(address, { ...options, signal: AbortSignal.timeout(ms) });
+  if (!response.ok) throw Object.assign(new Error(`${response.status} for ${address}`), { gone: response.status === 404 });
+  return response.json();
+}
+const within = (ms, work) => new Promise((done, fail) => {
+  const timer = setTimeout(fail, ms, new Error('Nothing came'));
+  work.finally(() => clearTimeout(timer)).then(done, fail);
+});
+
+/**
+ * pool: who is on the dial (deck.js). prepare(song): called once for every song, before anybody sees it.
+ * onWhole(): every song is here now. start: the address of the first part, or null for a plain copy.
+ * It fails when the first part does not come. What fails later can be asked for again.
+ */
+export async function openCatalogue({ pool, prepare, onWhole, start = document.querySelector('#catalogue')?.href ?? null }) {
+  const fresh = { cache: 'no-cache' }, file = (name) => (start ? new URL(name, start).href : `data/${name}`);
+  const songs = new Map(); // id -> song: one object for a song, whichever part it came with
+  const portraits = Object.create(null);
+  const running = new Map();
+  /** The same question twice is asked once. An answer that did not come is forgotten. */
+  function once(key, ask) {
+    if (!running.has(key)) running.set(key, ask().catch((problem) => { running.delete(key); throw problem; }));
+    return running.get(key);
+  }
+  function take(song) {
+    if (songs.has(song.id)) return songs.get(song.id);
+    prepare?.(song);
+    songs.set(song.id, song);
+    return song;
+  }
+
+  let head, all = null, lists = new Map();
+  if (start) head = await getJson(start, WHOLE);
+  else {
+    const data = await getJson(file('data.json'), WHOLE, fresh);
+    if (!Array.isArray(data?.artists) || !Array.isArray(data?.songs)) throw new Error('Invalid game data');
+    const deck = shelve(data, pool);
+    all = Object.freeze(deck.songs.map(take));
+    lists = shelves(all);
+    head = { updated: data.updated, count: all.length, artists: deck.artists, top: all.filter((s) => s.o <= 100), files: { photos: 'portraits.json' } };
+  }
+  const { artists, files } = head;
+  /** Songs as a part has them: `of` is a place in the list of artists, and a song of the Top 100 is only its id. */
+  const read = (list) => list.map((one) => {
+    if (typeof one === 'string') return songs.get(one);
+    if (start && !songs.has(one.id)) one.of = one.of.map((at) => artists[at]);
+    return take(one);
+  });
+  const top = Object.freeze(start ? read(head.top) : head.top);
+
+  const photos = () => once('photos', async () => { if (files.photos) Object.assign(portraits, await getJson(file(files.photos), WHOLE, start ? {} : fresh)); });
+
+  /** This page is from before the last release, and its parts are gone. The plain file is always there. */
+  async function fromPlain() {
+    const known = new Set(top), byName = new Map(artists.map((a) => [a.name, a]));
+    const now = shelve(await getJson(file('data.json'), WHOLE, fresh), pool).songs;
+    for (const s of now) s.of = s.of.map((a) => byName.get(a.name)).filter(Boolean);
+    return now.map(take).filter((s) => !known.has(s));
+  }
+  const allSongs = async () => all ?? once('songs', async () => {
+    const rest = await getJson(file(files.songs), WHOLE).then(read, (problem) => { if (problem.gone) return fromPlain(); throw problem; });
+    all = Object.freeze([...top, ...rest]);
+    lists = shelves(all);
+    onWhole?.();
+    return all;
+  });
+
+  const complete = new Set(); // the artists whose part is here
+  async function songsOf(artist) {
+    if (!start) await within(PHOTOS, photos()).catch(() => {});
+    else if (!complete.has(artist)) {
+      await once(artist, async () => {
+        const part = getJson(file(files.artist.replace('*', artists.indexOf(artist))), PART).then(({ songs: own, photo }) => {
+          if (photo) portraits[artist.name] = photo;
+          if (!lists.has(artist)) lists.set(artist, read(own));
+        });
+        // Without a connection the part does not come, but the offline copy may have the whole.
+        await within(PART, part.catch(() => Promise.all([allSongs(), photos().catch(() => {})])));
+        if (!lists.has(artist)) throw new Error(`No songs of ${artist.name}`);
+        complete.add(artist);
+      });
+    }
+    return lists.get(artist) ?? [];
+  }
+
+  return {
+    artists, top, updated: head.updated, counts: Object.freeze({ artists: artists.length, songs: head.count }),
+    /** { name: portrait }, filled as the parts come. photos() brings all of them. */
+    portraits, photos,
+    /** The songs of one artist, best-known first. If they have a photo, it is in `portraits` by then. */
+    songsOf,
+    /** Every song that can be won here, best-known first. */
+    allSongs,
+    /** One song by its id, or undefined when it is not in the deck. */
+    songById: async (id) => { if (!songs.has(id)) await allSongs(); return songs.get(id); },
+    /** Is this song in the deck? null: nobody can say before all of them are here. */
+    has: (id) => (songs.has(id) ? true : all ? false : null),
+    /** Is everything in this browser already, so that asking for it costs the visitor nothing? */
+    stored: async () => !!all || !!await globalThis.caches?.match(file(files.songs)),
+  };
+}
