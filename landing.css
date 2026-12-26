@@ -26,7 +26,8 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .up .band:focus-visible b { margin: 0 auto; }
 .tight .band-text { top: 30px; }
 .tight .band small { margin-top: 2px; }
-.tight .home-text { top: calc(48px + var(--safe-top)); }
+.tight .home-text { top: calc(54px + var(--safe-top)); }
+.tight .home-text p { margin-top: 8px; }
 .side .band i { left: -8px; top: 50%; width: 34px; height: 4px; margin-top: -2px; }
 /* The name stands on the pointer's line, what is under it may be two lines. */
 .side .band-text { left: 44px; top: calc(50% - var(--band-size) / 2); width: var(--band-w); }
