@@ -21,10 +21,12 @@
 - The songs of a side come after its first video, and are kept too from then on. Before that, a side opens without a connection and shows its artists and its Top 100.
 
 ### Large catalogues
-- A page loads its artists and its Top 100 first, the songs of an artist while the dial turns, and every other song after the first video. A first visit up to that video stays under 260 KB on every side, also with 10,000 songs. That includes the photo of the artist, not what YouTube sends.
-- Until the first video plays, a photo comes in a size of at most 55 KB. An artist whose photo has none that light is shown by their song titles until then.
+- A page loads its artists and its Top 100 first, the songs of an artist while the dial turns, and every other song after the first video. A first visit up to the video of a spin stays under 260 KB on every side, also with 10,000 songs. That includes the photo of the artist, not what YouTube sends.
+- On a first visit a photo comes in a size of at most 55 KB until the first video plays, in Spin, the Cup and the Collection. An artist whose photo has none that light is shown by their song titles or their name until then. A match between two artists shows two photos, so a visit that begins with one takes up to 310 KB until it is on screen. A picture you save is drawn from the photo as it is.
 - When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
+- When an artist has left the catalogue since the page was opened, Spin and the Collection say that the songs have changed and offer a reload. The Cup goes on without that artist.
 - Shows with names of up to 100 letters fit: three lines among the finalists, and in the Cup a song's show and singers are there to the last word.
+- On a phone on its side, a long title in the Cup takes its room from the video beside it, so that both choices stay in sight.
 - `npm run check:data` tells whether the data of all four sides can be published.
 
 ## 1.2.0 (2026-12-13)
