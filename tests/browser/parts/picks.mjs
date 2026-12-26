@@ -312,6 +312,7 @@ const cupSource = {
     await change(wheelOf([one.name]));
     assert.ok((await another()).every(of([one])));
     assert.deepEqual(await toasts(), ['This cup is from My wheel, like Spin.']);
+    await page.shot('cup-from-my-wheel');
     // From my wheel, and Spin has all of them, unfinished only: still my wheel, without what is finished.
     await first(wheelOf([one.name, two.name]), { a: [one.name], s: one.songs }, 'My wheel');
     await change(all([one.name, two.name], { left: true }));
