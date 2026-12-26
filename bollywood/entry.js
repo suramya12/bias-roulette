@@ -16,6 +16,5 @@ start({
     img: portrait?.img || (songs?.[0] ? videoThumbnail(songs[0].id) : undefined), yt: portrait ? !!portrait.mv : !!songs?.[0],
   }),
   score: (s) => s.v,
-  chartScore: (s) => (s.v > 0 ? G.fmt(s.v) + ' views' : ''),
-  statStrip: (s) => [{ label: 'MV views', value: s.v > 0 ? G.fmt(s.v) : '' }],
+  statStrip: (s) => [{ label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' }],
 });

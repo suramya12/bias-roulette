@@ -20,7 +20,7 @@ function migrateCollection(data, key) {
 
 start({
   side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop',
-  chartMethod: 'Score = (Spotify streams + official music video views) / 2.',
+  chartMethod: 'Ranked by the average of Spotify streams and official video views.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.kpop.pool,
   prepare: (data) => migrateCollection(data, 'kpop.collection.v1'),
@@ -30,7 +30,6 @@ start({
   }),
   statStrip: (s) => [
     { label: 'Spotify streams', value: s.s > 0 ? G.fmt(s.s) : '' },
-    { label: 'MV views', value: s.v > 0 ? G.fmt(s.v) : '' },
-    { label: 'Score', value: G.score(s) > 0 ? G.fmt(G.score(s)) : '' },
+    { label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' },
   ],
 });

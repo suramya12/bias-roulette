@@ -4,12 +4,11 @@ import * as G from './game.js';
 
 start({
   side: 'pop', label: 'Pop & Latin', noun: 'artist', storage: 'encore',
-  chartMethod: 'Score = (Spotify streams + official MV views) / 2.',
+  chartMethod: 'Ranked by the average of Spotify streams and official video views.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.pop.pool,
   statStrip: (s) => [
     { label: 'Spotify streams', value: s.s > 0 ? G.fmt(s.s) : '' },
-    { label: 'MV views', value: s.v > 0 ? G.fmt(s.v) : '' },
-    { label: 'Score', value: G.score(s) > 0 ? G.fmt(G.score(s)) : '' },
+    { label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' },
   ],
 });

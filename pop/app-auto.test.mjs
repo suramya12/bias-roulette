@@ -46,7 +46,7 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
     on: {}, index: 0, spins: 0, hold: false, engrave(band) { this.band = band; }, level() {}, flood() {}, focusHub() {}, brake() {},
     hub(label, press) { this.label = label; this.press = press; },
     spinTo(index) { this.spins++; this.index = index; this.on.tick(index, 0); if (!this.hold) return Promise.resolve(index); return new Promise((land) => { this.finish = () => land(index); }); },
-    land() { this.finish?.(); }, cancel() {}, goTo(index) { this.index = index; },
+    land() { this.finish?.(); }, cancel() {}, goTo(index) { this.index = index; }, follow(index) { this.index = index; },
   };
   const p = { plays: [], cues: [], stops: 0, pauses: 0, play(id, token) { this.plays.push({ id, token }); }, cue(id, token) { this.cues.push({ id, token }); }, stop() { this.stops++; }, pause() { this.pauses++; },
     showAutoPaused(resume) { this.resume = resume; }, clearAutoPaused() { this.resume = null; } };

@@ -14,10 +14,10 @@ const SETUP = await readFile(new URL('./page-setup.js', import.meta.url), 'utf8'
 const PICTURES = ['i.ytimg.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
 
 export const SIDES = [
-  { id: 'kpop', storage: 'kpop', noun: 'idol', label: 'K-pop', stats: ['Spotify streams', 'MV views', 'Score'] },
-  { id: 'pop', storage: 'encore', noun: 'artist', label: 'Pop & Latin', stats: ['Spotify streams', 'MV views', 'Score'] },
-  { id: 'anime', storage: 'anime', noun: 'title', label: 'Anime', stats: ['MV views', 'Year'] },
-  { id: 'bollywood', storage: 'bolly', noun: 'star', label: 'Bollywood', stats: ['MV views'] },
+  { id: 'kpop', storage: 'kpop', noun: 'idol', label: 'K-pop', stats: ['Spotify streams', 'Video views'] },
+  { id: 'pop', storage: 'encore', noun: 'artist', label: 'Pop & Latin', stats: ['Spotify streams', 'Video views'] },
+  { id: 'anime', storage: 'anime', noun: 'title', label: 'Anime', stats: ['Video views', 'Year'] },
+  { id: 'bollywood', storage: 'bolly', noun: 'star', label: 'Bollywood', stats: ['Video views'] },
 ];
 /** The three window sizes at which the player rules are measured. */
 export const SIZES = [[1440, 900], [390, 844], [844, 390]];

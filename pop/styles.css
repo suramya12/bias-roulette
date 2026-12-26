@@ -10,7 +10,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @keyframes late { from { opacity: 0; } }
 
 /* ---------- spin: the name, as large as it fits ---------- */
-#roulette { scrollbar-width: none; }
+#roulette, #top100 { scrollbar-width: none; } /* in Top 100 the dial says where you are */
 #roulette:has(.watch[hidden]) { overflow: visible; } /* a g may reach below the box */
 .readout { position: absolute; left: var(--name-x); width: var(--name-w); bottom: calc(var(--h) + var(--head) - var(--name-b)); display: flex; flex-direction: column; }
 .name { font-weight: 600; letter-spacing: -.035em; line-height: .98; white-space: nowrap; }
@@ -113,31 +113,42 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 
 /* ---------- top 100 ---------- */
-.chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding: 0 24px 4px; }
+.chart-head, .method { padding: 0 24px; }
+.after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
-.tick input { width: 18px; height: 18px; accent-color: var(--accent); }
+.watch-text .tick { margin-top: 8px; }
+.tick input { width: 18px; height: 18px; accent-color: var(--ink); }
 /* A hundred rows: those out of sight cost the first layout nothing. Their height is known, so nothing moves when they come. */
 .chart li { content-visibility: auto; contain-intrinsic-height: 89px; }
-.chart .row { grid-template-columns: 40px 96px minmax(0, 1fr); min-height: 88px; padding: 4px 24px; } /* two lines for the title and two for who it is by; the few that need more make the row higher */
+.chart .row { grid-template-columns: 52px 96px minmax(0, 1fr); min-height: 88px; padding: 4px 24px; } /* two lines for the title and two for who it is by; the few that need more make the row higher */
+.chart .row-rank { color: var(--ink); font-size: 40px; font-weight: 600; font-stretch: 75%; line-height: 1; }
 .chart .row-text { line-height: 1.2; text-wrap: balance; }
 .chart .row-text > * { display: block; }
-.tight .chart .row { grid-template-columns: 36px 80px minmax(0, 1fr); column-gap: 8px; }
+.chart .playing .row-text::before { content: "Playing"; display: block; font-size: 14px; font-weight: 600; }
+.chart .playing .row-text b { color: var(--ink); }
+.tight .chart .row { grid-template-columns: 44px 80px minmax(0, 1fr); column-gap: 8px; }
 .tight .chart img { width: 80px; height: 45px; }
 .chart img { width: 96px; height: 54px; object-fit: cover; background: #000; }
-.chart .row-score { display: none; }
-.chart .outside { opacity: .45; }
-.method { padding: 16px 24px 24px; color: var(--mid); font-size: 14px; }
+.row-numbers { display: none; }
+.method { padding-block: 24px 40px; color: var(--mid); font-size: 14px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
 .stats dt { color: var(--mid); font-size: 14px; }
 .stats dd { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.side :is(.chart-head, .method) { padding-inline: var(--x) 40px; }
+.side .chart-head, .side .method { padding-inline: var(--x) 40px; }
 .side .chart { padding: 0 40px 0 calc(var(--x) - 24px); }
-.side .chart li { contain-intrinsic-height: 93px; border-image: linear-gradient(90deg, transparent 24px, var(--rule) 24px) 1; } /* the line begins where the text does, the mark of the row stands before it */
-.side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 16px; min-height: 92px; padding-right: 0; }
-.side .chart .row-rank { font-size: 40px; }
-.side .chart img { width: 128px; height: 72px; }
-.side .chart b { font-size: 20px; }
-.side .chart .row-score { display: block; color: var(--mid); font-size: 15px; font-variant-numeric: tabular-nums; }
+.side .chart li { border-image: linear-gradient(90deg, transparent 24px, var(--rule) 24px) 1; } /* the line begins where the text does, the mark of the row stands before it */
+.side .chart .row { padding-right: 0; }
+.side:not(.short) .chart li { contain-intrinsic-height: 105px; }
+.side:not(.short) .chart .row { grid-template-columns: 96px 144px minmax(0, 1fr) auto; column-gap: 24px; min-height: 104px; }
+.side:not(.short) .chart .row-rank { font-size: 72px; letter-spacing: -.05em; }
+.side:not(.short) .chart img { width: 144px; height: 81px; }
+.side:not(.short) .chart b { font-size: 20px; }
+.side .row-numbers { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; }
+.short .row-numbers { display: none; }
+.row-numbers b { display: block; font-variant-numeric: tabular-nums; }
+.row-numbers small { color: var(--mid); font-size: 14px; }
+.row:hover .row-numbers b { text-decoration: none; }
+@media (max-width: 1240px) { .side .row-numbers { grid-auto-flow: row; row-gap: 4px; } .side:not(.short) .row-numbers b { font-size: 17px; } .row-numbers span { line-height: 1.2; } }
 
 /* ---------- collection ---------- */
 .col-list, .col-item { padding: 0 24px 40px; }

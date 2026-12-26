@@ -1,8 +1,10 @@
-// Top 100: the chart, with the dial running through it. The hub picks one of the songs, a tap on a row plays that one.
+// Top 100: the chart, with the dial running through it. The list and the dial are one thing: scroll the list and the dial
+// turns with it, turn the dial and the list scrolls. The hub picks one of the songs, a tap on a row plays that one.
 // Only what the dial picks goes into the collection.
 import * as G from './game.js';
 import { button, byline, el, songModel } from './cards.js';
 import { bare, split } from './type.js';
+import { placeOf, topFor } from './run-along.js';
 import { createTabGate } from './player.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
 import { videoThumbnail } from '../../src/validation.js';
@@ -19,13 +21,10 @@ const markup = () => `
       <p class="by"></p>
       <p class="new" hidden>New in your collection</p>
       <dl class="stats" id="tStats" hidden></dl>
-      <button class="text-btn" id="tNext" type="button"></button>
+      <div class="after"><button class="text-btn" id="tNext" type="button"></button><label class="tick"><input id="chartAuto" type="checkbox"><span>Keep playing</span></label></div>
     </div>
   </div>
-  <div class="chart-head">
-    <div class="range" role="group" aria-label="Part of the chart">${RANGES.map((n) => `<button class="choice-btn" id="r${n}" type="button" aria-pressed="false">Top ${n}</button>`).join('')}</div>
-    <label class="tick"><input id="chartAuto" type="checkbox"><span>Keep playing</span></label>
-  </div>
+  <div class="range chart-head" role="group" aria-label="Part of the chart">${RANGES.map((n) => `<button class="choice-btn" id="r${n}" type="button" aria-pressed="false">Top ${n}</button>`).join('')}</div>
   <ol class="chart rows" id="chart"></ol>
   <p class="method" id="chartMethod"></p>`;
 
@@ -62,28 +61,46 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
   });
 
   // ---------- the rows ----------
-  const scoreOf = (s) => (config.score ? config.score(s) : G.score(s));
+  /** What the rank is made of. A number that nobody has counted is left out. */
+  const numbers = (song) => [['Spotify streams', song.s], ['video views', song.v]].filter(([, n]) => n > 0)
+    .map(([what, n]) => el('span', '', el('b', '', G.fmt(n)), ' ', el('small', '', what)));
   list.replaceChildren(...TOP.map((song) => {
     const row = button('row', '', () => playRow(song)), src = videoThumbnail(song.id, 'mqdefault'), model = modelOf(song);
     const img = Object.assign(el('img'), { alt: '', width: 96, height: 54, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
     if (src) img.src = src;
     row.append(el('span', 'row-rank', String(song.o)), img, el('span', 'row-text', el('b', '', bare(song.t)), el('span', '', model.by)),
-      el('span', 'row-score', config.chartScore ? config.chartScore(song) : scoreOf(song) ? `${G.fmt(scoreOf(song))} points` : ''));
+      el('span', 'row-numbers', ...numbers(song)));
     const li = el('li', '', row);
     li.dataset.id = song.id;
     return li;
   }));
   $('#chartMethod').textContent = config.chartMethod + (data.updated ? ` Data from ${data.updated}.` : '');
-  /** Mark the row the pointer stands on, and keep it in sight. */
-  function follow(index, scroll = true) {
+  /** Mark the row the pointer stands on. */
+  function mark(index) {
     list.querySelector('.at')?.classList.remove('at');
-    const li = list.children[index];
-    li.classList.add('at');
-    if (!scroll) return;
-    const height = section.clientHeight, y = li.offsetTop - (height - li.offsetHeight) / 2;
-    section.scrollTop = Math.max(0, y);
+    list.children[index]?.classList.add('at');
   }
+  let mine = 0; // where this page scrolled to by itself
+  /** Mark it and bring it to the height of the pointer. */
+  function follow(index) {
+    mark(index);
+    const li = list.children[index];
+    section.scrollTop = topFor(li.offsetTop + li.offsetHeight / 2, section.clientHeight, section.scrollHeight);
+    mine = section.scrollTop;
+  }
+  /** The visitor scrolls: the dial turns to the row at the height of the pointer. Above the list it stands on the song that plays. */
+  function scrolled() {
+    if (phase !== 'rest' || away() || Math.abs(section.scrollTop - mine) < 2) return;
+    mine = -9;
+    const place = placeOf(section.scrollTop, section.clientHeight, section.scrollHeight);
+    let low = 0, high = Math.min(range, TOP.length) - 1;
+    if (place < list.offsetTop && current) low = high = Math.min(TOP.indexOf(current), high);
+    while (low < high) { const mid = (low + high + 1) >> 1; if (list.children[mid].offsetTop <= place) low = mid; else high = mid - 1; }
+    mark(low);
+    desk.follow(low);
+  }
+  section.addEventListener('scroll', scrolled, { passive: true });
 
   // ---------- which part of the chart ----------
   let range = 100;
@@ -93,12 +110,13 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     range = n;
     shown.clear();
     for (const one of RANGES) $(`#r${one}`).setAttribute('aria-pressed', String(range === one));
-    [...list.children].forEach((li, i) => { li.classList.toggle('outside', i >= range); });
+    [...list.children].forEach((li, i) => { li.hidden = i >= range; });
     const count = Math.min(range, TOP.length);
     desk.engrave({
       count, label: (i) => bare(TOP[i].t), full: (i) => `No. ${TOP[i].o}, ${TOP[i].t} by ${TOP[i].by}`,
       mark: (i) => (i === 0 ? '1' : (i + 1) % (range === 10 ? 1 : range === 50 ? 5 : 10) === 0 ? String(i + 1) : null),
     }, Math.min(desk.index, count - 1), { soft: true });
+    mark(Math.min(desk.index, count - 1));
   }
   for (const n of RANGES) $(`#r${n}`).addEventListener('click', () => {
     if (phase !== 'rest' || range === n) return;
@@ -125,7 +143,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     try {
       const at = await desk.spinTo(TOP.indexOf(song), { least: Math.max(30, range === 100 ? 60 : 40), seconds: 2.8, flick });
       if (at === null || mine !== turn) return;
-      follow(at, !away());
+      if (away()) mark(at); else follow(at);
       const isNew = win('song', song.id);
       if (!away()) { desk.flood(); sound.chime(); }
       if (!away() && !document.hidden) {
@@ -138,12 +156,14 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     } finally { if (mine === turn) desk.busy = false; }
   }
   Object.assign(desk.on, {
-    tick(index, speed) { if (phase !== 'rest' && speed < UNREADABLE) follow(index); },
+    tick(index, speed) { if (speed < UNREADABLE && !away()) follow(index); }, // a spin that slows down, or a hand
+    turned(index) { follow(index); },
     flick(speed) { if (phase !== 'rest') return false; pick(speed); return true; },
   });
 
   // ---------- the video ----------
-  const nextOf = (song) => { const i = TOP.indexOf(song); return i < 0 || TOP.length < 2 ? null : TOP[(i + 1) % TOP.length]; };
+  /** The row below, round again after the last one on show. */
+  const nextOf = (song) => { const i = TOP.indexOf(song), count = Math.min(i < range ? range : 100, TOP.length); return i < 0 || count < 2 ? null : TOP[(i + 1) % count]; };
   function renderStrip(song) {
     const items = (config.statStrip?.(song) ?? []).filter((x) => x && x.value != null && x.value !== ''), strip = $('#tStats');
     strip.hidden = !items.length;
@@ -163,7 +183,7 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     result.hidden = false;
     for (const li of list.children) li.classList.toggle('playing', li.dataset.id === song.id);
     desk.hub('Pick another', press, { dark: true });
-    section.scrollTop = 0;
+    section.scrollTop = mine = 0;
     const token = auto.begin();
     if (away()) player.cue(song.id, token); else player.play(song.id, token);
     say(`No. ${song.o}, ${song.t} by ${song.by}${isNew ? '. New in your collection' : ''}`);
@@ -176,8 +196,8 @@ function createTop100(section, { config, data, win, sound, createPlayer, desk: d
     skip?.();
     desk.busy = false;
     const at = TOP.indexOf(song);
-    if (at < range) desk.goTo(at);
-    follow(at, false);
+    if (at < range) desk.follow(at);
+    mark(at);
     play(song);
   }
   $('#tNext').addEventListener('click', () => { const next = current && nextOf(current); if (next) playRow(next); });

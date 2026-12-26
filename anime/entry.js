@@ -19,9 +19,8 @@ start({
     return { kind: 'artist', id: a.name, title: a.name, by: /animated music video/i.test(a.name) ? 'Animated MV' : 'Anime', img: best && videoThumbnail(best.id), yt: true };
   },
   score: (s) => s.v,
-  chartScore: (s) => (s.v > 0 ? G.fmt(s.v) + ' views' : ''),
   statStrip: (s) => [
-    { label: 'MV views', value: s.v > 0 ? G.fmt(s.v) : '' },
+    { label: 'Video views', value: s.v > 0 ? G.fmt(s.v) : '' },
     { label: 'Year', value: s.year ? String(s.year) : '' },
   ],
 });
