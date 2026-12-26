@@ -93,6 +93,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .short .watch-text :is(h2, h2.long) { font-size: 20px; line-height: 1.15; }
 .short .watch-text .by { margin-top: 4px; font-size: 15px; }
 .short .watch-text .text-btn { font-size: 15px; }
+.side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 
 /* ---------- top 100 ---------- */
 .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding: 0 24px 4px; }
@@ -112,7 +113,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .stats dd { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .side :is(.chart-head, .method) { padding-inline: var(--x) 32px; }
 .side .chart { padding: 0 32px 0 calc(var(--x) - 20px); }
-.side .chart li { contain-intrinsic-height: 93px; }
+.side .chart li { contain-intrinsic-height: 93px; border-image: linear-gradient(90deg, transparent 20px, var(--rule) 20px) 1; } /* the line begins where the text does, the mark of the row stands before it */
 .side .chart .row { grid-template-columns: 72px 128px minmax(0, 1fr) auto; column-gap: 20px; height: 92px; }
 .side .chart .row-rank { font-size: 40px; }
 .side .chart img { width: 128px; height: 72px; }
