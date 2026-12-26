@@ -125,7 +125,7 @@ export function matchSong(catalog, entry) {
 export function buildSets(source, catalogs) {
   if (!Array.isArray(source?.sets)) throw new Error('The source must contain a sets[] array');
   const problems = [];
-  const sets = source.sets.map(({ id, side, name, blurb, songs = [] }) => {
+  const sets = source.sets.map(({ id, side, name, blurb = '', songs = [] }) => {
     const items = []; // a side knows its own songs; one from another side brings its title and who it is by
     for (const song of songs) {
       const hit = catalogs[song.side] && matchSong(catalogs[song.side], song);
@@ -145,7 +145,7 @@ async function main() {
   const source = await readJson(resolve(process.argv[2] ?? resolve(ROOT, 'data/sets-source.json')));
   const { sets, problems } = buildSets(source, await loadCatalogs());
   if (problems.length) throw new Error(`data/sets.json was not written:\n  ${problems.join('\n  ')}`);
-  await writeFile(resolve(ROOT, 'data/sets.json'), JSON.stringify({ sets }, null, 2) + '\n', 'utf8');
+  await writeFile(resolve(ROOT, 'data/sets.json'), `{"sets": [\n${sets.map((set) => JSON.stringify(set)).join(',\n')}\n]}\n`, 'utf8');
   console.log(`Wrote ${sets.length} sets, ${sets.reduce((n, set) => n + set.items.length, 0)} songs, to data/sets.json`);
 }
 

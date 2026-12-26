@@ -88,7 +88,6 @@
       "id": "kpop-dark-theatrical",
       "side": "kpop",
       "name": "Dark & Theatrical",
-      "blurb": "Songs with a dark concept",
       "songs": [
         { "side": "kpop", "artist": "Dreamcatcher", "song": "Scream", "id": "FKlGHHhTOsQ" },
         { "side": "kpop", "artist": "VIXX", "song": "Voodoo Doll", "id": "MOG7BexjPjM" },
@@ -129,7 +128,6 @@
       "id": "kpop-2024-2025-wave",
       "side": "kpop",
       "name": "2024-2025 K-Wave",
-      "blurb": "Songs released in 2024 and 2025",
       "songs": [
         { "side": "kpop", "artist": "aespa", "song": "Whiplash", "id": "jWQx2f-CErU" },
         { "side": "kpop", "artist": "ILLIT", "song": "Magnetic", "id": "Vk5-c_v4gMU" },
@@ -252,7 +250,6 @@
       "id": "anime-god-tier-eds",
       "side": "anime",
       "name": "God-Tier Endings",
-      "blurb": "Songs from the end credits",
       "songs": [
         { "side": "anime", "artist": "Jujutsu Kaisen", "song": "LOST IN PARADISE", "id": "AWEm4tA2hMc" },
         { "side": "anime", "artist": "Hunter x Hunter (2011)", "song": "HUNTING FOR YOUR DREAM", "id": "5snpK8At5AM" },
@@ -359,7 +356,6 @@
       "id": "bridge-billion-view-club",
       "side": "bridge",
       "name": "Billion-View Club",
-      "blurb": "Videos with more than a billion views",
       "songs": [
         { "side": "kpop", "artist": "ROSÉ", "song": "APT.", "id": "ekr2nIex040" },
         { "side": "kpop", "artist": "BTS", "song": "Dynamite", "id": "gdZLi9oWNZg" },
@@ -389,7 +385,6 @@
       "id": "bridge-dark-concepts",
       "side": "bridge",
       "name": "Dark Concepts",
-      "blurb": "Dark songs from pop, K-pop and anime",
       "songs": [
         { "side": "kpop", "artist": "EXO", "song": "Monster", "id": "KSH-FVVtTf0" },
         { "side": "kpop", "artist": "Dreamcatcher", "song": "Scream", "id": "FKlGHHhTOsQ" },
@@ -403,7 +398,6 @@
       "id": "bridge-2016-capsule",
       "side": "bridge",
       "name": "2016 Time Capsule",
-      "blurb": "Songs released in 2016",
       "songs": [
         { "side": "kpop", "artist": "BTS", "song": "Blood Sweat & Tears", "id": "hmE9f-TEutc" },
         { "side": "kpop", "artist": "SEVENTEEN", "song": "Very NICE", "id": "J-wFp43XOrA" },
