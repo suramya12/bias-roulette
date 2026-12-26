@@ -143,6 +143,11 @@ export default [...SIZES.map((at) => ({
     await click('#colWon .card-open');
     assert.match(await text('#colItem .by'), /^None of (their|its) \d+ songs yet$/);
     assert.equal(await evaluate('document.querySelectorAll("#colRest .name-btn").length > 1'), true);
+    for (const at of [[320, 640], [844, 390], [1440, 900], [390, 844]]) {
+      await page.size(at);
+      await delay(100);
+      assert.ok(await evaluate('(({ scrollWidth, clientWidth }) => scrollWidth <= clientWidth)(document.querySelector("#collection"))'), `${at.join('x')}: nothing is wider than the page`);
+    }
     assert.match(await evaluate(label), /^Spin for one of (theirs|its songs)$/);
     await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');

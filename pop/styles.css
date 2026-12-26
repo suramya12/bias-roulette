@@ -176,7 +176,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .card-open:focus-visible { outline-offset: -3px; }
 .col-list h2, .watch-text h3 { margin-top: 40px; font-size: 20px; }
 /* The names run on like a text, a line for each letter of the dial. Each is as high as a thumb. */
-.names { display: flex; flex-wrap: wrap; margin: 0 -8px; }
+.names { display: flex; flex-wrap: wrap; margin-left: -8px; }
 .names b { color: var(--mid); font-size: 14px; }
 .letter { position: relative; padding-left: 24px; }
 .letter b { position: absolute; left: 8px; line-height: 44px; }
