@@ -100,6 +100,7 @@ const collection = SIZES.map((at) => ({
     await navigate(`kpop/?list=${at[0]}#collection`);
     await until('document.querySelector("#colWon .card-open")');
     await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
+    await until('!document.querySelector("#colItem").hidden');
     assert.ok(await evaluate('document.querySelectorAll("#colSongs .row").length') > 20);
     await click('#colSongs li:last-child .row');
     await until('__yt.length === 1 && __yt[0].plays === 1');

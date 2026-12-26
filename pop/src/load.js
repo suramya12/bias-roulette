@@ -48,7 +48,9 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
   }
 
   let head, all = null, lists = new Map();
-  if (start) head = await getJson(start, WHOLE);
+  // A page that the browser kept from before the last release names a part that is gone. The plain file is always there.
+  if (start) head = await getJson(start, WHOLE).catch((problem) => { if (!problem.gone) throw problem; start = null; });
+  if (start) { if (!Array.isArray(head?.artists) || !Array.isArray(head?.top)) throw new Error('Invalid game data'); }
   else {
     const data = await getJson(file('data.json'), WHOLE, fresh);
     if (!Array.isArray(data?.artists) || !Array.isArray(data?.songs)) throw new Error('Invalid game data');

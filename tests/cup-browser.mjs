@@ -976,17 +976,16 @@ try {
       assert.ok(await friend.ev(sleeve), '"Play it yourself" leads to the first sleeve');
       assert.equal(await friend.ev(`$('.cup').scrollTop`), 0);
 
-      // Photos that arrive late draw the match again under the visitor's hands.
+      // Photos that are slow: the cup says that it is coming, and the keyboard goes on at its first sleeve.
       const late = await open('bollywood/#cup', { before: `const real=window.fetch;window.fetch=async(u,...r)=>{if(/portrait/.test(String(u?.url??u)))await new Promise(go=>{window.__photos=go});return real(u,...r)};` });
       late.store = STORE.bollywood;
       await late.ready();
       await late.draw(16, 1);
-      await late.ev(`$('.cup-play').focus()`);
+      await late.until(`$('#hubLabel').textContent==='Loading'&&/Getting the cup/.test($('.cup-opening').textContent)`, 'it says so');
       assert.equal(await late.ev(`!!$('.cup-pair .photo')`), false, 'no photos yet');
-      await late.until(`window.__photos`);
       await late.ev(`__photos()`);
-      await late.until(`$('.cup-pair .photo')`, 'the photos are there');
-      assert.ok(await late.ev(`document.activeElement===$('.cup-play')`), 'the focus is still on Play');
+      await late.until(`__shown($('.cup-pair'))&&$('.cup-pair .photo')`, 'the photos are there');
+      assert.ok(await late.ev(sleeve), 'the keyboard is in the cup');
       for (const p of [page, friend, late]) clean(p, 'focus');
     },
   };

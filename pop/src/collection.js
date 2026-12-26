@@ -18,6 +18,9 @@ import { showToast } from '../../src/toast.js';
 
 // ms: only when the songs take longer than this, the page says that they are on their way.
 const SLOW = 400;
+const pause = () => new Promise((done) => setTimeout(done));
+// Songs that are made ready for a search in one piece of work.
+const PIECE = 1000;
 // Cards at a time, and how many of the first ones at once: a large collection must not block the page or the search on a slow phone.
 const PAGE = 60, FIRST = 24;
 const LABELS = { kpop: 'K-pop', pop: 'Pop & Latin', anime: 'Anime', bollywood: 'Bollywood' };
@@ -105,7 +108,10 @@ function createCollection(section, { side, config, deck, counts, songsOf, allSon
     clearTimeout(slow);
     asking = late = false;
     drawn = null;
+    await pause(); // reading thousands of songs and drawing them are two pieces of work: a press in between is heard
     if (opened === null) render();
+    // What a search compares is made ready now, a piece at a time, and not at the first letter.
+    if (songs) for (let i = 0; i < songs.length; i += PIECE) { await pause(); for (const song of songs.slice(i, i + PIECE)) found('s', song, ''); }
   }
   // Raised when something else is opened: a page that comes after that is not shown.
   let turn = 0;

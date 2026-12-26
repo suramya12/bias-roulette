@@ -56,6 +56,32 @@ const ACTIVE = (page) => page.eval(`(async () => { const names = (await caches.k
 const TAKEOVER = 75_000;
 const id = async (folder) => JSON.parse(await readFile(path.join(folder, 'build.json'), 'utf8')).build;
 
+const WATCH_TASKS = `window.__most = 0; new PerformanceObserver((list) => { for (const e of list.getEntries()) __most = Math.max(__most, e.duration); }).observe({ type: 'longtask', buffered: true });`;
+/** The longest task of the start and of each step after it, in ms. */
+const STEPS = `(async () => {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), $ = (s) => document.querySelector(s), out = {};
+  const until = async (there) => { for (let i = 0; i < 400 && !there(); i++) await wait(50); };
+  const step = async (name, act) => { await act(); await wait(500); out[name] = Math.round(__most); __most = 0; };
+  await step('start', () => wait(1500));
+  await step('collection', () => $('#tab-collection').click());
+  await step('songs', async () => { $('[data-show=s]').click(); await until(() => $('#colMissing .name-btn')); });
+  await step('scroll', async () => { for (let i = 0; i < 12; i++) { $('#collection').scrollTop += 900; await wait(60); } $('#collection').scrollTop = 1e6; await wait(200); });
+  const type = async (text) => { $('#colSearch').value = text; $('#colSearch').dispatchEvent(new Event('input', { bubbles: true })); await wait(400); };
+  await step('search', async () => { for (const text of ['l', 'lo', 'lov', 'love', '']) await type(text); });
+  await step('top 100', () => $('#tab-top100').click());
+  await step('cup', async () => { $('#tab-cup').click(); await until(() => document.querySelectorAll('.cup-pair .cup-sleeve').length === 2); });
+  return out;
+})()`;
+/** The dial turns: how long the page works on one picture of it, in ms. The middle one of all. */
+const FRAMES = `(async () => {
+  const later = window.requestAnimationFrame, took = [];
+  window.requestAnimationFrame = (fn) => later((now) => { const from = performance.now(); fn(now); took.push(performance.now() - from); });
+  document.querySelector('#hub').click();
+  await new Promise((done) => setTimeout(done, 2000));
+  window.requestAnimationFrame = later;
+  return took.sort((a, b) => a - b)[took.length >> 1];
+})()`;
+
 async function shown(page, url) {
   await page.go(url);
   await page.until(READY);
@@ -457,9 +483,39 @@ const checks = {
   },
 };
 
+/** These measure time: they run after the others, one by one. */
+const timed = {
+  async 'with 10,000 songs and 800 artists nothing keeps a slow phone waiting'({ site, visitor }) {
+    const SOURCE = path.join(temp.folder, 'large-source');
+    for (const [form, root] of [['built', large], ['npm start', SOURCE]]) for (const side of SIDES) {
+      site.root = root;
+      let longest = null, frames = Infinity;
+      // Other programs use the same computer, so a wait has to come back in each of five runs to count.
+      for (let run = 0; run < 5 && !(longest && Math.max(...Object.values(longest)) <= 200 && frames < 4); run++) {
+        const single = await chrome.visitor(), page = await single.tab({ before: WATCH_TASKS });
+        await alone(page);
+        await page.cdp('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await page.go(`${site.url}${side}/#roulette`);
+        await page.until(STARTED);
+        const now = await page.eval(STEPS);
+        await page.cdp('Emulation.setCPUThrottlingRate', { rate: 1 });
+        await page.eval('document.querySelector("#tab-roulette").click()');
+        await wait(500);
+        frames = Math.min(frames, await page.eval(FRAMES));
+        await single.close();
+        longest = Object.fromEntries(Object.entries(now).map(([step, ms]) => [step, Math.min(ms, longest?.[step] ?? ms)]));
+      }
+      console.log(`     ${side}, ${form}: longest task in ms ${JSON.stringify(longest)}, a picture of the dial ${frames.toFixed(1)} ms`);
+      assert.ok(Math.max(...Object.values(longest)) <= 200, `${side}, ${form}: ${JSON.stringify(longest)}`);
+      assert.ok(frames < 4, `${side}, ${form}: ${frames} ms for a picture of the dial`);
+    }
+  },
+};
+
 let failed = 0;
 try {
-  const wanted = Object.entries(checks).filter(([name]) => name.includes(process.argv[2] ?? ''));
+  const named = (list) => Object.entries(list).filter(([name]) => name.includes(process.argv[2] ?? ''));
+  const wanted = named(checks);
   const run = async ([name, check]) => {
     let site = await servePages({ root: one });
     const port = Number(new URL(site.url).port), visitor = await chrome.visitor(), began = Date.now();
@@ -475,6 +531,7 @@ try {
     }
   };
   await Promise.all(Array.from({ length: 4 }, async () => { while (wanted.length) await run(wanted.shift()); }));
+  for (const check of named(timed)) await run(check);
 } finally {
   await chrome.close();
   await temp.remove();

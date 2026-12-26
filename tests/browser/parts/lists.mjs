@@ -104,6 +104,7 @@ export default [...SIZES.map((at) => ({
     const height = `document.querySelector('[data-open="${last}"]').getBoundingClientRect().top`, place = await evaluate(height);
     assert.ok(await evaluate(`${box}.scrollTop`) > 100);
     await click(`[data-open="${last}"]`);
+    await until('!document.querySelector("#colItem").hidden');
     assert.deepEqual(await evaluate(state), [false, `#collection=${encodeURIComponent(`a.${last}`)}`]);
     assert.equal(await evaluate(`${box}.scrollTop`), 0);
     const same = async (how) => {

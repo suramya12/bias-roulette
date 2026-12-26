@@ -20,7 +20,7 @@ const WATCH = `(() => {
     // The plain file, or the parts of the built site: there the fields are missing, and a page that asks for one is found out too.
     if (/\\/data\\/(?:data|start\\.\\w+|songs\\.\\w+|artists\\/\\d+\\.\\w+)\\.json$/.test(new URL(this.url).pathname)) {
       for (const artist of data.artists ?? []) watch('artist', artist, unread.artists);
-      for (const song of [...data.top ?? [], ...(data.songs ?? data)].filter((x) => typeof x === 'object')) watch('song', song, song.o > 100 ? [...unread.songs, ...unread.songsOutsideTop100] : unread.songs);
+      for (const song of [...data.top ?? [], ...(Array.isArray(data) ? data : data.songs ?? [])].filter((x) => typeof x === 'object')) watch('song', song, song.o > 100 ? [...unread.songs, ...unread.songsOutsideTop100] : unread.songs);
     }
     return data;
   };

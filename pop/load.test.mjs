@@ -100,8 +100,12 @@ test('when an artist does not come, the whole of the offline copy is used; witho
 test('a first part that does not come, or is something else, stops the start', async (t) => {
   const net = network(t, published(), { down: ['start.'] });
   await assert.rejects(openCatalogue({ pool, start: START }));
-  net.files = { 'data/data.json': { hello: 1 } };
-  await assert.rejects(openCatalogue({ pool, start: null }), /Invalid game data/);
+  net.files = { 'data/data.json': { hello: 1 }, [START]: { hello: 1 } };
+  net.down = [];
+  for (const start of [null, START]) await assert.rejects(openCatalogue({ pool, start }), /Invalid game data/);
+  // A page from before the last release: its first part is gone, and the plain file has everything.
+  net.files = structuredClone(plain);
+  assert.equal((await (await openCatalogue({ pool, start: START })).allSongs()).length, 4);
 });
 
 test('a page that is older than the last release goes on with the plain file', async (t) => {

@@ -180,7 +180,8 @@ export default [{
     const both = await evaluate('JSON.parse(localStorage.getItem("kpop.collection.v1"))');
     assert.ok(both.a.includes('IU') && both.s.includes('AAAAAAAAAAA') && both.s.includes(await evaluate('__yt[0].videoId')), 'cards stored since the page loaded are kept: ' + JSON.stringify(both));
     // The unknown song stays saved and is not counted: one artist, one song.
-    assert.equal(await evaluate('(p => p.owned.kpop === 2 && p.ids.kpop.includes("AAAAAAAAAAA"))(JSON.parse(localStorage.getItem("bias-roulette.passport.v1")))'), true, 'the Passport counts them');
+    // The published page learns which songs there are once the first video was there.
+    await until('(p => p.owned.kpop === 2 && p.ids.kpop.includes("AAAAAAAAAAA"))(JSON.parse(localStorage.getItem("bias-roulette.passport.v1")))');
     await click('#tab-collection');
     assert.equal(await text('#colCount'), '1');
     await click('[data-show=s]');
