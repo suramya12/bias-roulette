@@ -48,6 +48,7 @@
 //     createPlayer(host, { onPlay, onEnd, onFail, onBlocked }) -> { play, cue, pause, stop, ... }
 //                 The only way to show a video. player.js keeps YouTube's rules for every caller.
 //                 host is an element with the class "player". Never put anything over it.
+//                 When it calls onBlocked, "Tap to play" stands right after host. A mode may move it.
 //
 // A mode may keep its own state in the address with history.replaceState(null, '', '#id=payload').
 import { rouletteMode } from './roulette.js';

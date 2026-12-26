@@ -23,8 +23,9 @@ const printed = (child, pattern) => new Promise((resolve, reject) => {
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (data) => { out += data; const m = out.match(pattern); if (m) { clearTimeout(timer); resolve(m); } });
 });
 
+// window.__block: the browser refuses the next start, as it does when it blocks autoplay.
 const YOUTUBE = `window.__players=[];window.YT={Player:class{constructor(mount,o){Object.assign(this,{o,id:o.videoId,host:mount.parentElement,playing:false});__players.push(this);queueMicrotask(()=>o.events.onReady({target:this}))}
-state(data){this.playing=data===1;this.o.events.onStateChange({target:this,data})}playVideo(){const r=this.host.getBoundingClientRect();this.at={w:r.width,h:r.height};setTimeout(()=>this.destroyed||this.state(1),20)}pauseVideo(){this.state(2)}
+state(data){this.playing=data===1;this.o.events.onStateChange({target:this,data})}playVideo(){const r=this.host.getBoundingClientRect();this.at={w:r.width,h:r.height};this.asked=(this.asked??0)+1;setTimeout(()=>{if(this.destroyed)return;if(window.__block){window.__block=false;this.o.events.onAutoplayBlocked({target:this})}else this.state(1)},20)}pauseVideo(){this.state(2)}
 loadVideoById(v){this.id=v.videoId??v;this.playVideo()}cueVideoById(v){this.id=v.videoId??v}stopVideo(){}mute(){}unMute(){}setVolume(){}getPlayerState(){return this.playing?1:2}destroy(){this.destroyed=true;this.playing=false}}};window.onYouTubeIframeAPIReady?.();`;
 const STILL = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#357"/></svg>';
 
@@ -175,6 +176,33 @@ try {
 
   const SIZES = [[390, 844], [320, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900], [844, 390]];
   const slim = (n) => `{const real=window.fetch;window.fetch=async(u,...r)=>{const answer=await real(u,...r);if(!/data\\/data\\.json/.test(String(u?.url??u)))return answer;const d=await answer.json();d.songs=d.songs.filter(s=>s.o<=${n}||s.o>100);const ids=new Set(d.songs.map(s=>s.id));d.artists=d.artists.map(a=>({...a,songs:a.songs.filter(id=>ids.has(id))}));return new Response(JSON.stringify(d))}}`;
+
+  // Autoplay is blocked: the windows, how the button must stand, and what a tap on it does.
+  const PHONES = [...SIZES, [360, 640], [375, 667], [667, 375], [568, 320]];
+  const blocked = async (page, button, where) => {
+    await page.ev(`window.__block=true;${button}.click()`);
+    await page.until(`$('.cup .tap-to-play')`, `${where}: the button is there`);
+    await stands(page, where);
+  };
+  const stands = async (page, where) => {
+    // On the smallest phone on its side the words of a match stand under the video, and the page scrolls: most of the video is still there then.
+    if (await page.ev(`!!$('.cup-stage.has-video.under')&&__shown($('.cup-stage'))`)) {
+      assert.ok(await page.ev(`(()=>{$('.cup .tap-to-play').scrollIntoView({block:'end'});const p=$('.cup .player').getBoundingClientRect(),b=$('.cup').getBoundingClientRect();return (Math.min(p.bottom,b.bottom)-Math.max(p.top,b.top))/p.height})()`) > 0.6, `${where}: the video is in view beside its button`);
+    }
+    // All of it is on screen, a finger meets it on every point, and it is not at the very edge.
+    assert.deepEqual(await page.ev(`(()=>{const n=$('.cup .tap-to-play'),r=n.getBoundingClientRect(),b=$('.cup').getBoundingClientRect(),p=$('.cup .player').getBoundingClientRect(),bad=[];
+      if(r.top<b.top||r.bottom>b.bottom+1||r.left<8||r.right>innerWidth-8)bad.push('out: '+[r.left,r.top,r.right,r.bottom,b.bottom].map(Math.round));
+      for(const x of [.05,.3,.5,.7,.95])for(const y of [.1,.5,.9])if(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)!==n)bad.push('covered at '+[x,y]);
+      if(r.left<p.right-1&&r.right>p.left+1&&r.top<p.bottom-1&&r.bottom>p.top+1)bad.push('on the video');
+      return bad})()`), [], `${where}: "Tap to play" can be read and tapped`);
+    await noOverflow(page, where); await noCutText(page, where);
+  };
+  const tapped = async (page, where) => {
+    const at = await page.ev(`(()=>{const r=$('.cup .tap-to-play').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
+    for (const type of ['mousePressed', 'mouseReleased']) await page.cdp('Input.dispatchMouseEvent', { type, ...at, button: 'left', clickCount: 1 });
+    await page.until(`__players.at(-1).playing&&__players.at(-1).asked===2`, `${where}: a tap on its middle starts the video`);
+    assert.equal(await page.ev(`$$('.cup .tap-to-play').length`), 0, `${where}: the button goes when the video plays`);
+  };
 
   const checks = {
     async 'two taps from the home page, 15 choices with the keyboard only, link, friend, comparison'() {
@@ -447,6 +475,80 @@ try {
           await tab.tap('.cup-result .cup-play');
           await tab.until(`__players.at(-1)?.playing`);
           for (const [w, h] of wide) { await tab.size(w, h); large(await seen(tab), `turned to ${w}x${h}, ${who}`); }
+          clean(tab, who);
+          await tab.close();
+        }
+      }
+    },
+
+    async 'autoplay is blocked in a match: "Tap to play" can be read and tapped, and both choices stay on screen'() {
+      const shownPlay = `$$('.cup-pair .cup-play').filter(__shown).map(n=>n.textContent).join()`;
+      for (const side of Object.keys(STORE)) {
+        // The longest titles: what fits there fits always.
+        const { songs } = collectible(JSON.parse(await readFile(path.join(root, side, 'data/data.json'), 'utf8')), DECKS[side].pool);
+        const page = await cupOn(side, {}, `#cup=${encodeCup('song', createCup([...songs].sort((a, b) => b.t.length - a.t.length).slice(0, 16).map((song) => codeOf(song.id))))}`);
+        const rows = `$$('.cup-pair .cup-side').map(n=>{const r=n.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round)}).join()`;
+        for (const one of [0, 1]) {
+          for (const [w, h] of PHONES) {
+            await page.size(w, h);
+            const where = `${side}, match, ${one ? 'second' : 'first'}, ${w}x${h}`, button = `$$('.cup-pair .cup-play')[${one}]`;
+            await blocked(page, button, where);
+            // On the smallest phone on its side the page scrolls, with this button and without it.
+            const fits = h > 320;
+            if (fits) await bothInView(page, where);
+            if (side === 'kpop') await page.shot(`blocked-match-${one}-${w}x${h}`);
+            const was = await page.ev(rows);
+            await tapped(page, where);
+            if (fits) assert.equal(await page.ev(rows), was, `${where}: the choices stay where they are`);
+            await page.ev(`${button}.click()`);
+            assert.equal(await page.ev(`$$('.cup .player').length`), 0, `${where}: closed`);
+          }
+          await page.size(390, 844);
+          await page.choose(0);
+        }
+        // A phone that is turned while the button waits.
+        const second = `$$('.cup-pair .cup-play')[1]`;
+        await blocked(page, second, `${side}, before it is turned`);
+        for (const [w, h] of [[568, 320], [320, 640], [844, 390]]) { await page.size(w, h); await stands(page, `${side}, turned to ${w}x${h}`); }
+        await tapped(page, `${side}, turned`);
+        await page.ev(`${second}.click()`);
+        await page.size(390, 844);
+        // The keyboard goes on at the button that took the place of the pressed one. The other video, or a choice, takes it away.
+        await page.ev(`window.__block=true;$('.cup-play').focus()`);
+        await page.press('Enter');
+        await page.until(`document.activeElement?.matches('.cup .tap-to-play')`, 'the focus is on "Tap to play"');
+        await page.tap('.cup-pair .cup-play', 1);
+        await page.until(`__players.at(-1).playing`);
+        assert.deepEqual(await page.ev(`[$$('.cup .tap-to-play').length,${shownPlay}]`), [0, 'Play,Close']);
+        await page.ev(`window.__block=true;$$('.cup-pair .cup-play')[0].click()`);
+        await page.until(`$('.cup .tap-to-play')`);
+        await page.choose(1);
+        assert.deepEqual(await page.ev(`[$$('.cup .tap-to-play,.cup .player').length,${shownPlay}]`), [0, 'Play,Play']);
+        clean(page, side);
+        await page.close();
+      }
+    },
+
+    async 'autoplay is blocked for the champion: "Tap to play" can be read and tapped, alone and beside a friend\'s choices'() {
+      for (const kind of [0, 1]) {
+        const page = await cupOn('kpop');
+        await page.draw(8, kind);
+        await page.finish((i) => i % 2);
+        const friend = await cupOn('kpop', {}, `#cup=${await page.link()}`);
+        await friend.tap('#hub');
+        await friend.until(`__shown($('.cup-pair'))`);
+        await friend.finish(() => 0);
+        for (const [who, tab] of [['alone', page], ['comparison', friend]]) {
+          await tab.front();
+          for (const [w, h] of PHONES) {
+            const where = `champion, ${kind ? 'idol' : 'song'}, ${who}, ${w}x${h}`;
+            await tab.size(w, h);
+            await blocked(tab, `$('.cup-result .cup-play')`, where);
+            assert.deepEqual(await tab.ev(`(()=>{const r=$('.cup .tap-to-play').getBoundingClientRect();return $$('.cup-words :is(h2,p,button,input)').filter(n=>n.getClientRects().length).filter(n=>{const o=n.getBoundingClientRect();return o.left<r.right-1&&o.right>r.left+1&&o.top<r.bottom-1&&o.bottom>r.top+1}).map(n=>n.className||n.tagName)})()`), [], `${where}: no words on the button`);
+            await tab.shot(`blocked-champion-${kind ? 'idol' : 'song'}-${who}-${w}x${h}`);
+            await tapped(tab, where);
+            await tab.tap('.cup-result .cup-play');
+          }
           clean(tab, who);
           await tab.close();
         }

@@ -98,6 +98,9 @@
 .has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-stretch: 100%; line-height: 1.2; }
 .has-video .cup-sleeve strong span { display: inline; white-space: normal; }
 .has-video .cup-foot .cup-play { justify-content: flex-end; margin-top: 0; }
+/* "Tap to play" in the place of "Close", in two lines: as wide, so that no title breaks anew. */
+.cup-play:has(+ .tap-to-play) { display: none; }
+.cup-foot .tap-to-play { width: 44px; font-size: 15px; line-height: 18px; text-align: right; }
 .has-video .cup-sleeve small { -webkit-line-clamp: 1; font-size: 15px; line-height: 20px; }
 .has-video .playing::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
 .up:not(.tight) .has-video .cup-foot { min-height: 76px; }
@@ -115,6 +118,7 @@
 .short .has-video .cup-foot { grid-template-columns: minmax(0, 1fr); padding: 0; }
 .short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
 .short .has-video .cup-foot .cup-play { justify-content: flex-start; }
+.short .has-video .tap-to-play { justify-self: start; width: auto; }
 .short .has-video .playing::before { left: -8px; }
 @media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
 
@@ -130,9 +134,11 @@
 
 /* ---------- the champion ---------- */
 .cup-result { padding-bottom: 40px; }
-.cup-screen { width: var(--hw); height: var(--hh); margin-left: var(--hx); }
+/* The picture or the video has the height, not the box: "Tap to play" stands under the video, in line with the words. */
+.cup-screen { width: var(--hw); margin-left: var(--hx); }
+.cup-screen > :is(.cup-pic, .player) { height: var(--hh); }
 .cup-screen .cup-pic { transform-origin: 0 0; }
-.cup-screen .player { height: 100%; }
+.cup-screen .tap-to-play { margin-left: calc(0px - var(--hx)); }
 .cup-words { margin-top: 16px; }
 .cup-words h2 { outline: none; }
 .cup-words .cup-over { display: block; font-size: 17px; }

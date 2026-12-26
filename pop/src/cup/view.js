@@ -112,6 +112,7 @@ export function createView(section, context) {
       if (frame.dataset.of !== of) fill(frame, who[i], box);
       frame.dataset.of = of;
     });
+    placeTap();
   }
 
   function show(next) {
@@ -289,12 +290,23 @@ export function createView(section, context) {
       video.hidden = false;
       stage.classList.add('has-video');
       section.scrollTop = 0;
-      player = createPlayer(host);
+      player = createPlayer(host, { onBlocked: placeTap });
     }
     inside = side;
     unlight();
     showPlaying();
     player.play(entrants[now().pair[side]].video);
+  }
+  /**
+   * Autoplay is blocked: "Tap to play" takes the place of "Close" until the video plays. Under the video it would push the
+   * second choice off a small phone. It stays there only where the words are under the video too, so that both are in view.
+   */
+  function placeTap() {
+    const tap = stage.querySelector('.tap-to-play');
+    if (!tap) return;
+    const { play } = sides[inside], held = [play, tap].includes(document.activeElement);
+    (stage.classList.contains('under') ? video.firstChild : play).after(tap);
+    if (held) tap.focus();
   }
   function closeVideo() {
     dropPlayer();
