@@ -36,6 +36,9 @@
 /* ---------- their picks beside the dial ---------- */
 .up .group.duel { padding: 0; }
 .group .aside { position: relative; z-index: 1; } /* the box of the large words reaches over it */
+/* The two buttons go when the dial turns, and leave their room, later for the line with who picked it. */
+.up .group:has(.group-aside[hidden]) .votes { margin-bottom: 44px; }
+.up .group.duel .votes.decided { margin-bottom: 16px; }
 .tight .group .finalists.votes li { min-height: 25px; }
 .tight .group .finalists.votes b { display: block; font-stretch: 75%; white-space: nowrap; text-overflow: ellipsis; }
 .finalists.votes.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }

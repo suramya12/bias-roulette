@@ -455,12 +455,18 @@ const during = {
     await press(page, 'Everybody has picked');
     await until(`${closed} && ${label} === 'Spin'`);
     await page.motion('no-preference');
+    const roomUnder = async () => { const rooms = []; for (const at of [WINDOWS[1], WINDOWS[0]]) { await page.size(at); rooms.push(await evaluate(`Math.round(document.querySelector('.name').getBoundingClientRect().top - document.querySelector('.votes').getBoundingClientRect().bottom)`)); } return rooms; }, before = await roomUnder();
+    await page.shot('together-before-390x844');
     await evaluate(`document.querySelector('.change').focus()`);
     await click('#hub');
     await until(`${label} === "Stop"`);
-    assert.deepEqual(await evaluate(`[document.querySelector('.group-aside').checkVisibility(), document.activeElement.id, document.querySelectorAll('.votes li').length]`), [false, 'hub', 2], 'the picks stand, and there is no way to change them');
+    assert.deepEqual(await evaluate(`[document.querySelector('.change').checkVisibility(), document.activeElement.id, document.querySelectorAll('.votes li').length]`), [false, 'hub', 2], 'the picks stand, and there is no way to change them');
+    assert.deepEqual(await roomUnder(), before, 'the list does not drop when the buttons go');
     for (const at of WINDOWS) { await page.size(at); await fits(page, `the dial turns at ${at.join('x')}`); await page.shot(`together-spin-${at.join('x')}`); }
     await page.size(WINDOWS[0]);
+    await until(`document.querySelector('.votes.decided')`);
+    assert.deepEqual(await roomUnder(), before, 'nor when it is decided');
+    await page.shot('together-decided-390x844');
     await page.motion('reduce');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     // The video ends or fails while the sheet is open: the next spin waits, and has what stands in the sheet when it closes.
