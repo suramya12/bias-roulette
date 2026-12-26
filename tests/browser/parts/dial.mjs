@@ -151,7 +151,7 @@ export default [{
       await until('document.querySelector(".name")?.textContent');
       assert.equal(await evaluate(`(() => {
         const tuner = document.querySelector('#tuner');
-        for (let i = 0; i < 400 && tuner.getAttribute('aria-valuetext') !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && tuner.getAttribute('aria-valuetext') !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
         window.__posters = [];
         new MutationObserver(() => { const list = document.querySelector('.picture .poster'); if (list) __posters.push({ songs: list.children.length, says: list.dataset.count ?? null }); })
           .observe(document.querySelector('.picture'), { childList: true, subtree: true });

@@ -11,7 +11,7 @@ const focus = 'document.activeElement.id || document.activeElement.tagName';
 /** Turn the dial to a name, one key press at a time. */
 const turnTo = async ({ evaluate }, name) => assert.equal(await evaluate(`(() => {
   const tuner = document.querySelector('#tuner');
-  for (let i = 0; i < 400 && ${pointer} !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  for (let i = 0; i < +tuner.getAttribute('aria-valuemax') && ${pointer} !== ${JSON.stringify(name)}; i++) tuner.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   return ${pointer};
 })()`), name);
 const open = async ({ navigate, until }, address) => {
