@@ -147,6 +147,7 @@ const collection = SIZES.map((at) => ({
     await evaluate('document.querySelector("#colSearch").focus()');
     await key('PageDown');
     assert.ok(await settled('top > 100') > 100, `${name}: Page Down scrolls from the search field`);
+    await until('!document.querySelector("#colMissingTitle").hidden');
     await click('#colMissingTitle');
     await scrolls('after a press on a title');
     await click('[data-show=a]');

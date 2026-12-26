@@ -61,6 +61,8 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .finalists li:last-child { border-bottom: 1px solid var(--rule); }
 .finalists b { min-width: 0; font-weight: 500; line-height: 1.2; overflow-wrap: break-word; text-wrap: balance; }
 .finalists .long { font-stretch: 75%; }
+/* The name of a light novel can take six lines. It is there as a whole once the dial has chosen it. */
+.finalists b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .finalists .lead b { font-weight: 600; }
 .finalists .empty { color: var(--mid); }
 .hits { display: flex; flex: none; gap: 8px; }

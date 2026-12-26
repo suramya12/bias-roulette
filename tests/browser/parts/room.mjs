@@ -100,7 +100,7 @@ export default [...under, {
     }
   },
 }, {
-  name: 'room: long finalists take two lines',
+  name: 'room: long finalists are whole, and the longest leave room for the rest',
   seconds: 15,
   async run(page) {
     const { evaluate, until, size, click } = page;
@@ -114,21 +114,24 @@ export default [...under, {
         await until(`${label} === 'Spin' && document.querySelectorAll('.finalists li:not(.empty)').length === ${i}`);
         await delay(60);
       }
-      const { list, head, buttons, name, cut } = await evaluate(`(async () => {
-        const [{ bare }, { artists }] = await Promise.all([import('/pop/src/type.js'), fetch('data/data.json').then((r) => r.json())]);
-        const longest = artists.map((artist) => bare(artist.name)).sort((a, b) => b.length - a.length), rows = [...document.querySelectorAll('.finalists b')];
-        rows.forEach((row, i) => { row.textContent = longest[i]; row.className = 'long'; });
-        dispatchEvent(new Event('resize')); // the large name takes the room that is left
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
-        return { list: box('.finalists'), head: box('.top'), buttons: box('.aside'), name: box('.name'),
-          cut: rows.filter((row) => row.scrollWidth > row.clientWidth + 1 || getComputedStyle(row).textOverflow === 'ellipsis').map((row) => row.textContent) };
-      })()`);
-      assert.deepEqual(cut, [], `${at.join('x')}: a name in the list is cut`);
-      assert.ok(list.top >= head.bottom - 1 && list.bottom <= at[1], `${at.join('x')}: the list is below the header and in the window: ${list.top} ${head.bottom} ${list.bottom}`);
-      const beside = list.right <= name.left;
-      assert.ok(beside || (list.bottom <= buttons.top + 1 && buttons.bottom <= name.top + 1), `${at.join('x')}: list, buttons and name do not touch: ${list.bottom} ${buttons.top} ${buttons.bottom} ${name.top}`);
-      assert.ok(name.right <= at[0] && name.left >= 0, `${at.join('x')}: the large name is in the window`);
+      // The five longest names of 60 letters or less are whole. Then the five longest there are: they may end with dots.
+      for (const most of [60, Infinity]) {
+        const { list, head, buttons, name, cut } = await evaluate(`(async () => {
+          const [{ bare }, { artists }] = await Promise.all([import('/pop/src/type.js'), fetch('data/data.json').then((r) => r.json())]);
+          const longest = artists.map((artist) => bare(artist.name)).filter((name) => name.length <= ${most}).sort((a, b) => b.length - a.length), rows = [...document.querySelectorAll('.finalists b')];
+          rows.forEach((row, i) => { row.textContent = longest[i]; row.className = 'long'; });
+          dispatchEvent(new Event('resize')); // the large name takes the room that is left
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
+          return { list: box('.finalists'), head: box('.top'), buttons: box('.aside'), name: box('.name'),
+            cut: rows.filter((row) => row.scrollWidth > row.clientWidth + 1 || row.scrollHeight > row.clientHeight + 2).map((row) => row.textContent) };
+        })()`);
+        if (most === 60) assert.deepEqual(cut, [], `${at.join('x')}: a name in the list is cut`);
+        assert.ok(list.top >= head.bottom - 1 && list.bottom <= at[1], `${at.join('x')}: the list is below the header and in the window: ${list.top} ${head.bottom} ${list.bottom}`);
+        const beside = list.right <= name.left;
+        assert.ok(beside || (list.bottom <= buttons.top + 1 && buttons.bottom <= name.top + 1), `${at.join('x')}: list, buttons and name do not touch: ${list.bottom} ${buttons.top} ${buttons.bottom} ${name.top}`);
+        assert.ok(name.right <= at[0] && name.left >= 0, `${at.join('x')}: the large name is in the window`);
+      }
     }
   },
 }, {

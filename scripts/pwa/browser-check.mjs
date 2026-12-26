@@ -3,6 +3,9 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { codeOf, encodeCup } from '../../pop/src/cup/link.js';
+import { createCup } from '../../pop/src/cup/rules.js';
+import { DECKS, collectible } from '../../pop/src/deck.js';
 import { launch, wait } from './chrome.mjs';
 import { copySource, root, temporary } from './copy-source.mjs';
 import { LARGE, grown } from './large.mjs';
@@ -392,6 +395,33 @@ const checks = {
     await page.until(`${LABEL} === 'Try again'`);
     await spin(page);
     assert.equal(await text('#hubLabel'), 'Spin again');
+  },
+
+  async 'links and cards from before the site had parts still lead to their songs'({ site, visitor }) {
+    const { songs, artists } = collectible(JSON.parse(await readFile(path.join(root, 'kpop/data/data.json'), 'utf8')), DECKS.kpop.pool), deep = songs.filter((song) => song.o > 100);
+    const page = await visitor.tab();
+    await alone(page);
+    const PAIR = '[...document.querySelectorAll(".cup-pair .cup-sleeve strong")].map((node) => node.textContent)', shows = '[...document.querySelectorAll(".cup-pair .cup-sleeve")].some((node) => node.getClientRects().length)';
+    // A friend's cup of songs that this page has not loaded, one of them no longer there. The first match is the first two.
+    const cup = encodeCup('song', createCup([codeOf('gone-gone-1'), ...deep.slice(-7).map((song) => codeOf(song.id))]));
+    await page.go(`${site.url}kpop/#cup=${cup}`);
+    await page.until(shows);
+    const pair = await page.eval(PAIR);
+    assert.equal(pair[0], 'No longer in the deck');
+    assert.ok(deep.slice(-7).some((song) => song.t.toLowerCase().startsWith(pair[1].toLowerCase().slice(0, 4))), `the other one is one of them: ${pair[1]}`);
+    // A song's own page, and an artist's.
+    const song = deep.at(-1);
+    await page.go(`${site.url}kpop/?song#collection=${encodeURIComponent(`s.${song.id}`)}`);
+    await page.until('!document.querySelector("#colItem").hidden');
+    assert.equal(await page.eval('document.querySelector("#colItem .rows, #colItem h2") && !document.querySelector("#colItem").innerText.includes("undefined") && document.querySelector("#colItem").innerText.toLowerCase().includes(' + JSON.stringify(song.t.split(' (')[0].toLowerCase()) + ')'), true, 'the page names the song');
+    await page.go(`${site.url}kpop/?artist#collection=${encodeURIComponent(`a.${artists[0].name}`)}`);
+    await page.until(`!document.querySelector("#colItem").hidden && document.querySelector("#colItem h2").textContent.includes(${JSON.stringify(artists[0].name.split(' (')[0])})`);
+    // Cards under the key of the very first K-pop page.
+    await page.eval(`localStorage.clear(); localStorage.setItem('bias-roulette.collection', ${JSON.stringify(JSON.stringify({ idol: { [artists[0].name]: 2, Nobody: 1 }, song: { [`${song.by} | ${song.t}`]: 1 } }))})`);
+    await page.go(`${site.url}kpop/?old#collection`);
+    await page.until(STARTED);
+    assert.deepEqual(await page.eval('JSON.parse(localStorage.getItem("kpop.collection.v1"))'), { a: [artists[0].name], s: [song.id] });
+    assert.deepEqual(page.errors.filter((text) => !/ERR_|Failed to load resource/.test(text)), []);
   },
 
   async 'a slow answer does not keep the visitor waiting, and page and data stay of one build'({ site, visitor }) {

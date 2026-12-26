@@ -75,6 +75,7 @@
 }
 
 .side .cup-sleeve small { -webkit-line-clamp: 3; }
+.cup-stage.roomy .cup-sleeve small { -webkit-line-clamp: 5; } /* beside a large picture there is room */
 .gone .cup-pic { background: var(--rule); }
 .gone .cup-sleeve strong { color: var(--mid); }
 
