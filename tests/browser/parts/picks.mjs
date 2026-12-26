@@ -333,6 +333,81 @@ const cupSource = {
   },
 };
 
+const goneAll = {
+  name: 'wheel: everybody on it has left the catalogue',
+  seconds: 12,
+  async run(page) {
+    const { evaluate, until, click, text } = page, side = SIDES[0], names = ['Somebody Who Left', 'Another Who Left'], key = `${side.storage}.wheel.v1`;
+    await visit(page, side, { [key]: wheelOf(names) });
+    assert.deepEqual([(await text('.name')).trim(), await evaluate(label), await text('.which')], ['Nobody yet', 'Choose idols', 'My wheel']);
+    await click('#hub');
+    await until(sheet);
+    assert.match(await text('.wheel-sheet fieldset'), /My wheelEmpty so far\. Press names below\./);
+    await evaluate('document.querySelector(".wheel-names .name-btn").click()');
+    await press(page, 'Close');
+    await until(`${closed} && /^The one idol/.test(document.querySelector('.hint').textContent)`);
+    assert.deepEqual((await evaluate(`JSON.parse(localStorage.getItem('${key}')).names`)).slice(0, 2), names, 'they come back with their artists');
+    // The Cup has nobody to draw from it, and still a cup of the best known ones.
+    await visit(page, side, { [key]: wheelOf(names) }, 'cup');
+    const opening = `document.querySelector('.cup-opening')?.checkVisibility()`;
+    await until(`${opening} || ${cupReady}`);
+    if (await evaluate(opening)) await evaluate(`[...document.querySelectorAll('.cup-opening button')].find((n) => /Top 100/.test(n.textContent)).click()`);
+    await until(cupReady);
+    await click('.cup-more');
+    await until('document.querySelector(".cup-sheet")?.open');
+    await delay(300);
+    assert.doesNotMatch(await text('.cup-sheet'), /undefined|NaN|null|did not load/);
+    await click('.cup-start');
+    await until(`${closed} && ${cupReady}`);
+  },
+};
+
+const wander = {
+  name: 'wheel: back and forward through the sheet, a spin and the page of an artist, and a change to dark on the way',
+  seconds: 25,
+  async run(page) {
+    const { evaluate, until, click, text, checkShown } = page, side = SIDES[0], { artists } = await deckOf(side.id), names = artists.slice(3, 6).map((a) => a.name);
+    const scheme = (value) => page.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
+    const colours = () => evaluate(`[document.querySelector('.wheel-sheet'), document.querySelector('.wheel-names .name-btn')].map((n) => { const s = getComputedStyle(n); return s.backgroundColor + s.color; }).join()`);
+    const at = (hash, shown) => until(`location.hash.startsWith('#${hash}') && ${shown}`), item = '!document.querySelector("#colItem").hidden';
+    await scheme('light');
+    await visit(page, side, { [`${side.storage}.wheel.v1`]: wheelOf(names), [`${side.storage}.collection.v1`]: { a: names, s: [] } });
+    await click('.which');
+    await until(sheet);
+    const light = await colours();
+    await scheme('dark');
+    assert.notEqual(await colours(), light, 'the open sheet follows the system');
+    await scan(page, 'the sheet after a change to dark');
+    await press(page, 'Close');
+    await click('#tab-collection');
+    await until('document.querySelector("#colWon .card-open")');
+    await click('#colWon .card-open');
+    await at('collection=', item);
+    await evaluate('history.back()');
+    await at('collection', 'document.querySelector("#colItem").hidden');
+    await evaluate('history.forward()');
+    await at('collection=', item);
+    await click('#tab-roulette');
+    await at('roulette', 'document.querySelector(".which").checkVisibility()');
+    await click('#hub');
+    await until('__yt.some((one) => one.plays === 1 && !one.destroyed)');
+    await checkShown('after the way there');
+    await click('.which');
+    await until(sheet);
+    await evaluate('history.back()');
+    await until('!location.hash.startsWith("#roulette")');
+    await delay(200);
+    assert.equal(await evaluate('[...document.querySelectorAll("dialog[open]")].length'), 0, 'no sheet is left over the page before');
+    await evaluate('history.forward()');
+    await at('roulette', '!document.querySelector("#roulette").hidden');
+    await scheme('light');
+    await click('.which');
+    await until(sheet);
+    assert.equal(await colours(), light);
+    assert.match(await text('.wheel-sheet fieldset'), /My wheel3 idols, each with the same chance\./);
+  },
+};
+
 const cupLeft = {
   name: 'wheel: a cup is drawn from what the dial of Spin has, unfinished only too',
   seconds: 20,
@@ -675,4 +750,4 @@ const smallest = {
   },
 };
 
-export default [first, smallest, ...wheels, marking, watching, counts, unfinished, cup, cupAgain, cupSource, cupLeft, ...together, changed, during, pictures];
+export default [first, smallest, ...wheels, marking, watching, counts, unfinished, goneAll, wander, cup, cupAgain, cupSource, cupLeft, ...together, changed, during, pictures];

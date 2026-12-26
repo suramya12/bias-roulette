@@ -51,11 +51,14 @@ export function renderShell(config) {
     node.addEventListener('click', (event) => { if (event.target === node || event.target.closest('[data-close]')) node.close(); });
   }
   // The browser may keep this page as it is and bring it back with Back: without what was open over it.
-  addEventListener('pagehide', () => { for (const open of document.querySelectorAll('dialog[open]')) open.close(); });
+  addEventListener('pagehide', closeSheets);
   // The side you are on: close the sheet and stay in this mode.
   $('.sides [aria-current=page]').addEventListener('click', (event) => { event.preventDefault(); $('#music').close(); });
   showMode(parseHash(location.hash).id); // before the data is there: nothing flashes from Spin to the real mode
 }
+
+/** Whoever goes to another address, with Back too, finds that page and not the sheet of the one before. */
+export function closeSheets() { for (const open of document.querySelectorAll('dialog[open]')) open.close(); }
 
 /** Put one mode on screen: its section, its tab, the title, and the same mode behind the links to other music. */
 export function showMode(id) {

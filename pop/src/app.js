@@ -4,7 +4,7 @@ import { artistModel, button, el, makeCard, setCardImage, songModel } from './ca
 import { createPlayer } from './player.js';
 import { getMode, listModes, parseHash } from './modes.js';
 import { lighten } from './picture.js';
-import { renderShell, showMode } from './shell.js';
+import { closeSheets, renderShell, showMode } from './shell.js';
 import { createStage, measure } from './stage.js';
 import { buildSettings, createSettings } from './settings.js';
 import { openCatalogue } from './load.js';
@@ -217,6 +217,7 @@ async function init(whole) {
   // nothing below may be cut in two: a listener that is there needs a mode that is there
   await pause();
   addEventListener('hashchange', () => {
+    closeSheets();
     setMode(parseHash(location.hash));
     // the browser drops the focus when the address changes, with Back too
     const { activeElement: held } = document;

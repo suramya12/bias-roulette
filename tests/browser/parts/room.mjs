@@ -153,11 +153,14 @@ export default [...under, {
       await open(page, `kpop/?message=${at[0]}#roulette`);
       for (const screen of ['at rest', 'a video']) {
         if (screen === 'a video') { await click('#hub'); await until(`__yt.length === 1 && ${label} === 'Spin again'`); }
-        await evaluate('document.querySelectorAll(".toast").forEach((node) => { node.style.visibility = "hidden"; }); import("/src/toast.js").then((toast) => toast.showToast("Set complete: BLACKPINK in your area"))');
-        await until('document.querySelector(".toast")');
-        await delay(80);
-        const over = await evaluate(`(() => {
-          const over = [];
+        await evaluate('document.querySelectorAll(".toast").forEach((node) => { node.style.visibility = "hidden"; }); 0');
+        // A message is there for three seconds, and an answer can take longer: the page itself waits for it and looks.
+        const over = await evaluate(`(async () => {
+          const over = [], began = performance.now(), { showToast } = await import('/src/toast.js');
+          showToast('Set complete: BLACKPINK in your area');
+          const there = () => [...document.querySelectorAll('.toast')].some((node) => node.style.visibility !== 'hidden');
+          while (!there()) { if (performance.now() - began > 10000) return ['no place for it']; await new Promise(requestAnimationFrame); }
+          await new Promise((done) => setTimeout(done, 80));
           for (const toast of document.querySelectorAll('.toast')) for (const node of document.querySelectorAll('#hubLabel, .watch-text, .player')) {
             const a = toast.getBoundingClientRect(), b = node.getBoundingClientRect();
             if (a.width && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over.push(node.id || node.className);
@@ -167,6 +170,36 @@ export default [...under, {
         assert.deepEqual(over, [], `${at.join('x')}, ${screen}`);
       }
     }
+  },
+}, {
+  name: 'room: messages that do not fit together are read one after the other',
+  seconds: 20,
+  async run(page) {
+    const { evaluate, until, size, click } = page;
+    await size([375, 548]);
+    await open(page, 'kpop/?messages#roulette');
+    await click('#hub');
+    await until(`__yt.length === 1 && ${label} === 'Spin again'`);
+    const names = ['BLACKPINK in your area', 'Songs of the summer', 'Debut year', 'Solo stages'].map((name) => `Set complete: ${name}`);
+    // The page itself looks: a message is there for three seconds, and an answer can take longer.
+    const { read, over } = await evaluate(`(async () => {
+      const { showToast } = await import('/src/toast.js'), read = new Set(), over = new Set(), began = performance.now();
+      for (const name of ${JSON.stringify(names)}) showToast(name);
+      while (read.size < ${names.length} && performance.now() - began < 20000) {
+        await new Promise(requestAnimationFrame);
+        for (const toast of document.querySelectorAll('.toast')) {
+          read.add(toast.textContent);
+          const a = toast.getBoundingClientRect();
+          for (const node of document.querySelectorAll('#hubLabel, .watch-text, .player')) {
+            const b = node.getBoundingClientRect();
+            if (a.width && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over.add(node.id || node.className);
+          }
+        }
+      }
+      return { read: [...read], over: [...over] };
+    })()`);
+    assert.deepEqual(read, names);
+    assert.deepEqual(over, []);
   },
 }, {
   name: 'room: Back in the browser finds no sheet open',

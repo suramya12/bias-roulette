@@ -121,6 +121,20 @@ export default [{
     await until(`[...document.querySelectorAll('.pick-found b')].some((node) => node.textContent === ${json(song.t)})`);
   },
 }, {
+  name: 'late: My wheel with one artist, whose songs do not come at first', seconds: 8, skip,
+  async run(page) {
+    const { evaluate, until, click } = page, [artist] = deep;
+    await open(page, 'kpop/#roulette', { [`${key}.wheel.v1`]: wheelOf([artist.name]) }, { broken: 'songs|artists' }, `/^The one idol on your wheel/.test(document.querySelector('.hint')?.textContent)`);
+    for (let n = 0; n < 2; n++) {
+      await click('#hub');
+      await until(`${hub} === 'Try again' && ${over} === 'The songs did not load. Check the connection.'`);
+    }
+    await mend(page);
+    await click('#hub');
+    await until('__yt.length === 1 && __yt[0].plays === 1');
+    assert.ok(artist.songs.includes(await evaluate('__yt[0].videoId')));
+  },
+}, {
   name: 'late: the page of an artist on My wheel, asked for again', seconds: 8, skip,
   async run(page) {
     const { evaluate, until, click } = page, [artist] = deep, open_ = `document.querySelector('#colItem')?.hidden === false`;
