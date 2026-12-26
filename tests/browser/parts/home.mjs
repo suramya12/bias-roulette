@@ -157,8 +157,8 @@ export default [{
       const before = await places();
       await evaluate(`document.querySelector('#today').replaceChildren(Object.assign(document.createElement('a'), { className: 'text-btn', href: 'kpop/#cup', textContent: "Today's cup" }))`);
       assert.deepEqual(await places(), before, `${at}`);
-      const box = await evaluate(`(() => { const r = document.querySelector('#today a').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { hit: hit?.closest('#today') !== null, height: r.height, right: r.right, whole: document.querySelector('#today a').scrollWidth <= Math.ceil(r.width) }; })()`);
-      assert.ok(box.hit && box.whole && box.height >= 44 && box.right <= at[0], `${at}: ${JSON.stringify(box)}`);
+      const box = await evaluate(`(() => { const r = document.querySelector('#today a').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { hit: hit?.closest('#today') !== null, height: r.height, right: r.right, off: ((top) => top('#today a') - top('#surprise'))((s) => { const g = document.createRange(); g.selectNodeContents(document.querySelector(s)); return g.getBoundingClientRect().top; }), whole: document.querySelector('#today a').scrollWidth <= Math.ceil(r.width) }; })()`);
+      assert.ok(box.hit && box.whole && Math.abs(box.off) < 0.5 && box.height >= 44 && box.right <= at[0], `${at}: ${JSON.stringify(box)}`);
     }
     // Reached with the keyboard, it shows so: the box around it does not cut the line off.
     for (const at of [[390, 844], [1440, 900], [844, 390], [568, 320]]) {

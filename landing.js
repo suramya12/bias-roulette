@@ -38,7 +38,7 @@ function sideways(W, short) {
  */
 function upright(H, top) {
   if (H >= 600) return Math.max(208, H * 0.27) + top;
-  const words = $('.home-text'), end = () => words.offsetTop + words.offsetHeight + 4, tooFew = () => H - end() < 4 * STACKED;
+  const words = $('.home-text'), end = () => words.offsetTop + words.offsetHeight + (root.classList.contains('flat') ? 4 : 8), tooFew = () => H - end() < 4 * STACKED;
   root.classList.add('low');
   if (tooFew()) root.classList.add('brief');
   if (tooFew()) root.classList.add('flat');

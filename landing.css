@@ -10,7 +10,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 /* What stands here shortens itself: cut off by this box it would lose the line around it that shows the keyboard's place. */
 #surprise { flex: none; }
 #today { display: flex; min-width: 0; }
-#today > * { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; }
+#today > * { display: block; padding: calc((44px - 1.4em) / 2) 0; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
 
 /* The dials are larger than the window: without this box a phone would zoom out to show them. */
 .bands { position: fixed; inset: 0; overflow: hidden; }
