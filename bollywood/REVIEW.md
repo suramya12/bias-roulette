@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 2448 / 2448; resolved 2131; flagged 4; dropped 317.
-Artists: stars 134; voices 0; dropped 14.
+Processed 2551 / 2551; resolved 2246; flagged 4; dropped 305.
+Artists: stars 135; voices 0; dropped 13.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -9,6 +9,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Maahi Ve | Kaante: ejDRaO-1VPI | T-Series | Maahi Ve \[Full Song\] Kaante
 - Hoth Rasiley | Welcome: VHxKSyiOxgE | Junglee Music | Hoth Rasiley Welcome: Malaika Arora, Nana Patekar, Anil Kapoor, Anand Raj, Shankar M, Shreya Ghoshal
 - Kaal Dhamaal | Kaal: b-mnDCYZwdc | Sony Music India | Kaal Dhamal - HD Music Video \| Shahrukh Khan \| Malaika Arora \| Kunal Ganjawal \| Salim-Sulaiman
+- Aap Jaisa Koi | An Action Hero: qXmVVXzBNBU | T-Series | Aap Jaisa Koi \(Video\) An Action Hero \| Ayushmann Khurrana, Malaika \| Tanishk, Zahrah S K, Altamash F
 - Fashion Khatam Mujhpe | Dolly Ki Doli: PKhjmDgy\_iI | T-Series | 'Fashion Khatam Mujhpe' FULL VIDEO Song \| Dolly Ki Doli \| T-series
 - Hello Hello | Pataakha: RxBAitQLSLA | Zee Music Company | Hello Hello \| Pataakha \| Malaika Arora \| Vishal Bhardwaj & Rekha Bhardwaj \| Gulzar \| Ganesh Acharya
 - Sheila Ki Jawani | Tees Maar Khan: ZTmF2v59CtI | T-Series | "Sheila Ki Jawani" Full Song \| Tees Maar Khan \| Katrina Kaif \| Vishal Dadlani, Sunidhi Chauhan
@@ -35,6 +36,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - O Saki Saki | Batla House: \_uUdJalMaF8 | T-Series | Full Song: O SAKI SAKI \| Batla House \| Nora Fatehi, Tanishk B,Neha K,Tulsi K, B Praak,Vishal-Shekhar
 - Garmi | Street Dancer 3D: q\_0uF80IZXM | T-Series | Garmi Song \| Street Dancer 3D \| Varun D, Nora F, Shraddha K, Badshah, Neha K \| Remo D \| T-Series
 - Kamariya | Stree: 9LtJYw1eY30 | T-Series | Full Video: Kamariya \| STREE \| Nora Fatehi \| Rajkummar Rao \| Aastha Gill, Divya Kumar \|Sachin- Jigar
+- Kusu Kusu | Satyameva Jayate 2: RgzLnmTaCAU | T-Series | Kusu Kusu Song Ft Nora Fatehi \| Satyameva Jayate 2 \| John A, Divya K \| Tanishk B, Zahrah Khan, Dev N
 - Manike | Thank God: \_B6T8O15Ohk | T-Series | Manike:Thank God \| Nora Fatehi, Sidharth M \| Tanishk,Yohani,Jubin,Surya R \| Rashmi Virag \| Bhushan K
 - Jehda Nasha | An Action Hero: jpYkoa-uE\_c | T-Series | Jehda Nasha: An Action Hero \| Ayushmann, Nora Fatehi \| Tanishk Faridkot Amar IP Singh Yohani Harjot
 - Rock Tha Party | Rocky Handsome: gwqenR0crHo | T-Series | ROCK THA PARTY Full Video Song \| ROCKY HANDSOME \| John Abraham, Nora Fatehi \| BOMBAY ROCKERS
@@ -109,6 +111,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Galliyan Returns | Ek Villain Returns: cev4Jfa6rP8 | T-Series | Galliyan Returns Full Song: Ek Villain Returns \| John,Disha,Arjun,Tara \| Ankit, Manoj, Mohit, Ektaa
 - Morni Banke | Badhaai Ho: 1EadhOBcfI0 | T-Series | Guru Randhawa: Morni Banke Video \| Badhaai Ho \| Tanishk Bagchi \| Neha Kakkar \| Ayushmann K, Sanya M
 - Nain Na Jodeen | Badhaai Ho: ebTEubWFya4 | T-Series | Nain Na Jodeen Video \| Badhaai Ho\| Ayushmann Khurrana\| Sanya Malhotra\| Rochak Kohli\| Neha Kakkar
+- Aabaad Barbaad | Ludo: jh66Pjtqr4k | T-Series | LUDO: Aabaad Barbaad \(Full Video\) Abhishek B, Aditya K, Rajkummar R, Sanya, Fatima \| Arijit, Pritam
+- Hardum Humdum | Ludo: V4mhJ7\_6fc0 | T-Series | LUDO: Hardum Humdum \| Abhishek B, Aditya K, Rajkummar R, Sanya M, Fatima S \| Arijit, Pritam, Sayeed
 - Dhaakad | Dangal: 0zFoHrvbRu4 | Zee Music Company | Dhaakad - Dangal \| Aamir Khan \| Pritam \| Amitabh Bhattacharya \| Raftaar
 - Zinda Banda | Jawan: AQEc4BwX6dk | T-Series | JAWAN: Zinda Banda \(Hindi\): Shah Rukh Khan \|Atlee \|Anirudh \|Nayanthara \|Vijay Sethupathi \|Deepika
 - Balma | Pataakha: o-nxdq41CmQ | Zee Music Company | Balma \| Pataakha \| Sanya Malhotra & Radhika Madan \|Rekha Bhardwaj & Sunidhi Chauhan \|Vishal Bhardwaj
@@ -284,17 +288,22 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Mumbai Dilli Di Kudiyaan | Student of the Year 2: IWZFRzF\_ndg | Zee Music Company | Mumbai Dilli Di Kudiyaan \| Student Of The Year 2 \|  Tiger, Tara & Ananya\| Vishal Shekhar\| Dev, Payal
 - Tumse Bhi Zyada | Tadap: 7JaQPqf-X4Y | T-Series | Tumse Bhi Zyada Song \| Tadap \| Ahan Shetty, Tara Sutaria \| Pritam, Arijit Singh \| 3 Dec 21'
 - Tu Mera Hogaya Hai | Tadap: cZkYaSk2ZMk | T-Series | Tu Mera Hogaya Hai - Full Video \| Tadap \| Ahan Shetty, Tara Sutaria \| Pritam, Jubin Nautiyal
+- DaFa Kar | Heropanti 2: -4LPaKw8dts | T-Series | DaFa Kar Song: HEROPANTI 2 \| Tiger S Tara S @ARRahman Hiral V Mehboob Sajid N Bhushan K Ahmed K
+- Jalwanuma | Heropanti 2: dT9xtHORT-c | T-Series | Jalwanuma Song: HEROPANTI 2 \|Tiger Tara@ARRahman Pooja Javed A Mehboob Sajid N Bhushan K Ahmed K
 - Dil | Ek Villain Returns: LzD4nE7RQsc | T-Series | Dil: Shreya's Version \| Ek Villain Returns \| John Disha Arjun Tara \| Kaushik-Guddu Mohit S Kunaal V
 - Dheeme Dheeme | Pati Patni Aur Woh: 3oeADnFgv4A | T-Series | Dheeme Dheeme 2.0 \(Video\) \| Neelkamal Singh \| Pati Patni Aur Woh Do \| Shiva,Tony Kakkar,Lijo George
 - Ankhiyon Se Goli Mare | Pati Patni Aur Woh: MG1Ze3OLugM | T-Series | Ankhiyon Se Goli Mare Returns \| Pati Patni Aur Woh\| Kartik, Bhumi, Ananya\| Lijo –DJ Chetas Dev Asees
 - Fakira | Student of the Year 2: QMj-yiMHAy0 | Zee Music Company | Fakira - Student Of The Year 2 \| Tiger Shroff, Tara & Ananya \|Vishal & Shekhar\|Sanam & Neeti\| Anvita
 - Dil Ka Telephone 2.0 | Dream Girl 2: ATWWmFU-xLk | Zee Music Company | Dil Ka Telephone 2.0 \| Dream Girl 2 \| Ayushmann K, Ananya P \| Meet Bros, Jonita G, Jubin N, Kumaar
 - Naach | Dream Girl 2: 3e02-yAW8A8 | Zee Music Company | Naach - Dream Girl 2 \| Ayushmann Khurrana & Ananya Panday \| Nakash Aziz, Tanishk Bagchi
+- Akdi Pakdi | Liger: odgV7PYSPG8 | Sony Music India | Akdi Pakdi \| Official Music Video \| Liger \| Vijay Deverakonda, Ananya Panday \| Puri Jagannadh
 - Aafat | Liger: sasKCx8oUQc | Sony Music South | Aafat \| Liger \(Telugu\) \| Official Music Video \| Vijay Deverakonda, Ananya Panday \| Tanishk Bagchi
 - Doobey | Gehraiyaan: 6eGCi4SVy94 | Sony Music India | Doobey - Official Video \| Gehraiyaan \| Deepika Padukone, Siddhant, Ananya, Dhairya \| OAFF, Savera
 - Duniya Sharma Jayegi | Khaali Peeli: \_LYL41-0DPE | Zee Music Company | Duniya Sharma Jaayegi - Khaali Peeli \| Ishaan, Ananya\| Nakash & Neeti \| Vishal & Shekhar\| Kumaar,Raj
 - Aankh Marey | Simmba: \_KhQT-LGb-4 | T-Series | SIMMBA: Aankh Marey \| Ranveer Singh, Sara Ali Khan \| Tanishk Bagchi,Mika Singh,Neha Kakkar,  Kumar S
 - Tere Bin | Simmba: hejXc\_FSYb8 | T-Series | SIMMBA: Tere Bin \| Ranveer Singh, Sara Ali Khan \| Tanishk Bagchi, Rahat Fateh Ali Khan, Asees Kaur
+- Chaka Chak | Atrangi Re: Kz5uJlucE5Q | T-Series | Atrangi Re: Chaka Chak Full Video \|@ARRahman\| Akshay K, Sara A K, Dhanush, Shreya G, Bhushan K
+- Rait Zara Si | Atrangi Re: aOliIfyH6vI | T-Series | Atrangi Re: Rait Zara Si Full Video \|@ARRahman\|Akshay, Dhanush,Sara,Arijit, Shashaa \| Bhushan K
 - Phir Aur Kya Chahiye | Zara Hatke Zara Bachke: 8sLS2knUa6Y | Saregama Music | Phir Aur Kya Chahiye\| Zara Hatke Zara Bachke\| Vicky K, Sara Ali K, Arijit Singh,Sachin-Jigar,Amitabh
 - Tere Vaaste | Zara Hatke Zara Bachke: X7WXHhokylc | Saregama Music | Tere Vaaste \| Zara Hatke Zara Bachke \| Vicky Kaushal, Sara Ali Khan, Varun J, Sachin-Jigar,Amitabh B
 - Sweetheart | Kedarnath: 58r8MDf5sxQ | Zee Music Company | Sweetheart - Full Video \| Kedarnath \| Sushant Singh \| Sara Ali Khan \| Dev Negi \| Amit Trivedi
@@ -307,6 +316,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kaise Hua | Kabir Singh: \_P9YXESg5Es | T-Series | Kabir Singh : Kaise Hua Song \| Shahid K, Kiara A, Sandeep V \| Vishal Mishra, Manoj Muntashir
 - First Class | Kalank: p3HR9QDMj18 | Zee Music Company | Kalank - First Class \| Varun Dhawan , Alia Bhatt , Kiara Advani \| Arijit Singh \| Pritam \| Amitabh B
 - Bijli | Govinda Naam Mera: pVBmn5uJNKE | Sony Music India | Bijli \| Govinda Naam Mera \| Vicky Kaushal, Kiara Advani \|Sachin-Jigar, Mika Singh, Neha Kakkar, Vayu
+- Bhool Bhulaiyaa 2 Title Track | Bhool Bhulaiyaa 2: J1rOfVst-EQ | T-Series | Bhool Bhulaiyaa 2 \(Title Track\) Kartik A, Kiara A, Tabu \|Pritam, Tanishk, Neeraj, Anees B, Bhushan K
 - The Punjaabban Song | Jugjugg Jeeyo: c6ri-MFdNLY | T-Series | THE PUNJAABBAN SONG \(Video\) JugJugg Jeeyo \| Varun Kiara Anil Neetu \| Tanishk Gippy Zahrah Romy Abrar
 - Baarish | Yaariyan: Qvd-I7lTecI | T-Series | Baarish Yaariyan Full Video Song \(Official\) \| Himansh Kohli, Rakul Preet \| Divya Khosla Kumar
 - Sunny Sunny | Yaariyan: MXJCnccDLA0 | T-Series | "Sunny Sunny Yaariyan" Full Video Song \(Film Version\) \|Divya Khosla Kumar\|Himansh Kohli, Rakul Preet
@@ -350,6 +360,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Galat Baat Hai | Main Tera Hero: coQ95u7w\_18 | T-Series | Main Tera Hero \| Galat Baat Hai Full Video Song \| Varun Dhawan, Ileana D'Cruz, Nargis Fakhri
 - Ishqedarriyaan | Ishqedarriyaan: 5P7TVYChetw | Zee Music Company | Ishqedarriyaan Full Video \| Ankit Tiwari \| Mahaakshay, Evelyn Sharma & Mohit Dutta
 - Daaru Peeke Dance | Kuch Kuch Locha Hai: kK7IuckrZVg | Zee Music Company | Daaru Peeke Dance - Neha Kakkar \| Kuch Kuch Locha Hai \| Sunny Leone \| Amjad Nadeem
+- Har Funn Maula | Koi Jaane Na: 94o73K5T0MQ | T-Series | Har Funn Maula \(Video Song\) Koi Jaane Na \| Aamir Khan \| Elli A \| Vishal D Zara K Tanishk B Amitabh B
 - Chamma Chamma | Fraud Saiyaan: ci-NpErqrGM | Tips Official | Chamma Chamma \| Fraud Saiyaan \| Elli AvrRam, Arshad \| Neha Kakkar \| Anu Malik \| Party Song
 - Tose Naina | Mickey Virus: 29YRI-6low0 | T-Series | "Tose Naina Mickey Virus" Arijit Singh Latest Song \| Mickey Virus
 - Aankhon Hi Aankhon Ne | Mickey Virus: Pa8A\_R6dNS0 | T-Series | Aankhon Hi Aankhon Ne Song By Mohit Chauhan, Palak Muchhal \| Mickey Virus
@@ -576,6 +587,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Jinthaak | Dhamaka: Hiiae2lRw9U | Divo Music | Jinthaak - Video Song \| Dhamaka \| Ravi Teja \| Sreeleela \| Bheems Ceciroleo \| Thrinadha Rao Nakkina
 - Kissik | Pushpa 2: The Rule: LZXJUE9OH\_0 | T-Series Telugu | Full Video: KISSIK Song \| Pushpa 2 The Rule \| Allu Arjun \| Sukumar \| Sreeleela \| DSP
 - Kurchi Madathapetti | Guntur Kaaram: gh3FyLT7WVg | Aditya Music | Kurchi Madathapetti Full Video Song \| Guntur Kaaram \| Mahesh Babu \| Sreeleela \| Trivikram \| Thaman S
+- Madhura Nagarilo | Pelli SandaD: \_6nKjFloSDs | Aditya Music | Madhura Nagarilo Video Song \| PelliSandaD \| Roshann , SreeLeela \| M. M. Keeravani \| K RaghavendraRao
 - Gehraiyaan Title Track | Gehraiyaan: FpY6B-slnV8 | Sony Music India | Gehraiyaan Title Track - Official Video \| Deepika Padukone, Siddhant, Ananya, Dhairya \| OAFF, Savera
 - Little Little | Atrangi Re: 0fPwNM2IL98 | T-Series | Little Little Song \|Atrangi Re\|@ARRahman\|Akshay K,Dhanush, Sara A K,Hiral V,Irshad,Aanand L Rai
 - Pehle Bhi Main | Animal: 6fNMZzfRUfo | T-Series | Pehle Bhi Main \(Retro Version\): Ranbir Kapoor, Tripti \| Vishal M\| Raj S \| Aditya,Anshuman \|Sandeep V
@@ -2136,6 +2148,109 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Le Padara | Varisu: GxJYUqS79QM | T-Series Telugu | Le Padara 8K Video \| Vaarasudu \| Thalapathy Vijay \| Rashmika \| Thaman S \| Vamshi Paidipally
 - The Night Anthem of Kennedy | Kennedy: -dmP-v9Qi3o | Zee Music Company | The Night Anthem of Kennedy \| Kennedy \| Rahul Bhat, Sunny Leone\| Vishal Dadlani, Boyblanck, Shashwat
 - Puvvai Virise Pranam | Ranga Maarthaanda: aHFJEpuDZ0Y | Mango Music | Puvvai Virise Pranam Video \| Ranga Maarthaanda Movie \| Prakash Raj \| Ramya Krishnan \| Ilaiyaraaja
+- Deva Deva | Brahmastra: Part One - Shiva: mNuhKUOD\_A0 | Sony Music India | Deva Deva - Extended Film Version\|Brahmāstra\|Amitabh B\|Ranbir \|@aliabhatt\|@pritam7415 \|Arijit\|Jonita
+- Kabhii Tumhhe | Shershaah: ByIZIKFmHOA | Sony Music India | Kabhii Tumhhe –Official Video \| Shershaah \| Sidharth–Kiara \| Javed-Mohsin \| Darshan Raval \| Rashmi V
+- Chitta | Shiddat: CJq1hGSO89A | T-Series | Chitta \(Full Video\) \| Shiddat \| Sunny Kaushal, Radhika Madan, Mohit R ,Diana P \| Manan Bhardwaj
+- Shiddat | Shiddat: iSo9l950QLo | T-Series | Shiddat Title Track \(Full Video\) \|Sunny Kaushal,Radhika Madan, Mohit Raina, Diana P \| Manan Bhardwaj
+- Pulsar Bike | Dhamaka: c9fXiv1UELo | Divo Music | Pulsar Bike Full Video Song \| Dhamaka \| Ravi Teja \| Sreeleela \| Thrinadha Rao \| Bheems Ceciroleo
+- Eyy Bidda Ye Mera Adda | Pushpa: The Rise: BJahIa255qc | T-Series | Pushpa: Eyy Bidda Ye Mera Adda \(Video\) \| Allu Arjun, Rashmika Mandanna \| Nakash A \| DSP \| Sukumar
+- Shaamat | Ek Villain Returns: l4BSJZnEX\_c | T-Series | Shaamat \(Full Video\) - Ek Villain Returns \| John, Disha, Arjun, Tara \| Ankit, Prince, Mohit, Ektaa K
+- Jaikal Mahakal | Goodbye: tRScKDcYxlk | Zee Music Company | Jaikal Mahakal - Full Video \| Goodbye \| Amitabh Bachchan, Rashmika Mandanna\| Amit Trivedi, Swanand K
+- Doob Gaye | Single: VdTviH5Svzc | T-Series | Doob Gaye \(Official Video\) Guru Randhawa \| Urvashi Rautela \| Jaani, B Praak \| Remo D \| Bhushan K
+- Top Tucker | Single: bY8bEaJp3x8 | YRF | Top Tucker Song \| Uchana Amit \| Ft. \| Badshah, Yuvan Shankar Raja, Rashmika Mandanna \| Jonita Gandhi
+- Kyaa Baat Haii 2.0 | Govinda Naam Mera: 7CNeqA9PBYE | Sony Music India | Kyaa Baat Haii 2.0 \| Govinda Naam Mera \| Vicky, Kiara \| Harrdy, Tanishk, Nikhita, Jaani, B Praak
+- Rangisari | Jugjugg Jeeyo: bSAlE\_WgHxY | T-Series | RANGISARI \(Video\) \| JugJugg Jeeyo \| Varun D, Kiara A, Anil K, Neetu K \| Kanishk & Kavita \|
+- Saare Bolo Bewafa | Bachchhan Paandey: ZbCLNAIIOlg | T-Series | Saare Bolo Bewafa Song: Bachchhan Paandey \| Akshay Kriti, B Praak Jaani \| Sajid N Farhad S Bhushan K
+- Jokke Jokke Meke | Pushpa: The Rise: irsLfoFb-W0 | Aditya Music | \#Pushpa - The Rise - Daakko Daakko Meka \| Allu Arjun, Rashmika \| DSP \| Sivam \| Sukumar
+- Mere Yaaraa | Sooryavanshi: iTAj46KJZtM | T-Series | Sooryavanshi: Mere Yaaraa Song \| Akshay Kumar, Katrina Kaif, Rohit Shetty, Arijit S Neeti \| JAM8 KAG
+- Dance Ka Bhoot | Brahmastra: Part One - Shiva: xfMN4SpIxIA | Sony Music India | Dance Ka Bhoot - Brahmāstra \| Ranbir Kapoor \| Alia Bhatt \| Pritam \| Arijit Singh \| Amitabh B.
+- Meri Jaan Meri Jaan | Bachchhan Paandey: 6dspWyrufBU | T-Series | Meri Jaan Meri Jaan Song: Bachchhan Paandey \| Akshay Kriti B Praak Jaani \|Sajid N Farhad S Bhushan K
+- Dil De Diya | Radhe: e1Bj4tMGh64 | Zee Music Company | Dil De Diya - Radhe \|Salman Khan, Jacqueline Fernandez \|Himesh Reshammiya\|Kamaal K,Payal D\|Shabbir A
+- Sholay | RRR: r1Q5c61vhag | T-Series | Sholay Video Song - RRR – NTR, Ram Charan, Alia Bhatt, Ajay Devgn \| M M Kreem \| SS Rajamouli
+- Jungle Mein Kaand | Bhediya: XV0ipkJcvjQ | Zee Music Company | Jungle Mein Kaand - Bhediya \| Varun D, Kriti S\| Sachin-Jigar,Vishal D,Sukhwinder,Siddharth,Amitabh B
+- Dosti | RRR: k157GjJHvK4 | T-Series | Dosti \(Full Video\) RRR - Amit Trivedi, MM Kreem \| NTR, Ram Charan, Ajay Devgn, Alia \| SS Rajamouli
+- Tere Saath Hoon Main | Raksha Bandhan: fsTnKtENWNQ | Zee Music Company | Tere Saath Hoon Main \| Raksha Bandhan \| Akshay Kumar, Bhumi P \| Nihal T\| Himesh Reshammiya, Irshad K
+- Jab Saiyaan | Gangubai Kathiawadi: jJLP6P5QaGs | Saregama Music | Gangubai Kathiawadi \| Jab Saiyaan \| Sanjay Leela Bhansali \| Alia Bhatt \| Shreya Ghoshal \| Shantanu M
+- Jaan Hai Meri | Radhe Shyam: nyKqttrmMS0 | T-Series | Jaan Hai Meri Song: Radhe Shyam \| Prabhas, Pooja Hegde \| Armaan M, Amaal M, Rashmi Virag, Bhushan K
+- Bansuri | Hum Do Hamare Do: jpQ9Rs5ZFNE | Zee Music Company | Bansuri - Hum Do Hamare Do \| Rajkummar, Kriti Sanon \|Sachin-Jigar\| Asees K,IP Singh,Dev N\| Shellee
+- Jaago Jaago Bakre | Pushpa: The Rise: WKQ1fr-Tjw0 | T-Series | Pushpa: Jaago Jaago Bakre \(Video Song\) \| Allu Arjun, Rashmika Mandanna \| Vishal D \| DSP \| Sukumar
+- Kinna Sona | Phone Bhoot: WVSaI17FxWw | Zee Music Company | Kinna Sona - Phone Bhoot \| Katrina Kaif, Ishaan, Siddhant Chaturvedi \| Tanishk Bagchi, Zahrah S Khan
+- Jhume Re Gori | Gangubai Kathiawadi: 6EznxK-0Uwo | Saregama Music | Gangubai Kathiawadi \| Jhume Re Gori \| Sanjay Leela Bhansali \| Alia Bhatt \| Archana \|Tarannum \| Dipti
+- Soch Liya | Radhe Shyam: euEGLJbe\_P0 | T-Series | Soch Liya Song \| Radhe Shyam \| Prabhas, Pooja Hegde \| Mithoon, Arijit Singh, Manoj M \| Bhushan K
+- Punjabiyan Di Dhee | Single: w0ZILNTOHak | T-Series | Punjabiyan Di Dhee \(Full Song\) Guru Randhawa Ft Bohemia \| Neeru Bajwa \| Preet H \| Rupan B, Bhushan K
+- Hoye Ishq Na | Tadap: FQw9tVytMKs | T-Series | Hoye Ishq Na - Full Video \| Tadap \| Ahan S, Tara S \| Pritam, B Praak, Akashdeep, Dino James
+- Nikamma | Nikamma: LCEMoVCaUOw | Sony Music India | Nikamma - Shilpa Shetty, Abhimanyu, Shirley \| Javed Mohsin, Dev, Payal, Danish, Deane
+- Nain Ta Heere | Jugjugg Jeeyo: HHZ5FzIam3c | T-Series | Full video: Nain Ta Heere - JugJugg Jeeyo \| Varun, Kiara \| Vishal S \| Guru R, Asees K \| Bhushan K
+- Krishna Trance | Karthikeya 2: il\_1aAQnV\_M | Zee Music South | Krishna Trance \| Karthikeya 2 \| Nikhil & Anupama Parameswaran \| Kaala Bhairava \| Telugu Song
+- Mehram | Jersey: ImEloUnWex8 | Zee Music Company | Mehram - Jersey \| Shahid Kapoor & Mrunal Thakur \| Sachet-Parampara \| Shellee \| Gowtam Tinnanuri
+- Brindavanam | Rowdy Boys: 7uokd9769SM | Aditya Music | \#Brindavanam Full Video Song \|RowdyBoys Songs \|Ashish, Anupama \| DSP \| Dil Raju \| Telugu Dance Songs
+- Phir Na Aisi Raat Aayegi | Laal Singh Chaddha: cpH8tCyVGPo | T-Series | Phir Na Aisi Raat Aayegi Song\| Laal Singh Chaddha \| Aamir\| Kareena \|Pritam \|Arijit \| Amitabh\| Advait
+- Emito Idhi | Rang De: gir3HMM5uaY | Aditya Music | Emito Idhi Video Song \| Rang De Songs \| Nithiin, Keerthy Suresh \| Venky Atluri \| DSP
+- Pardesi | Single: G8oVSjLdVcc | Zee Music Company | Pardesi - Sunny Leone \| Arko ft. Asees Kaur \| Zee Music Originals
+- Bana Sharabi | Govinda Naam Mera: G0ehTJhrxLQ | Sony Music India | Bana Sharabi \| Govinda Naam Mera \| Vicky Kaushal, Kiara Advani \| Tanishk Bagchi, Jubin Nautiyal
+- Pappi Jhappi | Govinda Naam Mera: FOv5BCVKq0Q | Sony Music India | Pappi Jhappi \| Govinda Naam Mera \| Vicky, Kiara \| Meet Bros., Harry Arora, Kumaar
+- Ik Tu Hai | Attack: h1hdxIV-03M | Zee Music Company | Ik Tu Hai - Attack \| John Abraham, Jacqueline Fernandez\| Jubin Nautiyal, Shashwat S, Kumaar\| Lakshya
+- Ami Je Tomar | Bhool Bhulaiyaa 2: q3nIItk0-wU | T-Series | Ami Je Tomar \(Video\) Bhool Bhulaiyaa 2 \| Kartik Kiara Tabu \| Pritam Arijit Singh Sameer \| Bhushan K
+- Hum Nashe Mein Toh Nahin | Bhool Bhulaiyaa 2: CvraLPbh6M0 | T-Series | Video: Hum Nashe Mein Toh Nahin \| Bhool Bhulaiyaa 2 \| Kartik Kiara \| Pritam Amitabh B Arijit Tulsi
+- Maar Khayegaa | Bachchhan Paandey: QXKTh-ZCcL8 | T-Series | MaarKhayegaa Song: Bachchhan Paandey \| Akshay, Kriti, Jacqueline, Arshad, Vikram, Farhad, Sajid N
+- Baliye Re | Jersey: hZgckPZM7Hk | Zee Music Company | Baliye Re - Jersey \| Shahid Kapoor, Mrunal Thakur \|Sachet-Parampara, Stebin\|Shellee\|Gowtam Tinnanuri
+- Kangan Ruby | Raksha Bandhan: bhzzRnt3ryk | Zee Music Company | Kangan Ruby - Raksha Bandhan \| Akshay Kumar & Bhumi Pednekar \| Himesh Reshammiya, Irshad Kamil
+- Kaali Teri Gutt | Phone Bhoot: 8n2PZihvoIU | Zee Music Company | Kaali Teri Gutt - Phone Bhoot \| Katrina Kaif, Ishaan, Siddhant C \| Romy, Sakshi Holkar, Roy, Kumaar
+- Kamli | Hum Do Hamare Do: 6OY1kbR7uAc | Zee Music Company | Kamli - Hum Do Hamare Do \| Rajkummar, Kriti Sanon\| Sachin-Jigar\| Jubin Nautiyal,Divya Kumar\| Shellee
+- Shikayat | Gangubai Kathiawadi: G-VGi8FodFs | Saregama Music | Shikayat \| Full Music Video \| Gangubai Kathiawadi \| Alia Bhatt \| Sanjay Leela Bhansali \|Archana Gore
+- Guche Gulabi | Most Eligible Bachelor: kusi4vzL5Po | Aditya Music | Guche Gulabi Full Video Song \| \#MostEligibleBachelor​ Songs \| Akhil, Pooja Hegde, Armaan Malik, Gopi
+- Life Ante Itta Vundaala | F3: Fun and Frustration: xuf91tEs8KU | Aditya Music | Life Ante Itta Vundaala Full Video \|F3\|Venkatesh, Varun Tej, Pooja Hegde \|Anil Ravipudi\|DSP\|Dil Raju
+- Rasiya | Brahmastra: Part One - Shiva: ZIihoTi4pzI | Sony Music India | Rasiya - Brahmāstra \| Amitabh B \| Ranbir Kapoor \| Alia Bhatt \| Pritam \| Amitabh \| Tushar \| Shreya
+- Premante Enti | Pelli SandaD: rTP9HavHIQE | Aditya Music | Premante Enti Video Song \| Pelli SandaD \| Roshann , SreeLeela \| M. M. Keeravani \| K Raghavendra Rao
+- Ni Jana | Single: GmrZyeahO2A | YRF | Ni Jana Song \| Jasleen Royal x TM Bax \| Ft. Radhika Madan \| Kunaal Vermaa \| Punjabi Song \#nijana
+- Atak Gaya | Badhaai Do: G55PDzplLpo | Zee Music Company | Atak Gaya - Badhaai Do \| Rajkummar Rao & Bhumi Pednekar \| Arijit Singh, Amit Trivedi, Varun Grover
+- Garda | Atrangi Re: mGw\_eGTqZtc | T-Series | Atrangi Re: Garda \(Song\) \| @ARRahman\| Akshay K,Sara A K,Dhanush,Daler M\|Aanand L Rai, Bhushan K
+- Main Teri Ho Gayi | Sardar Ka Grandson: 508byt6vFfk | T-Series | Main Teri Ho Gayi Song \| Sardar Ka Grandson \| Arjun K, Rakul P, John A, Aditi R \|Millind G,Tanishk B
+- Shauq | Qala: cJZKEklZhdM | Sony Music India | Shauq \| Qala \| Tripti Dimri, Babil Khan \| Amit Trivedi, Varun Grover \| Swanand, Shahid, Sireesha
+- Naa Dooja Koi | Single: SgvGS68FHnQ | Zee Music Company | Naa Dooja Koi - Rakul Preet Singh & Pavail Gulati \| Arko feat. Jyotica Tangri \| Zee Music Originals
+- Tum Pe Hum Toh | Bole Chudiyan: 5NdUPDZFhyc | Zee Music Company | Tum Pe Hum Toh \|Bole Chudiyan\|Nawazuddin Siddiqui,Tamannaah Bhatia\| Raj Barman, Raghav Sachar, Laado
+- Beqaaboo | Gehraiyaan: -YLsIcPEWoc | Sony Music India | Beqaaboo - Official Video \| Gehraiyaan \| Deepika Padukone, Siddhant, Ananya, Dhairya \| OAFF, Savera
+- Tum Aaogey | Bell Bottom: FtMEyOIVipw | Saregama Music | Tum Aaogey \| Bell Bottom \| Akshay Kumar \| Vaani Kapoor \| Armaan Mallik \| Amaal Mallik
+- Panghat | Single: 2WMTWbRuCsc | Saregama Music | Panghat \| Sunny Leone \| Kanika Kapoor \| Official Video \| Shaarib & Toshi \|Ganesh Acharya
+- Zoom Zoom | Radhe: 1TLkrSku9Qg | Zee Music Company | Zoom Zoom \| Radhe - Your Most Wanted Bhai\|Salman Khan,Disha Patani\|Ash, Iulia V\|Sajid Wajid\|Kunaal V
+- Mujhe Pyaar Pyaar Hai | Bhoot Police: oJlmuJVs8Qo | Tips Official | Mujhe Pyaar Pyaar Hai \| Bhoot Police \| Arjun Kapoor, Yami G \| Armaan Malik, Shreya G \| Sachin-Jigar
+- Haaniya Ve | Thank God: UNV\_xIUgEwU | T-Series | Haaniya Ve \(Video\) Thank God \| Sidharth, Rakul \| Jubin Nautiyal, Tanishk B, Rashmi Virag \| Bhushan K
+- Saathiya | Cuttputlli: X0Akv2AYvbw | Zee Music Company | Saathiya - Cuttputlli \| Akshay Kumar, Rakul Preet \| Tanishk Bagchi, Zahrah S Khan & Nikhil D'Souza
+- Shamshera | Shamshera: BrIa-WiZnik | YRF | Shamshera Title Track \| Ranbir Kapoor, Sanjay Dutt, Vaani \| Sukhwinder Singh, Abhishek \| Mithoon
+- Mera Banega Tu | Liger: 4BteZRvfVQM | Sony Music India | Mera Banega Tu - Official Video \| Liger \| Vijay Deverakonda, Ananya Panday \|Tanishk, Kunaal, Lakshay
+- Jind Meriye | Jersey: kX7faWGIT90 | Zee Music Company | Jind Meriye - Jersey \| Shahid Kapoor, Mrunal Thakur \|Sachet-Parampara, Javed Ali\|Shellee\|Gowtam T
+- Aayi Aayi Bhoot Police | Bhoot Police: coZHJWeykrM | Tips Official | Aayi Aayi Bhoot Police \| Saif Ali Khan, Arjun K, Jacqueline \| Vishal Dadlani, Sunidhi \| Sachin-Jigar
+- Leharaayi | Most Eligible Bachelor: lWc1LVIuySA | Aditya Music | \#Leharaayi Full Video \| Most Eligible Bachelor \| Akhil,Pooja Hegde \| Gopi Sundar \| Telugu Love Songs
+- Todun Taak | Toofaan: Ee228eqx3RY | Zee Music Company | Todun Taak \| Toofaan \| Farhan Akhtar & Mrunal Thakur \| D’Evil \| Dub Sharma
+- Poori Gal Baat | Single: 0yjnZr506cE | Zee Music Company | Poori Gal Baat \| Tiger Shroff & Mouni Roy \| Prem & Hardeep, Ranbir Singh, Arjun\| Zee Music Originals
+- Tattoo Waaliye | Bunty Aur Babli 2: uc82PDg0MwM | YRF | Tattoo Waaliye Song \| Bunty Aur Babli 2 \| Saif, Rani, Siddhant, Sharvari \| Neha, Pardeep \| S-E-L, AB
+- Badhaai Do | Badhaai Do: pM-WFEo\_h44 | Zee Music Company | Badhaai Do - Title Track \| RajKummar Rao & Bhumi Pednekar \| Nakash Aziz \| Tanishk Bagchi \| Vayu
+- Jo Tum Aa Gaye Ho | Toofaan: RqE4gcrlMvU | Zee Music Company | Jo Tum Aa Gaye Ho - Toofaan \| Farhan Akhtar,Mrunal T\|Arijit Singh\|Samuel,Akanksha\|Javed Akhtar,Manoj
+- Raat Gayi So Baat Gayi | Bhoot Police: k8FZJw04PQY | Tips Official | Raat Gayi So Baat Gayi \| Bhoot Police \| Saif Ali Khan \| Jacqueline \| Vishal D \| Asees \| Sachin-Jigar
+- Jee Ni Karda | Sardar Ka Grandson: 4EpiPIsUFvA | T-Series | Jee Ni Karda Video \| Sardar Ka Grandson \| Arjun Kapoor, Rakul Preet \|Jass Manak,Manak -E , Tanishk B
+- Parinda | Saina: 1JPlmLKsrB4 | T-Series | Saina: Parinda \(Saina's Anthem\) Full Video Song \| Amaal Mallik \| Parineeti Chopra \| Manoj Muntashir
+- Rihaayi De | Mimi: YQpAJ319Np4 | Sony Music India | Rihaayi De – Official Video \| Mimi \| Kriti Sanon, Pankaj Tripathi \| @ARRahman \| Amitabh B.
+- Dil Dhak Dhak Dhak Karta Hai | Doctor G: ZsSOiSmNWr0 | Zee Music Company | Dil Dhak Dhak Karta Hai - Doctor G \| Ayushmann K, Rakul P \| Raj Barman, Sakshi H, Amjad Nadeem Aamir
+- Thaan Liya | Dasvi: SLDr0MhCS8g | Zee Music Company | Thaan Liya - Dasvi \| Abhishek Bachchan, Yami G, Nimrat K\| Sachin-Jigar,Sukhwinder S,Tanishkaa,Ashish
+- Ay Pilla | Love Story: JaMq4zMBc-A | Aditya Music | \#AyPilla Full Video Song \| Love Story Songs \| Naga Chaitanya,Sai Pallavi \| Telugu Melody Songs
+- Fakeeran | Single: lQIqH1KAwl4 | T-Series | Fakeeran \(Video\) Mouni Roy \| Sagar Midda \| Tanishk Bagchi \| Zahrah S Khan \| Arvindr K \| Bhushan K
+- Pelli SandaD \(Title Song\) | Pelli SandaD: WpdEJsC4xGo | Aditya Music | Pelli SandaD Title Song \| Roshann , SreeLeela \| M. M. Keeravani \| K Raghavendra Rao \| Telugu Songs
+- Zidd | Rashmi Rocket: FrPfnQn\_-cw | Zee Music Company | Zidd - Full Video \| Rashmi Rocket \| Taapsee Pannu \| Nikhita Gandhi \| Amit Trivedi \| Kausar Munir
+- Miss Hairan | Heropanti 2: eKzE2JbIIIg | T-Series | Miss Hairan Song: HEROPANTI 2 \| Tiger Tara@ARRahmanNisa Shetty Mehboob Sajid N Bhushan KAhmed K
+- Tumbe Te Zumba | Chandigarh Kare Aashiqui: O3F6zosSfZU | T-Series | Tumbe Te Zumba Song \| Chandigarh Kare Aashiqui \| Ayushmann K, Vaani K \| Sukhwinder S \| Sachin-Jigar
+- Aashiqui | Cirkus: JJwllXK\_CAc | T-Series | Aashiqui \(Video\) Cirkus \| Rohit Shetty, Ranveer Singh, Pooja, Jacqueline \| Badshah, Hiten, Amrita
+- Heer Ranjhana | Bachchhan Paandey: 1Daf3HwOHus | T-Series | Heer Raanjhana Song: Bachchhan Paandey \| Akshay, Jacqueline Arijit, Shreya Amaal M Sajid N Farhad S
+- Tur Kalleyan | Laal Singh Chaddha: fgUqudEc3T8 | T-Series | Tur Kalleyan\(Video\)-Laal Singh Chaddha \|Aamir,Kareena \| Pritam,Arijit,Shadab,Altamash,Amitabh,Advait
+- Break Up | Rowdy Boys: HALMXt4\_OiI | Aditya Music | Break Up Song Full Video Song \| Rowdy Boys Songs \| Ashish, Anupama \| DSP \|Harsha Konuganti \|Dil Raju
+- Yedurangula Vaana | 18 Pages: hOLw-mkSnHs | Aditya Music | Yedurangula Vaana Full Video Song \| 18 Pages Songs \| Nikhil, Anupama \| Sid Sriram \| Gopi Sundar
+- Ghani Cool Chori | Rashmi Rocket: hCoKEbr1pBw | Zee Music Company | Ghani Cool Chori - Rashmi Rocket \| Taapsee Pannu \| Bhoomi Trivedi \| Amit Trivedi \| Kausar Munir
+- Mazey Mein | Friday Night Plan: aQfYjPCLIVE | Zee Music Company | Mazey Mein \| Friday Night Plan \| Babil Khan, Juhi Chawla, Amrith J \| When Chai Met Toast, Siddhant K
+- Draamebaaz | Single: Sl4-yut64eQ | Zee Music Company | Draamebaaz \| Dill Bill \| Warina Hussain, Ishaan A Khanna \| Arko Ft. Raj Barman \| Lyrical
+- Hari Hari Bol | Single: z9jAf3MYhss | Zee Music Company | Hari Hari Bol - Full Video \| Hema Malini \| Kavi Narayan Agrawal \| Vivek Prakash
+- Truth Ya Jhooth | Gaslight: -8qaHQ4a1CY | Tips Official | Truth Ya Jhooth \| Gaslight \| Sara Ali Khan \| Vikrant Massey \| Chitrangada Singh \| @JioHotstar
+- Gheun Taak | Sajini Shinde Ka Viral Video: -VcFHgc5eR4 | Zee Music Company | Gheun Taak \| Sajini Shinde Ka Viral Video \| Nimrat K, Radhika M \| SlowCheeta, Shwetang S & Pratiksha
+- Pandora Ka Dabba | Friday Night Plan: 1Ygj5Ggtrhc | Zee Music Company | Pandora Ka Dabba \| Friday Night Plan \| Babil Khan, Juhi Chawla, Amrith Jayan \| Piyush Kapoor \| Skrat
+- Give Me One More Chance | Jubilee: Tv1TrcAXJ9Y | T-Series | Give Me One More Chance \| Jubilee \(OBS\) Prime Video \| Alokananda Dasgupta \| Aditi RH, Aparshakti K
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -2147,9 +2262,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Chaiyya Chaiyya | Dil Se..: Removed by hand after review.
 - Munni Badnaam Hui | Dabangg: No candidate passed channel, identity, duration and embed checks.
 - Pandeyjee Seeti | Dabangg 2: No candidate passed channel, identity, duration and embed checks.
-- Aap Jaisa Koi | An Action Hero: No candidate passed channel, identity, duration and embed checks.
 - Ek Toh Kum Zindagani | Marjaavaan: No candidate passed channel, identity, duration and embed checks.
-- Kusu Kusu | Satyameva Jayate 2: No candidate passed channel, identity, duration and embed checks.
 - Chura Ke Dil Mera | Main Khiladi Tu Anari: No candidate passed channel, identity, duration and embed checks.
 - UP Bihar Lootne | Shool: No candidate passed channel, identity, duration and embed checks.
 - Dil Ne Yeh Kaha Hai Dil Se | Dhadkan: No candidate passed channel, identity, duration and embed checks.
@@ -2172,8 +2285,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Paro | Pyaar Ka Punchnama 2: No candidate passed channel, identity, duration and embed checks.
 - Dhagala Lagali | Dream Girl: No candidate passed channel, identity, duration and embed checks.
 - Slow Motion | Bharat: No candidate passed channel, identity, duration and embed checks.
-- Aabaad Barbaad | Ludo: No candidate passed channel, identity, duration and embed checks.
-- Hardum Humdum | Ludo: No candidate passed channel, identity, duration and embed checks.
 - Gilehriyaan | Dangal: No candidate passed channel, identity, duration and embed checks.
 - Tittar Bittar | Meenakshi Sundareshwar: No candidate passed channel, identity, duration and embed checks.
 - Mehendi Lagaungi | Pagglait: No candidate passed channel, identity, duration and embed checks.
@@ -2198,13 +2309,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Bheegi Bheegi | Gangster: No candidate passed channel, identity, duration and embed checks.
 - Oh Gujariya | Queen: No candidate passed channel, identity, duration and embed checks.
 - Jaaneman Aah | Dishoom: No candidate passed channel, identity, duration and embed checks.
-- DaFa Kar | Heropanti 2: No candidate passed channel, identity, duration and embed checks.
-- Jalwanuma | Heropanti 2: No candidate passed channel, identity, duration and embed checks.
-- Akdi Pakdi | Liger: No candidate passed channel, identity, duration and embed checks.
-- Chaka Chak | Atrangi Re: No candidate passed channel, identity, duration and embed checks.
-- Rait Zara Si | Atrangi Re: No candidate passed channel, identity, duration and embed checks.
 - Qaafirana | Kedarnath: No candidate passed channel, identity, duration and embed checks.
-- Bhool Bhulaiyaa 2 Title Track | Bhool Bhulaiyaa 2: No candidate passed channel, identity, duration and embed checks.
 - Burj Khalifa | Laxmii: No candidate passed channel, identity, duration and embed checks.
 - Jeeta Tha Jiske Liye | Dilwale: No candidate passed channel, identity, duration and embed checks.
 - Yeh Raat Aur Yeh Doori | Andaz Apna Apna: No candidate passed channel, identity, duration and embed checks.
@@ -2230,7 +2335,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Dramebaaz | Nautanki Saala\!: No candidate passed channel, identity, duration and embed checks.
 - Tujhse Juda Juda | Ishqedarriyaan: No candidate passed channel, identity, duration and embed checks.
 - Mohabbat Yeh Ho Jaaye To | Ishqedarriyaan: No candidate passed channel, identity, duration and embed checks.
-- Har Funn Maula | Koi Jaane Na: No candidate passed channel, identity, duration and embed checks.
 - Zilla Hilela | Jabariya Jodi: No candidate passed channel, identity, duration and embed checks.
 - Sajna Ve Sajna Ve | Mickey Virus: No candidate passed channel, identity, duration and embed checks.
 - Enna Solla | Thanga Magan: No candidate passed channel, identity, duration and embed checks.
@@ -2302,7 +2406,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Ranguladdhukunna | Rang De: No candidate passed channel, identity, duration and embed checks.
 - Nee Chuttu Chuttu | Skanda: No candidate passed channel, identity, duration and embed checks.
 - Gandarabai | Skanda: No candidate passed channel, identity, duration and embed checks.
-- Madhura Nagarilo | Pelli SandaD: No candidate passed channel, identity, duration and embed checks.
 - Jaana Samjho Na | Bhool Bhulaiyaa 3: No candidate passed channel, identity, duration and embed checks.
 - Kanchana Mala | Balupu: No candidate passed channel, identity, duration and embed checks.
 - Pilla Nuvvu Leni Jeevitham | Gabbar Singh: Removed by hand after review.
@@ -2463,9 +2566,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Deewaniyat | Ek Deewane Ki Deewaniyat: No candidate passed channel, identity, duration and embed checks.
 
 ## Dropped artists (fewer than 3 resolved songs)
-- Neetu Singh (stars): 1
+- Neetu Singh (stars): 2
 - Shamita Shetty (stars): 1
-- Diana Penty (stars): 1
 - Ayesha Takia (stars): 1
 - Lauren Gottlieb (stars): 2
 - Neelam Kothari (stars): 1
