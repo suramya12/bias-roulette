@@ -5,7 +5,7 @@
 //   videos   an id has the form of a YouTube id, and no two songs share one
 //   titles   a title is the name of the song: no "(Official Video)", no "M/V", no name of a channel
 //   names    every song that can be won says whose it is, and everybody on the dial has a name of their own and a song
-//   photos   the name of the maker, the licence and a page to look it up; and it is the photo of somebody on this side
+//   photos   the name of the maker, the licence and a page to look it up
 //   sets     every song of every set can be won, so every set can be finished
 //   cards    nothing that could be won in the last release is gone: somebody has it in the Collection
 //   counts   data/landing.json, which the home page shows, has the numbers of today (npm run landing)
@@ -51,7 +51,6 @@ export function checkSide(side, data, portraits, before = { artists: [], songs: 
   for (const artist of data.artists) for (const id of artist.songs) if (!seen.has(id)) say('names:', artist.name, 'has a song that is not in the list:', id);
   if (new Set(data.songs.map((s) => s.o)).size < seen.size) say('names: two songs share a place in the chart');
   for (const [name, photo] of Object.entries(portraits)) {
-    if (!known.has(name)) say('photos:', name, 'is nobody of this side');
     if (!photo.img) say('photos:', name, 'has no picture');
     const missing = [!photo.author?.trim() && 'its maker', !photo.license?.trim() && 'its licence', !safeUrl(photo.page, CREDIT_HOSTS) && 'a page to look it up'].filter(Boolean);
     if (missing.length) say('photos:', name, 'does not name', missing.join(' and '));
@@ -59,6 +58,8 @@ export function checkSide(side, data, portraits, before = { artists: [], songs: 
   for (const id of before.songs.split(' ').filter((one) => one && !winnable.has(one) && !gone[one])) say('cards: a song of the last release cannot be won any more:', id);
   for (const name of before.artists.filter((one) => !names.has(one) && !gone[one])) say('cards: not on the dial any more:', name);
   const nobody = data.songs.length - songs.length;
+  const strangers = Object.keys(portraits).filter((name) => !known.has(name)).length;
+  if (strangers) notes.push(`Photos of people who have no song here: ${strangers}. The site leaves them out.`);
   if (nobody) notes.push(`${nobody} of ${data.songs.length} songs are of nobody on the dial and not in the Top 100. Nobody can win them, and the site leaves them out.`);
   return { problems: problems.map((text) => `${side}: ${text}`), notes: notes.map((text) => `${side}: ${text}`), winnable, artists: artists.length, songs: songs.length };
 }

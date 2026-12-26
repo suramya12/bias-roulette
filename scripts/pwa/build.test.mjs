@@ -174,7 +174,8 @@ test('the build stops at an import it cannot follow', async (t) => {
 
 test('the public site has no word about programs that belong to this repository only', () => {
   for (const [file, body] of site.files) {
-    if (typeof body === 'string') assert.doesNotMatch(body, /companion|yt-dlp/i, file);
+    // A song or a photographer may be called anything: in the data only the name of the tool counts.
+    if (typeof body === 'string') assert.doesNotMatch(body, /\bdata\//.test(file) ? /yt-dlp/i : /companion|yt-dlp/i, file);
   }
 });
 

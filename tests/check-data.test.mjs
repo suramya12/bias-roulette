@@ -43,15 +43,14 @@ test('a photo without its maker, licence or page is found', () => {
   assert.match(problems(() => {}, { Ann: { ...photo, author: ' ' } }).join(), /photos: Ann does not name its maker$/);
   assert.match(problems(() => {}, { Ann: { img: photo.img } }).join(), /its maker and its licence and a page to look it up/);
   assert.match(problems(() => {}, { Ann: { ...photo, page: 'https://example.com/a.jpg' } }).join(), /a page to look it up/);
-  assert.match(problems(() => {}, { Nobody: photo }).join(), /photos: Nobody is nobody of this side/);
 });
 
-test('songs of nobody are told, and are no mistake', () => {
+test('songs and photos of nobody are told, and are no mistake', () => {
   const now = data();
   now.songs.push({ id: 'ddddddddddd', t: 'Four', by: 'X', o: 101, v: 1 });
-  const { problems: found, notes } = checkSide('pop', now, {}, before);
-  assert.deepEqual([found, notes.length], [[], 1]);
-  assert.match(notes[0], /1 of 4 songs are of nobody/);
+  const { problems: found, notes } = checkSide('pop', now, { Nobody: photo }, before);
+  assert.deepEqual([found, notes.length], [[], 2]);
+  assert.match(notes.join(), /Photos of people who have no song here: 1\..*1 of 4 songs are of nobody/);
 });
 
 test('a set that cannot be finished is found', () => {
