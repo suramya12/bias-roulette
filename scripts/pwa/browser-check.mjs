@@ -65,7 +65,9 @@ const checks = {
     assert.equal(await page.eval('document.querySelector("#colCount").textContent'), '1', 'the collection is still there');
     const ids = await Promise.all([one, two, three].map(id));
     await page.until(`caches.keys().then((names) => names.some((name) => name.endsWith('${ids[1]}')))`);
-    await page.until(`(async () => (await fetch('../sw.js').then((r) => r.text())).includes('${ids[1]}') && (await navigator.serviceWorker.getRegistration()).waiting === null && (await navigator.serviceWorker.getRegistration()).installing === null)()`);
+    // Asked of the browser, not with a request: one every 50 ms would keep the old worker busy, and the new one waits until it is idle.
+    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting }) => !installing && !waiting)`);
+    assert.ok(await page.eval(`fetch('../sw.js').then((r) => r.text()).then((text) => text.includes('${ids[1]}'))`), 'the new worker is on the site');
     assert.deepEqual(await ACTIVE(page), ids.slice(0, 2), 'the build before is kept for open tabs');
     assert.equal(await other.eval(`fetch(${JSON.stringify(old)}).then((r) => r.status)`), 200, 'an open tab still gets its old files');
     assert.equal((await fetch(old)).status, 404, 'which the site itself no longer has');
