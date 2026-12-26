@@ -354,7 +354,7 @@ STARS,Sara Ali Khan,Rait Zara Si,Atrangi Re,2021,"Arijit Singh, Shashaa Tirupati
 STARS,Sara Ali Khan,Phir Aur Kya Chahiye,Zara Hatke Zara Bachke,2023,Arijit Singh,Sachin-Jigar,"Vicky Kaushal, Sara Ali Khan"
 STARS,Sara Ali Khan,Tere Vaaste,Zara Hatke Zara Bachke,2023,"Varun Jain, Sachin-Jigar, Shadab Faridi, Altamash Faridi",Sachin-Jigar,"Vicky Kaushal, Sara Ali Khan"
 STARS,Sara Ali Khan,Sweetheart,Kedarnath,2018,Dev Negi,Amit Trivedi,"Sushant Singh Rajput, Sara Ali Khan"
-STARS,Sara Ali Khan,Qaafirana,Kedarnath,2018,"Arijit Singh, Nikhita Gandhi",Amit Trivedi,"Sushant Singh Rajput, Sara Ali Khan"
+STARS,Sara Ali Khan,Qaafirana,Kedarnath,2018,"Arijit Singh, Nikhita Gandhi",,"Sushant Singh Rajput, Sara Ali Khan"
 STARS,Sara Ali Khan,Shayad,Love Aaj Kal,2020,Arijit Singh,Pritam,"Kartik Aaryan, Sara Ali Khan, Arushi Sharma"
 STARS,Sara Ali Khan,Haan Main Galat,Love Aaj Kal,2020,"Arijit Singh, Shashwat Singh",Pritam,"Kartik Aaryan, Sara Ali Khan"
 STARS,Kiara Advani,Raataan Lambiyan,Shershaah,2021,"Jubin Nautiyal, Asees Kaur",Tanishk Bagchi,"Sidharth Malhotra, Kiara Advani"
@@ -636,7 +636,7 @@ STARS,Jacqueline Fernandez,Aapka Kya Hoga Janabe Ali,Housefull,2010,"Mika Singh,
 STARS,Jacqueline Fernandez,Yaar Na Miley,Kick,2014,"Yo Yo Honey Singh, Jasmine Sandlas",Yo Yo Honey Singh,"Salman Khan, Jacqueline Fernandez"
 STARS,Kareena Kapoor Khan,You Are My Soniya,Kabhi Khushi Kabhie Gham...,2001,"Sonu Nigam, Alka Yagnik",Sandesh Shandilya,"Hrithik Roshan, Kareena Kapoor Khan"
 STARS,Nushrratt Bharuccha,Subah Subah,Sonu Ke Titu Ki Sweety,2018,"Arijit Singh, Prakriti Kakar",Amaal Mallik,"Kartik Aaryan, Nushrratt Bharuccha, Sunny Singh"
-STARS,Nushrratt Bharuccha,Ik Mulaqaat,Dream Girl,2019,"Altamash Faridi, Palak Muchhal",Meet Bros,"Ayushmann Khurrana, Nushrratt Bharuccha"
+STARS,Nushrratt Bharuccha,Ik Mulaqaat,Dream Girl,2019,"Altamash Faridi, Palak Muchhal",,"Ayushmann Khurrana, Nushrratt Bharuccha"
 STARS,Nushrratt Bharuccha,Sharabi,Pyaar Ka Punchnama 2,2015,"Sharib, Toshi, Raja Hasan",Sharib-Toshi,"Kartik Aaryan, Nushrratt Bharuccha, Sunny Singh, Sonnalli Seygall"
 STARS,Disha Patani,Jab Tak,M.S. Dhoni: The Untold Story,2016,Armaan Malik,Amaal Mallik,"Sushant Singh Rajput, Disha Patani"
 STARS,Sanya Malhotra,Haanikaarak Bapu,Dangal,2016,"Sarwar Khan, Sartaz Khan Barna",Pritam,"Aamir Khan, Zaira Wasim, Suhani Bhatnagar, Fatima Sana Shaikh, Sanya Malhotra"
@@ -772,7 +772,7 @@ STARS,Malavika Mohanan,Polladha Ulagam,Maaran,2022,"Dhanush, Arivu",G.V. Prakash
 STARS,Malavika Mohanan,Saathiya,Yudhra,2024,"Vishal Mishra, Pratibha Singh Baghel",Shankar-Ehsaan-Loy,"Siddhant Chaturvedi, Malavika Mohanan"
 STARS,Malavika Mohanan,Sohni Kida,Yudhra,2024,"Jaz Dhami, Jyotica Tangri",Prem-Hardeep,"Siddhant Chaturvedi, Malavika Mohanan"
 STARS,Malavika Mohanan,Ta Takkara,Thangalaan,2024,"G.V. Prakash Kumar, Dhee",G.V. Prakash Kumar,"Vikram, Malavika Mohanan"
-STARS,Nora Fatehi,Nachi Nachi,Street Dancer 3D,2020,"Neeti Mohan, Dhvani Bhanushali, Millind Gaba",Sachin-Jigar,"Varun Dhawan, Shraddha Kapoor, Nora Fatehi"
+STARS,Nora Fatehi,Nachi Nachi,Street Dancer 3D,2020,"Neeti Mohan, Dhvani Bhanushali, Millind Gaba",Sachin–Jigar,"Varun Dhawan, Shraddha Kapoor, Nora Fatehi"
 STARS,Nora Fatehi,Pachtaoge,Jaani Ve,2019,Arijit Singh,B Praak,"Vicky Kaushal, Nora Fatehi"
 STARS,Jacqueline Fernandez,Party On My Mind,Race 2,2013,"KK, Shefali Alvares, Yo Yo Honey Singh",Pritam,"Saif Ali Khan, Deepika Padukone, John Abraham, Jacqueline Fernandez"
 STARS,Jacqueline Fernandez,Genda Phool,Genda Phool,2020,"Badshah, Payal Dev","Badshah, Payal Dev","Badshah, Jacqueline Fernandez"
@@ -2055,13 +2055,13 @@ STARS,Sonakshi Sinha,Satyamev Jayate,Nikita Roy,2025,"Abhinav Shekhar, Pallavi C
 STARS,Anupama Parameswaran,Yegareyi Nee Rekkale,Paradha,2025,Ritesh G. Rao,Gopi Sundar,"Anupama Parameswaran, Darshana Rajendran"
 STARS,Elli AvrRam,Habibi,Single,2025,"Rahat Fateh Ali Khan, Salim–Sulaiman",,Elli AvrRam
 STARS,Dia Mirza,Na Marte Hum,Single,2025,Asha Bhosle,,Dia Mirza
-STARS,Anushka Shetty,Nee Savasam,Ghaati,2025,,Nagavelli Vidya Sagar,"Anushka Shetty, Vikram Prabhu"
-STARS,Mahima Chaudhry,Jud Gai Doriyaan,Durlabh Prasad Ki Dusri Shadi,2025,,Anurag Saikia,"Mahima Chaudhry, Sanjay Mishra, Mahima Chaudhary"
-STARS,Meenakshi Chaudhary,Lallayi Lallayi,Sankranthiki Vasthunam,2025,,Bheems Ceciroleo,"Meenakshi Chaudhary, Venkatesh, Aishwarya Rajesh"
+STARS,Anushka Shetty,Nee Savasam,Ghaati,2025,"Sri Sowmya Varanasi, Harini Ivaturi, Gomathi Iyer",Nagavelli Vidya Sagar,"Anushka Shetty, Vikram Prabhu"
+STARS,Mahima Chaudhry,Jud Gai Doriyaan,Durlabh Prasad Ki Dusri Shadi,2025,"Romy, Harsha Bachchan",Anurag Saikia,"Mahima Chaudhry, Sanjay Mishra, Mahima Chaudhary"
+STARS,Meenakshi Chaudhary,Lallayi Lallayi,Sankranthiki Vasthunam,2025,Harsha,Bheems Ceciroleo,"Meenakshi Chaudhary, Venkatesh, Aishwarya Rajesh"
 STARS,Bhagyashri Borse,Kaatuka Kannulavo,Kaantha,2025,Sreerama Chandra,,"Bhagyashri Borse, Dulquer Salman, Rana Daggubati"
 STARS,Bhagyashri Borse,Kaalipoye Kaavyam,Kaantha,2025,Kaala Bhairava,,"Bhagyashri Borse, Dulquer Salman, Rana Daggubati"
-STARS,Anushka Shetty,Legend of Ghaati,Ghaati,2025,,Nagavelli Vidya Sagar,"Anushka Shetty, Vikram Prabhu"
-STARS,Bhagyashri Borse,Ezhu Ezhu,Andhra King Taluka,2025,,Vivek–Mervin,"Bhagyashri Borse, Ram Pothineni"
+STARS,Anushka Shetty,Legend of Ghaati,Ghaati,2025,"Dinker Kalvala, Harika Narayan",Nagavelli Vidya Sagar,"Anushka Shetty, Vikram Prabhu"
+STARS,Bhagyashri Borse,Ezhu Ezhu,Andhra King Taluka,2025,Vallavan,Vivek–Mervin,"Bhagyashri Borse, Ram Pothineni"
 STARS,Anupama Parameswaran,Velugunu Chooputhundho,Paradha,2025,Darshana,Gopi Sundar,"Anupama Parameswaran, Darshana Rajendran"
 STARS,Anupama Parameswaran,Neelum Thirikal,JSK: Janaki V v/s State of Kerala,2025,"Gireesh Narayanan, Reshma Raghavendra, Amrita Jayakumar",Gireesh Narayanan,"Anupama Parameswaran, Suresh Gopi"
 STARS,Anupama Parameswaran,Sayakam,JSK: Janaki V v/s State of Kerala,2025,"Vaikom Vijayalakshmi, Reshma Raghavendra, Gireesh Narayanan",Gireesh Narayanan,"Anupama Parameswaran, Suresh Gopi"
@@ -2069,15 +2069,15 @@ STARS,Anupama Parameswaran,Oh Abalai,Paradha,2025,Darshana,Gopi Sundar,"Anupama 
 STARS,Janhvi Kapoor,Sunn Mere Yaar Ve,Param Sundari,2025,"Aditya Rikhari, Sachin–Jigar",Sachin–Jigar,"Janhvi Kapoor, Sidharth Malhotra"
 STARS,Rashmika Mandanna,Laayi Le,The Girlfriend,2025,Kapil Kapilan,,Rashmika Mandanna
 STARS,Kajal Aggarwal,Iduva En Bhoomi,Paris Paris,2025,"Shashaa Tirupati, Nikhita Gandhi",Amit Trivedi,Kajal Aggarwal
-STARS,Raai Laxmi,Sendoora Poove,Janata Bar,2025,,,Raai Laxmi
+STARS,Raai Laxmi,Sendoora Poove,Janata Bar,2025,Raghavendra Saraswathula,Vinod Yagamanya,Raai Laxmi
 STARS,Anupama Parameswaran,Rise From Fire,JSK: Janaki V v/s State of Kerala,2025,Sarath Santosh,Ghibran,"Anupama Parameswaran, Suresh Gopi"
 STARS,Kajal Aggarwal,Annachi Kondadu,Paris Paris,2025,"Jassie Gift, Ananya Bhat, Suhas Sawan, Arun HK)",Amit Trivedi,Kajal Aggarwal
-STARS,Bhagyashri Borse,Head Bush,Andhra King Taluka,2025,,Vivek–Mervin,"Bhagyashri Borse, Ram Pothineni"
+STARS,Bhagyashri Borse,Head Bush,Andhra King Taluka,2025,Vallavan,Vivek–Mervin,"Bhagyashri Borse, Ram Pothineni"
 STARS,Samantha Ruth Prabhu,Jaagratha,Subham,2025,"AsurA, Nawab Gang",,Samantha Ruth Prabhu
 STARS,Bhagyashri Borse,Untold Emotions,Andhra King Taluka,2025,Swarag Keerthan,Vivek–Mervin,Bhagyashri Borse
 STARS,Neeru Bajwa,Boliyan,Madhaniyan,2025,,,Neeru Bajwa
 STARS,Yami Gautam,Dil Tod Gaya Tu,Haq,2025,Vishal Mishra,,"Yami Gautam, Yami Gautam Dhar, Emraan Hashmi"
-STARS,Bhagyashri Borse,Podhum Idhu Podhum,Andhra King Taluka,2025,,Vivek–Mervin,Bhagyashri Borse
+STARS,Bhagyashri Borse,Podhum Idhu Podhum,Andhra King Taluka,2025,Vikram,Vivek–Mervin,Bhagyashri Borse
 STARS,Alia Bhatt,Ve Kamleya,Rocky Aur Rani Kii Prem Kahaani,2023,"Arijit Singh, Shreya Ghoshal, Shadab Faridi, Altamash Faridi",Pritam,"Alia Bhatt, Ananya Panday, Ranveer Singh"
 STARS,Ananya Panday,Ve Kamleya,Rocky Aur Rani Kii Prem Kahaani,2023,"Arijit Singh, Shreya Ghoshal, Shadab Faridi, Altamash Faridi",Pritam,"Alia Bhatt, Ananya Panday, Ranveer Singh"
 STARS,Nora Fatehi,Achha Sila Diya,Single,2023,B Praak,,Nora Fatehi
@@ -2191,7 +2191,7 @@ STARS,Sonam Bajwa,Jaatni,Kudi Haryane Val Di,2024,Raj Mawar,Gulshan Sharma,"Sona
 STARS,Nia Sharma,Daiyya Daiyya,Hunter Tootega Nahi Todega,2023,"Suniel Shetty, Neha Kakkar",,Nia Sharma
 STARS,Neeru Bajwa,Moh Ey Purana,Shayar,2024,Satinder Sartaaj,,Neeru Bajwa
 STARS,Malavika Mohanan,Sohni Lagdi,Yudhra,2024,"Jaz Dhami, Sonna Rele",Prem–Hardeep,"Malavika Mohanan, Siddhant Chaturvedi"
-STARS,Shehnaaz Gill,Sunrise G Thing,Single,2024,Guru Randhawa,,Shehnaaz Gill
+STARS,Shehnaaz Gill,Sunrise,Single,2024,Guru Randhawa,,Shehnaaz Gill
 STARS,Warina Hussain,Tere Naina,Dill Bill,2023,Raj Barman,,Warina Hussain
 STARS,Sonam Bajwa,Chann Russeya,Kudi Haryane Val Di,2024,"Ammy Virk, Komal Choudhary",VRakx music,"Sonam Bajwa, Ammy Virk"
 STARS,Neeru Bajwa,Je Main Rab Hunda,Jatt & Juliet 3,2024,Bilal Saeed,Jaani,"Neeru Bajwa, Diljit Dosanjh"
@@ -2288,7 +2288,7 @@ STARS,Triptii Dimri,Haule Haule,Bad Newz,2024,Jubin Nautiyal,Rochak Kohli,"Tript
 STARS,Disha Patani,Kanga Kanguva,Kanguva,2024,"Devi Sri Prasad, Arunraja Kamaraj, Vedala Hemachandra, Vishal Dadlani",Devi Sri Prasad,"Disha Patani, Suriya"
 STARS,Nazriya Nazim,Priya Lokame,Sookshmadarshini,2024,Sooraj Santhosh,Christo Xavier,"Nazriya Nazim, Basil Joseph"
 STARS,Janhvi Kapoor,Ranjhana,Mr. & Mrs. Mahi,2024,"Kavita Seth, Laqshay Kapoor",Dhrruv Dhalla,Janhvi Kapoor
-STARS,Mouni Roy,Class,Showtime,2024,"Badshah, Nikhita Gandhi",,Mouni Roy
+STARS,Mouni Roy,Class,Showtime,2024,"Diesby, Badshah, Nikhita Gandhi",,Mouni Roy
 STARS,Nia Sharma,Hairaan,Single,2024,Javed Ali,,Nia Sharma
 STARS,Mrunal Thakur,Madhuramu Kadha,The Family Star,2024,Shreya Ghoshal,Gopi Sundar,"Mrunal Thakur, Vijay Deverakonda"
 STARS,Urvashi Rautela,Shankhnad,JNU: Jahangir National University,2024,Kailash Kher,,Urvashi Rautela
@@ -2676,7 +2676,7 @@ STARS,Kiara Advani,Kyaa Baat Haii 2.0,Govinda Naam Mera,2022,"Harrdy Sandhu, Nik
 STARS,Kiara Advani,Rangisari,Jugjugg Jeeyo,2022,"Kanishk Seth, Kavita Seth","Kanishk Seth, Kavita Seth","Kiara Advani, Neetu Singh, Anil Kapoor, Neetu Kapoor, Varun Dhawan"
 STARS,Neetu Singh,Rangisari,Jugjugg Jeeyo,2022,"Kanishk Seth, Kavita Seth","Kanishk Seth, Kavita Seth","Kiara Advani, Neetu Singh, Anil Kapoor, Neetu Kapoor, Varun Dhawan"
 STARS,Kriti Sanon,Saare Bolo Bewafa,Bachchhan Paandey,2022,B Praak,Jaani,"Kriti Sanon, Akshay Kumar"
-STARS,Rashmika Mandanna,Jokke Jokke Meke,Pushpa: The Rise,2021,Vijay Prakash,Devi Sri Prasad,"Rashmika Mandanna, Allu Arjun"
+STARS,Rashmika Mandanna,Daakko Daakko Meka,Pushpa: The Rise,2021,Shivam,Devi Sri Prasad,"Rashmika Mandanna, Allu Arjun"
 STARS,Katrina Kaif,Mere Yaaraa,Sooryavanshi,2021,"Arijit Singh, Neeti Mohan",,"Katrina Kaif, Akshay Kumar"
 STARS,Alia Bhatt,Dance Ka Bhoot,Brahmastra: Part One - Shiva,2022,Arijit Singh,Pritam,"Alia Bhatt, Amitabh Bachchan, Ranbir Kapoor"
 STARS,Kriti Sanon,Meri Jaan Meri Jaan,Bachchhan Paandey,2022,B Praak,B Praak,"Kriti Sanon, Akshay Kumar"
@@ -2795,7 +2795,7 @@ STARS,Shraddha Kapoor,High Rated Gabru,Nawabzaade,2018,Guru Randhawa,,"Shraddha 
 STARS,Shruti Haasan,Tenu Na Bol Pawaan,Behen Hogi Teri,2017,"Yasser Desai, Jyotica Tangri",Amjad Nadeem,"Shruti Haasan, Rajkummar Rao"
 STARS,Katrina Kaif,Nachde Ne Saare,Baar Baar Dekho,2016,"Jasleen Royal, Harshdeep Kaur, Siddharth Mahadevan",Jasleen Royal,"Katrina Kaif, Sidharth Malhotra"
 STARS,Jacqueline Fernandez,Gf Bf,Single,2016,,,Jacqueline Fernandez
-STARS,Shraddha Kapoor,Nachi Nachi,Street Dancer 3D,2020,"Neeti Mohan, Dhvani Bhanushali, Millind Gaba",Sachin-Jigar,"Nora Fatehi, Shraddha Kapoor, Varun Dhawan"
+STARS,Shraddha Kapoor,Nachi Nachi,Street Dancer 3D,2020,"Neeti Mohan, Dhvani Bhanushali, Millind Gaba",Sachin–Jigar,"Nora Fatehi, Shraddha Kapoor, Varun Dhawan"
 STARS,Alia Bhatt,Apna Time Aayega,Gully Boy,2019,"Ranveer Singh, DIVINE","Dub Sharma, DIVINE","Alia Bhatt, Ranveer Singh"
 STARS,Shraddha Kapoor,Baarish,Half Girlfriend,2017,"Ash King, Shashaa Tirupati",Tanishk Bagchi,"Shraddha Kapoor, Arjun Kapoor"
 STARS,Jacqueline Fernandez,Bad Boy,Saaho,2019,"Badshah, Neeti Mohan",Badshah,"Jacqueline Fernandez, Prabhas"
@@ -2998,3 +2998,167 @@ STARS,Janhvi Kapoor,Bhauji,Roohi,2021,Divya Kumar,,"Janhvi Kapoor, Rajkummar Rao
 STARS,Kriti Kharbanda,Hum Dono Yun Mile,14 Phere,2021,"Raajeev V. Bhalla, Riya Duggal, Rashi Harmalkar",Raajeev V. Bhalla,"Kriti Kharbanda, Vikrant Massey"
 STARS,Anupama Parameswaran,All the Ladies,Butterfly,2022,,,Anupama Parameswaran
 STARS,Tamannaah Bhatia,Seetimaarr (Title Song),Seetimaarr,2021,"Anurag Kulkarni, L. V. Revanth, Varam",Mani Sharma,"Tamannaah Bhatia, Gopichand"
+STARS,Shraddha Kapoor,Illegal Weapon 2.0,Street Dancer 3D,2020,"Jasmine Sandlas, Garry Sandhu",Tanishk Bagchi,"Shraddha Kapoor, Nora Fatehi, Varun Dhawan"
+STARS,Nora Fatehi,Illegal Weapon 2.0,Street Dancer 3D,2020,"Jasmine Sandlas, Garry Sandhu",Tanishk Bagchi,"Shraddha Kapoor, Nora Fatehi, Varun Dhawan"
+STARS,Shraddha Kapoor,Tu Hi Hai,Half Girlfriend,2017,Rahul Mishra,Rahul Mishra,"Shraddha Kapoor, Arjun Kapoor"
+STARS,Sunny Leone,Do Peg Maar,One Night Stand,2016,Neha Kakkar,,Sunny Leone
+STARS,Nora Fatehi,Baby Marvake Maanegi,Single,2017,Raftaar,,Nora Fatehi
+STARS,Kiara Advani,Urvashi,Single,2018,Yo Yo Honey Singh,,Kiara Advani
+STARS,Kriti Sanon,Lambiyaan Si Judaiyaan,Raabta,2017,"Arijit Singh, Shadaab Faridi, Altamash Faridi",,"Kriti Sanon, Sushant Singh Rajput"
+STARS,Parineeti Chopra,Maine Tujhko Dekha,Golmaal Again,2017,"Neeraj Shridhar, Sukriti Kakar",Amaal Mallik,"Parineeti Chopra, Tabu, Ajay Devgn, Arshad Warsi, Tusshar Kapoor, Shreyas Talpade"
+STARS,Tabu,Maine Tujhko Dekha,Golmaal Again,2017,"Neeraj Shridhar, Sukriti Kakar",Amaal Mallik,"Parineeti Chopra, Tabu, Ajay Devgn, Arshad Warsi, Tusshar Kapoor, Shreyas Talpade"
+STARS,Yami Gautam,Sawan Mein Lag Gayi Aag,Ginny Weds Sunny,2020,"Mika Singh, Neha Kakkar, Badshah",Payal Dev,"Yami Gautam, Vikrant Massey"
+STARS,Kiara Advani,Pehla Pyaar,Kabir Singh,2019,Armaan Malik,Vishal Mishra,"Kiara Advani, Shahid Kapoor"
+STARS,Disha Patani,Phir Kabhi,M.S. Dhoni: The Untold Story,2016,Arijit Singh,Amaal Mallik,"Disha Patani, Sushant Singh Rajput"
+STARS,Disha Patani,Har Ghoont Mein Swag,Single,2019,Badshah,,Disha Patani
+STARS,Zareen Khan,Koi Aaye Na Rabba,Daaka,2019,"Rochak Kohli, B Praak",Rochak Kohli,"Zareen Khan, Gippy Grewal"
+STARS,Kriti Sanon,Ik Vaari Aa,Raabta,2017,Arijit Singh,Pritam,"Kriti Sanon, Sushant Singh Rajput"
+STARS,Sunny Leone,Ijazat,One Night Stand,2016,Arijit Singh,,"Sunny Leone, Tanuj Virwani"
+STARS,Jacqueline Fernandez,Toota Jo Kabhi Tara,A Flying Jatt,2016,"Atif Aslam, Sumedha Karmahe",Sachin–Jigar,"Jacqueline Fernandez, Amrita Singh, Tiger Shroff"
+STARS,Amrita Singh,Toota Jo Kabhi Tara,A Flying Jatt,2016,"Atif Aslam, Sumedha Karmahe",Sachin–Jigar,"Jacqueline Fernandez, Amrita Singh, Tiger Shroff"
+STARS,Kiara Advani,Tera Ban Jaunga,Kabir Singh,2019,"Akhil Sachdeva, Tulsi Kumar",Akhil Sachdeva,"Kiara Advani, Shahid Kapoor"
+STARS,Zareen Khan,Pyaar Manga Hai,Single,2016,"Armaan Malik, Neeti Mohan",,Zareen Khan
+STARS,Kajol,Maay Bhavani,Tanhaji,2020,"Sukhwinder Singh, Shreya Ghoshal, Ajay Gogavale",Ajay–Atul,Kajol
+STARS,Anushka Shetty,Jiyo Re Bahubali,Baahubali 2: The Conclusion,2017,"Daler Mehndi, Sanjeev Chimmalgi, Ramya Behara",M. M. Keeravani,"Anushka Shetty, Prabhas"
+STARS,Katrina Kaif,Teri Khair Mangdi,Baar Baar Dekho,2016,Bilal Saeed,Bilal Saeed,"Katrina Kaif, Sidharth Malhotra"
+STARS,Alia Bhatt,Ae Watan,Raazi,2018,Arijit Singh,Shankar–Ehsaan–Loy,"Alia Bhatt, Vicky Kaushal"
+STARS,Sunny Leone,Main Adhoora,Beiimaan Love,2016,"Yasser Desai, Aakanksha Sharma",Sanjeev–Darshan,Sunny Leone
+STARS,Alia Bhatt,Sher Aaya Sher,Gully Boy,2019,DIVINE,Chandrashekar Kunder,"Alia Bhatt, Ranveer Singh, Siddhant Chaturvedi"
+STARS,Deepika Padukone,Ek Dil Ek Jaan,Padmaavat,2018,"Shivam Pathak, Mujtaba Aziz Naza",,"Deepika Padukone, Shahid Kapoor"
+STARS,Alia Bhatt,Let's Nacho,Kapoor & Sons,2016,"Badshah, Benny Dayal","Nucleya, Benny Dayal","Alia Bhatt, Sidharth Malhotra, Fawad Khan"
+STARS,Zareen Khan,Sunn Le Zara,1921,2018,Arnab Dutta,Harish Sagane,"Zareen Khan, Karan Kundra, Vikram Bhatt"
+STARS,Urvashi Rautela,Gal Ban Gayi,Single,2016,,,Urvashi Rautela
+STARS,Shraddha Kapoor,Bhankas,Baaghi 3,2020,"Bappi Lahiri, Dev Negi, Jonita Gandhi","Tanishk Bagchi, Bappi Lahiri","Shraddha Kapoor, Tiger Shroff"
+STARS,Jacqueline Fernandez,Aa To Sahi,Judwaa 2,2017,"Meet Bros, Neha Kakkar, Roach Killa",Meet Bros,"Jacqueline Fernandez, Taapsee Pannu, Varun Dhawan"
+STARS,Kriti Kharbanda,Tu Banja Gali Benaras Ki,Shaadi Mein Zaroor Aana,2017,Asit Tripathy,Rashid Khan,"Kriti Kharbanda, Rajkummar Rao"
+STARS,Parineeti Chopra,Dhoonde Akhiyaan,Jabariya Jodi,2019,"Yasser Desai, Altamash Faridi",Tanishk Bagchi,"Parineeti Chopra, Sidharth Malhotra"
+STARS,Nidhhi Agerwal,Shake Karaan,Munna Michael,2017,"Meet Bros, Kanika Kapoor",Meet Bros,Nidhhi Agerwal
+STARS,Katrina Kaif,Sau Aasmaan,Baar Baar Dekho,2016,"Armaan Malik, Neeti Mohan",Amaal Mallik,"Katrina Kaif, Sidharth Malhotra"
+STARS,Sara Ali Khan,Namo Namo,Kedarnath,2018,Amit Trivedi,,"Sara Ali Khan, Sushant Singh Rajput"
+STARS,Sara Ali Khan,Mirchi Lagi Toh New,Coolie No. 1,2020,"Kumar Sanu, Alka Yagnik",Lijo George – DJ Chetas,"Sara Ali Khan, Varun Dhawan"
+STARS,Katrina Kaif,Aithey Aa,Bharat,2019,"Akasa Singh, Neeti Mohan, Kamaal Khan",,"Katrina Kaif, Salman Khan"
+STARS,Ileana D'Cruz,Dekha Hazaro Dafaa,Rustom,2016,"Arijit Singh, Palak Muchhal",Jeet Gannguli,"Ileana D'Cruz, Akshay Kumar"
+STARS,Shraddha Kapoor,Dekhte Dekhte,Batti Gul Meter Chalu,2018,Atif Aslam,"Rochak Kohli, Nusrat Fateh Ali Khan","Shraddha Kapoor, Shahid Kapoor"
+STARS,Kriti Kharbanda,Raaz Aankhein Teri,Raaz: Reboot,2016,Arijit Singh,Jeet Gannguli,"Kriti Kharbanda, Emraan Hashmi, Gaurav Arora"
+STARS,Alia Bhatt,Aashiq Surrender Hua,Badrinath Ki Dulhania,2017,"Amaal Mallik, Shreya Ghoshal",Amaal Mallik,"Alia Bhatt, Varun Dhawan"
+STARS,Ileana D'Cruz,Bimar Dil,Pagalpanti,2019,"Jubin Nautiyal, Asees Kaur",Tanishk Bagchi,"Ileana D'Cruz, Urvashi Rautela, Kriti Kharbanda, John Abraham, Arshad Warsi, Pulkit Samrat"
+STARS,Kriti Sanon,Photo,Luka Chuppi,2019,Karan Sehmbi,Tanishk Bagchi,"Kriti Sanon, Kartik Aaryan"
+STARS,Sonam Kapoor,Main Badhiya Tu Bhi Badhiya,Sanju,2018,"Sonu Nigam, Sunidhi Chauhan",Rohan-Rohan,"Sonam Kapoor, Ranbir Kapoor"
+STARS,Taapsee Pannu,Rozana,Naam Shabana,2017,Shreya Ghoshal,Rochak Kohli,Taapsee Pannu
+STARS,Alia Bhatt,Kalank (Title Track),Kalank,2019,Arijit Singh,,"Alia Bhatt, Madhuri Dixit, Sonakshi Sinha, Varun Dhawan, Aditya Roy Kapoor, Sanjay Dutt"
+STARS,Madhuri Dixit,Kalank (Title Track),Kalank,2019,Arijit Singh,,"Alia Bhatt, Madhuri Dixit, Sonakshi Sinha, Varun Dhawan, Aditya Roy Kapoor, Sanjay Dutt"
+STARS,Sonakshi Sinha,Kalank (Title Track),Kalank,2019,Arijit Singh,,"Alia Bhatt, Madhuri Dixit, Sonakshi Sinha, Varun Dhawan, Aditya Roy Kapoor, Sanjay Dutt"
+STARS,Shraddha Kapoor,Har Har Gange,Batti Gul Meter Chalu,2018,Arijit Singh,Sachet – Parampara,"Shraddha Kapoor, Shahid Kapoor"
+STARS,Sara Ali Khan,Teri Bhabhi,Coolie No. 1,2020,"Dev Negi, Neha Kakkar, Javed–Mohsin",Javed – Mohsin,"Sara Ali Khan, Varun Dhawan"
+STARS,Deepika Padukone,Binte Dil,Padmaavat,2018,Arijit Singh,,"Deepika Padukone, Ranveer Singh, Shahid Kapoor"
+STARS,Shraddha Kapoor,Dus Bahane 2.0,Baaghi 3,2020,"Vishal Dadlani, Shekhar Ravjiani, KK, Shaan, Tulsi Kumar",Vishal–Shekhar,"Shraddha Kapoor, Tiger Shroff"
+STARS,Sonakshi Sinha,Dil Jaaniye,Khandaani Shafakhana,2019,"Jubin Nautiyal, Tulsi Kumar",Payal Dev,Sonakshi Sinha
+STARS,Nidhhi Agerwal,Beparwah,Munna Michael,2017,"Siddharth Basrur, Nandini Deb",Gourov-Roshin,"Nidhhi Agerwal, Tiger Shroff, Nawazuddin Siddiqui"
+STARS,Yami Gautam,Challa (Main Lad Jaana),Uri: The Surgical Strike,2019,"Romy, Vivek Hariharan, Shashwat Sachdev",Shashwat Sachdev,"Yami Gautam, Vicky Kaushal"
+STARS,Alia Bhatt,Smile Deke Dekho,Single,2019,"Amit Trivedi, Sunidhi Chauhan, Nakash Aziz",,Alia Bhatt
+STARS,Triptii Dimri,O Meri Laila,Laila Majnu,2018,"Atif Aslam, Jyotica Tangri",Joi Barua,"Triptii Dimri, Avinash Tiwary"
+STARS,Sonakshi Sinha,Move Your Lakk,Noor,2017,"Diljit Dosanjh, Badshah",,Sonakshi Sinha
+STARS,Ileana D'Cruz,Nit Khair Manga,Raid,2018,Rahat Fateh Ali Khan,Tanishk Bagchi,"Ileana D'Cruz, Ajay Devgn"
+STARS,Elli AvrRam,Haaye Oye,Single,2019,Ash King,,Elli AvrRam
+STARS,Sonam Bajwa,Naah Goriye,Bala,2019,"Harrdy Sandhu, Swasti Mehul",,"Sonam Bajwa, Ayushmann Khurrana"
+STARS,Alia Bhatt,Love You Zindagi,Dear Zindagi,2016,"Jasleen Royal, Amit Trivedi",Amit Trivedi,"Alia Bhatt, Shah Rukh Khan"
+STARS,Shraddha Kapoor,Girl I Need You,Baaghi,2016,"Arijit Singh, Roach Killa",,"Shraddha Kapoor, Tiger Shroff"
+STARS,Shraddha Kapoor,Get Ready To Fight,Baaghi,2016,Benny Dayal,,"Shraddha Kapoor, Tiger Shroff"
+STARS,Shraddha Kapoor,Enna Sona,Ok Jaanu,2017,Arijit Singh,A. R. Rahman,"Shraddha Kapoor, Aditya Roy Kapur"
+STARS,Jacqueline Fernandez,Lift Teri Bandh Hai,Judwaa 2,2017,"Anu Malik, Neha Kakkar","Sandeep Shirodkar, Anu Malik","Jacqueline Fernandez, Taapsee Pannu, Varun Dhawan"
+STARS,Taapsee Pannu,Lift Teri Bandh Hai,Judwaa 2,2017,"Anu Malik, Neha Kakkar","Sandeep Shirodkar, Anu Malik","Jacqueline Fernandez, Taapsee Pannu, Varun Dhawan"
+STARS,Parineeti Chopra,Bhare Bazaar,Namaste England,2018,"Vishal Dadlani, Payal Dev, Badshah, B Praak","Badshah, Rishi Rich","Parineeti Chopra, Arjun Kapoor"
+STARS,Madhuri Dixit,Tabaah Ho Gaye,Kalank,2019,Shreya Ghoshal,,"Madhuri Dixit, Alia Bhatt, Varun Dhawan"
+STARS,Alia Bhatt,Tabaah Ho Gaye,Kalank,2019,Shreya Ghoshal,,"Madhuri Dixit, Alia Bhatt, Varun Dhawan"
+STARS,Yami Gautam,Mujhko Barsaat Bana Lo,Junooniyat,2016,Armaan Malik,Jeet Gannguli,"Yami Gautam, Pulkit Samrat"
+STARS,Aditi Rao Hydari,Lag Ja Gale,Bhoomi,2017,Rahat Fateh Ali Khan,Sachin–Jigar,"Aditi Rao Hydari, Sidhant Gupta"
+STARS,Sonam Kapoor,Ek Ladki Ko Dekha Toh Aisa Laga (Title Track),Ek Ladki Ko Dekha Toh Aisa Laga,2019,"Rochak Kohli, Darshan Raval",,"Sonam Kapoor, Juhi Chawla, Anil Kapoor, Rajkummar Rao"
+STARS,Juhi Chawla,Ek Ladki Ko Dekha Toh Aisa Laga (Title Track),Ek Ladki Ko Dekha Toh Aisa Laga,2019,"Rochak Kohli, Darshan Raval",,"Sonam Kapoor, Juhi Chawla, Anil Kapoor, Rajkummar Rao"
+STARS,Aditi Rao Hydari,Manasu Maree,V,2020,"Amit Trivedi, Shashaa Tirupati, Yazin Nizar",,"Aditi Rao Hydari, Nani, Sudheer Babu"
+STARS,Alia Bhatt,Azadi,Gully Boy,2019,"DIVINE, Dub Sharma","DIVINE, Dub Sharma","Alia Bhatt, Ranveer Singh, Siddhant Chaturvedi"
+STARS,Deepika Padukone,Raabta,Raabta,2017,"Arijit Singh, Nikhita Gandhi",Pritam,"Deepika Padukone, Kriti Sanon, Sushant Singh Rajput"
+STARS,Kriti Sanon,Raabta,Raabta,2017,"Arijit Singh, Nikhita Gandhi",Pritam,"Deepika Padukone, Kriti Sanon, Sushant Singh Rajput"
+STARS,Yami Gautam,Jagga Jiteya,Uri: The Surgical Strike,2019,"Daler Mehndi, Shashwat Sachdev, Dee MC",Shashwat Sachdev,"Yami Gautam, Vicky Kaushal"
+STARS,Alia Bhatt,Bolna,Kapoor & Sons,2016,"Arijit Singh, Asees Kaur",Tanishk Bagchi,"Alia Bhatt, Sidharth Malhotra, Fawad Khan"
+STARS,Shruti Haasan,Jaanu,Behen Hogi Teri,2017,"Raftaar, Juggy D, Shivi",R.D. Burman,"Shruti Haasan, Rajkummar Rao"
+STARS,Sonam Bajwa,Tommy,Shadaa,2019,Raj Ranjodh,JSL Singh,"Sonam Bajwa, Diljit Dosanjh"
+STARS,Neha Dhupia,Hawa Hawai 2.0,Tumhari Sulu,2017,"Kavita Krishnamurthy, Shashaa Tirupati","Tanishk Bagchi, Laxmikant–Pyarelal","Neha Dhupia, Vidya Balan"
+STARS,Vidya Balan,Hawa Hawai 2.0,Tumhari Sulu,2017,"Kavita Krishnamurthy, Shashaa Tirupati","Tanishk Bagchi, Laxmikant–Pyarelal","Neha Dhupia, Vidya Balan"
+STARS,Jacqueline Fernandez,A Flying Jatt,A Flying Jatt,2016,"Mansheel Gujral, Raftaar, Tanishkaa",Sachin–Jigar,"Jacqueline Fernandez, Tiger Shroff"
+STARS,Parineeti Chopra,Khadke Glassy,Jabariya Jodi,2019,"Yo Yo Honey Singh, Ashok Masti, Jyotica Tangri",Tanishk Bagchi,"Parineeti Chopra, Sidharth Malhotra"
+STARS,Alia Bhatt,Mere Gully Mein,Gully Boy,2019,"Ranveer Singh, DIVINE, Naezy","DIVINE, Naezy, Sez on the Beat","Alia Bhatt, Ranveer Singh, Siddhant Chaturvedi"
+STARS,Elli AvrRam,Kudiya Shehar Diyan,Poster Boys,2017,,,"Elli AvrRam, Sunny Deol, Bobby Deol, Shreyas Talpade"
+STARS,Nushrratt Bharuccha,Deedar De,Chhalaang,2020,"Asees Kaur, Dev Negi",Vishal–Shekhar,"Nushrratt Bharuccha, Rajkummar Rao"
+STARS,Parineeti Chopra,Sanu Kehndi,Kesari,2019,"Romy, Brijesh Shandilya",Tanishk Bagchi,"Parineeti Chopra, Akshay Kumar"
+STARS,Shraddha Kapoor,Mile Sur,Street Dancer 3D,2020,"Navraj Hans, Shalmali Kholgade, Divya Kumar, Vayu, Shashwat Singh, IP Singh",Sachin–Jigar,"Shraddha Kapoor, Prabhu Deva, Varun Dhawan"
+STARS,Shraddha Kapoor,Get Ready To Fight -Reloaded,Baaghi 3,2020,"Pranaay Rijia, Siddharth Basrur",Pranaay Rijia,"Shraddha Kapoor, Tiger Shroff"
+STARS,Yami Gautam,Phir Chala,Ginny Weds Sunny,2020,Jubin Nautiyal,Payal Dev,"Yami Gautam, Vikrant Massey"
+STARS,Kareena Kapoor Khan,Laal Ghaghra,Good Newwz,2019,"Manj Musik, Herbie Sahara, Neha Kakkar","Tanishk Bagchi, Manj Musik–Herbie Sahara","Kareena Kapoor Khan, Akshay Kumar"
+STARS,Sonakshi Sinha,Rafta Rafta,Yamla Pagla Deewana: Phir Se,2018,Salman Khan,,"Sonakshi Sinha, Rekha, Dharmendra"
+STARS,Rekha,Rafta Rafta,Yamla Pagla Deewana: Phir Se,2018,Salman Khan,,"Sonakshi Sinha, Rekha, Dharmendra"
+STARS,Disha Patani,Get Ready To Fight Again,Baaghi 2,2018,"Pranaay, Anand Bhaskar, Jatinder Singh, Siddharth Basrur, Big Dhillon",Pranaay Rijia,"Disha Patani, Tiger Shroff"
+STARS,Yami Gautam,Kisi Se Pyar Ho Jaye,Kaabil,2017,Jubin Nautiyal,Rajesh Roshan,"Yami Gautam, Hrithik Roshan"
+STARS,Nikita Dutta,Yeh Aaina,Kabir Singh,2019,Shreya Ghoshal,Amaal Mallik,"Nikita Dutta, Kiara Advani, Shahid Kapoor"
+STARS,Kiara Advani,Yeh Aaina,Kabir Singh,2019,Shreya Ghoshal,Amaal Mallik,"Nikita Dutta, Kiara Advani, Shahid Kapoor"
+STARS,Radhika Madan,Nachan Nu Jee Karda,Angrezi Medium,2020,"Romy, Nikhita Gandhi",Tanishk Bagchi,"Radhika Madan, Kareena Kapoor Khan, Irrfan Khan, Deepak Dobriyal"
+STARS,Kareena Kapoor Khan,Nachan Nu Jee Karda,Angrezi Medium,2020,"Romy, Nikhita Gandhi",Tanishk Bagchi,"Radhika Madan, Kareena Kapoor Khan, Irrfan Khan, Deepak Dobriyal"
+STARS,Pooja Hegde,Padara Padara,Maharshi,2019,Shankar Mahadevan,Devi Sri Prasad,"Pooja Hegde, Mahesh Babu"
+STARS,Sonam Kapoor,Gud Naal,Ek Ladki Ko Dekha Toh Aisa Laga,2019,"Harshdeep Kaur, Navraj Hans",Rochak Kohli,"Sonam Kapoor, Juhi Chawla, Anil Kapoor, Rajkummar Rao"
+STARS,Juhi Chawla,Gud Naal,Ek Ladki Ko Dekha Toh Aisa Laga,2019,"Harshdeep Kaur, Navraj Hans",Rochak Kohli,"Sonam Kapoor, Juhi Chawla, Anil Kapoor, Rajkummar Rao"
+STARS,Kareena Kapoor Khan,Daddy Cool,King,2026,"Arijit Singh, Shilpa Rao, Boney M.","Sachin–Jigar, Frank Farian, George Reyam","Kareena Kapoor Khan, Shah Rukh Khan"
+STARS,Jacqueline Fernandez,Jaaneman Aah,Dishoom,2016,"Antara Mitra, Aman Trikha",Pritam,"Parineeti Chopra, Jacqueline Fernandez, John Abraham, Varun Dhawan"
+STARS,Sunny Leone,Crazy Habibi Vs Decent Munda,Arjun Patiala,2019,"Guru Randhawa, Benny Dayal",Sachin–Jigar,"Sunny Leone, Diljit Dosanjh, Varun Sharma"
+STARS,Shraddha Kapoor,Agar Tu Hota,Baaghi,2016,,,"Shraddha Kapoor, Tiger Shroff"
+STARS,Kangana Ranaut,Meet,Simran,2017,Arijit Singh,Sachin–Jigar,Kangana Ranaut
+STARS,Sara Ali Khan,Aala Re Aala,Simmba,2018,"Dev Negi, Goldie",Tanishk Bagchi,"Sara Ali Khan, Ranveer Singh"
+STARS,Sunny Leone,Khali Khali Dil,Tera Intezaar,2017,"Armaan Malik, Payal Dev",Raaj Aashoo,"Sunny Leone, Arbaaz Khan"
+STARS,Yami Gautam,Akkad Bakkad,Sanam Re,2016,"Badshah, Neha Kakkar",Badshah,"Yami Gautam, Urvashi Rautela, Pulkit Samrat"
+STARS,Urvashi Rautela,Akkad Bakkad,Sanam Re,2016,"Badshah, Neha Kakkar",Badshah,"Yami Gautam, Urvashi Rautela, Pulkit Samrat"
+STARS,Kriti Sanon,Tu Laung Main Elaachi,Luka Chuppi,2019,Tulsi Kumar,Tanishk Bagchi,"Kriti Sanon, Kartik Aaryan"
+STARS,Yami Gautam,LOL,Ginny Weds Sunny,2020,"Payal Dev, Dev Negi",Payal Dev,"Yami Gautam, Vikrant Massey"
+STARS,Tabu,Ole Ole 2.0,Jawaani Jaaneman,2020,Amit Mishra,Tanishk Bagchi,"Tabu, Alaya F, Saif Ali Khan"
+STARS,Alaya F,Ole Ole 2.0,Jawaani Jaaneman,2020,Amit Mishra,Tanishk Bagchi,"Tabu, Alaya F, Saif Ali Khan"
+STARS,Alia Bhatt,Ikk Kudi,Udta Punjab,2016,Shahid Mallya,,"Alia Bhatt, Shahid Kapoor, Diljit Dosanjh"
+STARS,Zareen Khan,Aaj Zid,Aksar 2,2017,Arijit Singh,Mithoon,"Zareen Khan, Gautam Rode, Abhinav Shukla"
+STARS,Daisy Shah,Allah Duhai Hai,Race 3,2018,"Amit Mishra, Jonita Gandhi, Sreerama Chandra","Recreated by, Tushar Joshi","Daisy Shah, Jacqueline Fernandez, Anil Kapoor, Salman Khan, Bobby Deol"
+STARS,Jacqueline Fernandez,Allah Duhai Hai,Race 3,2018,"Amit Mishra, Jonita Gandhi, Sreerama Chandra","Recreated by, Tushar Joshi","Daisy Shah, Jacqueline Fernandez, Anil Kapoor, Salman Khan, Bobby Deol"
+STARS,Kriti Sanon,Darasal,Raabta,2017,Atif Aslam,,"Kriti Sanon, Sushant Singh Rajput"
+STARS,Parineeti Chopra,Hareyaa,Meri Pyaari Bindu,2017,Arijit Singh,Sachin–Jigar,"Parineeti Chopra, Ayushmann Khurrana"
+STARS,Yami Gautam,Manzar Hai Ye Naya,Uri: The Surgical Strike,2019,"Shantanu Sudame, Shashwat Sachdev",Shashwat Sachdev,"Yami Gautam, Vicky Kaushal"
+STARS,Vidya Balan,Shaabaashiyaan,Mission Mangal,2019,"Shilpa Rao, Anand Bhaskar, Abhijeet Srivastava",,"Vidya Balan, Sonakshi Sinha, Taapsee Pannu, Akshay Kumar"
+STARS,Sonakshi Sinha,Shaabaashiyaan,Mission Mangal,2019,"Shilpa Rao, Anand Bhaskar, Abhijeet Srivastava",,"Vidya Balan, Sonakshi Sinha, Taapsee Pannu, Akshay Kumar"
+STARS,Taapsee Pannu,Shaabaashiyaan,Mission Mangal,2019,"Shilpa Rao, Anand Bhaskar, Abhijeet Srivastava",,"Vidya Balan, Sonakshi Sinha, Taapsee Pannu, Akshay Kumar"
+STARS,Sonakshi Sinha,Munna Badnaam Hua,Dabangg 3,2019,"Badshah, Kamaal Khan, Mamta Sharma",,"Sonakshi Sinha, Salman Khan, Saiee Manjrekar"
+STARS,Mouni Roy,The Naari Naari,Made in China,2019,"Vishal Dadlani, Jonita Gandhi, Sachin–Jigar",Sachin–Jigar,"Mouni Roy, Rajkummar Rao"
+STARS,Nushrratt Bharuccha,Baarishein,Single,2019,Atif Aslam,,Nushrratt Bharuccha
+STARS,Alia Bhatt,Tum Se Hi,Sadak 2,2020,"Ankit Tiwari, Leena Bose",Ankit Tiwari,"Alia Bhatt, Pooja Bhatt, Sanjay Dutt, Aditya Roy Kapur"
+STARS,Pooja Bhatt,Tum Se Hi,Sadak 2,2020,"Ankit Tiwari, Leena Bose",Ankit Tiwari,"Alia Bhatt, Pooja Bhatt, Sanjay Dutt, Aditya Roy Kapur"
+STARS,Sara Ali Khan,Mummy Kassam,Coolie No. 1,2020,"Udit Narayan, Ikka, Monali Thakur",Tanishk Bagchi,"Sara Ali Khan, Varun Dhawan"
+STARS,Anushka Sharma,440 Volt,Sultan,2016,Mika Singh,Vishal–Shekhar,"Anushka Sharma, Salman Khan"
+STARS,Bhumi Pednekar,Dilbara,Pati Patni Aur Woh,2019,"Sachet Tandon, Parampara Thakur",Sachet–Parampara,"Bhumi Pednekar, Ananya Panday, Kartik Aaryan"
+STARS,Ananya Panday,Dilbara,Pati Patni Aur Woh,2019,"Sachet Tandon, Parampara Thakur",Sachet–Parampara,"Bhumi Pednekar, Ananya Panday, Kartik Aaryan"
+STARS,Alia Bhatt,Roke Na Ruke Naina,Badrinath Ki Dulhania,2017,Arijit Singh,Amaal Mallik,"Alia Bhatt, Varun Dhawan"
+STARS,Ileana D'Cruz,Tay Hai,Rustom,2016,Ankit Tiwari,Ankit Tiwari,"Ileana D'Cruz, Akshay Kumar"
+STARS,Taapsee Pannu,Nachle Na,Dil Juunglee,2018,"Guru Randhawa, Neeti Mohan","Guru Randhawa, Rajat Nagpal","Taapsee Pannu, Saqib Saleem"
+STARS,Aishwarya Rai Bachchan,Mohabbat,Fanney Khan,2018,Sunidhi Chauhan,Tanishk Bagchi,Aishwarya Rai Bachchan
+STARS,Shraddha Kapoor,Nazar Na Lag Jaaye,Stree,2018,"Ash King, Sachin–Jigar",,"Shraddha Kapoor, Rajkummar Rao"
+STARS,Sonam Bajwa,Ho Gaya Talli,Super Singh,2017,Diljit Dosanjh,Jatinder Shah,"Sonam Bajwa, Diljit Dosanjh"
+STARS,Kiara Advani,Meri Umar ke Naujawano,Kabir Singh,2019,,,"Kiara Advani, Shahid Kapoor"
+STARS,Katrina Kaif,Yeh Fitoor Mera,Fitoor,2016,Arijit Singh,Amit Trivedi,"Katrina Kaif, Aditya Roy Kapur"
+STARS,Samantha Ruth Prabhu,Ye Manishike Majiliyo,Majili,2019,"Arun Gopan, Chinmayi, Baby Anusha",Gopi Sunder,"Samantha Ruth Prabhu, Naga Chaitanya, Divyansha Kaushik"
+STARS,Amy Jackson,Halka Halka,Single,2016,"Rahat Fateh Ali Khan, Ayushmann Khurrana",,Amy Jackson
+STARS,Disha Patani,Soniye Dil Nayi,Baaghi 2,2018,"Ankit Tiwari, Shruti Pathak",Gourov-Roshin,"Disha Patani, Tiger Shroff"
+STARS,Priyanka Mohan,Suvvi Suvvi,They Call Him OG,2025,Sruthi Ranjani,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Yami Gautam,Janiye 2.0,Chor Nikal Ke Bhaga 2,2026,"Vishal Mishra, Rashmeet Kaur",,"Yami Gautam, Sunny Kaushal"
+STARS,Neetu Singh,Suno Naa Dil,Daadi Ki Shaadi,2026,"Sonu Nigam, Sunidhi Chauhan",Gulraj Singh,"Neetu Singh, Neetu Kapoor, Kapil Sharma, Sadia Khateeb"
+STARS,Yami Gautam,Chor Nikal Ke Bhaga 2 (Title Track),Chor Nikal Ke Bhaga 2,2026,Vishal Mishra,,"Yami Gautam, Sunny Kaushal"
+STARS,Neetu Singh,Senti,Daadi Ki Shaadi,2026,"Payal Dev, Divya Kumar","Payal Dev, Aditya Dev","Neetu Singh, Neetu Kapoor, Kapil Sharma, Sadia Khateeb"
+STARS,Priyanka Mohan,Only Gambheera's Law,They Call Him OG,2025,,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Neetu Singh,Sweetheart Bole,Daadi Ki Shaadi,2026,Sukhwinder Singh,Gulraj Singh,"Neetu Singh, Neetu Kapoor, Kapil Sharma, Sadia Khateeb"
+STARS,Priyanka Mohan,Orochi Genshin,They Call Him OG,2025,,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Priyanka Mohan,Mumbai Storm,They Call Him OG,2025,,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Priyanka Mohan,OG's Kanmani,They Call Him OG,2025,,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Priyanka Mohan,Deadly Katana,They Call Him OG,2025,,Thaman S,"Priyanka Mohan, Pawan Kalyan"
+STARS,Mouni Roy,Deewana,Bombay Stories,2026,,,Mouni Roy
+STARS,Priyanka Mohan,Sunlo Tumhe Hum,Captain Miller,2024,"Dhanush, Pooja Tiwari",G. V. Prakash Kumar,"Priyanka Mohan, Dhanush"
+STARS,Priyanka Mohan,Makkamishi,Brother,2024,"Paal Dabba, Dacalty",Harris Jayaraj,"Priyanka Mohan, Ravi Mohan"
