@@ -213,11 +213,23 @@ const checks = {
     const clear = (what, where) => page.until(`document.querySelector('.offline-note').getBoundingClientRect().bottom <= document.querySelector('${what}').getBoundingClientRect().top`).catch(() => assert.fail(`${where}: the line covers ${what}`));
     await clear('header button', 'home');
     await clear('h1', 'home');
+    const windows = [[320, 640], [768, 1024], [844, 390], [1440, 900], [390, 844]];
+    const size = (width, height) => page.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
+    for (const [width, height] of windows) {
+      await size(width, height);
+      await clear('header button', `home at ${width}`);
+      await clear('h1', `home at ${width}`);
+      await page.until(`(() => { const [a, b] = ['header', 'h1'].map((s) => document.querySelector(s).getBoundingClientRect()); return a.bottom <= b.top || a.right <= b.left || b.bottom <= a.top; })()`).catch(() => assert.fail(`home at ${width}: the title and the links lie on each other`));
+    }
     for (const side of SIDES) {
       await page.go(`${site.url}${side}/#roulette`);
       await page.until(STARTED);
       await page.until('document.querySelector(".offline-note")?.offsetHeight > 20');
-      await clear('#musicOpen', side);
+      for (const [width, height] of windows) {
+        await size(width, height);
+        await clear('#musicOpen', `${side} at ${width}`);
+        await clear('#tab-cup', `${side} at ${width}`);
+      }
       assert.equal(await page.eval(LABEL), 'Spin');
       await page.eval(`${HUB}.click()`);
       await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);

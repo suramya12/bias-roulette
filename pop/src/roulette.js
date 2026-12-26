@@ -275,7 +275,7 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     await look(LOOK);
     return mine === turn;
   }
-  const subtitle = (a) => (a.group && a.group !== a.name ? a.group : a.bands?.length ? a.bands.join(', ') : '');
+  const subtitle = (a) => (a.group && a.group !== bare(a.name) ? a.group : a.bands?.length ? a.bands.join(', ') : '');
 
   /** One of the artist's songs. not: the song that just played. */
   async function songSpin(mine, not = null) {

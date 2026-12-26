@@ -34,7 +34,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* An artist is there: the picture takes all the room the name leaves. */
 .up .readout.landed { top: 0; bottom: auto; width: var(--w); height: calc(var(--name-b) - var(--head)); padding-bottom: 0; }
-.up .landed .picture { flex: 1; width: var(--picture); margin: 0 auto 16px; }
+.up .landed .picture { flex: 1; container-type: size; width: var(--picture); margin: 0 auto 16px; }
+/* A low, wide box would cut a face at the chin: there the photo is narrower than the window. */
+@container (min-aspect-ratio: 8/5) { .up .photo .picture-box { align-self: center; width: calc((100cqh - 24px) * 1.35); } }
 .up .landed .picture figcaption { padding: 6px 24px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .up .landed :is(.over, .name) { flex: none; }
 .up .landed .name { padding: 0 20px; }
@@ -45,6 +47,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tight .landed .over { font-size: 17px; }
 .side .landed .picture { position: absolute; right: calc(100% + 40px); bottom: calc(var(--line) - var(--head) - var(--h) + 40px); width: var(--picture); }
 .side .landed .picture-box { flex: none; aspect-ratio: 4 / 5; }
+.side .landed .picture figcaption { width: max-content; max-width: calc(var(--w) - var(--x)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, or the picture would move up into the header */
 .short .landed .picture { right: calc(100% + 24px); bottom: calc(var(--line) - var(--head) - var(--h) + 20px); }
 
 /* A showdown: the finalists where the picture was. */
@@ -73,9 +76,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* ---------- watch ---------- */
 .up .watch .player-slot { width: min(100%, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; }
-.up .watch-text { width: min(100%, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; padding: 20px 24px 16px; }
+.up .watch-text { width: min(100% - 48px, max(200px, (var(--h) - 180px) * 16 / 9)); margin: 0 auto; padding: 20px 0 16px; }
 .up:not(.tight) .player-slot:has(.auto-paused, .tap-to-play) :is(.auto-paused, .tap-to-play) { margin-inline: 24px; }
-.tight .watch-text { padding-top: 12px; }
+.tight .watch-text { width: calc(100% - 48px); padding-top: 8px; }
+.tight .watch-text .new { margin-top: 6px; }
+.tight .watch-text .text-btn { margin-top: 0; }
 .tight .watch-text h2 { font-size: 28px; }
 .tight .watch-text :is(h2.long, .by) { font-size: 20px; }
 .tight .watch-text .by { margin-top: 4px; font-size: 17px; }

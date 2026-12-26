@@ -26,7 +26,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .up .band:focus-visible b { margin: 0 auto; }
 .tight .band-text { top: 30px; }
 .tight .band small { margin-top: 2px; }
-.tight .home-text { top: 48px; }
+.tight .home-text { top: calc(48px + var(--safe-top)); }
 .side .band i { left: -8px; top: 50%; width: 34px; height: 4px; margin-top: -2px; }
 /* The name stands on the pointer's line, what is under it may be two lines. */
 .side .band-text { left: 44px; top: calc(50% - var(--band-size) / 2); width: var(--band-w); }
@@ -34,9 +34,9 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .home-text { left: calc(64px + var(--safe-left)); right: auto; top: 50%; width: var(--home-w); transform: translateY(-50%); }
 .side .home-text h1 { font-size: 72px; }
 .side .home-text p { margin-top: 24px; font-size: 20px; }
-.side header { right: auto; left: calc(64px + var(--safe-left)); top: 14px; }
+.side header { right: auto; left: calc(64px + var(--safe-left)); top: calc(14px + var(--safe-top)); }
 .short .home-text, .short header { left: calc(24px + var(--safe-left)); }
-.short header { top: 4px; }
+.short header { top: calc(4px + var(--safe-top)); }
 .short .home-text h1 { font-size: 40px; }
 .short .home-text p { margin-top: 12px; font-size: 17px; }
 .short .band-text { left: 34px; }

@@ -61,7 +61,7 @@ export function layout(level, W, H, { top = 0, left = 0 } = {}) {
   const R = Math.max(H * 1.15, 560), line = Math.round(H * (short ? 0.6 : 0.5)), x = (short ? 24 : 64) + left, edge = hubX - (short ? 44 : 72);
   const rim = { idle: W * 0.61, away: W + 60 }[level] ?? edge;
   // A photo is 500 pixels wide, so it is never shown larger.
-  const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 20 : 40)) * 0.8);
+  const pictureW = Math.min(500, (edge - x) * (short ? 0.42 : 0.46), (H - head - (short ? 44 : 64)) * 0.8); // with room for the line under it
   const nameX = level === 'landed' ? x + pictureW + (short ? 24 : 40) : x;
   return {
     geo: { up: false, cx: rim + R, cy: line, R, hub: rim + R - (level === 'away' ? W + 90 : hubX), pitch: short ? 25 : 31, names: level === 'idle' ? 1 : 0, out: names ? rim - nameX : 16,
