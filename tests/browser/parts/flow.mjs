@@ -32,6 +32,13 @@ export default SIDES.map((side) => ({
     const last = await evaluate(`JSON.parse(localStorage.getItem('${side.storage}.last'))`);
     assert.ok(last.song && last.artist, `${side.id}: the home page can say what was last`);
     let videos = await evaluate('__yt.length');
+    // Share: a picture of this result, and the video goes on.
+    await evaluate(`HTMLAnchorElement.prototype.click = function () { window.savedAs = this.download; }`);
+    await click('#roulette .share');
+    await until('window.savedAs && !document.querySelector("#roulette .share").disabled');
+    assert.equal(await evaluate('window.savedAs'), `bias-roulette-${side.id}.png`);
+    assert.equal(await text('#roulette .said'), 'Picture saved.');
+    assert.equal(await evaluate('__yt.length'), videos, `${side.id}: Share leaves the video alone`);
     // Another song of the same artist, never the same one again.
     if (await evaluate('!document.querySelector(".another").hidden')) {
       await click('.another');

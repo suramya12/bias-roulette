@@ -109,7 +109,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .mode .close .watch-text .by { margin-top: 0; font-size: 15px; }
 .mode .close .watch-text .new { margin-top: 0; font-size: 14px; }
 .mode .close .watch-text .text-btn { margin-top: 0; font-size: 15px; }
-.close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.watch .another { margin-right: 16px; } /* Share is beside it, or below */
+.close .after .another { margin-right: 0; }
+.close .after { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 
 /* ---------- top 100 ---------- */

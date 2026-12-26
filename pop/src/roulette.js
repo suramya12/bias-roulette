@@ -40,7 +40,7 @@ export const rouletteMode = {
 
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 
-function createRoulette(section, { config, deck, songsById, portraits, settings, win, sound, createPlayer, desk: deskOf }) {
+function createRoulette(section, { config, deck, songsById, portraits, settings, win, sound, createPlayer, share, desk: deskOf }) {
   const { noun } = config, desk = deskOf(section), $ = (s) => section.querySelector(s);
   const artists = byLetter(deck.artists, (a) => a.name), songsOf = (artist) => G.wheelSongs(artist, songsById, Infinity);
   const away = () => !!section.closest('[hidden]'); // another mode is on screen
@@ -316,6 +316,14 @@ function createRoulette(section, { config, deck, songsById, portraits, settings,
     run(async (mine) => { if (await meet(next, mine, { won: false })) await afterArtist(mine); });
   });
   const afterArtist = (mine) => { if (settings.round === 'one') return songSpin(mine); stage = 'song'; startDuel(songsOf(artist)); return waitOrFinish(mine); };
+  $('.share').addEventListener('click', async ({ currentTarget: button }) => {
+    const singers = noun === 'title' ? song.singers?.join(', ') : '';
+    button.disabled = true;
+    try { say(await share({ name: artist.name, song: song.t, by: singers })); button.textContent = 'Share'; }
+    catch { say('The picture did not come out.'); button.textContent = 'Try again'; } // no connection, and it was never asked for before
+    button.disabled = false;
+    if (document.activeElement === document.body) button.focus({ preventScroll: true });
+  });
   $('.another').addEventListener('click', () => {
     const before = song;
     desk.focusHub();
