@@ -64,6 +64,8 @@ $('#surprise').addEventListener('click', () => location.assign(`${bands[Math.flo
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('[data-close]')) dialog.close(); });
 }
+// The browser may keep this page as it is and bring it back with Back: without what was open over it.
+addEventListener('pagehide', () => { for (const open of document.querySelectorAll('dialog[open]')) open.close(); });
 $('#help').addEventListener('click', () => $('#guide').showModal());
 $('#passportBar').addEventListener('click', async () => {
   const { totalOwned, totalCards } = passport.summary(), list = $('#setsList');

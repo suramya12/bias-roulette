@@ -50,6 +50,8 @@ export function renderShell(config) {
     $(button).addEventListener('click', () => { node.showModal(); node.scrollTop = 0; });
     node.addEventListener('click', (event) => { if (event.target === node || event.target.closest('[data-close]')) node.close(); });
   }
+  // The browser may keep this page as it is and bring it back with Back: without what was open over it.
+  addEventListener('pagehide', () => { for (const open of document.querySelectorAll('dialog[open]')) open.close(); });
   // The side you are on: close the sheet and stay in this mode.
   $('.sides [aria-current=page]').addEventListener('click', (event) => { event.preventDefault(); $('#music').close(); });
   showMode(parseHash(location.hash).id); // before the data is there: nothing flashes from Spin to the real mode
