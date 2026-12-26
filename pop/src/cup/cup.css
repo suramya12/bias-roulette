@@ -50,7 +50,7 @@
 .cup-sleeve strong span, .cup-large span { display: block; white-space: nowrap; }
 :is(.cup-sleeve strong, .cup-large).long { font-stretch: 75%; letter-spacing: -.02em; }
 .cup-sleeve small.long { font-stretch: 75%; }
-.cup-sleeve small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--mid); font-size: var(--by); line-height: var(--line); }
+.cup-sleeve small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; color: var(--mid); font-size: var(--by); line-height: var(--line); }
 .cup-side:has(:is(.cup-picture, .cup-sleeve):hover) strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }
 .cup-foot .cup-play { justify-content: flex-end; margin-top: -8px; font-size: 15px; }
 .cup-foot .credit { grid-column: 1 / -1; padding-top: 8px; }
@@ -74,8 +74,7 @@
   .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 
-.side .cup-sleeve small { -webkit-line-clamp: 3; }
-.cup-stage.roomy .cup-sleeve small { -webkit-line-clamp: 5; } /* beside a large picture there is room */
+.roomy .cup-sleeve small { -webkit-line-clamp: 5; } /* beside a large picture there is room */
 .gone .cup-pic { background: var(--rule); }
 .gone .cup-sleeve strong { color: var(--mid); }
 

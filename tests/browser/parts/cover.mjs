@@ -151,6 +151,7 @@ const collection = SIZES.map((at) => ({
     await click('#colMissingTitle');
     await scrolls('after a press on a title');
     await click('[data-show=a]');
+    await until('document.querySelector(`#colWon [data-open="${sessionStorage.getItem("star")}"]`)');
     await click(`#colWon [data-open="${await evaluate('sessionStorage.getItem("star")')}"]`);
     assert.equal(await evaluate('document.activeElement.id'), 'colBack');
     await scrolls('the songs of an artist');
