@@ -169,6 +169,7 @@ export default [{
     await until('__yt.length === 1 && __yt[0].plays === 1');
     assert.ok(owner.songs.includes(await evaluate('__yt[0].videoId')), 'one of theirs');
     // Never: every song is here since the set was opened, and theirs are among them.
+    await evaluate('localStorage.clear()'); // the song that played may have been the missing one
     await parts(page, { broken: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();

@@ -414,6 +414,7 @@ const checks = {
     await page.until(STARTED);
     await spin(page);
     await page.until(WHOLE);
+    await page.eval(`localStorage.removeItem('${storage}.collection.v1')`); // the song that came may be the one that is missing below
     // Four cups were played, half of them with songs from below the Top 100.
     await page.eval(`localStorage.setItem('${storage}.cup', ${JSON.stringify(cupsOf([...songs.slice(0, 12), ...songs.slice(-12)], 4))})`);
     await stop();
