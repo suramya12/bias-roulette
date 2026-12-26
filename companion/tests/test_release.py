@@ -52,7 +52,7 @@ def release(tmp_path_factory):
 NAMED = {
     ".html": [r'\b(?:src|href)="([^"]+)"', r'\bsrcset="([^" ]+)', r"url\(['\"]?([^'\")]+)"],
     ".css": [r"url\(['\"]?([^'\")]+)", r"@import\s+['\"]([^'\"]+)"],
-    ".js": [r"\b(?:from|import)\s*\(?\s*['\"]([^'\"\n]+)['\"]", r"new URL\(\s*['\"]([^'\"\n]+)['\"]\s*,\s*import\.meta\.url"],
+    ".js": [r"(?<![-\w.])(?:from|import)\s*\(?\s*['\"]([^'\"\n]+)['\"]", r"new URL\(\s*['\"]([^'\"\n]+)['\"]\s*,\s*import\.meta\.url"],
     ".webmanifest": [r'"(?:src|url|start_url)"\s*:\s*"([^"]+)"'],
 }
 
@@ -65,6 +65,15 @@ def references(path, text):
     names = [name for pattern in NAMED.get(kind, []) for name in re.findall(pattern, text)]
     addresses = [urlsplit(urljoin(f"http://game{path}", name)) for name in names if not name.startswith("#")]
     return {address.path for address in addresses if address.netloc == "game" and not address.path.startswith("/_companion/")}
+
+
+def test_what_counts_as_a_file_that_a_script_names():
+    script = """import './a.js'; import b, { c } from "./b.js"; export * from './c.js';
+    const d = await import( './d.js' ), e = new URL('../e.json', import.meta.url);
+    const from = el('span', 'cup-from'), rest = el('span');
+    // import './comment.js'
+    """
+    assert references("/src/x.js", script) == {"/src/a.js", "/src/b.js", "/src/c.js", "/src/d.js", "/e.json"}
 
 
 def test_the_companion_serves_everything_a_page_of_the_release_names(release):
