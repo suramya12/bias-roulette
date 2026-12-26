@@ -30,8 +30,8 @@ test('of every photo the largest size that is light enough is taken, or none', a
   assert.deepEqual(await lightest(img, kb({ 500: 55, 330: 30 })), [500, 55]);
   assert.deepEqual(await lightest(img, kb({ 500: 55.1, 330: 30.2 })), [330, 31]);
   assert.deepEqual(await lightest(img, kb({ own: 50, 330: 30 })), [0, 50], 'the photo itself is less than 500 wide');
-  assert.deepEqual(await lightest(img, kb({ own: 163, 250: 20 })), [250, 20]);
-  assert.equal(await lightest(img, kb({ own: 900, 500: 345, 330: 174, 250: 109 })), null);
+  assert.deepEqual(await lightest(img, kb({ own: 163, 330: 20 })), [330, 20]);
+  assert.equal(await lightest(img, kb({ own: 900, 500: 345, 330: 174, 250: 40 })), null, 'the titles rather than a blur');
 });
 
 test('image and credit URLs require HTTPS and an exact allow-listed host', () => {

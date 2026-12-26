@@ -17,8 +17,8 @@ import { photoAt } from '../src/validation.js';
 import { PHOTO_LIMIT } from './pwa/weigh.mjs';
 import { safeFetch } from './safe-fetch.mjs';
 
-/** Widths that Wikimedia keeps ready. Below 250 a face is a blur on a phone. */
-const WIDTHS = [500, 330, 250];
+/** Widths that Wikimedia keeps ready. The next one, 250, is a blur at the size of the page, and the song titles look better. */
+const WIDTHS = [500, 330];
 const HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
 const UA = 'BiasRoulette-photos/1.0 (static fan site; contact via repository)';
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
