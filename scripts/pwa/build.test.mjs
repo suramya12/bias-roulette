@@ -172,7 +172,10 @@ test('the pictures of the project have the size and the colours they say', async
   const size = (png) => `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
   assert.equal(size(site.files.get('og.png')), '1200x630');
   const home = text('index.html');
-  for (const [name, content] of [['width', 1200], ['height', 630]]) assert.ok(home.includes(`property="og:image:${name}" content="${content}"`), name);
+  for (const page of ['index.html', ...['kpop', 'pop', 'anime', 'bollywood'].map((side) => `${side}/index.html`)]) {
+    for (const [name, content] of [['width', 1200], ['height', 630]]) assert.ok(text(page).includes(`property="og:image:${name}" content="${content}"`), `${page}: ${name}`);
+    assert.match(text(page), /property="og:image:alt" content="[^"]{20,}"/, page);
+  }
   assert.equal(size(await readFile(path.join(root, '.github/social-preview.png'))), '1280x640', 'the size GitHub asks for');
   // The first thing an installed copy shows is its background: that of the page, not a dark flash before a light one.
   const manifest = JSON.parse(text('manifest.webmanifest')), ground = home.match(/theme-color" content="(#\w+)" media="\(prefers-color-scheme: light\)"/)[1];
