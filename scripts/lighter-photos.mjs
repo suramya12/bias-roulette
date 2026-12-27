@@ -13,11 +13,12 @@ import { fileURLToPath } from 'node:url';
 import { lightest } from './photo-weights.mjs';
 import { photoAuthor } from './photo-author.mjs';
 import { safeFetch } from './safe-fetch.mjs';
+import { withoutTags } from './safe-text.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url)), at = (file) => path.join(root, file);
 const LANGUAGES = ['ko', 'ja', 'zh', 'es', 'fr', 'de', 'pt', 'it', 'id', 'vi', 'th', 'ru', 'ar', 'hi', 'tr', 'pl', 'ms', 'simple'];
 const UA = 'BiasRoulette-photos/1.0 (static fan site; contact via repository)';
-const wait = (ms) => new Promise((done) => setTimeout(done, ms)), strip = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 /** "https://.../File:A_B.png", "A B.png" and "File:A_B.png" are one file. */
 export const fileOf = (name) => `File:${decodeURIComponent(name.split('/File:').at(-1)).replace(/^File:/, '').replaceAll('_', ' ')}`;
@@ -67,7 +68,7 @@ async function details(files) {
   for (const part of chunks([...new Set(files)], 50)) {
     const { query } = await ask('commons.wikimedia.org', { action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '500', titles: part.join('|') });
     for (const { title, imageinfo: [image] = [] } of query?.pages ?? []) {
-      const license = strip(image?.extmetadata?.LicenseShortName?.value), author = photoAuthor(strip(image?.extmetadata?.Artist?.value));
+      const license = withoutTags(image?.extmetadata?.LicenseShortName?.value), author = photoAuthor(withoutTags(image?.extmetadata?.Artist?.value));
       if (!image || !author || !/^(CC|Public domain|KOGL Type 1|No restrictions)/i.test(license) || Math.min(image.width, image.height) < 300 || image.width > image.height * 1.6) continue;
       found.set(title, { img: (image.thumburl ?? image.url).split('?')[0], page: image.descriptionurl, author, license });
     }

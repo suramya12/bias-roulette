@@ -15,7 +15,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { safeFetch } from './safe-fetch.mjs';
-import { requestHash } from './safe-text.mjs';
+import { decodeHtml, requestHash } from './safe-text.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, '.cache', 'kworb');
@@ -207,19 +207,18 @@ async function page(url) {
 }
 
 const num = (s) => Number(String(s).replace(/,/g, ''));
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 function videoRows(html) {
   const out = [];
   const re = /video\/([\w-]{11})\.html">([^<]*)<\/a><\/div><\/td><td>([\d,]+)/g;
-  for (const m of html.matchAll(re)) out.push({ id: m[1], title: decode(m[2]), views: num(m[3]) });
+  for (const m of html.matchAll(re)) out.push({ id: m[1], title: decodeHtml(m[2]), views: num(m[3]) });
   return out;
 }
 
 function trackRows(html) {
   const out = [];
   const re = /open\.spotify\.com\/track\/(\w+)" target="_blank">([^<]*)<\/a><\/div><\/td><td>([\d,]+)/g;
-  for (const m of html.matchAll(re)) out.push({ id: m[1], title: decode(m[2]), streams: num(m[3]) });
+  for (const m of html.matchAll(re)) out.push({ id: m[1], title: decodeHtml(m[2]), streams: num(m[3]) });
   return out;
 }
 
@@ -297,7 +296,7 @@ async function main() {
   }
   for (const [act, id] of EXTRA_VIDEOS) {
     const html = await page(`https://kworb.net/youtube/video/${id}.html`);
-    const title = decode(html.match(/<title>YouTube Stats of ([^<]*)/)?.[1] || id);
+    const title = decodeHtml(html.match(/<title>YouTube Stats of ([^<]*)/)?.[1] || id);
     const views = num(html.match(/Total views[^0-9]*([\d,]+)/)?.[1] || 0);
     videos.push({ id, title, views, act });
   }

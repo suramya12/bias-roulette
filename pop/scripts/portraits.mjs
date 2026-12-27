@@ -8,6 +8,7 @@
 import { getJSON, fold, readJSON, writeJSON } from './lib.mjs';
 import { ALL } from './roster.mjs';
 import { photoAuthor } from '../../scripts/photo-author.mjs';
+import { withoutTags } from '../../scripts/safe-text.mjs';
 
 const kept = process.argv.includes('--missing') ? await readJSON('data/portraits.json') : {};
 const ROSTER = ALL.filter((r) => !kept[r.name]);
@@ -22,7 +23,6 @@ const FILE = {
 const AUTHOR = { 'File:Sia (cropped 2).jpg': 'Charlie Llewellin' };
 
 const W = 'https://en.wikipedia.org';
-const strip = (h = '') => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const NOT_PERSON = /\b(band|group|duo|trio|quartet|boy band|girl group|record label|album|song)\b/i;
 const tokens = (name) => fold(name).split(/[^a-z0-9]+/).filter((t) => t.length > 2);
 const norm = (f) => decodeURIComponent(f).replace(/^File:/, '').replace(/_/g, ' ');
@@ -38,7 +38,7 @@ async function fileInfo(files) {
     for (const p of Object.values(j?.query?.pages || {})) {
       if (p.imagerepository !== 'shared' || !p.imageinfo) continue;
       const i = p.imageinfo[0], m = i.extmetadata || {};
-      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: photoAuthor(AUTHOR[p.title] ?? strip(m.Artist?.value)), license: strip(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
+      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: photoAuthor(AUTHOR[p.title] ?? withoutTags(m.Artist?.value)), license: withoutTags(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
       out.set(norm(p.title), info);
       if (alias.has(p.title)) out.set(norm(alias.get(p.title)), info);
     }

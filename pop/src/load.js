@@ -104,7 +104,7 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
     if (!start) await within(PHOTOS, photos()).catch(() => {});
     else if (!all || !pictured) { // with all of them here there is nothing to ask for, and nothing to wait for
       await once(artist, async () => {
-        const part = getJson(file(files.artist.replace('*', artists.indexOf(artist))), PART).then(({ songs: own, photo }) => {
+        const part = getJson(file(files.artist.replaceAll('*', artists.indexOf(artist))), PART).then(({ songs: own, photo }) => {
           if (photo) portraits[artist.name] = photo;
           if (!lists.has(artist)) lists.set(artist, read(own, artist));
         });

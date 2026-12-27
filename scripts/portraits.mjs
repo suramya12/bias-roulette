@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { safeFetch } from './safe-fetch.mjs';
 import { photoAuthor } from './photo-author.mjs';
+import { withoutTags } from './safe-text.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, '.cache', 'wiki');
@@ -85,8 +86,6 @@ async function getJson(url, key) {
     return json;
   }
 }
-
-const strip = (html) => String(html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
 /** An article without a photo often shows a logo or a signature. Oh Hyuk's shows his whole band. */
 export const isPhoto = (file) => !/\.svg$|\b(?:signature|autograph|wordmark)\b/i.test(file.replace(/_/g, ' ')) && file.replace(/_/g, ' ') !== '180110 혁오밴드.jpg';
@@ -175,8 +174,8 @@ async function find(idol, group) {
     src: ii.thumburl || ii.url,
     page: p.fullurl,
     file: ii.descriptionurl,
-    author: photoAuthor(strip(meta.Artist?.value)),
-    license: strip(meta.LicenseShortName?.value) || 'see file page',
+    author: photoAuthor(withoutTags(meta.Artist?.value)),
+    license: withoutTags(meta.LicenseShortName?.value) || 'see file page',
     article: p.title,
   };
 }

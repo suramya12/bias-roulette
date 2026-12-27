@@ -68,13 +68,13 @@ async function trim(root, files) {
     const people = JSON.parse(files.get(photos)), portraits = slimPortraits(people, slim, weights);
     files.set(photos, JSON.stringify(portraits));
     const cut = cutDeck(JSON.parse(files.get(name)), pool, portraits), folder = `${side}/data/`;
-    const add = (path, content) => { const text = JSON.stringify(content), named = path.replace('#', sha(text).slice(0, 10)); files.set(folder + named, text); return named; };
+    const add = (path, content) => { const text = JSON.stringify(content), named = path.replaceAll('#', sha(text).slice(0, 10)); files.set(folder + named, text); return named; };
     // One name for all artists: a name for each would be a third of the first part.
     const all = sha(JSON.stringify(cut.artists)).slice(0, 10), artist = `artists/*.${all}.json`;
-    cut.artists.forEach((part, i) => files.set(folder + artist.replace('*', i), JSON.stringify(part)));
+    cut.artists.forEach((part, i) => files.set(folder + artist.replaceAll('*', i), JSON.stringify(part)));
     const later = [add('songs.#.json', cut.songs), ...(Object.keys(cut.photos).length ? [add('photos.#.json', cut.photos)] : [])];
     const start = add('start.#.json', { ...cut.start, files: { artist, songs: later[0], ...(later[1] ? { photos: later[1] } : {}) } });
-    const spins = cut.start.artists.map(({ name }, i) => [folder + artist.replace('*', i), (!people[name]?.mv && weights[people[name]?.file]?.[1]) || 0]);
+    const spins = cut.start.artists.map(({ name }, i) => [folder + artist.replaceAll('*', i), (!people[name]?.mv && weights[people[name]?.file]?.[1]) || 0]);
     sides.set(side, { start: folder + start, later: later.map((part) => folder + part), spins });
   }
   for (const [file, text] of files) {

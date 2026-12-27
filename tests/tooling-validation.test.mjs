@@ -7,7 +7,7 @@ import { createServer } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../scripts/safe-fetch.mjs';
-import { escapeMarkdown, escapeRegExp, requestHash } from '../scripts/safe-text.mjs';
+import { decodeHtml, escapeMarkdown, escapeRegExp, requestHash, withoutTags } from '../scripts/safe-text.mjs';
 import { relativeInside } from '../scripts/static-server.mjs';
 
 const start = 'https://example.test/start';
@@ -92,4 +92,16 @@ test('npm start serves every file that is published, and no script', { timeout: 
     for (const file of JSON.parse(await readFile(new URL('site-files.json', root), 'utf8')).filter((name) => !name.endsWith('/'))) assert.equal(await status(file), 200, file);
     for (const file of ['scripts/serve.mjs', 'package.json', 'REVIEW.md']) assert.equal(await status(file), 404, file);
   } finally { server.kill(); }
+});
+
+test('the text of a page is decoded once, and what is unknown stays as it is', () => {
+  assert.equal(decodeHtml('Tom &amp; Jerry&#39;s &quot;A&quot;&#x2F;B &lt;3&nbsp;&apos;'), 'Tom & Jerry\'s "A"/B <3 \'');
+  assert.equal(decodeHtml('&amp;lt;b&amp;gt; &#38;amp;'), '&lt;b&gt; &amp;');
+  assert.equal(decodeHtml('R&B; &constructor; &#99999999999; &x'), 'R&B; &constructor; &#99999999999; &x');
+});
+
+test('no tag is left of a name with tags, also not one that was put together or cut off', () => {
+  assert.equal(withoutTags('<a href="//x">Kim  <b>Min</b></a>\n <span lang="ko">김민</span>'), 'Kim Min 김민');
+  for (const html of ['<<b>script>alert(1)</script>', '<scr<b>ipt>x', 'name <img src=x onerror=', '<<<']) assert.ok(!withoutTags(html).includes('<'), html);
+  assert.equal(withoutTags(undefined), '');
 });

@@ -51,14 +51,6 @@ export const getJSON = async (url, o = {}) => {
   return t == null ? null : JSON.parse(t);
 };
 
-export function decode(s) {
-  return s
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
-}
-
 /** Lower-case, accent-free, curly-quote-free. */
 export function fold(s) {
   return s

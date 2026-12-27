@@ -4,7 +4,8 @@
 // Every song of the catalog is in the result. Songs kworb knows and the catalog lacks are printed.
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { ROOT, getText, decode, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
+import { ROOT, getText, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
+import { decodeHtml } from '../../scripts/safe-text.mjs';
 import { ALL, BIAS, BANDS, EXCLUDE, EXTRA_VIDEOS, BAD_VIDEOS } from './roster.mjs';
 import { newVideos, readCatalog, readChannels, readRetired, readVideos, writeCatalog, writeVideos, problems, round3, score, songKey, wheels } from './catalog.mjs';
 
@@ -14,10 +15,10 @@ const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, '');
 // ---- 1. kworb directories: Spotify artist ids, YouTube artist slugs ----
 const spIds = new Map();
 for (const m of (await getText(`${K}/spotify/artists.html`)).matchAll(/artist\/([A-Za-z0-9]{22})_songs\.html">([^<]+)</g))
-  if (!spIds.has(nameKey(decode(m[2])))) spIds.set(nameKey(decode(m[2])), m[1]);
+  if (!spIds.has(nameKey(decodeHtml(m[2])))) spIds.set(nameKey(decodeHtml(m[2])), m[1]);
 const ytSlugs = new Map();
 for (const m of (await getText(`${K}/youtube/archive.html`)).matchAll(/href="artist\/([^".]+)\.html">([^<]+)</g))
-  ytSlugs.set(nameKey(decode(m[2])), m[1]);
+  ytSlugs.set(nameKey(decodeHtml(m[2])), m[1]);
 
 // ---- 2. Acts: solo persons, groups and bands ----
 const acts = [];
@@ -74,7 +75,7 @@ for (const a of acts) {
     const groups = new Map();
     for (const m of html.matchAll(/<td class="text"><div>(\* )?<a href="https:\/\/open\.spotify\.com\/track\/[^"]+"[^>]*>([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g)) {
       if (m[1]) continue; // featured only: never credit to this act
-      const title = decode(m[2]), k = key(title), s = num(m[3]);
+      const title = decodeHtml(m[2]), k = key(title), s = num(m[3]);
       if (!k) continue;
       a.streams.set(k, (a.streams.get(k) || 0) + s);
       if (EXCLUDE.has(`${a.name}|${k}`)) continue;
@@ -91,13 +92,13 @@ for (const a of acts) {
   if (!yt) missing.push(`youtube:${a.name} (${slug})`);
   a.videos = [];
   for (const m of (yt || '').matchAll(/href="\.\.\/video\/([\w-]{11})\.html">([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g)) {
-    const v = { id: m[1], title: decode(m[2]), views: num(m[3]) };
+    const v = { id: m[1], title: decodeHtml(m[2]), views: num(m[3]) };
     a.videos.push(v);
     if (!allVideos.has(v.id) || allVideos.get(v.id).views < v.views) allVideos.set(v.id, v);
   }
 }
 for (const m of (await getText(K + '/youtube/topvideos.html')).matchAll(/href="video\/([\w-]{11})\.html">([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g))
-  if (!allVideos.has(m[1])) allVideos.set(m[1], { id: m[1], title: decode(m[2]), views: num(m[3]) });
+  if (!allVideos.has(m[1])) allVideos.set(m[1], { id: m[1], title: decodeHtml(m[2]), views: num(m[3]) });
 if (missing.length) console.warn('Missing pages:', missing.join(', '));
 
 // ---- 3. Songs kworb has an MV for and the catalog lacks ----

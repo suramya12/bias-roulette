@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { photoAuthor } from '../../scripts/photo-author.mjs';
+import { withoutTags } from '../../scripts/safe-text.mjs';
 import { imageAnswers, keepPrevious } from './portrait-check.mjs';
 import { parseCSV, readAliases, renamePhotos } from './names.mjs';
 
@@ -15,7 +16,6 @@ const target = join(root, 'data/portraits.json');
 const previous = renamePhotos(JSON.parse(await readFile(target, 'utf8').catch((e) => { if (e.code === 'ENOENT') return '{}'; throw e; })), aliases);
 if (process.argv.includes('--names')) { await writeFile(target, JSON.stringify(previous)); process.exit(); }
 const names = [...new Set(parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).filter(r => /^(?:STARS|VOICES)$/.test(r.deck)).map(r => aliases.star(r.name, r.film)))];
-const strip = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const fold = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const article = { Govinda: 'Govinda (actor)', Mukesh: 'Mukesh (singer)', Shaan: 'Shaan (singer)', KK: 'KK (singer)',
   'Kareena Kapoor Khan': 'Kareena Kapoor', 'Aishwarya Rai Bachchan': 'Aishwarya Rai', Tabu: 'Tabu (actress)', 'Chitrangda Singh': 'Chitrangada Singh',
@@ -66,7 +66,7 @@ for (let i = 0; i < unique.length; i += 15) {
   for (const p of Object.values(data?.query?.pages ?? {})) {
     const image = p.imageinfo?.[0], meta = image?.extmetadata ?? {};
     if (p.imagerepository !== 'shared' || !image || image.width < 200 || image.height < 200 || image.width > image.height * 2.2) continue;
-    info.set(p.title.replace(/^File:/, '').replace(/_/g, ' '), { img: (image.thumburl || image.url).split('?')[0], file: p.title, page: image.descriptionurl, author: photoAuthor(strip(meta.Artist?.value)), license: strip(meta.LicenseShortName?.value) || 'see file page' });
+    info.set(p.title.replace(/^File:/, '').replace(/_/g, ' '), { img: (image.thumburl || image.url).split('?')[0], file: p.title, page: image.descriptionurl, author: photoAuthor(withoutTags(meta.Artist?.value)), license: withoutTags(meta.LicenseShortName?.value) || 'see file page' });
   }
 }
 const out = {}, used = new Set();
