@@ -150,3 +150,14 @@ test('a key of a newer part of the game travels too, and is joined with care', (
   importAll('{"app":"bias-roulette","format":1,"keys":{"kpop.stamps.v1":{"a":{"__proto__":{"x":1}}},"kpop.other.v1":"text","encore.deep.v1":' + '['.repeat(40) + ']'.repeat(40) + '}}', { storage: other });
   assert.equal(other.getItem('kpop.stamps.v1'), once); assert.equal(other.getItem('kpop.other.v1'), null); assert.equal(other.getItem('encore.deep.v1'), null);
 });
+
+test('a browser that refuses storage altogether: reading localStorage throws, the backup does not', () => {
+  const before = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new DOMException('Access is denied for this document.', 'SecurityError'); } });
+  try {
+    assert.deepEqual(JSON.parse(exportAll()).keys, {});
+    assert.equal(importAll(JSON.stringify({ app: 'bias-roulette', format: 1, keys: { 'kpop.collection.v1': { a: ['Rosé'], s: [] } } })).ok, false);
+  } finally {
+    if (before) Object.defineProperty(globalThis, 'localStorage', before); else delete globalThis.localStorage;
+  }
+});

@@ -21,6 +21,7 @@
 //
 // Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one).
 import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
+import { ownStorage } from './storage.js';
 import { isVideoId } from './validation.js';
 import { cupsRule } from '../pop/src/cup/store.js';
 import { STORE as DAILY, dailyRule } from './daily.js';
@@ -143,7 +144,7 @@ function keysIn(storage) {
 
 const toText = (rule, value) => (rule.raw ? value : JSON.stringify(value));
 
-export function exportAll({ storage = globalThis.localStorage, now = new Date() } = {}) {
+export function exportAll({ storage = ownStorage(), now = new Date() } = {}) {
   const keys = {};
   for (const key of [...KEYS.keys(), ...keysIn(storage).filter(later).sort().slice(0, LATER)]) {
     const rule = ruleOf(key);
@@ -157,7 +158,7 @@ export function exportAll({ storage = globalThis.localStorage, now = new Date() 
 
 const refuse = (reason) => ({ ok: false, reason });
 
-export function importAll(json, { storage = globalThis.localStorage } = {}) {
+export function importAll(json, { storage = ownStorage() } = {}) {
   if (typeof json === 'string' && json.length > MAX_CHARS) return refuse('This file is too large to be a Bias Roulette backup.');
   const file = typeof json === 'string' ? parse(json.replace(/^\uFEFF/, '')) : json;
   if (own(file, 'app') !== APP || !Number.isInteger(own(file, 'format')) || !isObj(own(file, 'keys'))) {
