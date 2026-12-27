@@ -4,6 +4,8 @@
 // line in data/retired.json: { id, t, by, y, now: the video that took its place, why }. Who owns the old card then has the new
 // one (src/new-videos.js, written by chart.mjs). Without a `now` the card stays saved and is not shown.
 // data/channels.json lists the channels a video may come from, each with who it belongs to and what says so.
+// data/videos.json holds what YouTube says of each video, so that a wrong one can be seen without watching it:
+//   id: [YouTube's title, seconds or null when unknown, address of the channel, why it stays although the checks below doubt it]
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT, fold, key } from './lib.mjs';
@@ -14,10 +16,14 @@ export const KINDS = ['mv', 'performance', 'special', 'lyric', 'visualizer'];
 /** Two songs are the same when act and title key agree. */
 export const songKey = (s) => `${s.by}|${key(s.t)}`;
 
-const RETIRED = join(ROOT, 'data/retired.json'), CHANNELS = join(ROOT, 'data/channels.json');
+const RETIRED = join(ROOT, 'data/retired.json'), CHANNELS = join(ROOT, 'data/channels.json'), VIDEOS = join(ROOT, 'data/videos.json');
 const read = async (file) => JSON.parse(await readFile(file, 'utf8'));
 export const readRetired = () => read(RETIRED);
 export const readChannels = () => read(CHANNELS);
+export const readVideos = () => read(VIDEOS);
+/** One video per line, by id. */
+export const formatVideos = (videos) => `{\n${Object.keys(videos).sort().map((id) => `${JSON.stringify(id)}:${JSON.stringify(videos[id])}`).join(',\n')}\n}\n`;
+export const writeVideos = (videos) => writeFile(VIDEOS, formatVideos(videos));
 
 /** One song per line, acts and years in order, so a change shows as one line in a diff. */
 export function format({ asOf, songs }) {
@@ -29,11 +35,31 @@ export function format({ asOf, songs }) {
 export const readCatalog = async (file = FILE) => JSON.parse(await readFile(file, 'utf8'));
 export const writeCatalog = async (catalog, file = FILE) => writeFile(file, format(catalog));
 
+/** Seconds. Songs outside of it exist (an interlude, a film around a song), and each of them was looked at. */
+export const LENGTH = [95, 720];
+const NOT_A_SONG = new RegExp([
+  'invitacion', 'invitation', 'video premiere?', '(?:album|disco|concierto) completo', 'full (?:album|concert|show)', 'greatest hits', 'lo mejor de',
+  'epk', 'teaser', 'trailer', 'preview', 'snippet', 'sneak peek', 'adelanto', 'behind the (?:scenes|song|video)', 'making[ -]of', 'detras de (?:la|el|camaras)',
+  'interview', 'entrevista', '(?<!from the [^)]*)documentary', 'documental', '(?:talks?|speaks?) (?:about|on)', 'speaks', 'explains', 'commentary', 'track by track',
+  'megamix', 'medley', 'rehearsals?', 'special footage', 'scene\\W*$', 'dance practice', 'karaoke', '(?<!\\b(?:ft|feat|of|with)\\b[^)]*)bts\\)', 'podcast',
+].map((w) => `\\b${w}(?!\\w)`).join('|'));
+const ON_STAGE = /\bamerican idol\b|\blive\b|\ben vivo\b|\bao vivo\b|\blistening party\b|\bspotify singles\b|\bvevo (?:lift|presents|dscvr)\b|\bcolors show\b|\btiny desk\b|\bin the studio\b|\bunplugged\b|\bconcert\b|\bawards?\b|\bperformance (?:music )?video\b/;
+
+/** What YouTube's own words and the length say against a video; nothing when it can be the song. */
+export function doubts(song, [title, seconds] = []) {
+  const out = [], said = fold(title || ''), own = fold(song.t).replace(/\s*[([].*$/, '');
+  const word = said.match(NOT_A_SONG)?.[0], stage = said.match(ON_STAGE)?.[0];
+  if (word && !own.includes(word)) out.push(`YouTube calls it "${title}", which is not the song`);
+  if (seconds && (seconds < LENGTH[0] || seconds > LENGTH[1])) out.push(`${seconds} seconds is not the length of a song`);
+  if (song.kind === 'mv' && stage && !own.includes(stage)) out.push(`YouTube calls it "${title}", which is a performance and not a music video`);
+  return out;
+}
+
 /**
  * What is wrong with a catalog; an empty list when it can be used. `acts` is the set of known act names,
- * `channels` the accepted channels (without them only the lines themselves are read), `retired` the videos that left, `bands` the bands of each person: { name: [bands] }.
+ * `channels` the accepted channels (without them only the lines themselves are read), `retired` the videos that left, `videos` what YouTube says of each, `bands` the bands of each person: { name: [bands] }.
  */
-export function problems({ songs }, acts, { channels, retired = [], bands = {} } = {}) {
+export function problems({ songs }, acts, { channels, retired = [], bands = {}, videos } = {}) {
   const out = [], ids = new Map(), known = channels && new Set(channels.map((c) => c.name)), gone = new Map(retired.map((r) => [r.id, r]));
   for (const s of songs) {
     const name = `${s.by} - ${s.t} (${s.id})`;
@@ -48,6 +74,8 @@ export function problems({ songs }, acts, { channels, retired = [], bands = {} }
     for (const a of [s.by, ...(s.with || [])]) if (!acts.has(a)) out.push(`${name}: unknown act ${a}`);
     if (s.with?.includes(s.by)) out.push(`${name}: ${s.by} is named twice`);
     if (s.kind && !KINDS.includes(s.kind)) out.push(`${name}: unknown kind ${s.kind}`);
+    if (videos && !videos[s.id]?.[0]) out.push(`${name}: data/videos.json has no line with YouTube's title for it`);
+    else if (videos && !videos[s.id][3]) out.push(...doubts(s, videos[s.id]).map((d) => `${name}: ${d}. Take another video, or say in data/videos.json why it stays`));
   }
   for (const [one, theirs] of Object.entries(bands)) out.push(...twice(songs, [one, ...theirs]));
   for (const r of retired) {
