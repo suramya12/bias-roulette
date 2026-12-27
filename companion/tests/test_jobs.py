@@ -18,13 +18,19 @@ def status(queue, job):
     return queue.get(job["id"])["status"]
 
 
+def unfinished(queue):
+    """What is left in the folder of downloads under way. A job cancelled before it began has never made the folder."""
+    folder = queue.private / "partial"
+    return list(folder.iterdir()) if folder.is_dir() else []
+
+
 def test_saves_under_the_games_names_and_leaves_nothing_behind(make_queue, until):
     queue = make_queue()
     job = queue.add(song("quick"))
     until(lambda: status(queue, job) == "done")
     assert queue.path(job["id"]) == queue.library / "Pop" / "A-B - T quick.m4a"
     assert queue.path(job["id"]).read_bytes() == b"sound"
-    assert not list((queue.private / "partial").iterdir())
+    assert not unfinished(queue)
     assert queue.add(song("quick"))["already"]
     queue.path(job["id"]).unlink()
     assert "already" not in queue.add(song("quick"))
@@ -362,7 +368,7 @@ def test_cancel_works_while_the_list_cannot_be_written(make_queue, until):
         until(lambda: queue.get(job["id"])["stage"] == "storing")
         queue.cancel(job["id"])
     until(lambda: status(queue, job) == "cancelled")
-    assert not files(queue) and not list((queue.private / "partial").iterdir())
+    assert not files(queue) and not unfinished(queue)
 
 
 @pytest.mark.parametrize("words", [["BEGIN"], ["COMMIT"], ["UPDATE jobs"], ["status = 'queued'"], ["SELECT * FROM jobs WHERE id"], ["COUNT(*)"]], ids=str)
@@ -419,7 +425,7 @@ def test_cancelling_everything(make_queue, until):
     until(lambda: status(queue, jobs[0]) == "running")
     assert queue.cancel_all() == {"cancelled": 3}
     until(lambda: all(status(queue, job) == "cancelled" for job in jobs))
-    until(lambda: not list((queue.private / "partial").iterdir()))
+    until(lambda: not unfinished(queue))
 
 
 def test_a_full_drive_is_noticed_before_anything_is_queued(make_queue, monkeypatch):
@@ -558,4 +564,4 @@ def test_two_hundred_songs(make_queue, until, slack):
     assert time.monotonic() - start < 2 * slack
     until(lambda: queue.overview()["saved"] == 200, 120)
     assert len(list((queue.library / "Pop").iterdir())) == 200
-    assert queue.overview()["open"] == 0 and not list((queue.private / "partial").iterdir())
+    assert queue.overview()["open"] == 0 and not unfinished(queue)
