@@ -136,7 +136,7 @@ def need_room(info: dict, folder: Path) -> None:
     size = size_of(info)
     if 2 * size + space.RESERVE > space.free(folder):
         raise NoRoom(f"“{info.get('title')}” needs about {space.size(2 * size)} while it is saved, and only {space.size(space.free(folder))} is free. "
-                     "Free some space, or cancel it, then continue.")
+                     f"{space.KEPT} Free some space, or cancel it, then continue.")
 
 
 def run(job: dict, stop: threading.Event) -> None:

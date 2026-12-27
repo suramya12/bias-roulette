@@ -15,8 +15,9 @@ const FITS = [['full', 0], ['full', 1], ['full', 2], ['short', 1], ['short', 2],
 const IDLE = [['full', 0], ['full', 1], ['none', 0], ['none', 1], ['none', 2], ['none', 3]];
 
 /** What the header says: { look, full, short, share }. `share` is how much of the batch is saved, 0 to 1. */
-export function describe(state, { lost = false, seen = null } = {}) {
-  if (lost) return { look: 'alert', full: 'Not running', short: 'Not running' };
+/** `lost`: why there is no news, in two words. */
+export function describe(state, { lost = '', seen = null } = {}) {
+  if (lost) return { look: 'alert', full: lost, short: lost };
   const { batch, open, hold, jobs } = state;
   const ended = batch.saved + batch.failed;
   if (open) {

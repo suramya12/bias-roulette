@@ -6,6 +6,7 @@ const PASSPORT = 'bias-roulette.passport.v1';
 const JUST_ADDED = 'bias-roulette.companion.added';
 const PAGE = 30, FIRST = 10; // rows shown at first, in the queue and in the history
 const GONE = 'The companion does not answer. It was stopped, or it was started again after this page was opened. Start it if it is not running, then open the link that it prints.';
+const NO_ACCESS = 'This page has no access to the companion. Open the link that the companion printed in its window. The link is new each time the companion starts.';
 const TERMS = "YouTube's terms do not allow downloads unless the video's licence or its owner does. You are responsible for what you save.";
 
 /** The ids of the songs collected on one side, or on all of them. The game keeps them in its Passport. */
@@ -33,7 +34,7 @@ export function createPanel(onLook) {
   let state = null;
 
   // ---------- what needs the user: no companion, a hold, a missing program ----------
-  const gone = el('div', { className: 'co-notice', role: 'status', hidden: true }, el('p', { textContent: GONE }));
+  const gone = el('div', { className: 'co-notice', role: 'status', hidden: true }, el('p'));
   const holdText = el('p');
   const goOn = button('Continue', act('queue/continue'), 'co-btn co-main');
   const hold = el('div', { className: 'co-notice', role: 'status', hidden: true }, holdText, goOn);
@@ -80,7 +81,7 @@ export function createPanel(onLook) {
   const retryAll = button('Retry all', act('queue/retry'));
   const nothing = note();
   const moreHistory = button('Show more', () => load(shown.jobs.length, 50));
-  const historyBox = el('section', {}, el('div', { className: 'co-head' }, title('Saved so far'), ...groups, retryAll),
+  const historyBox = el('section', { hidden: true }, el('div', { className: 'co-head' }, title('Saved so far'), ...groups, retryAll),
     search, history.node, nothing, moreHistory);
   const shown = { group: 'saved', jobs: [], more: false };
   let turn = 0;
@@ -109,7 +110,7 @@ export function createPanel(onLook) {
 
   // ---------- the Collection, on all sides ----------
   const all = createBulk(() => collected(), (n) => `all ${songs(n)}`);
-  const allBox = el('section', {}, title('Your Collection'), note('Every song you won, on all four sides.'), all.node);
+  const allBox = el('section', { hidden: true }, title('Your Collection'), note('Every song you won, on all four sides.'), all.node);
 
   // ---------- progress from the public site ----------
   const file = el('input', { type: 'file', accept: '.json,application/json', className: 'co-file', id: 'coProgress' });
@@ -132,7 +133,7 @@ export function createPanel(onLook) {
 
   // ---------- where it all goes ----------
   const place = note();
-  const placeBox = el('section', {}, title('Folder'), place, button('Open folder', act('library/show')), note(TERMS));
+  const placeBox = el('section', { hidden: true }, title('Folder'), place, button('Open folder', act('library/show')), note(TERMS));
 
   // ---------- the sheet ----------
   const close = button('Close', () => node.close());
@@ -157,6 +158,7 @@ export function createPanel(onLook) {
   function render() {
     const { hold: held, open } = state;
     gone.hidden = true;
+    historyBox.hidden = placeBox.hidden = false; // they need the companion's answer
     hold.hidden = !held || !open;
     // "In about an hour" needs a start, also after the companion was closed and opened again.
     holdText.textContent = [held?.message, held?.since && `On hold since ${clock.format(held.since * 1000)}.`].filter(Boolean).join(' ');
@@ -186,7 +188,7 @@ export function createPanel(onLook) {
         if (added) { sessionStorage.removeItem(JUST_ADDED); open(); say(added, true); }
       } catch { /* no message then */ }
     },
-    lost() { gone.hidden = false; },
+    lost(refused) { gone.firstChild.textContent = refused ? NO_ACCESS : GONE; gone.hidden = false; },
     progress(jobs) { queue.progress(jobs, state.hold); },
     update(next) {
       const first = !state;

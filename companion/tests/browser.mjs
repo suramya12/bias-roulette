@@ -98,10 +98,13 @@ async function openPage() {
     window.YT = { Player: class { constructor(mount, options) { const frame = document.createElement('iframe'); frame.title = 'Video'; mount.replaceWith(frame); setTimeout(() => options.events.onReady({ target: this })); } playVideo() {} pauseVideo() {} stopVideo() {} destroy() {} getPlayerState() { return 1; } } };
     window.__csp = []; document.addEventListener('securitypolicyviolation', (event) => __csp.push(event.effectiveDirective + ' ' + event.blockedURI));
     window.__updates = [];
-    const listen = EventSource.prototype.addEventListener;
-    EventSource.prototype.addEventListener = function (name, work) {
-      listen.call(this, name, (event) => { const start = performance.now(); work(event); document.body.getBoundingClientRect(); __updates.push(performance.now() - start); });
-    };` });
+    const tell = EventTarget.prototype.dispatchEvent;
+    EventTarget.prototype.dispatchEvent = function (event) {
+      if (!(event instanceof MessageEvent)) return tell.call(this, event);
+      const start = performance.now(), result = tell.call(this, event); document.body.getBoundingClientRect(); __updates.push(performance.now() - start);
+      return result;
+    };
+    window.__proof = () => ({ 'X-Bias-Session': localStorage.getItem('bias-roulette.companion.session') });` });
   const ev = async (expression) => {
     const { result, exceptionDetails } = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
     if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description ?? exceptionDetails.text}\n  in ${expression}`);
@@ -229,6 +232,28 @@ async function controls(companion) {
 
   // ---------- the control, before anything is saved ----------
   await width(390);
+  // An address from yesterday, without the link: the game is there, and the page says what is missing.
+  page.refused(true);
+  const without = async (name) => {
+    await wait('document.querySelector("#openSaved").title === "No access"');
+    await sheet();
+    await wait('[...document.querySelectorAll("#saved .co-notice p")].some((one) => one.checkVisibility() && /Open the link/.test(one.textContent))');
+    await sizes(name); await axe(name); await width(390);
+  };
+  await go(`${HOME}/kpop/#collection`);
+  await without('no-access');
+  assert.deepEqual(await ev('[...document.querySelectorAll("#saved button, #saved input, .co-bulk")].filter((one) => one.checkVisibility()).map((one) => one.textContent)'), ['Close'], 'nothing that cannot work');
+  await ev('localStorage.setItem("bias-roulette.companion.session", "of an earlier start")');
+  await go(`${HOME}/kpop/`);
+  await without('no-access-any-more');
+  // The link opened in another tab is enough: this page asks again by itself.
+  const tab = await openPage();
+  await tab.go(companion.link);
+  assert.equal(await tab.ev('location.href'), `${HOME}/`, 'the key does not stay in the address');
+  await tab.close();
+  await wait('document.querySelector("#openSaved").title === "Saved songs" && !document.querySelector("#saved .co-notice").checkVisibility()');
+  page.refused(false);
+  step('without the link the game is there and says what is missing, and the link gives access to the open pages too');
   await go(companion.link);
   assert.equal(await ev('location.href'), `${HOME}/`);
   await checkHeader(HOME, 'idle', /^Saved songs$/);
@@ -442,14 +467,20 @@ async function controls(companion) {
   step('progress comes in from a file, and the Collection offers its songs');
 
   // ---------- another page on this computer ----------
-  const queue = () => ev(`fetch('/_companion/state').then((r) => r.json()).then(({ open, saved, unsaved }) => ({ open, saved, unsaved }))`);
+  const queue = () => ev(`fetch('/_companion/state', { headers: __proof() }).then((r) => r.json()).then(({ open, saved, unsaved }) => ({ open, saved, unsaved }))`);
   const before = await queue();
   assert.deepEqual(await ev('__csp'), []);
   assert.deepEqual(bad, []);
   page.refused(true);
-  const other = createServer((request, response) => { response.setHeader('Content-Type', 'text/html'); response.setHeader('Set-Cookie', 'prefs={"theme":"dark"}; Path=/'); response.end('<!doctype html><title>Another page</title>'); }).listen(0, 'localhost');
+  const heard = []; // all that a browser tells another program on localhost
+  const other = createServer((request, response) => { heard.push(request.url + JSON.stringify(request.headers)); response.setHeader('Content-Type', 'text/html'); response.setHeader('Set-Cookie', 'prefs={"theme":"dark"}; Path=/'); response.end('<!doctype html><title>Another page</title>'); }).listen(0, 'localhost');
   await once(other, 'listening');
-  await go(`http://localhost:${other.address().port}/`, 'document.title === "Another page"');
+  const proof = await ev('__proof()["X-Bias-Session"]'), theirs = `http://localhost:${other.address().port}/`;
+  assert.ok(proof.length > 40);
+  // From the companion's own page, so that the browser says where it comes from too.
+  await ev(`setTimeout(() => location.assign('${theirs}')), 0`);
+  await wait('document.title === "Another page"');
+  assert.equal(await ev('localStorage.length'), 0, 'the storage of another port is another one');
   const tries = await ev(`(async () => {
     const jobs = '${HOME}/_companion/jobs', body = JSON.stringify({ ids: ${JSON.stringify(ids.slice(300, 302))} }), out = [];
     const attempt = async (options, url = jobs) => { try { const r = await fetch(url, options); out.push(r.type + ' ' + r.status); } catch { out.push('refused'); } };
@@ -461,12 +492,18 @@ async function controls(companion) {
     try { out.push(frame.contentDocument ? 'readable' : 'closed'); } catch { out.push('closed'); }
     return out;
   })()`);
-  other.close();
   assert.deepEqual(tries, ['refused', 'refused', 'refused', 'closed']);
+  other.close();
+  assert.ok(heard.length > 0 && !heard.some((one) => one.includes(proof) || one.includes(new URL(companion.link).searchParams.get('key'))), 'the other program hears neither the proof nor the key');
+  // With all it heard it can forge every header but the one that counts.
+  const { cookie = '' } = JSON.parse(heard.at(-1).slice(heard.at(-1).indexOf('{')));
+  for (const [name, options] of [['state', {}], ['queue/pause', { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1', Origin: HOME } }]]) {
+    assert.equal((await fetch(`${HOME}/_companion/${name}`, { ...options, headers: { ...options.headers, cookie } })).status, 401, name);
+  }
   page.refused(false);
   await go(`${HOME}/`);
   assert.deepEqual(await queue(), before, 'nothing was queued');
-  step('a page on another port can neither queue nor read anything, and its cookies do not lock the user out');
+  step('a page on another port can neither queue nor read anything, and its server learns nothing that would let it');
 }
 
 // ---------- a long queue ----------
@@ -475,7 +512,7 @@ async function longQueue(companion) {
   await width(1440, 900);
   await go(companion.link);
   await go(`${companion.home}/kpop/#top100`);
-  const add = (from, to) => ev(`fetch('data/data.json').then((r) => r.json()).then((data) => fetch('/_companion/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1' }, body: JSON.stringify({ ids: data.songs.slice(${from}, ${to}).map((song) => song.id) }) })).then((r) => r.status)`);
+  const add = (from, to) => ev(`fetch('data/data.json').then((r) => r.json()).then((data) => fetch('/_companion/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1', ...__proof() }, body: JSON.stringify({ ids: data.songs.slice(${from}, ${to}).map((song) => song.id) }) })).then((r) => r.status)`);
   assert.equal(await add(300, 340), 200);
   await sheet();
   await wait('document.querySelectorAll("#saved .co-row[data-status=queued], #saved .co-row[data-status=running]").length === 30');
@@ -493,7 +530,7 @@ async function longQueue(companion) {
   await wait('!!document.querySelector("#saved .co-row") && !document.querySelector("#saved .co-row[data-status=running]")');
   await cancelAll('on hold');
   assert.equal(await add(300, 340), 200);
-  await ev(`fetch('/_companion/queue/continue', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1' }, body: '{}' }).then((r) => r.status)`);
+  await ev(`fetch('/_companion/queue/continue', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1', ...__proof() }, body: '{}' }).then((r) => r.status)`);
   await wait('document.querySelectorAll("#saved .co-row[data-status=running]").length === 2');
   await cancelAll('while two songs are saved');
   await press('Escape');
@@ -510,11 +547,11 @@ async function longQueue(companion) {
   const started = Date.now();
   await sleep(1500);
   await shot('sheet-long-1440'); await axe('long queue');
-  await wait('fetch("/_companion/state").then((r) => r.json()).then((state) => !state.open)', 300000);
+  await wait('fetch("/_companion/state", { headers: __proof() }).then((r) => r.json()).then((state) => !state.open)', 300000);
   const updates = (await ev('__updates')).sort((a, b) => a - b);
   console.log(`     ${updates.length} updates in ${Math.round((Date.now() - started) / 1000)} s: median ${updates[updates.length >> 1].toFixed(1)} ms, slowest ${updates.at(-1).toFixed(1)} ms`);
   assert.ok(updates.at(-1) < atMost(100), `an update takes less than 100 ms, not ${updates.at(-1)}`);
-  const { saved, failed } = await ev(`fetch('/_companion/state').then((r) => r.json())`);
+  const { saved, failed } = await ev(`fetch('/_companion/state', { headers: __proof() }).then((r) => r.json())`);
   assert.deepEqual([saved, failed], [200, 0]);
   step('200 songs are saved, each update takes under 100 ms');
 

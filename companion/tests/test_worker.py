@@ -72,6 +72,12 @@ def test_youtubes_answer_is_used_for_three_hours(tmp_path):
     assert not checked(tmp_path)
 
 
+def test_a_full_drive_says_why_a_small_song_does_not_fit(tmp_path, monkeypatch):
+    monkeypatch.setattr(space, "free", lambda folder: 300_000_000)
+    with pytest.raises(NoRoom, match=r"needs about 18 MB while it is saved, and only 300 MB is free\. 300 MB always stay free on the drive\. Free some space"):
+        need_room({"title": "Song", "filesize": 9_000_000}, tmp_path)
+
+
 def test_the_bar_of_a_video_never_goes_back(tmp_path, monkeypatch, capsys):
     """A video comes as two files. Without their sum from the start, the bar is full after the first one."""
     class TwoFiles(yt_dlp.YoutubeDL):

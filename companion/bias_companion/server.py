@@ -6,6 +6,7 @@ import errno
 import json
 import os
 import re
+import secrets
 import socket
 import sqlite3
 import sys
@@ -26,11 +27,19 @@ WEB = Path(__file__).resolve().parent / "web"
 WEB_FILES = {file.name for file in WEB.iterdir() if file.suffix in (".js", ".css")}
 MAX_BODY = 2 * 1024 * 1024
 MAX_SONGS = 100_000  # more than the game has, so the whole Collection fits in one request
-CLOSED = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Bias Roulette</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;box-sizing:border-box;
 background:#0c0c10;color:#fbfafc;font:18px/1.5 system-ui,sans-serif}main{max-width:34rem}h1{font-size:1.6rem;margin:0 0 .5rem}code{color:#c3fa67}</style>
-<main><h1>This tab has no access yet</h1><p>Open the link that the companion printed in its window. It changes each time you run
+"""
+CLOSED = PAGE + """<main><h1>This link is an old one</h1><p>Open the link that the companion printed in its window. It changes each time you run
 <code>bias-companion serve</code>, so that no other page can use the companion.</p></main></html>"""
+# What the link printed at launch opens: it leaves the proof where the page finds it (web/parts.js), and goes on to the game.
+OPENING = PAGE + """<main hidden><h1>This browser keeps nothing for this page</h1><p>The companion needs that to know you again. Allow
+<code>localhost</code> to save data in the browser's settings, then open the link again.</p></main>
+<script nonce="{nonce}">try { localStorage.setItem("bias-roulette.companion.session", "{session}"); location.replace("/"); }
+catch { document.querySelector("main").hidden = false; }</script></html>"""
+
+NO_ACCESS = "This page has no access. Open the link that the companion printed."
 
 
 class _Second(ThreadingHTTPServer):
@@ -147,15 +156,21 @@ class Handler(BaseHTTPRequestHandler):
         if key and url.path == "/":
             if not guard.key_ok(key[0]):
                 return self._reply(401, TYPES[".html"], CLOSED.encode())
-            return self._reply(303, "text/plain", b"", {"Location": "/", "Set-Cookie": guard.cookie_header()})
-        if not guard.session_ok(self.headers):
-            return self._reply(401, TYPES[".html"], CLOSED.encode())
+            nonce = secrets.token_urlsafe(16)
+            return self._reply(200, TYPES[".html"], OPENING.replace("{nonce}", nonce).replace("{session}", guard.session).encode(), {
+                "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; base-uri 'none'; frame-ancestors 'none'"})
         path = unquote(url.path)
         if path.startswith("/_companion/"):
+            name = path.removeprefix("/_companion/")
+            if name in WEB_FILES:  # a <script> cannot send a header, and these say nothing about this computer
+                return self._reply(200, TYPES[Path(name).suffix], (WEB / name).read_bytes())
+            if not guard.session_ok(self.headers):
+                return self._refuse(401, NO_ACCESS)
             if not guard.same_site(self.headers):
                 return self._refuse(403, "Not from this page.")
             try:
-                return self._api_get(path.removeprefix("/_companion/"), parse_qs(url.query))
+                return self._api_get(name, parse_qs(url.query))
             except sqlite3.Error as error:
                 return self._refuse(503, self._why(error))
         if path in ("/kpop", "/pop", "/anime", "/bollywood"):
@@ -174,8 +189,6 @@ class Handler(BaseHTTPRequestHandler):
                 "progress": server.site.exports, **server.queue.overview()}
 
     def _api_get(self, name: str, query: dict) -> None:
-        if name in WEB_FILES:
-            return self._reply(200, TYPES[Path(name).suffix], (WEB / name).read_bytes())
         first = {key: values[0] for key, values in query.items()}
         if name == "state":
             return self._json(200, self._state())
@@ -229,7 +242,7 @@ class Handler(BaseHTTPRequestHandler):
         if not guard.host_ok(self.headers):
             return self._refuse(421, "Wrong host.")
         if not guard.session_ok(self.headers):
-            return self._refuse(401, "Open the link that the companion printed.")
+            return self._refuse(401, NO_ACCESS)
         if not guard.write_ok(self.headers):
             return self._refuse(403, "Not from this page.")
         if not fits:

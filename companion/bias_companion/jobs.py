@@ -340,7 +340,7 @@ class Queue:
         if need + space.RESERVE > free:
             songs = "This song needs" if count == 1 else f"These {count} songs need"
             queued = " with what is already queued" if waiting else ""
-            raise BadRequest(f"{songs} about {space.size(need)}{queued}, and only {space.size(free)} is free. Free some space, or pick a smaller format.")
+            raise BadRequest(f"{songs} about {space.size(need)}{queued}, and only {space.size(free)} is free. {space.KEPT} Free some space, or pick a smaller format.")
 
     def pause(self, job_id: int) -> dict:
         return self._stop(job_id, "paused", ("queued", "running"))
