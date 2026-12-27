@@ -2,6 +2,9 @@ import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
 import { renew } from '../pop/src/saved-cards.js';
 import { videoThumbnail } from '../src/validation.js';
+import { SONG_IDS } from './earlier.js';
+
+renew('kpop.collection.v1', SONG_IDS);
 
 // The old K-pop page kept its cards under one shared key: { idol: { name: n }, song: { 'artist | title': n } }.
 // Carry those over once, for the idols and songs that still exist.
@@ -19,9 +22,6 @@ async function carryOver({ artists, allSongs }) {
     if (a.length || s.length) localStorage.setItem(key, JSON.stringify({ a, s }));
   } catch {}
 }
-
-// "Takedown" had the video with three singers of TWICE in 1.2.0 and has the one by HUNTR/X now. Whoever won it keeps it.
-renew('kpop.collection.v1', { l8Dr7vzMSVE: 'Ve_a9CXjlQc' });
 
 start({
   side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop',

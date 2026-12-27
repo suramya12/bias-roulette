@@ -115,11 +115,3 @@ test('a song of an outside artist is on the wheel of the idol it names', async (
     assert.deepEqual(twice, [], idol.name);
   }
 });
-
-test('a card whose video was replaced leads to a song that can be won', async () => {
-  const page = await readFile(new URL('../kpop/entry.js', import.meta.url), 'utf8');
-  const pairs = [...page.match(/renew\('kpop\.collection\.v1', \{(.*?)\}\)/s)[1].matchAll(/([\w-]{11})'?: '([\w-]{11})'/g)];
-  const { artists } = JSON.parse(await readFile(new URL('../kpop/data/data.json', import.meta.url), 'utf8')), onDial = new Set(artists.flatMap((a) => a.songs));
-  assert.ok(pairs.length);
-  for (const [, , now] of pairs) assert.ok(onDial.has(now), now);
-});

@@ -2327,12 +2327,11 @@
   "source": "search"
  },
  "BTS | FIRE": {
-  "id": "4ujQOR2DMFM",
-  "title": "BTS (방탄소년단) '불타오르네 (FIRE)' Official MV",
-  "channel": "HYBE LABELS",
-  "verified": true,
+  "id": "ALj5MKjy2BU",
+  "title": "[MV] BTS(방탄소년단) _ FIRE (불타오르네)",
+  "channel": "1theK (원더케이)",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "BTS | Save ME": {
   "id": "GZjt_sA2eso",
@@ -2375,12 +2374,11 @@
   "source": "search"
  },
  "BTS | MIC Drop": {
-  "id": "8mBHDHIb-kM",
-  "title": "BTS (防弾少年団) 'MIC Drop -Japanese ver.-' Official MV",
-  "channel": "UNIVERSAL MUSIC JAPAN",
-  "verified": true,
+  "id": "kTlv5_Bs8aw",
+  "title": "BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV",
+  "channel": "HYBE LABELS",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "BTS | IDOL": {
   "id": "pBuZEGYXA6E",
@@ -50209,16 +50207,16 @@
   "source": "override"
  },
  "HUNTR/X | Takedown": {
-  "id": "Ve_a9CXjlQc",
-  "title": "“Takedown” KPop Demon Hunters (Soundtrack from the Netflix Film) | HUNTR/X",
-  "channel": "Republic Records",
+  "id": "l8Dr7vzMSVE",
+  "title": "“Takedown” Official Lyric Video feat. Jeongyeon, Jihyo and Chaeyoung from TWICE | KPop Demon Hunters",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
  "HUNTR/X | What It Sounds Like": {
-  "id": "Qz7-Pa3QFQI",
-  "title": "‘What It Sounds Like’ Lyric Video | KPop Demon Hunters | Netflix",
-  "channel": "Netflix",
+  "id": "TbMEMCvFbZk",
+  "title": "\"What It Sounds Like \" | Official Song Clip | KPop Demon Hunters | Sony Animation",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
@@ -50251,9 +50249,9 @@
   "source": "override"
  },
  "Saja Boys | Your Idol": {
-  "id": "fGyTN5UjnL4",
-  "title": "‘Your Idol’ Lyric Video | KPop Demon Hunters | Netflix",
-  "channel": "Netflix",
+  "id": "cWppAbqm9I8",
+  "title": "\"Your Idol\" | Official Song Clip | KPop Demon Hunters | Sony Animation",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
@@ -60992,6 +60990,5249 @@
   "id": "6WE2z7IIhb4",
   "title": "[SPECIAL CLIP] DINDIN, YUJU(딘딘, 유주) - Melting(사랑인 걸까) (ENG SUB.) | 💍Maybe Meant to Be 어쩌다보니 천생연분 OST",
   "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "AN YU-JIN | 소원을 빌어": {
+  "id": "KQpbzrKbosE",
+  "title": "안유진 - 소원을 빌어 (From \"위시\")",
+  "channel": "DisneyMusicKoreaVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "TAEYEON | 춘천가는 기차": {
+  "id": "ipexZoSyyAY",
+  "title": "[MV] 2019 월간 윤종신 5월호 '별책부록' / 태연 - 춘천가는 기차",
+  "channel": "월간 윤종신",
+  "flags": [],
+  "source": "override"
+ },
+ "TAEYEON | 숨겨진 세상": {
+  "id": "GLj0MyVyhaU",
+  "title": "TAEYEON - 숨겨진 세상 (From “겨울왕국 2”/Official Video)",
+  "channel": "DisneyMusicKoreaVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "MAMAMOO | Smile": {
+  "id": "HnUfbM_1-Uw",
+  "title": "MAMAMOO - Smile (Lyric Video)",
+  "channel": "MAMAMOO JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "K/DA | I'LL SHOW YOU": {
+  "id": "WW1BpABbzHs",
+  "title": "K/DA - I’LL SHOW YOU ft. TWICE, Bekuh BOOM, Annika Wells (Official Concept Video - Starring Ahri)",
+  "channel": "League of Legends",
+  "flags": [],
+  "source": "override"
+ },
+ "LE SSERAFIM | No Celestial": {
+  "id": "L8Tbt0duhqk",
+  "title": "LE SSERAFIM (르세라핌) ’No Celestial’ Special Video (🎄Holiday ver.)",
+  "channel": "LE SSERAFIM",
+  "flags": [],
+  "source": "override"
+ },
+ "JIHYO | I FLY": {
+  "id": "KgsZw90OuFw",
+  "title": "[오듣드] 지효(TWICE) - I FLY (오늘의 웹툰 OST Part.1) #오늘의웹툰 #지효 #TWICE #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "LE SSERAFIM | Sour Grapes": {
+  "id": "CDxfmUdU9vw",
+  "title": "LE SSERAFIM X ABIR - 'Sour Grapes'",
+  "channel": "LE SSERAFIM",
+  "flags": [],
+  "source": "override"
+ },
+ "IU | HEY": {
+  "id": "Bw5uBt8oRQo",
+  "title": "IU(아이유) - HEY (Rock ver.) M/V",
+  "channel": "FAVE ENT Official Channel",
+  "flags": [],
+  "source": "override"
+ },
+ "IU | Monday Afternoon": {
+  "id": "dMZ6KX8etgQ",
+  "title": "IU - Monday Afternoon (Official Video)",
+  "channel": "VEVO Indonesia",
+  "flags": [],
+  "source": "override"
+ },
+ "YUQI | COPDD": {
+  "id": "OEtzJSwJNvE",
+  "title": "宋雨琦《COPDD》 (穿越火线手游“爽扣节”主题曲)  | 官方MV [4K 60HZ超高清畫質]｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YUQI | 圓缺": {
+  "id": "ynPgI_iS99o",
+  "title": "宋雨琦 (YUQI) (우기)《圓缺》| 官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YUQI | 燕尾蝶": {
+  "id": "7c-lePhtEmc",
+  "title": "女也 2：Herstory 2 with Mayday｜宋雨琦 YUQI [ 燕尾蝶 Swallowtail Butterfly ] Official Music Video",
+  "channel": "相信音樂BinMusic",
+  "flags": [],
+  "source": "override"
+ },
+ "YEJI ITZY | Think about you": {
+  "id": "Uv9mIoiWouA",
+  "title": "[사랑은 외나무다리에서 OST Part 3] 예지 (ITZY) - Think about you M/V",
+  "channel": "스튜디오 마음C ",
+  "flags": [],
+  "source": "override"
+ },
+ "YEJI ITZY | 258": {
+  "id": "5WcrGqFdzAY",
+  "title": "YEJI \"258\"",
+  "channel": "ITZY",
+  "flags": [],
+  "source": "override"
+ },
+ "MINNIE | Answer": {
+  "id": "3J_Ev390Q9Q",
+  "title": "[MV] 민니 ((여자)아이들) - Answer I SBS 나의 완벽한 비서 (Love Scout) OST Part.7 #나의완벽한비서 #LOVESCOUT #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "Dreamcatcher | Wind Blows": {
+  "id": "t6FnECoSlrQ",
+  "title": "[PLAY COLOR] 드림캐쳐 (Dream Catcher) - 바람아 (Wind Blows)",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "MINX | Why Did You Come To My Home?": {
+  "id": "wqiEAod0LYI",
+  "title": "[MV] 밍스(MINX) _ 우리 집에 왜 왔니? (Why Did You Come To My Home?)",
+  "channel": "DREAMCATCHER COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "MINX | Love Shake": {
+  "id": "iLXyoC2HRgY",
+  "title": "[MV] 밍스(MINX) _ Love Shake",
+  "channel": "DREAMCATCHER COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "Dal Shabet & MINX | Rockin' Around The Christmas Tree": {
+  "id": "lDmp6wSbozs",
+  "title": "Dal★Shabet (달샤벳) X Minx (밍스) - Rockin' Around The Christmas Tree",
+  "channel": "DREAMCATCHER COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Share The World": {
+  "id": "2AfIQX8YUVw",
+  "title": "東方神起 / Share The World",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | どうして君を好きになってしまったんだろう？": {
+  "id": "XcAr48e2x68",
+  "title": "東方神起 / どうして君を好きになってしまったんだろう？",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Stand by U": {
+  "id": "LLzujr-rgkI",
+  "title": "東方神起 / Stand by U",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Lovin' you": {
+  "id": "eJ9y7yzZTI8",
+  "title": "東方神起 / Lovin' you",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Survivor": {
+  "id": "6g56wdpXAos",
+  "title": "東方神起 / Survivor",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Choosey Lover": {
+  "id": "044f9C9LBlE",
+  "title": "東方神起 / Choosey Lover",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Bolero": {
+  "id": "s-WwbFyD98w",
+  "title": "東方神起 / Bolero",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Summer Dream": {
+  "id": "va4eNqvEi1E",
+  "title": "東方神起 / Summer Dream",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Forever Love": {
+  "id": "vXY50vchux4",
+  "title": "東方神起 / Forever Love",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | 明日は来るから": {
+  "id": "Uc70f7lXdWM",
+  "title": "東方神起 / 明日は来るから",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Somebody To Love": {
+  "id": "pMYPVXksEQc",
+  "title": "東方神起 / Somebody To Love",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | SHINE": {
+  "id": "hQsfKY4MKdo",
+  "title": "東方神起 / SHINE",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Stay With Me Tonight": {
+  "id": "IddDMuyeIww",
+  "title": "東方神起 / Stay With Me Tonight",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Kiss The Baby Sky": {
+  "id": "TuR5L7HKp_E",
+  "title": "東方神起 / Kiss The Baby Sky",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | miss you": {
+  "id": "Vn6FwVK80KE",
+  "title": "東方神起 / miss you",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Sky": {
+  "id": "_CZDRgcKpnM",
+  "title": "東方神起 / Sky",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Beautiful you": {
+  "id": "gpZKXc0HmF4",
+  "title": "東方神起 / Beautiful you",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Begin": {
+  "id": "vspiIpTdg3Q",
+  "title": "東方神起 / Begin",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | My Destiny": {
+  "id": "AP9Z2oHtjq0",
+  "title": "東方神起 / My Destiny",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Step by Step": {
+  "id": "bqWvECA7v1w",
+  "title": "東方神起 / Step by Step",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Together": {
+  "id": "tU_w5iY4GtA",
+  "title": "東方神起 / Together",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | I Know": {
+  "id": "a7P4MkxSRFI",
+  "title": "東方神起 / I Know",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Wedding Dress": {
+  "id": "huB7jm_kVHM",
+  "title": "東方神起 / Wedding Dress (Memories ver.)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Epitaph -for the future-": {
+  "id": "vdec9LXFg-o",
+  "title": "東方神起 / 「Epitaph -for the future-」Music Video （Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Spinning": {
+  "id": "JMv89pzXVg8",
+  "title": "東方神起　/ 「Spinning」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | STILL": {
+  "id": "RTKxxeOLknw",
+  "title": "東方神起 / 「STILL」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Superstar": {
+  "id": "7K7uFBcbmSU",
+  "title": "東方神起 / 「Superstar」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | ANDROID": {
+  "id": "62rIHMDGpso",
+  "title": "東方神起 / 「ANDROID」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | サクラミチ": {
+  "id": "8twoSqZT5ZU",
+  "title": "東方神起 / 「サクラミチ」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Hot Hot Hot": {
+  "id": "4Bq2pJnJ8kg",
+  "title": "東方神起 / 「Hot Hot Hot」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Duet": {
+  "id": "4DD9_02ASv0",
+  "title": "東方神起 / 「Duet」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Very Merry Xmas": {
+  "id": "xXbDF5vVquY",
+  "title": "東方神起　/ 「Very Merry Xmas」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Jealous": {
+  "id": "VXYGHMGUXAo",
+  "title": "東方神起 / 「Jealous」MUSIC　VIDEO （FULL Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Guilty": {
+  "id": "1XLxZ5rJzQs",
+  "title": "東方神起 / Guilty Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | SWEET SURRENDER": {
+  "id": "cI4U_oZi5mo",
+  "title": "東方神起 / 「SWEET SURRENDER」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | B.U.T (BE-AU-TY)": {
+  "id": "Dqf7AF4m3Ic",
+  "title": "東方神起 / 「B.U.T (BE-AU-TY)」」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | I Don't Know": {
+  "id": "mYaFMTzpAEE",
+  "title": "東方神起 / 「I Don't Know」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | SCREAM": {
+  "id": "_l9juBv-9RI",
+  "title": "東方神起 / 「SCREAM」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | White": {
+  "id": "OM51aVRZy2s",
+  "title": "東方神起　/ 「White」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | OCEAN": {
+  "id": "6QUr8fX-cRI",
+  "title": "東方神起 / 「OCEAN」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Sweat": {
+  "id": "q31NCj3bYz4",
+  "title": "東方神起 / 「Sweat」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Road": {
+  "id": "EaAFyKL43hw",
+  "title": "東方神起 / 「Road」MUSIC VIDEO（FULL Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | In Our Time": {
+  "id": "TUMG7ujRNrE",
+  "title": "東方神起 / 「In Our Time」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | TREE OF LIFE": {
+  "id": "ztfNRvx6kow",
+  "title": "東方神起 / 「TREE OF LIFE」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | UTSUROI": {
+  "id": "GNhDuQvCifk",
+  "title": "東方神起 / 「UTSUROI」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Winter Rose": {
+  "id": "VrhwC7iv4qE",
+  "title": "東方神起 / 「Winter Rose」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Chandelier": {
+  "id": "Q4tsozhDUJI",
+  "title": "東方神起 / 「Chandelier」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Time Works Wonders": {
+  "id": "d-xr51nvvLk",
+  "title": "東方神起 / 「Time Works Wonders」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Lime & Lemon": {
+  "id": "0X8lEvQXq1I",
+  "title": "東方神起 / 「Lime ＆ Lemon」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Reboot": {
+  "id": "sGrdxo27QJs",
+  "title": "東方神起 / 「Reboot」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Hot Sauce": {
+  "id": "v0hq5rJJqJI",
+  "title": "東方神起 / 「Hot Sauce」Music Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | IDENTITY": {
+  "id": "7eohHeQmmq4",
+  "title": "東方神起 / 『IDENTITY』Promotion Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | IT'S TRUE IT'S HERE": {
+  "id": "WfwAhjDtkI0",
+  "title": "東方神起 / 「IT’S TRUE IT’S HERE」Music Video With TOHO BAND",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Sentimental Mood": {
+  "id": "gyYvNet4Krw",
+  "title": "東方神起 / 「Sentimental Mood」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Storm chaser": {
+  "id": "A0Z5CddiNb0",
+  "title": "東方神起 / 「Storm chaser」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | MAHOROBA": {
+  "id": "16xNUfucpRc",
+  "title": "東方神起 / 「MAHOROBA」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Like Snow-White": {
+  "id": "5qzAeMjhHaU",
+  "title": "東方神起 / 「Like Snow-White」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Light My Moon Like THIS": {
+  "id": "ZwSxZviv9T4",
+  "title": "東方神起 / 「Light My Moon Like THIS」Lyric Music Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | No Sympathy": {
+  "id": "_scObGSZMSY",
+  "title": "東方神起 / 「No Sympathy」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | The Reflex": {
+  "id": "pv2nV3cx7nQ",
+  "title": "東方神起 / 「The Reflex」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | Tri-Angle": {
+  "id": "GM8wZRaHXTg",
+  "title": "TVXQ! 동방신기 'Tri-Angle (Extended Ver.) (Feat. BoA & TRAX)' MV",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | 君は先へ行く": {
+  "id": "1255a5WarAU",
+  "title": "YUNHO from 東方神起 / 「君は先へ行く」Music Video（Full Version）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | Easy to know": {
+  "id": "dATWdSytdOc",
+  "title": "YUNHO from 東方神起 / 「Easy to know」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | Refill": {
+  "id": "UeFyrkkV1fI",
+  "title": "YUNHO from 東方神起 / 「Refill」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | Stay...": {
+  "id": "D5AmEcrWEAQ",
+  "title": "YUNHO from 東方神起 / 「Stay...」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | サイレン": {
+  "id": "r-Rz_BEO4JE",
+  "title": "YUNHO from 東方神起 / 「サイレン」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | ジレンマ": {
+  "id": "S_0Xg6OZWjA",
+  "title": "YUNHO from 東方神起 / 「ジレンマ」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | ナイフ": {
+  "id": "erX0QTiMaDk",
+  "title": "YUNHO from 東方神起 / 「ナイフ」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "U-KNOW | Waterfall": {
+  "id": "6zEzbXSsuSg",
+  "title": "[Lyrics Video] U-KNOW(유노윤호) - Waterfall",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "WayV | Everytime": {
+  "id": "W1dgzmEWUKs",
+  "title": "WayV 威神V - Everytime | Official MV (\"Falling Into Your Smile\" OST《你微笑时很美》插曲 - FNC战队曲)",
+  "channel": "NSMG 新湃传媒",
+  "flags": [],
+  "source": "override"
+ },
+ "MAX CHANGMIN | Don't Let Me Down": {
+  "id": "s-QkUbZAOPg",
+  "title": "CHANGMIN from 東方神起 / 「Don’t Let Me Down」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "MAX CHANGMIN | Gold Dust": {
+  "id": "nDUBZrCrE6M",
+  "title": "CHANGMIN from 東方神起 / 「Gold Dust -English Ver.-」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "MAX CHANGMIN | もう愛してると言えない": {
+  "id": "qnsio3xIslY",
+  "title": "CHANGMIN from 東方神起 / 「もう愛してると言えない」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR | Opera": {
+  "id": "r0UnFPcdr2c",
+  "title": "Opera / SUPER JUNIOR",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR | Blue World": {
+  "id": "GYdQYOGdizQ",
+  "title": "SUPER JUNIOR / 「Blue World」MUSIC VIDEO（Short ver.）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | Here We Are": {
+  "id": "-59nK36Z_rQ",
+  "title": "SUPER JUNIOR-D&E / 11月29日配信限定楽曲「Here We Are」ミュージックビデオ フルVer.公開！！",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | You don't go": {
+  "id": "GBA0wE7qgWk",
+  "title": "SUPER JUNIOR-D&E / 12月27日配信限定楽曲「You don't go」オフィシャルビデオ フルVer.公開！！",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | LOSE IT": {
+  "id": "cu-Bt1oM470",
+  "title": "SUPER JUNIOR-D&E / 3月28日配信限定楽曲「LOSE IT」コンセプトムービー〜Full Ver〜",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | Can I Stay...": {
+  "id": "uxSPHa8v-T4",
+  "title": "SUPER JUNIOR-D&E / 4月25配信限定楽曲「Can I Stay...」リリックビデオ公開",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | I WANNA DANCE": {
+  "id": "gaT8j1yIbCg",
+  "title": "SUPER JUNIOR DONGHAE & EUNHYUK / 「I WANNA DANCE」/MUSICVIDEO　(Short ver.)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-D&E | IF YOU": {
+  "id": "ryxWUHZDJwI",
+  "title": "SUPER JUNIOR-D&E / 「IF YOU」（Mobile Concept Video)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SS501 | 바라보며": {
+  "id": "KusipWJPOfo",
+  "title": "[MV] SS501 _ 바라보며 (Original Ver.)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM HYUN JOONG | If you were like me": {
+  "id": "hrAiTBnSmjg",
+  "title": "김현중 (Kim Hyun Joong) - 그대도 나와 같다면 (If you were like me)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM HYUN JOONG | 月と太陽と君の歌": {
+  "id": "2Sk1NOqBII0",
+  "title": "KIM HYUN JOONG -「月と太陽と君の歌」(Official Music Video)",
+  "channel": "HENECIA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM HYUN JOONG | 桜便り": {
+  "id": "qCyAN-0sZbg",
+  "title": "KIM HYUN JOONG - 「桜便り」(Official Music Video)",
+  "channel": "HENECIA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JUN, KIM HYUN JOONG & SON DAM BI | Mission No.4": {
+  "id": "A6-EzlEmYtU",
+  "title": "김준, 김현중, 손담비 - Mission No.4 (햅틱미션 O.S.T)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "SF9 | My Story, My Song": {
+  "id": "PdPH3u21Dc4",
+  "title": "SF9 「My Story, My Song -Japanese ver.-」Official Music Video",
+  "channel": "SF9",
+  "flags": [],
+  "source": "override"
+ },
+ "GOT7 | LAUGH LAUGH LAUGH": {
+  "id": "QnttrgiMYHg",
+  "title": "GOT7 『LAUGH LAUGH LAUGH』MV Short Ver.",
+  "channel": "GOT7 Japan Official YouTube Channel",
+  "flags": [],
+  "source": "override"
+ },
+ "PANTHEPACK | BUZZ": {
+  "id": "n_MzbLB9wpE",
+  "title": "PANTHEPACK - BUZZ (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "PANTHEPACK | Pull Up": {
+  "id": "TLkll86FKJQ",
+  "title": "PANTHEPACK - Pull Up (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "PANTHEPACK | Gut Feeling": {
+  "id": "tDjOw3qwO60",
+  "title": "PANTHEPACK - Gut Feeling (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "PANTHEPACK | Too Many": {
+  "id": "T5kGtNWALis",
+  "title": "PANTHEPACK - Too Many (Official Visualizer)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "PANTHEPACK | Shanghai Dream": {
+  "id": "MJOzh-GD-8o",
+  "title": "PANTHEPACK - Shanghai Dream (Official Visualizer)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | 王嘉尔": {
+  "id": "IkJYCoafReQ",
+  "title": "王嘉尔 - \"王嘉尔 JACKSON WANG\" (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | 一个人 (Alone)": {
+  "id": "8QZXLF7Drvg",
+  "title": "王嘉尔 - 一个人 Alone (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | Why Why Why": {
+  "id": "yHZQ0jC3fNc",
+  "title": "王嘉尔 - “Why Why Why” (Official Music Video)",
+  "channel": "TEAM WANG records",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | Dopamine": {
+  "id": "vQYolSu1reM",
+  "title": "Jackson Wang - Dopamine (Official Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | Drive It Like You Stole It": {
+  "id": "Uviy2iECg4I",
+  "title": "Jackson Wang - Drive It Like You Stole It (Official Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | Go Ghost": {
+  "id": "ZFq9VfZWzDk",
+  "title": "Jackson Wang - Go Ghost (Official Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | Just Like Magic": {
+  "id": "8UAZNw4Mtc0",
+  "title": "Jackson Wang - Just Like Magic (Official Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang | All The Way": {
+  "id": "EfWXcRbxjG8",
+  "title": "Jackson Wang - All The Way (Official Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "AL ROCCO & Jackson Wang | Bruce Lee": {
+  "id": "w4uMzmYaksg",
+  "title": "Al Rocco X Jackson Wang 王嘉尔 - Bruce Lee 李小龙 (Official Music Video)",
+  "channel": "AL ROCCO",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA & Jackson Wang | MOOD": {
+  "id": "REbjfHF0N0s",
+  "title": "Meng Jia & Jackson Wang (孟佳 & 王嘉尔）- MOOD Official Music Video",
+  "channel": "Banana Culture Music",
+  "flags": [],
+  "source": "override"
+ },
+ "Jackson Wang & Higher Brothers | Tequila Sunrise": {
+  "id": "OW2MItj6Ta0",
+  "title": "Jackson Wang & Higher Brothers - Tequila Sunrise ft. AUGUST 08 & Goldlink (Lyric Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "ASTRO | 花咲ケミライ": {
+  "id": "IhKUYJB-5M0",
+  "title": "ASTRO - 花咲ケミライ（Hanasakemirai） Music Video",
+  "channel": "ASTROofficialVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "CHA EUN-WOO | Rainbow Falling": {
+  "id": "W2mVe6hKhS4",
+  "title": "차은우 (ASTRO) - Rainbow Falling (내 아이디는 강남미인 OST)",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | In My Head": {
+  "id": "GbIjifrHjc8",
+  "title": "CNBLUE - In My Head",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Radio": {
+  "id": "maCVfGZFVFM",
+  "title": "CNBLUE - Radio",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Blind Love": {
+  "id": "XcmFrXuf0Ew",
+  "title": "CNBLUE - Blind Love",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Truth": {
+  "id": "_e42r1pgFOY",
+  "title": "CNBLUE - Truth",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Still": {
+  "id": "rNnDRNvm62c",
+  "title": "CNBLUE - Still",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | One More Time": {
+  "id": "SRfYnHtp0bs",
+  "title": "CNBLUE - One More Time",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Where you are": {
+  "id": "TBIRKzd39qg",
+  "title": "CNBLUE - Where you are",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Come on": {
+  "id": "UDpuWQgRHag",
+  "title": "CNBLUE -  Come on",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Lady": {
+  "id": "kNn4wR04Qiw",
+  "title": "CNBLUE - Lady",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | WHITE": {
+  "id": "2ES_seUeJMA",
+  "title": "CNBLUE 「WHITE」 （MUSIC VIDEO）",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Go your way": {
+  "id": "_f5-qWkrLgk",
+  "title": "CNBLUE - Go your way",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | SHAKE": {
+  "id": "Wjc7VQW42pU",
+  "title": "CNBLUE - SHAKE【Official Music Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Starting Over": {
+  "id": "k079kBwoKN8",
+  "title": "CNBLUE - Starting Over【Official Music Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Glory days": {
+  "id": "0ASitqUBpWQ",
+  "title": "CNBLUE - Glory days【Official Music Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | ZOOM": {
+  "id": "uAUvKlppyeE",
+  "title": "CNBLUE - ZOOM【Official Music Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | Synchronize": {
+  "id": "tntacaAYkXg",
+  "title": "CNBLUE - Synchronize【Official Music Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CNBLUE | TRIGGER": {
+  "id": "iN9bIWgliy0",
+  "title": "CNBLUE - TRIGGER【Performance Video】",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "JUNG YONG HWA | The Moment": {
+  "id": "eoBlfKupIMY",
+  "title": "ジョン・ヨンファ（from CNBLUE）「The Moment」 Music Video",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "SunWoo Jung A & JUNG YONG HWA | Fireworks": {
+  "id": "A8QJ0ZnNX0E",
+  "title": "SUNWOO JUNG-A / 선우정아 X JUNG YONG HWA / 정용화 - '불꽃놀이 (Fireworks)' MV",
+  "channel": "MAGIC STRAWBERRY SOUND",
+  "flags": [],
+  "source": "override"
+ },
+ "CHEN | Heaven For You": {
+  "id": "AdUYooQvXm8",
+  "title": "[오듣드] 첸(CHEN) - Heaven For You (소방서 옆 경찰서 OST Part.3) #소방서옆경찰서 #첸 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-K.R.Y. | Promise You": {
+  "id": "RlmhROGThG0",
+  "title": "SUPER JUNIOR-K.R.Y. / 「Promise You」ミュージックビデオ　(Short ver.)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "KYUHYUN | Unending Days": {
+  "id": "2EdAaFyU6z4",
+  "title": "[MV] ‘하루마다 끝도 없이 (Unending Days)’｜KYUHYUN",
+  "channel": "안테나 Antenna",
+  "flags": [],
+  "source": "override"
+ },
+ "KYUHYUN | 내 맘은 어디에 두죠": {
+  "id": "gSZoZpKbdYY",
+  "title": "[한번 더 해피엔딩 OST Part.5] 규현(KYUHUN) - 내 맘은 어디에 두죠",
+  "channel": "소니뮤직코리아 Sony Music Korea",
+  "flags": [],
+  "source": "override"
+ },
+ "KYUHYUN | 僕のまじめなラブコメディー": {
+  "id": "VhzE2xsrtG8",
+  "title": "SUPER JUNIOR-KYUHYUN / 1stアルバム「ONE VOICE」収録のリード曲「僕のまじめなラブコメディー」ミュージックビデオショートVer.",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "KYUHYUN & JEONG EUN JI | 우리 사랑 이대로": {
+  "id": "nrDkKYxpDRA",
+  "title": "[최초 공개] 규현 (KYUHYUN), 정은지 - 우리 사랑 이대로 M/V",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "BTOB | Come with Eerie": {
+  "id": "_Yxo99F9_AE",
+  "title": "[텔레몬스터 TELEMONSTER] OST : 비투비 - '이리와' MV, BTOB - 'Come with Eerie' MV",
+  "channel": "MBCentertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "AOA | 그대 승리의 날개를 펼쳐라": {
+  "id": "l74m8xW7uBE",
+  "title": "AOA_그대 승리의 날개를 펼쳐라 (We are the reds)",
+  "channel": "AOA",
+  "flags": [],
+  "source": "override"
+ },
+ "SHINee | Every Time": {
+  "id": "lClARHWctmI",
+  "title": "SHINee -「Every Time」プロモーションビデオ",
+  "channel": "UNIVERSAL MUSIC JAPAN",
+  "flags": [],
+  "source": "override"
+ },
+ "WENDY | FLY": {
+  "id": "mILCFNjj_lE",
+  "title": "WENDY’s \"FLY\" (Short Ver.) | Believe Movie OST | Official Lyric Video",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "NAYEON | Beyond": {
+  "id": "Kdubj6Rr-wE",
+  "title": "Nayeon - 저 너머로 (Beyond) (모아나 2 OST) ft. Te Vaka",
+  "channel": "DisneyMusicKoreaVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "SEJEONG | My Season": {
+  "id": "ZJJS0iGn_dA",
+  "title": "[Perfect Match] KIM SEJEONG 김세정 - My Season 계절 너머 | Official MV",
+  "channel": "NSMG 新湃传媒",
+  "flags": [],
+  "source": "override"
+ },
+ "SEJEONG | Meet Again": {
+  "id": "x8ixnkG4YPk",
+  "title": "[MV] SEJEONG (세정) - \"재회(再會) Meet Again” (경이로운 소문 The Uncanny Counter OST Part 2)",
+  "channel": "gugudan",
+  "flags": [],
+  "source": "override"
+ },
+ "TXT | Resist (Not Gonna Run Away)": {
+  "id": "CgT_947y954",
+  "title": "'Resist (Not Gonna Run Away)' Performance Video (raw ver.) | TXT (투모로우바이투게더)",
+  "channel": "TOMORROW X TOGETHER OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "TXT | Happily Ever After": {
+  "id": "WChuKW2I6xA",
+  "title": "[T:TIME] ‘Happily Ever After’ Special Video (Holiday ver.) - TXT (투모로우바이투게더)",
+  "channel": "TOMORROW X TOGETHER OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "TXT | 밸런스 게임": {
+  "id": "nP8ufqmw-pk",
+  "title": "[T:TIME] ‘밸런스 게임’ Special Video (Holiday ver.) - TXT (투모로우바이투게더)",
+  "channel": "TOMORROW X TOGETHER OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "TXT | MOA Diary (Dubaddu Wari Wari)": {
+  "id": "ugPutzQD1yk",
+  "title": "TXT (투모로우바이투게더) '교환일기 (두밧두 와리와리)' Special Thanks to MOA",
+  "channel": "TOMORROW X TOGETHER OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "LAY | 故香": {
+  "id": "NzcQi3aBK-A",
+  "title": "張藝興《故香》官方MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "LAY | 大花轎": {
+  "id": "wRyXu6Um5rs",
+  "title": "張藝興&火風《大花轎 (feat.火風)》｜ 官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "HWANG MIN HYUN | 그게 뭐라고": {
+  "id": "1ya2CM86qsE",
+  "title": "[최초 공개] 황민현 - 그게 뭐라고 (영화 '여름날 우리')",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "EUNHA | 사랑 ing": {
+  "id": "HUVlRhKAHDY",
+  "title": "[오듣드] 사랑 ing - 은하(여자친구) (사랑의 온도 OST Part 2) 《스브스캐치｜사랑의 온도》",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "EUNHA | Don't come with Bye": {
+  "id": "kW_7kvU55SM",
+  "title": "은하 (EUNHA) - 이별로 오지마 Don′t come with Bye Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "WHEE IN | 바라고 바라": {
+  "id": "RXj7pLU2sRg",
+  "title": "휘인 (Whee In) - 바라고 바라 (옷소매 붉은 끝동 OST) M/V 선공개",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "WHEE IN | 너, 너": {
+  "id": "vDo8zFMJc1Y",
+  "title": "휘인 (Whee In) - 너, 너 (N번째 연애 X 휘인) Full ver.",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "JAY B | AM PM": {
+  "id": "HJS5C0FNiAI",
+  "title": "JAY B - AM PM (Feat. 휘인) (Prod. GRAY) (Visualizer)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "SUNMI | 1/6": {
+  "id": "xWgN2HHj1jg",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.13 미움도 참 덧없다 이 밤도 저만치 저무는 것을 | 선미 (SUNMI) '6분의1' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "YooA | Love Myself": {
+  "id": "NmobTHXuySU",
+  "title": "유아 (YooA) 'Love Myself' VISUAL CLIP",
+  "channel": "OH MY GIRL",
+  "flags": [],
+  "source": "override"
+ },
+ "YooA & ASH ISLAND | STORM": {
+  "id": "KsAetYMKMPc",
+  "title": "유아 (yooa), ASH ISLAND - 'STORM' official Music Video",
+  "channel": "소니뮤직코리아 Sony Music Korea",
+  "flags": [],
+  "source": "override"
+ },
+ "ARTMS | Pixel Memory": {
+  "id": "ACEzZlKu5pI",
+  "title": "ARTMS (아르테미스) ‘Pixel Memory’ Special Video (Hanbok ver.)",
+  "channel": "Official ARTMS",
+  "flags": [],
+  "source": "override"
+ },
+ "MONSTA X | GOT MY NUMBER": {
+  "id": "4f1o3_kvlHQ",
+  "title": "MONSTA X - GOT MY NUMBER",
+  "channel": "MONSTA X",
+  "flags": [],
+  "source": "override"
+ },
+ "MONSTA X | MISBEHAVE": {
+  "id": "8sajmUJsSWY",
+  "title": "MONSTA X - MISBEHAVE",
+  "channel": "MONSTA X",
+  "flags": [],
+  "source": "override"
+ },
+ "MONSTA X | HAPPY WITHOUT ME": {
+  "id": "rMC5Y6C1KUY",
+  "title": "MONSTA X - HAPPY WITHOUT ME",
+  "channel": "MONSTA X",
+  "flags": [],
+  "source": "override"
+ },
+ "AB6IX | Fly Away": {
+  "id": "Fgr5r1tv2kE",
+  "title": "AB6IX - \"Fly Away\" Music Video (4K)",
+  "channel": "AB6IX JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "AB6IX | Beautiful": {
+  "id": "Pl9V91K-qiE",
+  "title": "AB6IX (에이비식스) 'Beautiful' Special video (Dear. ABNEW)",
+  "channel": "AB6IX",
+  "flags": [],
+  "source": "override"
+ },
+ "Jay Park | ALL I GOT TIME FOR": {
+  "id": "EbTU9qvGOSY",
+  "title": "JAY PARK - ALL I GOT TIME FOR PROD. BY GRAY",
+  "channel": "JAY PARK",
+  "flags": [],
+  "source": "override"
+ },
+ "Jay Park, pH-1, Sik-K & more | How We Rock": {
+  "id": "dQIBK81AEJg",
+  "title": "How We Rock (Official Video) - Jay Park, pH-1, Sik-K, BIG Naughty, TRADE L, HAON, Woodie Gochild",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Jay Park, Golden & pH-1 | Afternoon": {
+  "id": "g4WzTYH1HkE",
+  "title": "Afternoon (Official Video) - Jay Park, Golden, pH-1",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Yultron & Jay Park | On Fire": {
+  "id": "D39-aFC7XNU",
+  "title": "Yultron X Jay Park 'On Fire' Official Music Video",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Yultron & Jay Park | Us2": {
+  "id": "rZq7960qWYM",
+  "title": "Yultron X Jay Park - Us2 (Visualizer)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Yultron & Jay Park | Say Goodbye": {
+  "id": "BraA6lIkcDE",
+  "title": "Yultron X Jay Park 'Say Goodbye' (Feat. Sik-K & pH-1) M/V",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Sik-K, pH-1, Jay Park & HAON | GANG": {
+  "id": "Mn3qh0XrLcc",
+  "title": "Sik-K, pH-1, Jay Park, HAON - GANG Official Remix (Official MV) (SUB ENG/KOR)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "KANGDANIEL | Joy Ride": {
+  "id": "hHsGAx-u094",
+  "title": "KANGDANIEL（カンダニエル）「Joy Ride」 Music Video",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "KANGDANIEL | RE8EL": {
+  "id": "VTMQIC4Bczo",
+  "title": "KANGDANIEL（カンダニエル）「RE8EL」 Music Video",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "KANGDANIEL | TPIR": {
+  "id": "eG0NhtPvC-o",
+  "title": "KANGDANIEL（カンダニエル）「TPIR (feat. MIYAVI)」 Lyric Video",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE HWAN | Moving On": {
+  "id": "ibp8xCqNdMQ",
+  "title": "[MV] KIM JAE HWAN(김재환) - Moving On (ENG SUB.) | 🫱🏻‍🫲🏻Good Partner 2 굿파트너2 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Christopher & CHUNG HA | When I Get Old": {
+  "id": "Ua3aNDJE_Cg",
+  "title": "Christopher, CHUNG HA (크리스토퍼, 청하) - When I Get Old",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "RICH BRIAN & CHUNG HA | These Nights": {
+  "id": "qQjMMEWaWsc",
+  "title": "RICH BRIAN & CHUNG HA - THESE NIGHTS (OFFICIAL VIDEO)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "CHUNG HA | It's only mine": {
+  "id": "O60pTBlPdKk",
+  "title": "[MV] 청하 (CHUNG HA) - 나만의 것 (It's only mine) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Only One": {
+  "id": "PQjovLrnvVo",
+  "title": "BoA 보아 'Only One' MV (Dance ver.)",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | 抱きしめる": {
+  "id": "3Tvemeh6uNw",
+  "title": "抱きしめる / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | 七色の明日 ～brand new beat～": {
+  "id": "PXoVNoxvGHM",
+  "title": "七色の明日～brand new beat～ / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | DO THE MOTION": {
+  "id": "nJ9IOBy4218",
+  "title": "DO THE MOTION / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Sweet Impact": {
+  "id": "RIw3MeLMRmY",
+  "title": "Sweet Impact / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Sparkling": {
+  "id": "g4sWM4Tva7Q",
+  "title": "Sparkling / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | LOVE LETTER": {
+  "id": "PFSwKpof0ic",
+  "title": "LOVE LETTER / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | BUMP BUMP!": {
+  "id": "Tkc-niPsESE",
+  "title": "BoA / BUMP BUMP! feat.VERBAL(m-flo)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Milestone": {
+  "id": "weZV-LcerrM",
+  "title": "BoA / Milestone (short ver.)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Tail of Hope": {
+  "id": "iNPZeBoovKU",
+  "title": "BoA / Tail of Hope (Short ver.)",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | FLY": {
+  "id": "7z7dbKXAue0",
+  "title": "BoA / 「FLY」（ Short ver.）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | WOO WEEKEND": {
+  "id": "cXAXM2DU9OM",
+  "title": "BoA / WOO WEEKEND　-Full ver.-",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Kissing you": {
+  "id": "vno20MGNxXg",
+  "title": "Kissing you / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Winter Love": {
+  "id": "M7y5X3n7s0Y",
+  "title": "Winter Love / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Every Heart -ミンナノキモチ-": {
+  "id": "D3IDK_R1LTg",
+  "title": "Every Heart-ミンナノキモチ- / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | スキだよ -MY LOVE-": {
+  "id": "Vrl5PeEFauQ",
+  "title": "BoA / 「スキだよ -MY LOVE-」Image Movie",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | LISTEN TO MY HEART": {
+  "id": "cK3qpJfb7w8",
+  "title": "LISTEN TO MY HEART / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | KEY OF HEART": {
+  "id": "xi_jwRgx11M",
+  "title": "KEY OF HEART / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | 永遠": {
+  "id": "TA8ZBCUweCY",
+  "title": "BoA / 永遠",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Amazing Kiss": {
+  "id": "rtBi1ZfLEt4",
+  "title": "Amazing Kiss / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Possibility": {
+  "id": "LTOvmmzN5nM",
+  "title": "BoA / Possibility duet with三浦大知",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | 奇蹟": {
+  "id": "LcHUPS4DFyw",
+  "title": "奇蹟 / BoA",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | まもりたい ～White Wishes～": {
+  "id": "3dHP3ikuJ_A",
+  "title": "BoA / まもりたい ～White Wishes～",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | Message": {
+  "id": "3080m4Z7d-s",
+  "title": "BoA / 「Message」（Short ver.）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "BoA | First Time": {
+  "id": "H6-dh-szJaE",
+  "title": "BoA / 「First Time」（Short ver.）",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "Lee Hyori | 안부를 묻진 않아도": {
+  "id": "k30tCptijuk",
+  "title": "[MV] 이효리 (Lee Hyo Ri) - 안부를 묻진 않아도 (Even Without Me Asking How You Are) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "Rain | Be Here": {
+  "id": "_1WojFgyIDg",
+  "title": "RAIN/Bi] 141029 Movie '로수홍안(露水红颜)' 주제곡 MV 'Be Here'",
+  "channel": "RAIN's Official Channel",
+  "flags": [],
+  "source": "override"
+ },
+ "KARA | Girls Power": {
+  "id": "Q-v6io4lIew",
+  "title": "KARA - ガールズ　パワー",
+  "channel": "KaraVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "KARA | Same Heart": {
+  "id": "jnPeb33H5LQ",
+  "title": "KARA (카라) - Same Heart (똑 같은 맘)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Girls & SeeYa | The Day": {
+  "id": "l9UlWDBje_w",
+  "title": "Brown Eyed Girls&See Ya - The Day",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "T-ARA | Lucky Wannabeee!": {
+  "id": "0QhbS6vCSnA",
+  "title": "T-ARA - 「Lucky Wannabeee!」リリックビデオ",
+  "channel": "UNIVERSAL MUSIC JAPAN",
+  "flags": [],
+  "source": "override"
+ },
+ "QBS | 風のように": {
+  "id": "N00-XpcmQWI",
+  "title": "QBS - 「風のように」Music Video",
+  "channel": "QBSVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "BEAST | Hateful Person": {
+  "id": "RGyBh44lVms",
+  "title": "비스트 (Beast) - 미운사람 (Hateful Person)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "BEAST | I Knew It": {
+  "id": "pmqr5c3yL2E",
+  "title": "[MV] BEAST(비스트) _ I Knew It(이럴 줄 알았어)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "HIGHLIGHT & Kim Yuju | 아프지 말아요": {
+  "id": "dVRt-vPb-OM",
+  "title": "[MV] 하이라이트, 김유주 - 아프지 말아요 (Prod. 이수근) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "INFINITE | Destiny": {
+  "id": "BDbpE6qHDSA",
+  "title": "\"INFINITE - Destiny M/V (Ver.B)\"",
+  "channel": "woolliment",
+  "flags": [],
+  "source": "override"
+ },
+ "INFINITE | 환상그녀": {
+  "id": "yt7yOc1xOfs",
+  "title": "[PV]INFINITE_환상그녀_MBC엄마가_뭐길래_OST",
+  "channel": "woolliment",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | Bye Bye": {
+  "id": "XTDRCwqqtC0",
+  "title": "Apink「Bye Bye」Music Video",
+  "channel": "J-ROCK CHANNEL",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | Orion": {
+  "id": "x3GKsWZYWyU",
+  "title": "Apink 「Orion」 Music Videoフル・バージョン",
+  "channel": "J-ROCK CHANNEL",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | Brand New Days": {
+  "id": "9HjrFnKEE8w",
+  "title": "Apink 「Brand New Days」 Music Video",
+  "channel": "J-ROCK CHANNEL",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | もっとGO!GO!": {
+  "id": "7EFAoH69-5o",
+  "title": "Apink Japan 8th single「もっとGO!GO!」Music Video Full version",
+  "channel": "J-ROCK CHANNEL",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | SUNDAY MONDAY": {
+  "id": "Ppjsorbd0Fo",
+  "title": "■「SUNDAY MONDAY」Music Videoフル公開！",
+  "channel": "J-ROCK CHANNEL",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | It Girl": {
+  "id": "lutNCnoMQMU",
+  "title": "[MV] Apink(에이핑크) _ It Girl (Remix Ver.)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Apink | Let Us Just Love": {
+  "id": "rMS_KNA9txU",
+  "title": "Apink (에이핑크) - 우리 그냥 사랑하게 해주세요 Let Us Just Love Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "VIXX | Reincarnation": {
+  "id": "0IP7FVtdHs4",
+  "title": "VIXX  'Reincarnation (Story ver.)' (Music Video)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "VIXX | ラララ ～愛をありがとう～": {
+  "id": "lg8oRmncAG0",
+  "title": "VIXX  - ラララ ～愛をありがとう～ (Music Video)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "VIXX | Depend on me": {
+  "id": "ZyiraigKjU8",
+  "title": "VIXX - Depend on me (Music Video)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "VIXX | 花風": {
+  "id": "ojfvQPQfZRk",
+  "title": "VIXX - 花風 (Music Video)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "PENTAGON | COSMO": {
+  "id": "IF7alX8aud0",
+  "title": "PENTAGON - 「COSMO」MUSIC VIDEO",
+  "channel": "PENTAGONVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "EXID | CREAM": {
+  "id": "9Yv5k_q4058",
+  "title": "EXID - CREAM Official Music Video",
+  "channel": "Banana Culture Music",
+  "flags": [],
+  "source": "override"
+ },
+ "Heize | 넌 어디에": {
+  "id": "16I2N7m_mTw",
+  "title": "[Remake] 헤이즈 (Heize) - 넌 어디에 Special Clip",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Blanco & Heize | 예고 없이": {
+  "id": "9ehxjV9wRpE",
+  "title": "Paul Blanco , 헤이즈 (Heize) - 예고 없이 (환승연애3 OST Part1)｜#세로듣는노래｜#환승연애 #OST｜ Stone Music Playlist",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Zion.T | Click Me": {
+  "id": "Ax8waD5rqvI",
+  "title": "Zion.T - Click Me (2013) (Feat. Dok2) [1집 Red Light]",
+  "channel": "OROMOTION",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High | LULLABY FOR A CAT": {
+  "id": "Sb9Xu17T4CU",
+  "title": "EPIK HIGH (에픽하이) - LULLABY FOR A CAT (Unedited)",
+  "channel": "EPIK HIGH",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High | Peace Day": {
+  "id": "xOALAXrPr6E",
+  "title": "에픽하이(Epik High) - 평화의 날(Peace Day)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High | Even Alone": {
+  "id": "3RdyG1r2WJ4",
+  "title": "에픽하이(Epik High) - 혼자라도(Feat. 클래지콰이)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High | Breakdown": {
+  "id": "RTnly5fZvPw",
+  "title": "에픽하이 - Breakdown",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High & BiBi Zhou | WITH YOU": {
+  "id": "LSu2LBfQXBQ",
+  "title": "EPIK HIGH x  BiBiZhou(周笔畅) - WITH YOU",
+  "channel": "EPIK HIGH",
+  "flags": [],
+  "source": "override"
+ },
+ "The Rose | Cure": {
+  "id": "E5RLAyU_6Tk",
+  "title": "The Rose (더로즈) – Cure | Official Tour MV",
+  "channel": "The Rose",
+  "flags": [],
+  "source": "override"
+ },
+ "The Rose | She's In The Rain": {
+  "id": "IN1Bmqn3JXI",
+  "title": "The Rose (더 로즈) - She's In The Rain Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "The Rose | Like We Used To": {
+  "id": "BHw_m785ef0",
+  "title": "The Rose (더 로즈) - 좋았는데 Like We Used To Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "The Rose | BABY": {
+  "id": "3NVDYfiSBsM",
+  "title": "The Rose (더 로즈) - BABY Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "N.Flying | 너에게로 가는 길": {
+  "id": "1X4P8R5L5NQ",
+  "title": "엔플라잉 (N.Flying) - 너에게로 가는 길 (영화 '동감' OST Part.1)",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "N.Flying | LOVER": {
+  "id": "Mvx8If7Tzk0",
+  "title": "[Official] '엔플라잉 - LOVER' Special Clip.1 (Full ver.)",
+  "channel": "리본 프로젝트 - Re:born project",
+  "flags": [],
+  "source": "override"
+ },
+ "N.Flying | Knock Knock": {
+  "id": "_o5QfuPdgpo",
+  "title": "N.Flying - 「Knock Knock –Japanese ver.-」Music Video",
+  "channel": "NFlyingVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "LUCY | 첫사랑": {
+  "id": "1uCMeuBsMGg",
+  "title": "[Special Clip] LUCY - 첫사랑",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "LUCY | Hey!": {
+  "id": "J0fmPaIazS4",
+  "title": "MV | LUCY - Hey! | 재벌X형사 OST Part.1 Official #재벌X형사 #FlexxCop #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "LUCY | EIO": {
+  "id": "BeCM4wC1pOE",
+  "title": "LUCY - EIO (Playing Performance ver.)",
+  "channel": "LUCY ISLAND",
+  "flags": [],
+  "source": "override"
+ },
+ "CHOI SANG YEOP | Why don't you feel": {
+  "id": "6uJxmd5tdOc",
+  "title": "[MV] Choi Sang Yeop(최상엽) _ Why don't you feel",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "CHOI SANG YEOP | In the dim light": {
+  "id": "u4F23oLgFuk",
+  "title": "[MV] Choi Sang Yeop(최상엽) _ In the dim light (Eng ver.)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SHIN YECHAN | End of Summer": {
+  "id": "cPFxEoMy--Q",
+  "title": "신예찬 SHIN YECHAN - 여름의 끝 End of Summer Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "SHIN GWANG IL & HARAM | Still in you": {
+  "id": "OSW4FKS7PCY",
+  "title": "[MV] Shin Gwang Il(신광일),HARAM(하람) _ Still in you (Kor ver.)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "TWS | 너의 이름": {
+  "id": "mmVHP8y1Gvc",
+  "title": "TWS (투어스) ‘너의 이름 (Holiday ver.)’ Special Video",
+  "channel": "TWS",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | See You": {
+  "id": "WkptjgfQA40",
+  "title": "tripleS(트리플에스) zenith ‘See You’ Special Visual Clip",
+  "channel": "tripleS official",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | Welcome to Heaven": {
+  "id": "7MMIyGA5pOA",
+  "title": "tripleS(트리플에스) neptune ‘Welcome to Heaven’ Special Visual Clip",
+  "channel": "tripleS official",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | DNA": {
+  "id": "QhOtp2tWTY0",
+  "title": "tripleS(트리플에스) sun ‘DNA’ Special Visual Clip",
+  "channel": "tripleS official",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | Dream Dress": {
+  "id": "zqUO3zwllhc",
+  "title": "tripleS(트리플에스) moon ‘Dream Dress’ Special Visual Clip",
+  "channel": "tripleS official",
+  "flags": [],
+  "source": "override"
+ },
+ "tripleS | 오늘도 너야": {
+  "id": "z7ppc1LSDF8",
+  "title": "[오듣드] 서다현(트리플에스) - 오늘도 너야 (낭만닥터 김사부3 OST Part.7) #낭만닥터김사부3 #서다현 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "STAYC | MEOW": {
+  "id": "b8yjHGQ4hA4",
+  "title": "STAYC（ステイシー）'MEOW' MV",
+  "channel": "STAYC Japan Official",
+  "flags": [],
+  "source": "override"
+ },
+ "MOMOLAND | Merry Go Round": {
+  "id": "H0o6qiVRr94",
+  "title": "[Special Video] 모모랜드(MOMOLAND) “Merry Go Round”",
+  "channel": "MLD ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIRO | HOTLINE": {
+  "id": "tSA4D6_b51w",
+  "title": "MASHIRO - HOTLINE (feat. BOBBY) MV",
+  "channel": "MADEIN",
+  "flags": [],
+  "source": "override"
+ },
+ "XIAOTING | 我即坐標": {
+  "id": "m5ABDmdIImw",
+  "title": "沈小婷《我即坐標》(《無可替代》電視劇片頭曲) 官方動態歌詞版MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "FIFTY FIFTY | My Wonder": {
+  "id": "fDoZlOyD5H8",
+  "title": "[내일도 출근! OST] FIFTY FIFTY - My Wonder",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "FIFTY FIFTY | Hopping": {
+  "id": "b1O_mC3vheY",
+  "title": "[내일도 출근! OST] FIFTY FIFTY - Hopping",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "FIFTY FIFTY | Called it Love": {
+  "id": "ZwxOv2qkp2Y",
+  "title": "[SPECIAL CLIP] FIFTY FIFTY - Called it Love (ENG SUB.) | 👑 Serena 세레나 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "KEENA | Take back my life": {
+  "id": "gjkNAs2i6bU",
+  "title": "키나 KEENA - Take back my life Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "CLC | Another Level": {
+  "id": "N1Du6KGhuyg",
+  "title": "CLC - Another Level (Sung by 승희, 승연, 예은) (Sung by SEUNGHEE, SEUNGYEON, YEEUN) | 오늘부터 계약연애 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "CHOA & WAY (Crayon Pop) | My Universe": {
+  "id": "gfjf1I8mk94",
+  "title": "[M/V] Choa, WAY(Crayon Pop)(초아 & 웨이) - My Universe(나의 우주)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "NiziU | Happy day": {
+  "id": "Z3V0kY3bZZw",
+  "title": "NiziU「Happy day」Special Video (Xmas ver.)",
+  "channel": "NiziU Official",
+  "flags": [],
+  "source": "override"
+ },
+ "KickFlip | Everyday, Everynight": {
+  "id": "AvDZV6ooreo",
+  "title": "[SPECIAL CLIP] KickFlip(킥플립) - Everyday, Everynight (ENG SUB.) | 🏫 Youth of Revelation 청춘계시록 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "DONGHYUN (KickFlip) | Don't Be Afraid": {
+  "id": "CJbLSnlGMBo",
+  "title": "[기프트 MV] 동현 (KickFlip) - Don't Be Afraid",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "ATEEZ | Limitless": {
+  "id": "riuljwLo9Bk",
+  "title": "ATEEZ - 'Limitless' Official Music Video",
+  "channel": "日本コロムビア 公式YouTubeチャンネル",
+  "flags": [],
+  "source": "override"
+ },
+ "ZEROBASEONE | SWEAT": {
+  "id": "6J2tyiQ_V6s",
+  "title": "ZEROBASEONE (제로베이스원) 'SWEAT' Special Summer Video",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JI WOONG | Stand by me": {
+  "id": "CX7Yn7-77is",
+  "title": "ZEROBASEONE (제로베이스원) 김지웅 ‘내 곁에 (Stand by me)’",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JI WOONG | 1214°C": {
+  "id": "XRP75v_jTUk",
+  "title": "ZEROBASEONE (제로베이스원) 김지웅 ‘1214°C’",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "ZHANG HAO | 紅顏為誰開": {
+  "id": "4NuGcXc0Rlo",
+  "title": "ZHANG HAO《紅顏為誰開 》(《玄界之門》動畫片尾曲）| 官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "ZHANG HAO | 同往": {
+  "id": "r8RgNJYlnCI",
+  "title": "章昊 (AND2BLE)《同往》（電視劇《嫁金釵》陸濯·情深曲）官方動態歌詞版MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "SEOK MATTHEW | Say Yes": {
+  "id": "2FgpChmtImA",
+  "title": "ZEROBASEONE (제로베이스원) 석매튜 ‘Say Yes’",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "SEOK MATTHEW | Love Ain't Easy": {
+  "id": "nZS9J20OWog",
+  "title": "ZEROBASEONE (제로베이스원) 석매튜 'Love Ain't Easy'",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "PARK GUN WOOK | Placebo": {
+  "id": "0dGB3fS0MXg",
+  "title": "ZEROBASEONE (제로베이스원) 박건욱 ‘Placebo’",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "PARK GUN WOOK | Day After Day": {
+  "id": "cPWa_Qjus90",
+  "title": "ZEROBASEONE (제로베이스원) 박건욱 'Day After Day'",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "PARK GUN WOOK & KIM TAE RAE | 솔직하지 못해서": {
+  "id": "LH3avcYcBms",
+  "title": "ZEROBASEONE (제로베이스원) 박건욱 & 김태래 ‘솔직하지 못해서‘ ",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "NCT WISH | To the End of This World": {
+  "id": "Z2oWlJqbyyI",
+  "title": "[MV] NCT WISH - 이 세상 끝까지 I SBS 우주메리미 (Would You Marry Me?) OST Part.3 #우주메리미 #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "Jessi | SSENUNNI": {
+  "id": "g4KDag-FlfI",
+  "title": "[Lyrics Video] Jessi(제시) - SSENUNNI(쎈언니)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "YUNGIN, Jessi & CAMO | No Lowkey": {
+  "id": "F9THmTDzX10",
+  "title": "YUNGIN, 제시 (Jessi), CAMO - No Lowkey [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Ailee | 단심가": {
+  "id": "dF6ESwU5H78",
+  "title": "에일리(Ailee) - 단심가 (옥씨부인전 OST) [Special Clip]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Ailee | 그저 바라본다": {
+  "id": "-m8hVLenxuw",
+  "title": "[MV] 에일리 - '그저 바라본다' 〈초콜릿〉 OST Part. 5 ♪",
+  "channel": "JTBC Drama",
+  "flags": [],
+  "source": "override"
+ },
+ "K.Will | 내가 사랑할게요": {
+  "id": "OboT7ae2PiY",
+  "title": "[오듣드] 케이윌 - 내가 사랑할게요 (왜 오수재인가 OST Part.4) #왜오수재인가 #케이윌 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE HI | 그 한마디": {
+  "id": "8E9Icc6Y-Jg",
+  "title": "이하이 - 그 한마디 (바른연애 길잡이 X 이하이) Lyrics Full ver.",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Dream": {
+  "id": "I2n0zjTE2kY",
+  "title": "[MV] 볼빨간사춘기(Bolbbalgan4)  - 드림(Dream) [화랑(HWARANG) Pt.3 (Music From The Original TV Series)]",
+  "channel": "소니뮤직코리아 Sony Music Korea",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | You(=I)": {
+  "id": "B6mI1mVMAB4",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - You(=I)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | To My Youth": {
+  "id": "yH2avtBbG6Y",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - To My Youth(나의 사춘기에게)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Mean": {
+  "id": "olieJ1V6ulo",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Mean(심술)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Blue": {
+  "id": "t1yHpqup87M",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Blue",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Lonely": {
+  "id": "gD0fiUGC54o",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Lonely",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Mermaid": {
+  "id": "jDrVkH297iQ",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Mermaid",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Chocolate Drive": {
+  "id": "jTrafFp3LhA",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Chocolate Drive(초콜릿)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Seattle Alone": {
+  "id": "soZoplDbCKg",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Seattle Alone",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Imagine": {
+  "id": "wT3N8ohVJOk",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Imagine(상상)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Dandelion": {
+  "id": "pwnNVHIcKFY",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Dandelion(민들레)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | XX": {
+  "id": "5BRnahwnUmw",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - XX",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Picnic": {
+  "id": "f4R__8yiyho",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Picnic(나들이 갈까)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Blank": {
+  "id": "5YzUlsoWOdY",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Blank(빈칸을 채워주시오)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Clip": {
+  "id": "lrXsY_bXJgQ",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Clip",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Star": {
+  "id": "Ksp7sCQxtjo",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Star(별)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Taste": {
+  "id": "SVL4YFcncm0",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Taste",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | In the mirror": {
+  "id": "4iGPjzq-zmY",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - In the mirror",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | Dear. Teddy bear": {
+  "id": "sqC0kvCKwEA",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - Dear. Teddy bear(안녕, 곰인형)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4 | What make us beautiful": {
+  "id": "pI1IQCHtFhY",
+  "title": "[Lyrics Video] BOL4(볼빨간사춘기) - What make us beautiful(아름다운 건)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "BOL4, Vanilla Acoustic & more | Awkward": {
+  "id": "fXL3zUwIths",
+  "title": "[M/V] 볼빨간사춘기, 바닐라 어쿠스틱, 스웨덴세탁소, 스무살, 레터 플로우, 김지수, WH3N(웬), 보라미유, 최유리 - Awkward(어색한 사이)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | 다시 사랑할 수 있게": {
+  "id": "urS1REzHlZ8",
+  "title": "멜로망스 - 다시 사랑할 수 있게 (나쁜엄마 OST Part.4) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | 둘만의 비밀로": {
+  "id": "nu-pVkwWl1w",
+  "title": "멜로망스 - 둘만의 비밀로 (오늘도 사랑스럽개 OST) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | Glass": {
+  "id": "xk8Ne8TI9gs",
+  "title": "[M/V] MeloMance(멜로망스) - Glass(유리)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | 예뻤어": {
+  "id": "UkcCLUpx8bM",
+  "title": "[여름날 우리] 김민석 (멜로망스) - 예뻤어 M/V",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | 꿈의 왈츠": {
+  "id": "Sk8cQaCVcIg",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.5 나는 살짝 그렇게 살짝 잠든 네 머릴 쓰다듬네 | 멜로망스 '꿈의 왈츠' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "MeloMance | 함께란 이유": {
+  "id": "uVKiQVq392k",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.12 길었던 소란에 편히 잠들지 못해도 감사한 그대 행복하네요 | 멜로망스 '함께란 이유' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Little Star": {
+  "id": "h4-EA_lLGso",
+  "title": "[Special Clip] 폴킴 (Paul Kim) - Little Star",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | 내가 널 지켜줄게": {
+  "id": "aCKP5Mvp5Wc",
+  "title": "[MV] 나의 완벽한 비서 OST Special Track '폴킴 - 내가 널 지켜줄게' (Short Ver.) 공개! #나의완벽한비서 #LOVESCOUT #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Game": {
+  "id": "YwjnKpZGLLk",
+  "title": "Paul Kim(폴킴)_'Game' Lyric Video",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Don't be mad": {
+  "id": "Inkr9_3arto",
+  "title": "폴킴 (Paul Kim) '화 좀 풀어봐 (Don't be mad)' | MV",
+  "channel": "폴킴 Paul Kim Official",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Beyond the sunset": {
+  "id": "ZcFpBF-G4qY",
+  "title": "폴킴 (Paul Kim) - 지금 이대로도 좋아 (Beyond the sunset) | 덕마니 Lyric Video",
+  "channel": "폴킴 Paul Kim Official",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Journey of the heart": {
+  "id": "JGRMRazPhYY",
+  "title": "폴킴 (Paul Kim) - 마음의 여행 (Journey of the heart) | 덕마니 Lyric Video",
+  "channel": "폴킴 Paul Kim Official",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Really Really": {
+  "id": "AxjJm3hfsYk",
+  "title": "폴킴 (Paul Kim) 'っちゃめっちゃ会いたい (Really Really)' | 덕마니 Lyric Video",
+  "channel": "폴킴 Paul Kim Official",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim & Han Ji Min | Next stop heart": {
+  "id": "ssYjJVeX7_E",
+  "title": "폴킴, 한지민 '한 정거장 더 가서 내릴래요 (Next stop heart)' | MV",
+  "channel": "폴킴 Paul Kim Official",
+  "flags": [],
+  "source": "override"
+ },
+ "Punch | Beautiful": {
+  "id": "TxoaiMzUoz8",
+  "title": "[MV] Punch(펀치) - Beautiful (ENG SUB.) | 🤝Good Partner 굿파트너 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Punch | Reset": {
+  "id": "enzf7dnP60c",
+  "title": "[MV] Punch(펀치) - Reset (ENG SUB.) | 🫱🏻‍🫲🏻Good Partner 2 굿파트너2 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Punch | 어떤 날도, 어떤 말도": {
+  "id": "IQQYLoTLrNo",
+  "title": "[최초 공개] 펀치 (Punch) - 어떤 날도, 어떤 말도 (영화 '여름날 우리')",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "Urban Zakapa | 기분 좋은 날": {
+  "id": "jddrAzpXeJo",
+  "title": "[MV] 2019 월간 윤종신 6월호 '별책부록' / 어반자카파 - 기분 좋은 날",
+  "channel": "월간 윤종신",
+  "flags": [],
+  "source": "override"
+ },
+ "Urban Zakapa | Self Hatred": {
+  "id": "tAjvFyaBb0A",
+  "title": "[MV] 어반자카파 (URBAN ZAKAPA) - 미운 나 (Self Hatred)",
+  "channel": "Bit More Than K-Pop  |  FLUXUS INC.",
+  "flags": [],
+  "source": "override"
+ },
+ "Urban Zakapa | Like a Bird": {
+  "id": "MgrQXgARh7M",
+  "title": "[MV] 어반자카파 (Urban Zakapa) - Like a bird",
+  "channel": "Bit More Than K-Pop  |  FLUXUS INC.",
+  "flags": [],
+  "source": "override"
+ },
+ "Urban Zakapa | Seoul Night": {
+  "id": "pFZAy08aczM",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.7 다신 오지 않을 오늘의 밤 너랑 나 우리 둘 | 어반자카파 '서울 밤 (feat. 빈지노)' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "Seo In Guk | 날 채워준 한 사람": {
+  "id": "zGSQkVE_qUE",
+  "title": "[내일도 출근! OST] 서인국 - 날 채워준 한 사람",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "Seo In Guk | 어린날": {
+  "id": "Dfydx_-NiP8",
+  "title": "서인국 - 어린날(youth)",
+  "channel": "서인국 Seo In Guk",
+  "flags": [],
+  "source": "override"
+ },
+ "AHOF | The Little Star": {
+  "id": "cfoAHyPRX84",
+  "title": "[MV] AHOF(아홉) _ The Little Star(소년, 무대 위로 넘어지다) (Intro)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "RESCENE | 고백주파수": {
+  "id": "Ihsh9VRZLlo",
+  "title": "[Official] RESCENE (리센느) - 고백주파수 Special Clip",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "UNIS | Wonderful Life": {
+  "id": "AA_1rPurhPI",
+  "title": "[M/V] UNIS(방윤하, 엘리시아) - Wonderful Life (엄마가 미쳤어요 OST Part.01)",
+  "channel": "요구르트 스튜디오 (Yoghurt Studio)",
+  "flags": [],
+  "source": "override"
+ },
+ "Davichi | Hot Stuff": {
+  "id": "zyR5TQ3y_FU",
+  "title": "[MV] Davichi(다비치) - Hot Stuff | My Fair Lady 아가씨를 부탁해 OST (Official Music Video)",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Davichi | Your tender heart hurts me": {
+  "id": "NW8QsqKUBeU",
+  "title": "[MV] Davichi(다비치) - Your tender heart hurts me(소녀 같은 맘을 가진 그댈 생각하면 아파요) (다비치 X soundtrack # 1)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "SEEYA & DAVICHI | Grown Up": {
+  "id": "0BqWn2BTkzs",
+  "title": "SEEYA & DAVICHI 씨야 & 다비치 - Grown Up 다 컸잖아",
+  "channel": "PocketDol Labels",
+  "flags": [],
+  "source": "override"
+ },
+ "Gummy | Missing You Today": {
+  "id": "yCgjiYmRtGE",
+  "title": "[MV] 거미 - 그리운 날(Missing You Today) | 오늘도 매진했습니다(Sold Out On You) OST part 9",
+  "channel": "냠냠엔터테인먼트 YAMYAM ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "Gummy | Decision to leave": {
+  "id": "pwbTSmj32uY",
+  "title": "거미 Gummy - 헤어질 결심 Decision to leave Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Hyun Chul & Gummy | When you cry when you smile": {
+  "id": "yBKfOQU5okw",
+  "title": "[MV] 김현철 & 거미 _ When you cry when you smile",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Lim Young Woong | 천국보다 아름다운": {
+  "id": "95gKcG80rhI",
+  "title": "임영웅 - 천국보다 아름다운 [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Lim Young Woong | Shower": {
+  "id": "IaATDD_RkNQ",
+  "title": "[Lyrics Video] Lim Young Woong(임영웅) - Shower(소나기)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Lim Young Woong | Hate You": {
+  "id": "H1p2naPkT-o",
+  "title": "[Lyrics Video] Lim Young Woong(임영웅) - Hate You(미워요)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Lim Young Woong | Fill it up": {
+  "id": "T9zfE2UpgrE",
+  "title": "[Lyrics Video] Lim Young Woong(임영웅) - Fill it up(따라따라)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Henry | 甘愿": {
+  "id": "TlxuxMYJwpI",
+  "title": "HENRY刘宪华《甘愿》| 官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "Henry | hey bro": {
+  "id": "wZD-woDCymc",
+  "title": "[M/V] Henry(헨리) - hey bro(for SK Broadband CM)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | courage": {
+  "id": "CEfjpeSownQ",
+  "title": "wave to earth - courage",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | heaven and hell": {
+  "id": "53Ot9E5QG_I",
+  "title": "wave to earth - heaven and hell",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | everything comes and goes": {
+  "id": "e_V_dY54N1I",
+  "title": "wave to earth - everything comes and goes",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | babo": {
+  "id": "INBhi8KuYCk",
+  "title": "wave to earth - babo",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | hyang": {
+  "id": "FIqdZatWQUY",
+  "title": "wave to earth - hyang",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | you": {
+  "id": "WySinJBB8OY",
+  "title": "wave to earth - you",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | talking 'bout u": {
+  "id": "B0u6hmEjpG0",
+  "title": "wave to earth - talking 'bout u",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | sing it all again": {
+  "id": "TEZuZr7X0rk",
+  "title": "wave to earth - sing it all again",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | closing.": {
+  "id": "Y2gep7MqCVQ",
+  "title": "wave to earth - closing.",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "wave to earth | skylark": {
+  "id": "7PajP4bkjd4",
+  "title": "wave to earth - skylark",
+  "channel": "wave to earth",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Na Young | 세상이 그대를 속일지라도": {
+  "id": "o5yOt3pV3Rc",
+  "title": "[Official] '김나영 - 세상이 그대를 속일지라도' Special Clip (Full ver.)",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Na Young | I'm Still Living That Day": {
+  "id": "Hg7H5K3Cr9k",
+  "title": "[MV] 김나영 - 아직 난 그날에 살아 I SBS 우주메리미 (Would You Marry Me?) OST Part.2 #우주메리미 #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Na Young | Dancing through the night": {
+  "id": "IPnFAQAEvr0",
+  "title": "[MV] Kim Na Young(김나영) - Dancing through the night (ENG SUB.) | 🥊Nice to Not Meet You 얄미운 사랑 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Na Young | Dial Your Number": {
+  "id": "zmT2p-YSbEY",
+  "title": "[MV] Kim Na Young(김나영) - Dial Your Number(너의 번호를 누르고)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Na Young, Shin Jong Wook & Tricky | 미안해": {
+  "id": "6XckiQ_VGq4",
+  "title": "[M/V] 미안해 - 김나영, 신종욱, 트리키",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "GFRIEND | Fallin' Light": {
+  "id": "mc274HUFhQQ",
+  "title": "[MV] GFRIEND - Fallin' Light (天使の梯子)",
+  "channel": "KING RECORDS",
+  "flags": [],
+  "source": "override"
+ },
+ "GFRIEND | Memoria": {
+  "id": "YTWwz6R6jy0",
+  "title": "[MV] GFRIEND - Memoria",
+  "channel": "KING RECORDS",
+  "flags": [],
+  "source": "override"
+ },
+ "4MINUTE | home run": {
+  "id": "iV2UN5sdG6U",
+  "title": "4minute (포미닛) - 홈런 home run Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "4MINUTE | 징글징글": {
+  "id": "DI3P0ATq97U",
+  "title": "포미닛(4minute) - 징글징글 (Feat. 마리오,에이맨)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | RACE": {
+  "id": "w1ffz0t5rRE",
+  "title": "다혜DAHYE - 'RACE' MV",
+  "channel": "다혜가다했다DAHYE",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | Lemon Cherry Bomb": {
+  "id": "zExqitQRRkM",
+  "title": "다혜(Dahye) ‘Lemon Cherry Bomb’ MV",
+  "channel": "다혜가다했다DAHYE",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | 나쁜 피": {
+  "id": "d8YSuVGvqmk",
+  "title": "다혜 (DaHye) - 나쁜 피 (Bad Blood) M/V",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | Poison": {
+  "id": "zTipERjTTmo",
+  "title": "다혜 (DaHye) - 'Poison' M/V",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | 이별은 처음이라서": {
+  "id": "G5pjHc5ILB8",
+  "title": "다혜 - 이별은 처음이라서 Visualizer",
+  "channel": "다혜가다했다DAHYE",
+  "flags": [],
+  "source": "override"
+ },
+ "DAHYE (BESTie) | 이대로": {
+  "id": "B72bC9Jpvx4",
+  "title": "다혜 - 이대로 Visualizer",
+  "channel": "다혜가다했다DAHYE",
+  "flags": [],
+  "source": "override"
+ },
+ "GIRLSET & Kylie Cantrall | Glown Up": {
+  "id": "PE7jD_z7E6o",
+  "title": "GIRLSET & Kylie Cantrall \"Glown Up\" Performance Visualizer",
+  "channel": "GIRLSET",
+  "flags": [],
+  "source": "override"
+ },
+ "CIX | 20살": {
+  "id": "uy85bKEpLxc",
+  "title": "CIX(씨아이엑스) - '20살' Special Clip",
+  "channel": "CIX Official",
+  "flags": [],
+  "source": "override"
+ },
+ "CIX | Round 2": {
+  "id": "tDNU5McY_Tg",
+  "title": "CIX(씨아이엑스) - 'Round 2' Special Clip",
+  "channel": "CIX Official",
+  "flags": [],
+  "source": "override"
+ },
+ "CIX | Color": {
+  "id": "sEVBue2o0zU",
+  "title": "[2025 FIX WEEK] CIX(씨아이엑스) - 'Color' Special Clip",
+  "channel": "CIX Official",
+  "flags": [],
+  "source": "override"
+ },
+ "CIX | All For You": {
+  "id": "tDYXW4tllIc",
+  "title": "CIX - All For You M/V",
+  "channel": "CIX Japan Official",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SEOK HOON, YOUNHA, CIX & more | 메리 메리 크리스마스": {
+  "id": "ISHmTsDLV58",
+  "title": "C9(이석훈, 윤하, CIX, cignature, EPEX) - 메리 메리 크리스마스 M/V",
+  "channel": "C9 Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANHAE, LEE DAEHWI & more | Twelfth Night": {
+  "id": "SVvzpQNunAA",
+  "title": "[MV] HANHAE, Crystal, Verbal Jint, Kebee, BUMKEY, Vincent Blue, LEE DAE HWI _ Twelfth Night(십이야)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Verbal Jint, San E, As One & more | Brand New Day": {
+  "id": "PWzW5sGFM5A",
+  "title": "[MV] Verbal Jint(버벌진트), San E, PHANTOM, 애즈원, 피타입, 태완, 강민희, 칸토, 샴페인&캔들, 양다일, DJ IT _ Brand New Day",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Yang Da Il, As One & more | Already Christmas": {
+  "id": "IdgLfipEyFE",
+  "title": "[MV] Yang Da Il(양다일), 챈슬러, MC그리, 애즈원, 강민희 (미스에스) _ Already Christmas(어느새 크리스마스) (Prod. by 양다일)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | 그대": {
+  "id": "ZsSsWeAJCwM",
+  "title": "Brown Eyed Soul - 그대",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | Rainy": {
+  "id": "i5NbsDH7RSo",
+  "title": "Brown Eyed Soul - Rainy",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | With Chocolate": {
+  "id": "npzTp8NLu-I",
+  "title": "Brown Eyed Soul - With Chocolate",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | Blowin' My Mind": {
+  "id": "9oM2ZD2Izls",
+  "title": "Brown Eyed Soul - Blowin' My Mind",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | Never Forget": {
+  "id": "aKi0oSsnifg",
+  "title": "Brown Eyed Soul - Never Forget",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | 담배가게 아가씨": {
+  "id": "5hTdQR-In6E",
+  "title": "Brown Eyed Soul - 담배가게 아가씨",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Brown Eyed Soul | Soul Breeze": {
+  "id": "oiKQ06g7OUs",
+  "title": "Brown Eyed Soul - Soul Breeze",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | Wi Ing Wi Ing": {
+  "id": "hr4GaRPX6cM",
+  "title": "[MV] HYUKOH (혁오) - WI ING WI ING (위잉위잉)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | Panda Bear": {
+  "id": "hwSF28PG_Fo",
+  "title": "[MV] HYUKOH (혁오) - PANDA BEAR (판다 베어)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | 아님의 무게": {
+  "id": "-sZ6_IwtAsk",
+  "title": "HYUKOH(혁오) - 아님의 무게 (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | Godspeed!": {
+  "id": "-czMu2ADVu4",
+  "title": "HYUKOH(혁오) - Godspeed! (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | LOVE YA!": {
+  "id": "aKHbqm-D62Y",
+  "title": "HYUKOH(혁오) - LOVE YA! M/V",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | Wanli万里": {
+  "id": "mmDD-QWlQpU",
+  "title": "HYUKOH(혁오) - Wanli万里 M/V",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | TOMBOY": {
+  "id": "pC6tPEaAiYU",
+  "title": "HYUKOH(혁오) - TOMBOY(톰보이 뮤직비디오) M/V",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH | Leather Jacket": {
+  "id": "LzUETvviKtA",
+  "title": "HYUKOH(혁오) - Leather Jacket(가죽자켓 뮤직비디오)M/V",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Yaeji | ICICIC": {
+  "id": "OgvrUz2M94c",
+  "title": "HYUKOH(혁오), Yaeji - ICICIC (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Leah Dou | Janga": {
+  "id": "iDecSyVqeCA",
+  "title": "HYUKOH(혁오), Leah Dou - Janga (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Yu Su | KoK": {
+  "id": "BS99vhGCrAo",
+  "title": "HYUKOH(혁오), Yu Su - KoK (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Sunset Rollercoaster | Aaaannnnteeeeennnaaaaaa": {
+  "id": "AwhVY2Xh3qs",
+  "title": "HYUKOH(혁오), Sunset Rollercoaster - Aaaannnnteeeeennnaaaaaa (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Sunset Rollercoaster | Young Man": {
+  "id": "Js67kofnQw0",
+  "title": "HYUKOH(혁오), Sunset Rollercoaster - Young Man (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Sunset Rollercoaster | Glue": {
+  "id": "Ot38XX3y8Ic",
+  "title": "HYUKOH(혁오), Sunset Rollercoaster - Glue (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HYUKOH & Sunset Rollercoaster | Antenna": {
+  "id": "4HZiS4VtscU",
+  "title": "HYUKOH(혁오), Sunset Rollercoaster - Antenna (Official MV)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "SOOJIN | Lime": {
+  "id": "femz8Xb9QWE",
+  "title": "수진 (SOOJIN) 'Lime' Special Clip (Summer Daze ver.)",
+  "channel": "SOOJIN",
+  "flags": [],
+  "source": "override"
+ },
+ "JYJ | BACK SEAT": {
+  "id": "3TyKyeS3P-Q",
+  "title": "JYJ 'BACK SEAT' M/V",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "JYJ | Get Out": {
+  "id": "QScKUGCS6Ko",
+  "title": "[MV]JYJ Get Out",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "JYJ | IN HEAVEN": {
+  "id": "F3nCVLlhXmc",
+  "title": "[MV]JYJ IN HEAVEN",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | Loving You Keeps Me Alive": {
+  "id": "3fpCgovgti4",
+  "title": "뮤지컬 [드라큘라] 'Loving You Keeps Me Alive' MV",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | UNCOMMITTED": {
+  "id": "KEo6AdSTVfI",
+  "title": "JUNSU_XIA_(준수 영어 싱글)_UNCOMMITTED_MV",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | CAKE LOVE": {
+  "id": "7Tuq7jDacK0",
+  "title": "[Lyric Video] XIA (준수) - CAKE LOVE (PROD. BY 검정치마)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | Good Bye": {
+  "id": "ZQQsl98CfxA",
+  "title": "SBS 금요드라마 〈펜트하우스3〉 OST Part.1 '김준수(XIA)  - Good Bye' M/V  #펜트하우스3 #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | Everything of Us": {
+  "id": "QuBWfe4Eawk",
+  "title": "XIA (준수) - 우리의 모든 Everything of Us Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | 축가": {
+  "id": "SQEBvOyz9V8",
+  "title": "[최초 공개] XIA(준수) - 축가 (영화 '여름날 우리')",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | The time is you": {
+  "id": "XSZiAg9xjTw",
+  "title": "XIA (준수) - 너라는 시간이 흐른다 The time is you Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA | Even though I already know": {
+  "id": "xf6rCPnfTwI",
+  "title": "김준수_XIA_알면서도_Even though I already know",
+  "channel": "JYJ",
+  "flags": [],
+  "source": "override"
+ },
+ "XIA, Kim So Hyun, Jung Sun Ah & more | MY CHRISTMAS WISH": {
+  "id": "y4pwroRDVJY",
+  "title": "[MV] XIA (준수), 김소현, 정선아, 손준호, 진태화, 서경수, 서윤 - MY CHRISTMAS WISH  / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "Alok, XIA & Sonnet Son | Under the Full Moon": {
+  "id": "MxrzxrMZUTg",
+  "title": "Alok, 김준수 (Kim Jun Su), 손승연 (Sonnet) - 강강술래(Under the Full Moon)(Alok Remix) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "JEJUNG & YUCHUN | COLORS ～Melody and Harmony～": {
+  "id": "bL3Y8ZokKKg",
+  "title": "JEJUNG & YUCHUN（from 東方神起）/ COLORS ～Melody and Harmony～",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | 六等星": {
+  "id": "CshPTTuKoVk",
+  "title": "J-JUN(김재중)'六等星'Official MV",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | We're": {
+  "id": "oJbLR3zrlDk",
+  "title": "J-JUN(김재중)'We're（Korean ver.）' Official MV",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | Big Revolution": {
+  "id": "N5jUJEt9uMA",
+  "title": "J-JUN (김재중) Big Revolution feat. SUGIZO(Music Video)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | Our Secret": {
+  "id": "9bZuRqDtloY",
+  "title": "J-JUN (김재중)「Our Secret」(Lyric Video)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | Sweetest Love": {
+  "id": "DiPvtChwA1c",
+  "title": "ジェジュン (JAEJOONG 김재중) 「Sweetest Love」(short ver.)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | Brava!! Brava!! Brava!!": {
+  "id": "N7c7ZaVXjvk",
+  "title": "ジェジュン(J-JUN 김재중)「Brava!!Brava!!Brava!!」(short ver.)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | IMPOSSIBLE": {
+  "id": "AVOm6PyyXGo",
+  "title": "ジェジュン (JAEJOONG 김재중) 「IMPOSSIBLE」(short ver.)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | LAVENDER": {
+  "id": "5e_1cCJZU5g",
+  "title": "ジェジュン (JAEJOONG  김재중) 「LAVENDER」(short ver.)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | Defiance": {
+  "id": "5vrNw1ScrnY",
+  "title": "ジェジュン (JAEJOONG  김재중) 2nd single「Defiance」(short ver.)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | BREAKING DAWN": {
+  "id": "oVnGFkzbBVw",
+  "title": "J-JUN(김재중)'BREAKING DAWN (Japanese Ver.) Produced by HYDE' Official MV-Short ver.-",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG | GLAMOROUS SKY": {
+  "id": "WkkmS5mxL1g",
+  "title": "Covered by J-JUN『GLAMOROUS SKY』(Music video)",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM JAE JOONG & Mika Nakashima | One Heart": {
+  "id": "1MOF6wUKrlk",
+  "title": "J-JUN(김재중) with 中島美嘉'One Heart' Official MV",
+  "channel": "JAEJOONG JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "XIAOJUN | 幸逢你": {
+  "id": "1CapCj_RnAU",
+  "title": "肖俊【《幸逢你》（電視劇《暗河傳》插曲）】HD 高清官方歌詞版 MV",
+  "channel": "太合音樂 Taihe Music-精選",
+  "flags": [],
+  "source": "override"
+ },
+ "JUNGWOO | First Step": {
+  "id": "83m_oFq3uS4",
+  "title": "NCT 정우(JUNGWOO) / 같이 걸을래 (First Step) MV [체크인 한양 OST Part.2]",
+  "channel": "PONYCANYON KOREA",
+  "flags": [],
+  "source": "override"
+ },
+ "MARK | My Friend": {
+  "id": "mZcr-ALcRmQ",
+  "title": "Mark Lee (마크리) - My Friend (Official Music Video)",
+  "channel": "Mark Lee",
+  "flags": [],
+  "source": "override"
+ },
+ "MARK | Happiest": {
+  "id": "7aIOY0UZXTA",
+  "title": "Mark Lee (마크리) - Happiest (Official Music Video)",
+  "channel": "Mark Lee",
+  "flags": [],
+  "source": "override"
+ },
+ "MARK | \"What's your dream?\", \"Don't have one\"": {
+  "id": "NGIt3asVAXk",
+  "title": "Mark Lee - “What’s your dream?”, “Don’t have one” (Official Music Video)",
+  "channel": "Mark Lee",
+  "flags": [],
+  "source": "override"
+ },
+ "Monday Kiz, DK, YOO HWE SEUNG, BANG YEDAM & Woody | I Still Love You": {
+  "id": "kNzoFebcn-k",
+  "title": "[MV] Monday Kiz, DK(DECEMBE), 유회승(N.Flying), 방예담, Woody(우디) - I Still Love You(추억은 만남보다 이별에 남아)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "eaJ | Sincerely,": {
+  "id": "tcW5D8KidXM",
+  "title": "eaJ - Sincerely,",
+  "channel": "eaJ",
+  "flags": [],
+  "source": "override"
+ },
+ "WONPIL | Like A Fire": {
+  "id": "0l5V_6xfq44",
+  "title": "WONPIL (원필 (DAY6)) - Like A Fire | Best Mistake 3 (일진에게 반했을때) OST Part.2",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "BM | BAD MANNERS": {
+  "id": "tV0GDThs6p0",
+  "title": "BM X 이준혁, 이상민 - BAD MANNERS",
+  "channel": "DSPmedia",
+  "flags": [],
+  "source": "override"
+ },
+ "YESUNG | 雨のち晴れの空の色": {
+  "id": "wqTl0XFfaIo",
+  "title": "SUPER JUNIOR-YESUNG / 1stシングル「雨のち晴れの空の色」ミュージックビデオショートVer.",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "SUPER JUNIOR-L.S.S. | CEREMONY": {
+  "id": "Xmq_LzSthl4",
+  "title": "SUPER JUNIOR-L.S.S. / 「CEREMONY」リリックビデオ",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "ROCKY | Book Mark": {
+  "id": "DGNaewgFADU",
+  "title": "라키(ROCKY) / 책갈피 (Book Mark) [허식당 OST Part.5]",
+  "channel": "PONYCANYON KOREA",
+  "flags": [],
+  "source": "override"
+ },
+ "MINYOUNG (BBGIRLS) | What're you doing tonight?": {
+  "id": "Fp2BBQ5WKK0",
+  "title": "민영 Minyoung (BBGIRLS) - 오늘 밤 뭐해? What′re you doing tonight? Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "UHM JUNG HWA & BANG MINAH | MISS FORTUNE": {
+  "id": "1nQ9IICJhC8",
+  "title": "엄정화 (Uhm Jung Hwa), 방민아 (Bang Minah)  - 화사한 그녀 (MISS FORTUNE) Special Studio Clip",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SUNG YEOL | 한 걸음 더 가까이": {
+  "id": "pobEUZSDJ2E",
+  "title": "[Lyric Video] 이성열 (Lee Sung Yeol) - 한 걸음 더 가까이",
+  "channel": "VOSTOK_MUSIC / 보스토크뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "HYOLYN | Christmas Day": {
+  "id": "_Oh5az7ydio",
+  "title": "[Special Song] HYOLYN(효린) 'Christmas Day'",
+  "channel": "HYOLYN 효린",
+  "flags": [],
+  "source": "override"
+ },
+ "HYOLYN | 행복이 뭔데": {
+  "id": "kZgmS-ATVnM",
+  "title": "(ENG SUB) 효린(HYOLYN) '행복이 뭔데 (Happiness...)' | Ramblings",
+  "channel": "HYOLYN 효린",
+  "flags": [],
+  "source": "override"
+ },
+ "KWON EUNBI | 세상에 뿌려진 사랑만큼": {
+  "id": "dnqQFHksORY",
+  "title": "[MV] 권은비 (KWON EUNBI) - 세상에 뿌려진 사랑만큼(As much as the love scattered in the world) (사랑이 온다 OST Part.1)",
+  "channel": "요구르트 스튜디오 (Yoghurt Studio)",
+  "flags": [],
+  "source": "override"
+ },
+ "HYOJUNG | Lead the Way": {
+  "id": "IAHEZzQEw4o",
+  "title": "HYOJUNG - Lead the Way (From \"Raya and the Last Dragon\")",
+  "channel": "DisneyMusicKoreaVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "BSS | The Reasons of My Smiles": {
+  "id": "ucpb4BYNJ6s",
+  "title": "[MV] BSS(부석순)(SEVENTEEN) - The Reasons of My Smiles(자꾸만 웃게 돼)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "HOSHI | I Want You Back": {
+  "id": "BhVu0tIronk",
+  "title": "호시 (HOSHI) - I Want You Back",
+  "channel": "SEVENTEEN",
+  "flags": [],
+  "source": "override"
+ },
+ "JUN | 焚月": {
+  "id": "viLnTQzSCZc",
+  "title": "文俊輝《焚月》 (《長安二十四計》電視劇插曲)｜ 官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "THE 8 | 四月的漂流": {
+  "id": "K_aJd7ly9FI",
+  "title": "徐明浩THE8《四月的漂流(April Drift)》官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "THE 8 | 本": {
+  "id": "MuEU0Kd_VP4",
+  "title": "[THE 8 Contemporary ART] 徐明浩 THE 8 - 本",
+  "channel": "SEVENTEEN",
+  "flags": [],
+  "source": "override"
+ },
+ "THE 8 | 風吹來的時候": {
+  "id": "Se1JQnhvnXM",
+  "title": "徐明浩《風吹來的時候》電視劇【四海重明】悸動曲 Official Music Video",
+  "channel": "JSJMUSIC 杰思國際娛樂官方頻道",
+  "flags": [],
+  "source": "override"
+ },
+ "THE 8 | Caught in Bloom, Caught on You": {
+  "id": "S2qKaeacMSs",
+  "title": "THE 8 - 마침 봄, 널 봄 (Caught in Bloom, Caught on You)",
+  "channel": "SEVENTEEN",
+  "flags": [],
+  "source": "override"
+ },
+ "BADA | The Blue Night of Jeju Island": {
+  "id": "3FtvgTZwhcU",
+  "title": "바다 BADA - 제주도의 푸른밤 The Blue Night Of Jeju Island Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "SON HO YOUNG | 예쁘고 미웠다": {
+  "id": "IWJ4I3a-0iA",
+  "title": "손호영(Son, Ho Young) - 예쁘고 미웠다 (Feat. BIZZY)",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "CHUU | 여우비": {
+  "id": "SVGTzOL357Y",
+  "title": "[Special Clip] 츄 (CHUU) - 여우비 (낮에 뜨는 달 OST)",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "CHUU | 내가 바보라서 그래?": {
+  "id": "GaYRe5mKm5k",
+  "title": "[M/V] 츄(CHUU) - 내가 바보라서 그래? (feat. KIXO(키조))",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "CHUU | Loveholic": {
+  "id": "Njt6qIrn7dw",
+  "title": "[Special Clip] 츄 (Chuu) - Loveholic (영화 '첫사랑 엔딩')",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "CHUU | IN MY DREAM": {
+  "id": "4B5imuVoYh0",
+  "title": "[Special Clip] 츄 (CHUU) - IN MY DREAM (Full ver.) (환생좌 OST)",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "JOOHONEY | RAPPIN": {
+  "id": "CqgRrB_iNR0",
+  "title": "[MIXTAPE] 주헌 - RAPPIN (short.ver) MV",
+  "channel": "STARSHIP",
+  "flags": [],
+  "source": "override"
+ },
+ "SOULBYSEL & I.M | nvrmnd": {
+  "id": "kCDcne2uHV8",
+  "title": "SOULBYSEL, I.M (of MONSTA X) - nvrmnd [SOULBYSEL VISUALS.]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "WONHO | WHITE MIRACLE": {
+  "id": "HcDd7dUsduE",
+  "title": "WONHO 원호 'WHITE MIRACLE' Special Clip (Christmas ver.)",
+  "channel": "WONHO",
+  "flags": [],
+  "source": "override"
+ },
+ "SUNNY | The Second Drawer": {
+  "id": "3qJtdsiI-do",
+  "title": "Sunny 써니 of Girls' Generation_The Second Drawer (From MBC Drama \"여왕의 교실\")_Music Video",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | LOVE ME THE SAME": {
+  "id": "-qPC3rVhlOw",
+  "title": "JESSICA (제시카) - LOVE ME THE SAME Official Music Video",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | SUMMER STORM": {
+  "id": "7zgpdy9Co8k",
+  "title": "JESSICA (제시카) - SUMMER STORM Official Music Video",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | Because It's Spring": {
+  "id": "RLzhw86-xUU",
+  "title": "JESSICA (제시카) - 봄이라서 그래 Music Film",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | STARRY NIGHT": {
+  "id": "KpoOFJ8TBkc",
+  "title": "JESSICA (제시카) - STARRY NIGHT Lyric Video",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | ONE MORE CHRISTMAS": {
+  "id": "M-yaY_sVsyU",
+  "title": "JESSICA (제시카) - ONE MORE CHRISTMAS Music Film",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JESSICA | Can't Sleep": {
+  "id": "SR3f_3tmwyU",
+  "title": "JESSICA(제시카) - 잠이 오지 않아(Can’t Sleep) (OST from Jessica & Krystal - US Road Trip)",
+  "channel": "CORIDEL ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM DONGHYUN | 생각나 it's you": {
+  "id": "ESZJkev0Roo",
+  "title": "김동현 KIM DONG HYUN (AB6IX) - 생각나 it′s you Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "JEON WOONG & LEE DAEHWI | 불꽃": {
+  "id": "C20FXk7nkIs",
+  "title": "AB6IX(전웅, 이대휘) - 불꽃 '소방서 옆 경찰서 그리고 국과수' OST Part.1 M/V #소방서옆경찰서그리고국과수 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "KANG SEUNG YOON & Lee Juck | Smile, My Love": {
+  "id": "tJ1Xmxek-ZE",
+  "title": "강승윤 , 이적 _ 웃어라 그대(Smile, My Love) _ 하이킥 - 짧은 다리의 역습 OST",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "HANDONG | Gray Zone": {
+  "id": "NgRWDXrcU30",
+  "title": "【首专《AtsnstA 镜界》】主打［𝑮𝒓𝒂𝒚 𝒁𝒐𝒏𝒆］𝑴𝑽 正式上线",
+  "channel": "HAN DONG official",
+  "flags": [],
+  "source": "override"
+ },
+ "HANDONG | The Best Thing": {
+  "id": "5XeHtLO9lrg",
+  "title": "【首专《AtsnstA 镜界》】［𝐓𝐡𝐞 𝐁𝐞𝐬𝐭 𝐓𝐡𝐢𝐧𝐠］𝑷𝒆𝒓𝒇𝒐𝒓𝒎𝒂𝒏𝒄𝒆 𝑴𝑽",
+  "channel": "HAN DONG official",
+  "flags": [],
+  "source": "override"
+ },
+ "CHENLE | 泪桥": {
+  "id": "JoQ8SA1Mj_U",
+  "title": "NCT CHENLE '泪桥 (Tear Bridge)' Lyric Video｜TME腾讯音乐",
+  "channel": "TME_official",
+  "flags": [],
+  "source": "override"
+ },
+ "CHENLE | 宇宙的笑话": {
+  "id": "IFTMEzPeNS8",
+  "title": "NCT CHENLE '宇宙的笑话 (Cosmic Joke) (Feat. BiBi Zhou)' Lyric Video｜TME腾讯音乐",
+  "channel": "TME_official",
+  "flags": [],
+  "source": "override"
+ },
+ "HEO YOUNG SAENG | 1.2.3": {
+  "id": "20QXLn8rjGw",
+  "title": "1.2.3/ホ・ヨンセン (PV FULL)",
+  "channel": "ponycanyon",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM HYUNG JUN | Count On You": {
+  "id": "eDC75pG5SW4",
+  "title": "[KIM HYUNG JUN(김형준)] - 기대 (Count On You) (MUSIC VIDEO)",
+  "channel": "CI ENT",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM KYU JONG | 안녕, 봄": {
+  "id": "cYXZEnhoWi0",
+  "title": "[KIM KYU JONG(김규종)] 안녕, 봄 (Special Clip)",
+  "channel": "CI ENT",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM KYU JONG | Melt": {
+  "id": "gJD8rgtqjC8",
+  "title": "[KIM KYU JONG(김규종)] 녹는 중 (Melt) (MUSIC VIDEO)",
+  "channel": "CI ENT",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM KYU JONG | OK야": {
+  "id": "dPbysh0piNM",
+  "title": "MVㅣ김규종X로라 (Kim kyu-jong X Lola) - OK야ㅣIt's OK",
+  "channel": "DanalEntertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "BAMBAM | Wheels Up": {
+  "id": "wy8mtYaEpUc",
+  "title": "BamBam \"Wheels Up\" Official Lyric Video",
+  "channel": "NSMG 新湃传媒",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | Love from a Real Heart": {
+  "id": "jNhxc1LNKN0",
+  "title": "[MV] LEE CHANGSUB(이창섭) - Love from a Real Heart(사랑은 가슴이 시킨다)(2023)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | Freedom": {
+  "id": "Kd2qtGNtZoQ",
+  "title": "[MV] LEE CHANGSUB(이창섭) - Freedom | 🩺 DOCTOR LAWYER 닥터로이어 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | 365일": {
+  "id": "kqD63RrMNE8",
+  "title": "이창섭 - 365일 Special Clip (영화 '오늘 밤, 세계에서 이 사랑이 사라진다 해도')",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | 한번 더 이별": {
+  "id": "bfrdTUMms8s",
+  "title": "[영화 '첫사랑 엔딩'] 이창섭 - 한번 더 이별 Special Clip",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | That Place, That Time": {
+  "id": "S1eUWmTiyUI",
+  "title": "이창섭 LEECHANGSUB - 그 자리에, 그 시간에 That Place, That Time Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | Coward": {
+  "id": "hjWO1PW4xP8",
+  "title": "[LYRIC VIDEO] LEECHANGSUB(이창섭) - Coward(겁쟁이)",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE CHANGSUB | All In, Do or Die": {
+  "id": "vqX1W-DqtEk",
+  "title": "[MV] LEECHANGSUB(이창섭) - All In, Do or Die(미치게 만들어) (ENG SUB.) | 🥊Nice to Not Meet You 얄미운 사랑 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "3RACHA | Broken Compass": {
+  "id": "3xeeYG1n8XM",
+  "title": "3RACHA - 고장난 나침반 (Broken Compass) (Prod. CB97)",
+  "channel": "3RACHA",
+  "flags": [],
+  "source": "override"
+ },
+ "3RACHA | SCENE STEALERS": {
+  "id": "OtlO8SzKlMs",
+  "title": "3RACHA - SCENE STEALERS (Prod. CB97)",
+  "channel": "3RACHA",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | 추억들로": {
+  "id": "9NrPvnQ-Nfs",
+  "title": "재벌X형사 OST Part. 4  '대성 - 추억들로' 뮤직비디오 #재벌X형사 #FlexxCop #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | Rainy Rainy": {
+  "id": "TsK6f5lxucs",
+  "title": "D-LITE - Rainy Rainy M/V (Short Ver.)",
+  "channel": "BIGBANG",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | I LOVE YOU": {
+  "id": "2Pv-8z1QwiM",
+  "title": "D-LITE feat. TARO HAKASE - I LOVE YOU M/V (Japanese Short Ver.)",
+  "channel": "BIGBANG",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | SHUT UP": {
+  "id": "nJwYRxKSIxE",
+  "title": "D-LITE - SHUT UP M/V (Short Ver.)",
+  "channel": "BIGBANG",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | I'm The Trouble": {
+  "id": "6rWZkdOZj_M",
+  "title": "[MV] DAESUNG(대성) - I'm The Trouble (ENG SUB.) | 🥊Nice to Not Meet You 얄미운 사랑 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "DAESUNG | Beautiful Life": {
+  "id": "4c-z3GIKHA0",
+  "title": "대성(DAESUNG) - Beautiful Life (Special Gift For DAE's light)",
+  "channel": "DAESUNG",
+  "flags": [],
+  "source": "override"
+ },
+ "ONEW | 다정한 봄에게": {
+  "id": "TvZXQ2kjuVU",
+  "title": "[너는 나의 봄] OST Part 7 온유 (ONEW)  - 다정한 봄에게 M/V",
+  "channel": "스튜디오 마음C ",
+  "flags": [],
+  "source": "override"
+ },
+ "YEONJUN | Boyfriend": {
+  "id": "KxUffsBZ4F4",
+  "title": "[새벽 2시의 신데렐라 OST Part 4] 연준 of 투모로우바이투게더 - Boyfriend M/V",
+  "channel": "스튜디오 마음C ",
+  "flags": [],
+  "source": "override"
+ },
+ "BASTARZ | WINNER": {
+  "id": "taLxg31BfB8",
+  "title": "U-KWON & P.O (Block B PROJECT-1) - WINNER feat. ちゃんみな (P/V)",
+  "channel": "KING RECORDS",
+  "flags": [],
+  "source": "override"
+ },
+ "TAEIL (BLOCK B) | Lost & Found": {
+  "id": "iedSv5Yi15I",
+  "title": "TAEIL (Block B PROJECT-1) - Lost & Found feat. KEITA (w-inds.) P/V",
+  "channel": "KING RECORDS",
+  "flags": [],
+  "source": "override"
+ },
+ "SANDARA PARK | HAPPY ENDING": {
+  "id": "LTlmuuzbCmA",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.19 상처 난 두렵지 않아 | 산다라박 'HAPPY ENDING (Prod. 선우정아)' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "SANDARA PARK | DARA DARA": {
+  "id": "KccNZ6ZQHPg",
+  "title": "[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗] Vol.8 달빛 아래 우리 둘이서 세상 가장 달콤한 말을 건네고 | 산다라박 'DARA DARA' Lyric Video",
+  "channel": "ABYSS COMPANY",
+  "flags": [],
+  "source": "override"
+ },
+ "SUNGJE & JIYOUNG | Merry Love": {
+  "id": "MZBhPP3INko",
+  "title": "성제(초신성), 강지영 - Merry Love",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "NICOLE | DON'T STOP": {
+  "id": "5f02iYZyFpE",
+  "title": "ニコル  `DON'T STOP`  (MUSIC VIDEO)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "NICOLE | Something Special": {
+  "id": "-Wax11lTKvI",
+  "title": "ニコル 'Something Special'  (MUSIC VIDEO)",
+  "channel": "Victor K-POP",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM TAE WOO | 너의 하루는 어때": {
+  "id": "MBYYCjhNNBk",
+  "title": "[오듣드] 김태우 - 너의 하루는 어때 (오늘의 웹툰 OST Part.4) #오늘의웹툰 #김태우 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SUHYUN | 나의 봄은": {
+  "id": "r_wlPRnuTS4",
+  "title": "[나의 해방일지] OST Part 7 이수현 - 나의 봄은 M/V",
+  "channel": "스튜디오 마음C ",
+  "flags": [],
+  "source": "override"
+ },
+ "THE LISTEN | My First Love": {
+  "id": "avZQrR5gnnQ",
+  "title": "허각, 2F(신용재, 김원주), 임한별, 손동운(하이라이트), 주호, 김희재 'My First Love' [Special Clip] | SBS '더 리슨: 우리가 사랑한 목소리'",
+  "channel": "스튜디오:D",
+  "flags": [],
+  "source": "override"
+ },
+ "GAIN & JO KWON | 우리 사랑하게 됐어요": {
+  "id": "7Jv7lUbke8c",
+  "title": "[Official] 가인, 조권 - 우리 사랑하게 됐어요(2025) Special Clip",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "HYOMIN & JustaTee | Cabinet": {
+  "id": "xwkHU7ovZoM",
+  "title": "[MV] HYOMIN(효민) × JustaTee - Cabinet / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "AMBER LIU | Need To Feel Needed": {
+  "id": "aHlYN3jIRMU",
+  "title": "AMBER 엠버_Need To Feel Needed_Video Clip",
+  "channel": "Amber J Liu",
+  "flags": [],
+  "source": "override"
+ },
+ "Yultron, Kellin Quinn & AMBER LIU | No Fear": {
+  "id": "2lNuI_hGP0E",
+  "title": "Yultron x Kellin Quinn x Amber Liu - No Fear (Official Lyric Video)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "KRYSTAL | Melody": {
+  "id": "M7V-JKJdPLc",
+  "title": "Krystal _ Melody _ Melody Moderato (설렘편)",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | NIRVANA": {
+  "id": "qmJL2_9BscM",
+  "title": "라비(Ravi) - NIRVANA (Feat. 박지민) + ALCOHOL REMIX Official M/V",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | Who are U": {
+  "id": "jdTJymqNo5o",
+  "title": "[Mixtape] 라비(Ravi) - Who are U (Feat.Superbee)",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | MOVE": {
+  "id": "arv3dETL_rM",
+  "title": "[Mixtape] 라비(Ravi) - MOVE (prod. by Ravi)",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | 자각몽": {
+  "id": "rNjCOlr2gaY",
+  "title": "[Mixtape] 라비(Ravi) - 자각몽 (Feat. MICRODOT) (prod. by Ravi)",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | 착한 여자": {
+  "id": "UhwwtRTOmb4",
+  "title": "[Mixtape] 라비(Ravi) - 착한 여자 (feat. 한해, Soulman) (prod. by Ravi)",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "N & Gong Won | 이 밤은 왜": {
+  "id": "OPnEXsC6Cu0",
+  "title": "[로맨스의 절댓값 OST Part 3] 차학연(N), 공원 - 이 밤은 왜",
+  "channel": "스튜디오 마음C ",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JONG HYUN | Moonlight Swing": {
+  "id": "YI4daxDUAWc",
+  "title": "イ・ジョンヒョン (from CNBLUE) - Moonlight Swing",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JONG HYUN | Smile": {
+  "id": "e0_P8yWldhs",
+  "title": "イ・ジョンヒョン (from CNBLUE) - 「Smile」Lyric movie",
+  "channel": "Warner Music Japan",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JONG HYUN | Starry Places": {
+  "id": "79_OaCHm6So",
+  "title": "イ・ジョンヒョン (from CNBLUE) - Starry Places",
+  "channel": "CNBLUEofficialjp",
+  "flags": [],
+  "source": "override"
+ },
+ "CHOA | Here I Am": {
+  "id": "QSNLFp_zZL0",
+  "title": "[M/V] 초아(Cho A)  - 난 여기 있어요(Here I Am) :: 그놈이 그놈이다 OST Part.6",
+  "channel": "모스트콘텐츠 MOSTCONTENTS",
+  "flags": [],
+  "source": "override"
+ },
+ "KANG HYEYEON | 몰라도 너무 몰랐네": {
+  "id": "wBHofKoOmRI",
+  "title": "강혜연 (Kang Hyeyeon) _ 몰라도 너무 몰랐네 official video",
+  "channel": "강혜연",
+  "flags": [],
+  "source": "override"
+ },
+ "gugudan OGUOGU | ICE CHU": {
+  "id": "Wut7K5vDjA0",
+  "title": "구구단 오구오구(OGUOGU) - 'ICE CHU' Official M/V",
+  "channel": "gugudan",
+  "flags": [],
+  "source": "override"
+ },
+ "YUJU | Stay": {
+  "id": "9j2Fnd6VCCo",
+  "title": "[MV]유주 - 남아있어 (Prod. by 진영)(경찰수업 OST Part.5)| Yuju - Stay (Prod. by Jinyoung)(Police University OST)",
+  "channel": "FLEX M OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "YUJU | 이랬다 저랬다": {
+  "id": "gE5jKHUoPz8",
+  "title": "유주 Yuju (여자친구) - 이랬다 저랬다 (유별나! 문셰프 OST)",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "YERIN | 4U": {
+  "id": "hAE3-ZvPMMc",
+  "title": "예린(YERIN) - ‘4U’ Performance Video",
+  "channel": "Bill Entertainment [빌엔터테인먼트]",
+  "flags": [],
+  "source": "override"
+ },
+ "YERIN | To Be Honest": {
+  "id": "yOtIy-MugS4",
+  "title": "[SPECIAL CLIP] YERIN(예린) - To Be Honest(이것저것 재지 말고 솔직해볼까)(ENG SUB.) | 웹툰 🌸대충 캠퍼스로맨스임 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | TOOOOO BUSY": {
+  "id": "iiGRjfWKHjQ",
+  "title": "Fei (王霏霏) “TOOOOO BUSY” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | OMW!": {
+  "id": "Q6KPZvwUT2E",
+  "title": "Fei (王霏霏) “OMW!” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | Take A Pose": {
+  "id": "0CCrfW-k_Vg",
+  "title": "Fei (王霏霏) “Take A Pose” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | RUNAWAY": {
+  "id": "Wk30pVIYzWA",
+  "title": "Fei (王霏霏) “RUNAWAY” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | The Last Tenderness": {
+  "id": "3dYLHgpRUww",
+  "title": "Fei (王霏霏) “最后的温柔” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI | Stalker": {
+  "id": "h75s2rdMOKE",
+  "title": "Fei (王霏霏) “Stalker (窥探者)” M/V",
+  "channel": "TAOHUA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "FEI & GenNeo | 你會不會": {
+  "id": "aA9XH68ZYes",
+  "title": "王霏霏（Fei）& GenNeo梁根榮【你會不會】HD 高清官方完整版 MV",
+  "channel": "太合音樂 Taihe Music-精選",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | Drip": {
+  "id": "5kZl5qWoS7A",
+  "title": "孟佳 Meng Jia - 给我乖（Drip）Official Music Video",
+  "channel": "Banana Culture Music",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | Who's That Girl": {
+  "id": "JIyZy7iL078",
+  "title": "孟佳 Meng Jia - 她是誰（Who's That Girl）Official Music Video",
+  "channel": "Banana Culture Music",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | Candy": {
+  "id": "080xpWNul5E",
+  "title": "孟佳 Meng Jia - 糖果（Candy）Official Lyric Video",
+  "channel": "Banana Culture Music",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | CLOSER": {
+  "id": "BOgOC2XtniQ",
+  "title": "孟佳JIA《CLOSER》Official Music Video",
+  "channel": "JSJMUSIC 杰思國際娛樂官方頻道",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | KNOCKOUT": {
+  "id": "Vyc6ITSyiFo",
+  "title": "孟佳《KNOCKOUT》Official Music Video",
+  "channel": "JSJMUSIC 杰思國際娛樂官方頻道",
+  "flags": [],
+  "source": "override"
+ },
+ "MENG JIA | GOOD GOOD LOVE": {
+  "id": "RX1k6QNLOrE",
+  "title": "孟佳《GOOD GOOD LOVE》Official Music Video",
+  "channel": "JSJMUSIC 杰思國際娛樂官方頻道",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM WOOJIN | Lost in Orbit": {
+  "id": "mNKdrdThUjU",
+  "title": "[MV] Kim WooJin(김우진) - Lost in Orbit(궤도이탈)",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "LUHAN | 我們的明天": {
+  "id": "DNjGx02V_II",
+  "title": "鹿晗《我们的明天》（《重返20岁》电影主题曲） | 官方動態歌詞版MV [4K 60HZ超高清畫質]｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "LUHAN | Dream Land": {
+  "id": "giazjcYDjzk",
+  "title": "鹿晗《梦寐之地》【《穿越火线》主题曲】▏《Dream land》The theme song of Lu Han's new TV drama『《Cross Fire》 』",
+  "channel": "风华秋实 RF ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "LUHAN & Z.TAO | 敏感": {
+  "id": "DhXB--SZURQ",
+  "title": "鹿晗、黄子韬最新合作单曲《敏感（LHxZ.TAO)》▏Lu Han & Huang Zi Tao's cooperative song 《sensitive》▏鹿ハンX黄子韜 協力のシングル「敏感」",
+  "channel": "风华秋实 RF ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "JENYER | MAGNET": {
+  "id": "EraWP4gyYCo",
+  "title": "전지윤(Jeon Jiyoon)_낮AND밤_자석(MAGNET)_컨셉비디오(ConceptVido)",
+  "channel": "전지윤 JENYER Official",
+  "flags": [],
+  "source": "override"
+ },
+ "JENYER | 그건 내가 정할 수가 없는 거라서": {
+  "id": "BLzRRb7HaJI",
+  "title": "그건 내가 정할 수가 없는 거라서 클립 _ official 전지윤 jeon ji yoon _ jenyer",
+  "channel": "전지윤 JENYER Official",
+  "flags": [],
+  "source": "override"
+ },
+ "JENYER & Samuel Seo | CLICHÉ": {
+  "id": "H1bXx3Pz2ag",
+  "title": "[M/V]전지윤(Jeon Jiyoon) X 서사무엘(Samuel Seo) 클리셰(CLICHE) 뮤직비디오(music video)",
+  "channel": "전지윤 JENYER Official",
+  "flags": [],
+  "source": "override"
+ },
+ "HA SUNG WOON | Because Of You": {
+  "id": "D-091clCCJE",
+  "title": "하성운 (HA SUNG WOON) - 나란 사람 Because Of You (조선혼담공작소 꽃파당 OST) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "HA SUNG WOON | Us in Those Days": {
+  "id": "vLUYIN_uo2w",
+  "title": "HA SUNG WOON(하성운) - Us in Those Days(그때의 우리) | 🏠 Family by Choice 조립식 가족 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "JINI | C'mon": {
+  "id": "amwamQiiGHg",
+  "title": "JINI (지니) - C'mon (Feat. Aminé) M/V",
+  "channel": "ATOC",
+  "flags": [],
+  "source": "override"
+ },
+ "JINI | Bad Reputation": {
+  "id": "DDJmpqcYBKI",
+  "title": "JINI (지니) - 'Bad Reputation' Performance Video",
+  "channel": "ATOC",
+  "flags": [],
+  "source": "override"
+ },
+ "JINI | Starlight": {
+  "id": "DzJyGRpqG_c",
+  "title": "[LYRIC VIDEO] JINI (지니) - Starlight(나의 별) | 웹툰 No Office Romance! 사내연애 사절! OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "BAE (NMIXX) | Up & Down": {
+  "id": "4XLViZ1Te8Q",
+  "title": "[뮤직비디오/ Music Video] 제4차 사랑혁명 Part.1 Up & Down M/V",
+  "channel": "KBS MEDIA MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "VICTORIA | Elevation": {
+  "id": "-LUBBWXja_s",
+  "title": "宋茜 Victoria《Elevation》官方MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "VICTORIA | 飛鳥": {
+  "id": "A44oIQoIWp8",
+  "title": "宋茜《飛鳥》官方MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "VICTORIA | 怀念": {
+  "id": "8rLVOHEE96s",
+  "title": "《怀念》Music Video - Victoria Song 1st Album「VICTORIA」",
+  "channel": "VictoriaSong Studio",
+  "flags": [],
+  "source": "override"
+ },
+ "VICTORIA | 官能支配": {
+  "id": "xbrO6Xiy4I4",
+  "title": "《官能支配》MV Dance.ver - Victoria Song 1st Album「VICTORIA」",
+  "channel": "VictoriaSong Studio",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JAEWON | Call me right now": {
+  "id": "6xAMQ-polIw",
+  "title": "Lee jaewon (이재원) - ‘Call me right now’ OFFICIAL M/V",
+  "channel": "이재원 Official",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JAEWON | Once again": {
+  "id": "n6fV8Er5FM0",
+  "title": "이재원 - Official Music video ‘Once again’",
+  "channel": "이재원 Official",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE JAEWON | Cloud": {
+  "id": "rtmogasgCBs",
+  "title": "이재원 - Cloud [Official visualizer]",
+  "channel": "이재원 Official",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | SLOW DANCING": {
+  "id": "5YQqO7jJPOA",
+  "title": "JACOB - SLOW DANCING Official MV",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | gives you hell": {
+  "id": "EWp6sxvIiXc",
+  "title": "Jacob Bae - gives you hell (Band Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Stars in the Sky": {
+  "id": "YOaivruxLVs",
+  "title": "JACOB - Stars in the Sky (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Young & Confused": {
+  "id": "il4KuW6q34Y",
+  "title": "JACOB - Young & Confused (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Misunderstood": {
+  "id": "_IS7pwaY2Yk",
+  "title": "JACOB - Misunderstood (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Promise": {
+  "id": "56yHYO3Lq2M",
+  "title": "JACOB - Promise [ft. Wonderframe] (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Back & Forth": {
+  "id": "gC_JYkX0LzA",
+  "title": "JACOB - Back & Forth [ft. Sunwoo] (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "JACOB (THE BOYZ) | Off the Record": {
+  "id": "BThyItW2i8o",
+  "title": "JACOB - Off the Record (Visualizer)",
+  "channel": "Jacob Bae",
+  "flags": [],
+  "source": "override"
+ },
+ "YUTO | Hate to LOVE YOU": {
+  "id": "-8PGIimlhK0",
+  "title": "安達祐人 - Hate to LOVE YOU feat. Aile The Shota (Official Music Video)",
+  "channel": "YUTO ADACHI 安達祐人",
+  "flags": [],
+  "source": "override"
+ },
+ "YUTO | BLUE SPRING": {
+  "id": "p1d3Bdg4EVo",
+  "title": "安達祐人 - BLUE SPRING (Official Music Video)",
+  "channel": "YUTO ADACHI 安達祐人",
+  "flags": [],
+  "source": "override"
+ },
+ "YUTO | 頑張らなくてもいいよ": {
+  "id": "MFsAlxWJjyE",
+  "title": "유토(YUTO) - '頑張らなくてもいいよ' Music Clip",
+  "channel": "PENTAGON 펜타곤 (Official YouTube Channel)",
+  "flags": [],
+  "source": "override"
+ },
+ "YEO ONE | 가자": {
+  "id": "3Eq5xuhSGLU",
+  "title": "여원(YEO ONE) - '가자' (To Do List)",
+  "channel": "United CUBE (CUBE Entertainment Official YouTube Channel)",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE HAN GYUL | Melody": {
+  "id": "aRTUUJkIndA",
+  "title": "[Music Video] 한결(BAE173) - Melody (내 모든 밤을 수놓던 네가) (러브 인 블랙홀 OST)",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "OH HYUK & CIFIKA | MOMOM": {
+  "id": "S5yMSI1LT0Q",
+  "title": "[MV] OHHYUK, CIFIKA(오혁, 씨피카) _ MOMOM(몸마음)",
+  "channel": "HYUKOH",
+  "flags": [],
+  "source": "override"
+ },
+ "HUR HYUNJUN | Let Me Drown": {
+  "id": "a2TSTYeuV6w",
+  "title": "Let Me Drown M/V -  HyunJun Hur (허현준)",
+  "channel": "Hyunjun Hur",
+  "flags": [],
+  "source": "override"
+ },
+ "HUR HYUNJUN | VO!D": {
+  "id": "u1vE80uIwmQ",
+  "title": "VO!D(허현준) 'VO!D' M/V  HYUNJUN HUR",
+  "channel": "Hyunjun Hur",
+  "flags": [],
+  "source": "override"
+ },
+ "HUR HYUNJUN | BARAGI": {
+  "id": "r_RzMYVzu3c",
+  "title": "BARAGI ACOUSTIC 허현준 바라기  M/V  HYUNJUN HUR",
+  "channel": "Hyunjun Hur",
+  "flags": [],
+  "source": "override"
+ },
+ "HUR HYUNJUN | Backseat": {
+  "id": "v-XYH0tk8D8",
+  "title": "현준(HYUNJUN) ‘Backseat’ Official MV",
+  "channel": "Blossom Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "KEVIN MOON | FREECHILD": {
+  "id": "58fbzWxwDSc",
+  "title": "Kevin Moon FREECHILD [OFFICIAL MV]",
+  "channel": "Kevin Moon",
+  "flags": [],
+  "source": "override"
+ },
+ "KEVIN MOON | Manifesto": {
+  "id": "4qNHgM-5F0o",
+  "title": "Manifesto [HEAT SENSOR Lyric Video]",
+  "channel": "Kevin Moon",
+  "flags": [],
+  "source": "override"
+ },
+ "KEVIN MOON | Focus On Me": {
+  "id": "26JGh6fNfZo",
+  "title": "Focus On Me [HEAT SENSOR Lyric Video]",
+  "channel": "Kevin Moon",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SEOYEON | NAKED": {
+  "id": "LeQxufOUsoY",
+  "title": "이서연 (Y:SY) 'NAKED' Official MV",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SEOYEON | ENERGY": {
+  "id": "Y4aFNokaT8U",
+  "title": "이서연 (Y:SY) 'ENERGY' Official Video",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE HAE RI | Do You Know": {
+  "id": "X0cj4rQr91Y",
+  "title": "[MV] 이해리 (다비치) - 그댄 알고 있나요 I SBS 우주메리미 (Would You Marry Me?) OST Part.5 #우주메리미 #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "SOYOU | 오늘밤": {
+  "id": "cHe1ysZOCxU",
+  "title": "허수아비 OST | 소유 (SOYOU) ‘오늘밤’ Official MV",
+  "channel": "MAGIC STRAWBERRY SOUND",
+  "flags": [],
+  "source": "override"
+ },
+ "RAINA | 너는 모르는 밤": {
+  "id": "ydIEf2K2Wdc",
+  "title": "[MV] 레이나 - 너는 모르는 밤 / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "THE LISTEN | 밤하늘의 별을": {
+  "id": "bILmjvViKOE",
+  "title": "[Official MV] '밤하늘의 별을(더 리슨 5)' 허각, 켄(KEN), 권진아, ASH ISLAND, BIG Naughty (서동현), 방예담, 전상근, #안녕",
+  "channel": "스튜디오:D",
+  "flags": [],
+  "source": "override"
+ },
+ "KEN | 나는 나비": {
+  "id": "oEFrgSq6LyI",
+  "title": "[Special Clip] KEN - 나는 나비",
+  "channel": "S27M ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "KEN | Love Me Again": {
+  "id": "l2aYeM4_Aho",
+  "title": "[SPECIAL CLIP] KEN(켄) - Love me Again(ENG SUB.) | 🌸 This is a Campus Romance Series 대충 캠퍼스로맨스임 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "SOJIN | dizzy": {
+  "id": "EZV3P96nhBI",
+  "title": "[MV] Sojin(소진) - dizzy(아찔아찔)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Gong Min Jeung, Lee Min Ji & SOJIN | FANTASIA": {
+  "id": "hidP4ri0OUI",
+  "title": "[MV] 공민정, 이민지, 박소진 - FANTASIA [좀비크러쉬:헤이리 OST (Zombie Crush in Heyri OST)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Nasty Nasty | KNOCK": {
+  "id": "5MTNJALBXzs",
+  "title": "[MV] Nasty Nasty(네스티네스티) (KEVIN(케빈), KYEONG REE(경리), SO JIN(소진)) _  KNOCK(노크)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | Yes, please": {
+  "id": "cQXRNLdYXH8",
+  "title": "韩庚Han Geng《Yes,please》MV",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 狂草": {
+  "id": "eAgBaTlcju0",
+  "title": "韓庚 狂草 完整MV",
+  "channel": "華納音樂 Warner Music Taiwan",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | My Logo": {
+  "id": "VyzmnUwO0r4",
+  "title": "韩庚 - My Logo",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | I Don't Give A 屑": {
+  "id": "fVDY23JHBhc",
+  "title": "韩庚 - I Don't Give A 屑",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 谁来": {
+  "id": "NGuydyjqRd0",
+  "title": "韩庚《谁来》MV",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 逃不掉": {
+  "id": "O2qmjWP2r_M",
+  "title": "韩庚 - 逃不掉",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | Say No": {
+  "id": "aX-eY1tTQpQ",
+  "title": "韩庚 - Say No",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 爱的翅膀": {
+  "id": "LEwVAzIL6j8",
+  "title": "韩庚 - 爱的翅膀",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 心疼笔记本": {
+  "id": "P5nhNyKPTSg",
+  "title": "韩庚 - 心疼.笔记本",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | Hero": {
+  "id": "mLj3UcBV_W8",
+  "title": "韩庚 - Hero",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 飞蛾扑火": {
+  "id": "FDT4eZ19B0k",
+  "title": "韩庚 - 飞蛾扑火",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 夜伴三庚": {
+  "id": "MPZzTW3d1g8",
+  "title": "韩庚 - 夜伴三庚",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 女皇": {
+  "id": "BWh7r8ZK0GE",
+  "title": "韩庚 - 女皇",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 三不管地带": {
+  "id": "OWg87WwQknk",
+  "title": "韩庚 - 三不管地带",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 我不说": {
+  "id": "Nu4kLJ-DTSY",
+  "title": "韩庚 - 我不说",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 小丑面具": {
+  "id": "7hiDArb5d4k",
+  "title": "韩庚 - 小丑面具",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | X-Man": {
+  "id": "GtXkFZNz6u8",
+  "title": "韩庚 - X-man",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 深夜 听歌 流眼泪": {
+  "id": "Y7a2hkQWnRA",
+  "title": "韩庚 - 深夜 听歌 流眼泪",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 瞄准心脏开一枪": {
+  "id": "MIXruX-RGwA",
+  "title": "韩庚 - 瞄准心脏开一枪",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | Tell Me What You Want": {
+  "id": "WjqL-vFVSQs",
+  "title": "韩庚 - tell me what you want",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 撑伞": {
+  "id": "UtH1e9N8iCc",
+  "title": "韩庚 - 撑伞",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 因为梦": {
+  "id": "W4iKuTUNySM",
+  "title": "韩庚 - 因为梦",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 痞夫之勇": {
+  "id": "pnQj3_5PHeo",
+  "title": "韩庚 - 痞夫之勇",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | 背叛灵魂": {
+  "id": "tf9LOd8QsQc",
+  "title": "韩庚 - 背叛灵魂",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HANGENG | Season": {
+  "id": "pVffrgi1GCE",
+  "title": "韩庚 - season",
+  "channel": "乐华娱乐 YH Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "UJI | Memory": {
+  "id": "63EJN95SJjI",
+  "title": "[MV] 유지(Uji) - Memory / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "UJI | 사랑, 아니라면": {
+  "id": "p_HEkdAAQd8",
+  "title": "[MV] 정유지 (Uji) - 사랑, 아니라면 (Love, If not) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "UJI | 너만 봐": {
+  "id": "k-ZF3CQXZu8",
+  "title": "[MV] UJI(유지) (BESTie) - 너만 봐 (Feat. The Channels)",
+  "channel": "BESTieStory",
+  "flags": [],
+  "source": "override"
+ },
+ "PARK YU CHUN | 時計": {
+  "id": "uPkIXNuJFf4",
+  "title": "MV「時計」　〜from JAPAN MINI ALBUM「Where I Walk」〜",
+  "channel": "DIAMOND MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "AUDREY NUNA | 2High": {
+  "id": "6zJ9kks0TaY",
+  "title": "AUDREY NUNA - 2High",
+  "channel": "AudreyVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "HONG SEOK & KINO | 낭만": {
+  "id": "rJthSpEBfiI",
+  "title": "홍석(HONG SEOK) & 키노(KINO) - '낭만' (To Do List)",
+  "channel": "United CUBE (CUBE Entertainment Official YouTube Channel)",
+  "flags": [],
+  "source": "override"
+ },
+ "SOLJI | Dear Child": {
+  "id": "jjnUBdKRcSs",
+  "title": "[Lyric Video] 솔지(Solji) - 아이야(Dear Child)",
+  "channel": "VOSTOK_MUSIC / 보스토크뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "PARK YONG IN | Love again?": {
+  "id": "MoWk18x5bRw",
+  "title": "[MV] Park Yongin(박용인) _ Love again? (다시 사랑할까요) (Divorcelaywer(이혼 변호사는 연애중) OST Part. 1)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Devine Channel & DAWN | Vanilla sky": {
+  "id": "oQAQhdT20P0",
+  "title": "Devine Channel, DAWN - Vanilla sky Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "SONG HAYOUNG | Give U the Universe": {
+  "id": "bXxquVKnNaI",
+  "title": "[우주를 줄게 OST] 송하영 (프로미스나인) - Give U the Universe",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "SONG HAYOUNG | Love Story": {
+  "id": "Gu7-FR9Vgoo",
+  "title": "[SPECIAL CLIP] SONG HA YOUNG(fromis_9)(송하영 (프로미스나인)) - Love Story (ENG SUB.) | 🏫 청춘계시록 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "BANG YEDAM | Against All": {
+  "id": "M2HOitRAJHA",
+  "title": "[MV] BANG YEDAM(방예담) - Against All(비록)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIHO | Just the 2 of us": {
+  "id": "83uNJeP0Nlg",
+  "title": "MASHIHO - Just the 2 of us (Official Music Video)",
+  "channel": "MASHIHO",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIHO | P.S.": {
+  "id": "7oNy9D4ZjIo",
+  "title": "MASHIHO - P.S. (Official Lyric Video)",
+  "channel": "MASHIHO",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIHO | Dance with me": {
+  "id": "LYS-GygGAe4",
+  "title": "MASHIHO - Dance with me (Official Music Video)",
+  "channel": "MASHIHO",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIHO | UV": {
+  "id": "pJknJyZ1P6U",
+  "title": "MASHIHO - UV (Official Music Video)",
+  "channel": "MASHIHO",
+  "flags": [],
+  "source": "override"
+ },
+ "MASHIHO | Be mine": {
+  "id": "UO3JM3Znhtk",
+  "title": "MASHIHO - Be mine (Official Music Video)",
+  "channel": "MASHIHO",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | Floating": {
+  "id": "I3O-O90grNM",
+  "title": "闫桉《Floating》官方MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | U": {
+  "id": "pmrQb2s7Sn0",
+  "title": "闫桉《U》 | 官方MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | Wild Heart": {
+  "id": "AVGPbgbf-lo",
+  "title": "閆桉《Wild Heart》 官方歌詞版MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | Trouble": {
+  "id": "27iyrYtKTJE",
+  "title": "閆桉《Trouble》官方動態歌詞版MV｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | 黑白者說": {
+  "id": "Y_HhZoHcvRw",
+  "title": "閆桉《黑白者說》 (《月鱗綺紀》網絡劇厲劫角色曲)  官方動態歌詞版MV ｜騰訊音樂發行頻道",
+  "channel": "腾讯音乐发行",
+  "flags": [],
+  "source": "override"
+ },
+ "YANAN | 天地無侖": {
+  "id": "qk9Z3ce8518",
+  "title": "閆桉《天地無侖》影視劇【大夢歸離】離侖·人物曲Official Music Video",
+  "channel": "JSJMUSIC 杰思國際娛樂官方頻道",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Start Over": {
+  "id": "O0StKlRHVeE",
+  "title": "[MV] 가호 - 시작 [이태원클라쓰 OST Part.2 (ITAEWON CLASS OST Part.2)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Running": {
+  "id": "FrOLeoXrvLU",
+  "title": "[MV] 가호 - Running [스타트업 OST Part.5 (START-UP OST Part.5)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Stay Here": {
+  "id": "-GHvBqysNHg",
+  "title": "가호 Gaho - 있어줘 Stay Here Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Yellow Light": {
+  "id": "hjEypN9Vr8U",
+  "title": "[M/V] 가호 (Gaho) - Yellow Light :: 킹더랜드(King the Land) OST Part.1",
+  "channel": "모스트콘텐츠 MOSTCONTENTS",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Time": {
+  "id": "YiDVfnHrbhY",
+  "title": "[MV] 가호(Gaho) - 시간 [시간 OST Part.1 (Time OST Part.1)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Not Over": {
+  "id": "rX3_XCEdurA",
+  "title": "[MV] 가호 - 끝이 아니길(Not over) [황후의 품격 OST Part.2 (the last empress OST Part.2)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | 그렇게 가슴은 뛴다": {
+  "id": "mUgrlvoYXfI",
+  "title": "[MV] 가호(Gaho) - 그렇게 가슴은 뛴다 [내 뒤에 테리우스 OST Part.1(My Secret Terius OST Part.1)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | HOME": {
+  "id": "IAGDQuWErto",
+  "title": "가호 (Gaho) - HOME [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | 바람": {
+  "id": "Uaw18WByCvw",
+  "title": "[MV] 가호 - 바람 [비밀의숲2 OST Part.3 (Stranger2 OST Part.3)]",
+  "channel": "VLENDING 블렌딩",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | A Song for You": {
+  "id": "bt1hr81hY2E",
+  "title": "[MV] Gaho(가호) _ A song for you",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Rush Hour": {
+  "id": "-d7JHcIP7PI",
+  "title": "[MV] Gaho(가호) _ Rush Hour",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | FLY": {
+  "id": "ICioBH6IJac",
+  "title": "가호 (Gaho) - FLY Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | RIDE": {
+  "id": "Mpf6A2XFBqY",
+  "title": "[MV] Gaho(가호) _ RIDE",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Preparation for a Journey": {
+  "id": "OeUtQg9A5B4",
+  "title": "가호 Gaho  - 떠날 준비 Preparation For a Journey Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Right Now": {
+  "id": "pFFctUaPxpI",
+  "title": "[MV] Gaho(가호) _ Right Now",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Beautiful Night": {
+  "id": "XSzi3AwpsTw",
+  "title": "[MV] Gaho(가호) _ Beautiful Night",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Pink Walk": {
+  "id": "6-g-IY4zez0",
+  "title": "가호 (Gaho) - Pink Walk Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Part Time Lover": {
+  "id": "-7BYoBtcX3A",
+  "title": "[MV] Gaho(가호) _ Part time lover",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Only You": {
+  "id": "UDaUNz3fK1o",
+  "title": "[MV] Gaho(가호) _ Only You",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Like the Moon": {
+  "id": "8ZKXN7fpq64",
+  "title": "[Visualizer] Gaho(가호) _ Like the moon",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Love Me": {
+  "id": "foOHrrPpm1c",
+  "title": "[MV] 가호(Gaho) - Love Me",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Memories": {
+  "id": "SBYTyofcDlc",
+  "title": "[지리산 OST] Part.2 가호 - Memories (Official)",
+  "channel": "에이스토리 ASTORY",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | Light of My Life": {
+  "id": "6XEeBk7_9vQ",
+  "title": "[MV] Gaho(가호) - Light of my life(너란 빛)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho | 안개 속 어디로": {
+  "id": "GlXf5Ob6CZ0",
+  "title": "[오듣드] 가호 - 안개 속 어디로 (왜 오수재인가 OST Part.6) #왜오수재인가 #가호 #OST #SBSCatch",
+  "channel": "SBS Catch",
+  "flags": [],
+  "source": "override"
+ },
+ "Gaho & JIAN | THE": {
+  "id": "dWVpzr5d6aQ",
+  "title": "[Special Clip] Gaho(가호), Jian(지안) (LUNARSOLAR) - THE (Drama ver.)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Only One": {
+  "id": "5EvRTc9q8OQ",
+  "title": "지아 (ZIA) - Only One (신데렐라와 네 명의 기사 OST) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Have a Drink": {
+  "id": "j2t_VmzuZSc",
+  "title": "[MV] ZIA(지아) _ Have a drink(술 한잔 해요)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Sometimes": {
+  "id": "p4gD_NkS2VQ",
+  "title": "[MV] ZIA(지아) _ SOMETIMES(가끔) (She was pretty(그녀는 예뻤다) OST Part.2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Because You Don't Love Me": {
+  "id": "JIFBmAILXVE",
+  "title": "[MV] Zia(지아) _ Because You Don't Love Me(사랑하지 않아서 그랬니)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | I Think He's a Good Person": {
+  "id": "EKuYUAE9vXg",
+  "title": "[MV] Zia(지아) _ I think he's a good person(좋은 사람 같아요)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Dear. My Fool": {
+  "id": "SX9gkwlnC0E",
+  "title": "[MV] ZIA(지아) _ Dear. My Fool(바보에게 바보가)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Have a Drink Today": {
+  "id": "R9gLvKpDvvg",
+  "title": "[MV] ZIA(지아) _ HAVE A DRINK TODAY(술 한잔해요 오늘)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Dream on You": {
+  "id": "k23ug1k8rE4",
+  "title": "[MV] ZIA(지아) _ Dream on you(꿈에서라도)(JangokJeong(장옥정, 사랑에 살다) OST Part.2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Crybaby": {
+  "id": "_YtZrlok3sY",
+  "title": "[MV] Zia(지아) _ Crybaby(울보라 그래)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | The Way I Am": {
+  "id": "c7JDh9SKAY0",
+  "title": "[MV] ZIA(지아) _ The Way I Am (내가 이렇지) (Feat. Ha Dong-Kyun(하동균))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Have You Ever Cried": {
+  "id": "PVEkKJJSaIg",
+  "title": "[MV] ZIA(지아) _ Have You Ever Cried(울어본 적 있나요)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Heartbreaking Love": {
+  "id": "4JbM65p3ino",
+  "title": "[MV] ZIA(지아) _ Heartbreaking love(지독하게 가슴 아픈 사랑)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Why": {
+  "id": "OV7xugdQNBA",
+  "title": "[MV] ZIA(지아) _ Why(왜 그댈) (Saimdang, Memoir of Colors (사임당, 빛의 일기) OST Part.5",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | For a Year": {
+  "id": "iJCUkvTIsxE",
+  "title": "[MV] ZIA(지아) _ For a year(일 년째)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | It Just Happened": {
+  "id": "5JCZeMsGauk",
+  "title": "[MV] Zia(지아) _ It Just Happened(그냥 그렇게 됐어)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Please": {
+  "id": "wnlh9yoxBek",
+  "title": "[MV] Zia(지아) _ Please(부디)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | A Song for You": {
+  "id": "SlROUbjhRdw",
+  "title": "[MV] Zia(지아) _ A Song For You(여가)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Rumor": {
+  "id": "NPK-Lswal7w",
+  "title": "[MV] Zia(지아) _ Rumor(나쁜 소문)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Depressed": {
+  "id": "w2gISDPd1RE",
+  "title": "[MV] ZIA(지아) _ DEPRESSED (속상해서) (술 한잔 해요 PART.2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Wish": {
+  "id": "kg5LhvpbOkk",
+  "title": "[MV] Zia(지아) _ Wish(소원)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | 웃음만..": {
+  "id": "L0jOUY5a9xo",
+  "title": "[MV] 지아 _ 웃음만..",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Tears": {
+  "id": "ojgP53GKjnM",
+  "title": "[MV] ZIA(지아) _ TEARS(눈물)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Farewell Ridden": {
+  "id": "HGRzM5JwVkU",
+  "title": "[MV] 지아(ZIA) _ 이별쟁이(FAREWELL RIDDEN)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Nostalgic Autumn": {
+  "id": "dYX2CZJm_hQ",
+  "title": "[MV] ZIA(지아) _ Nostalgic autumn(가을타나 봐) (Duet. Hong Dae Kwang(홍대광))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Even Though Me": {
+  "id": "Als1bFGgGoc",
+  "title": "[MV] ZIA(지아) _ Even Though Me(이런 나라도 괜찮나요) (Prod. Kim Hyun-Chul(김현철))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Falling in Love": {
+  "id": "AjIuiFwaEtY",
+  "title": "[MV] ZIA(지아) _ Falling In Love (Duet With Hwanhee(환희))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | The Doctor Says I'm Fine": {
+  "id": "yequfNhTeTI",
+  "title": "[MV] Zia(지아) _ The Doctor Says I'm Fine(병원에선 괜찮다고 해)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | I Become Love to You": {
+  "id": "CQVoz6ecs1A",
+  "title": "[MV] ZIA(지아) _ I become love to you(누군가의 무엇이 되어) (River Where the Moon Rises(달이 뜨는 강) OST Part.1)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | I Love You, I Am Sorry": {
+  "id": "thMCi_TuKaE",
+  "title": "[MV] ZIA(지아) _ I love you I am sorry(사랑해 미안해)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | My Heart Is Like a Star": {
+  "id": "1jQYCWnIrz8",
+  "title": "[MV] ZIA(지아) _ my heart is like a star(내마음 별과 같이)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Can You Hear Me?": {
+  "id": "o35dF0Caq40",
+  "title": "[MV] ZIA(지아)_ Can you hear me?(들리나요?)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Like Moon in the Day": {
+  "id": "pKvP8P5AvOg",
+  "title": "지아 Zia - 낮에 뜨는 달처럼 Like Moon in the day Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Sad Eyes": {
+  "id": "pVnIeaMAmZI",
+  "title": "[MV] ZIA(지아) _ Sad eyes(시선 (당신이 싫어요))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | It's Over": {
+  "id": "bUlyW7wVSS8",
+  "title": "[MV] ZIA(지아) _ It’s over(더 만나봤자 뭐해) (Triple Some 2(트리플 썸 2) OST Part.2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Gazing Blankly": {
+  "id": "MhUCIJ3xDQY",
+  "title": "[MV] ZIA(지아) _ gazing blankly(물끄러미)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Like Her": {
+  "id": "Ws54iNUSVdE",
+  "title": "[MV] ZIA(지아) _ Like Her(그녀처럼)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | A Timid Woman": {
+  "id": "m86sLOp89Ow",
+  "title": "[MV] Zia(지아) _ A Timid Woman(소심한 여자) (PROD. ROCOBERRY(로코베리))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | If I Were Also a Man": {
+  "id": "G4849jsKjCY",
+  "title": "[MV] ZIA(지아) _ If I were also a Man(나도 남자였다면)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Guardian Angel": {
+  "id": "0jZLaOKMHfc",
+  "title": "[MV] ZIA(지아) _ guardian angel(수호천사)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Hard To Say I Love You": {
+  "id": "xNDDmuANGho",
+  "title": "[M/V] 지아 - 사랑 그 말은 못하고 :: 빨간풍선(Red Balloon) OST Part.3",
+  "channel": "모스트콘텐츠 MOSTCONTENTS",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Bad Habit": {
+  "id": "kTbnaZTfTwE",
+  "title": "[MV] ZIA(지아)_Bad Habit(나쁜 버릇)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Snowflake": {
+  "id": "oP9U3-kKnPQ",
+  "title": "[MV] Zia(지아) _ Snowflake(눈꽃)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Even If I Can't Have You": {
+  "id": "CWKK17MU7Xc",
+  "title": "지아 Zia - 가질 수 없어도 Even If I Can't Have You Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Remember You": {
+  "id": "WhnVI5G-rpw",
+  "title": "[MV] Zia(지아) _ Remember You(너를 기억한다) (re;code Episode Ⅷ)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | I Am Happy": {
+  "id": "KyBDdQ84g2I",
+  "title": "[MV] ZIA(지아) _ I am hapy(난 행복해)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | 한참 지나서": {
+  "id": "ltcYjgbsaQA",
+  "title": "[말하고 싶은 비밀 OST] 지아 - 한참 지나서 Full ver.",
+  "channel": "TOON STUDIO",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | The Day After": {
+  "id": "851fLN-J3p4",
+  "title": "[MV] Zia(지아) - The Day After(오늘부터 1일)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | 가지 말아요": {
+  "id": "1aSM3iMAGdo",
+  "title": "[MV] 지아 _ 가지 말아요",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Doll": {
+  "id": "acfb-Svl89c",
+  "title": "[MV] ZIA(지아) _ doll(인형)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | Full-Hearted": {
+  "id": "mVs8z0yJZP0",
+  "title": "[MV] ZIA(지아) _ Full-hearted(뭉클)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | 결혼 말고는 다했나 봐": {
+  "id": "HuWlyEk7cYw",
+  "title": "[Lyric Video(리릭 비디오)] 지아 - 결혼 말고는 다했나 봐",
+  "channel": "DSPmedia",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA | 해바라기": {
+  "id": "cym1F6RB4lM",
+  "title": "[Official] 지아 (Zia) - 해바라기 (가사 / Lyrics)",
+  "channel": "리본 프로젝트 - Re:born project",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA & Huh Gak | Drunken Night": {
+  "id": "wmdQtdYGzlM",
+  "title": "[MV] Zia(지아),Huh Gak(허각) _ Drunken Night(술이 뭐길래)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA & Lee Hyun | It's Raining": {
+  "id": "bRCpoZ7fI9U",
+  "title": "[Lyric Video] ZIA(지아), Lee Hyun(이현) _ It’s raining(비가 내려와)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA & HANBYUL | With Coffee": {
+  "id": "DK9ShdWC7GI",
+  "title": "[MV] ZIA & HANBYUL(지아&한별)(of LED APPLE) _ With Coffee",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA & Heart B | Missing You": {
+  "id": "0QFsD6RR-T4",
+  "title": "[MV] Zia(지아), Heart B(하트비) _ missing you(혼잣말)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "ZIA & 4MEN | Crying Calling": {
+  "id": "ci4vHEJQ1KE",
+  "title": "[MV] ZIA&4men(지아&포맨)_Crying Calling(울고, 불고)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "TVXQ! | まなざし": {
+  "id": "hnVaXftDgpQ",
+  "title": "東方神起 / 「まなざし」Lyric Video",
+  "channel": "avex",
+  "flags": [],
+  "source": "override"
+ },
+ "Epik High | I Remember": {
+  "id": "rk-tNX7J9EQ",
+  "title": "에픽하이(Epik High) - I Remember",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Urban Zakapa | Snowing": {
+  "id": "kBMjzXc0nBU",
+  "title": "어반자카파(URBAN ZAKAPA) - Snowing",
+  "channel": "어반자카파 URBAN ZAKAPA",
+  "flags": [],
+  "source": "override"
+ },
+ "DK | You're My Christmas": {
+  "id": "mHJNduifECM",
+  "title": "도겸 - You're My Christmas",
+  "channel": "SEVENTEEN",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM KYU JONG | Autumn Night": {
+  "id": "s5Dskpehe70",
+  "title": "Kim Kyu Jong (김규종) - Autumn Night (가을밤)",
+  "channel": "DanalEntertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "RAVI | 파블로프의 개": {
+  "id": "nJw25AMurfo",
+  "title": "[Mixtape] 라비(RAVI) - 파블로프의 개 (Feat. Cold Bay, Basick)",
+  "channel": "RealVIXX",
+  "flags": [],
+  "source": "override"
+ },
+ "Dickpunks & Jeon Jiyoon | Soul Mate": {
+  "id": "e64ClJUQFoY",
+  "title": "Dickpunks & Jeon Jiyoon (4MINUTE) - Soul Mate (소울메이트)",
+  "channel": "소니뮤직코리아 Sony Music Korea",
   "flags": [],
   "source": "override"
  }

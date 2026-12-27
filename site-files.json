@@ -41,6 +41,7 @@
   "kpop/index.html",
   "kpop/data/data.json",
   "kpop/data/portraits.json",
+  "kpop/earlier.js",
   "kpop/entry.js",
   "pop/index.html",
   "pop/data/data.json",
