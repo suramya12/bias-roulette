@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T05:48:32.792Z",
+  "generated": "2026-12-27T05:59:12.056Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -151623,6 +151623,6629 @@
           "checked": "2026-12-27T05:31:34.875Z"
         },
         "checked": "2026-12-27T05:31:34.875Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "sid|rain",
+      "artist": "SID",
+      "title": "Rain",
+      "aliases": [
+        "レイン"
+      ],
+      "kind": "theme",
+      "show": "Fullmetal Alchemist: Brotherhood",
+      "use": "OP",
+      "year": 2010,
+      "picked": [
+        "GB3DN7B4mx4"
+      ],
+      "videos": [
+        {
+          "id": "GB3DN7B4mx4",
+          "kind": "mv",
+          "channel": "SID",
+          "channelId": "UCv0TN5C8z6JMaWTVKcrHGzg",
+          "title": "シド 『レイン』Music Video",
+          "source": "official",
+          "seconds": 260,
+          "views": 7398254,
+          "published": "2023-03-20",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.644Z"
+          },
+          "checked": "2026-12-27T05:57:23.644Z"
+        }
+      ],
+      "video": {
+        "id": "GB3DN7B4mx4",
+        "kind": "mv",
+        "channel": "SID",
+        "channelId": "UCv0TN5C8z6JMaWTVKcrHGzg",
+        "title": "シド 『レイン』Music Video",
+        "source": "official",
+        "seconds": 260,
+        "views": 7398254,
+        "published": "2023-03-20",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.644Z"
+        },
+        "checked": "2026-12-27T05:57:23.644Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "shoko-nakagawa|ray-of-light",
+      "artist": "Shoko Nakagawa",
+      "title": "RAY OF LIGHT",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fullmetal Alchemist: Brotherhood",
+      "use": "ED",
+      "year": 2010,
+      "picked": [
+        "accaMcuY9FA"
+      ],
+      "videos": [
+        {
+          "id": "accaMcuY9FA",
+          "kind": "mv",
+          "channel": "ShokoNakagawaVEVO",
+          "channelId": "UCa7gEBQUdo-li2wDI1pjbhA",
+          "title": "Shoko Nakagawa - RAY OF LIGHT",
+          "source": "official",
+          "seconds": 276,
+          "views": 2119596,
+          "published": "2014-05-23",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 852,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.648Z"
+          },
+          "checked": "2026-12-27T05:57:23.648Z"
+        }
+      ],
+      "video": {
+        "id": "accaMcuY9FA",
+        "kind": "mv",
+        "channel": "ShokoNakagawaVEVO",
+        "channelId": "UCa7gEBQUdo-li2wDI1pjbhA",
+        "title": "Shoko Nakagawa - RAY OF LIGHT",
+        "source": "official",
+        "seconds": 276,
+        "views": 2119596,
+        "published": "2014-05-23",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 852,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.648Z"
+        },
+        "checked": "2026-12-27T05:57:23.648Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "96neko|uso-no-hibana",
+      "artist": "96Neko",
+      "title": "Uso no Hibana",
+      "aliases": [
+        "嘘の火花"
+      ],
+      "kind": "theme",
+      "show": "Scum's Wish",
+      "use": "OP",
+      "year": 2017,
+      "picked": [
+        "5DhE_5AWnQM"
+      ],
+      "videos": [
+        {
+          "id": "5DhE_5AWnQM",
+          "kind": "mv",
+          "channel": "96nekoVEVO",
+          "channelId": "UC6aPJHWbXY7wn0FTCxFe-ew",
+          "title": "Kuroneko - Uso No Hibana",
+          "source": "official",
+          "seconds": 223,
+          "views": 5511254,
+          "published": "2017-11-10",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.653Z"
+          },
+          "checked": "2026-12-27T05:57:23.653Z"
+        }
+      ],
+      "video": {
+        "id": "5DhE_5AWnQM",
+        "kind": "mv",
+        "channel": "96nekoVEVO",
+        "channelId": "UC6aPJHWbXY7wn0FTCxFe-ew",
+        "title": "Kuroneko - Uso No Hibana",
+        "source": "official",
+        "seconds": 223,
+        "views": 5511254,
+        "published": "2017-11-10",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.653Z"
+        },
+        "checked": "2026-12-27T05:57:23.653Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|tbd",
+      "artist": "(K)NoW_NAME",
+      "title": "TBD",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2022,
+      "picked": [
+        "xO4wvvAz9Xw"
+      ],
+      "videos": [
+        {
+          "id": "xO4wvvAz9Xw",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "TVアニメ『SPY×FAMILY』MISSION:5「合否の行方」挿入歌「TBD」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 199,
+          "views": 2107226,
+          "published": "2022-05-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.657Z"
+          },
+          "checked": "2026-12-27T05:57:23.657Z"
+        }
+      ],
+      "video": {
+        "id": "xO4wvvAz9Xw",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "TVアニメ『SPY×FAMILY』MISSION:5「合否の行方」挿入歌「TBD」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 199,
+        "views": 2107226,
+        "published": "2022-05-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.657Z"
+        },
+        "checked": "2026-12-27T05:57:23.657Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|breeze",
+      "artist": "(K)NoW_NAME",
+      "title": "Breeze",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2022,
+      "picked": [
+        "_S9i1OV_aRI"
+      ],
+      "videos": [
+        {
+          "id": "_S9i1OV_aRI",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "TVアニメ『SPY×FAMILY』MISSION:19「母、風になる」挿入歌「Breeze」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 79,
+          "views": 226834,
+          "published": "2022-11-16",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.659Z"
+          },
+          "checked": "2026-12-27T05:57:23.659Z"
+        }
+      ],
+      "video": {
+        "id": "_S9i1OV_aRI",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "TVアニメ『SPY×FAMILY』MISSION:19「母、風になる」挿入歌「Breeze」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 79,
+        "views": 226834,
+        "published": "2022-11-16",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.659Z"
+        },
+        "checked": "2026-12-27T05:57:23.659Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "yor-forger-saori-hayami|komoriuta",
+      "artist": "Yor Forger (Saori Hayami)",
+      "title": "Komoriuta",
+      "aliases": [
+        "子守唄"
+      ],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2022,
+      "picked": [
+        "8UH9ojAvKo0"
+      ],
+      "videos": [
+        {
+          "id": "8UH9ojAvKo0",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "TVアニメ『SPY×FAMILY』MISSION:24「母役と妻役」挿入歌「子守唄」リリックビデオ(セリフ・SEなしアニメ映像)",
+          "source": "official",
+          "seconds": 138,
+          "views": 130047,
+          "published": "2022-12-23",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.661Z"
+          },
+          "checked": "2026-12-27T05:57:23.661Z"
+        }
+      ],
+      "video": {
+        "id": "8UH9ojAvKo0",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "TVアニメ『SPY×FAMILY』MISSION:24「母役と妻役」挿入歌「子守唄」リリックビデオ(セリフ・SEなしアニメ映像)",
+        "source": "official",
+        "seconds": 138,
+        "views": 130047,
+        "published": "2022-12-23",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.661Z"
+        },
+        "checked": "2026-12-27T05:57:23.661Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|little-steps",
+      "artist": "(K)NoW_NAME",
+      "title": "Little steps",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2023,
+      "picked": [
+        "d_2E_zHBQ7Y"
+      ],
+      "videos": [
+        {
+          "id": "d_2E_zHBQ7Y",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『SPY×FAMILY』Season 2 MISSION:27「ダミアンの野外学習」挿入歌「Little steps」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 62,
+          "views": 64410,
+          "published": "2023-10-18",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.663Z"
+          },
+          "checked": "2026-12-27T05:57:23.663Z"
+        }
+      ],
+      "video": {
+        "id": "d_2E_zHBQ7Y",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『SPY×FAMILY』Season 2 MISSION:27「ダミアンの野外学習」挿入歌「Little steps」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 62,
+        "views": 64410,
+        "published": "2023-10-18",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.663Z"
+        },
+        "checked": "2026-12-27T05:57:23.663Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|until-the-end",
+      "artist": "(K)NoW_NAME",
+      "title": "Until the End",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2023,
+      "picked": [
+        "zKjKTqf7cO4"
+      ],
+      "videos": [
+        {
+          "id": "zKjKTqf7cO4",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『SPY×FAMILY』Season 2 MISSION:34「未来を繋ぐ手」挿入歌「Until the End」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 123,
+          "views": 148097,
+          "published": "2023-12-06",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.664Z"
+          },
+          "checked": "2026-12-27T05:57:23.664Z"
+        }
+      ],
+      "video": {
+        "id": "zKjKTqf7cO4",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『SPY×FAMILY』Season 2 MISSION:34「未来を繋ぐ手」挿入歌「Until the End」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 123,
+        "views": 148097,
+        "published": "2023-12-06",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.664Z"
+        },
+        "checked": "2026-12-27T05:57:23.664Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|uneven-fruit",
+      "artist": "(K)NoW_NAME",
+      "title": "uneven fruit",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2023,
+      "picked": [
+        "lIfr3MK4jxI"
+      ],
+      "videos": [
+        {
+          "id": "lIfr3MK4jxI",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『SPY×FAMILY』Season 2 MISSION:35「リゾートを満喫せよ／休暇自慢」挿入歌「uneven fruit」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 109,
+          "views": 130251,
+          "published": "2023-12-13",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1280,
+            "height": 720,
+            "label": "720p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.665Z"
+          },
+          "checked": "2026-12-27T05:57:23.665Z"
+        }
+      ],
+      "video": {
+        "id": "lIfr3MK4jxI",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『SPY×FAMILY』Season 2 MISSION:35「リゾートを満喫せよ／休暇自慢」挿入歌「uneven fruit」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 109,
+        "views": 130251,
+        "published": "2023-12-13",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1280,
+          "height": 720,
+          "label": "720p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.665Z"
+        },
+        "checked": "2026-12-27T05:57:23.665Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|bus-stop",
+      "artist": "(K)NoW_NAME",
+      "title": "Bus Stop",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "Z3YjXXfuuUg"
+      ],
+      "videos": [
+        {
+          "id": "Z3YjXXfuuUg",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『SPY×FAMILY』Season 3 MISSION:46「アーニャのじだい きちゃった」挿入歌「Bus Stop」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 95,
+          "views": 112757,
+          "published": "2025-12-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.667Z"
+          },
+          "checked": "2026-12-27T05:57:23.667Z"
+        }
+      ],
+      "video": {
+        "id": "Z3YjXXfuuUg",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『SPY×FAMILY』Season 3 MISSION:46「アーニャのじだい きちゃった」挿入歌「Bus Stop」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 95,
+        "views": 112757,
+        "published": "2025-12-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.667Z"
+        },
+        "checked": "2026-12-27T05:57:23.667Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "k-now-name|break-a-neck",
+      "artist": "(K)NoW_NAME",
+      "title": "Break a Neck",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Spy x Family",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "_hNuyQPQ6p8"
+      ],
+      "videos": [
+        {
+          "id": "_hNuyQPQ6p8",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『SPY×FAMILY』Season 3 MISSION:50「生き残れない世界」挿入歌「Break a Neck」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+          "source": "official",
+          "seconds": 94,
+          "views": 32663,
+          "published": "2026-02-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.668Z"
+          },
+          "checked": "2026-12-27T05:57:23.668Z"
+        }
+      ],
+      "video": {
+        "id": "_hNuyQPQ6p8",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『SPY×FAMILY』Season 3 MISSION:50「生き残れない世界」挿入歌「Break a Neck」リリックビデオ(セリフ・SEなしアニメ映像)／(K)NoW_NAME",
+        "source": "official",
+        "seconds": 94,
+        "views": 32663,
+        "published": "2026-02-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.668Z"
+        },
+        "checked": "2026-12-27T05:57:23.668Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "crystal-king|yuria-towa-ni",
+      "artist": "Crystal King",
+      "title": "Yuria... Towa ni",
+      "aliases": [
+        "ユリア…永遠に"
+      ],
+      "kind": "theme",
+      "show": "Fist of the North Star",
+      "use": "ED",
+      "year": 1984,
+      "picked": [
+        "FJ95N3mGFWw"
+      ],
+      "videos": [
+        {
+          "id": "FJ95N3mGFWw",
+          "kind": "tv",
+          "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+          "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+          "title": "【公式】アニメ『北斗の拳』ED映像：クリスタルキング「ユリア・・・永遠に」/Fist of the North Star",
+          "source": "official",
+          "seconds": 91,
+          "views": 118847,
+          "published": "2021-11-15",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 654,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.670Z"
+          },
+          "checked": "2026-12-27T05:57:23.670Z"
+        }
+      ],
+      "video": {
+        "id": "FJ95N3mGFWw",
+        "kind": "tv",
+        "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+        "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+        "title": "【公式】アニメ『北斗の拳』ED映像：クリスタルキング「ユリア・・・永遠に」/Fist of the North Star",
+        "source": "official",
+        "seconds": 91,
+        "views": 118847,
+        "published": "2021-11-15",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 654,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.670Z"
+        },
+        "checked": "2026-12-27T05:57:23.670Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "tom-cat|love-song",
+      "artist": "TOM★CAT",
+      "title": "LOVE SONG",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fist of the North Star",
+      "use": "ED",
+      "year": 1987,
+      "picked": [
+        "Wruc3bgWIzU"
+      ],
+      "videos": [
+        {
+          "id": "Wruc3bgWIzU",
+          "kind": "tv",
+          "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+          "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+          "title": "【公式】アニメ『北斗の拳２』ED映像：TOM★CAT「LOVE SONG」/ Fist of the North Star",
+          "source": "official",
+          "seconds": 98,
+          "views": 539015,
+          "published": "2021-11-18",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 654,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.671Z"
+          },
+          "checked": "2026-12-27T05:57:23.671Z"
+        }
+      ],
+      "video": {
+        "id": "Wruc3bgWIzU",
+        "kind": "tv",
+        "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+        "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+        "title": "【公式】アニメ『北斗の拳２』ED映像：TOM★CAT「LOVE SONG」/ Fist of the North Star",
+        "source": "official",
+        "seconds": 98,
+        "views": 539015,
+        "published": "2021-11-18",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 654,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.671Z"
+        },
+        "checked": "2026-12-27T05:57:23.671Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "folder5|believe",
+      "artist": "Folder5",
+      "title": "Believe",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "OP",
+      "year": 2000,
+      "picked": [
+        "qM_FepDsJ-Q"
+      ],
+      "videos": [
+        {
+          "id": "qM_FepDsJ-Q",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Folder 5 / Believe Music Video",
+          "source": "official",
+          "seconds": 236,
+          "views": 13896272,
+          "published": "2022-09-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.672Z"
+          },
+          "checked": "2026-12-27T05:57:23.672Z"
+        }
+      ],
+      "video": {
+        "id": "qM_FepDsJ-Q",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Folder 5 / Believe Music Video",
+        "source": "official",
+        "seconds": 236,
+        "views": 13896272,
+        "published": "2022-09-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.672Z"
+        },
+        "checked": "2026-12-27T05:57:23.672Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "mari-yaguchi-straw-hat|kaze-wo-sagashite",
+      "artist": "Mari Yaguchi & Straw Hat",
+      "title": "Kaze wo Sagashite",
+      "aliases": [
+        "風をさがして"
+      ],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "OP",
+      "year": 2009,
+      "picked": [
+        "HvuulFhngow"
+      ],
+      "videos": [
+        {
+          "id": "HvuulFhngow",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "矢口真里とストローハット / 風をさがして",
+          "source": "official",
+          "seconds": 252,
+          "views": 1931124,
+          "published": "2019-02-28",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.673Z"
+          },
+          "checked": "2026-12-27T05:57:23.673Z"
+        }
+      ],
+      "video": {
+        "id": "HvuulFhngow",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "矢口真里とストローハット / 風をさがして",
+        "source": "official",
+        "seconds": 252,
+        "views": 1931124,
+        "published": "2019-02-28",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.673Z"
+        },
+        "checked": "2026-12-27T05:57:23.673Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kota-shinzato|hands-up",
+      "artist": "Kota Shinzato",
+      "title": "HANDS UP!",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "OP",
+      "year": 2013,
+      "picked": [
+        "PpNkaDxTA-A"
+      ],
+      "videos": [
+        {
+          "id": "PpNkaDxTA-A",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "新里宏太 / HANDS UP !（2013年 ワンピース主題歌 新曲！）",
+          "source": "official",
+          "seconds": 164,
+          "views": 1541682,
+          "published": "2013-04-20",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.674Z"
+          },
+          "checked": "2026-12-27T05:57:23.674Z"
+        }
+      ],
+      "video": {
+        "id": "PpNkaDxTA-A",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "新里宏太 / HANDS UP !（2013年 ワンピース主題歌 新曲！）",
+        "source": "official",
+        "seconds": 164,
+        "views": 1541682,
+        "published": "2013-04-20",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.674Z"
+        },
+        "checked": "2026-12-27T05:57:23.674Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "aaa|wake-up",
+      "artist": "AAA",
+      "title": "Wake up!",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "OP",
+      "year": 2014,
+      "picked": [
+        "wykx9MzjL-8"
+      ],
+      "videos": [
+        {
+          "id": "wykx9MzjL-8",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "AAA / 「Wake up!」Music Video",
+          "source": "official",
+          "seconds": 250,
+          "views": 68149725,
+          "published": "2014-06-05",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1280,
+            "height": 720,
+            "label": "720p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.675Z"
+          },
+          "checked": "2026-12-27T05:57:23.675Z"
+        }
+      ],
+      "video": {
+        "id": "wykx9MzjL-8",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "AAA / 「Wake up!」Music Video",
+        "source": "official",
+        "seconds": 250,
+        "views": 68149725,
+        "published": "2014-06-05",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1280,
+          "height": 720,
+          "label": "720p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.675Z"
+        },
+        "checked": "2026-12-27T05:57:23.675Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kishidan-hiroshi-kitadani|we-can",
+      "artist": "Kishidan & Hiroshi Kitadani",
+      "title": "We Can!",
+      "aliases": [
+        "ウィーキャン!"
+      ],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "OP",
+      "year": 2016,
+      "picked": [
+        "d6b4czE5v5Y"
+      ],
+      "videos": [
+        {
+          "id": "d6b4czE5v5Y",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "氣志團ときただにひろし / ウィーキャン!",
+          "source": "official",
+          "seconds": 354,
+          "views": 448991,
+          "published": "2019-01-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.677Z"
+          },
+          "checked": "2026-12-27T05:57:23.677Z"
+        }
+      ],
+      "video": {
+        "id": "d6b4czE5v5Y",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "氣志團ときただにひろし / ウィーキャン!",
+        "source": "official",
+        "seconds": 354,
+        "views": 448991,
+        "published": "2019-01-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.677Z"
+        },
+        "checked": "2026-12-27T05:57:23.677Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "ai-sachi|before-dawn",
+      "artist": "AI-SACHI",
+      "title": "BEFORE DAWN",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "ED",
+      "year": 2001,
+      "picked": [
+        "PiCl2FvMvLE"
+      ],
+      "videos": [
+        {
+          "id": "PiCl2FvMvLE",
+          "kind": "tv",
+          "channel": "ONE PIECE Official - ENG",
+          "channelId": "UCwz6BWiifRgjPIVE8QdNEHA",
+          "title": "Ending Theme | BEFORE DAWN| AI-SACHI",
+          "source": "official",
+          "seconds": 71,
+          "views": 185812,
+          "published": "2024-09-21",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.678Z"
+          },
+          "checked": "2026-12-27T05:57:23.678Z"
+        }
+      ],
+      "video": {
+        "id": "PiCl2FvMvLE",
+        "kind": "tv",
+        "channel": "ONE PIECE Official - ENG",
+        "channelId": "UCwz6BWiifRgjPIVE8QdNEHA",
+        "title": "Ending Theme | BEFORE DAWN| AI-SACHI",
+        "source": "official",
+        "seconds": 71,
+        "views": 185812,
+        "published": "2024-09-21",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.678Z"
+        },
+        "checked": "2026-12-27T05:57:23.678Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "janne-da-arc|shining-ray",
+      "artist": "Janne Da Arc",
+      "title": "Shining ray",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "ED",
+      "year": 2002,
+      "picked": [
+        "VpWhEyYmlP4"
+      ],
+      "videos": [
+        {
+          "id": "VpWhEyYmlP4",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Janne Da Arc - Shining ray",
+          "source": "official",
+          "seconds": 245,
+          "views": 1421397,
+          "published": "2019-02-28",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.679Z"
+          },
+          "checked": "2026-12-27T05:57:23.679Z"
+        }
+      ],
+      "video": {
+        "id": "VpWhEyYmlP4",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Janne Da Arc - Shining ray",
+        "source": "official",
+        "seconds": 245,
+        "views": 1421397,
+        "published": "2019-02-28",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.679Z"
+        },
+        "checked": "2026-12-27T05:57:23.679Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "shela|tsuki-to-taiyou",
+      "artist": "shela",
+      "title": "Tsuki to Taiyou",
+      "aliases": [
+        "月と太陽"
+      ],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "ED",
+      "year": 2004,
+      "picked": [
+        "mK-NFh_iS_M"
+      ],
+      "videos": [
+        {
+          "id": "mK-NFh_iS_M",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "shela / 月と太陽 -Music Video-",
+          "source": "official",
+          "seconds": 314,
+          "views": 341050,
+          "published": "2022-08-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.680Z"
+          },
+          "checked": "2026-12-27T05:57:23.680Z"
+        }
+      ],
+      "video": {
+        "id": "mK-NFh_iS_M",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "shela / 月と太陽 -Music Video-",
+        "source": "official",
+        "seconds": 314,
+        "views": 341050,
+        "published": "2022-08-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.680Z"
+        },
+        "checked": "2026-12-27T05:57:23.680Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "asia-engineer|eternal-pose",
+      "artist": "ASIA ENGINEER",
+      "title": "Eternal Pose",
+      "aliases": [
+        "エターナルポーズ"
+      ],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "ED",
+      "year": 2005,
+      "picked": [
+        "qMp6NlCRgbo"
+      ],
+      "videos": [
+        {
+          "id": "qMp6NlCRgbo",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "エイジア エンジニア / エターナルポーズ",
+          "source": "official",
+          "seconds": 315,
+          "views": 2118320,
+          "published": "2009-03-03",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 352,
+            "label": "360p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.681Z"
+          },
+          "checked": "2026-12-27T05:57:23.681Z"
+        }
+      ],
+      "video": {
+        "id": "qMp6NlCRgbo",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "エイジア エンジニア / エターナルポーズ",
+        "source": "official",
+        "seconds": 315,
+        "views": 2118320,
+        "published": "2009-03-03",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 352,
+          "label": "360p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.681Z"
+        },
+        "checked": "2026-12-27T05:57:23.681Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "triplane|dear-friends",
+      "artist": "TRIPLANE",
+      "title": "Dear friends",
+      "aliases": [],
+      "kind": "theme",
+      "show": "One Piece",
+      "use": "ED",
+      "year": 2005,
+      "picked": [
+        "T3XMflSkSd8"
+      ],
+      "videos": [
+        {
+          "id": "T3XMflSkSd8",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "TRIPLANE / Dear friends",
+          "source": "official",
+          "seconds": 283,
+          "views": 4816539,
+          "published": "2009-04-18",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 360,
+            "label": "360p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.683Z"
+          },
+          "checked": "2026-12-27T05:57:23.683Z"
+        }
+      ],
+      "video": {
+        "id": "T3XMflSkSd8",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "TRIPLANE / Dear friends",
+        "source": "official",
+        "seconds": 283,
+        "views": 4816539,
+        "published": "2009-04-18",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 360,
+          "label": "360p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.683Z"
+        },
+        "checked": "2026-12-27T05:57:23.683Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "hiro-takahashi|taiyou-ga-mata-kagayaku-toki",
+      "artist": "Hiro Takahashi",
+      "title": "Taiyou ga Mata Kagayaku Toki",
+      "aliases": [
+        "太陽がまた輝くとき"
+      ],
+      "kind": "theme",
+      "show": "Yu Yu Hakusho",
+      "use": "ED",
+      "year": 1994,
+      "picked": [
+        "tfvVrfsbizk"
+      ],
+      "videos": [
+        {
+          "id": "tfvVrfsbizk",
+          "kind": "mv",
+          "channel": "高橋ひろポニーキャニオン公式YouTubeチャンネル",
+          "channelId": "UCJo_nXR7PR5G_Xab0I1U_tg",
+          "title": "高橋ひろ「太陽がまた輝くとき」MV",
+          "source": "official",
+          "seconds": 323,
+          "views": 792727,
+          "published": "2024-01-23",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.684Z"
+          },
+          "checked": "2026-12-27T05:57:23.684Z"
+        }
+      ],
+      "video": {
+        "id": "tfvVrfsbizk",
+        "kind": "mv",
+        "channel": "高橋ひろポニーキャニオン公式YouTubeチャンネル",
+        "channelId": "UCJo_nXR7PR5G_Xab0I1U_tg",
+        "title": "高橋ひろ「太陽がまた輝くとき」MV",
+        "source": "official",
+        "seconds": 323,
+        "views": 792727,
+        "published": "2024-01-23",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.684Z"
+        },
+        "checked": "2026-12-27T05:57:23.684Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "zarame|tada-hitotsu",
+      "artist": "ZARAME",
+      "title": "Tada Hitotsu",
+      "aliases": [
+        "ただひとつ"
+      ],
+      "kind": "theme",
+      "show": "Rurouni Kenshin",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "eyybuqWT7qg"
+      ],
+      "videos": [
+        {
+          "id": "eyybuqWT7qg",
+          "kind": "tv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "TVアニメ『るろうに剣心 －明治剣客浪漫譚－ 京都動乱』第二クールED映像｜ざらめ「ただひとつ」",
+          "source": "official",
+          "seconds": 90,
+          "views": 246622,
+          "published": "2025-01-16",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.685Z"
+          },
+          "checked": "2026-12-27T05:57:23.685Z"
+        }
+      ],
+      "video": {
+        "id": "eyybuqWT7qg",
+        "kind": "tv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "TVアニメ『るろうに剣心 －明治剣客浪漫譚－ 京都動乱』第二クールED映像｜ざらめ「ただひとつ」",
+        "source": "official",
+        "seconds": 90,
+        "views": 246622,
+        "published": "2025-01-16",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.685Z"
+        },
+        "checked": "2026-12-27T05:57:23.685Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "luca-yumi|truth",
+      "artist": "Luca Yumi",
+      "title": "truth",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Revolutionary Girl Utena",
+      "use": "ED",
+      "year": 1997,
+      "picked": [
+        "dz3kTitWvlw"
+      ],
+      "videos": [
+        {
+          "id": "dz3kTitWvlw",
+          "kind": "mv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "裕未瑠華「truth」 | 少女革命ウテナ | エンディング",
+          "source": "official",
+          "seconds": 80,
+          "views": 1093378,
+          "published": "2020-08-08",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.687Z"
+          },
+          "checked": "2026-12-27T05:57:23.687Z"
+        }
+      ],
+      "video": {
+        "id": "dz3kTitWvlw",
+        "kind": "mv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "裕未瑠華「truth」 | 少女革命ウテナ | エンディング",
+        "source": "official",
+        "seconds": 80,
+        "views": 1093378,
+        "published": "2020-08-08",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.687Z"
+        },
+        "checked": "2026-12-27T05:57:23.687Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "megumi-hayashibara|plenty-of-grit",
+      "artist": "Megumi Hayashibara",
+      "title": "Plenty of grit",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Slayers Revolution",
+      "use": "OP",
+      "year": 2008,
+      "picked": [
+        "iIJN7X65ETE"
+      ],
+      "videos": [
+        {
+          "id": "iIJN7X65ETE",
+          "kind": "mv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "林原めぐみ 「Plenty of grit」 | スレイヤーズ REVOLUTION | オープニング",
+          "source": "official",
+          "seconds": 95,
+          "views": 954432,
+          "published": "2020-08-14",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.688Z"
+          },
+          "checked": "2026-12-27T05:57:23.688Z"
+        }
+      ],
+      "video": {
+        "id": "iIJN7X65ETE",
+        "kind": "mv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "林原めぐみ 「Plenty of grit」 | スレイヤーズ REVOLUTION | オープニング",
+        "source": "official",
+        "seconds": 95,
+        "views": 954432,
+        "published": "2020-08-14",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.688Z"
+        },
+        "checked": "2026-12-27T05:57:23.688Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "megumi-hayashibara|revolution",
+      "artist": "Megumi Hayashibara",
+      "title": "Revolution",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Slayers Revolution",
+      "use": "ED",
+      "year": 2008,
+      "picked": [
+        "yxoZGoYE6Zs"
+      ],
+      "videos": [
+        {
+          "id": "yxoZGoYE6Zs",
+          "kind": "mv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "林原めぐみ 「Revolution」 | スレイヤーズ REVOLUTION | エンディング",
+          "source": "official",
+          "seconds": 95,
+          "views": 176352,
+          "published": "2020-08-14",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.689Z"
+          },
+          "checked": "2026-12-27T05:57:23.689Z"
+        }
+      ],
+      "video": {
+        "id": "yxoZGoYE6Zs",
+        "kind": "mv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "林原めぐみ 「Revolution」 | スレイヤーズ REVOLUTION | エンディング",
+        "source": "official",
+        "seconds": 95,
+        "views": 176352,
+        "published": "2020-08-14",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.689Z"
+        },
+        "checked": "2026-12-27T05:57:23.689Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "l-arc-en-ciel|ready-steady-go",
+      "artist": "L'Arc-en-Ciel",
+      "title": "READY STEADY GO",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fullmetal Alchemist",
+      "use": "OP",
+      "year": 2004,
+      "picked": [
+        "NZdjDUjzUiQ"
+      ],
+      "videos": [
+        {
+          "id": "NZdjDUjzUiQ",
+          "kind": "mv",
+          "channel": "L'Arc-en-Ciel",
+          "channelId": "UCn31_x1HYn0LQ9k_bRK2i6g",
+          "title": "L'Arc-en-Ciel「READY STEADY GO」-Music Clip-",
+          "source": "official",
+          "seconds": 240,
+          "views": 18496851,
+          "published": "2019-12-10",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.691Z"
+          },
+          "checked": "2026-12-27T05:57:23.691Z"
+        }
+      ],
+      "video": {
+        "id": "NZdjDUjzUiQ",
+        "kind": "mv",
+        "channel": "L'Arc-en-Ciel",
+        "channelId": "UCn31_x1HYn0LQ9k_bRK2i6g",
+        "title": "L'Arc-en-Ciel「READY STEADY GO」-Music Clip-",
+        "source": "official",
+        "seconds": 240,
+        "views": 18496851,
+        "published": "2019-12-10",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.691Z"
+        },
+        "checked": "2026-12-27T05:57:23.691Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "cool-joke|undo",
+      "artist": "COOL JOKE",
+      "title": "UNDO",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fullmetal Alchemist",
+      "use": "OP",
+      "year": 2004,
+      "picked": [
+        "sq24Rl_aLvc"
+      ],
+      "videos": [
+        {
+          "id": "sq24Rl_aLvc",
+          "kind": "tv",
+          "channel": "KSM Anime",
+          "channelId": "UCmDoIcW2_XBDS-w4ljUz4bg",
+          "title": "FULLMETAL ALCHEMIST | Opening 3 | Undo - Cool Joke | Anime",
+          "source": "official",
+          "seconds": 112,
+          "views": 142420,
+          "published": "2026-03-07",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.692Z"
+          },
+          "checked": "2026-12-27T05:57:23.692Z"
+        }
+      ],
+      "video": {
+        "id": "sq24Rl_aLvc",
+        "kind": "tv",
+        "channel": "KSM Anime",
+        "channelId": "UCmDoIcW2_XBDS-w4ljUz4bg",
+        "title": "FULLMETAL ALCHEMIST | Opening 3 | Undo - Cool Joke | Anime",
+        "source": "official",
+        "seconds": 112,
+        "views": 142420,
+        "published": "2026-03-07",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.692Z"
+        },
+        "checked": "2026-12-27T05:57:23.692Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "yuki|fugainai-ya",
+      "artist": "YUKI",
+      "title": "Fugainai ya",
+      "aliases": [
+        "ふがいないや"
+      ],
+      "kind": "theme",
+      "show": "Honey and Clover",
+      "use": "OP",
+      "year": 2006,
+      "picked": [
+        "4lB-mKmklmw"
+      ],
+      "videos": [
+        {
+          "id": "4lB-mKmklmw",
+          "kind": "mv",
+          "channel": "YUKI YouTube Official Channel",
+          "channelId": "UCwYZk061Aw91ZtIid0fmkQg",
+          "title": "YUKI 『ふがいないや』",
+          "source": "official",
+          "seconds": 236,
+          "views": 1159309,
+          "published": "2022-02-05",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.693Z"
+          },
+          "checked": "2026-12-27T05:57:23.693Z"
+        }
+      ],
+      "video": {
+        "id": "4lB-mKmklmw",
+        "kind": "mv",
+        "channel": "YUKI YouTube Official Channel",
+        "channelId": "UCwYZk061Aw91ZtIid0fmkQg",
+        "title": "YUKI 『ふがいないや』",
+        "source": "official",
+        "seconds": 236,
+        "views": 1159309,
+        "published": "2022-02-05",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.693Z"
+        },
+        "checked": "2026-12-27T05:57:23.693Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "tomofumi-tanizawa|soufuu",
+      "artist": "Tomofumi Tanizawa",
+      "title": "Soufuu",
+      "aliases": [
+        "爽風",
+        "Sawakaze"
+      ],
+      "kind": "theme",
+      "show": "Kimi ni Todoke",
+      "use": "OP",
+      "year": 2011,
+      "picked": [
+        "hT2U4rpD7vU"
+      ],
+      "videos": [
+        {
+          "id": "hT2U4rpD7vU",
+          "kind": "mv",
+          "channel": "VAP OFFICIAL MUSIC CHANNEL",
+          "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+          "title": "Tomofumi Tanizawa - Sawakaze [OFFICIAL MUSIC VIDEO]",
+          "source": "official",
+          "seconds": 226,
+          "views": 1416579,
+          "published": "2011-02-08",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.695Z"
+          },
+          "checked": "2026-12-27T05:57:23.695Z"
+        }
+      ],
+      "video": {
+        "id": "hT2U4rpD7vU",
+        "kind": "mv",
+        "channel": "VAP OFFICIAL MUSIC CHANNEL",
+        "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+        "title": "Tomofumi Tanizawa - Sawakaze [OFFICIAL MUSIC VIDEO]",
+        "source": "official",
+        "seconds": 226,
+        "views": 1416579,
+        "published": "2011-02-08",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.695Z"
+        },
+        "checked": "2026-12-27T05:57:23.695Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "imase|et-cetera",
+      "artist": "imase",
+      "title": "Et Cetera",
+      "aliases": [
+        "エトセトラ"
+      ],
+      "kind": "theme",
+      "show": "Kimi ni Todoke",
+      "use": "OP",
+      "year": 2024,
+      "picked": [
+        "AxQf2x7j9_4"
+      ],
+      "videos": [
+        {
+          "id": "AxQf2x7j9_4",
+          "kind": "mv",
+          "channel": "imase",
+          "channelId": "UC4Kape5ARQ-konOZSw2yawA",
+          "title": "【imase】「エトセトラ」×『君に届け 3RD SEASON』（ANIMATION MUSIC VIDEO）",
+          "source": "official",
+          "seconds": 202,
+          "views": 347902,
+          "published": "2024-09-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p60",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.696Z"
+          },
+          "checked": "2026-12-27T05:57:23.696Z"
+        }
+      ],
+      "video": {
+        "id": "AxQf2x7j9_4",
+        "kind": "mv",
+        "channel": "imase",
+        "channelId": "UC4Kape5ARQ-konOZSw2yawA",
+        "title": "【imase】「エトセトラ」×『君に届け 3RD SEASON』（ANIMATION MUSIC VIDEO）",
+        "source": "official",
+        "seconds": 202,
+        "views": 347902,
+        "published": "2024-09-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p60",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.696Z"
+        },
+        "checked": "2026-12-27T05:57:23.696Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kiyono-yasuno|rocket-beat",
+      "artist": "Kiyono Yasuno",
+      "title": "Rocket Beat",
+      "aliases": [
+        "ロケットビート"
+      ],
+      "kind": "theme",
+      "show": "Cardcaptor Sakura",
+      "use": "OP",
+      "year": 2018,
+      "picked": [
+        "y0Lab29xwmo"
+      ],
+      "videos": [
+        {
+          "id": "y0Lab29xwmo",
+          "kind": "mv",
+          "channel": "安野希世乃",
+          "channelId": "UCEQScK4V7gy34xEFGjNH6Hw",
+          "title": "安野希世乃「ロケットビート」Music Video （2chorus ver.）",
+          "source": "official",
+          "seconds": 216,
+          "views": 1337928,
+          "published": "2018-04-07",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.697Z"
+          },
+          "checked": "2026-12-27T05:57:23.697Z"
+        }
+      ],
+      "video": {
+        "id": "y0Lab29xwmo",
+        "kind": "mv",
+        "channel": "安野希世乃",
+        "channelId": "UCEQScK4V7gy34xEFGjNH6Hw",
+        "title": "安野希世乃「ロケットビート」Music Video （2chorus ver.）",
+        "source": "official",
+        "seconds": 216,
+        "views": 1337928,
+        "published": "2018-04-07",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.697Z"
+        },
+        "checked": "2026-12-27T05:57:23.697Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "annabel|alternative",
+      "artist": "Annabel",
+      "title": "Alternative",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Rozen Maiden (2013)",
+      "use": "ED",
+      "year": 2013,
+      "picked": [
+        "eeJC5Cb9IRI"
+      ],
+      "videos": [
+        {
+          "id": "eeJC5Cb9IRI",
+          "kind": "mv",
+          "channel": "Lantis Global Channel",
+          "channelId": "UCjR6YoI3EYrJXoQlEHt4HfQ",
+          "title": "[Official Video] Annabel - Alternative -",
+          "source": "official",
+          "seconds": 320,
+          "views": 381680,
+          "published": "2015-02-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.699Z"
+          },
+          "checked": "2026-12-27T05:57:23.699Z"
+        }
+      ],
+      "video": {
+        "id": "eeJC5Cb9IRI",
+        "kind": "mv",
+        "channel": "Lantis Global Channel",
+        "channelId": "UCjR6YoI3EYrJXoQlEHt4HfQ",
+        "title": "[Official Video] Annabel - Alternative -",
+        "source": "official",
+        "seconds": 320,
+        "views": 381680,
+        "published": "2015-02-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.699Z"
+        },
+        "checked": "2026-12-27T05:57:23.699Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "flow|dice",
+      "artist": "FLOW",
+      "title": "DICE",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Code Geass: Lelouch of the Rebellion",
+      "use": "OP",
+      "year": 2021,
+      "picked": [
+        "VuOFPfxxmx4"
+      ],
+      "videos": [
+        {
+          "id": "VuOFPfxxmx4",
+          "kind": "mv",
+          "channel": "FLOW Official YouTube Channel",
+          "channelId": "UCLakaKEelmUdqQISLjwIRmg",
+          "title": "FLOW「DICE」MUSIC VIDEO (TVアニメ「15周年 コードギアス 反逆のルルーシュ」オープニングテーマ）",
+          "source": "official",
+          "seconds": 267,
+          "views": 984564,
+          "published": "2021-10-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.700Z"
+          },
+          "checked": "2026-12-27T05:57:23.700Z"
+        }
+      ],
+      "video": {
+        "id": "VuOFPfxxmx4",
+        "kind": "mv",
+        "channel": "FLOW Official YouTube Channel",
+        "channelId": "UCLakaKEelmUdqQISLjwIRmg",
+        "title": "FLOW「DICE」MUSIC VIDEO (TVアニメ「15周年 コードギアス 反逆のルルーシュ」オープニングテーマ）",
+        "source": "official",
+        "seconds": 267,
+        "views": 984564,
+        "published": "2021-10-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.700Z"
+        },
+        "checked": "2026-12-27T05:57:23.700Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "tk-from-ling-tosite-sigure|will-ill",
+      "artist": "TK from Ling tosite sigure",
+      "title": "will-ill",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Code Geass: Lelouch of the Rebellion",
+      "use": "ED",
+      "year": 2021,
+      "picked": [
+        "YTNf8kYhnhc"
+      ],
+      "videos": [
+        {
+          "id": "YTNf8kYhnhc",
+          "kind": "mv",
+          "channel": "凛として時雨 / TK",
+          "channelId": "UCWxFYv7xfPQVx5yzjpJX33w",
+          "title": "TK from 凛として時雨 『will-ill』 Music Video ( TVアニメ 15周年 『コードギアス 反逆のルルーシュ』 EDテーマ )",
+          "source": "official",
+          "seconds": 314,
+          "views": 1294425,
+          "published": "2021-10-15",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.702Z"
+          },
+          "checked": "2026-12-27T05:57:23.702Z"
+        }
+      ],
+      "video": {
+        "id": "YTNf8kYhnhc",
+        "kind": "mv",
+        "channel": "凛として時雨 / TK",
+        "channelId": "UCWxFYv7xfPQVx5yzjpJX33w",
+        "title": "TK from 凛として時雨 『will-ill』 Music Video ( TVアニメ 15周年 『コードギアス 反逆のルルーシュ』 EDテーマ )",
+        "source": "official",
+        "seconds": 314,
+        "views": 1294425,
+        "published": "2021-10-15",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.702Z"
+        },
+        "checked": "2026-12-27T05:57:23.702Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "co-shu-nie|sakura-burst",
+      "artist": "Cö shu Nie",
+      "title": "SAKURA BURST",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Code Geass: Lelouch of the Rebellion",
+      "use": "ED",
+      "year": 2022,
+      "picked": [
+        "3-zox7j8YRM"
+      ],
+      "videos": [
+        {
+          "id": "3-zox7j8YRM",
+          "kind": "mv",
+          "channel": "Cö shu Nie Official Channel",
+          "channelId": "UCWIfHAlwe1kELZDqUmD8oRg",
+          "title": "Cö shu Nie – SAKURA BURST (Official Video) / TVアニメ『15周年 コードギアス 反逆のルルーシュ』第2クールEDテーマ",
+          "source": "official",
+          "seconds": 263,
+          "views": 3607840,
+          "published": "2022-01-21",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.703Z"
+          },
+          "checked": "2026-12-27T05:57:23.703Z"
+        }
+      ],
+      "video": {
+        "id": "3-zox7j8YRM",
+        "kind": "mv",
+        "channel": "Cö shu Nie Official Channel",
+        "channelId": "UCWIfHAlwe1kELZDqUmD8oRg",
+        "title": "Cö shu Nie – SAKURA BURST (Official Video) / TVアニメ『15周年 コードギアス 反逆のルルーシュ』第2クールEDテーマ",
+        "source": "official",
+        "seconds": 263,
+        "views": 3607840,
+        "published": "2022-01-21",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.703Z"
+        },
+        "checked": "2026-12-27T05:57:23.703Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "hyde-my-first-story|tokoshie",
+      "artist": "HYDE × MY FIRST STORY",
+      "title": "Tokoshie",
+      "aliases": [
+        "永久 -トコシエ-",
+        "Towa"
+      ],
+      "kind": "theme",
+      "show": "Demon Slayer: Kimetsu no Yaiba",
+      "use": "ED",
+      "year": 2024,
+      "picked": [
+        "zjEU6Kp8Gn8"
+      ],
+      "videos": [
+        {
+          "id": "zjEU6Kp8Gn8",
+          "kind": "mv",
+          "channel": "Sony Music (Japan)",
+          "channelId": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+          "title": "HYDE × MY FIRST STORY – “Tokoshie”(from Anime “Demon Slayer: Kimetsu no Yaiba”) Official Lyric Video",
+          "source": "official",
+          "seconds": 262,
+          "views": 1263280,
+          "published": "2025-03-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.704Z"
+          },
+          "checked": "2026-12-27T05:57:23.704Z"
+        }
+      ],
+      "video": {
+        "id": "zjEU6Kp8Gn8",
+        "kind": "mv",
+        "channel": "Sony Music (Japan)",
+        "channelId": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+        "title": "HYDE × MY FIRST STORY – “Tokoshie”(from Anime “Demon Slayer: Kimetsu no Yaiba”) Official Lyric Video",
+        "source": "official",
+        "seconds": 262,
+        "views": 1263280,
+        "published": "2025-03-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.704Z"
+        },
+        "checked": "2026-12-27T05:57:23.704Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kessoku-band|karakara",
+      "artist": "Kessoku Band",
+      "title": "Karakara",
+      "aliases": [
+        "カラカラ"
+      ],
+      "kind": "theme",
+      "show": "Bocchi the Rock!",
+      "use": "ED",
+      "year": 2022,
+      "picked": [
+        "MTPiaDzacSI"
+      ],
+      "videos": [
+        {
+          "id": "MTPiaDzacSI",
+          "kind": "mv",
+          "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+          "channelId": "UCbqYBwNh6_ChYLLvNe8B-Wg",
+          "title": "TVアニメ「ぼっち・ざ・ろっく！」エンディング映像/「カラカラ」#結束バンド",
+          "source": "official",
+          "seconds": 90,
+          "views": 4583497,
+          "published": "2022-10-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.706Z"
+          },
+          "checked": "2026-12-27T05:57:23.706Z"
+        }
+      ],
+      "video": {
+        "id": "MTPiaDzacSI",
+        "kind": "mv",
+        "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+        "channelId": "UCbqYBwNh6_ChYLLvNe8B-Wg",
+        "title": "TVアニメ「ぼっち・ざ・ろっく！」エンディング映像/「カラカラ」#結束バンド",
+        "source": "official",
+        "seconds": 90,
+        "views": 4583497,
+        "published": "2022-10-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.706Z"
+        },
+        "checked": "2026-12-27T05:57:23.706Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "shocking-lemon|inner-light",
+      "artist": "Shocking Lemon",
+      "title": "Inner Light",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Hajime no Ippo",
+      "use": "OP",
+      "year": 2001,
+      "picked": [
+        "3TmV5ZTezO4"
+      ],
+      "videos": [
+        {
+          "id": "3TmV5ZTezO4",
+          "kind": "mv",
+          "channel": "VAP OFFICIAL MUSIC CHANNEL",
+          "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+          "title": "Shocking Lemon - Inner Light［OFFICIAL MUSIC VIDEO］（日本テレビ系アニメ「はじめの一歩」第1期オープニング・テーマ）",
+          "source": "official",
+          "seconds": 317,
+          "views": 1107106,
+          "published": "2024-10-22",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.707Z"
+          },
+          "checked": "2026-12-27T05:57:23.707Z"
+        }
+      ],
+      "video": {
+        "id": "3TmV5ZTezO4",
+        "kind": "mv",
+        "channel": "VAP OFFICIAL MUSIC CHANNEL",
+        "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+        "title": "Shocking Lemon - Inner Light［OFFICIAL MUSIC VIDEO］（日本テレビ系アニメ「はじめの一歩」第1期オープニング・テーマ）",
+        "source": "official",
+        "seconds": 317,
+        "views": 1107106,
+        "published": "2024-10-22",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.707Z"
+        },
+        "checked": "2026-12-27T05:57:23.707Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "quartet-night|god-s-s-t-a-r",
+      "artist": "QUARTET NIGHT",
+      "title": "God's S.T.A.R.",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Uta no Prince-sama",
+      "use": "IN",
+      "year": 2016,
+      "picked": [
+        "LPxFvmrmyl0"
+      ],
+      "videos": [
+        {
+          "id": "LPxFvmrmyl0",
+          "kind": "mv",
+          "channel": "KING RECORDS",
+          "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+          "title": "「God's S.T.A.R.」／QUARTETNIGHT",
+          "source": "official",
+          "seconds": 136,
+          "views": 6392745,
+          "published": "2016-12-18",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.708Z"
+          },
+          "checked": "2026-12-27T05:57:23.708Z"
+        }
+      ],
+      "video": {
+        "id": "LPxFvmrmyl0",
+        "kind": "mv",
+        "channel": "KING RECORDS",
+        "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+        "title": "「God's S.T.A.R.」／QUARTETNIGHT",
+        "source": "official",
+        "seconds": 136,
+        "views": 6392745,
+        "published": "2016-12-18",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.708Z"
+        },
+        "checked": "2026-12-27T05:57:23.708Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|mysterious-eyes",
+      "artist": "GARNET CROW",
+      "title": "Mysterious Eyes",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 1999,
+      "picked": [
+        "oa4GECdXbC8"
+      ],
+      "videos": [
+        {
+          "id": "oa4GECdXbC8",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「Mysterious Eyes」",
+          "source": "official",
+          "seconds": 79,
+          "views": 189495,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.710Z"
+          },
+          "checked": "2026-12-27T05:57:23.710Z"
+        }
+      ],
+      "video": {
+        "id": "oa4GECdXbC8",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「Mysterious Eyes」",
+        "source": "official",
+        "seconds": 79,
+        "views": 189495,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.710Z"
+        },
+        "checked": "2026-12-27T05:57:23.710Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "u-ka-saegusa-in-db|kimi-to-yakusoku-shita-yasashii-ano-basho-made",
+      "artist": "U-ka Saegusa IN db",
+      "title": "Kimi to Yakusoku Shita Yasashii Ano Basho made",
+      "aliases": [
+        "君と約束した優しいあの場所まで"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2003,
+      "picked": [
+        "TekplgRpW5g"
+      ],
+      "videos": [
+        {
+          "id": "TekplgRpW5g",
+          "kind": "mv",
+          "channel": "三枝夕夏 IN db Official Channel",
+          "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+          "title": "三枝夕夏 IN db「君と約束した優しいあの場所まで」",
+          "source": "official",
+          "seconds": 321,
+          "views": 1834466,
+          "published": "2022-06-11",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.711Z"
+          },
+          "checked": "2026-12-27T05:57:23.711Z"
+        }
+      ],
+      "video": {
+        "id": "TekplgRpW5g",
+        "kind": "mv",
+        "channel": "三枝夕夏 IN db Official Channel",
+        "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+        "title": "三枝夕夏 IN db「君と約束した優しいあの場所まで」",
+        "source": "official",
+        "seconds": 321,
+        "views": 1834466,
+        "published": "2022-06-11",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.711Z"
+        },
+        "checked": "2026-12-27T05:57:23.711Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "u-ka-saegusa-in-db|kumo-ni-notte",
+      "artist": "U-ka Saegusa IN db",
+      "title": "Kumo ni Notte",
+      "aliases": [
+        "雲に乗って"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2006,
+      "picked": [
+        "DAqfU8t3yn4"
+      ],
+      "videos": [
+        {
+          "id": "DAqfU8t3yn4",
+          "kind": "mv",
+          "channel": "三枝夕夏 IN db Official Channel",
+          "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+          "title": "三枝夕夏 IN db「雲に乗って」",
+          "source": "official",
+          "seconds": 244,
+          "views": 285435,
+          "published": "2022-06-11",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.712Z"
+          },
+          "checked": "2026-12-27T05:57:23.712Z"
+        }
+      ],
+      "video": {
+        "id": "DAqfU8t3yn4",
+        "kind": "mv",
+        "channel": "三枝夕夏 IN db Official Channel",
+        "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+        "title": "三枝夕夏 IN db「雲に乗って」",
+        "source": "official",
+        "seconds": 244,
+        "views": 285435,
+        "published": "2022-06-11",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.712Z"
+        },
+        "checked": "2026-12-27T05:57:23.712Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|namida-no-yesterday",
+      "artist": "GARNET CROW",
+      "title": "Namida no Yesterday",
+      "aliases": [
+        "涙のイエスタデー"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2007,
+      "picked": [
+        "5xAhw8GjnUM"
+      ],
+      "videos": [
+        {
+          "id": "5xAhw8GjnUM",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「涙のイエスタデー」",
+          "source": "official",
+          "seconds": 292,
+          "views": 4620047,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.713Z"
+          },
+          "checked": "2026-12-27T05:57:23.713Z"
+        }
+      ],
+      "video": {
+        "id": "5xAhw8GjnUM",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「涙のイエスタデー」",
+        "source": "official",
+        "seconds": 292,
+        "views": 4620047,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.713Z"
+        },
+        "checked": "2026-12-27T05:57:23.713Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|as-the-dew",
+      "artist": "GARNET CROW",
+      "title": "As the Dew",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2010,
+      "picked": [
+        "x4hlmtlVzAo"
+      ],
+      "videos": [
+        {
+          "id": "x4hlmtlVzAo",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「As the Dew」",
+          "source": "official",
+          "seconds": 244,
+          "views": 1917422,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.715Z"
+          },
+          "checked": "2026-12-27T05:57:23.715Z"
+        }
+      ],
+      "video": {
+        "id": "x4hlmtlVzAo",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「As the Dew」",
+        "source": "official",
+        "seconds": 244,
+        "views": 1917422,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.715Z"
+        },
+        "checked": "2026-12-27T05:57:23.715Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|misty-mystery",
+      "artist": "GARNET CROW",
+      "title": "Misty Mystery",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2011,
+      "picked": [
+        "DkPAYVnNMdU"
+      ],
+      "videos": [
+        {
+          "id": "DkPAYVnNMdU",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「Misty Mystery」",
+          "source": "official",
+          "seconds": 280,
+          "views": 1305089,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.717Z"
+          },
+          "checked": "2026-12-27T05:57:23.717Z"
+        }
+      ],
+      "video": {
+        "id": "DkPAYVnNMdU",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「Misty Mystery」",
+        "source": "official",
+        "seconds": 280,
+        "views": 1305089,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.717Z"
+        },
+        "checked": "2026-12-27T05:57:23.717Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "normcore|countdown",
+      "artist": "NormCore",
+      "title": "Countdown",
+      "aliases": [
+        "カウントダウン"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2018,
+      "picked": [
+        "uSnGxtnSDjc"
+      ],
+      "videos": [
+        {
+          "id": "uSnGxtnSDjc",
+          "kind": "mv",
+          "channel": "NormCore",
+          "channelId": "UCDNPt8oqV25leoiQK9TqQ6Q",
+          "title": "NormCore「カウントダウン」MusicVideo",
+          "source": "official",
+          "seconds": 242,
+          "views": 3832812,
+          "published": "2018-07-18",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.718Z"
+          },
+          "checked": "2026-12-27T05:57:23.718Z"
+        }
+      ],
+      "video": {
+        "id": "uSnGxtnSDjc",
+        "kind": "mv",
+        "channel": "NormCore",
+        "channelId": "UCDNPt8oqV25leoiQK9TqQ6Q",
+        "title": "NormCore「カウントダウン」MusicVideo",
+        "source": "official",
+        "seconds": 242,
+        "views": 3832812,
+        "published": "2018-07-18",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.718Z"
+        },
+        "checked": "2026-12-27T05:57:23.718Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "dps|timeline",
+      "artist": "dps",
+      "title": "Timeline",
+      "aliases": [
+        "タイムライン"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2018,
+      "picked": [
+        "-YsoMJYznKk"
+      ],
+      "videos": [
+        {
+          "id": "-YsoMJYznKk",
+          "kind": "mv",
+          "channel": "dps Official YouTube Channel",
+          "channelId": "UCRpq_-SwtZopaP-q_SEpizA",
+          "title": "dps - タイムライン",
+          "source": "official",
+          "seconds": 241,
+          "views": 862554,
+          "published": "2018-10-20",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.719Z"
+          },
+          "checked": "2026-12-27T05:57:23.719Z"
+        }
+      ],
+      "video": {
+        "id": "-YsoMJYznKk",
+        "kind": "mv",
+        "channel": "dps Official YouTube Channel",
+        "channelId": "UCRpq_-SwtZopaP-q_SEpizA",
+        "title": "dps - タイムライン",
+        "source": "official",
+        "seconds": 241,
+        "views": 862554,
+        "published": "2018-10-20",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.719Z"
+        },
+        "checked": "2026-12-27T05:57:23.719Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "only-this-time|answer",
+      "artist": "Only this time",
+      "title": "ANSWER",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2019,
+      "picked": [
+        "EO8iX02fsKI"
+      ],
+      "videos": [
+        {
+          "id": "EO8iX02fsKI",
+          "kind": "mv",
+          "channel": "Only this time",
+          "channelId": "UC_G9ox8aqMPDt-4fKlZljyw",
+          "title": "[MV]Only this time - 「ANSWER」",
+          "source": "official",
+          "seconds": 261,
+          "views": 1937945,
+          "published": "2019-06-04",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.720Z"
+          },
+          "checked": "2026-12-27T05:57:23.720Z"
+        }
+      ],
+      "video": {
+        "id": "EO8iX02fsKI",
+        "kind": "mv",
+        "channel": "Only this time",
+        "channelId": "UC_G9ox8aqMPDt-4fKlZljyw",
+        "title": "[MV]Only this time - 「ANSWER」",
+        "source": "official",
+        "seconds": 261,
+        "views": 1937945,
+        "published": "2019-06-04",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.720Z"
+        },
+        "checked": "2026-12-27T05:57:23.720Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|natsu-no-maboroshi",
+      "artist": "GARNET CROW",
+      "title": "Natsu no Maboroshi",
+      "aliases": [
+        "夏の幻"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2000,
+      "picked": [
+        "hrGa8nXNgyY"
+      ],
+      "videos": [
+        {
+          "id": "hrGa8nXNgyY",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「夏の幻」",
+          "source": "official",
+          "seconds": 107,
+          "views": 446980,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.722Z"
+          },
+          "checked": "2026-12-27T05:57:23.722Z"
+        }
+      ],
+      "video": {
+        "id": "hrGa8nXNgyY",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「夏の幻」",
+        "source": "official",
+        "seconds": 107,
+        "views": 446980,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.722Z"
+        },
+        "checked": "2026-12-27T05:57:23.722Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|yume-mita-ato-de",
+      "artist": "GARNET CROW",
+      "title": "Yume Mita Ato de",
+      "aliases": [
+        "夢みたあとで"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2002,
+      "picked": [
+        "Q7_GLl9njD8"
+      ],
+      "videos": [
+        {
+          "id": "Q7_GLl9njD8",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「夢みたあとで」",
+          "source": "official",
+          "seconds": 301,
+          "views": 5510297,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.723Z"
+          },
+          "checked": "2026-12-27T05:57:23.723Z"
+        }
+      ],
+      "video": {
+        "id": "Q7_GLl9njD8",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「夢みたあとで」",
+        "source": "official",
+        "seconds": 301,
+        "views": 5510297,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.723Z"
+        },
+        "checked": "2026-12-27T05:57:23.723Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|kimi-to-iu-hikari",
+      "artist": "GARNET CROW",
+      "title": "Kimi to Iu Hikari",
+      "aliases": [
+        "君という光"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2003,
+      "picked": [
+        "9cpG26tlRkg"
+      ],
+      "videos": [
+        {
+          "id": "9cpG26tlRkg",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「君という光」",
+          "source": "official",
+          "seconds": 317,
+          "views": 3341353,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.725Z"
+          },
+          "checked": "2026-12-27T05:57:23.725Z"
+        }
+      ],
+      "video": {
+        "id": "9cpG26tlRkg",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「君という光」",
+        "source": "official",
+        "seconds": 317,
+        "views": 3341353,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.725Z"
+        },
+        "checked": "2026-12-27T05:57:23.725Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "u-ka-saegusa-in-db|nemuru-kimi-no-yokogao-ni-hohoemi-wo",
+      "artist": "U-ka Saegusa IN db",
+      "title": "Nemuru Kimi no Yokogao ni Hohoemi wo",
+      "aliases": [
+        "眠る君の横顔に微笑みを"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2004,
+      "picked": [
+        "CGdsCn9GGUQ"
+      ],
+      "videos": [
+        {
+          "id": "CGdsCn9GGUQ",
+          "kind": "mv",
+          "channel": "三枝夕夏 IN db Official Channel",
+          "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+          "title": "三枝夕夏 IN db「眠る君の横顔に微笑みを」",
+          "source": "official",
+          "seconds": 261,
+          "views": 496218,
+          "published": "2022-06-11",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.726Z"
+          },
+          "checked": "2026-12-27T05:57:23.726Z"
+        }
+      ],
+      "video": {
+        "id": "CGdsCn9GGUQ",
+        "kind": "mv",
+        "channel": "三枝夕夏 IN db Official Channel",
+        "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+        "title": "三枝夕夏 IN db「眠る君の横顔に微笑みを」",
+        "source": "official",
+        "seconds": 261,
+        "views": 496218,
+        "published": "2022-06-11",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.726Z"
+        },
+        "checked": "2026-12-27T05:57:23.726Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|wasurezaki",
+      "artist": "GARNET CROW",
+      "title": "Wasurezaki",
+      "aliases": [
+        "忘れ咲き"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2004,
+      "picked": [
+        "UDFqyEo2SjA"
+      ],
+      "videos": [
+        {
+          "id": "UDFqyEo2SjA",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「忘れ咲き」",
+          "source": "official",
+          "seconds": 295,
+          "views": 2414718,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.728Z"
+          },
+          "checked": "2026-12-27T05:57:23.728Z"
+        }
+      ],
+      "video": {
+        "id": "UDFqyEo2SjA",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「忘れ咲き」",
+        "source": "official",
+        "seconds": 295,
+        "views": 2414718,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.728Z"
+        },
+        "checked": "2026-12-27T05:57:23.728Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "u-ka-saegusa-in-db|june-bride-anata-shika-mienai",
+      "artist": "U-ka Saegusa IN db",
+      "title": "June Bride: Anata shika Mienai",
+      "aliases": [
+        "ジューンブライド",
+        "ジューンブライド 〜あなたしか見えない〜"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2005,
+      "picked": [
+        "CC80-lLHmQc"
+      ],
+      "videos": [
+        {
+          "id": "CC80-lLHmQc",
+          "kind": "mv",
+          "channel": "三枝夕夏 IN db Official Channel",
+          "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+          "title": "三枝夕夏 IN db「ジューンブライド ～あなたしか見えない～」",
+          "source": "official",
+          "seconds": 328,
+          "views": 344480,
+          "published": "2022-06-11",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.729Z"
+          },
+          "checked": "2026-12-27T05:57:23.729Z"
+        }
+      ],
+      "video": {
+        "id": "CC80-lLHmQc",
+        "kind": "mv",
+        "channel": "三枝夕夏 IN db Official Channel",
+        "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+        "title": "三枝夕夏 IN db「ジューンブライド ～あなたしか見えない～」",
+        "source": "official",
+        "seconds": 328,
+        "views": 344480,
+        "published": "2022-06-11",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.729Z"
+        },
+        "checked": "2026-12-27T05:57:23.729Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|sekai-wa-mawaru-to-iu-keredo",
+      "artist": "GARNET CROW",
+      "title": "Sekai wa Mawaru to Iu Keredo",
+      "aliases": [
+        "世界はまわると言うけれど"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2007,
+      "picked": [
+        "5dmtENlBdnc"
+      ],
+      "videos": [
+        {
+          "id": "5dmtENlBdnc",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「世界はまわると言うけれど」",
+          "source": "official",
+          "seconds": 282,
+          "views": 1430145,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.731Z"
+          },
+          "checked": "2026-12-27T05:57:23.731Z"
+        }
+      ],
+      "video": {
+        "id": "5dmtENlBdnc",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「世界はまわると言うけれど」",
+        "source": "official",
+        "seconds": 282,
+        "views": 1430145,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.731Z"
+        },
+        "checked": "2026-12-27T05:57:23.731Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "u-ka-saegusa-in-db|yukidoke-no-ano-kawa-no-nagare-no-you-ni",
+      "artist": "U-ka Saegusa IN db",
+      "title": "Yukidoke no Ano Kawa no Nagare no You ni",
+      "aliases": [
+        "雪どけのあの川の流れのように"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2008,
+      "picked": [
+        "dwzsGMoBYlY"
+      ],
+      "videos": [
+        {
+          "id": "dwzsGMoBYlY",
+          "kind": "mv",
+          "channel": "三枝夕夏 IN db Official Channel",
+          "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+          "title": "三枝夕夏 IN db「雪どけのあの川の流れのように」",
+          "source": "official",
+          "seconds": 307,
+          "views": 214061,
+          "published": "2022-06-11",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.732Z"
+          },
+          "checked": "2026-12-27T05:57:23.732Z"
+        }
+      ],
+      "video": {
+        "id": "dwzsGMoBYlY",
+        "kind": "mv",
+        "channel": "三枝夕夏 IN db Official Channel",
+        "channelId": "UCfqnaittxRIaHhz9v-h2pmQ",
+        "title": "三枝夕夏 IN db「雪どけのあの川の流れのように」",
+        "source": "official",
+        "seconds": 307,
+        "views": 214061,
+        "published": "2022-06-11",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.732Z"
+        },
+        "checked": "2026-12-27T05:57:23.732Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "garnet-crow|doing-all-right",
+      "artist": "GARNET CROW",
+      "title": "Doing all right",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2009,
+      "picked": [
+        "D57LOYSXnec"
+      ],
+      "videos": [
+        {
+          "id": "D57LOYSXnec",
+          "kind": "mv",
+          "channel": "Official GARNET CROW",
+          "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+          "title": "GARNET CROW「Doing all right」",
+          "source": "official",
+          "seconds": 305,
+          "views": 563347,
+          "published": "2020-11-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.734Z"
+          },
+          "checked": "2026-12-27T05:57:23.734Z"
+        }
+      ],
+      "video": {
+        "id": "D57LOYSXnec",
+        "kind": "mv",
+        "channel": "Official GARNET CROW",
+        "channelId": "UCh3bnw4so_gcDMDdulDKjTQ",
+        "title": "GARNET CROW「Doing all right」",
+        "source": "official",
+        "seconds": 305,
+        "views": 563347,
+        "published": "2020-11-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.734Z"
+        },
+        "checked": "2026-12-27T05:57:23.734Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "grram|kanashii-hodo-kyou-no-yuuhi-kirei-da-ne",
+      "artist": "grram",
+      "title": "Kanashii hodo Kyou no Yuuhi Kirei da ne",
+      "aliases": [
+        "悲しいほど 今日の夕陽 きれいだね"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2012,
+      "picked": [
+        "m51HoxcqSpU"
+      ],
+      "videos": [
+        {
+          "id": "m51HoxcqSpU",
+          "kind": "mv",
+          "channel": "grram",
+          "channelId": "UCH9dj4TrCsNnjN4GKVOJyLg",
+          "title": "grram「悲しいほど 今日の夕陽 きれいだね」",
+          "source": "official",
+          "seconds": 81,
+          "views": 196220,
+          "published": "2012-03-08",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.735Z"
+          },
+          "checked": "2026-12-27T05:57:23.735Z"
+        }
+      ],
+      "video": {
+        "id": "m51HoxcqSpU",
+        "kind": "mv",
+        "channel": "grram",
+        "channelId": "UCH9dj4TrCsNnjN4GKVOJyLg",
+        "title": "grram「悲しいほど 今日の夕陽 きれいだね」",
+        "source": "official",
+        "seconds": 81,
+        "views": 196220,
+        "published": "2012-03-08",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.735Z"
+        },
+        "checked": "2026-12-27T05:57:23.735Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "cellchrome|aozolighter",
+      "artist": "Cellchrome",
+      "title": "Aozolighter",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2018,
+      "picked": [
+        "Y0eimsedxaQ"
+      ],
+      "videos": [
+        {
+          "id": "Y0eimsedxaQ",
+          "kind": "mv",
+          "channel": "Cellchrome Official Channel",
+          "channelId": "UCdOvwYTlLuUhe7Xe5PcW8qQ",
+          "title": "Cellchrome / Aozolighter [Official Music Video]",
+          "source": "official",
+          "seconds": 238,
+          "views": 227393,
+          "published": "2018-11-16",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.737Z"
+          },
+          "checked": "2026-12-27T05:57:23.737Z"
+        }
+      ],
+      "video": {
+        "id": "Y0eimsedxaQ",
+        "kind": "mv",
+        "channel": "Cellchrome Official Channel",
+        "channelId": "UCdOvwYTlLuUhe7Xe5PcW8qQ",
+        "title": "Cellchrome / Aozolighter [Official Music Video]",
+        "source": "official",
+        "seconds": 238,
+        "views": 227393,
+        "published": "2018-11-16",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.737Z"
+        },
+        "checked": "2026-12-27T05:57:23.737Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "airi-miyakawa|sissy-sky",
+      "artist": "Airi Miyakawa",
+      "title": "Sissy Sky",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2019,
+      "picked": [
+        "P84FGrLJdJM"
+      ],
+      "videos": [
+        {
+          "id": "P84FGrLJdJM",
+          "kind": "mv",
+          "channel": "宮川愛李 公式チャンネル",
+          "channelId": "UCIxubJVRy8RvIzRYMhiiqZA",
+          "title": "宮川愛李 MV「Sissy Sky」",
+          "source": "official",
+          "seconds": 263,
+          "views": 3893422,
+          "published": "2019-10-26",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.738Z"
+          },
+          "checked": "2026-12-27T05:57:23.738Z"
+        }
+      ],
+      "video": {
+        "id": "P84FGrLJdJM",
+        "kind": "mv",
+        "channel": "宮川愛李 公式チャンネル",
+        "channelId": "UCIxubJVRy8RvIzRYMhiiqZA",
+        "title": "宮川愛李 MV「Sissy Sky」",
+        "source": "official",
+        "seconds": 263,
+        "views": 3893422,
+        "published": "2019-10-26",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.738Z"
+        },
+        "checked": "2026-12-27T05:57:23.738Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "sard-underground|sukoshi-zutsu-sukoshi-zutsu",
+      "artist": "SARD UNDERGROUND",
+      "title": "Sukoshi Zutsu Sukoshi Zutsu",
+      "aliases": [
+        "少しづつ 少しづつ"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2020,
+      "picked": [
+        "sIzVuH0f6Aw"
+      ],
+      "videos": [
+        {
+          "id": "sIzVuH0f6Aw",
+          "kind": "mv",
+          "channel": "SARD UNDERGROUND OFFICIAL",
+          "channelId": "UCUnOa67Xjk1CD2uedzX240w",
+          "title": "SARD UNDERGROUND「少しづつ 少しづつ」MV YouTube Size",
+          "source": "official",
+          "seconds": 220,
+          "views": 1944952,
+          "published": "2020-01-26",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.739Z"
+          },
+          "checked": "2026-12-27T05:57:23.739Z"
+        }
+      ],
+      "video": {
+        "id": "sIzVuH0f6Aw",
+        "kind": "mv",
+        "channel": "SARD UNDERGROUND OFFICIAL",
+        "channelId": "UCUnOa67Xjk1CD2uedzX240w",
+        "title": "SARD UNDERGROUND「少しづつ 少しづつ」MV YouTube Size",
+        "source": "official",
+        "seconds": 220,
+        "views": 1944952,
+        "published": "2020-01-26",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.739Z"
+        },
+        "checked": "2026-12-27T05:57:23.739Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "all-at-once|hoshiai",
+      "artist": "all at once",
+      "title": "Hoshiai",
+      "aliases": [
+        "星合"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2020,
+      "picked": [
+        "cyRe7RQGU5k"
+      ],
+      "videos": [
+        {
+          "id": "cyRe7RQGU5k",
+          "kind": "mv",
+          "channel": "all at once official channel",
+          "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+          "title": "all at once「星合」（TVアニメ「名探偵コナン」エンディングテーマ）",
+          "source": "official",
+          "seconds": 229,
+          "views": 3997469,
+          "published": "2020-08-01",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.740Z"
+          },
+          "checked": "2026-12-27T05:57:23.740Z"
+        }
+      ],
+      "video": {
+        "id": "cyRe7RQGU5k",
+        "kind": "mv",
+        "channel": "all at once official channel",
+        "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+        "title": "all at once「星合」（TVアニメ「名探偵コナン」エンディングテーマ）",
+        "source": "official",
+        "seconds": 229,
+        "views": 3997469,
+        "published": "2020-08-01",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.740Z"
+        },
+        "checked": "2026-12-27T05:57:23.740Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "airi-miyakawa|reboot",
+      "artist": "Airi Miyakawa",
+      "title": "Reboot",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2021,
+      "picked": [
+        "Vd_QObjrEVE"
+      ],
+      "videos": [
+        {
+          "id": "Vd_QObjrEVE",
+          "kind": "mv",
+          "channel": "宮川愛李 公式チャンネル",
+          "channelId": "UCIxubJVRy8RvIzRYMhiiqZA",
+          "title": "宮川愛李 MV「Reboot」",
+          "source": "official",
+          "seconds": 170,
+          "views": 955708,
+          "published": "2021-01-09",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.742Z"
+          },
+          "checked": "2026-12-27T05:57:23.742Z"
+        }
+      ],
+      "video": {
+        "id": "Vd_QObjrEVE",
+        "kind": "mv",
+        "channel": "宮川愛李 公式チャンネル",
+        "channelId": "UCIxubJVRy8RvIzRYMhiiqZA",
+        "title": "宮川愛李 MV「Reboot」",
+        "source": "official",
+        "seconds": 170,
+        "views": 955708,
+        "published": "2021-01-09",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.742Z"
+        },
+        "checked": "2026-12-27T05:57:23.742Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "sard-underground|karappo-no-kokoro",
+      "artist": "SARD UNDERGROUND",
+      "title": "Karappo no Kokoro",
+      "aliases": [
+        "空っぽの心"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2022,
+      "picked": [
+        "GkQNqb_vM3E"
+      ],
+      "videos": [
+        {
+          "id": "GkQNqb_vM3E",
+          "kind": "mv",
+          "channel": "SARD UNDERGROUND OFFICIAL",
+          "channelId": "UCUnOa67Xjk1CD2uedzX240w",
+          "title": "SARD UNDERGROUND「空っぽの心」 MV YouTube Size",
+          "source": "official",
+          "seconds": 137,
+          "views": 1785726,
+          "published": "2022-04-16",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.743Z"
+          },
+          "checked": "2026-12-27T05:57:23.743Z"
+        }
+      ],
+      "video": {
+        "id": "GkQNqb_vM3E",
+        "kind": "mv",
+        "channel": "SARD UNDERGROUND OFFICIAL",
+        "channelId": "UCUnOa67Xjk1CD2uedzX240w",
+        "title": "SARD UNDERGROUND「空っぽの心」 MV YouTube Size",
+        "source": "official",
+        "seconds": 137,
+        "views": 1785726,
+        "published": "2022-04-16",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.743Z"
+        },
+        "checked": "2026-12-27T05:57:23.743Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "all-at-once-feat-yudai-ohno|playmaker",
+      "artist": "all at once feat. Yudai Ohno",
+      "title": "Playmaker",
+      "aliases": [
+        "プレイメーカー"
+      ],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "ED",
+      "year": 2022,
+      "picked": [
+        "psgh6LiUJ_4"
+      ],
+      "videos": [
+        {
+          "id": "psgh6LiUJ_4",
+          "kind": "mv",
+          "channel": "all at once official channel",
+          "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+          "title": "all at once「プレイメーカー feat.大野雄大（from Da-iCE）」",
+          "source": "official",
+          "seconds": 172,
+          "views": 718133,
+          "published": "2022-10-01",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.744Z"
+          },
+          "checked": "2026-12-27T05:57:23.744Z"
+        }
+      ],
+      "video": {
+        "id": "psgh6LiUJ_4",
+        "kind": "mv",
+        "channel": "all at once official channel",
+        "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+        "title": "all at once「プレイメーカー feat.大野雄大（from Da-iCE）」",
+        "source": "official",
+        "seconds": 172,
+        "views": 718133,
+        "published": "2022-10-01",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.744Z"
+        },
+        "checked": "2026-12-27T05:57:23.744Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kanako-kishi|setchuuka",
+      "artist": "Kanako Kishi",
+      "title": "Setchuuka",
+      "aliases": [
+        "雪中花"
+      ],
+      "kind": "theme",
+      "show": "The Apothecary Diaries",
+      "use": "IN",
+      "year": 2023,
+      "picked": [
+        "3tDuIEFMngI"
+      ],
+      "videos": [
+        {
+          "id": "3tDuIEFMngI",
+          "kind": "mv",
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『薬屋のひとりごと』第12話挿入歌「雪中花」【毎週土曜24：55～日本テレビ系にて全国放送中！】",
+          "source": "official",
+          "seconds": 149,
+          "views": 1191775,
+          "published": "2023-12-23",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:23.745Z"
+          },
+          "checked": "2026-12-27T05:57:23.745Z"
+        }
+      ],
+      "video": {
+        "id": "3tDuIEFMngI",
+        "kind": "mv",
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『薬屋のひとりごと』第12話挿入歌「雪中花」【毎週土曜24：55～日本テレビ系にて全国放送中！】",
+        "source": "official",
+        "seconds": 149,
+        "views": 1191775,
+        "published": "2023-12-23",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:23.745Z"
+        },
+        "checked": "2026-12-27T05:57:23.745Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "angela|peace-of-mind",
+      "artist": "angela",
+      "title": "Peace of mind",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fafner in the Azure",
+      "use": "ED",
+      "year": 2005,
+      "picked": [
+        "-IIfHI_jwgU"
+      ],
+      "videos": [
+        {
+          "id": "-IIfHI_jwgU",
+          "kind": "mv",
+          "channel": "angela Official Channel",
+          "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+          "title": "angela「Peace of mind」Music Clip",
+          "source": "official",
+          "seconds": 365,
+          "views": 80819,
+          "published": "2019-09-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:24.056Z"
+          },
+          "checked": "2026-12-27T05:57:24.056Z"
+        }
+      ],
+      "video": {
+        "id": "-IIfHI_jwgU",
+        "kind": "mv",
+        "channel": "angela Official Channel",
+        "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+        "title": "angela「Peace of mind」Music Clip",
+        "source": "official",
+        "seconds": 365,
+        "views": 80819,
+        "published": "2019-09-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:24.056Z"
+        },
+        "checked": "2026-12-27T05:57:24.056Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "angela|exist",
+      "artist": "angela",
+      "title": "Exist",
+      "aliases": [
+        "イグジスト"
+      ],
+      "kind": "theme",
+      "show": "Fafner in the Azure",
+      "use": "OP",
+      "year": 2015,
+      "picked": [
+        "v2bFXluDqsc"
+      ],
+      "videos": [
+        {
+          "id": "v2bFXluDqsc",
+          "kind": "mv",
+          "channel": "angela Official Channel",
+          "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+          "title": "angela「イグジスト」Music Clip",
+          "source": "official",
+          "seconds": 251,
+          "views": 890900,
+          "published": "2019-09-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:26.570Z"
+          },
+          "checked": "2026-12-27T05:57:26.570Z"
+        }
+      ],
+      "video": {
+        "id": "v2bFXluDqsc",
+        "kind": "mv",
+        "channel": "angela Official Channel",
+        "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+        "title": "angela「イグジスト」Music Clip",
+        "source": "official",
+        "seconds": 251,
+        "views": 890900,
+        "published": "2019-09-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:26.570Z"
+        },
+        "checked": "2026-12-27T05:57:26.570Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "yoko-takahashi|yoake-umarekuru-shoujo",
+      "artist": "Yoko Takahashi",
+      "title": "Yoake Umarekuru Shoujo",
+      "aliases": [
+        "夜明け生まれ来る少女"
+      ],
+      "kind": "theme",
+      "show": "Shakugan no Shana",
+      "use": "ED",
+      "year": 2005,
+      "picked": [
+        "sld64Husm3E"
+      ],
+      "videos": [
+        {
+          "id": "sld64Husm3E",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ『灼眼のシャナ』ED映像（高橋洋子／夜明け生まれ来る少女）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 105,
+          "views": 326299,
+          "published": "2022-03-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:29.045Z"
+          },
+          "checked": "2026-12-27T05:57:29.045Z"
+        }
+      ],
+      "video": {
+        "id": "sld64Husm3E",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ『灼眼のシャナ』ED映像（高橋洋子／夜明け生まれ来る少女）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 105,
+        "views": 326299,
+        "published": "2022-03-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:29.045Z"
+        },
+        "checked": "2026-12-27T05:57:29.045Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "yoko-ishida|beni-no-seijaku",
+      "artist": "Yoko Ishida",
+      "title": "Beni no Seijaku",
+      "aliases": [
+        "紅の静寂"
+      ],
+      "kind": "theme",
+      "show": "Shakugan no Shana",
+      "use": "ED",
+      "year": 2006,
+      "picked": [
+        "VF2lHF7r52o"
+      ],
+      "videos": [
+        {
+          "id": "VF2lHF7r52o",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ『灼眼のシャナ』後期ED映像（石田燿子／紅の静寂）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 107,
+          "views": 67565,
+          "published": "2022-03-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:31.607Z"
+          },
+          "checked": "2026-12-27T05:57:31.607Z"
+        }
+      ],
+      "video": {
+        "id": "VF2lHF7r52o",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ『灼眼のシャナ』後期ED映像（石田燿子／紅の静寂）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 107,
+        "views": 67565,
+        "published": "2022-03-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:31.607Z"
+        },
+        "checked": "2026-12-27T05:57:31.607Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "mami-kawada|joint",
+      "artist": "Mami Kawada",
+      "title": "JOINT",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Shakugan no Shana",
+      "use": "OP",
+      "year": 2007,
+      "picked": [
+        "VSOnIahWAs4"
+      ],
+      "videos": [
+        {
+          "id": "VSOnIahWAs4",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ『灼眼のシャナⅡ(Second)』OP映像（川田まみ／JOINT）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 96,
+          "views": 1370301,
+          "published": "2022-03-30",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:34.049Z"
+          },
+          "checked": "2026-12-27T05:57:34.049Z"
+        }
+      ],
+      "video": {
+        "id": "VSOnIahWAs4",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ『灼眼のシャナⅡ(Second)』OP映像（川田まみ／JOINT）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 96,
+        "views": 1370301,
+        "published": "2022-03-30",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:34.049Z"
+        },
+        "checked": "2026-12-27T05:57:34.049Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "mami-kawada|prophecy",
+      "artist": "Mami Kawada",
+      "title": "Prophecy",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Shakugan no Shana",
+      "use": "OP",
+      "year": 2009,
+      "picked": [
+        "7Q5iMX-evKs"
+      ],
+      "videos": [
+        {
+          "id": "7Q5iMX-evKs",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "『灼眼のシャナS』OP映像（川田まみ／Prophecy）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 96,
+          "views": 281214,
+          "published": "2022-04-04",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:36.572Z"
+          },
+          "checked": "2026-12-27T05:57:36.572Z"
+        }
+      ],
+      "video": {
+        "id": "7Q5iMX-evKs",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "『灼眼のシャナS』OP映像（川田まみ／Prophecy）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 96,
+        "views": 281214,
+        "published": "2022-04-04",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:36.572Z"
+        },
+        "checked": "2026-12-27T05:57:36.572Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "altima|i-ll-believe",
+      "artist": "ALTIMA",
+      "title": "I'll believe",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Shakugan no Shana",
+      "use": "ED",
+      "year": 2011,
+      "picked": [
+        "MFu6husUZo8"
+      ],
+      "videos": [
+        {
+          "id": "MFu6husUZo8",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ「灼眼のシャナⅢ-FINAL-」ED映像 （ALTIMA／I'll believe）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 90,
+          "views": 288400,
+          "published": "2022-05-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:39.049Z"
+          },
+          "checked": "2026-12-27T05:57:39.049Z"
+        }
+      ],
+      "video": {
+        "id": "MFu6husUZo8",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ「灼眼のシャナⅢ-FINAL-」ED映像 （ALTIMA／I'll believe）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 90,
+        "views": 288400,
+        "published": "2022-05-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:39.049Z"
+        },
+        "checked": "2026-12-27T05:57:39.049Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kotoko|agony",
+      "artist": "KOTOKO",
+      "title": "agony",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Kannazuki no Miko",
+      "use": "ED",
+      "year": 2004,
+      "picked": [
+        "aLEgpL_FW4c"
+      ],
+      "videos": [
+        {
+          "id": "aLEgpL_FW4c",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ「神無月の巫女」ED映像（agony／KOTOKO）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 100,
+          "views": 518247,
+          "published": "2022-11-24",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:41.553Z"
+          },
+          "checked": "2026-12-27T05:57:41.553Z"
+        }
+      ],
+      "video": {
+        "id": "aLEgpL_FW4c",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ「神無月の巫女」ED映像（agony／KOTOKO）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 100,
+        "views": 518247,
+        "published": "2022-11-24",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:41.553Z"
+        },
+        "checked": "2026-12-27T05:57:41.553Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "t-m-revolution|meteor",
+      "artist": "T.M.Revolution",
+      "title": "Meteor",
+      "aliases": [
+        "Meteor -ミーティア-"
+      ],
+      "kind": "theme",
+      "show": "Mobile Suit Gundam SEED",
+      "use": "IN",
+      "year": 2003,
+      "picked": [
+        "oWVjyd73aaI"
+      ],
+      "videos": [
+        {
+          "id": "oWVjyd73aaI",
+          "kind": "mv",
+          "channel": "T.M.Revolution",
+          "channelId": "UCq1xU8DeDDRqu2q618RDvhQ",
+          "title": "T.M.Revolution  - Meteor -ミーティア-｜Official Music Video",
+          "source": "official",
+          "seconds": 274,
+          "views": 4288934,
+          "published": "2012-11-07",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:44.058Z"
+          },
+          "checked": "2026-12-27T05:57:44.058Z"
+        }
+      ],
+      "video": {
+        "id": "oWVjyd73aaI",
+        "kind": "mv",
+        "channel": "T.M.Revolution",
+        "channelId": "UCq1xU8DeDDRqu2q618RDvhQ",
+        "title": "T.M.Revolution  - Meteor -ミーティア-｜Official Music Video",
+        "source": "official",
+        "seconds": 274,
+        "views": 4288934,
+        "published": "2012-11-07",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:44.058Z"
+        },
+        "checked": "2026-12-27T05:57:44.058Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "yui-makino|modokashii-sekai-no-ue-de",
+      "artist": "Yui Makino",
+      "title": "Modokashii Sekai no Ue de",
+      "aliases": [
+        "もどかしい世界の上で"
+      ],
+      "kind": "theme",
+      "show": "Welcome to the NHK",
+      "use": "ED",
+      "year": 2006,
+      "picked": [
+        "rgMVK1KwHbo"
+      ],
+      "videos": [
+        {
+          "id": "rgMVK1KwHbo",
+          "kind": "mv",
+          "channel": "FlyingDog",
+          "channelId": "UC_A_w2KhC3emxNZWQ3pYpfQ",
+          "title": "「もどかしい世界の上で」牧野由依　Music Video",
+          "source": "official",
+          "seconds": 286,
+          "views": 362868,
+          "published": "2022-10-04",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:46.695Z"
+          },
+          "checked": "2026-12-27T05:57:46.695Z"
+        }
+      ],
+      "video": {
+        "id": "rgMVK1KwHbo",
+        "kind": "mv",
+        "channel": "FlyingDog",
+        "channelId": "UC_A_w2KhC3emxNZWQ3pYpfQ",
+        "title": "「もどかしい世界の上で」牧野由依　Music Video",
+        "source": "official",
+        "seconds": 286,
+        "views": 362868,
+        "published": "2022-10-04",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:46.695Z"
+        },
+        "checked": "2026-12-27T05:57:46.695Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "riya|chiisana-tenohira",
+      "artist": "riya",
+      "title": "Chiisana Tenohira",
+      "aliases": [
+        "小さなてのひら"
+      ],
+      "kind": "theme",
+      "show": "Clannad After Story",
+      "use": "IN",
+      "year": 2009,
+      "picked": [
+        "BniJ17BsJoI"
+      ],
+      "videos": [
+        {
+          "id": "BniJ17BsJoI",
+          "kind": "mv",
+          "channel": "ビジュアルアーツ【公式】",
+          "channelId": "UCp1Pg6NVz7c3uVfpphEn6Og",
+          "title": "Key『CLANNAD』オーラスエンドテーマ｜riya「小さなてのひら」",
+          "source": "official",
+          "seconds": 283,
+          "views": 133229,
+          "published": "2026-07-26",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:49.086Z"
+          },
+          "checked": "2026-12-27T05:57:49.086Z"
+        }
+      ],
+      "video": {
+        "id": "BniJ17BsJoI",
+        "kind": "mv",
+        "channel": "ビジュアルアーツ【公式】",
+        "channelId": "UCp1Pg6NVz7c3uVfpphEn6Og",
+        "title": "Key『CLANNAD』オーラスエンドテーマ｜riya「小さなてのひら」",
+        "source": "official",
+        "seconds": 283,
+        "views": 133229,
+        "published": "2026-07-26",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:49.086Z"
+        },
+        "checked": "2026-12-27T05:57:49.086Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "luna-haruna|sora-wa-takaku-kaze-wa-utau",
+      "artist": "Luna Haruna",
+      "title": "Sora wa Takaku Kaze wa Utau",
+      "aliases": [
+        "空は高く風は歌う"
+      ],
+      "kind": "theme",
+      "show": "Fate/Zero",
+      "use": "ED",
+      "year": 2012,
+      "picked": [
+        "4vRtHhgKyEY"
+      ],
+      "videos": [
+        {
+          "id": "4vRtHhgKyEY",
+          "kind": "mv",
+          "channel": "春奈るな Official YouTube Channel",
+          "channelId": "UCTG22Ah9tULUoUHGX5CHElQ",
+          "title": "春奈るな「空は高く風は歌う」Music Video",
+          "source": "official",
+          "seconds": 280,
+          "views": 635910,
+          "published": "2021-07-20",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:51.634Z"
+          },
+          "checked": "2026-12-27T05:57:51.634Z"
+        }
+      ],
+      "video": {
+        "id": "4vRtHhgKyEY",
+        "kind": "mv",
+        "channel": "春奈るな Official YouTube Channel",
+        "channelId": "UCTG22Ah9tULUoUHGX5CHElQ",
+        "title": "春奈るな「空は高く風は歌う」Music Video",
+        "source": "official",
+        "seconds": 280,
+        "views": 635910,
+        "published": "2021-07-20",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:51.634Z"
+        },
+        "checked": "2026-12-27T05:57:51.634Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "susumu-hirasawa|aria",
+      "artist": "Susumu Hirasawa",
+      "title": "Aria",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Berserk",
+      "use": "OP",
+      "year": 2022,
+      "picked": [
+        "U1Bcv7eFTPk"
+      ],
+      "videos": [
+        {
+          "id": "U1Bcv7eFTPk",
+          "kind": "tv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "平沢進「Aria」／アニメ『ベルセルク 黄金時代篇 MEMORIAL EDITION』OP映像 #ベルセルク #BERSERK",
+          "source": "official",
+          "seconds": 95,
+          "views": 762800,
+          "published": "2022-10-08",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:54.120Z"
+          },
+          "checked": "2026-12-27T05:57:54.120Z"
+        }
+      ],
+      "video": {
+        "id": "U1Bcv7eFTPk",
+        "kind": "tv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "平沢進「Aria」／アニメ『ベルセルク 黄金時代篇 MEMORIAL EDITION』OP映像 #ベルセルク #BERSERK",
+        "source": "official",
+        "seconds": 95,
+        "views": 762800,
+        "published": "2022-10-08",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:54.120Z"
+        },
+        "checked": "2026-12-27T05:57:54.120Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "ayumi-hamasaki|dearest",
+      "artist": "Ayumi Hamasaki",
+      "title": "Dearest",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Inuyasha",
+      "use": "ED",
+      "year": 2001,
+      "picked": [
+        "VFSeESRAPKU"
+      ],
+      "videos": [
+        {
+          "id": "VFSeESRAPKU",
+          "kind": "mv",
+          "channel": "ayumi hamasaki",
+          "channelId": "UC7eXWU3oN-w5tNtP7sgeeNg",
+          "title": "浜崎あゆみ / Dearest",
+          "source": "official",
+          "seconds": 371,
+          "views": 15004977,
+          "published": "2019-10-01",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:56.602Z"
+          },
+          "checked": "2026-12-27T05:57:56.602Z"
+        }
+      ],
+      "video": {
+        "id": "VFSeESRAPKU",
+        "kind": "mv",
+        "channel": "ayumi hamasaki",
+        "channelId": "UC7eXWU3oN-w5tNtP7sgeeNg",
+        "title": "浜崎あゆみ / Dearest",
+        "source": "official",
+        "seconds": 371,
+        "views": 15004977,
+        "published": "2019-10-01",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:56.602Z"
+        },
+        "checked": "2026-12-27T05:57:56.602Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "boa|every-heart-minna-no-kimochi",
+      "artist": "BoA",
+      "title": "Every Heart: Minna no Kimochi",
+      "aliases": [
+        "Every Heart -ミンナノキモチ-"
+      ],
+      "kind": "theme",
+      "show": "Inuyasha",
+      "use": "ED",
+      "year": 2002,
+      "picked": [
+        "D3IDK_R1LTg"
+      ],
+      "videos": [
+        {
+          "id": "D3IDK_R1LTg",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Every Heart-ミンナノキモチ- / BoA",
+          "source": "official",
+          "seconds": 278,
+          "views": 4100018,
+          "published": "2015-06-30",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:57:59.131Z"
+          },
+          "checked": "2026-12-27T05:57:59.131Z"
+        }
+      ],
+      "video": {
+        "id": "D3IDK_R1LTg",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Every Heart-ミンナノキモチ- / BoA",
+        "source": "official",
+        "seconds": 278,
+        "views": 4100018,
+        "published": "2015-06-30",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:57:59.131Z"
+        },
+        "checked": "2026-12-27T05:57:59.131Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "do-as-infinity|shinjitsu-no-uta",
+      "artist": "Do As Infinity",
+      "title": "Shinjitsu no Uta",
+      "aliases": [
+        "真実の詩"
+      ],
+      "kind": "theme",
+      "show": "Inuyasha",
+      "use": "ED",
+      "year": 2002,
+      "picked": [
+        "7UvdKt3hLNM"
+      ],
+      "videos": [
+        {
+          "id": "7UvdKt3hLNM",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Do As Infinity / 真実の詩（Shinjitsu no Uta）",
+          "source": "official",
+          "seconds": 256,
+          "views": 9085789,
+          "published": "2008-12-26",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:01.620Z"
+          },
+          "checked": "2026-12-27T05:58:01.620Z"
+        }
+      ],
+      "video": {
+        "id": "7UvdKt3hLNM",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Do As Infinity / 真実の詩（Shinjitsu no Uta）",
+        "source": "official",
+        "seconds": 256,
+        "views": 9085789,
+        "published": "2008-12-26",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:01.620Z"
+        },
+        "checked": "2026-12-27T05:58:01.620Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "do-as-infinity|kimi-ga-inai-mirai",
+      "artist": "Do As Infinity",
+      "title": "Kimi ga Inai Mirai",
+      "aliases": [
+        "君がいない未来"
+      ],
+      "kind": "theme",
+      "show": "Inuyasha",
+      "use": "OP",
+      "year": 2009,
+      "picked": [
+        "Leo3g_PAMCc"
+      ],
+      "videos": [
+        {
+          "id": "Leo3g_PAMCc",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Do As Infinity / 君がいない未来（Kimi Ga Inai Mirai）",
+          "source": "official",
+          "seconds": 274,
+          "views": 11303833,
+          "published": "2009-11-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1440,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:04.139Z"
+          },
+          "checked": "2026-12-27T05:58:04.139Z"
+        }
+      ],
+      "video": {
+        "id": "Leo3g_PAMCc",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Do As Infinity / 君がいない未来（Kimi Ga Inai Mirai）",
+        "source": "official",
+        "seconds": 274,
+        "views": 11303833,
+        "published": "2009-11-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1440,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:04.139Z"
+        },
+        "checked": "2026-12-27T05:58:04.139Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "alan|diamond",
+      "artist": "alan",
+      "title": "Diamond",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Inuyasha",
+      "use": "ED",
+      "year": 2010,
+      "picked": [
+        "7NFPTaLFXBU"
+      ],
+      "videos": [
+        {
+          "id": "7NFPTaLFXBU",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "alan / Diamond",
+          "source": "official",
+          "seconds": 279,
+          "views": 2873807,
+          "published": "2010-01-29",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:06.654Z"
+          },
+          "checked": "2026-12-27T05:58:06.654Z"
+        }
+      ],
+      "video": {
+        "id": "7NFPTaLFXBU",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "alan / Diamond",
+        "source": "official",
+        "seconds": 279,
+        "views": 2873807,
+        "published": "2010-01-29",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:06.654Z"
+        },
+        "checked": "2026-12-27T05:58:06.654Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "batta|chase",
+      "artist": "batta",
+      "title": "chase",
+      "aliases": [],
+      "kind": "theme",
+      "show": "JoJo's Bizarre Adventure",
+      "use": "OP",
+      "year": 2016,
+      "picked": [
+        "oDba5-eFQJE"
+      ],
+      "videos": [
+        {
+          "id": "oDba5-eFQJE",
+          "kind": "mv",
+          "channel": "ワーナー ブラザース 公式チャンネル",
+          "channelId": "UCSrwpEM8lBM4jR5YoKX3XOQ",
+          "title": "batta「chase」MUSIC VIDEO（TVアニメ「ジョジョの奇妙な冒険 ダイヤモンドは砕けない」新オープニングテーマ）",
+          "source": "official",
+          "seconds": 150,
+          "views": 14503074,
+          "published": "2016-07-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:09.154Z"
+          },
+          "checked": "2026-12-27T05:58:09.154Z"
+        }
+      ],
+      "video": {
+        "id": "oDba5-eFQJE",
+        "kind": "mv",
+        "channel": "ワーナー ブラザース 公式チャンネル",
+        "channelId": "UCSrwpEM8lBM4jR5YoKX3XOQ",
+        "title": "batta「chase」MUSIC VIDEO（TVアニメ「ジョジョの奇妙な冒険 ダイヤモンドは砕けない」新オープニングテーマ）",
+        "source": "official",
+        "seconds": 150,
+        "views": 14503074,
+        "published": "2016-07-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:09.154Z"
+        },
+        "checked": "2026-12-27T05:58:09.154Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "oldcodex|scribble-and-beyond",
+      "artist": "OLDCODEX",
+      "title": "Scribble, and Beyond",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Kuroko's Basketball",
+      "use": "ED",
+      "year": 2016,
+      "picked": [
+        "O-8aAKZO57g"
+      ],
+      "videos": [
+        {
+          "id": "O-8aAKZO57g",
+          "kind": "mv",
+          "channel": "Lantis Global Channel",
+          "channelId": "UCjR6YoI3EYrJXoQlEHt4HfQ",
+          "title": "[Official Video]OLDCODEX - Scribble, and Beyond -",
+          "source": "official",
+          "seconds": 371,
+          "views": 583999,
+          "published": "2016-11-30",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:11.669Z"
+          },
+          "checked": "2026-12-27T05:58:11.669Z"
+        }
+      ],
+      "video": {
+        "id": "O-8aAKZO57g",
+        "kind": "mv",
+        "channel": "Lantis Global Channel",
+        "channelId": "UCjR6YoI3EYrJXoQlEHt4HfQ",
+        "title": "[Official Video]OLDCODEX - Scribble, and Beyond -",
+        "source": "official",
+        "seconds": 371,
+        "views": 583999,
+        "published": "2016-11-30",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:11.669Z"
+        },
+        "checked": "2026-12-27T05:58:11.669Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "takuma-terashima|reincarnate",
+      "artist": "Takuma Terashima",
+      "title": "Reincarnate",
+      "aliases": [],
+      "kind": "theme",
+      "show": "That Time I Got Reincarnated as a Slime",
+      "use": "ED",
+      "year": 2021,
+      "picked": [
+        "DQAiVc3L2vQ"
+      ],
+      "videos": [
+        {
+          "id": "DQAiVc3L2vQ",
+          "kind": "mv",
+          "channel": "Takuma Terashima Official Channel",
+          "channelId": "UC2XXSJBvNygj81VPOJmCu-g",
+          "title": "Takuma Terashima /  \"Reincarnate\" Music Clip (\"That Time I Got Reincarnated As a Slime\" ED)",
+          "source": "official",
+          "seconds": 249,
+          "views": 561879,
+          "published": "2022-04-25",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:14.177Z"
+          },
+          "checked": "2026-12-27T05:58:14.177Z"
+        }
+      ],
+      "video": {
+        "id": "DQAiVc3L2vQ",
+        "kind": "mv",
+        "channel": "Takuma Terashima Official Channel",
+        "channelId": "UC2XXSJBvNygj81VPOJmCu-g",
+        "title": "Takuma Terashima /  \"Reincarnate\" Music Clip (\"That Time I Got Reincarnated As a Slime\" ED)",
+        "source": "official",
+        "seconds": 249,
+        "views": 561879,
+        "published": "2022-04-25",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:14.177Z"
+        },
+        "checked": "2026-12-27T05:58:14.177Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "nonoka-obuchi|magic-clock",
+      "artist": "Nonoka Obuchi",
+      "title": "Magic Clock",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Easygoing Territory Defense by the Optimistic Lord",
+      "use": "ED",
+      "year": 2026,
+      "picked": [
+        "Xy4jCquS5L8"
+      ],
+      "videos": [
+        {
+          "id": "Xy4jCquS5L8",
+          "kind": "creditless",
+          "channel": "博報堂DY ミュージック&ピクチャーズ【Showgate】ch",
+          "channelId": "UC6klcAmXIQmfAiRVyqPO--Q",
+          "title": "TVアニメ「お気楽領主の楽しい領地防衛」第9話特殊エンディング ノンクレジット映像｜大渕野々花「Magic Clock」",
+          "source": "official",
+          "seconds": 90,
+          "views": 15345,
+          "published": "2026-03-07",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:16.661Z"
+          },
+          "checked": "2026-12-27T05:58:16.661Z"
+        }
+      ],
+      "video": {
+        "id": "Xy4jCquS5L8",
+        "kind": "creditless",
+        "channel": "博報堂DY ミュージック&ピクチャーズ【Showgate】ch",
+        "channelId": "UC6klcAmXIQmfAiRVyqPO--Q",
+        "title": "TVアニメ「お気楽領主の楽しい領地防衛」第9話特殊エンディング ノンクレジット映像｜大渕野々花「Magic Clock」",
+        "source": "official",
+        "seconds": 90,
+        "views": 15345,
+        "published": "2026-03-07",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:16.661Z"
+        },
+        "checked": "2026-12-27T05:58:16.661Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "hiroyuki-sawano-feat-benjamin-mpi|jeopardy",
+      "artist": "Hiroyuki Sawano feat. Benjamin & mpi",
+      "title": "JEOPARDY",
+      "aliases": [],
+      "kind": "theme",
+      "show": "To Be Hero X",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "UfvehG03ZLk"
+      ],
+      "videos": [
+        {
+          "id": "UfvehG03ZLk",
+          "kind": "mv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "【MV】「TO BE HERO X」メインテーマ ｜澤野弘之「JEOPARDY」",
+          "source": "official",
+          "seconds": 240,
+          "views": 2013191,
+          "published": "2025-09-13",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:19.179Z"
+          },
+          "checked": "2026-12-27T05:58:19.179Z"
+        }
+      ],
+      "video": {
+        "id": "UfvehG03ZLk",
+        "kind": "mv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "【MV】「TO BE HERO X」メインテーマ ｜澤野弘之「JEOPARDY」",
+        "source": "official",
+        "seconds": 240,
+        "views": 2013191,
+        "published": "2025-09-13",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:19.179Z"
+        },
+        "checked": "2026-12-27T05:58:19.179Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "f-ace|supernova",
+      "artist": "F/ACE",
+      "title": "Supernova",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Tamon's B-Side",
+      "use": "IN",
+      "year": 2026,
+      "picked": [
+        "1o7zm815PqQ"
+      ],
+      "videos": [
+        {
+          "id": "1o7zm815PqQ",
+          "kind": "mv",
+          "channel": "アニメ「多聞くん今どっち!?」公式",
+          "channelId": "UC_K_Dh97csaH0CSyMGvBROA",
+          "title": "【歌詞•パート割り】「Supernova」F/ACE",
+          "source": "official",
+          "seconds": 219,
+          "views": 1541603,
+          "published": "2025-10-19",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:21.782Z"
+          },
+          "checked": "2026-12-27T05:58:21.782Z"
+        }
+      ],
+      "video": {
+        "id": "1o7zm815PqQ",
+        "kind": "mv",
+        "channel": "アニメ「多聞くん今どっち!?」公式",
+        "channelId": "UC_K_Dh97csaH0CSyMGvBROA",
+        "title": "【歌詞•パート割り】「Supernova」F/ACE",
+        "source": "official",
+        "seconds": 219,
+        "views": 1541603,
+        "published": "2025-10-19",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:21.782Z"
+        },
+        "checked": "2026-12-27T05:58:21.782Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "ayako-sayumi-suzushiro|imasugu-otetsuki",
+      "artist": "Ayako (Sayumi Suzushiro)",
+      "title": "Imasugu OTETSUKI☆",
+      "aliases": [
+        "今すぐOTETSUKI☆"
+      ],
+      "kind": "theme",
+      "show": "The Elusive Samurai",
+      "use": "IN",
+      "year": 2026,
+      "picked": [
+        "EiJRl8U-LJU"
+      ],
+      "videos": [
+        {
+          "id": "EiJRl8U-LJU",
+          "kind": "mv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "TVアニメ『逃げ上手の若君』第二期 第十四回挿入歌「今すぐOTETSUKI☆」亜也子（CV.鈴代紗弓）｜スペシャルアニメMV",
+          "source": "official",
+          "seconds": 103,
+          "views": 351304,
+          "published": "2026-07-24",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:24.232Z"
+          },
+          "checked": "2026-12-27T05:58:24.232Z"
+        }
+      ],
+      "video": {
+        "id": "EiJRl8U-LJU",
+        "kind": "mv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "TVアニメ『逃げ上手の若君』第二期 第十四回挿入歌「今すぐOTETSUKI☆」亜也子（CV.鈴代紗弓）｜スペシャルアニメMV",
+        "source": "official",
+        "seconds": 103,
+        "views": 351304,
+        "published": "2026-07-24",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:24.232Z"
+        },
+        "checked": "2026-12-27T05:58:24.232Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "q-i-s|flashback",
+      "artist": "Q.I.S",
+      "title": "Flashback",
+      "aliases": [
+        "フラッシュバック"
+      ],
+      "kind": "theme",
+      "show": "Turkey! Time to Strike",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "Q21T1S5SctM"
+      ],
+      "videos": [
+        {
+          "id": "Q21T1S5SctM",
+          "kind": "mv",
+          "channel": "ぽにきゃん-Anime PONY CANYON",
+          "channelId": "UCb-ekPowbBlQhyt7ZXPiu5Q",
+          "title": "【Turkey!】『フラッシュバック』スペシャルPV",
+          "source": "official",
+          "seconds": 119,
+          "views": 14456,
+          "published": "2025-08-01",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:26.740Z"
+          },
+          "checked": "2026-12-27T05:58:26.740Z"
+        }
+      ],
+      "video": {
+        "id": "Q21T1S5SctM",
+        "kind": "mv",
+        "channel": "ぽにきゃん-Anime PONY CANYON",
+        "channelId": "UCb-ekPowbBlQhyt7ZXPiu5Q",
+        "title": "【Turkey!】『フラッシュバック』スペシャルPV",
+        "source": "official",
+        "seconds": 119,
+        "views": 14456,
+        "published": "2025-08-01",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:26.740Z"
+        },
+        "checked": "2026-12-27T05:58:26.740Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "isekaijoucho|isekai-no-housekitan",
+      "artist": "Isekaijoucho",
+      "title": "Isekai no Housekitan",
+      "aliases": [
+        "ヰ世界の宝石譚"
+      ],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "hcqXjcO791s"
+      ],
+      "videos": [
+        {
+          "id": "hcqXjcO791s",
+          "kind": "mv",
+          "channel": "ヰ世界情緒 -Isekaijoucho-",
+          "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+          "title": "ヰ世界情緒 #13 「ヰ世界の宝石譚」【Official Music Video】",
+          "source": "official",
+          "seconds": 242,
+          "views": 2184351,
+          "published": "2021-07-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 816,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:29.193Z"
+          },
+          "checked": "2026-12-27T05:58:29.193Z"
+        }
+      ],
+      "video": {
+        "id": "hcqXjcO791s",
+        "kind": "mv",
+        "channel": "ヰ世界情緒 -Isekaijoucho-",
+        "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+        "title": "ヰ世界情緒 #13 「ヰ世界の宝石譚」【Official Music Video】",
+        "source": "official",
+        "seconds": 242,
+        "views": 2184351,
+        "published": "2021-07-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 816,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:29.193Z"
+        },
+        "checked": "2026-12-27T05:58:29.193Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "isekaijoucho|sirius-no-shinzou",
+      "artist": "Isekaijoucho",
+      "title": "Sirius no Shinzou",
+      "aliases": [
+        "シリウスの心臓"
+      ],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "UKZt1vq8bKI"
+      ],
+      "videos": [
+        {
+          "id": "UKZt1vq8bKI",
+          "kind": "mv",
+          "channel": "ヰ世界情緒 -Isekaijoucho-",
+          "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+          "title": "ヰ世界情緒 #10 「シリウスの心臓」【Official Music Video】",
+          "source": "official",
+          "seconds": 320,
+          "views": 7850404,
+          "published": "2020-12-26",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 816,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:31.711Z"
+          },
+          "checked": "2026-12-27T05:58:31.711Z"
+        }
+      ],
+      "video": {
+        "id": "UKZt1vq8bKI",
+        "kind": "mv",
+        "channel": "ヰ世界情緒 -Isekaijoucho-",
+        "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+        "title": "ヰ世界情緒 #10 「シリウスの心臓」【Official Music Video】",
+        "source": "official",
+        "seconds": 320,
+        "views": 7850404,
+        "published": "2020-12-26",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 816,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:31.711Z"
+        },
+        "checked": "2026-12-27T05:58:31.711Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "harusaruhi|taifuu-no-ko",
+      "artist": "Harusaruhi",
+      "title": "Taifuu no Ko",
+      "aliases": [
+        "台風の子"
+      ],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "CV14whfZ7xw"
+      ],
+      "videos": [
+        {
+          "id": "CV14whfZ7xw",
+          "kind": "mv",
+          "channel": "春猿火 -Harusaruhi-",
+          "channelId": "UCE7gtjLeZKNXLp5YURzYYeg",
+          "title": "春猿火#31「台風の子」【Official Music Video】",
+          "source": "official",
+          "seconds": 189,
+          "views": 1361438,
+          "published": "2023-06-28",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:34.204Z"
+          },
+          "checked": "2026-12-27T05:58:34.204Z"
+        }
+      ],
+      "video": {
+        "id": "CV14whfZ7xw",
+        "kind": "mv",
+        "channel": "春猿火 -Harusaruhi-",
+        "channelId": "UCE7gtjLeZKNXLp5YURzYYeg",
+        "title": "春猿火#31「台風の子」【Official Music Video】",
+        "source": "official",
+        "seconds": 189,
+        "views": 1361438,
+        "published": "2023-06-28",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:34.204Z"
+        },
+        "checked": "2026-12-27T05:58:34.204Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "v-w-p|destiny",
+      "artist": "V.W.P",
+      "title": "DESTINY",
+      "aliases": [
+        "定命"
+      ],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "zY_ZF1UfSCk"
+      ],
+      "videos": [
+        {
+          "id": "zY_ZF1UfSCk",
+          "kind": "mv",
+          "channel": "V.W.P -Virtual Witch Phenomenon-",
+          "channelId": "UCfiSo8tO3WPU-8YOgr4Ba6g",
+          "title": "【Original MV】定命/ V.W.P #9【系譜曲】",
+          "source": "official",
+          "seconds": 238,
+          "views": 2563915,
+          "published": "2023-06-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:36.753Z"
+          },
+          "checked": "2026-12-27T05:58:36.753Z"
+        }
+      ],
+      "video": {
+        "id": "zY_ZF1UfSCk",
+        "kind": "mv",
+        "channel": "V.W.P -Virtual Witch Phenomenon-",
+        "channelId": "UCfiSo8tO3WPU-8YOgr4Ba6g",
+        "title": "【Original MV】定命/ V.W.P #9【系譜曲】",
+        "source": "official",
+        "seconds": 238,
+        "views": 2563915,
+        "published": "2023-06-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:36.753Z"
+        },
+        "checked": "2026-12-27T05:58:36.753Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "isekaijoucho|arcadia",
+      "artist": "Isekaijoucho",
+      "title": "ARCADIA",
+      "aliases": [],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "KMvUdCyIVxw"
+      ],
+      "videos": [
+        {
+          "id": "KMvUdCyIVxw",
+          "kind": "mv",
+          "channel": "ヰ世界情緒 -Isekaijoucho-",
+          "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+          "title": "ヰ世界情緒 #25「ARCADIA」【Official Music Video】",
+          "source": "official",
+          "seconds": 432,
+          "views": 2557555,
+          "published": "2022-05-21",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:39.341Z"
+          },
+          "checked": "2026-12-27T05:58:39.341Z"
+        }
+      ],
+      "video": {
+        "id": "KMvUdCyIVxw",
+        "kind": "mv",
+        "channel": "ヰ世界情緒 -Isekaijoucho-",
+        "channelId": "UCah4_WVjmr8XA7i5aigwV-Q",
+        "title": "ヰ世界情緒 #25「ARCADIA」【Official Music Video】",
+        "source": "official",
+        "seconds": 432,
+        "views": 2557555,
+        "published": "2022-05-21",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:39.341Z"
+        },
+        "checked": "2026-12-27T05:58:39.341Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "rim|shokuchuu-shokubutsu",
+      "artist": "RIM",
+      "title": "Shokuchuu Shokubutsu",
+      "aliases": [
+        "食虫植物"
+      ],
+      "kind": "theme",
+      "show": "KAMITSUBAKI CITY UNDER CONSTRUCTION",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "F9eCSWEJYjk"
+      ],
+      "videos": [
+        {
+          "id": "F9eCSWEJYjk",
+          "kind": "mv",
+          "channel": "理芽 -RIM-",
+          "channelId": "UCfBkUgaJ6eqYA9_TX2cmq9A",
+          "title": "理芽 - 食虫植物 / RIM - Carnivorous Plant (Official Music Video)｜from 神椿",
+          "source": "official",
+          "seconds": 171,
+          "views": 53727838,
+          "published": "2020-01-03",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:41.783Z"
+          },
+          "checked": "2026-12-27T05:58:41.783Z"
+        }
+      ],
+      "video": {
+        "id": "F9eCSWEJYjk",
+        "kind": "mv",
+        "channel": "理芽 -RIM-",
+        "channelId": "UCfBkUgaJ6eqYA9_TX2cmq9A",
+        "title": "理芽 - 食虫植物 / RIM - Carnivorous Plant (Official Music Video)｜from 神椿",
+        "source": "official",
+        "seconds": 171,
+        "views": 53727838,
+        "published": "2020-01-03",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:41.783Z"
+        },
+        "checked": "2026-12-27T05:58:41.783Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "bokula|light-maker",
+      "artist": "bokula.",
+      "title": "Light Maker",
+      "aliases": [
+        "ライトメイカー"
+      ],
+      "kind": "theme",
+      "show": "The Brilliant Healer's New Life in the Shadows",
+      "use": "OP",
+      "year": 2025,
+      "picked": [
+        "5LGyGq_H34A"
+      ],
+      "videos": [
+        {
+          "id": "5LGyGq_H34A",
+          "kind": "creditless",
+          "channel": "SHOCHIKU animeチャンネル【公式】",
+          "channelId": "UC6VPE3kztGEtFVcJI0oIiUg",
+          "title": "【闇ヒーラー】ノンクレジットOP映像 ｜bokula. 「ライトメイカー」",
+          "source": "official",
+          "seconds": 90,
+          "views": 248316,
+          "published": "2025-04-03",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:44.236Z"
+          },
+          "checked": "2026-12-27T05:58:44.236Z"
+        }
+      ],
+      "video": {
+        "id": "5LGyGq_H34A",
+        "kind": "creditless",
+        "channel": "SHOCHIKU animeチャンネル【公式】",
+        "channelId": "UC6VPE3kztGEtFVcJI0oIiUg",
+        "title": "【闇ヒーラー】ノンクレジットOP映像 ｜bokula. 「ライトメイカー」",
+        "source": "official",
+        "seconds": 90,
+        "views": 248316,
+        "published": "2025-04-03",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:44.236Z"
+        },
+        "checked": "2026-12-27T05:58:44.236Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "bullet-train|c-est-la-vie",
+      "artist": "Bullet Train",
+      "title": "C'est la vie",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Pardon the Intrusion, I'm Home!",
+      "use": "OP",
+      "year": 2026,
+      "picked": [
+        "VHYJSfburSA"
+      ],
+      "videos": [
+        {
+          "id": "VHYJSfburSA",
+          "kind": "tv",
+          "channel": "シーモアちゃんねる",
+          "channelId": "UCmRVTLOKADKVqbczzEBDFuw",
+          "title": "超特急「C'est la vie」 アニメ「ただいま、おじゃまされます！」ノンテロップOP",
+          "source": "official",
+          "seconds": 90,
+          "views": 81094,
+          "published": "2026-04-07",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:46.743Z"
+          },
+          "checked": "2026-12-27T05:58:46.743Z"
+        }
+      ],
+      "video": {
+        "id": "VHYJSfburSA",
+        "kind": "tv",
+        "channel": "シーモアちゃんねる",
+        "channelId": "UCmRVTLOKADKVqbczzEBDFuw",
+        "title": "超特急「C'est la vie」 アニメ「ただいま、おじゃまされます！」ノンテロップOP",
+        "source": "official",
+        "seconds": 90,
+        "views": 81094,
+        "published": "2026-04-07",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:46.743Z"
+        },
+        "checked": "2026-12-27T05:58:46.743Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "aimyon|kimi-no-yume-wo-kikinagara-boku-wa-waraeru-idea-wo",
+      "artist": "Aimyon",
+      "title": "Kimi no Yume wo Kikinagara, Boku wa Waraeru Idea wo!",
+      "aliases": [
+        "君の夢を聞きながら、僕は笑えるアイデアを!"
+      ],
+      "kind": "theme",
+      "show": "Doraemon",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "R8DooIkGjE0"
+      ],
+      "videos": [
+        {
+          "id": "R8DooIkGjE0",
+          "kind": "mv",
+          "channel": "あいみょん",
+          "channelId": "UCG8MvaPCa2ecKH3GZyFxduA",
+          "title": "あいみょん - 君の夢を聞きながら、僕は笑えるアイデアを！ 【OFFICIAL MUSIC VIDEO】",
+          "source": "official",
+          "seconds": 201,
+          "views": 1715679,
+          "published": "2025-04-17",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 2560,
+            "height": 1440,
+            "label": "1440p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:49.324Z"
+          },
+          "checked": "2026-12-27T05:58:49.324Z"
+        }
+      ],
+      "video": {
+        "id": "R8DooIkGjE0",
+        "kind": "mv",
+        "channel": "あいみょん",
+        "channelId": "UCG8MvaPCa2ecKH3GZyFxduA",
+        "title": "あいみょん - 君の夢を聞きながら、僕は笑えるアイデアを！ 【OFFICIAL MUSIC VIDEO】",
+        "source": "official",
+        "seconds": 201,
+        "views": 1715679,
+        "published": "2025-04-17",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 2560,
+          "height": 1440,
+          "label": "1440p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:49.324Z"
+        },
+        "checked": "2026-12-27T05:58:49.324Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "ave-mujica|kao",
+      "artist": "Ave Mujica",
+      "title": "Kao",
+      "aliases": [
+        "顔"
+      ],
+      "kind": "theme",
+      "show": "Ave Mujica - The Die is Cast",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "6umH5XQpXws"
+      ],
+      "videos": [
+        {
+          "id": "6umH5XQpXws",
+          "kind": "mv",
+          "channel": "バンドリちゃんねる☆",
+          "channelId": "UCN-bFIdJM0gQlgX7h6LKcZA",
+          "title": "「顔」（TVアニメ「BanG Dream! Ave Mujica」#13 挿入歌）",
+          "source": "official",
+          "seconds": 241,
+          "views": 5033703,
+          "published": "2025-04-17",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:51.834Z"
+          },
+          "checked": "2026-12-27T05:58:51.834Z"
+        }
+      ],
+      "video": {
+        "id": "6umH5XQpXws",
+        "kind": "mv",
+        "channel": "バンドリちゃんねる☆",
+        "channelId": "UCN-bFIdJM0gQlgX7h6LKcZA",
+        "title": "「顔」（TVアニメ「BanG Dream! Ave Mujica」#13 挿入歌）",
+        "source": "official",
+        "seconds": 241,
+        "views": 5033703,
+        "published": "2025-04-17",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:51.834Z"
+        },
+        "checked": "2026-12-27T05:58:51.834Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "mygo|ichijitsu-senshuu",
+      "artist": "MyGO!!!!!",
+      "title": "Ichijitsu Senshuu",
+      "aliases": [
+        "聿日箋秋"
+      ],
+      "kind": "theme",
+      "show": "Ave Mujica - The Die is Cast",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "lQuWN0biOBU"
+      ],
+      "videos": [
+        {
+          "id": "lQuWN0biOBU",
+          "kind": "mv",
+          "channel": "バンドリちゃんねる☆",
+          "channelId": "UCN-bFIdJM0gQlgX7h6LKcZA",
+          "title": "「聿日箋秋」（TVアニメ「BanG Dream! Ave Mujica」#13 挿入歌）",
+          "source": "official",
+          "seconds": 236,
+          "views": 1641457,
+          "published": "2025-03-27",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:54.297Z"
+          },
+          "checked": "2026-12-27T05:58:54.297Z"
+        }
+      ],
+      "video": {
+        "id": "lQuWN0biOBU",
+        "kind": "mv",
+        "channel": "バンドリちゃんねる☆",
+        "channelId": "UCN-bFIdJM0gQlgX7h6LKcZA",
+        "title": "「聿日箋秋」（TVアニメ「BanG Dream! Ave Mujica」#13 挿入歌）",
+        "source": "official",
+        "seconds": 236,
+        "views": 1641457,
+        "published": "2025-03-27",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:54.297Z"
+        },
+        "checked": "2026-12-27T05:58:54.297Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "princess-meteor-azusa-tachibana|gekkou-it-s-me",
+      "artist": "Princess Meteor (Azusa Tachibana)",
+      "title": "Gekkou It's ME!",
+      "aliases": [
+        "激光 It's ME!"
+      ],
+      "kind": "theme",
+      "show": "Princess-Session Orchestra",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "aLiPpjjeFO8"
+      ],
+      "videos": [
+        {
+          "id": "aLiPpjjeFO8",
+          "kind": "mv",
+          "channel": "アリスピアch_オリジナルTVアニメ「プリンセッション・オーケストラ 」公式",
+          "channelId": "UCXRqdYwNwa0ZGxScFaUnStg",
+          "title": "プリンセス・ミーティア劇中歌「激光 It's ME!」Lyric Video",
+          "source": "official",
+          "seconds": 98,
+          "views": 258466,
+          "published": "2024-12-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:56.891Z"
+          },
+          "checked": "2026-12-27T05:58:56.891Z"
+        }
+      ],
+      "video": {
+        "id": "aLiPpjjeFO8",
+        "kind": "mv",
+        "channel": "アリスピアch_オリジナルTVアニメ「プリンセッション・オーケストラ 」公式",
+        "channelId": "UCXRqdYwNwa0ZGxScFaUnStg",
+        "title": "プリンセス・ミーティア劇中歌「激光 It's ME!」Lyric Video",
+        "source": "official",
+        "seconds": 98,
+        "views": 258466,
+        "published": "2024-12-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:56.891Z"
+        },
+        "checked": "2026-12-27T05:58:56.891Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "cure-idol-cure-wink-cure-kyun-kyun|hibiki-au-uta",
+      "artist": "Cure Idol, Cure Wink & Cure Kyun-Kyun",
+      "title": "HiBiKi Au Uta",
+      "aliases": [
+        "♪HiBiKi Au Uta♪"
+      ],
+      "kind": "theme",
+      "show": "You and Idol Precure",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "j8wGIIez0Xk"
+      ],
+      "videos": [
+        {
+          "id": "j8wGIIez0Xk",
+          "kind": "tv",
+          "channel": "プリキュア公式YouTubeチャンネル",
+          "channelId": "UCSsjL41NsyqSNNbanuI0htg",
+          "title": "映画主題歌：「♪HiBiKi Au Uta♪」/ Lyric Video /『映画キミとアイドルプリキュア♪』 9月12日(金)ロードショー",
+          "source": "official",
+          "seconds": 108,
+          "views": 1636522,
+          "published": "2025-08-10",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:58:59.355Z"
+          },
+          "checked": "2026-12-27T05:58:59.355Z"
+        }
+      ],
+      "video": {
+        "id": "j8wGIIez0Xk",
+        "kind": "tv",
+        "channel": "プリキュア公式YouTubeチャンネル",
+        "channelId": "UCSsjL41NsyqSNNbanuI0htg",
+        "title": "映画主題歌：「♪HiBiKi Au Uta♪」/ Lyric Video /『映画キミとアイドルプリキュア♪』 9月12日(金)ロードショー",
+        "source": "official",
+        "seconds": 108,
+        "views": 1636522,
+        "published": "2025-08-10",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:58:59.355Z"
+        },
+        "checked": "2026-12-27T05:58:59.355Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "azumi-waki-marika-kouno-machico|grow-up-shine",
+      "artist": "Azumi Waki, Marika Kouno & Machico",
+      "title": "Grow Up Shine!",
+      "aliases": [
+        "グロウアップ・シャイン！"
+      ],
+      "kind": "theme",
+      "show": "Umamusume: Pretty Derby",
+      "use": "ED",
+      "year": 2018,
+      "picked": [
+        "wyw2OZAVBa4"
+      ],
+      "videos": [
+        {
+          "id": "wyw2OZAVBa4",
+          "kind": "tv",
+          "channel": "Crunchyroll",
+          "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+          "title": "Umamusume: Pretty Derby - Ending | Grow Up Shine!",
+          "source": "official",
+          "seconds": 100,
+          "views": 259693,
+          "published": "2019-02-07",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:59:01.852Z"
+          },
+          "checked": "2026-12-27T05:59:01.852Z"
+        }
+      ],
+      "video": {
+        "id": "wyw2OZAVBa4",
+        "kind": "tv",
+        "channel": "Crunchyroll",
+        "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+        "title": "Umamusume: Pretty Derby - Ending | Grow Up Shine!",
+        "source": "official",
+        "seconds": 100,
+        "views": 259693,
+        "published": "2019-02-07",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:59:01.852Z"
+        },
+        "checked": "2026-12-27T05:59:01.852Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "fantastics|pocket",
+      "artist": "FANTASTICS",
+      "title": "Pocket",
+      "aliases": [
+        "ポケット"
+      ],
+      "kind": "theme",
+      "show": "MASHIN CREATOR WATARU",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "zPeU84Fk73I"
+      ],
+      "videos": [
+        {
+          "id": "zPeU84Fk73I",
+          "kind": "creditless",
+          "channel": "ワタル&カケルチャンネル",
+          "channelId": "UCh9cZUbfjRda8ZGKJcImULg",
+          "title": "『魔神創造伝ワタル』ノンクレジットエンディング映像｜「ポケット」 FANTASTICS",
+          "source": "official",
+          "seconds": 124,
+          "views": 70289,
+          "published": "2025-01-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:59:04.469Z"
+          },
+          "checked": "2026-12-27T05:59:04.469Z"
+        }
+      ],
+      "video": {
+        "id": "zPeU84Fk73I",
+        "kind": "creditless",
+        "channel": "ワタル&カケルチャンネル",
+        "channelId": "UCh9cZUbfjRda8ZGKJcImULg",
+        "title": "『魔神創造伝ワタル』ノンクレジットエンディング映像｜「ポケット」 FANTASTICS",
+        "source": "official",
+        "seconds": 124,
+        "views": 70289,
+        "published": "2025-01-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:59:04.469Z"
+        },
+        "checked": "2026-12-27T05:59:04.469Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "iginari-tohoku-san|houkago-no-onegai",
+      "artist": "Iginari Tohoku San",
+      "title": "Houkago no Onegai!",
+      "aliases": [
+        "放課後のおねがい！"
+      ],
+      "kind": "theme",
+      "show": "Onegai AiPri",
+      "use": "ED",
+      "year": 2026,
+      "picked": [
+        "9fWykn3Ux4o"
+      ],
+      "videos": [
+        {
+          "id": "9fWykn3Ux4o",
+          "kind": "mv",
+          "channel": "【公式】アイプリちゅ〜ぶ",
+          "channelId": "UCiNZRBw9_e0dXs7JH3HUoCA",
+          "title": "【アニメ】『おねがいアイプリ』エンディング「放課後のおねがい！」",
+          "source": "official",
+          "seconds": 90,
+          "views": 128008,
+          "published": "2026-04-18",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:59:06.848Z"
+          },
+          "checked": "2026-12-27T05:59:06.848Z"
+        }
+      ],
+      "video": {
+        "id": "9fWykn3Ux4o",
+        "kind": "mv",
+        "channel": "【公式】アイプリちゅ〜ぶ",
+        "channelId": "UCiNZRBw9_e0dXs7JH3HUoCA",
+        "title": "【アニメ】『おねがいアイプリ』エンディング「放課後のおねがい！」",
+        "source": "official",
+        "seconds": 90,
+        "views": 128008,
+        "published": "2026-04-18",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:59:06.848Z"
+        },
+        "checked": "2026-12-27T05:59:06.848Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "iginari-tohoku-san|onegai-telepathy",
+      "artist": "Iginari Tohoku San",
+      "title": "Onegai Telepathy",
+      "aliases": [
+        "おねがいテレパシー"
+      ],
+      "kind": "theme",
+      "show": "Onegai AiPri",
+      "use": "ED",
+      "year": 2026,
+      "picked": [
+        "YlQZ2XOra_k"
+      ],
+      "videos": [
+        {
+          "id": "YlQZ2XOra_k",
+          "kind": "tv",
+          "channel": "【公式】アイプリちゅ〜ぶ",
+          "channelId": "UCiNZRBw9_e0dXs7JH3HUoCA",
+          "title": "【アニメ】『おねがいアイプリ』エンディング主題歌「おねがいテレパシー」",
+          "source": "official",
+          "seconds": 90,
+          "views": 85686,
+          "published": "2026-10-17",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:59:09.477Z"
+          },
+          "checked": "2026-12-27T05:59:09.477Z"
+        }
+      ],
+      "video": {
+        "id": "YlQZ2XOra_k",
+        "kind": "tv",
+        "channel": "【公式】アイプリちゅ〜ぶ",
+        "channelId": "UCiNZRBw9_e0dXs7JH3HUoCA",
+        "title": "【アニメ】『おねがいアイプリ』エンディング主題歌「おねがいテレパシー」",
+        "source": "official",
+        "seconds": 90,
+        "views": 85686,
+        "published": "2026-10-17",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:59:09.477Z"
+        },
+        "checked": "2026-12-27T05:59:09.477Z"
       },
       "flag": null
     },
