@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T04:29:51.709Z
+Generated: 2026-12-27T05:31:47.487Z
 
 ## Flagged
 
@@ -2969,6 +2969,18 @@ Generated: 2026-12-27T04:29:51.709Z
 | METALVERSE — Shoot Shoot Shoot | [EAqjVANmiOo](https://www.youtube.com/watch?v=EAqjVANmiOo) | アニプレックス チャンネル | mv | 166 |
 | Mika Ichinose — TERASE | [fPqknbrbhMs](https://www.youtube.com/watch?v=fPqknbrbhMs) | アニプレックス チャンネル | mv | 128 |
 | Junna & Kotoko Sato — ZUKIZUKI | [UYhNc\_-ryjc](https://www.youtube.com/watch?v=UYhNc_-ryjc) | アニプレックス チャンネル | mv | 105 |
+| Omoinotake — Shiawase | [WSJQcgBAyys](https://www.youtube.com/watch?v=WSJQcgBAyys) | Omoinotake | mv | 262 |
+| Kalafina — heavenly blue | [ZwfjS5CvedM](https://www.youtube.com/watch?v=ZwfjS5CvedM) | KalafinaVEVO | mv | 323 |
+| Kalafina — ring your bell | [v6vwADf\_qzQ](https://www.youtube.com/watch?v=v6vwADf_qzQ) | KalafinaVEVO | mv | 312 |
+| TrySail — whiz | [qU2wBz2\_bfM](https://www.youtube.com/watch?v=qU2wBz2_bfM) | TrySail（麻倉もも・雨宮天・夏川椎菜）official YouTube channel | mv | 259 |
+| all at once — JUST BELIEVE YOU | [AF2t8IGQkPo](https://www.youtube.com/watch?v=AF2t8IGQkPo) | all at once official channel | mv | 205 |
+| CHANMINA — WORK HARD | [HCdLEiXoxwg](https://www.youtube.com/watch?v=HCdLEiXoxwg) | ちゃんみな \[CHANMINA\] | mv | 215 |
+| Savage Garden — I Want You | [HQt6jIKNwgU](https://www.youtube.com/watch?v=HQt6jIKNwgU) | SavageGardenVEVO | mv | 232 |
+| Aimyon — Sketch | [IMgmh75uzT0](https://www.youtube.com/watch?v=IMgmh75uzT0) | あいみょん | mv | 271 |
+| Ohashi Trio — Niji to Kite | [ppQgZr9o0Ow](https://www.youtube.com/watch?v=ppQgZr9o0Ow) | 大橋トリオ -ohashiTrio- | tv | 131 |
+| Daiki Takao — call | [pq2udToEwSI](https://www.youtube.com/watch?v=pq2udToEwSI) | UniteUp\! Official YouTube Channel | mv | 158 |
+| Dis=Cord — Resistance no On'iki | [4EJDa7EtBKc](https://www.youtube.com/watch?v=4EJDa7EtBKc) | 「KING AMUSEMENT CREATIVE」公式チャンネル | mv | 91 |
+| Uchikubi Gokumon Doukoukai — Natsu no Uta | [LJwR4iHxKV0](https://www.youtube.com/watch?v=LJwR4iHxKV0) | 打首獄門同好会 -GOKUMON- | mv | 247 |
 | K/DA — POP/STARS | [UOxkGD8qRB4](https://www.youtube.com/watch?v=UOxkGD8qRB4) | League of Legends | mv | 203 |
 | The Glitch Mob, Mako & The Word Alive — RISE | [fB8TyLTD7EE](https://www.youtube.com/watch?v=fB8TyLTD7EE) | League of Legends | mv | 210 |
 | Linkin Park — Breaking the Habit | [v2H4l9RpkwM](https://www.youtube.com/watch?v=v2H4l9RpkwM) | Linkin Park | mv | 198 |

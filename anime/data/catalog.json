@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T04:29:51.709Z",
+  "generated": "2026-12-27T05:31:47.487Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -150974,6 +150974,715 @@
           "checked": "2026-12-27T00:18:55.161Z"
         },
         "checked": "2026-12-27T00:18:55.161Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "omoinotake|shiawase",
+      "artist": "Omoinotake",
+      "title": "Shiawase",
+      "aliases": [
+        "幸せ"
+      ],
+      "kind": "theme",
+      "show": "Horimiya",
+      "use": "OP",
+      "year": 2023,
+      "picked": [
+        "WSJQcgBAyys"
+      ],
+      "videos": [
+        {
+          "id": "WSJQcgBAyys",
+          "kind": "mv",
+          "channel": "Omoinotake",
+          "channelId": "UCv1jAWnr9rPKRQsEZYl5izQ",
+          "title": "Omoinotake | 幸せ【Official Music Video】",
+          "source": "official",
+          "seconds": 262,
+          "views": 3021222,
+          "published": "2023-07-08",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:09.516Z"
+          },
+          "checked": "2026-12-27T05:31:09.516Z"
+        }
+      ],
+      "video": {
+        "id": "WSJQcgBAyys",
+        "kind": "mv",
+        "channel": "Omoinotake",
+        "channelId": "UCv1jAWnr9rPKRQsEZYl5izQ",
+        "title": "Omoinotake | 幸せ【Official Music Video】",
+        "source": "official",
+        "seconds": 262,
+        "views": 3021222,
+        "published": "2023-07-08",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:09.516Z"
+        },
+        "checked": "2026-12-27T05:31:09.516Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kalafina|heavenly-blue",
+      "artist": "Kalafina",
+      "title": "heavenly blue",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Aldnoah.Zero",
+      "use": "OP",
+      "year": 2014,
+      "picked": [
+        "ZwfjS5CvedM"
+      ],
+      "videos": [
+        {
+          "id": "ZwfjS5CvedM",
+          "kind": "mv",
+          "channel": "KalafinaVEVO",
+          "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+          "title": "Kalafina - Heavenly Blue Music Video",
+          "source": "official",
+          "seconds": 323,
+          "views": 2807969,
+          "published": "2016-01-23",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:09.864Z"
+          },
+          "checked": "2026-12-27T05:31:09.864Z"
+        }
+      ],
+      "video": {
+        "id": "ZwfjS5CvedM",
+        "kind": "mv",
+        "channel": "KalafinaVEVO",
+        "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+        "title": "Kalafina - Heavenly Blue Music Video",
+        "source": "official",
+        "seconds": 323,
+        "views": 2807969,
+        "published": "2016-01-23",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:09.864Z"
+        },
+        "checked": "2026-12-27T05:31:09.864Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "kalafina|ring-your-bell",
+      "artist": "Kalafina",
+      "title": "ring your bell",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fate/stay night: Unlimited Blade Works",
+      "use": "ED",
+      "year": 2015,
+      "picked": [
+        "v6vwADf_qzQ"
+      ],
+      "videos": [
+        {
+          "id": "v6vwADf_qzQ",
+          "kind": "mv",
+          "channel": "KalafinaVEVO",
+          "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+          "title": "Kalafina - ring your bell",
+          "source": "official",
+          "seconds": 312,
+          "views": 1654345,
+          "published": "2016-01-23",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:12.305Z"
+          },
+          "checked": "2026-12-27T05:31:12.305Z"
+        }
+      ],
+      "video": {
+        "id": "v6vwADf_qzQ",
+        "kind": "mv",
+        "channel": "KalafinaVEVO",
+        "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+        "title": "Kalafina - ring your bell",
+        "source": "official",
+        "seconds": 312,
+        "views": 1654345,
+        "published": "2016-01-23",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:12.305Z"
+        },
+        "checked": "2026-12-27T05:31:12.305Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "trysail|whiz",
+      "artist": "TrySail",
+      "title": "whiz",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Koyomimonogatari",
+      "use": "ED",
+      "year": 2016,
+      "picked": [
+        "qU2wBz2_bfM"
+      ],
+      "videos": [
+        {
+          "id": "qU2wBz2_bfM",
+          "kind": "mv",
+          "channel": "TrySail（麻倉もも・雨宮天・夏川椎菜）official YouTube channel",
+          "channelId": "UCuI2in6tTAjsaqzdeOeWZkQ",
+          "title": "TrySail 「whiz」 Music Video (アニメ『暦物語』ED主題歌)",
+          "source": "official",
+          "seconds": 259,
+          "views": 74759,
+          "published": "2025-08-28",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:14.801Z"
+          },
+          "checked": "2026-12-27T05:31:14.801Z"
+        }
+      ],
+      "video": {
+        "id": "qU2wBz2_bfM",
+        "kind": "mv",
+        "channel": "TrySail（麻倉もも・雨宮天・夏川椎菜）official YouTube channel",
+        "channelId": "UCuI2in6tTAjsaqzdeOeWZkQ",
+        "title": "TrySail 「whiz」 Music Video (アニメ『暦物語』ED主題歌)",
+        "source": "official",
+        "seconds": 259,
+        "views": 74759,
+        "published": "2025-08-28",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:14.801Z"
+        },
+        "checked": "2026-12-27T05:31:14.801Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "all-at-once|just-believe-you",
+      "artist": "all at once",
+      "title": "JUST BELIEVE YOU",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Detective Conan",
+      "use": "OP",
+      "year": 2020,
+      "picked": [
+        "AF2t8IGQkPo"
+      ],
+      "videos": [
+        {
+          "id": "AF2t8IGQkPo",
+          "kind": "mv",
+          "channel": "all at once official channel",
+          "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+          "title": "all at once「JUST BELIEVE YOU」（TVアニメ「名探偵コナン」オープニングテーマ）",
+          "source": "official",
+          "seconds": 205,
+          "views": 2564717,
+          "published": "2020-10-03",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:17.297Z"
+          },
+          "checked": "2026-12-27T05:31:17.297Z"
+        }
+      ],
+      "video": {
+        "id": "AF2t8IGQkPo",
+        "kind": "mv",
+        "channel": "all at once official channel",
+        "channelId": "UCQWp-fQpJ4KpDGd2j8EEgag",
+        "title": "all at once「JUST BELIEVE YOU」（TVアニメ「名探偵コナン」オープニングテーマ）",
+        "source": "official",
+        "seconds": 205,
+        "views": 2564717,
+        "published": "2020-10-03",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:17.297Z"
+        },
+        "checked": "2026-12-27T05:31:17.297Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "chanmina|work-hard",
+      "artist": "CHANMINA",
+      "title": "WORK HARD",
+      "aliases": [],
+      "kind": "theme",
+      "show": "BULLET/BULLET",
+      "use": "OP",
+      "year": 2025,
+      "picked": [
+        "HCdLEiXoxwg"
+      ],
+      "videos": [
+        {
+          "id": "HCdLEiXoxwg",
+          "kind": "mv",
+          "channel": "ちゃんみな [CHANMINA]",
+          "channelId": "UCZ9ucKgIRGiueo6xaIwv_UQ",
+          "title": "ちゃんみな - WORK HARD (Official Music Video)",
+          "source": "official",
+          "seconds": 215,
+          "views": 10415799,
+          "published": "2025-05-14",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:19.828Z"
+          },
+          "checked": "2026-12-27T05:31:19.828Z"
+        }
+      ],
+      "video": {
+        "id": "HCdLEiXoxwg",
+        "kind": "mv",
+        "channel": "ちゃんみな [CHANMINA]",
+        "channelId": "UCZ9ucKgIRGiueo6xaIwv_UQ",
+        "title": "ちゃんみな - WORK HARD (Official Music Video)",
+        "source": "official",
+        "seconds": 215,
+        "views": 10415799,
+        "published": "2025-05-14",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:19.828Z"
+        },
+        "checked": "2026-12-27T05:31:19.828Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "savage-garden|i-want-you",
+      "artist": "Savage Garden",
+      "title": "I Want You",
+      "aliases": [],
+      "kind": "theme",
+      "show": "JoJo's Bizarre Adventure",
+      "use": "ED",
+      "year": 2016,
+      "picked": [
+        "HQt6jIKNwgU"
+      ],
+      "videos": [
+        {
+          "id": "HQt6jIKNwgU",
+          "kind": "mv",
+          "channel": "SavageGardenVEVO",
+          "channelId": "UCocAlqGOU7BqzKc87qx6WUg",
+          "title": "Savage Garden - I Want You (Official Video)",
+          "source": "official",
+          "seconds": 232,
+          "views": 75324587,
+          "published": "2014-02-18",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:22.335Z"
+          },
+          "checked": "2026-12-27T05:31:22.335Z"
+        }
+      ],
+      "video": {
+        "id": "HQt6jIKNwgU",
+        "kind": "mv",
+        "channel": "SavageGardenVEVO",
+        "channelId": "UCocAlqGOU7BqzKc87qx6WUg",
+        "title": "Savage Garden - I Want You (Official Video)",
+        "source": "official",
+        "seconds": 232,
+        "views": 75324587,
+        "published": "2014-02-18",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:22.335Z"
+        },
+        "checked": "2026-12-27T05:31:22.335Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "aimyon|sketch",
+      "artist": "Aimyon",
+      "title": "Sketch",
+      "aliases": [
+        "スケッチ"
+      ],
+      "kind": "theme",
+      "show": "Doraemon",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "IMgmh75uzT0"
+      ],
+      "videos": [
+        {
+          "id": "IMgmh75uzT0",
+          "kind": "mv",
+          "channel": "あいみょん",
+          "channelId": "UCG8MvaPCa2ecKH3GZyFxduA",
+          "title": "あいみょん - スケッチ 【OFFICIAL MUSIC VIDEO】",
+          "source": "official",
+          "seconds": 271,
+          "views": 5182125,
+          "published": "2025-03-12",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:24.839Z"
+          },
+          "checked": "2026-12-27T05:31:24.839Z"
+        }
+      ],
+      "video": {
+        "id": "IMgmh75uzT0",
+        "kind": "mv",
+        "channel": "あいみょん",
+        "channelId": "UCG8MvaPCa2ecKH3GZyFxduA",
+        "title": "あいみょん - スケッチ 【OFFICIAL MUSIC VIDEO】",
+        "source": "official",
+        "seconds": 271,
+        "views": 5182125,
+        "published": "2025-03-12",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:24.839Z"
+        },
+        "checked": "2026-12-27T05:31:24.839Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "ohashi-trio|niji-to-kite",
+      "artist": "Ohashi Trio",
+      "title": "Niji to Kite",
+      "aliases": [
+        "虹とカイト"
+      ],
+      "kind": "theme",
+      "show": "Fruits Basket (2019)",
+      "use": "ED",
+      "year": 2022,
+      "picked": [
+        "ppQgZr9o0Ow"
+      ],
+      "videos": [
+        {
+          "id": "ppQgZr9o0Ow",
+          "kind": "tv",
+          "channel": "大橋トリオ -ohashiTrio-",
+          "channelId": "UCKAuI11HbeFDTUooK5meOkw",
+          "title": "大橋トリオ / 虹とカイト  -上映アニメ「フルーツバスケット －prelude－」主題歌-",
+          "source": "official",
+          "seconds": 131,
+          "views": 273019,
+          "published": "2022-02-18",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:27.385Z"
+          },
+          "checked": "2026-12-27T05:31:27.385Z"
+        }
+      ],
+      "video": {
+        "id": "ppQgZr9o0Ow",
+        "kind": "tv",
+        "channel": "大橋トリオ -ohashiTrio-",
+        "channelId": "UCKAuI11HbeFDTUooK5meOkw",
+        "title": "大橋トリオ / 虹とカイト  -上映アニメ「フルーツバスケット －prelude－」主題歌-",
+        "source": "official",
+        "seconds": 131,
+        "views": 273019,
+        "published": "2022-02-18",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:27.385Z"
+        },
+        "checked": "2026-12-27T05:31:27.385Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "daiki-takao|call",
+      "artist": "Daiki Takao",
+      "title": "call",
+      "aliases": [
+        "高尾大毅"
+      ],
+      "kind": "theme",
+      "show": "UniteUp!",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "pq2udToEwSI"
+      ],
+      "videos": [
+        {
+          "id": "pq2udToEwSI",
+          "kind": "mv",
+          "channel": "UniteUp! Official YouTube Channel",
+          "channelId": "UCFpzb-K0xBf_zReoMqmXpWQ",
+          "title": "高尾大毅 - call",
+          "source": "official",
+          "seconds": 158,
+          "views": 631954,
+          "published": "2022-12-02",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:29.845Z"
+          },
+          "checked": "2026-12-27T05:31:29.845Z"
+        }
+      ],
+      "video": {
+        "id": "pq2udToEwSI",
+        "kind": "mv",
+        "channel": "UniteUp! Official YouTube Channel",
+        "channelId": "UCFpzb-K0xBf_zReoMqmXpWQ",
+        "title": "高尾大毅 - call",
+        "source": "official",
+        "seconds": 158,
+        "views": 631954,
+        "published": "2022-12-02",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:29.845Z"
+        },
+        "checked": "2026-12-27T05:31:29.845Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "dis-cord|resistance-no-on-iki",
+      "artist": "Dis=Cord",
+      "title": "Resistance no On'iki",
+      "aliases": [
+        "レジスタンスの音域"
+      ],
+      "kind": "theme",
+      "show": "Classic★Stars",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "4EJDa7EtBKc"
+      ],
+      "videos": [
+        {
+          "id": "4EJDa7EtBKc",
+          "kind": "mv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "【クラシック★スターズ】「レジスタンスの音域」Dis＝Cord｜Emotion 12「鉄槌-ジャッジメント-を」より",
+          "source": "official",
+          "seconds": 91,
+          "views": 9367,
+          "published": "2025-06-22",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:32.416Z"
+          },
+          "checked": "2026-12-27T05:31:32.416Z"
+        }
+      ],
+      "video": {
+        "id": "4EJDa7EtBKc",
+        "kind": "mv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "【クラシック★スターズ】「レジスタンスの音域」Dis＝Cord｜Emotion 12「鉄槌-ジャッジメント-を」より",
+        "source": "official",
+        "seconds": 91,
+        "views": 9367,
+        "published": "2025-06-22",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:32.416Z"
+        },
+        "checked": "2026-12-27T05:31:32.416Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "uchikubi-gokumon-doukoukai|natsu-no-uta",
+      "artist": "Uchikubi Gokumon Doukoukai",
+      "title": "Natsu no Uta",
+      "aliases": [
+        "なつのうた",
+        "打首獄門同好会"
+      ],
+      "kind": "theme",
+      "show": "Koupen-chan",
+      "use": "IN",
+      "year": 2025,
+      "picked": [
+        "LJwR4iHxKV0"
+      ],
+      "videos": [
+        {
+          "id": "LJwR4iHxKV0",
+          "kind": "mv",
+          "channel": "打首獄門同好会 -GOKUMON-",
+          "channelId": "UCWGl1JQoX90LM8hRuRbdFDA",
+          "title": "打首獄門同好会「なつのうた」",
+          "source": "official",
+          "seconds": 247,
+          "views": 10530180,
+          "published": "2019-07-24",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T05:31:34.875Z"
+          },
+          "checked": "2026-12-27T05:31:34.875Z"
+        }
+      ],
+      "video": {
+        "id": "LJwR4iHxKV0",
+        "kind": "mv",
+        "channel": "打首獄門同好会 -GOKUMON-",
+        "channelId": "UCWGl1JQoX90LM8hRuRbdFDA",
+        "title": "打首獄門同好会「なつのうた」",
+        "source": "official",
+        "seconds": 247,
+        "views": 10530180,
+        "published": "2019-07-24",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T05:31:34.875Z"
+        },
+        "checked": "2026-12-27T05:31:34.875Z"
       },
       "flag": null
     },
