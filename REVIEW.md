@@ -3914,7 +3914,6 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KARD | Trust Me | [KARD - 'Trust Me' Official M/V](https://youtu.be/dhF3Y7esoWM) | KARD | manual override |
 | KARD | Without You | [KARD - Without You \_ M/V](https://youtu.be/ONtUJhh7Sdc) | KARD | manual override |
 | KARD | You In Me | [\[MV\] KARD \_ You In Me](https://youtu.be/tz23WFb8HM0) | 1theK \(원더케이\) | manual override |
-| KARINA aespa | The Cure | ['The Cure' MV \| KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA](https://youtu.be/Gn7pr7RGPoM) | SMTOWN | manual override |
 | KATSEYE | Animal | [KATSEYE \(캣츠아이\) "Animal" Official MV](https://youtu.be/m7k9UMcHbr0) | HYBE LABELS | manual override |
 | KATSEYE | Bel Air | [KATSEYE - Bel Air \(Official Lyric Video\)](https://youtu.be/oMvXwtmYVWc) | KATSEYE | manual override |
 | KATSEYE | Debut | [KATSEYE \(캣츠아이\) "Debut" Official MV](https://youtu.be/bYg6aMDQ_TA) | HYBE LABELS | manual override |
@@ -6623,6 +6622,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SMTOWN | Santa U Are The One | [2011 SMTOWN\_Santa U Are The One\_Music Video](https://youtu.be/6XGkkdaAabQ) | SMTOWN | manual override |
 | SMTOWN | Summer Vacation | [SMTOWN 'Summer Vacation' MV](https://youtu.be/98JE365jIis) | SMTOWN | manual override |
 | SMTOWN | Thank You | [SMTOWN 'Thank You' MV](https://youtu.be/AEUoEnKq290) | SMTOWN | manual override |
+| SMTOWN | The Cure | ['The Cure' MV \| KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA](https://youtu.be/Gn7pr7RGPoM) | SMTOWN | manual override |
 | SMTOWN | This is Your Day | [\[STATION X\] SMTOWN 'This is Your Day \(for every child, UNICEF\)' MV](https://youtu.be/5o4IiGiU6_4) | SMTOWN | manual override |
 | sogumm & OH HYUK | yayou hoi | [sogumm \(소금\), 오혁 \(OHHYUK\) - '야유회 \(yayou hoi\)' Official Music Video \[ENG/CHN\]](https://youtu.be/aAbm4j2WpEQ) | AOMGOFFICIAL | manual override |
 | sogumm, dress & ZICO | My Taste | [sogumm \(소금\), dress \(드레스\) - '내 입맛 \(Feat. ZICO\)' Official Music Video \(ENG/CHN\)](https://youtu.be/jKRYUrXTTjQ) | AOMGOFFICIAL | manual override |

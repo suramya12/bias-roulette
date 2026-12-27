@@ -11951,13 +11951,6 @@
   "flags": [],
   "source": "override"
  },
- "KARINA aespa | The Cure": {
-  "id": "Gn7pr7RGPoM",
-  "title": "'The Cure' MV | KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA",
-  "channel": "SMTOWN",
-  "flags": [],
-  "source": "override"
- },
  "Girls' Generation | Chocolate Love": {
   "id": "A2NkGHkqDZk",
   "title": "Girls' Generation 소녀시대 'Chocolate Love' MV",
@@ -61018,6 +61011,13 @@
   "id": "EIQ5n6nC5tk",
   "title": "[MV] Park Hyo Shin(박효신) _ It`s You (MARRY HIM IF YOU DARE(미래의 선택) OST)",
   "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SMTOWN | The Cure": {
+  "id": "Gn7pr7RGPoM",
+  "title": "'The Cure' MV | KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA",
+  "channel": "SMTOWN",
   "flags": [],
   "source": "override"
  }

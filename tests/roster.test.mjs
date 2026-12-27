@@ -146,6 +146,7 @@ test('a guest or partner has the joint song on their own wheel, and a namesake h
   assert.deepEqual(on("Girls' Generation", 'Seoul').sort(), ['Jessica', 'Seohyun', 'Sunny', 'Taeyeon']);
   assert.ok(!on('DOWOON', 'Out of the Blue').includes('Heejin')); // Song Heejin
   assert.ok(!on('ILLIT', 'I Got Your Back').includes('Jisoo')); // of HANA
+  assert.deepEqual([on('SMTOWN', 'The Cure').length, on('KARINA aespa', 'The Cure').length], [12, 0]); // the title names twelve singers
   assert.deepEqual([on('Park Hyo Shin', "It's You"), on('YUJU', 'Stay')], [['Park Hyo Shin'], ['Yuju']]); // stood on Hyoyeon and on Jinyoung
 });
 
