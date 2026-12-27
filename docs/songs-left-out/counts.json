@@ -2,21 +2,25 @@
  "kpop": {
   "none": 7814,
   "open": 0,
+  "other": 0,
   "albumTracks": 17687
  },
  "pop": {
   "none": 20300,
   "open": 1002,
+  "other": 0,
   "albumTracks": 0
  },
  "anime": {
   "none": 3121,
   "open": 0,
+  "other": 0,
   "albumTracks": 0
  },
  "bollywood": {
-  "none": 6622,
+  "none": 5662,
   "open": 0,
+  "other": 412,
   "albumTracks": 0
  }
 }

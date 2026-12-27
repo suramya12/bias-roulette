@@ -24,7 +24,7 @@ const UA = 'BiasRoulette-photos/1.0 (static fan site; contact via repository)';
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** KB of a picture, or null when there is none at this address: a photo is not made larger than it is. */
-export async function weight(address, { pause = 500, fetchImpl = (url, options) => fetch(url, { ...options, method: 'HEAD' }) } = {}) {
+export async function weight(address, { pause = 1000, fetchImpl = (url, options) => fetch(url, { ...options, method: 'HEAD' }) } = {}) {
   for (let attempt = 0; ; attempt++) {
     await wait(pause);
     // The browser may get a smaller WebP of it. This asks for the file as it is, so the number is the most it can be.

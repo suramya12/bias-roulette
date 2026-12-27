@@ -21,6 +21,7 @@ test('a new star needs as many songs as CONTRIBUTING.md says, and REVIEW.md list
   for (const folder of ['bollywood/scripts', 'anime/scripts', 'scripts']) await cp(path.join(root, folder), path.join(copy, folder), { recursive: true });
   await writeFile(path.join(copy, 'package.json'), '{"type":"module"}');
   await mkdir(path.join(copy, 'bollywood/data'));
+  await cp(path.join(root, 'tests/fixtures/release-1.2.0.json'), path.join(copy, 'tests/fixtures/release-1.2.0.json'));
   const songs = Array.from({ length: needs }, (_, i) => ({ id: `video-${String(i).padStart(5, '0')}`, t: `Song ${'abcdefgh'[i]}`, film: 'Film', year: 2024, singers: ['Singer'], composer: 'Composer', stars: i ? ['Enough', 'Too Few'] : ['Enough'], v: 1000 - i, backups: [] }));
   // A song is on the wheel of every star it names, so the first one names only the star who has enough.
   const line = (star, song) => `STARS,${star},${song.t},Film,2024,Singer,Composer,"${song.stars.join(', ')}"`;

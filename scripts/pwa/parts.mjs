@@ -11,9 +11,11 @@ export function cutDeck(data, pool, portraits) {
   const { artists, songs } = shelve(data, pool), lists = shelves(songs), at = new Map(artists.map((a, i) => [a, i]));
   const top = new Set(songs.filter((s) => s.o <= 100));
   const write = (s) => ({ ...songOnPage(s, top.has(s)), of: s.of.map((a) => at.get(a)) });
+  // In the part of an artist, a song of nobody else does not say so.
+  const own = (s) => { const { of, ...rest } = write(s); return of.length > 1 ? { ...rest, of } : rest; };
   return {
     start: { updated: data.updated, count: songs.length, artists, top: [...top].map(write) },
-    artists: artists.map((a) => ({ songs: lists.get(a).map((s) => (top.has(s) ? s.id : write(s))), ...(portraits[a.name] ? { photo: portraits[a.name] } : {}) })),
+    artists: artists.map((a) => ({ songs: lists.get(a).map((s) => (top.has(s) ? s.id : own(s))), ...(portraits[a.name] ? { photo: portraits[a.name] } : {}) })),
     songs: songs.filter((s) => !top.has(s)).map(write),
     photos: portraits,
   };

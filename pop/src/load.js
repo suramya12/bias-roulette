@@ -68,10 +68,10 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
     head = { updated: data.updated, count: all.length, artists: deck.artists, top: all.filter((s) => s.o <= 100), files: { photos: 'portraits.json' } };
   }
   const { artists, files } = head;
-  /** Songs as a part has them: `of` is a place in the list of artists, and a song of the Top 100 is only its id. */
-  const read = (list) => list.map((one) => {
+  /** Songs as a part has them: `of` is a place in the list of artists, and a song of the Top 100 is only its id. A song without `of` is of the artist whose part it is. */
+  const read = (list, artist) => list.map((one) => {
     if (typeof one === 'string') return songs.get(one);
-    if (start && !songs.has(one.id)) one.of = one.of.map((at) => artists[at]);
+    if (start && !songs.has(one.id)) one.of = one.of?.map((at) => artists[at]) ?? [artist];
     return take(one);
   });
   const top = Object.freeze(start ? read(head.top) : head.top);
@@ -106,7 +106,7 @@ export async function openCatalogue({ pool, prepare, onWhole, start = document.q
       await once(artist, async () => {
         const part = getJson(file(files.artist.replace('*', artists.indexOf(artist))), PART).then(({ songs: own, photo }) => {
           if (photo) portraits[artist.name] = photo;
-          if (!lists.has(artist)) lists.set(artist, read(own));
+          if (!lists.has(artist)) lists.set(artist, read(own, artist));
         });
         // Without a connection the part does not come, but the offline copy may have the whole.
         const own = part.catch(() => Promise.all([allSongs(), photos().catch(() => {})]));

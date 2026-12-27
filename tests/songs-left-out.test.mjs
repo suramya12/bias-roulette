@@ -5,7 +5,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SIDES, csv, known, leftOut, page, parseCsv } from '../scripts/songs-left-out.mjs';
+import { SIDES, WHY, csv, known, leftOut, page, parseCsv } from '../scripts/songs-left-out.mjs';
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -20,6 +20,9 @@ test('the list names a song once, with its film or show, and leaves out what the
   const { list, albumTracks } = leftOut('bollywood', rows, new Set(['gggggggggga', 'asha herealready']));
   assert.equal(csv(list), 'artist,song,released,from,why\nAsha,Known,2020,Film,a video is known but not checked yet\nRekha,"Raat, Raat (Remix)",1958,Savera,no official video found\n');
   assert.equal(albumTracks, 0);
+  const why = (remark) => csv(leftOut('bollywood', [{ artist: 'Asha', song: 'Raat (Film)', released: '2020', status: 'left out', remark }]).list).split('\n')[1];
+  assert.equal(why('not found on the channels that were read'), 'Asha,Raat,2020,Film,no official video found');
+  assert.equal(why('its official video may not be played outside YouTube'), 'Asha,Raat,2020,Film,its official video may not be played outside YouTube');
   assert.equal(leftOut('anime', [{ artist: 'V6', song: 'X', released: '', status: 'no official video', remark: 'Inuyasha ED; searched' }]).list[0].from, 'Inuyasha ED');
   assert.equal(leftOut('kpop', [{ artist: 'EXO', song: 'Haka', released: '', status: 'no official video', remark: 'album track or recording' }]).albumTracks, 1);
 });
@@ -47,9 +50,9 @@ test('the marks of a wiki are taken off a name', () => {
 test('the page and the lists beside it say the same', async () => {
   const counts = JSON.parse(await read('docs/songs-left-out/counts.json')), text = await read('docs/songs-left-out.md');
   for (const side of Object.keys(counts)) {
-    const list = parseCsv(await read(`docs/songs-left-out/${side}.csv`)), open = list.filter((one) => one.why.startsWith('a video')).length;
-    assert.deepEqual({ none: list.length - open, open }, { none: counts[side].none, open: counts[side].open }, side);
-    assert.ok(text.includes(`| ${SIDES[side]} | ${counts[side].none.toLocaleString('en-US')} | ${counts[side].open.toLocaleString('en-US')} |`), side);
+    const list = parseCsv(await read(`docs/songs-left-out/${side}.csv`)), none = list.filter((one) => one.why === WHY.none).length, open = list.filter((one) => one.why === WHY.open).length;
+    assert.deepEqual({ none, open, other: list.length - none - open }, { none: counts[side].none, open: counts[side].open, other: counts[side].other }, side);
+    assert.ok(text.includes(`| ${SIDES[side]} | ${counts[side].none.toLocaleString('en-US')} | ${counts[side].open.toLocaleString('en-US')} | ${counts[side].other.toLocaleString('en-US')} |`), side);
   }
   assert.equal(page(counts, '2026-12-26').split('\n').length, text.split('\n').length, 'the page is the one the script writes');
 });

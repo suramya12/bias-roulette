@@ -6,8 +6,12 @@ Film stars, and the songs that were filmed on them. `entry.js` holds the setting
 |---|---|
 | `data/seeds.csv` | Edit this. A line for each song and star |
 | `data/picks.csv` | Edit this. Official videos somebody looked at: song, film, video, views, channel, day it came out, day of the check, title. They are taken without a search |
+| `data/credits.csv` | Edit this. Who sings in a video, where the list of the film has another version of the song, with the source |
+| `data/aliases.csv` | Edit this. Other spellings of stars, singers and films |
+| `data/confirmed.csv` | Edit this. Cards that look wrong to the rules of `npm run bollywood:resolve` and are right, with the source |
 | `data/data.json` | What the game loads. Written by `npm run bollywood:resolve` |
 | `data/portraits.json` | Written by `npm run bollywood:portraits`, which leaves out photos that no longer answer |
+| `new-videos.js` | Written by `npm run bollywood:resolve`: a card of an older video counts for the one that took its place |
 | `REVIEW.md` | Written by `npm run bollywood:resolve`: the songs, their videos, and what was not found |
 
 A song belongs to a star who is on screen in it, not to its singers. The singers and the composer stand under it.
