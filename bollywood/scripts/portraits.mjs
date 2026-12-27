@@ -4,15 +4,20 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { imageAnswers, keepPrevious } from './portrait-check.mjs';
+import { parseCSV, readAliases, renamePhotos } from './names.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache'); await mkdir(cache, { recursive: true });
-const seed = await readFile(join(root, 'data/seeds.csv'), 'utf8');
-const names = [...new Set(seed.split(/\r?\n/).slice(1).filter(Boolean).map(line => line.match(/^(?:STARS|VOICES),([^,]+),/)?.[1]).filter(Boolean))];
+// node portraits.mjs --names only moves the photos to the names of data/aliases.csv and asks nobody anything.
+const aliases = readAliases(parseCSV(await readFile(join(root, 'data/aliases.csv'), 'utf8')));
+const target = join(root, 'data/portraits.json');
+const previous = renamePhotos(JSON.parse(await readFile(target, 'utf8').catch((e) => { if (e.code === 'ENOENT') return '{}'; throw e; })), aliases);
+if (process.argv.includes('--names')) { await writeFile(target, JSON.stringify(previous)); process.exit(); }
+const names = [...new Set(parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).filter(r => /^(?:STARS|VOICES)$/.test(r.deck)).map(r => aliases.star(r.name, r.film)))];
 const strip = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const fold = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const article = { Govinda: 'Govinda (actor)', Mukesh: 'Mukesh (singer)', Shaan: 'Shaan (singer)', KK: 'KK (singer)',
-  'Kareena Kapoor Khan': 'Kareena Kapoor', 'Aishwarya Rai Bachchan': 'Aishwarya Rai', 'Raashi Khanna': 'Raashii Khanna', Tabu: 'Tabu (actress)', 'Chitrangda Singh': 'Chitrangada Singh',
+  'Kareena Kapoor Khan': 'Kareena Kapoor', 'Aishwarya Rai Bachchan': 'Aishwarya Rai', Tabu: 'Tabu (actress)', 'Chitrangda Singh': 'Chitrangada Singh',
   'Sharvari': 'Sharvari Wagh',
   'Jannat Zubair': 'Jannat Zubair Rahmani',
   'Mumtaz': 'Mumtaz (Indian actress)',
@@ -20,8 +25,6 @@ const article = { Govinda: 'Govinda (actor)', Mukesh: 'Mukesh (singer)', Shaan: 
   'Mandakini': 'Mandakini (actress)',
   'Simran': 'Simran (actress)',
   'Rambha': 'Rambha (actress)',
-  'Neetu Singh': 'Neetu Kapoor',
-  'Tina Munim': 'Tina Ambani',
   'Tania': 'Tania (actress)',
 };
 const AGENT = 'music-catalogue-check/1.0';
@@ -48,7 +51,7 @@ const files = new Map(), missing = [];
 for (const [i, name] of names.entries()) {
   const summary = await json(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent((article[name] ?? name).replace(/ /g, '_'))}?redirect=true`);
   const source = summary?.originalimage?.source?.split('?')[0];
-  if (summary?.type !== 'standard' || !fold(summary.title ?? '').includes(fold((article[name] ?? name).replace(/ \(.*/, ''))) || !/\b(?:actor|actress|singer|musician|composer)\b/i.test(summary.description ?? '') || /\b(?:band|group|duo|album|song|record label)\b/i.test(summary.description ?? '') || !source?.includes('/wikipedia/commons/')) missing.push(`${name}: no matching Commons lead portrait`);
+  if (summary?.type !== 'standard' || !fold(summary.title ?? '').includes(fold((article[name] ?? name).replace(/ \(.*/, ''))) || !/\b(?:actor|actress|singer|musician|composer|dancer)\b/i.test(summary.description ?? '') || /\b(?:band|group|duo|album|song|record label)\b/i.test(summary.description ?? '') || !source?.includes('/wikipedia/commons/')) missing.push(`${name}: no matching Commons lead portrait`);
   else {
     const file = decodeURIComponent(source.includes('/thumb/') ? source.split('/').slice(-2, -1)[0] : source.split('/').pop());
     if (/\.(?:jpe?g|png)$/i.test(file) && !/signature|logo|wax|memorial/i.test(file)) files.set(name, file); else missing.push(`${name}: lead image unsuitable`);
@@ -72,8 +75,6 @@ for (const [name, file] of files) {
   else missing.push(`${name}: no usable unique Commons file`);
 }
 // A photo that was there stays as long as it answers, and no photo goes out that does not.
-const target = join(root, 'data/portraits.json');
-const previous = JSON.parse(await readFile(target, 'utf8').catch((e) => { if (e.code === 'ENOENT') return '{}'; throw e; }));
 const result = await keepPrevious({ names, found: out, previous, answers: (url) => imageAnswers(url, AGENT) });
 for (const name of result.dead) missing.push(`${name}: the photo does not answer`);
 Object.keys(out).forEach((name) => delete out[name]); Object.assign(out, result.portraits);

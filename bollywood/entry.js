@@ -6,9 +6,9 @@ start({
   side: 'bollywood', label: 'Bollywood', noun: 'star', storage: 'bolly',
   chartMethod: 'Ranked by official video views.',
   pool: DECKS.bollywood.pool,
-  prepare: (song) => { song.by = (song.singers || []).join(' · '); },
+  prepare: (song) => { song.by = (song.singers || []).join(' · ') || song.by || ''; },
   songModel: (s) => ({
-    kind: 'song', id: s.id, title: s.t, by: [s.film, s.year].filter(Boolean).join(' \u00B7 '), detail: (s.singers || []).join(' \u00B7 '), img: videoThumbnail(s.id), yt: true,
+    kind: 'song', id: s.id, title: s.t, by: [s.film, s.year].filter(Boolean).join(' \u00B7 '), detail: s.by, img: videoThumbnail(s.id), yt: true,
   }),
   artistModel: (a, portrait, songs) => ({
     kind: 'artist', id: a.name, title: a.name, by: 'Star', portrait,
