@@ -202,3 +202,11 @@ test('songs that a remark about dubs and versions had kept out are on the wheels
     assert.ok(s.stars.includes(star) && data.artists.some((a) => a.name === star && a.songs.includes(id)), `${id}: ${star}`);
   }
 });
+
+test('the page finds every file it asks for, on this computer and online', async () => {
+  const online = JSON.parse(await readFile(file('site-files.json'), 'utf8')), server = await readFile(file('scripts/serve.mjs'), 'utf8');
+  const asked = [...(await readFile(file('bollywood/entry.js'), 'utf8')).matchAll(/^import (?:.* from )?'\.\/(.+?)'/gm)].map((m) => `bollywood/${m[1]}`);
+  assert.ok(asked.includes('bollywood/new-videos.js'));
+  for (const name of asked) assert.ok(online.includes(name), name);
+  assert.match(server, /read\('site-files\.json'\)/, 'the local server publishes the same list');
+});
