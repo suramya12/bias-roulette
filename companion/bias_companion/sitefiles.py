@@ -37,7 +37,8 @@ def find_site(explicit: str | None = None) -> Path:
     for root in [Path(explicit)] if explicit else [here.parents[1], here / "site"]:
         if (root / "site-files.json").is_file() and (root / "index.html").is_file():
             return root.resolve()
-    raise FileNotFoundError("Could not find the game files. Pass --site with the bias-roulette folder.")
+    raise FileNotFoundError("Could not find the game files. From a release, unpack the site zip and the companion zip into the same folder. "
+                            "Otherwise pass --site with the bias-roulette folder.")
 
 
 class Site:

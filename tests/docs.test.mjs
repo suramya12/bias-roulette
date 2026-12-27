@@ -165,6 +165,36 @@ test('the README says where My wheel and Decide together are, in the words on th
   assert.match(newest(read('CHANGELOG.md')).text.split('\n').find((one) => /\*\*My wheel\.\*\*/.test(one)) ?? '', /first spin/, 'CHANGELOG.md');
 });
 
+/** Command lines of the companion's README that do not run as written, when its environment is not activated and the shell is Windows' cmd. */
+export function unrunnable(markdown) {
+  const out = [];
+  for (const [, , kind, block] of markdown.matchAll(BLOCK)) {
+    const at = kind.trim() === 'bat' ? '.venv\\Scripts\\' : '.venv/bin/';
+    for (const line of block.split('\n').filter(Boolean)) {
+      if (/^(?:cd \w+|node [\w./]+|python3? -m venv \.venv)$/.test(line)) continue;
+      if (!line.startsWith(`${at}python `) && !line.startsWith(`${at}bias-companion `)) out.push(`not in the environment: ${line}`);
+      if (/\s#/.test(line)) out.push(`cmd takes a comment for arguments: ${line}`);
+    }
+  }
+  for (const [, words] of withoutBlocks(markdown).matchAll(/`((?:bias-companion|python3?|pip) [^`]+)`/g)) out.push(`not in the environment: ${words}`);
+  return out;
+}
+
+test("every command in the companion's README runs as it is written", () => {
+  assert.deepEqual(unrunnable(read('companion/README.md')), []);
+  const good = '```bat\ncd companion\npython -m venv .venv\n.venv\\Scripts\\bias-companion serve\n```\n```bash\n.venv/bin/python -m pytest\n```\n`bias-companion`\n';
+  assert.deepEqual(unrunnable(good), []);
+  for (const bad of ['```bash\nbias-companion list\n```\n', '```bat\n.venv/bin/bias-companion list\n```\n', '```bash\n.venv\\Scripts\\python -m pytest\n```\n', '```bat\n.venv\\Scripts\\bias-companion list a  # search\n```\n', 'Run `bias-companion serve`.\n']) {
+    assert.equal(unrunnable(bad).length, 1, bad);
+  }
+});
+
+test("the companion's README says that a release needs both of its archives in one folder", () => {
+  const text = read('companion/README.md'), start = text.slice(text.indexOf('\n## Start it'), text.indexOf('```'));
+  assert.match(start, /does not run without the game/);
+  assert.match(start, /`-site\.zip`.*`-companion\.zip`.*unpack both into the same folder/, 'before the first command');
+});
+
 // "npm run x -- --option" hands the option to the last program of the line only: "a && b" would leave a without it, and say nothing.
 test('every npm command is one program, so that its options reach it', () => {
   assert.deepEqual(Object.entries(repo.scripts).filter(([, line]) => /[&|;]/.test(line)), []);

@@ -3,9 +3,9 @@
 // .github/workflows/release.yml runs it for every v* tag. By hand it is a rehearsal: it publishes nothing.
 //
 //   bias-roulette-2.0.0-site.zip        the built site: serve the folder with any web server
-//   bias-roulette-2.0.0-companion.zip   the companion's source; unpack it in the same place as the site
+//   bias-roulette-2.0.0-companion.zip   the companion's source; it runs only when unpacked into the same folder as the site
 //   SHA256SUMS.txt                      check with: sha256sum -c SHA256SUMS.txt
-//   notes.md                            this version's part of CHANGELOG.md
+//   notes.md                            this version's part of CHANGELOG.md, and what each of these files is for
 //
 // OUTPUT_FOLDER is new, empty, or holds an earlier release, which is replaced. Any other folder is refused and left as it is.
 import { execFileSync } from 'node:child_process';
@@ -25,6 +25,14 @@ export function notesFor(changelog, version) {
   if (!notes) throw new Error(`CHANGELOG.md has no text under "## ${version}".`);
   return notes + '\n';
 }
+
+/** The end of the release notes. Whoever downloads the companion reads here, before unpacking it, that it needs the site too. */
+export const aboutFiles = (version) => `
+### Files
+- \`bias-roulette-${version}-site.zip\`: the game. Serve its folder with any web server.
+- \`bias-roulette-${version}-companion.zip\`: the optional companion. It does not run without the game: unpack both zips into the same folder, then follow \`companion/README.md\` in it.
+- \`SHA256SUMS.txt\`: the checksums of both.
+`;
 
 /** A tag names the version that package.json and Settings show. */
 export function checkVersion(tag, { packageJson, versionJs }) {
@@ -52,7 +60,7 @@ const git = (args, env, input) => execFileSync('git', ['-c', 'core.autocrlf=fals
 async function main([tag, target = '.cache/release']) {
   const read = (file) => readFile(path.join(root, file), 'utf8');
   const version = checkVersion(tag, { packageJson: await read('package.json'), versionJs: await read('src/version.js') });
-  const notes = notesFor(await read('CHANGELOG.md'), version);
+  const notes = notesFor(await read('CHANGELOG.md'), version) + aboutFiles(version);
   const output = path.resolve(root, target);
   await earlierRelease(output); // before the build, so that a wrong folder is refused at once
   if (git(['status', '--porcelain', '--untracked-files=no'])) throw new Error('There are changes that are not committed. A release holds only what is in the commit.');

@@ -1,4 +1,6 @@
 import json
+import re
+import shlex
 import socket
 import sqlite3
 import sys
@@ -33,6 +35,15 @@ def test_help_shows_examples(capsys):
             cli.main([command, "--help"])
         out = capsys.readouterr().out
         assert end.value.code == 0 and f"examples:\n  bias-companion {command}" in out
+
+
+def test_the_commands_in_the_readme_are_known_to_the_program():
+    text = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    lines = re.findall(r"^\.venv(?:\\Scripts\\|/bin/)bias-companion (.+)$", text, re.M)
+    assert len(lines) >= 10
+    for line in lines:
+        args = cli._parser().parse_args(shlex.split(line))  # ends the test when an option or command is wrong
+        assert args.command != "list" or "#" not in args.search, f"{line}: cmd has no comments, so these are words to search for"
 
 
 def test_get_saves_and_list_finds_it(run, tmp_path):

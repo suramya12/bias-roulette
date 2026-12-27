@@ -298,7 +298,7 @@ The comment at the top of [`pop/src/modes.js`](pop/src/modes.js) describes all o
 ## Make a release
 
 1. Set the version: `npm version 2.1.0 --no-git-tag-version`, and the same number in `src/version.js`.
-2. In `CHANGELOG.md`, turn "Unreleased" into `## 2.1.0 (2027-02-01)`. That part becomes the text of the release. **The date stands there and nowhere else**: if the day changes, change that line.
+2. In `CHANGELOG.md`, turn "Unreleased" into `## 2.1.0 (2027-02-01)`. That part becomes the text of the release; what each file of the release is for is added below it. **The date stands there and nowhere else**: if the day changes, change that line.
 3. Commit, and rehearse: `npm run release v2.1.0`. It writes the files of the release to `.cache/release` and publishes nothing.
 4. Merge to `main`. When all checks have passed, GitHub puts the site online (Settings, Pages, Source: "GitHub Actions").
 5. Push the tag `v2.1.0`. GitHub runs the checks again and prepares a draft under Releases. Read it, then publish it.

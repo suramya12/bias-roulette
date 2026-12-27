@@ -12,7 +12,12 @@ You need:
 - [ffmpeg](https://ffmpeg.org/download.html), which also brings ffprobe
 - [Deno](https://docs.deno.com/runtime/getting_started/installation/) 2.3 or newer, or [Node.js](https://nodejs.org/) 22 or newer
 
-In a clone of this repository, on Windows:
+The companion does not run without the game. Get both in one of these ways:
+
+- **A clone of this repository** has both.
+- **From a [release](https://github.com/suramya12/bias-roulette/releases):** download the zip that ends in `-site.zip` and the one that ends in `-companion.zip`, and unpack both into the same folder. You then have one folder, `bias-roulette-` and the version, with `index.html` and `companion` in it. If your computer made two folders, move `companion` and `site-files.json` from the one into the other, beside `index.html`.
+
+In that folder, on Windows:
 
 ```bat
 cd companion
@@ -34,6 +39,8 @@ python3 -m venv .venv
 
 `doctor` says what is missing. `serve` opens the game at `http://localhost:5190`. The link it prints is new at every start, and only a browser that opened it can use the companion.
 
+All commands on this page start in the folder `companion`. Where the program or the game says only `bias-companion`, write `.venv\Scripts\bias-companion` on Windows and `.venv/bin/bias-companion` on macOS and Linux.
+
 ## In the game
 
 - **Save song** is under the player, with the format beside it.
@@ -45,23 +52,46 @@ Songs go to `Music/Bias Roulette`, one folder for each side of the game. `--libr
 
 ## Command line
 
-```bash
-bias-companion get https://youtu.be/SkVqJ1SGeL0                # audio, M4A
-bias-companion get SkVqJ1SGeL0 --audio mp3                     # or opus
-bias-companion get SkVqJ1SGeL0 --video 1080                    # 480, 720, 1080, 1440 or 2160
-bias-companion list llamigos                                   # search what you saved
-bias-companion list --unsaved                                  # what failed, and why
-bias-companion doctor --online                                 # does YouTube answer today?
+On Windows:
+
+```bat
+.venv\Scripts\bias-companion get https://youtu.be/SkVqJ1SGeL0
+.venv\Scripts\bias-companion get SkVqJ1SGeL0 --audio mp3
+.venv\Scripts\bias-companion get SkVqJ1SGeL0 --video 1080
+.venv\Scripts\bias-companion list llamigos
+.venv\Scripts\bias-companion list --unsaved
+.venv\Scripts\bias-companion doctor --online
 ```
 
-The example is an open film of the Blender Foundation (CC BY). `bias-companion COMMAND --help` shows every option.
+On macOS and Linux:
+
+```bash
+.venv/bin/bias-companion get https://youtu.be/SkVqJ1SGeL0
+.venv/bin/bias-companion get SkVqJ1SGeL0 --audio mp3
+.venv/bin/bias-companion get SkVqJ1SGeL0 --video 1080
+.venv/bin/bias-companion list llamigos
+.venv/bin/bias-companion list --unsaved
+.venv/bin/bias-companion doctor --online
+```
+
+- `get` saves a video as audio in M4A. `--audio` takes `mp3` or `opus` instead, and `--video` a height: 480, 720, 1080, 1440 or 2160. The example is an open film of the Blender Foundation (CC BY).
+- `list` searches what you saved. `list --unsaved` shows what failed, and why.
+- `doctor --online` also asks whether YouTube answers today.
+
+`--help` after `get`, `list`, `serve` or `doctor` shows every option.
 
 ## When YouTube refuses
 
-YouTube changes often, and [yt-dlp](https://github.com/yt-dlp/yt-dlp), which does the downloading, follows with a new version. If songs that used to work fail, update it and try again:
+YouTube changes often, and [yt-dlp](https://github.com/yt-dlp/yt-dlp), which does the downloading, follows with a new version. If songs that used to work fail, update it and try again. On Windows:
+
+```bat
+.venv\Scripts\python -m pip install --upgrade "yt-dlp[default]"
+```
+
+On macOS and Linux:
 
 ```bash
-.venv/bin/python -m pip install --upgrade "yt-dlp[default]"      # Windows: .venv\Scripts\python
+.venv/bin/python -m pip install --upgrade "yt-dlp[default]"
 ```
 
 The companion never updates anything by itself. `doctor` prints this command for your computer.
@@ -84,21 +114,40 @@ It never reads browser cookies, never signs in, and never gets around copy prote
 
 ## Take it to a computer without this repository
 
-```bash
-python companion/scripts/bundle.py
+On Windows:
+
+```bat
+.venv\Scripts\python scripts/bundle.py
 ```
 
-This writes a package with the game inside to `companion/dist`. Install it there with `python -m pip install FILE`, then run `bias-companion serve`. It is for your own computers: the game's artwork, photos and song data are not covered by the code's licence.
+On macOS and Linux:
+
+```bash
+.venv/bin/python scripts/bundle.py
+```
+
+This writes a package with the game inside, a `.whl` file, to `companion/dist`. On the other computer, make a folder `companion` with an environment as under [Start it](#start-it), but install that file: write its name in place of `-e .`. The other commands stay the same. It is for your own computers: the game's artwork, photos and song data are not covered by the code's licence.
 
 ## Tests
 
-In the folder `companion`, with the environment from above (on Windows `.venv\Scripts\python`):
+They need a clone. On Windows:
+
+```bat
+.venv\Scripts\python -m pip install -e ".[test]"
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m pytest -m real
+node tests/browser.mjs
+```
+
+On macOS and Linux:
 
 ```bash
 .venv/bin/python -m pip install -e ".[test]"
-.venv/bin/python -m pytest                        # 3 minutes, no network: a stand-in does the download
-.venv/bin/python -m pytest -m real                # downloads the open film from YouTube, about 30 MB
-node tests/browser.mjs                            # the buttons in Chrome
+.venv/bin/python -m pytest
+.venv/bin/python -m pytest -m real
+node tests/browser.mjs
 ```
 
-The last one takes the `python` of your computer. `PYTHON` names another one, for example the one in `.venv`.
+- `pytest` takes 3 minutes and needs no network: a stand-in does the download.
+- `pytest -m real` downloads the open film from YouTube, about 30 MB.
+- `tests/browser.mjs` tries the buttons in Chrome. It takes the `python` of your computer. `PYTHON` names another one, for example the one in `.venv`.

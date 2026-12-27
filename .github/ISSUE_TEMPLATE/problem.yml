@@ -33,7 +33,7 @@ body:
     id: device
     attributes:
       label: Device, browser and version of the game
-      description: The version is at the end of Settings in the game. For the companion, add what "bias-companion doctor" prints.
+      description: The version is at the end of Settings in the game. For the companion, add what its command "doctor" prints. Its README shows how to start it.
       placeholder: iPhone 15, Safari 26, version 2.0.0
     validations:
       required: true

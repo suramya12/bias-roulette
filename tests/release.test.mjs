@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkVersion, earlierRelease, notesFor } from '../scripts/release.mjs';
+import { aboutFiles, checkVersion, earlierRelease, notesFor } from '../scripts/release.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -24,6 +24,12 @@ test('release notes are the text under the version in the changelog, and nothing
   assert.equal(notesFor(changelog, '2.0.0'), '### New\n- Cups.\n');
   assert.equal(notesFor(changelog, '1.2.0'), '- Older.\n');
   for (const version of ['2.0', '3.0.0', '1.1.1']) assert.throws(() => notesFor(changelog, version), /has no text under/);
+});
+
+test('the release notes say that the companion needs both archives in one folder', () => {
+  const line = aboutFiles('2.0.0').split('\n').find((one) => one.includes('`bias-roulette-2.0.0-companion.zip`')) ?? '';
+  assert.match(line, /does not run without the game: unpack both zips into the same folder/);
+  assert.match(aboutFiles('2.0.0'), /`bias-roulette-2\.0\.0-site\.zip`/);
 });
 
 test('package.json, package-lock.json, src/version.js and the changelog name the same version', async () => {

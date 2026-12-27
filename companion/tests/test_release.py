@@ -6,6 +6,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -102,6 +103,27 @@ def test_the_companion_serves_the_files_of_the_site_archive_and_no_others(releas
     assert [name for name in refused if name not in NEVER and Path(name).suffix in TYPES] == []
     for name in ("site-files.json", "companion/pyproject.toml", "companion/bias_companion/web/companion.js", *NEVER):
         assert site.read(f"/{name}") is None
+
+
+def test_the_companion_starts_from_both_archives_in_one_folder_and_says_so_when_the_site_is_missing(tmp_path, release):
+    """What somebody does who downloads the release: the companion of the archive looks for the game by itself."""
+    root = release[0]
+    made = root.parent.parent / "out"
+    with zipfile.ZipFile(made / f"{root.name}-companion.zip") as archive:
+        archive.extractall(tmp_path)
+
+    def look(folder):
+        code = "from bias_companion import sitefiles; print(sitefiles.__file__); print(sitefiles.find_site())"
+        return subprocess.run([sys.executable, "-X", "utf8", "-c", code], cwd=folder / "companion", capture_output=True, text=True, encoding="utf-8")
+
+    alone, both = look(tmp_path / root.name), look(root)
+    where = "unpack the site zip and the companion zip into the same folder"
+    assert alone.returncode == 1 and str(tmp_path) in alone.stdout and where in alone.stderr
+    assert both.returncode == 0 and Path(both.stdout.splitlines()[1]) == root.resolve()
+    notes = (made / "notes.md").read_text(encoding="utf-8")
+    assert "unpack both zips into the same folder" in notes
+    for part in ("site", "companion"):
+        assert f"`{root.name}-{part}.zip`" in notes and (made / f"{root.name}-{part}.zip").is_file(), "the notes name the files that are there"
 
 
 def test_a_page_of_the_build_does_not_ask_for_the_offline_worker_here(tmp_path, release):
