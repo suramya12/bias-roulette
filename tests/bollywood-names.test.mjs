@@ -107,6 +107,8 @@ test('the singer is who sings, not who is on screen', () => {
     'B5r_Z6sot1c': ['Shaan', 'Shreya Ghoshal'], 'hguCl0Z8-0Q': ['Alka Yagnik', 'Kumar Sanu'], 'dT-8bORRsrU': ['Jaishree Shivram'], ramWhUINlfQ: ['Sonu Nigam', 'Alka Yagnik'], '5iaBnk7GV4o': ['Kumar Sanu', 'Devki Pandit'],
     qdWrh00pLqw: ['Abhijeet Bhattacharya', 'Udit Narayan', 'Kavita Krishnamurthy', 'Sapna Mukherjee'], '0DOOnuChLF0': ['Abhijeet Bhattacharya', 'Poornima'], Gsl8Y11HsVo: ['Vinod Rathod', 'Udit Narayan', 'Sadhana Sargam'],
     LyT0TDK70zA: ['Alka Yagnik'], xwtd3pXuuGw: ['Udit Narayan', 'Bela'], CSzh_6Kjjxc: ['Mohammed Aziz'], AVEfqGEILTA: ['Kishore Kumar', 'Asha Bhosle', 'Bappi Lahiri', 'Amit Kumar', 'Vijay Vandict'],
+    // The title of these three names the composer, the director and the film.
+    '3ZM61CrN42E': ['Akhil'], '2BZz-mLNw6E': ['P. Susheela', 'S. P. Balasubrahmanyam'], BcA53r7e_UI: ['Sooraj Santhosh', 'Pranavi'],
     // These two do sing.
     Zp6eB612Scs: ['Shraddha Kapoor'], QPGmwRNkffc: ['Ranveer Singh'],
   })) assert.deepEqual(byId.get(id).singers, singers, `${id} ${byId.get(id).t}`);
