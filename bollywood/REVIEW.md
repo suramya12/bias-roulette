@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 15432 / 15432; resolved 15301; flagged 2; dropped 131.
+Processed 15430 / 15430; resolved 15299; flagged 2; dropped 131.
 Artists: stars 370; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -14415,10 +14415,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Jab Se Hai Seekha Dil Ne | Uff\! Yeh Mohabbat: pK8SxRQmBdc | Ishtar Music | Jab Se Hai Seekha Dil Ne \(Uff Yeh Mohabbat\)
 - Chaha Tha Tumhe | Hathyar: hspaXD0b1aw | Ishtar Music | Chaha Tha Tumhe \(Hathyar\)
 - Jadugar Jadugar | Chand Sa Roshan Chehra: \_WFYnpJ4dqs | T-Series Bollywood Classics | Jadugar Jadugar Full Video Song \| Chand Sa Roshan Chehra \(2005\) \| Udit Narayan, Sunidhi Chauhan
-- Kuchh To Hua Hai | Jaane Hoga Kya: rOcJpb93WUI | T-Series | Kuchh To Hua Hai \[Full Song\] Jaane Hoga Kya
 - Meri Chhat Pe Aaya Karo | Uff\! Yeh Mohabbat: ySf17StrKfY | Ishtar Music | Meri Chhat Pe Aaya Karo \(Uff Yeh Mohabbat\)
 - Chori Chori Aankh | Beti No.1: qIzCOr3c6P4 | T-Series | Chori Chori Aankh Ladi \(Full Song\) Film - Beti No.1
-- Bechaniyan Badhne Lagi | Jaane Hoga Kya: B5As\_tpU1ss | T-Series | Bechaniyan Badhne Lagi \[Full Song\] Jaane Hoga Kya
 - Jhoola Baahon Ka | Doli Saja Ke Rakhna: Hzmdr1xmUP4 | T-Series | Jhoola Baahon Ka-1 \(Full Song\) Film - Doli Saja Ke Rakhna
 - Din Dhal Gaya Hai Abto Jane Do Yaar | Dil Tera Diwana: VVzZ1C2UiUE | Ishtar Music | Din Dhal Gaya Hai Ab To Jaane Do Yaar \| Dil Tera Diwana \| Lyrical Video \| Udit Narayan \| Alka Yagnik
 - Deewani Deewani | Uff\! Yeh Mohabbat: ib11q1hBeu4 | Ishtar Music | Deewani Deewani \(Uff Yeh Mohabbat\)
