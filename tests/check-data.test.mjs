@@ -24,6 +24,12 @@ test('each mistake is found, once, and says which song or name it is', () => {
     'names: "One" \\(aaaaaaaaaaa\\) does not say whose it is': (d) => { delete d.songs[0].by; },
     'names: Ann is there twice': (d) => { d.artists.push({ ...d.artists[0] }); },
     'names: Ben has a song that is not in the list: ddddddddddd': (d) => { d.artists[1].songs.push('ddddddddddd'); },
+    'names: "}" is no name: aaaaaaaaaaa and 1 more$': (d) => { d.songs[0].singers = ['Ann', '}']; d.songs[1].stars = ['}']; },
+    'names: "–" is no name: aaaaaaaaaaa$': (d) => { d.songs[0].stars = ['–']; },
+    'names: "Humming\\)" is no name: aaaaaaaaaaa$': (d) => { d.songs[0].singers = ['Ann', 'Humming)']; },
+    'names: "Iyer \\(Chorus" is no name': (d) => { d.songs[0].singers = ['Iyer (Chorus']; },
+    'names: "Ann \\(1\\]" is no name': (d) => { d.songs[0].by = 'Ann (1]'; },
+    'names: somebody on the list is called ""': (d) => { d.artists.push({ name: '', songs: [ids[0]] }); },
     'cards: not on the dial any more: Ben': (d) => { d.artists[1].main = false; },
   };
   for (const [said, change] of Object.entries(mistakes)) {
@@ -35,10 +41,26 @@ test('each mistake is found, once, and says which song or name it is', () => {
   assert.deepEqual(problems((d) => { d.songs = d.songs.slice(0, 2); d.artists[1].songs = [ids[0]]; }, {}, { ccccccccccc: 'the video was taken down' }), [], 'unless somebody wrote down why');
 });
 
+test('names with digits, brackets and other scripts are names', () => {
+  for (const name of ['22/7', '310', 'IU (이지은)', '이지은', 'P!nk', 'Will.i.am', 'A. R. Rahman', 'f(x)', '(G)I-DLE']) assert.deepEqual(problems((d) => { d.songs[0].by = name; }), [], name);
+});
+
+test('an entry that is not there at all is named, and the rest is looked at', () => {
+  assert.match(problems((d) => { delete d.artists[1].songs; }).join(), /pop: names: Ben has no list of songs/);
+  const found = problems((d) => { d.songs[0].t = 'One M/V'; }, { Ann: null });
+  assert.equal(found.length, 2);
+  assert.match(found.join(), /"One M\/V".*photos: Ann has an empty entry$/);
+});
+
+test('a photo from a place the page may not load from is found', () => {
+  for (const img of ['https://example.com/a.jpg', 'http://upload.wikimedia.org/a.jpg', 'a.jpg']) assert.match(problems(() => {}, { Ann: { ...photo, img } }).join(), /photos: the page may not load the one of Ann from /, img);
+});
+
 test('a title is the name of the song, and names of songs are left alone', () => {
   const said = (t) => problems((d) => { d.songs[0].t = t; }).length;
-  for (const t of ['One (Official Video)', 'One (Official Music Video)', 'One [Official MV]', 'One M/V', 'One (Lyric Video)', 'One (Official Lyric Video)', 'One - Official HD Video', 'One (Audio)', 'One | Full Video', 'One (Dance Video)', 'ONE MV', 'One | T-Series', 'One - Topic', 'AnnVEVO']) assert.equal(said(t), 1, t);
-  for (const t of ['Video Games', 'Official Girl', "This One's for You (Official Song UEFA EURO 2016)", 'Video Killed the Radio Star', 'Music', 'Lyrics to Go', 'Topic', 'Video Phone (Extended Remix)', 'Audio', 'Poet | Artist', 'Full Moon (Remix)', 'Shakira: Bzrp Music Sessions, Vol. 53/66']) assert.equal(said(t), 0, t);
+  for (const t of ['One (Official Video)', 'One (Official Music Video)', 'One [Official MV]', 'One M/V', 'One (Lyric Video)', 'One (Official Lyric Video)', 'One - Official HD Video', 'One (Audio)', 'One | Full Video', 'One (Dance Video)', 'ONE MV', 'One | T-Series', 'One - Topic', 'AnnVEVO',
+    'One (Official Song)', 'One | Official Song', 'One Lyric Video', 'One - Lyrical Video', 'One | Music Video', 'One - Music Video', 'One (Official Performance)']) assert.equal(said(t), 1, t);
+  for (const t of ['Video Games', 'Official Girl', "This One's for You (Official Song UEFA EURO 2016)", 'Video Killed the Radio Star', 'Music', 'Lyrics to Go', 'Topic', 'Video Phone (Extended Remix)', 'Audio', 'Poet | Artist', 'Full Moon (Remix)', 'Music Video', 'Official Song', 'Shakira: Bzrp Music Sessions, Vol. 53/66']) assert.equal(said(t), 0, t);
 });
 
 test('a photo without its maker, licence or page is found', () => {
