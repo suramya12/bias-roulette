@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
-import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, tooEarly, wrongCard } from './names.mjs';
+import { actorsAmong, cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, tooEarly, wrongCard } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
@@ -20,7 +20,8 @@ const rows = seeds.map(r => ({
   singers: unique(cleanNames(r.singers).flatMap(n => aliases.singer(n).split(', '))).join(', '), composer: unique(cleanNames(r.composer).flatMap(n => aliases.singer(n).split(', '))).join(', '),
   picturised_on: unique(cleanNames(r.picturised_on).flatMap(n => aliases.star(n, r.film).split(', '))).join(', '),
 }));
-const sungBy = readCredits(await optional('data/credits.csv'), aliases.singer, unique(rows.filter(r => r.deck === 'STARS').map(r => r.name)));
+const creditRows = await optional('data/credits.csv'), sourced = new Set(creditRows.map(r => r.video));
+const sungBy = readCredits(creditRows, aliases.singer, unique(rows.filter(r => r.deck === 'STARS').map(r => r.name)));
 // Videos somebody checked by hand or by script: they win over a search. See readPicks.
 // They have no year, so a film with two spellings is looked up in the row of the song.
 const filmToday = new Map(seeds.map((r, i) => [`${foldText(r.song)}|${foldText(r.film)}`, rows[i].film]));
@@ -120,8 +121,20 @@ const starsOf = group => [...new Set(group.flatMap(r => r.picturised_on.split(',
 function credits(group, video) {
   const seed = group[0], { composer } = seed, stars = starsOf(group);
   const singers = sungBy(video, seed.singers.split(', ').filter(Boolean), stars);
+  return { singers, composer, stars, ...madeBy(singers, composer, stars) };
+}
+function madeBy(singers, composer, stars) {
   const by = singers.length ? '' : composer ? `${composer} (music)` : stars.length ? `${stars.slice(0, 3).join(', ')} (on screen)` : '';
-  return { singers, composer, stars, ...(by && { by }) };
+  return by && { by };
+}
+/** An actor whom the title of a video put among the singers goes, unless a source says who sings there. */
+function dropActors() {
+  const actor = actorsAmong(output.map(o => o.song));
+  for (const item of output) {
+    const { by, ...song } = item.song, singers = song.singers.filter(name => !actor(name));
+    if (sourced.has(song.id) || singers.length === song.singers.length) continue;
+    item.song = { ...song, singers, ...madeBy(singers, song.composer, song.stars) };
+  }
 }
 function entry(key, group, video) {
   const seed = group[0];
@@ -152,6 +165,7 @@ for (const [key, group] of groups) {
   if (!RETRY && oldResolved.some(l => l.startsWith(prefix(seed)))) { dropped.push({ seed, reason: 'Removed by hand after review.' }); continue; }
   todo.push([key, group]);
 }
+dropActors();
 refuseWrong();
 console.log(`${output.length} kept, ${dropped.length} still dropped, ${todo.length} to search`);
 for (const [index, [key, group]] of todo.entries()) {
@@ -183,6 +197,7 @@ for (const [index, [key, group]] of todo.entries()) {
   console.log(`${index + 1}/${todo.length}: ${seed.song} | ${seed.film}: ${found.length ? found[0].id : 'dropped'}`);
   await emit();
 }
+dropActors();
 refuseWrong();
 await emit();
 /** Stops at cards that cannot be right, all of them at once, before anything is written. A new song of a search is looked at with the rest at the end. */

@@ -1,6 +1,7 @@
 // The names of people in the lists of the Bollywood side.
 //   cleanNames(text)      singers or composers as a film's track list or a video's title gives them -> the names in them
 //   readCredits(rows)     data/credits.csv -> who sings on a video
+//   actorsAmong(songs)    who is an actor by the songs: often on screen, seldom named as a singer
 //   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name), film(name, year) }: the one name a person or a film has here
 //   plainFilm(name)      the film's name without the remark that tells two of one name apart
 //   wrongCard(card)       why a card cannot be right, or ''
@@ -70,6 +71,17 @@ export function readCredits(rows, singer = (name) => name, wheel = []) {
     known.set(video, [...new Set(cleanNames(singers).flatMap((name) => singer(name).split(', ')))]);
   }
   return (video, singers, stars = []) => known.get(video) ?? singers.filter((name) => !acts.has(key(name)) && !stars.some((star) => key(star) === key(name)));
+}
+
+/**
+ * songs ({ stars, singers }) -> the names of people who are on screen in three songs or more and sing in a third as many at most.
+ * Such a name among the singers was read from the title of a video, "Rajkumar, Mohd Rafi": it needs a row in credits.csv.
+ */
+export function actorsAmong(songs) {
+  const seen = new Map(), sung = new Map(), add = (map, names) => { for (const name of new Set(names.map(key))) map.set(name, (map.get(name) ?? 0) + 1); };
+  for (const { stars, singers } of songs) { add(seen, stars); add(sung, singers); }
+  const actors = new Set([...seen].filter(([name, times]) => times >= 3 && (sung.get(name) ?? 0) * 3 <= times).map(([name]) => name));
+  return (name) => actors.has(key(name));
 }
 
 const key = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

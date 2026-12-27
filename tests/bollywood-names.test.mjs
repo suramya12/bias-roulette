@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, renamePhotos, tooEarly, wrongCard } from '../bollywood/scripts/names.mjs';
+import { actorsAmong, cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, renamePhotos, tooEarly, wrongCard } from '../bollywood/scripts/names.mjs';
 import { createSavedCards } from '../pop/src/saved-cards.js';
 import { exportAll, importAll } from '../src/progress.js';
 import { RENAMED } from '../src/validation.js';
@@ -249,6 +249,9 @@ test('the singer is who sings, not who is on screen', () => {
     LyT0TDK70zA: ['Alka Yagnik'], xwtd3pXuuGw: ['Udit Narayan', 'Bela'], CSzh_6Kjjxc: ['Mohammed Aziz'], AVEfqGEILTA: ['Kishore Kumar', 'Asha Bhosle', 'Bappi Lahiri', 'Amit Kumar', 'Vijay Vandict'],
     // The title of these three names the composer, the director and the film.
     '3ZM61CrN42E': ['Akhil'], '2BZz-mLNw6E': ['P. Susheela', 'S. P. Balasubrahmanyam'], BcA53r7e_UI: ['Sooraj Santhosh', 'Pranavi'],
+    // The list had the singers of another song of the film, or people nobody names there.
+    KqZag2RnUEg: ['Alka Yagnik'], nbW31R2ReqQ: ['Alka Yagnik', 'Udit Narayan'], RFNmDyBKqk8: ['Shilpa Rao', 'Amitabh Bhattacharya', 'Amit Trivedi'], M43y1Hodn2c: ['Lata Mangeshkar', 'Mohammed Rafi'], xxDC0XXL1o0: ['Mohammed Rafi'],
+    wK9yImO5mPw: ['Sameera Bharadwaj'], EX8wARHSvp4: ['Alka Yagnik', 'Mohammed Aziz'], GA3E7t5RLTE: ['Shaan', 'Shreya Ghoshal', 'Jayesh Gandhi'], Op7Vi84KL6Q: ['Alka Yagnik', 'Sonu Nigam'], oFeaItjEr1A: ['Rajvir Jawanda'],
     // These two do sing.
     Zp6eB612Scs: ['Shraddha Kapoor'], QPGmwRNkffc: ['Ranveer Singh'],
   })) assert.deepEqual(byId.get(id).singers, singers, `${id} ${byId.get(id).t}`);
@@ -256,6 +259,18 @@ test('the singer is who sings, not who is on screen', () => {
   const credits = new Map(creditRows.map((r) => [r.video, r])), acts = new Set(data.artists.map((a) => a.name));
   for (const s of data.songs) if (s.singers.some((name) => acts.has(name) || s.stars.includes(name))) assert.ok(credits.has(s.id), `${s.id} ${s.t}: ${s.singers}`);
   for (const { video, song } of creditRows) assert.ok(byId.has(video), `credits.csv: ${song} is not in the game`);
+});
+
+test('an actor in the title of a video is not taken for its singer', () => {
+  const song = (stars, singers) => ({ stars, singers });
+  const actor = actorsAmong([song(['Rajkumar', 'Rekha'], ['Rajkumar', 'Mohammed Rafi']), song(['Rajkumar'], ['Asha Bhosle']), song(['Rajkumar'], ['Mohammed Rafi']),
+    song(['Diljit Dosanjh'], ['Diljit Dosanjh']), song(['Diljit Dosanjh'], ['Diljit Dosanjh']), song(['Diljit Dosanjh'], ['Shaan']), song(['Shaan'], ['Shaan'])]);
+  assert.ok(actor('Rajkumar') && actor('RAJKUMAR'));
+  assert.ok(!actor('Diljit Dosanjh'), 'he sings most of his songs');
+  assert.ok(!actor('Shaan') && !actor('Mohammed Rafi') && !actor('Rekha'), 'seldom or never on screen');
+  // In the game every such singer has a source.
+  const credits = new Set(creditRows.map((r) => r.video)), among = actorsAmong(data.songs);
+  for (const s of data.songs) if (s.singers.some(among)) assert.ok(credits.has(s.id), `${s.id} ${s.t}: ${s.singers}`);
 });
 
 test('the card of a star who has a new name stays: in the browser and in a backup', () => {
