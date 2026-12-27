@@ -401,15 +401,22 @@ const checks = {
       await page.go(site.url + at);
       await page.until(STARTED);
       assert.equal(await page.eval('window.fontThere'), 'Instrument Sans loaded', `${at}: the font is there before the text`);
-      // Rows of the chart that nobody has scrolled to are not laid out, and a few names in them hold a sign the font lacks.
-      await page.eval(`document.querySelectorAll('.top *, #hub *, .mode:not([hidden]) *').forEach((node) => { if (node.checkVisibility({ contentVisibilityAuto: true })) node.dataset.laidOut = ''; })`);
-      const { root: doc } = await page.cdp('DOM.getDocument');
-      const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
-      const { nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '[data-laid-out]' });
-      const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }, i) => fonts.map((font) => ({ ...font, node: nodeIds[i] })));
-      for (const font of used) if (!font.isCustomFont) font.familyName += `: ${(await page.cdp('DOM.getOuterHTML', { nodeId: font.node })).outerHTML}`;
-      assert.ok(used.length > 10, `${at}: text was looked at`);
-      assert.deepEqual([...new Set(used.filter((font) => !font.isCustomFont).map((font) => font.familyName))], [], at);
+      // Looked at again while there is hardly any text; a system font counts in every look.
+      const system = new Set();
+      let texts = 0, nodeIds = [];
+      for (let look = 0; look < 20 && texts <= 10; look++) {
+        if (look) await wait(250);
+        // Rows of the chart that nobody has scrolled to are not laid out, and a few names in them hold a sign the font lacks.
+        await page.eval(`document.querySelectorAll('.top *, #hub *, .mode:not([hidden]) *').forEach((node) => { if (node.checkVisibility({ contentVisibilityAuto: true })) node.dataset.laidOut = ''; })`);
+        const { root: doc } = await page.cdp('DOM.getDocument');
+        const { nodeId } = await page.cdp('DOM.querySelector', { nodeId: doc.nodeId, selector: 'body' });
+        ({ nodeIds } = await page.cdp('DOM.querySelectorAll', { nodeId, selector: '[data-laid-out]' }));
+        const used = (await Promise.all(nodeIds.map((node) => page.cdp('CSS.getPlatformFontsForNode', { nodeId: node })))).flatMap(({ fonts }, i) => fonts.map((font) => ({ ...font, node: nodeIds[i] })));
+        texts = used.length;
+        for (const font of used) if (!font.isCustomFont) system.add(`${font.familyName}: ${(await page.cdp('DOM.getOuterHTML', { nodeId: font.node })).outerHTML}`);
+      }
+      assert.ok(texts > 10, `${at}: text was looked at. ${nodeIds.length} nodes, ${texts} texts, the page says: ${await page.eval('document.body.innerText.slice(0, 200)')}`);
+      assert.deepEqual([...system], [], at);
     }
     const slow = await visitor.tab();
     await alone(slow);
