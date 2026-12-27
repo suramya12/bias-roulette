@@ -1,6 +1,6 @@
 # Video matches
 
-8538 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
+9280 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (8538)
+## All matches (9280)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -180,7 +180,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | 2PM | Without U | [2PM "Without U" M/V](https://youtu.be/pB4920B2l5g) | 2PM ✔ |  |
 | 2PM | ミダレテミナ | [2PM　『ミダレテミナ』](https://youtu.be/OexHh7uLOak) | 2PM Japan Official YouTube Channel | manual override |
 | 2YOON | 24/7 | [2YOON - '24/7' \(Official Music Video\)](https://youtu.be/kQwhjXE27XI) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
+| 3RACHA | Broken Compass | [3RACHA - 고장난 나침반 \(Broken Compass\) \(Prod. CB97\)](https://youtu.be/3xeeYG1n8XM) | 3RACHA | manual override |
 | 3RACHA | Matryoshka | [3RACHA - Matryoshka \(Prod. CB97\)](https://youtu.be/gnfcaRNvVik) | 3RACHA | manual override |
+| 3RACHA | SCENE STEALERS | [3RACHA - SCENE STEALERS \(Prod. CB97\)](https://youtu.be/OtlO8SzKlMs) | 3RACHA | manual override |
 | 3RACHA | WOW | [3RACHA - WOW \(Prod.  SPEARB\)](https://youtu.be/IocvwvcouBg) | 3RACHA | manual override |
 | 4MINUTE | Cold Rain | [4MINUTE - 추운 비 \(Cold Rain\)](https://youtu.be/ZT9zbZGB2gE) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
 | 4MINUTE | Crazy | [4MINUTE - '미쳐 \(Crazy\)' \(BTS: Music Video\)](https://youtu.be/2dqrEALFQaU) | United CUBE \(CUBE Entertainment Official YouTube Channel\) |  |
@@ -189,6 +191,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | 4MINUTE | Freestyle | [\[MV\] 4MINUTE\(포미닛\) \_ Freestyle](https://youtu.be/FtLsPH7SSIs) | 1theK \(원더케이\) | manual override |
 | 4MINUTE | Hate | [4MINUTE\(포미닛\) - 싫어\(Hate\) MV](https://youtu.be/D_F9HUTYnl0) | 4Minute 포미닛\(Official YouTube Channel\) ✔ |  |
 | 4MINUTE | Heart to Heart | [4MINUTE - 'Heart to Heart' \(Official Music Video\)](https://youtu.be/h97jt1XtnGQ) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
+| 4MINUTE | home run | [4minute \(포미닛\) - 홈런 home run Official M/V](https://youtu.be/iV2UN5sdG6U) | GENIE MUSIC | manual override |
 | 4MINUTE | Hot Issue | [\[MV\] 4minute \_ Hot Issue](https://youtu.be/kb4iKfnW2Yo) | 1theK \(원더케이\) ✔ |  |
 | 4MINUTE | HUH | [4MINUTE - 'HUH \(Hit Your Heart\)' \(Official Music Video\)](https://youtu.be/kRbIZtUS2Ag) | 4Minute 포미닛\(Official YouTube Channel\) ✔ |  |
 | 4MINUTE | I My Me Mine | [4MINUTE - 'I My Me Mine' \(Official Music Video\)](https://youtu.be/OGvwy3qhjDM) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
@@ -204,6 +207,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | 4MINUTE | What's Your Name? | [4MINUTE - '이름이 뭐예요? \(What's Your Name?\)' \(Official Music Video\)](https://youtu.be/H-IJWqIHioA) | 4Minute 포미닛\(Official YouTube Channel\) ✔ |  |
 | 4MINUTE | Whatcha Doin' Today | [포미닛 \(4MINUTE\) - '오늘 뭐해 \(Whatcha Doin' Today\)' \(Official Music Video\)](https://youtu.be/4xLFxfXWDUk) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
 | 4MINUTE | WHY | [4Minute - 'WHY' M/V](https://youtu.be/bqYWpzb65rE) | 4Minute 포미닛\(Official YouTube Channel\) | manual override |
+| 4MINUTE | 징글징글 | [포미닛\(4minute\) - 징글징글 \(Feat. 마리오,에이맨\)](https://youtu.be/DI3P0ATq97U) | STONE MUSIC | manual override |
 | 4Minute, BEAST, G.NA, BTOB, Roh Ji Hoon, Shin Ji Hoon, Apink & Huh Gak | Christmas Song | [\[MV\] 4minute, 비스트, 지나, 비투비, 노지훈, 김기리, 신지훈, Apink \(에이핑크\), 허각 \_ Christmas Song\(크리스마스 노래\)](https://youtu.be/dBCB4llnZRo) | 1theK \(원더케이\) | manual override |
 | 88rising & Jackson Wang | Fire to the Fuse | [Fire to the Fuse \(Ft. Jackson Wang\) \| Official Empyrean Music Theme - League of Legends x 88rising](https://youtu.be/okkAdMLVXkY) | League of Legends | manual override |
 | 8eight & Jessica | I love you | [8eight "I love you \(feat.Jessica\)" MV](https://youtu.be/_i99DG6AiLQ) | HYBE LABELS | manual override |
@@ -212,6 +216,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AB6IX & Reiley | Moonlight | [AB6IX, Reiley - Moonlight \[Lyric Video\] \(에이비식스, 라일리\)](https://youtu.be/mMdXLBxSTaM) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | AB6IX | 1, 2, 3 | [AB6IX \(에이비식스\) '1, 2, 3' PERFORMANCE M/V](https://youtu.be/Z1lTfeAozjI) | BRANDNEW MUSIC | manual override |
 | AB6IX | A Minute, A Second | [AB6IX \(에이비식스\) - 1분 1초 \(A Minute, A Second\) \[Music Video\]](https://youtu.be/1hRzRN2bs3k) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| AB6IX | Beautiful | [AB6IX \(에이비식스\) 'Beautiful' Special video \(Dear. ABNEW\)](https://youtu.be/Pl9V91K-qiE) | AB6IX | manual override |
 | AB6IX | BLIND FOR LOVE | [AB6IX \(에이비식스\) 'BLIND FOR LOVE' M/V](https://youtu.be/gKxTS22TdsQ) | BRANDNEW MUSIC ✔ |  |
 | AB6IX | BOTTOMS UP | [AB6IX \(에이비식스\) 'BOTTOMS UP' Official MV](https://youtu.be/pZxrtHizb98) | BRANDNEW MUSIC | manual override |
 | AB6IX | BREATHE | [AB6IX 'BREATHE' M/V](https://youtu.be/RMJFEvHvmD0) | BRANDNEW MUSIC ✔ |  |
@@ -221,6 +226,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AB6IX | CLOSE | [AB6IX \(에이비식스\) '감아 \(CLOSE\)' M/V](https://youtu.be/hV_d3cvOjvc) | BRANDNEW MUSIC ✔ |  |
 | AB6IX | Complicated | [AB6IX \(에이비식스\) 'Complicated \(Studio Version\) \[Amazon Music Original\]' Performance Video](https://youtu.be/Ynkx42KDdgg) | AB6IX | manual override |
 | AB6IX | Endless | [AB6IX \(에이비식스\) 'Endless' Special Video \| AB6IX, ABNEW — Our story is Endless](https://youtu.be/4dXh5YfGEQk) | AB6IX | manual override |
+| AB6IX | Fly Away | [AB6IX - "Fly Away" Music Video \(4K\)](https://youtu.be/Fgr5r1tv2kE) | AB6IX JAPAN OFFICIAL | manual override |
 | AB6IX | GEMINI | [AB6IX \(에이비식스\) - 'GEMINI' Official Music Video](https://youtu.be/FIf4qmrwRnY) | KLAP ENTERTAINMENT | manual override |
 | AB6IX | GRAB ME | [AB6IX \(에이비식스\) 'GRAB ME' M/V](https://youtu.be/nLoZiWdgPLc) | BRANDNEW MUSIC ✔ |  |
 | AB6IX | HOLLYWOOD | [AB6IX \(에이비식스\) 'HOLLYWOOD' PERFORMANCE M/V](https://youtu.be/a8t-GsnUHAk) | BRANDNEW MUSIC | manual override |
@@ -286,6 +292,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AHOF | Rendezvous | [AHOF\(아홉\) ‘그곳에서 다시 만나기로 해 \(Rendezvous\)’ Official MV](https://youtu.be/D2-G60fuW_4) | AHOF | manual override |
 | AHOF | RUN TO YOU | [AHOF\(아홉\) 'RUN TO YOU' Official MV](https://youtu.be/OhbMVYVNo40) | AHOF | manual override |
 | AHOF | Sugar High | [AHOF\(아홉\) 'Sugar High' Official Performance Video](https://youtu.be/dr0dDDDHPmg) | AHOF | manual override |
+| AHOF | The Little Star | [\[MV\] AHOF\(아홉\) \_ The Little Star\(소년, 무대 위로 넘어지다\) \(Intro\)](https://youtu.be/cfoAHyPRX84) | 1theK \(원더케이\) | manual override |
 | AHOF | The Universe | [AHOF\(아홉\) ‘파랑 학교, 초록 잔디, 빨간 운동화' Official MV](https://youtu.be/kbPY1ahu_xc) | AHOF | manual override |
 | Ailee & 2LSON | I'm in love | [\[MV\] Ailee\(에일리\), 2LSON\(투엘슨\) \_ I'm in love\(아임 인 러브\)](https://youtu.be/1s6K_R9B9Mc) | 1theK \(원더케이\) | manual override |
 | Ailee | Because It's Love | [\[돌아와요 아저씨 OST Part 4\] 에일리 \(Ailee\) - 사랑이니까 MV](https://youtu.be/WNnYniU9vgA) | STONE MUSIC | manual override |
@@ -322,7 +329,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Ailee | U & I | [\[MV\] Ailee\(에일리\) \_ U & I](https://youtu.be/wlALA9rF1gY) | 1theK \(원더케이\) | manual override |
 | Ailee | When This Rain Stops | [\[M/V\] 에일리\(Ailee\) - 그랬으면 좋겠네 :: 법대로 사랑하라\(The Law Cafe\) OST Part.3](https://youtu.be/AqTiUAtXH-0) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | Ailee | When We Were In Love | [\[최초공개\]에일리\(AILEE\) \_ 우리 사랑한 동안\(When We Were In Love\) M/V](https://youtu.be/iNGB1FaBvmc) | \[에일리 OFFICIAL\] aileemusic | manual override |
+| Ailee | 그저 바라본다 | [\[MV\] 에일리 - '그저 바라본다' 〈초콜릿〉 OST Part. 5 ♪](https://youtu.be/-m8hVLenxuw) | JTBC Drama | manual override |
 | Ailee | 기억 속으로 | [에일리\(AILEE\) 기억 속으로 \(영화 "간이역" OST\) M/V](https://youtu.be/XEnfE6JbI8U) | Rocket3 Entertainment | manual override |
+| Ailee | 단심가 | [에일리\(Ailee\) - 단심가 \(옥씨부인전 OST\) \[Special Clip\]](https://youtu.be/dF6ESwU5H78) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | Ailee | 파란봄 | [\[MV\] 에일리 - 파란봄 \(두니아~처음 만난 세계 OST Part.1\)](https://youtu.be/kmAjUvt02PM) | VLENDING 블렌딩 | manual override |
 | AKMU | 200% | [Akdong Musician\(AKMU\) - 200% M/V](https://youtu.be/0Oi8jDMvd_w) | AKMU | manual override |
 | AKMU | Be With You | [\[달의 연인 - 보보경심 려 OST Part 12\] 악동뮤지션 \(AKMU\) - Be With You](https://youtu.be/wWj1NWkDlfo) | STONE MUSIC | manual override |
@@ -356,6 +365,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AKMU | The Tree | [양희은 X 악동뮤지션 \(Yang Hee Eun X AKMU\) - 나무 \(The Tree\) MV](https://youtu.be/GLQTRlYyPco) | STONE MUSIC | manual override |
 | AKMU | Tictoc Tictoc Tictoc | [AKMU - '째깍 째깍 째깍 \(Tictoc Tictoc Tictoc\) \(with Beenzino\)' OFFICIAL VIDEO](https://youtu.be/VkMs8P1YYNs) | AKMU | manual override |
 | AKMU | 가나다같이 | [AKDONG MUSICIAN\(AKMU\) - '가나다같이' Special Video](https://youtu.be/uhUupQzFySw) | AKMU | manual override |
+| AL ROCCO & Jackson Wang | Bruce Lee | [Al Rocco X Jackson Wang 王嘉尔 - Bruce Lee 李小龙 \(Official Music Video\)](https://youtu.be/w4uMzmYaksg) | AL ROCCO | manual override |
 | Alan Walker, YUQI & JVKE | Fire\! | [Alan Walker, YUQI of \(G\)I-DLE, JVKE - Fire\! \(Official Music Video\)](https://youtu.be/rO1ANdXvdTg) | Alan Walker | manual override |
 | ALESSO & CHEN | Years | [\[STATION\] Alesso X CHEN 'Years' MV](https://youtu.be/IdlXX97qxJ0) | SMTOWN | manual override |
 | ALESSO, STRAY KIDS & CORSAK | Going Dumb | [Alesso, Stray Kids & CORSAK “Going Dumb” Lyric Video](https://youtu.be/2jjcuRckOJc) | Stray Kids | manual override |
@@ -372,6 +382,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ALLDAY PROJECT | TALK | [ALLDAY PROJECT - ‘TALK’ M/V](https://youtu.be/1Qx6ktR3CEk) | THEBLACKLABEL | manual override |
 | ALLDAY PROJECT | WICKED | [ALLDAY PROJECT - ‘WICKED’ PERFORMANCE VIDEO \(VER. A - MOVIE SET\)](https://youtu.be/mhKCRnUKp5U) | THEBLACKLABEL | manual override |
 | Alok & NAYEON | Bye Bye Inhibitions | [Alok, NAYEON\(TWICE\) -  Bye Bye Inhibitions \[Official Lyric Video\]](https://youtu.be/07yl3_zj1Dw) | Alok | manual override |
+| Alok, XIA & Sonnet Son | Under the Full Moon | [Alok, 김준수 \(Kim Jun Su\), 손승연 \(Sonnet\) - 강강술래\(Under the Full Moon\)\(Alok Remix\) \[Music Video\]](https://youtu.be/MxrzxrMZUTg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | AMBER LIU & LUNA | Heartbeat | [\[STATION\] AMBER X LUNA 'Heartbeat \(Feat. Ferry Corsten, Kago Pengchi\)' MV](https://youtu.be/6-3rQOIQeRM) | SMTOWN | manual override |
 | AMBER LIU | a little messed up | [Amber Liu - a little messed up \[Official Visualizer\]](https://youtu.be/hqzFMriI0qs) | Amber Liu | manual override |
 | AMBER LIU | Alright | [AMBER LIU X JAMES LEE - Alright \[Official Music Video\]](https://youtu.be/a62Ipn4FDfc) | Amber Liu | manual override |
@@ -397,6 +408,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AMBER LIU | Lost At Sea | [Amber Liu - Lost At Sea \(Music Video\)](https://youtu.be/kk4opcwRJAU) | Amber Liu | manual override |
 | AMBER LIU | Lower | [\[STATION\] 엠버 \(AMBER\) X 루나 \(LUNA\) 'Lower' MV](https://youtu.be/Zjp0mdMeIPU) | SMTOWN | manual override |
 | AMBER LIU | make it better | [Amber Liu - make it better \(Official Video\)](https://youtu.be/A2FU4Zo51RQ) | Amber Liu | manual override |
+| AMBER LIU | Need To Feel Needed | [AMBER 엠버\_Need To Feel Needed\_Video Clip](https://youtu.be/aHlYN3jIRMU) | Amber J Liu | manual override |
 | AMBER LIU | neon | [Amber Liu - neon feat. PENIEL \(Official Video\)](https://youtu.be/SBWhk4SJhak) | Amber Liu | manual override |
 | AMBER LIU | No More Sad Songs | [Amber Liu - No More Sad Songs \(Official Video\)](https://youtu.be/mfNRI2rXelY) | Amber Liu | manual override |
 | AMBER LIU | Numb | [Amber Liu - Numb \(Official Video\)](https://youtu.be/VzOXk6X7Bkg) | Amber Liu | manual override |
@@ -416,6 +428,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AN YU-JIN | Move Like This | [\[MV\] 강다니엘\(KANGDANIEL\), 아이브 안유진\(IVE ANYUJIN\) - ‘Move Like This \(Feat. 김연아 \(YUNA KIM\)\)’](https://youtu.be/EkiMQaWc5ZI) | STARSHIP | manual override |
 | AN YU-JIN | Sad Saltiness | [\[취사병 전설이 되다 \(The Legend of Kitchen Soldier\) OST\] 안유진\(IVE\) \(ANYUJIN\) - 슬픈 짠맛 \(Sad Saltiness\) MV](https://youtu.be/Exv3da2e0xs) | STONE MUSIC | manual override |
 | AN YU-JIN | Sunny Day | [\[언젠가는 슬기로울 전공의생활 \(Resident Playbook\) OST Part 2\] 안유진 \(IVE\) - Sunny Day MV](https://youtu.be/s0jkEgYXSjo) | STONE MUSIC | manual override |
+| AN YU-JIN | 소원을 빌어 | [안유진 - 소원을 빌어 \(From "위시"\)](https://youtu.be/KQpbzrKbosE) | DisneyMusicKoreaVEVO | manual override |
 | Andrea Bocelli, David Guetta, EJAE & Megan Thee Stallion | DNA | [Andrea Bocelli, David Guetta, EJAE, Megan Thee Stallion - DNA \(FIFA World Cup 2026™\) Music Video](https://youtu.be/UTYREFIOijM) | FIFA | manual override |
 | Ann & Yoonmirae | Goodbye | [\[M/V\] Ann & Yoonmirae\(앤 & 윤미래\) - Goodbye](https://youtu.be/qQN9oUnAJoo) | SUPER SOUND Bugs\! | manual override |
 | Anne-Marie & MINNIE | Expectations | [Anne-Marie, 민니 \(\(여자\)아이들\) - Expectations \[Lyric Video\]](https://youtu.be/lVHByaO7-tA) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
@@ -435,12 +448,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | AOA | Oh BOY | [AOA - 「Oh BOY」Music Video](https://youtu.be/fCATw-7au30) | AOAVEVO | manual override |
 | AOA | Short Hair | [AOA - 단발머리 \(Short Hair\) M/V](https://youtu.be/N5wzkQvzp4c) | AOA ✔ |  |
 | AOA | WOW WAR TONIGHT | [AOA - 「WOW WAR TONIGHT〜時には起こせよムーヴメント girls ver.」](https://youtu.be/AecI4tgb-TA) | AOAVEVO | manual override |
+| AOA | 그대 승리의 날개를 펼쳐라 | [AOA\_그대 승리의 날개를 펼쳐라 \(We are the reds\)](https://youtu.be/l74m8xW7uBE) | AOA | manual override |
 | AOA | 愛をちょうだい | [AOA 4th single「愛をちょうだい feat. TAKANORI NISHIKAWA \(T.M.Revolution）」MV \(Short Version\)](https://youtu.be/OCoEQqal6kM) | UNIVERSAL MUSIC JAPAN | manual override |
 | AOA BLACK | MOYA | [AOA BLACK - MOYA \(모야\) MV](https://youtu.be/u1vE2mxtCIg) | AOA | manual override |
 | AOA CREAM | I'm Jelly BABY | [AOA 크림\(CREAM\) - 질투 나요 BABY \(I'm Jelly BABY\) Music Video](https://youtu.be/bhKFSXN2Fr4) | AOA | manual override |
 | Apink | %% \(Eung Eung\) | [\[MV\] Apink\(에이핑크\) \_ %%\(Eung Eung\(응응\)\)](https://youtu.be/499YUeNoYVE) | 1theK \(원더케이\) | manual override |
 | Apink | 15th Season | [Apink \(에이핑크\) ‘15th Season’ M/V](https://youtu.be/VxzIGplyFNc) | Apink \(에이핑크\) | manual override |
 | Apink | Always | [\[MV\] Apink\(에이핑크\) \_ Always](https://youtu.be/b0hz_eJmj7E) | 1theK \(원더케이\) | manual override |
+| Apink | Brand New Days | [Apink 「Brand New Days」 Music Video](https://youtu.be/9HjrFnKEE8w) | J-ROCK CHANNEL | manual override |
+| Apink | Bye Bye | [Apink「Bye Bye」Music Video](https://youtu.be/XTDRCwqqtC0) | J-ROCK CHANNEL | manual override |
 | Apink | Cause you're my star | [\[MV\] Apink\(에이핑크\) \_ Cause you're my star\(별의 별\)](https://youtu.be/-r5ULxo4WD0) | 1theK \(원더케이\) | manual override |
 | Apink | Crystal | [\[MV\] Apink\(에이핑크\) \_ Crystal\(크리스탈\)](https://youtu.be/tT8ibiZa44U) | 1theK \(원더케이\) | manual override |
 | Apink | D N D | [Apink 에이핑크 'D N D' MV](https://youtu.be/X6MAjL5LvuE) | Apink \(에이핑크\) | manual override |
@@ -453,6 +469,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Apink | I don't Know | [\[MV\] Apink\(에이핑크\) \_ I don't Know\(몰라요\)](https://youtu.be/zI6MvzIZ3CA) | 1theK \(원더케이\) | manual override |
 | Apink | I want you to be happy | [\[MV\] Apink\(에이핑크\) \_ I want you to be happy\(나만 알면 돼\)](https://youtu.be/b-akCPr7LNo) | 1theK \(원더케이\) | manual override |
 | Apink | I'm so sick | [\[MV\] Apink\(에이핑크\) \_ I'm so sick\(1도 없어\)](https://youtu.be/F4oHuML9U2A) | 1theK \(원더케이\) | manual override |
+| Apink | It Girl | [\[MV\] Apink\(에이핑크\) \_ It Girl \(Remix Ver.\)](https://youtu.be/lutNCnoMQMU) | 1theK \(원더케이\) | manual override |
+| Apink | Let Us Just Love | [Apink \(에이핑크\) - 우리 그냥 사랑하게 해주세요 Let Us Just Love Official M/V](https://youtu.be/rMS_KNA9txU) | GENIE MUSIC | manual override |
 | Apink | Love Me More | [Apink \(에이핑크\) 'Love Me More' M/V](https://youtu.be/y2os26sMjOg) | Apink \(에이핑크\) | manual override |
 | Apink | LUV | [\[MV\] Apink\(에이핑크\) \_ LUV](https://youtu.be/8dVjSvLzD1I) | 1theK \(원더케이\) | manual override |
 | Apink | Miracle | [\[MV\] Apink\(에이핑크\) \_ Miracle\(기적 같은 이야기\)](https://youtu.be/fihius0K9B0) | 1theK \(원더케이\) | manual override |
@@ -461,12 +479,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Apink | NoNoNo | [\[MV\] Apink\(에이핑크\) \_ NoNoNo](https://youtu.be/hspqQuuuGIw) | 1theK \(원더케이\) | manual override |
 | Apink | Nothing | [Apink 주지롱 'Nothing' Performance Video](https://youtu.be/-LvQ01fOH4E) | Apink \(에이핑크\) | manual override |
 | Apink | Only one | [\[MV\] Apink\(에이핑크\) \_ Only one\(내가 설렐 수 있게\)](https://youtu.be/kCSFdRf0210) | 1theK \(원더케이\) | manual override |
+| Apink | Orion | [Apink 「Orion」 Music Videoフル・バージョン](https://youtu.be/x3GKsWZYWyU) | J-ROCK CHANNEL | manual override |
 | Apink | Petal | [\[MV\] Apink\(에이핑크\) \_ Petal\(꽃잎점\)](https://youtu.be/CDhfIgS4aAo) | 1theK \(원더케이\) | manual override |
 | Apink | PINK CHRISTMAS | [Apink 에이핑크 'PINK CHRISTMAS' MV](https://youtu.be/KpEEc1WGyS4) | Apink \(에이핑크\) | manual override |
 | Apink | Promise U | [\[MV\] Apink\(에이핑크\) \_ Promise U\(새끼손가락\)](https://youtu.be/nzljAKtsOuw) | 1theK \(원더케이\) | manual override |
 | Apink | Red Carpet | [Apink 보미&하영 'Red Carpet' Performance Video](https://youtu.be/_tXm-iWO00E) | Apink \(에이핑크\) | manual override |
 | Apink | Remember | [\[MV\] Apink\(에이핑크\) \_ Remember\(리멤버\)](https://youtu.be/bXlrqQKbjSM) | 1theK \(원더케이\) | manual override |
 | Apink | Secret Garden | [Apink 3rd mini Album \[Secret Garden\] 'SecretGarden' MV](https://youtu.be/HBxDL2lUX6A) | Apink \(에이핑크\) | manual override |
+| Apink | SUNDAY MONDAY | [■「SUNDAY MONDAY」Music Videoフル公開！](https://youtu.be/Ppjsorbd0Fo) | J-ROCK CHANNEL | manual override |
 | Apink | Tap Clap | [Apink 에이핑크 ‘Tap Clap' MV](https://youtu.be/zA0kX7V5x30) | Apink \(에이핑크\) | manual override |
 | Apink | Thank You | [Apink 에이핑크 \[고마워 \(Thank you\)\] Music Video Official](https://youtu.be/xeGKqShAalw) | Apink \(에이핑크\) | manual override |
 | Apink | The Wave | [\[MV\] Apink\(에이핑크\) \_ The Wave\(네가 손짓해주면\)](https://youtu.be/yXvCNLTWwB0) | 1theK \(원더케이\) | manual override |
@@ -475,6 +495,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Apink | Wait Me There | [Apink 에이핑크 'Wait Me There \(기억, 그 아름다움\)' MV](https://youtu.be/OLFDr2QuqDc) | Apink \(에이핑크\) | manual override |
 | Apink | Wishlist | [\[MV\] Apink\(에이핑크\) \_ Wishlist](https://youtu.be/8AddEMqliD0) | 1theK \(원더케이\) | manual override |
 | Apink | 너의 모든 순간을 사랑해 | [Special Video \| Apink 에이핑크 너의 모든 순간을 사랑해](https://youtu.be/EG-0tkNLubo) | Apink \(에이핑크\) | manual override |
+| Apink | もっとGO\!GO\! | [Apink Japan 8th single「もっとGO\!GO\!」Music Video Full version](https://youtu.be/7EFAoH69-5o) | J-ROCK CHANNEL | manual override |
 | Apink BnN | I Pray 4 You | [\[MV\] Apink BnN\(보미 & 남주\) - I Pray 4 You \| SCHOOL 2017 학교 2017 OST \(Official Music Video\)](https://youtu.be/xgCbNzsw5vQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Apink BnN | Wish you are | [\[MV\] Apink BnN\(Bo Mi\(보미\) & Nam Joo\(남주\)\) - Wish you are \(좋겠다\) \| 최고의 이혼 OST](https://youtu.be/wr5R36EpRKY) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Apink BnN | 이상해 | [\[MV\] Apink BnN - 이상해 \[너 미워\! 줄리엣 OST Part.1\(I hate you Juliet OST Part.1\)\]](https://youtu.be/0h7Vflb_r2c) | VLENDING 블렌딩 | manual override |
@@ -490,6 +511,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ARTMS | Candy Crush | [ARTMS ‘Pre3 : Candy Crush' Official Track Video](https://youtu.be/xaifExp4YJg) | Official ARTMS | manual override |
 | ARTMS | Flower Rhythm | [ARTMS ‘Pre2 : Flower Rhythm' Official Track Video](https://youtu.be/cCFKbHwOYEA) | Official ARTMS | manual override |
 | ARTMS | Icarus | [ARTMS 'Icarus' \(Club Ver.\) Official MV](https://youtu.be/D-w2HwG18vg) | Official ARTMS | manual override |
+| ARTMS | Pixel Memory | [ARTMS \(아르테미스\) ‘Pixel Memory’ Special Video \(Hanbok ver.\)](https://youtu.be/ACEzZlKu5pI) | Official ARTMS | manual override |
 | ARTMS | The Carol 3.0 | [ARTMS 'The Carol 3.0' Special Clip](https://youtu.be/6O7eq19FHJ8) | Official ARTMS | manual override |
 | ARTMS | Unf/Air | [ARTMS 'Unf/Air' Self-made MV](https://youtu.be/oVOwC7dxaqI) | Official ARTMS | manual override |
 | ARTMS | Virtual Angel | [ARTMS ‘Virtual Angel' Official MV](https://youtu.be/EqUP26j4XWU) | Official ARTMS ✔ |  |
@@ -529,6 +551,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ASTRO | U&Iverse | [ASTRO \(아스트로\) – ‘U&Iverse’ Official Music Video](https://youtu.be/tTAIe49lu0k) | 소니뮤직코리아 Sony Music Korea | manual override |
 | ASTRO | 가장 좋아하는 사람에게 이별을 말하자 | [ASTRO 아스트로 - '가장 좋아하는 사람에게 이별을 말하자' M/V](https://youtu.be/4l1I9B5jGdI) | fantagio 판타지오 | manual override |
 | ASTRO | 꿈속의 문 \(Moon\) | [아스트로\(ASTRO\) - 꿈속의 문\(Moon\) : Memory of the Moon](https://youtu.be/UUFJlUy5aA4) | ASTRO 아스트로 | manual override |
+| ASTRO | 花咲ケミライ | [ASTRO - 花咲ケミライ（Hanasakemirai） Music Video](https://youtu.be/IhKUYJB-5M0) | ASTROofficialVEVO | manual override |
 | ATEEZ & BE:FIRST | Royal | [ATEEZ\(에이티즈\) - 'Royal \(ATEEZ X BE:FIRST\)' Official Lyric Video](https://youtu.be/wXHlSOQnPXc) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | Adrenaline | [ATEEZ\(에이티즈\) - 'Adrenaline' Official MV](https://youtu.be/vqkfEUqjl6Y) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | Answer | [ATEEZ\(에이티즈\) - 'Answer' Official MV](https://youtu.be/yW7wZX3DUaY) | KQ ENTERTAINMENT | manual override |
@@ -557,6 +580,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ATEEZ | In Your Fantasy | [ATEEZ\(에이티즈\) - 'In Your Fantasy' Official MV](https://youtu.be/JOF2ZTqvzwY) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | INCEPTION | [ATEEZ\(에이티즈\) - 'INCEPTION' Official MV](https://youtu.be/2NArH91kHoQ) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | Lemon Drop | [ATEEZ\(에이티즈\) - 'Lemon Drop' Official MV](https://youtu.be/H4H99b1CjPU) | KQ ENTERTAINMENT | manual override |
+| ATEEZ | Limitless | [ATEEZ - 'Limitless' Official Music Video](https://youtu.be/riuljwLo9Bk) | 日本コロムビア 公式YouTubeチャンネル | manual override |
 | ATEEZ | My Way | [\[Special Clip\] ATEEZ\(에이티즈\) 'My Way' : where our journey began](https://youtu.be/zfFgd8DCS_I) | ATEEZ | manual override |
 | ATEEZ | NASA | [ATEEZ\(에이티즈\) - 'NASA' Performance Video](https://youtu.be/tVJBWoof09Q) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | NOT OKAY | [ATEEZ\(에이티즈\) - 'NOT OKAY' Official MV](https://youtu.be/oc_2sjQXa0Q) | KQ ENTERTAINMENT | manual override |
@@ -581,6 +605,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ATEEZ | WAVE | [ATEEZ\(에이티즈\) - 'WAVE' Official MV](https://youtu.be/FIInyEWWW-s) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | WONDERLAND | [ATEEZ\(에이티즈\) - 'WONDERLAND' Official MV](https://youtu.be/Z_BhMhZpAug) | KQ ENTERTAINMENT | manual override |
 | ATEEZ | WORK | [ATEEZ\(에이티즈\) - 'WORK' Official MV](https://youtu.be/VGnOpZhsPk4) | KQ ENTERTAINMENT | manual override |
+| AUDREY NUNA | 2High | [AUDREY NUNA - 2High](https://youtu.be/6zJ9kks0TaY) | AudreyVEVO | manual override |
 | AUDREY NUNA | Baby OG | [AUDREY NUNA - Baby OG \(official music video\)](https://youtu.be/v4he7cp6wjc) | AudreyVEVO | manual override |
 | AUDREY NUNA | Cellulite | [AUDREY NUNA - Cellulite \(Official Music Video\)](https://youtu.be/D8xoERBNkgg) | AudreyVEVO | manual override |
 | AUDREY NUNA | changes | [AUDREY NUNA - changes \(Visualizer\)](https://youtu.be/j1081Td-DbM) | AudreyVEVO | manual override |
@@ -673,6 +698,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BADA | PING | [BADA\[바다\] - '핑\(feat.트루디\) PING' Official M/V](https://youtu.be/2viDAgRc10w) | 바다 BADA | manual override |
 | BADA | Queen | [\[MV\] BADA\(바다\) - Queen \(V.I.P 2\) \(Feat. 이세호\)](https://youtu.be/tzJr8IU-xhU) | \[웨이브나인\]WAVENINE | manual override |
 | BADA | Somehow Somewhere | [\[MV\] BADA\(바다\) - Somehow Somewhere](https://youtu.be/_g4piAcKpcM) | \[웨이브나인\]WAVENINE | manual override |
+| BADA | The Blue Night of Jeju Island | [바다 BADA - 제주도의 푸른밤 The Blue Night Of Jeju Island Official M/V](https://youtu.be/3FtvgTZwhcU) | GENIE MUSIC | manual override |
 | BADA | V.I.P | [\[MV\] BADA\(바다\) - V.I.P \(Volume Instead Pause\)](https://youtu.be/CbsGNkFLpA4) | \[웨이브나인\]WAVENINE | manual override |
 | BADA | 소란스런 이별 | [BADA\[바다\] '소란스런 이별'  MV](https://youtu.be/OrlkRhaVnhk) | 바다 BADA | manual override |
 | BADVILLAIN | BADTITUDE | [BADVILLAIN - '야호\(BADTITUDE\)' MV](https://youtu.be/GJzq_xBSDWI) | BPM Entertainment | manual override |
@@ -680,6 +706,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BADVILLAIN | HURRICANE | [BADVILLAIN - 'HURRICANE' MV](https://youtu.be/00tUzCOPI6g) | BPM Entertainment | manual override |
 | BADVILLAIN | THRILLER | [BADVILLAIN - 'THRILLER' MV](https://youtu.be/s-KjDJFOh5s) | BPM Entertainment | manual override |
 | BADVILLAIN | ZOOM | [BADVILLAIN - '숨\(ZOOM\)' MV](https://youtu.be/CW2g-yu77eA) | BPM Entertainment | manual override |
+| BAE \(NMIXX\) | Up & Down | [\[뮤직비디오/ Music Video\] 제4차 사랑혁명 Part.1 Up & Down M/V](https://youtu.be/4XLViZ1Te8Q) | KBS MEDIA MUSIC | manual override |
 | BAE JIN YOUNG & KIM YO HAN | I Believe | [\[MV\] BAE JIN YOUNG\(배진영\), KIM YO HAN\(김요한\) \_ I Believe](https://youtu.be/goeUsrJiSLI) | 1theK \(원더케이\) | manual override |
 | BAE JIN YOUNG & NA YOUNG | Deja Vu | [배진영 \(Bae Jin Young\), 나영 \(NA YOUNG\) 'Deja Vu' MV \| Official](https://youtu.be/pWU59MgLjII) | Dreamus Music | manual override |
 | BAE JIN YOUNG | Hard To Say Goodbye | [배진영\(BAE JIN YOUNG\) - '끝을 받아들이기가 어려워\(Hard To Say Goodbye\)' M/V](https://youtu.be/9dsF4V_jvOk) | C9 Entertainment | manual override |
@@ -726,6 +753,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BAMBAM | Subliminal | [뱀뱀 \(BamBam\) 'Subliminal' Special Video in Thailand](https://youtu.be/Pm4n9FMEoAo) | BamBam Official | manual override |
 | BAMBAM | Thank You Come Again | [뱀뱀 \(BamBam\) 'Thank You Come Again' Official Lyric Video](https://youtu.be/wcv4y6De9KA) | BamBam Official | manual override |
 | BAMBAM | TIPPY TOE | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.10 Just like Doja I do what she say so \| 뱀뱀 \(BamBam\) 'TIPPY TOE' Lyric Video](https://youtu.be/PcaNe0e8eVA) | ABYSS COMPANY | manual override |
+| BAMBAM | Wheels Up | [BamBam "Wheels Up" Official Lyric Video](https://youtu.be/wy8mtYaEpUc) | NSMG 新湃传媒 | manual override |
 | BAMBAM | Who Are You | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.15 마치 미로 같아 \| 뱀뱀 \(BamBam\) 'Who Are You \(Feat. 슬기 of Red Velvet\)' Lyric Video](https://youtu.be/lAAh7y8iy8U) | ABYSS COMPANY | manual override |
 | BAMBAM | Wings | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.6 하나의 깃털이 어느새 눈이 부시게 커다란 날개가 되어 \| 뱀뱀 \(BamBam\) 'Wings' Lyric Video](https://youtu.be/yy8d4W6aCZw) | ABYSS COMPANY | manual override |
 | BAMBAM | WONDERING | [BamBam 'WONDERING' M/V](https://youtu.be/OgEDbTDUXWU) | BamBam Official | manual override |
@@ -746,6 +774,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BANG MINAH | Split Moon | [GIRL'S DAY MIN-AH \(GAME 'ARGO' : OST "SPLIT MOON"\) M/V](https://youtu.be/KujYx3VQkMI) | GIRL'S DAY | manual override |
 | BANG YEDAM & WHEE IN | Stay in Me | [\[내일도 출근\! OST\] 방예담, 휘인 \(Whee In\) - 내 안에 머물러요](https://youtu.be/nL7-DGRYBg4) | TOON STUDIO | manual override |
 | BANG YEDAM | About Time | [\[MV\] BANG YEDAM\(방예담\) - About Time \| ✨In Your Radiant Season 찬란한 너의 계절에 OST](https://youtu.be/Qw0GfFo_Rxw) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| BANG YEDAM | Against All | [\[MV\] BANG YEDAM\(방예담\) - Against All\(비록\)](https://youtu.be/M2HOitRAJHA) | SUPER SOUND Bugs\! | manual override |
 | BANG YEDAM | Come To Me | [방예담 \(BANG YEDAM\) 'Come To Me' Special Video](https://youtu.be/XSzhjgDazQo) | BANG YEDAM OFFICIAL | manual override |
 | BANG YEDAM | Fallin | [방예담 \(BANG YEDAM\) 'Fallin'' Special Video](https://youtu.be/Hyozp53YpIQ) | BANG YEDAM OFFICIAL | manual override |
 | BANG YEDAM | Hollo | [방예담 \(BANG YEDAM\) - 홀로 \(스터디그룹 OST\) \[Music Video\]](https://youtu.be/hal7M_k5t7E) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
@@ -763,6 +792,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BASTARZ | Make It Rain | [블락비 바스타즈\(Block B BASTARZ\) - Make It Rain Official Music Video](https://youtu.be/KbPqn_4Q04M) | Block B | manual override |
 | BASTARZ | Selfish & Beautiful Girl | [블락비 바스타즈\(Block B BASTARZ\) - 이기적인 걸\(Selfish & Beautiful Girl\) Official Music Video](https://youtu.be/C_ULohi3bcI) | Block B | manual override |
 | BASTARZ | That's right | [블락비 바스타즈 \(BLOCK B Bastarz\) - That's right MV](https://youtu.be/jWNOHhbwgWE) | STONE MUSIC | manual override |
+| BASTARZ | WINNER | [U-KWON & P.O \(Block B PROJECT-1\) - WINNER feat. ちゃんみな \(P/V\)](https://youtu.be/taLxg31BfB8) | KING RECORDS | manual override |
 | BASTARZ | Zero For Conduct | [블락비 바스타즈\(Block B - BASTARZ\) - 품행제로\(Zero For Conduct\) M/V](https://youtu.be/F32G-iOirbg) | Block B | manual override |
 | BBGIRLS | BODY WAVE | [브브걸 \(BBGIRLS\) ⎮ 'BODY WAVE' Official M/V](https://youtu.be/ZWzO50OCbqs) | 브브걸 \(BBGIRLS\) | manual override |
 | BBGIRLS | LEMONADE | [브브걸 \(BBGIRLS\) 'LEMONADE' SPECIAL FILM](https://youtu.be/QBWVuC4qKiU) | 브브걸 \(BBGIRLS\) | manual override |
@@ -780,7 +810,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BEAST | Fiction | [BEAST - 'FICTION' \(Official Music Video\)](https://youtu.be/ZAzWT8mRoR0) | BEAST 비스트 \(Official YouTube Channel\) ✔ |  |
 | BEAST | GOOD LUCK | [BEAST - 'GOOD LUCK' \(Official Music Video\)](https://youtu.be/Hs8QGv2VqJA) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
 | BEAST | Gotta Go To Work | [BEAST\(비스트\) - 일하러 가야 돼 \(Gotta Go To Work\) M/V](https://youtu.be/mjP5mx30g8c) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
+| BEAST | Hateful Person | [비스트 \(Beast\) - 미운사람 \(Hateful Person\)](https://youtu.be/RGyBh44lVms) | STONE MUSIC | manual override |
 | BEAST | How To Love | [BEAST - 'How To Love' \(Official Music Video\)](https://youtu.be/WtejPavxK7o) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
+| BEAST | I Knew It | [\[MV\] BEAST\(비스트\) \_ I Knew It\(이럴 줄 알았어\)](https://youtu.be/pmqr5c3yL2E) | 1theK \(원더케이\) | manual override |
 | BEAST | I'm Sorry | [BEAST - 'I'm Sorry' \(Official Music Video\)](https://youtu.be/J06ptq4OVbA) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
 | BEAST | Kimi wa Dou? | [BEAST - キミはどう？](https://youtu.be/BSSHxcdzUnQ) | UNIVERSAL MUSIC JAPAN | manual override |
 | BEAST | Midnight | [BEAST - 'Midnight -星を数える夜-' \(Official Music Video\)](https://youtu.be/gvWPiXndy5A) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
@@ -925,6 +957,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BM & J.SEPH | INFERNO | [\[prod.BM\] BM, J.seph - INFERNO](https://youtu.be/59Kt4tf8Cho) | KARD | manual override |
 | BM | 13IVI | [BM - 13IVI \_ M/V](https://youtu.be/VuThZtaUqKY) | KARD | manual override |
 | BM | ATAP \(After The After Party\) | [BM - ATAP \(After The After Party\) \_ Special Clip](https://youtu.be/jWSJP-e-i-c) | KARD | manual override |
+| BM | BAD MANNERS | [BM X 이준혁, 이상민 - BAD MANNERS](https://youtu.be/tV0GDThs6p0) | DSPmedia | manual override |
 | BM | Better Myself | [BM - Better Myself \| MV](https://youtu.be/xliR1v7Ke5c) | KARD | manual override |
 | BM | Broken Me | [BM - Broken Me \_ M/V](https://youtu.be/Lb3yp1FToNM) | KARD | manual override |
 | BM | Freak | [BM - 'Freak \(feat. B.I\)'  MV](https://youtu.be/eq92CQE9X9g) | KARD | manual override |
@@ -936,22 +969,28 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BM | Ooh | [BM - 'Ooh' MV](https://youtu.be/FpC0CCONgK8) | KARD | manual override |
 | BM | STRANGERS | [\[MV\] BM \_ STRANGERS](https://youtu.be/7Riui0RyCOM) | 1theK \(원더케이\) | manual override |
 | BoA | Action | [BoA 보아 'Action' \(Gwangju Design Biennale Collaboration Song\)](https://youtu.be/xT1eOeXlTXg) | SMTOWN | manual override |
+| BoA | Amazing Kiss | [Amazing Kiss / BoA](https://youtu.be/rtBi1ZfLEt4) | avex | manual override |
 | BoA | AMOR | [BoA ボア 'AMOR' MV](https://youtu.be/o1XOFi42xZM) | SMTOWN | manual override |
 | BoA | Atlantis Princess | [BoA 보아 '아틀란티스 소녀 \(Atlantis Princess\)' MV](https://youtu.be/skbnuIhVQUA) | SMTOWN | manual override |
 | BoA | Better | [BoA 보아 'Better' MV](https://youtu.be/fOxl2OIOVII) | SMTOWN | manual override |
 | BoA | Between Heaven and Hell | [BoA 보아\_Between Heaven and Hell \(From KBS Drama "Shark"\)\_Music Video](https://youtu.be/mhrNZsfrFhQ) | SMTOWN | manual override |
+| BoA | BUMP BUMP\! | [BoA / BUMP BUMP\! feat.VERBAL\(m-flo\)](https://youtu.be/Tkc-niPsESE) | avex | manual override |
 | BoA | CAMO | [BoA 보아 'CAMO' MV](https://youtu.be/bKqe9zqMUcI) | SMTOWN | manual override |
 | BoA | Copy&Paste | [BoA 보아 'Copy&Paste' MV](https://youtu.be/hhBwPj7NpBk) | SMTOWN | manual override |
 | BoA | Crazier | [BoA 보아 'Crazier' MV](https://youtu.be/H07Zz90QE3E) | SMTOWN | manual override |
 | BoA | Destiny | [BoA 보아 '기적 \(Destiny\)' MV](https://youtu.be/kLFY6h_bSlA) | SMTOWN | manual override |
 | BoA | Disturbance | [BoA 보아 '그런 너 \(Disturbance\)' MV](https://youtu.be/ac4e7PRl_Ec) | SMTOWN | manual override |
+| BoA | DO THE MOTION | [DO THE MOTION / BoA](https://youtu.be/nJ9IOBy4218) | avex | manual override |
 | BoA | Don't Start Now | [BoA 보아 'Don't Start Now' MV](https://youtu.be/RBggXxMNf_4) | SMTOWN | manual override |
 | BoA | Double | [BoA 보아 'Double' MV](https://youtu.be/6o_ylA_YKX8) | SMTOWN | manual override |
 | BoA | Eat You Up | [BoA 보아 'Eat You Up' MV Cha Ver.](https://youtu.be/cthQfJ_Sbk0) | SMTOWN | manual override |
 | BoA | Emptiness | [BoA 보아 '정말, 없니? \(Emptiness\)' MV](https://youtu.be/mpG4AotIuEc) | SMTOWN | manual override |
 | BoA | Energetic | [BoA 보아 'Energetic' MV](https://youtu.be/qE05Bv1e_fo) | SMTOWN | manual override |
 | BoA | Everlasting | [BoA 보아 'Everlasting' MV](https://youtu.be/CV9PXKON570) | SMTOWN | manual override |
+| BoA | Every Heart -ミンナノキモチ- | [Every Heart-ミンナノキモチ- / BoA](https://youtu.be/D3IDK_R1LTg) | avex | manual override |
 | BoA | Feedback | [BoA 보아 'Feedback \(Feat. 넉살\)' MV](https://youtu.be/Oo-LPNYc5qo) | SMTOWN | manual override |
+| BoA | First Time | [BoA / 「First Time」（Short ver.）](https://youtu.be/H6-dh-szJaE) | avex | manual override |
+| BoA | FLY | [BoA / 「FLY」（ Short ver.）](https://youtu.be/7z7dbKXAue0) | avex | manual override |
 | BoA | Forgive Me | [BoA 보아 'Forgive Me' MV](https://youtu.be/WS5u-6LnyUU) | SMTOWN | manual override |
 | BoA | GAME | [BoA 보아 'GAME' MV](https://youtu.be/B0Xsa-2sTLA) | SMTOWN | manual override |
 | BoA | Girls On Top | [BoA 보아 'Girls On Top' MV](https://youtu.be/MJxaWZk8Vs8) | SMTOWN | manual override |
@@ -961,9 +1000,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BoA | ID; Peace B | [BoA 보아 'ID; Peace B' MV](https://youtu.be/DfslE2pbmCk) | SMTOWN | manual override |
 | BoA | Jazzclub | [BoA ボア 'Jazzclub' MV](https://youtu.be/xP-DFPuODcM) | SMTOWN | manual override |
 | BoA | Jewel Song | [BoA 보아 'Jewel Song' MV](https://youtu.be/2cWtgxOrp0o) | SMTOWN | manual override |
+| BoA | KEY OF HEART | [KEY OF HEART / BoA](https://youtu.be/xi_jwRgx11M) | avex | manual override |
 | BoA | Kiss My Lips | [BoA 보아 'Kiss My Lips' MV](https://youtu.be/YR92tv29pFU) | SMTOWN | manual override |
+| BoA | Kissing you | [Kissing you / BoA](https://youtu.be/vno20MGNxXg) | avex | manual override |
+| BoA | LISTEN TO MY HEART | [LISTEN TO MY HEART / BoA](https://youtu.be/cK3qpJfb7w8) | avex | manual override |
 | BoA | Lookbook | [BoA / 「Lookbook」MUSIC VIDEOショートVer.](https://youtu.be/wL392prSmjw) | avex | manual override |
+| BoA | LOVE LETTER | [LOVE LETTER / BoA](https://youtu.be/PFSwKpof0ic) | avex | manual override |
 | BoA | Merry-Chri | [BoA 보아 '메리-크리 \(Merry-Chri\)' MV](https://youtu.be/acgu_FCtpQw) | SMTOWN | manual override |
+| BoA | Message | [BoA / 「Message」（Short ver.）](https://youtu.be/3080m4Z7d-s) | avex | manual override |
+| BoA | Milestone | [BoA / Milestone \(short ver.\)](https://youtu.be/weZV-LcerrM) | avex | manual override |
 | BoA | Milky Way | [BoA 보아 'Milky Way' MV](https://youtu.be/M48JMEkiu3Q) | SMTOWN | manual override |
 | BoA | Moto | [BoA 보아 'Moto' MV](https://youtu.be/4M1XuHJmaJk) | SMTOWN | manual override |
 | BoA | My Name | [BoA 보아 'My Name' MV](https://youtu.be/mR8i0fRVmSA) | SMTOWN | manual override |
@@ -973,18 +1018,31 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BoA | No Matter What | [\[STATION\] BoA X Beenzino 'No Matter What' MV](https://youtu.be/EZWzmVnkOhQ) | SMTOWN | manual override |
 | BoA | No.1 | [BoA 보아 'No.1' MV](https://youtu.be/ceZc-5p3g1w) | SMTOWN ✔ |  |
 | BoA | ONE SHOT, TWO SHOT | [BoA 보아 'ONE SHOT, TWO SHOT' MV](https://youtu.be/Xg_4tbLnIOc) | SMTOWN | manual override |
+| BoA | Only One | [BoA 보아 'Only One' MV \(Dance ver.\)](https://youtu.be/PQjovLrnvVo) | SMTOWN | manual override |
+| BoA | Possibility | [BoA / Possibility duet with三浦大知](https://youtu.be/LTOvmmzN5nM) | avex | manual override |
 | BoA | Rock With You | [BoA 보아 'Rock With You' MV](https://youtu.be/LQ5Wjli47XU) | SMTOWN | manual override |
 | BoA | Sara | [BoA 보아 'Sara' MV](https://youtu.be/Q3aLp8nhXfg) | SMTOWN | manual override |
 | BoA | Shine We Are\! | [BoA 보아 'Shine We Are\!' MV](https://youtu.be/FWPHcjd3whE) | SMTOWN | manual override |
+| BoA | Sparkling | [Sparkling / BoA](https://youtu.be/g4sWM4Tva7Q) | avex | manual override |
 | BoA | Spring Rain | [\[STATION\] BoA 보아 '봄비 \(Spring Rain\)' MV](https://youtu.be/gBwlHygTjKY) | SMTOWN | manual override |
 | BoA | Starry Night | [BoA 보아 'Starry Night \(Feat. Crush\)' MV](https://youtu.be/u3ZYUsd1vRU) | SMTOWN | manual override |
+| BoA | Sweet Impact | [Sweet Impact / BoA](https://youtu.be/RIw3MeLMRmY) | avex | manual override |
+| BoA | Tail of Hope | [BoA / Tail of Hope \(Short ver.\)](https://youtu.be/iNPZeBoovKU) | avex | manual override |
 | BoA | The Greatest | [BoA ボア 'The Greatest' MV](https://youtu.be/GxaWj8eoRmw) | SMTOWN | manual override |
 | BoA | The Shadow | [BoA 보아 'The Shadow' MV](https://youtu.be/8fHERLFv-FU) | SMTOWN | manual override |
 | BoA | Valenti | [BoA 보아 'Valenti' MV](https://youtu.be/qwNz_anqd2U) | SMTOWN | manual override |
 | BoA | Waiting.. | [BoA 보아 '늘.. \(Waiting..\)' MV](https://youtu.be/2zk2jmwGO-k) | SMTOWN | manual override |
 | BoA | Who Are You | [BoA 보아 'Who Are You \(Feat. 개코\)' MV](https://youtu.be/-sjfQWGkGF4) | SMTOWN | manual override |
+| BoA | Winter Love | [Winter Love / BoA](https://youtu.be/M7y5X3n7s0Y) | avex | manual override |
 | BoA | Woman | [BoA 보아 'Woman' MV](https://youtu.be/RlMg8FbcP7g) | SMTOWN | manual override |
+| BoA | WOO WEEKEND | [BoA / WOO WEEKEND　-Full ver.-](https://youtu.be/cXAXM2DU9OM) | avex | manual override |
 | BoA | 안개 | [\[MV\] BoA\(보아\) - 안개 \| M OST \(Official Music Video\)](https://youtu.be/tpesPq0w6_U) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| BoA | スキだよ -MY LOVE- | [BoA / 「スキだよ -MY LOVE-」Image Movie](https://youtu.be/Vrl5PeEFauQ) | avex | manual override |
+| BoA | まもりたい ～White Wishes～ | [BoA / まもりたい ～White Wishes～](https://youtu.be/3dHP3ikuJ_A) | avex | manual override |
+| BoA | 七色の明日 ～brand new beat～ | [七色の明日～brand new beat～ / BoA](https://youtu.be/PXoVNoxvGHM) | avex | manual override |
+| BoA | 奇蹟 | [奇蹟 / BoA](https://youtu.be/LcHUPS4DFyw) | avex | manual override |
+| BoA | 抱きしめる | [抱きしめる / BoA](https://youtu.be/3Tvemeh6uNw) | avex | manual override |
+| BoA | 永遠 | [BoA / 永遠](https://youtu.be/TA8ZBCUweCY) | avex | manual override |
 | BoA | 私このままでいいのかな | [BoA ボア '私このままでいいのかな' MV](https://youtu.be/DkDsioBrZjQ) | SMTOWN | manual override |
 | BOBBY & JU-NE | 깊은 밤 | [iKON-ON : BOBBY & JU-NE - '깊은 밤'](https://youtu.be/vWDG4dpgG9s) | iKON | manual override |
 | BOBBY | Cherry Blossom | [BOBBY - 벚꽃 \(Cherry Blossom\) MV](https://youtu.be/ZDWzXDTxI4Q) | iKON | manual override |
@@ -1003,10 +1061,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BOBBY KIM & KIM TAE WOO | Girl | [바비킴&김태우 Bobby Kim&Kim Tae Woo '그런 걸\(girl\)' M/V](https://youtu.be/8bV5IZW4WWs) | tsoul | manual override |
 | BOL4 & 20 Years Of Age | We Loved | [\[MV\] BOL4, 20 Years Of Age\(볼빨간사춘기, 스무살\) \_ We Loved\(남이 될 수 있을까\)](https://youtu.be/Z1pGxkXyDvc) | 1theK \(원더케이\) | manual override |
 | BOL4 | 25 | [\[MV\] BOL4\(볼빨간사춘기\) \_ 25](https://youtu.be/SNS2tOGGGRk) | 1theK \(원더케이\) | manual override |
+| BOL4 | Blank | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Blank\(빈칸을 채워주시오\)](https://youtu.be/5YzUlsoWOdY) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Bloom | [\[MV\] BOL4\(볼빨간사춘기\) - Bloom](https://youtu.be/1uFEEzQN9dc) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Blue | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Blue](https://youtu.be/t1yHpqup87M) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Bom | [\[MV\] BOL4\(볼빨간사춘기\) \_ Bom\(나만, 봄\)](https://youtu.be/AsXxuIdpkWM) | 1theK \(원더케이\) | manual override |
 | BOL4 | Butterfly Effect | [\[MV\] BOL4\(볼빨간사춘기\) - Butterfly Effect\(나비효과\)](https://youtu.be/JrWQdHjOkvw) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Chocolate Drive | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Chocolate Drive\(초콜릿\)](https://youtu.be/jTrafFp3LhA) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Clip | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Clip](https://youtu.be/lrXsY_bXJgQ) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Dancing Cartoon | [\[MV\] 볼빨간사춘기 - 'Dancing Cartoon'](https://youtu.be/u8lbR_CWrJ4) | 볼빨간사춘기 BOL4 | manual override |
+| BOL4 | Dandelion | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Dandelion\(민들레\)](https://youtu.be/pwnNVHIcKFY) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Dear. Teddy bear | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Dear. Teddy bear\(안녕, 곰인형\)](https://youtu.be/sqC0kvCKwEA) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Dream | [\[MV\] 볼빨간사춘기\(Bolbbalgan4\)  - 드림\(Dream\) \[화랑\(HWARANG\) Pt.3 \(Music From The Original TV Series\)\]](https://youtu.be/I2n0zjTE2kY) | 소니뮤직코리아 Sony Music Korea | manual override |
 | BOL4 | Fight Day | [\[M/V\] 싸운날 - 볼빨간 사춘기](https://youtu.be/1ri7I32Auhg) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Find You | [\[Visualizer\] 볼빨간사춘기 BOL4 'Find You'](https://youtu.be/GWoKVMMLkuA) | 볼빨간사춘기 BOL4 | manual override |
 | BOL4 | Fix Me | [\[MV\] BOL4\(볼빨간사춘기\) \_ Fix Me\(고쳐주세요\)](https://youtu.be/rYoMbEtS5So) | 1theK \(원더케이\) | manual override |
@@ -1015,29 +1080,43 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BOL4 | Golden Hour | [\[MV\] BOL4\(볼빨간사춘기\) \_ Golden Hour\(황금기\)](https://youtu.be/GGhu65Y_KIk) | 1theK \(원더케이\) | manual override |
 | BOL4 | Hard to Love | [\[M/V\] 나만 안되는 연애\(Hard To Love\) - 볼빨간사춘기\(Bolbbalgan4\)](https://youtu.be/iLlLLBuuvVU) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Hug | [\[MV\] BOL4\(볼빨간사춘기\) \_ Hug\(품\)](https://youtu.be/qfeoX17dav0) | 1theK \(원더케이\) | manual override |
+| BOL4 | Imagine | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Imagine\(상상\)](https://youtu.be/wT3N8ohVJOk) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | In the mirror | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - In the mirror](https://youtu.be/4iGPjzq-zmY) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Leo | [\[MV\] BOL4\(볼빨간사춘기\) \_ Leo\(나비와 고양이\) \(feat. BAEKHYUN\(백현\)\)](https://youtu.be/L8UUYfe6-UA) | 1theK \(원더케이\) | manual override |
 | BOL4 | Lips | [내게 사랑을 원한다면 네 모든 걸 줘🌼💛 \| 볼빨간사춘기\(BOL4\) - 'Lips \(Feat. 지젤 of aespa\)' Special Clip](https://youtu.be/l0jtvjF27iI) | 볼빨간사춘기 BOL4 | manual override |
+| BOL4 | Lonely | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Lonely](https://youtu.be/gD0fiUGC54o) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | LOVE | [\[MV\] 赤頬思春期\(BOL4\) - LOVE](https://youtu.be/X5NNDivObfA) | 赤頬思春期 – BOL4 JAPAN OFFICIAL | manual override |
 | BOL4 | Love Letter | [\[MV\] 볼빨간사춘기 - Love Letter \[스타트업 OST Part.12 \(START-UP OST Part.12\)\]](https://youtu.be/dIASagokPLc) | VLENDING 블렌딩 | manual override |
+| BOL4 | Mean | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Mean\(심술\)](https://youtu.be/olieJ1V6ulo) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Mermaid | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Mermaid](https://youtu.be/jDrVkH297iQ) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | My Trouble | [\[볼빨간사춘기- 'My Trouble' \(드라마 WHY OST Part.1\) 뮤직비디오\]](https://youtu.be/DPbqRvb60Qk) | 쇼파르엔터테인먼트 | manual override |
 | BOL4 | New York | [\[MV\] 볼빨간사춘기 X WH3N\(웬\) - 'New York'](https://youtu.be/O9QEhTFFx4o) | 쇼파르엔터테인먼트 | manual override |
+| BOL4 | Picnic | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Picnic\(나들이 갈까\)](https://youtu.be/f4R__8yiyho) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Please Summer\! | [볼빨간사춘기 BOL4 '여름아 부탁해' Special Clip \(with 적재\)](https://youtu.be/hrkELy64_zA) | 볼빨간사춘기 BOL4 | manual override |
 | BOL4 | Psycho | [볼빨간사춘기 - Psycho \(THE 시즌즈: 이효리의 레드카펫\)｜리릭비디오｜Lyric Video｜Stone Music Playlist](https://youtu.be/LJ2cdj7T1Mk) | STONE MUSIC | manual override |
 | BOL4 | Red Lipstick | [\[MV\] BOL4\(볼빨간사춘기\) \_ Red Lipstick\(빨간 립스틱\)](https://youtu.be/0ByN6QEk4Sw) | 1theK \(원더케이\) | manual override |
+| BOL4 | Seattle Alone | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Seattle Alone](https://youtu.be/soZoplDbCKg) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Seoul | [\[MV\] BOL4\(볼빨간사춘기\) - Seoul](https://youtu.be/r_ALdsMbwqI) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Snowball | [따뜻한 겨울이 될 거야, 그치? ☃❤ \| 볼빨간사춘기\(BOL4\) - '스노우볼' Special Clip](https://youtu.be/KVT-LYVVKNg) | 볼빨간사춘기 BOL4 | manual override |
 | BOL4 | Some | [\[MV\] BOL4\(볼빨간사춘기\) \_ Some\(썸 탈꺼야\)](https://youtu.be/hZmoMyFXDoI) | 1theK \(원더케이\) | manual override |
 | BOL4 | Someday | [\[MV\] 볼빨간사춘기 - Someday \| 오늘도 매진했습니다\(Sold Out On You\) OST part 6](https://youtu.be/U0KgvA5KFCU) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
 | BOL4 | Space | [\[MV\] BOL4\(볼빨간사춘기\) - Space\(너는 내 세상이었어\)](https://youtu.be/mo9zv9P-anI) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | Star | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Star\(별\)](https://youtu.be/Ksp7sCQxtjo) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Starlight | [\[MV\] BOL4\(볼빨간사춘기\) \_ Starlight\(야경\)](https://youtu.be/0o6TvZRVLYo) | 1theK \(원더케이\) | manual override |
 | BOL4 | Stars over me | [\[MV\] BOL4\(볼빨간사춘기\) \_ Stars over me\(별 보러 갈래?\)](https://youtu.be/8n9wklIG9qU) | 1theK \(원더케이\) | manual override |
+| BOL4 | Taste | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - Taste](https://youtu.be/SVL4YFcncm0) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Tell Me You Love Me | [\[M/V\] 좋다고 말해 - 볼빨간사춘기](https://youtu.be/y5MAgMVwfFs) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | To My Youth | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - To My Youth\(나의 사춘기에게\)](https://youtu.be/yH2avtBbG6Y) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Travel | [\[MV\] BOL4\(볼빨간사춘기\) \_ Travel\(여행\)](https://youtu.be/xRbPAVnqtcs) | 1theK \(원더케이\) | manual override |
+| BOL4 | What make us beautiful | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - What make us beautiful\(아름다운 건\)](https://youtu.be/pI1IQCHtFhY) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | Wind | [\[MV\] BOL4\(볼빨간사춘기\) \_ Wind\(바람사람\)](https://youtu.be/H_925lEs4u0) | 1theK \(원더케이\) | manual override |
 | BOL4 | Workaholic | [\[MV\] BOL4\(볼빨간사춘기\) \_ Workaholic\(워커홀릭\)](https://youtu.be/mrAIqeULUL0) | 1theK \(원더케이\) | manual override |
+| BOL4 | XX | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - XX](https://youtu.be/5BRnahwnUmw) | SUPER SOUND Bugs\! | manual override |
+| BOL4 | You\(=I\) | [\[Lyrics Video\] BOL4\(볼빨간사춘기\) - You\(=I\)](https://youtu.be/B6mI1mVMAB4) | SUPER SOUND Bugs\! | manual override |
 | BOL4 | 나를 봄으로 데려가\! | [\[Visualizer\] 볼빨간사춘기 BOL4 '나를 봄으로 데려가\!'](https://youtu.be/pdNE_ZSMzeU) | 볼빨간사춘기 BOL4 | manual override |
 | BOL4 | 사랑할 수밖에 | [\[MV\] 볼빨간사춘기\(BOL4\) - '사랑할 수밖에'](https://youtu.be/0O8BBKuhxwc) | 쇼파르엔터테인먼트 | manual override |
 | BOL4 | 아름다운 안녕 | [\[Visualizer\] 볼빨간사춘기 BOL4 '아름다운 안녕'](https://youtu.be/7dWXwjskE0I) | 볼빨간사춘기 BOL4 | manual override |
+| BOL4, Vanilla Acoustic & more | Awkward | [\[M/V\] 볼빨간사춘기, 바닐라 어쿠스틱, 스웨덴세탁소, 스무살, 레터 플로우, 김지수, WH3N\(웬\), 보라미유, 최유리 - Awkward\(어색한 사이\)](https://youtu.be/fXL3zUwIths) | SUPER SOUND Bugs\! | manual override |
 | BOMI | Without You | [\[MV\] Bomi\(윤보미 \(에이핑크\)\) \_ Without You](https://youtu.be/uD3rkv9hIp0) | 1theK \(원더케이\) | manual override |
 | BOY STORY & Jackson Wang | Too Busy | [BOY STORY "Too Busy \(Feat. Jackson Wang\(王嘉尔\)\)" M/V](https://youtu.be/tEVRVHsjE80) | JYP Entertainment | manual override |
 | BOYNEXTDOOR | 400 Years | [BOYNEXTDOOR \(보이넥스트도어\) '400 Years' Special Video](https://youtu.be/EYxZ3qLQa9I) | BOYNEXTDOOR | manual override |
@@ -1079,6 +1158,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Brave Girls | We Ride | [\[MV\] Brave Girls\(브레이브걸스\) \_ We Ride\(운전만해\)](https://youtu.be/4HjcypoChfQ) | 1theK \(원더케이\) | manual override |
 | Brave Girls | Yoo Hoo | [Brave Girls - Yoo Hoo Official Music Video / 브레이브걸스 - 유후\(우린 아직 여름\) 공식 뮤직비디오](https://youtu.be/2XGOT6-0Lyo) | Brave Entertainment | manual override |
 | BROTHER SU & YOO YEONJUNG | Toy | [\[MV\] Brother Su, YOO YEONJUNG\(브라더수, 유연정\) \_ Toy\(서툰 고백\) \(Loveplaylist2\(연애플레이리스트2\) OST part.1\)](https://youtu.be/VH4Fai2JINI) | 1theK \(원더케이\) | manual override |
+| Brown Eyed Girls & SeeYa | The Day | [Brown Eyed Girls&See Ya - The Day](https://youtu.be/l9UlWDBje_w) | STONE MUSIC | manual override |
 | Brown Eyed Girls | Abandoned | [\[MV\] 브라운 아이드 걸스 Brown Eyed Girls - 내가 날 버린 이유 Abandoned](https://youtu.be/NQw7MfX2IlM) | Brown Eyed Girls | manual override |
 | Brown Eyed Girls | Abracadabra | [Brown Eyed Girls 'Abracadabra' \(Performance Version\)](https://youtu.be/o4wJGWcHzVA) | Brown Eyed Girls ✔ | alternate version |
 | Brown Eyed Girls | Brave New World | [\[MV\] Brown Eyed Girls\(브라운아이드걸스\) \_ Brave New World\(신세계\)](https://youtu.be/8fMnBrts2cg) | 1theK \(원더케이\) | manual override |
@@ -1098,24 +1178,33 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Brown Eyed Girls | You Got Me Fooled | [브라운아이드걸스 너에게 속았다 MV](https://youtu.be/1FEJqnu6Z3k) | Brown Eyed Girls | manual override |
 | Brown Eyed Girls | 다가와서 | [다가와서](https://youtu.be/W__OBj1Suwc) | Brown Eyed Girls | manual override |
 | Brown Eyed Soul | Always Be There | [브라운 아이드 소울 \(Brown Eyed Soul\) - Always Be There MV](https://youtu.be/SkAHMY2SEs8) | STONE MUSIC | manual override |
+| Brown Eyed Soul | Blowin' My Mind | [Brown Eyed Soul - Blowin' My Mind](https://youtu.be/9oM2ZD2Izls) | STONE MUSIC | manual override |
 | Brown Eyed Soul | Home | [브라운 아이드 소울 \(BROWN EYED SOUL\) - HOME MV](https://youtu.be/qWRDjlbnKQM) | STONE MUSIC | manual override |
 | Brown Eyed Soul | I'll Move | [브라운 아이드 소울 \(Brown Eyed Soul\) - 비켜줄께 \(I'll Move\) MV](https://youtu.be/OMwNrXaB7ZI) | STONE MUSIC | manual override |
 | Brown Eyed Soul | If It's the Same | [\[MV\] BROWN EYED SOUL\(브라운 아이드 소울\) \_ If It's the Same\(똑같다면\)](https://youtu.be/9loFU4FA7Fs) | 1theK \(원더케이\) | manual override |
 | Brown Eyed Soul | Love Ballad | [브라운 아이드 소울 \(Brown Eyed Soul\) - Love Ballad](https://youtu.be/3CxsUjiYZKg) | STONE MUSIC | manual override |
+| Brown Eyed Soul | Never Forget | [Brown Eyed Soul - Never Forget](https://youtu.be/aKi0oSsnifg) | STONE MUSIC | manual override |
 | Brown Eyed Soul | Night and Day | [브라운 아이드 소울 \(Brown Eyed Soul\) - 그대의 밤, 나의 아침 \(Night and Day\) MV](https://youtu.be/AMoKZkqEZ28) | STONE MUSIC | manual override |
 | Brown Eyed Soul | Pass Me By | [브라운 아이드 소울 \(BROWN EYED SOUL\) - Pass Me By \(OFFICIAL MV\)](https://youtu.be/JGVAiXQxvSk) | STONE MUSIC | manual override |
+| Brown Eyed Soul | Rainy | [Brown Eyed Soul - Rainy](https://youtu.be/i5NbsDH7RSo) | STONE MUSIC | manual override |
 | Brown Eyed Soul | Right | [브라운 아이드 소울 \(Brown Eyed Soul\) - Right \(Feat. SOLE\) MV](https://youtu.be/D8cikXXMH7E) | STONE MUSIC | manual override |
+| Brown Eyed Soul | Soul Breeze | [Brown Eyed Soul - Soul Breeze](https://youtu.be/oiKQ06g7OUs) | STONE MUSIC | manual override |
+| Brown Eyed Soul | With Chocolate | [Brown Eyed Soul - With Chocolate](https://youtu.be/npzTp8NLu-I) | STONE MUSIC | manual override |
 | Brown Eyed Soul | You | [브라운 아이드 소울 \(BROWN EYED SOUL\) - 너를 \(You\) MV](https://youtu.be/rGGPG0Hbh8w) | STONE MUSIC | manual override |
 | Brown Eyed Soul | You Are So Beautiful | [브라운 아이드 소울 \(BROWN EYED SOUL\) - You Are So Beautiful MV](https://youtu.be/2btXnIPRkFc) | STONE MUSIC | manual override |
+| Brown Eyed Soul | 그대 | [Brown Eyed Soul - 그대](https://youtu.be/ZsSsWeAJCwM) | STONE MUSIC | manual override |
+| Brown Eyed Soul | 담배가게 아가씨 | [Brown Eyed Soul - 담배가게 아가씨](https://youtu.be/5hTdQR-In6E) | STONE MUSIC | manual override |
 | BSS | 7PM | [\[SPECIAL VIDEO\] 부석순 \(SEVENTEEN\) - 7시에 들어줘 \(feat. Peder Elias\)](https://youtu.be/_HT5-1gRDjQ) | SEVENTEEN | manual override |
 | BSS | CBZ \(Prime time\) | [부석순 \(SEVENTEEN\) '청바지' Official MV](https://youtu.be/Mt9SBZam4X4) | HYBE LABELS | manual override |
 | BSS | Fighting | [부석순 \(SEVENTEEN\) '파이팅 해야지 \(Feat. 이영지\)' Official MV](https://youtu.be/mBXBOLG06Wc) | HYBE LABELS | manual override |
 | BSS | Just do it | [\[M/V\] 부석순\(SEVENTEEN\) - 거침없이\(Just do it\)](https://youtu.be/YGXiVHTy0JE) | SEVENTEEN | manual override |
+| BSS | The Reasons of My Smiles | [\[MV\] BSS\(부석순\)\(SEVENTEEN\) - The Reasons of My Smiles\(자꾸만 웃게 돼\)](https://youtu.be/ucpb4BYNJ6s) | SUPER SOUND Bugs\! | manual override |
 | BTOB & YOO SUNGEUN | Love Virus | [비투비,유성은 '사랑병'](https://youtu.be/uGKUSI46rxI) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
 | BTOB | 2nd Confession | [BTOB - 두 번째 고백 \(2nd Confession\) Official Music Video](https://youtu.be/7zuoNuI4fHQ) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
 | BTOB | Beautiful Pain | [BTOB - 'Beautiful Pain' Official Music Video](https://youtu.be/KLNr84h5qL4) | BTOB 비투비 \(Official YouTube Channel\) ✔ |  |
 | BTOB | Beep Beep | [BTOB - 뛰뛰빵빵 \(Beep Beep\) Official Music Video](https://youtu.be/qgtaSJ3PSMM) | BTOB 비투비 \(Official YouTube Channel\) ✔ |  |
 | BTOB | Brand New Days | [\[MV\] BTOB\(비투비\) \_ Brand new days ～どんな未来を\(어떤 미래를\)～](https://youtu.be/7XJyQywSAng) | 1theK \(원더케이\) | manual override |
+| BTOB | Come with Eerie | [\[텔레몬스터 TELEMONSTER\] OST : 비투비 - '이리와' MV, BTOB - 'Come with Eerie' MV](https://youtu.be/_Yxo99F9_AE) | MBCentertainment | manual override |
 | BTOB | Father | [BTOB - '아버지' Official Music Video](https://youtu.be/J6wwClvnq8Y) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
 | BTOB | For You | [\[MV\] BTOB\(비투비\) \_ For You](https://youtu.be/zz4RvQ6QQhU) | 1theK \(원더케이\) | manual override |
 | BTOB | Hi Beautiful | [비투비 \(BTOB\) ‘이보다 더 좋을 수 있을까 \(Hi Beautiful\)’ Special Video](https://youtu.be/dDSLeKdQ7YU) | 1theK \(원더케이\) | manual override |
@@ -1197,6 +1286,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHA EUN-WOO | Focus on me | [\[MV\] CHAEUNWOO\(차은우\)\(ASTRO\) \_ 'Focus on me' Official Music Video \(Visual ver.\)](https://youtu.be/iIBljdHsPGA) | 1theK \(원더케이\) | manual override |
 | CHA EUN-WOO | Love Sailing | [\[MV\] Cha Eun-Woo\(차은우 \(ASTRO\)\) \_ Love Sailing\(항해\)](https://youtu.be/9jw9XSTsWuc) | 1theK \(원더케이\) | manual override |
 | CHA EUN-WOO | Love So Fine | [여신강림 OST Part 8 \(True Beauty OST Part 8\) "차은우 \(CHA EUN-WOO\) \(ASTRO\) - Love so Fine" MV](https://youtu.be/uDLw2BRk3ww) | STONE MUSIC | manual override |
+| CHA EUN-WOO | Rainbow Falling | [차은우 \(ASTRO\) - Rainbow Falling \(내 아이디는 강남미인 OST\)](https://youtu.be/W2mVe6hKhS4) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | CHA EUN-WOO | SATURDAY PREACHER | [CHA EUN-WOO 차은우 - 'SATURDAY PREACHER' M/V](https://youtu.be/jdP8ZXSflqg) | fantagio 판타지오 ✔ |  |
 | CHA EUN-WOO | STAY | [CHA EUN-WOO 차은우 - 'STAY' M/V](https://youtu.be/srH63CP-7ZA) | fantagio 판타지오 ✔ |  |
 | CHA EUN-WOO | Sweet Papaya | [CHA EUN-WOO 차은우 - 'Sweet Papaya' M/V](https://youtu.be/RtuIHmXRkwg) | fantagio 판타지오 | manual override |
@@ -1258,6 +1348,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHEN | Cherry Blossom Love Song | [\[백일의 낭군님 OST Part 3\] 첸 \(CHEN\) - 벚꽃연가 \(Cherry Blossom Love Song\) MV](https://youtu.be/wJi2_U_rGwk) | STONE MUSIC | manual override |
 | CHEN | Don't Remember | [\[MV\] CHEN\(첸\) - Don't Remember\(기억하지 말아요\) \| 🏡 Romance in the House 가족X멜로 OST](https://youtu.be/pNz1QaheEts) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | CHEN | Empty | [첸 \(CHEN\) ‘빈 집 \(Empty\)’ MV](https://youtu.be/f60zirK_9io) | INB100 ✔ |  |
+| CHEN | Heaven For You | [\[오듣드\] 첸\(CHEN\) - Heaven For You \(소방서 옆 경찰서 OST Part.3\) \#소방서옆경찰서 \#첸 \#OST \#SBSCatch](https://youtu.be/AdUYooQvXm8) | SBS Catch | manual override |
 | CHEN | Hello | [CHEN 첸 '안녕 \(Hello\)' MV](https://youtu.be/qJf8Ef4pqQk) | SMTOWN | manual override |
 | CHEN | Last Scene | [CHEN 첸 '사라지고 있어 \(Last Scene\)' MV](https://youtu.be/tUEraaV5inc) | SMTOWN ✔ |  |
 | CHEN | Light Of My life | [CHEN 'Light Of My life' MV](https://youtu.be/lZePEh7RF5Y) | SMTOWN | manual override |
@@ -1268,6 +1359,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHEN, BAEKHYUN & XIUMIN | For You | [\[달의 연인 - 보보경심 려 OST Part 1\] 첸, 백현, 시우민 \(EXO\) - 너를 위해 MV](https://youtu.be/JvjWy4saR08) | STONE MUSIC | manual override |
 | CHENLE & JISUNG | Smash It | [크래시2 \| OST \| Part.1 NCT 천러\(CHENLE\) & 지성\(JISUNG\) 'Smash It' MV](https://youtu.be/0A3FrSYq0wA) | 에이스토리 ASTORY | manual override |
 | CHENLE | Lucid | [NCT CHENLE '灿 \(Lucid\)' MV｜TME腾讯音乐](https://youtu.be/aGkJCRax498) | TME\_official | manual override |
+| CHENLE | 宇宙的笑话 | [NCT CHENLE '宇宙的笑话 \(Cosmic Joke\) \(Feat. BiBi Zhou\)' Lyric Video｜TME腾讯音乐](https://youtu.be/IFTMEzPeNS8) | TME\_official | manual override |
+| CHENLE | 泪桥 | [NCT CHENLE '泪桥 \(Tear Bridge\)' Lyric Video｜TME腾讯音乐](https://youtu.be/JoQ8SA1Mj_U) | TME\_official | manual override |
 | CherryB & HUTA | Hello | [\[MV\] CherryB\(체리비\) \_ Hello \(Feat. HUTA\(이민혁\)\)](https://youtu.be/WE_A_LnOSxA) | 1theK \(원더케이\) | manual override |
 | CHO JUNG SEOK | Aloha | [\[슬기로운 의사생활 OST Part 3\] 조정석 \(CHO JUNG SEOK\) - 아로하 \(Aloha\) MV](https://youtu.be/3DOkxQ3HDXE) | STONE MUSIC | manual override |
 | CHO JUNG SEOK | Champagne | [\[MV\] CHO JUNG SEOK\(조정석\) \_ Champagne\(샴페인\)](https://youtu.be/ZfGim3f0RDY) | 1theK \(원더케이\) | manual override |
@@ -1278,7 +1371,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Cho PD & TAEIL | Family man | [Cho PD\(조PD\) \_ Family man \(featuring Taeil of Block B\) \(2009\) MV](https://youtu.be/4DU8h_aM5qM) | 1theK \(원더케이\) | manual override |
 | CHO WONSANG | Don't look at me like that | [\[MV\] 조원상 - 너무 그렇게 보지 마 \(Don't look at me like that\)](https://youtu.be/gpPbkGcGhsQ) | LUCY ISLAND | manual override |
 | CHOA & JUNCOCO | Butterfly | [초아 \(CHOA\), 준코코 \(JUNCOCO\) - Butterfly \[Music Video\]](https://youtu.be/DSJuoGrQNpY) | JUNCOCO | manual override |
+| CHOA & WAY \(Crayon Pop\) | My Universe | [\[M/V\] Choa, WAY\(Crayon Pop\)\(초아 & 웨이\) - My Universe\(나의 우주\)](https://youtu.be/gfjf1I8mk94) | SUPER SOUND Bugs\! | manual override |
 | CHOA | Flame | [\[MV\] Cho A\(초아\) \(AOA\) \_ Flame\(불꽃\)](https://youtu.be/xntINgnZ5dc) | 1theK \(원더케이\) | manual override |
+| CHOA | Here I Am | [\[M/V\] 초아\(Cho A\)  - 난 여기 있어요\(Here I Am\) :: 그놈이 그놈이다 OST Part.6](https://youtu.be/QSNLFp_zZL0) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | CHOA | Thorn | [\[MV\] CHOA\(초아\) \_ Thorn\(가시\) \(Lovestruck in the City\(도시남녀의 사랑법\) OST Part.9\)](https://youtu.be/DumUm3zhdt4) | 1theK \(원더케이\) | manual override |
 | CHOA | Yesterday | [CHOA\(초아\) 'Yesterday' Official MV](https://youtu.be/9ixJZM_4EKg) | 초아\_choa | manual override |
 | CHOERRY | Pressure | [Choerry ‘Pressure’ Official MV \| ARTMS](https://youtu.be/03pOwBH_ML8) | Official ARTMS | manual override |
@@ -1287,12 +1382,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHOI SANG YEOP | Echoes of You | [\[MV\] 최상엽\(LUCY\) - 메아리\(Echoes of You\) \(Official\) \| 아이돌아이 OST Part.1](https://youtu.be/olvXs9DuiV8) | 에이스토리 ASTORY | manual override |
 | CHOI SANG YEOP | GO | [\[MV\] 최상엽 \(LUCY\) - GO \[조폭인 내가 고등학생이 되었습니다 \(High School Return of a Gangster\) OST Part.1\]](https://youtu.be/UEYh4qpEMNU) | VLENDING 블렌딩 | manual override |
 | CHOI SANG YEOP | HALLEY | [\[MV\] 최상엽 \(LUCY\) - HALLEY \[스피릿 핑거스 \(Spirit Fingers\) OST Part.1\]](https://youtu.be/D5nKdrJckTw) | VLENDING 블렌딩 | manual override |
+| CHOI SANG YEOP | In the dim light | [\[MV\] Choi Sang Yeop\(최상엽\) \_ In the dim light \(Eng ver.\)](https://youtu.be/u4F23oLgFuk) | 1theK \(원더케이\) | manual override |
+| CHOI SANG YEOP | Why don't you feel | [\[MV\] Choi Sang Yeop\(최상엽\) \_ Why don't you feel](https://youtu.be/6uJxmd5tdOc) | 1theK \(원더케이\) | manual override |
 | CHOI SANG YEOP | 걷다보면 | [\[MV\]최상엽-걷다보면 \[복수가 돌아왔다 OST Part.8\(mystrangehero OST Part.8\)\]](https://youtu.be/V_AM44hA5KA) | VLENDING 블렌딩 | manual override |
 | CHOI YOOJUNG | Perfect Target | [CHOI YOOJUNG 최유정 - '비장의 무기\(Perfect Target\)’ Special Performance Video](https://youtu.be/hH0Umu8Bwtc) | CHOI YOOJUNG 최유정 | manual override |
 | CHOI YOOJUNG | Still Cute? | [CHOI YOOJUNG 최유정 - 'Still Cute?’ Visualizer](https://youtu.be/tNLlSWU1uzE) | CHOI YOOJUNG 최유정 | manual override |
 | CHOI YOOJUNG | Sunflower \(P.E.L\) | [\[MV\] CHOI YOOJUNG\(최유정\)\_ Sunflower \(P.E.L\)](https://youtu.be/E9A0zeLObrw) | 1theK \(원더케이\) | manual override |
 | Choiza, Primary & Crush | 몸만와 | [최자\(Choiza\), 프라이머리\(Primary\) - '몸만와 \(Feat. Crush\)' M/V](https://youtu.be/tP_4IvgNbU4) | Amoeba Culture \(아메바컬쳐\) | manual override |
 | Christopher & CHUNG HA | Bad Boy | [CHUNG HA, Christopher \(청하, 크리스토퍼\) - Bad Boy \[Official Music Video\]](https://youtu.be/JXgiOvHU0AY) | CHUNG HA\_Official | manual override |
+| Christopher & CHUNG HA | When I Get Old | [Christopher, CHUNG HA \(크리스토퍼, 청하\) - When I Get Old](https://youtu.be/Ua3aNDJE_Cg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | CHUNG HA | A Star in the dawn | [\[붉은 단심 OST Part 4\] 청하 \(CHUNG HA\) - 새벽에 핀 별 하나 \(A Star in the dawn\) MV](https://youtu.be/PI1GL97erdA) | STONE MUSIC | manual override |
 | CHUNG HA | Algorithm | [CHUNG HA 청하 \| Special Digital Single \[알고리즘 \(Algorithm\)\] Official Music Video](https://youtu.be/dyMDOIMBlmc) | CHUNG HA 청하 | manual override |
 | CHUNG HA | Be Yourself | [청하 \(CHUNG HA\) - Be Yourself MV](https://youtu.be/gdMEQAoBuxY) | STONE MUSIC | manual override |
@@ -1309,6 +1407,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHUNG HA | Gotta Go | [CHUNG HA 청하 'Gotta Go \(벌써 12시\)' Official Music Video](https://youtu.be/HlN2BXNJzxA) | MNH Entertainment ✔ |  |
 | CHUNG HA | How about you | [\[MV\] CHUNG HA\(청하\) \_ How about you\(어떤가요 그댄\) \(Luvpub\(연애포차\) OST Part.3\)](https://youtu.be/M2YinHMFKAE) | 1theK \(원더케이\) | manual override |
 | CHUNG HA | I'm Ready | [CHUNG HA 청하 \| 'I'm Ready' Extended Performance Video](https://youtu.be/jf0_fwHYAbE) | CHUNG HA 청하 ✔ | alternate version |
+| CHUNG HA | It's only mine | [\[MV\] 청하 \(CHUNG HA\) - 나만의 것 \(It's only mine\) / Official Music Video](https://youtu.be/O60pTBlPdKk) | SEOUL MUSIC / 서울뮤직 | manual override |
 | CHUNG HA | It's That Time of Year | [CHUNG HA 청하 \| 'It's That Time of Year' Special Clip Video](https://youtu.be/FALvrsXXE6A) | CHUNG HA 청하 | manual override |
 | CHUNG HA | Killing Me | [CHUNG HA 청하 'Killing Me' Official Music Video](https://youtu.be/RHw1a0WESuA) | CHUNG HA\_Official ✔ |  |
 | CHUNG HA | Love U | [CHUNG HA 청하 'Love U' Official Music Video](https://youtu.be/2SOnndZJ8y8) | MNH Entertainment ✔ |  |
@@ -1341,6 +1440,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHUU | Hitchhiker | [CHUU 츄 'Hitchhiker' MV](https://youtu.be/tG6t9LSU9Co) | CHUU Official | manual override |
 | CHUU | Honeybee | [CHUU 츄 'Honeybee' MV](https://youtu.be/Hjc6AaESmQg) | CHUU Official | manual override |
 | CHUU | Howl | [CHUU 츄 'Howl' MV](https://youtu.be/ZBl48MK17cI) | CHUU Official | manual override |
+| CHUU | IN MY DREAM | [\[Special Clip\] 츄 \(CHUU\) - IN MY DREAM \(Full ver.\) \(환생좌 OST\)](https://youtu.be/4B5imuVoYh0) | TOON STUDIO | manual override |
+| CHUU | Loveholic | [\[Special Clip\] 츄 \(Chuu\) - Loveholic \(영화 '첫사랑 엔딩'\)](https://youtu.be/Njt6qIrn7dw) | TOON STUDIO | manual override |
 | CHUU | ONE AND A HALF | [\[MV\] Chuu\(츄\) \_ ONE AND A HALF\(일과 이분의 일\)](https://youtu.be/PfmD6b9bcrU) | 1theK \(원더케이\) | manual override |
 | CHUU | Only cry in the rain | [CHUU 츄 'Only cry in the rain' MV](https://youtu.be/NhoZ_BYqp0I) | CHUU Official | manual override |
 | CHUU | PINK CLOUD | [\[MV\] CHUU\(츄\) \_ PINK CLOUD](https://youtu.be/HjGQSp3sHnw) | 1theK \(원더케이\) | manual override |
@@ -1350,12 +1451,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CHUU | Strawberry Rush | [CHUU 츄 'Strawberry Rush' MV](https://youtu.be/JRbXa1w-Pa8) | CHUU Official | manual override |
 | CHUU | Underwater | [CHUU 츄 'Underwater' MV](https://youtu.be/hkXHJEL1yqo) | CHUU Official | manual override |
 | CHUU | XO, My Cyberlove | [CHUU 츄 'XO, My Cyberlove' MV](https://youtu.be/J3WxAEN2Ow4) | CHUU Official | manual override |
+| CHUU | 내가 바보라서 그래? | [\[M/V\] 츄\(CHUU\) - 내가 바보라서 그래? \(feat. KIXO\(키조\)\)](https://youtu.be/GaYRe5mKm5k) | TOON STUDIO | manual override |
 | CHUU | 두 번째 사랑 | [\[MV\] 츄 \(CHUU\) - 두 번째 사랑](https://youtu.be/QaIMF2T78-A) | VLENDING 블렌딩 | manual override |
+| CHUU | 여우비 | [\[Special Clip\] 츄 \(CHUU\) - 여우비 \(낮에 뜨는 달 OST\)](https://youtu.be/SVGTzOL357Y) | TOON STUDIO | manual override |
 | CHUU | 좋아서 좋아해 | [\[MV\] 츄 \(이달의 소녀\) - 좋아서 좋아해 \[오케이 광자매 OST Part.5 \(Revolutionary Sisters OST Part.5\)\]](https://youtu.be/lINBCVOvT7Q) | VLENDING 블렌딩 | manual override |
 | CIFIKA & Crush | now or never | [\[MV\] 씨피카\(CIFIKA\) - 지금이 아니면\(ft. Crush, Woo\), now or never / Official Music Video](https://youtu.be/NjV-PuHjVNs) | SEOUL MUSIC / 서울뮤직 | manual override |
+| CIX | 20살 | [CIX\(씨아이엑스\) - '20살' Special Clip](https://youtu.be/uy85bKEpLxc) | CIX Official | manual override |
 | CIX | 458 | [CIX\(씨아이엑스\) - 458 M/V](https://youtu.be/F89BLizUDSY) | CIX Official | manual override |
+| CIX | All For You | [CIX - All For You M/V](https://youtu.be/tDYXW4tllIc) | CIX Japan Official | manual override |
 | CIX | Candy | [\[싱포레스트2 \(사랑\)\] CIX \(씨아이엑스\) - 캔디 \(Candy\) MV](https://youtu.be/CcJyRX9ddE8) | STONE MUSIC | manual override |
 | CIX | Cinema | [CIX \(씨아이엑스\) - Cinema M/V](https://youtu.be/WzcjCrmKBqg) | CIX Official | manual override |
+| CIX | Color | [\[2025 FIX WEEK\] CIX\(씨아이엑스\) - 'Color' Special Clip](https://youtu.be/sEVBue2o0zU) | CIX Official | manual override |
 | CIX | Jungle | [CIX \(씨아이엑스\) - 정글 \(Jungle\) M/V](https://youtu.be/9eqJAKDL2zQ) | CIX Official | manual override |
 | CIX | Lovers or Enemies | [CIX\(씨아이엑스\) - Lovers or Enemies M/V](https://youtu.be/kMhOMyV2WFY) | CIX Official | manual override |
 | CIX | Movie Star | [CIX \(씨아이엑스\) - Movie Star M/V](https://youtu.be/5FV74Nbu0i0) | CIX Official | manual override |
@@ -1363,6 +1469,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CIX | Numb | [CIX \(씨아이엑스\) - 순수의 시대 \(Numb\) M/V](https://youtu.be/xHx-kNjEYZM) | CIX Official | manual override |
 | CIX | Pinky Swear | [CIX - Pinky Swear M/V](https://youtu.be/srmRtW_d9BA) | CIX Japan Official | manual override |
 | CIX | Revival | [CIX - Revival M/V](https://youtu.be/LkbwhXFrmsc) | CIX Japan Official | manual override |
+| CIX | Round 2 | [CIX\(씨아이엑스\) - 'Round 2' Special Clip](https://youtu.be/tDNU5McY_Tg) | CIX Official | manual override |
 | CIX | Save me, Kill me | [CIX \(씨아이엑스\) - Save me, Kill me MV](https://youtu.be/kBKtqMJo4zE) | STONE MUSIC | manual override |
 | CIX | TESSERACT | [CIX \(씨아이엑스\) - 'TESSERACT \(Prod. 후이, Minit\)' Official Music Video](https://youtu.be/iKVgBTZAZ9U) | KLAP ENTERTAINMENT | manual override |
 | CIX | THUNDER | [CIX\(씨아이엑스\) - THUNDER M/V](https://youtu.be/d1ndYsGGWes) | CIX Official | manual override |
@@ -1388,6 +1495,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CL | Tie a Cherry | [CL - Tie a Cherry \(Official Video\)](https://youtu.be/LrYwqmlSAK0) | CL Official Channel ✔ |  |
 | CL | Wish You Were Here | [CL - Wish You Were Here - Official Video](https://youtu.be/aMWEv_YBd8M) | CL | manual override |
 | Clazziquai & TABLO | Love Mode | [\[MV\] Clazziquai\(클래지콰이\) \_ Love Mode \(feat. Tablo\(타블로\)\)](https://youtu.be/Vy0KfXCNyUw) | 1theK \(원더케이\) | manual override |
+| CLC | Another Level | [CLC - Another Level \(Sung by 승희, 승연, 예은\) \(Sung by SEUNGHEE, SEUNGYEON, YEEUN\) \| 오늘부터 계약연애 OST](https://youtu.be/N1Du6KGhuyg) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | CLC | BLACK DRESS | [\[MV\] CLC \(씨엘씨\) \_ BLACK DRESS](https://youtu.be/hF6Wds75rjg) | 1theK \(원더케이\) | manual override |
 | CLC | Devil | [CLC\(씨엘씨\) - 'Devil' Official Music Video](https://youtu.be/MY4qnUGwWIU) | CLC 씨엘씨 \(Official YouTube Channel\) | manual override |
 | CLC | Distance | [CLC\(씨엘씨\) - '선\(Distance\)' Official Music Video](https://youtu.be/Qv5JSMpBHf4) | CLC 씨엘씨 \(Official YouTube Channel\) | manual override |
@@ -1419,24 +1527,41 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | CNBLUE | 360° | [CNBLUE - 360°【Official Music Video】](https://youtu.be/fRcbXRSs4fk) | CNBLUEofficialjp | manual override |
 | CNBLUE | A Sleepless Night | [CNBLUE \(씨엔블루\) '그리운건 그대일까 그때일까 \(A Sleepless Night\)' MV](https://youtu.be/ai2Afs604_w) | CNBLUE \(씨엔블루\) | manual override |
 | CNBLUE | Between Us | [\[MV\] CNBLUE\(씨엔블루\) \_ Between Us\(헷갈리게\)](https://youtu.be/oHaSMGJRSAQ) | 1theK \(원더케이\) ✔ |  |
+| CNBLUE | Blind Love | [CNBLUE - Blind Love](https://youtu.be/XcmFrXuf0Ew) | Warner Music Japan | manual override |
 | CNBLUE | Can't Stop | [CNBLUE - Can't Stop M/V](https://youtu.be/75KBwVtd_W0) | CNBLUE \(씨엔블루\) ✔ |  |
 | CNBLUE | Cinderella | [CNBLUE \(씨엔블루\) - Cinderella \(신데렐라\) MV](https://youtu.be/CkY8I7s_TOA) | STONE MUSIC ✔ |  |
+| CNBLUE | Come on | [CNBLUE -  Come on](https://youtu.be/UDpuWQgRHag) | Warner Music Japan | manual override |
 | CNBLUE | Feel Good | [\[MV\] CNBLUE\(씨엔블루\) \_ Feel Good](https://youtu.be/rgI6nBPjU8o) | 1theK \(원더케이\) | manual override |
 | CNBLUE | Friday | [CNBLUE - Friday \(T.G.I Friday's Brand Song\) M/V](https://youtu.be/r_aWJWfaRVg) | CNBLUE \(씨엔블루\) | manual override |
+| CNBLUE | Glory days | [CNBLUE - Glory days【Official Music Video】](https://youtu.be/0ASitqUBpWQ) | CNBLUEofficialjp | manual override |
+| CNBLUE | Go your way | [CNBLUE - Go your way](https://youtu.be/_f5-qWkrLgk) | Warner Music Japan | manual override |
 | CNBLUE | Hey You | [CNBLUE - Hey You M/V](https://youtu.be/hZYuZ5DIvn4) | CNBLUE \(씨엔블루\) ✔ |  |
 | CNBLUE | High Fly | [\[M/V\] High Fly\(어쿠스틱 OST\) - CNBLUE](https://youtu.be/7M2ovcnZnIY) | SUPER SOUND Bugs\! | manual override |
 | CNBLUE | I'm a Loner | [CNBLUE - 외톨이야 M/V](https://youtu.be/7arOrCfvumQ) | CNBLUE \(씨엔블루\) | manual override |
 | CNBLUE | I'm Sorry | [CNBLUE - I'm Sorry M/V](https://youtu.be/4p3cKsDCA0Y) | CNBLUE \(씨엔블루\) ✔ |  |
+| CNBLUE | In My Head | [CNBLUE - In My Head](https://youtu.be/GbIjifrHjc8) | Warner Music Japan | manual override |
 | CNBLUE | Intuition | [\[MV\] CNBLUE \(씨엔블루\) \_ Intuition\(직감\)](https://youtu.be/VfDyOYP3IwM) | 1theK \(원더케이\) ✔ |  |
 | CNBLUE | Killer Joy | [CNBLUE \(씨엔블루\) 'Killer Joy' MV](https://youtu.be/ND5FhEsjVUk) | CNBLUE \(씨엔블루\) and FNCEnt ✔ |  |
+| CNBLUE | Lady | [CNBLUE - Lady](https://youtu.be/kNn4wR04Qiw) | Warner Music Japan | manual override |
 | CNBLUE | LOVE | [CNBLUE - LOVE M/V](https://youtu.be/sl1U81q_vkY) | CNBLUE \(씨엔블루\) ✔ |  |
 | CNBLUE | Love Cut | [CNBLUE \(씨엔블루\) – 싹둑 \(Love Cut\) MV](https://youtu.be/Hx4fG2Y4TWk) | FNCEnt ✔ |  |
 | CNBLUE | LOVE GIRL | [CNBLUE - LOVE GIRL M/V](https://youtu.be/YmyCA91xJ5Y) | CNBLUE \(씨엔블루\) | manual override |
+| CNBLUE | One More Time | [CNBLUE - One More Time](https://youtu.be/SRfYnHtp0bs) | Warner Music Japan | manual override |
+| CNBLUE | Radio | [CNBLUE - Radio](https://youtu.be/maCVfGZFVFM) | Warner Music Japan | manual override |
 | CNBLUE | Running | [CNBLUE \(씨엔블루\) '달리기' Special Clip](https://youtu.be/PokdZKJo2DE) | CNBLUE \(씨엔블루\) | manual override |
+| CNBLUE | SHAKE | [CNBLUE - SHAKE【Official Music Video】](https://youtu.be/Wjc7VQW42pU) | CNBLUEofficialjp | manual override |
+| CNBLUE | Starting Over | [CNBLUE - Starting Over【Official Music Video】](https://youtu.be/k079kBwoKN8) | CNBLUEofficialjp | manual override |
+| CNBLUE | Still | [CNBLUE - Still](https://youtu.be/rNnDRNvm62c) | Warner Music Japan | manual override |
 | CNBLUE | Still in Love | [CNBLUE - 아직 사랑한다 M/V](https://youtu.be/SuOJ59ra63g) | CNBLUE \(씨엔블루\) | manual override |
 | CNBLUE | Still, a Flower | [CNBLUE \(씨엔블루\) '그러나 꽃이었다 \(Still, a Flower\)' LYRIC VIDEO](https://youtu.be/YgwGBgZEKaM) | CNBLUE \(씨엔블루\) | manual override |
+| CNBLUE | Synchronize | [CNBLUE - Synchronize【Official Music Video】](https://youtu.be/tntacaAYkXg) | CNBLUEofficialjp | manual override |
 | CNBLUE | Then, Now and Forever | [CNBLUE \(씨엔블루\) – 과거 현재 미래 \(Then, Now and Forever\) MV](https://youtu.be/236ddk-0sOI) | FNCEnt ✔ |  |
+| CNBLUE | TRIGGER | [CNBLUE - TRIGGER【Performance Video】](https://youtu.be/iN9bIWgliy0) | CNBLUEofficialjp | manual override |
+| CNBLUE | Truth | [CNBLUE - Truth](https://youtu.be/_e42r1pgFOY) | Warner Music Japan | manual override |
+| CNBLUE | Where you are | [CNBLUE - Where you are](https://youtu.be/TBIRKzd39qg) | Warner Music Japan | manual override |
+| CNBLUE | WHITE | [CNBLUE 「WHITE」 （MUSIC VIDEO）](https://youtu.be/2ES_seUeJMA) | Warner Music Japan | manual override |
 | CNBLUE | You're So Fine | [CNBLUE \(씨엔블루\) – 이렇게 예뻤나 \(YOU’RE SO FINE\) MV](https://youtu.be/tQtdCBTcpR4) | CNBLUE \(씨엔블루\) ✔ |  |
+| CNBLUE | ZOOM | [CNBLUE - ZOOM【Official Music Video】](https://youtu.be/uAUvKlppyeE) | CNBLUEofficialjp | manual override |
 | COCONA | Ego | [\[M/V\] COCONA - Ego :: 친애하는 X\(Dear. X\) OST Part.5](https://youtu.be/LyS1bPoTaZk) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | CODE KUNST & Yerin Baek | KnoCK | [\[MV\] CODE KUNST\(코드 쿤스트\) \_ KnoCK \(Feat. Yerin Baek\(백예린\)\)](https://youtu.be/4u8gE1ngcuo) | 1theK \(원더케이\) | manual override |
 | CODE KUNST, G.Soul & TABLO | FIRE WATER | [CODE KUNST - FIRE WATER \(FEAT. G.Soul, TABLO\) M/V](https://youtu.be/VwKfPS0YMlY) | YG ENTERTAINMENT | manual override |
@@ -1550,19 +1675,32 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | D.O. | Snowfall at Night | [도경수 Doh Kyung Soo '밤에 내린 눈 \(Snowfall at Night\)' MV](https://youtu.be/KM-YzSbGT4s) | 컴퍼니수수 Company Soosoo | manual override |
 | D.O. | Somebody | [D.O. 디오 'Somebody' MV](https://youtu.be/jNYVbmVIP4A) | SMTOWN ✔ |  |
 | D.O. | That's okay | [\[STATION 3\] D.O. 디오 '괜찮아도 괜찮아 \(That's okay\)' MV](https://youtu.be/j2aQ_NqeTNw) | SMTOWN ✔ |  |
+| DAESUNG | Beautiful Life | [대성\(DAESUNG\) - Beautiful Life \(Special Gift For DAE's light\)](https://youtu.be/4c-z3GIKHA0) | DAESUNG | manual override |
 | DAESUNG | D-Day | [D-LITE \(from BIGBANG\) - 'D-Day' M/V](https://youtu.be/_o0Rflp16L0) | BIGBANG | manual override |
 | DAESUNG | Falling Slowly | [대성\(DAESUNG\) 'Falling Slowly' Official MV](https://youtu.be/guQeMg5g_yc) | DAESUNG | manual override |
 | DAESUNG | HANDO-CHOGUA | [대성\(DAESUNG\) '한도초과\(HANDO-CHOGUA\)' M/V](https://youtu.be/80uru6rQWgc) | DAESUNG | manual override |
+| DAESUNG | I LOVE YOU | [D-LITE feat. TARO HAKASE - I LOVE YOU M/V \(Japanese Short Ver.\)](https://youtu.be/2Pv-8z1QwiM) | BIGBANG | manual override |
+| DAESUNG | I'm The Trouble | [\[MV\] DAESUNG\(대성\) - I'm The Trouble \(ENG SUB.\) \| 🥊Nice to Not Meet You 얄미운 사랑 OST](https://youtu.be/6rWZkdOZj_M) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | DAESUNG | Look at me, Gwisun | [D-LITE -' ナルバキスン \(Look at me, Gwisun\)' JP Full Ver.](https://youtu.be/JlG0fz4WvoQ) | BIGBANG | manual override |
+| DAESUNG | Rainy Rainy | [D-LITE - Rainy Rainy M/V \(Short Ver.\)](https://youtu.be/TsK6f5lxucs) | BIGBANG | manual override |
+| DAESUNG | SHUT UP | [D-LITE - SHUT UP M/V \(Short Ver.\)](https://youtu.be/nJwYRxKSIxE) | BIGBANG | manual override |
 | DAESUNG | Universe | [대성\(DAESUNG\) 'Universe' Official MV](https://youtu.be/PHToFdx20ac) | DAESUNG | manual override |
+| DAESUNG | 추억들로 | [재벌X형사 OST Part. 4  '대성 - 추억들로' 뮤직비디오 \#재벌X형사 \#FlexxCop \#SBSCatch](https://youtu.be/9NrPvnQ-Nfs) | SBS Catch | manual override |
 | DAESUNG | 흘러간다 | [대성\(DAESUNG\) '흘러간다' Official Visualizer](https://youtu.be/loK8gfNjDQ8) | DAESUNG | manual override |
 | DAESUNG | あ・ぜ・ちょ！ | [D-LITE \(from BIGBANG\) - 'あ・ぜ・ちょ！' M/V](https://youtu.be/guLwnto07ww) | BIGBANG | manual override |
 | DAESUNG | そばにいてよ | [D-LITE \(from BIGBANG\) - 'そばにいてよ' M/V](https://youtu.be/sADc7TdrC5w) | BIGBANG | manual override |
 | DAESUNG | 歌うたいのバラッド | [D-LITE \(from BIGBANG\)『歌うたいのバラッド』M/V \(Japanese Short Ver.\)](https://youtu.be/X1v5yeZCfxA) | BIGBANG | manual override |
 | DAESUNG | 違う、そうじゃない | [D-LITE \(from BIGBANG\) - '違う、そうじゃない' M/V](https://youtu.be/Y3llkgySKLY) | BIGBANG | manual override |
+| DAHYE \(BESTie\) | Lemon Cherry Bomb | [다혜\(Dahye\) ‘Lemon Cherry Bomb’ MV](https://youtu.be/zExqitQRRkM) | 다혜가다했다DAHYE | manual override |
+| DAHYE \(BESTie\) | Poison | [다혜 \(DaHye\) - 'Poison' M/V](https://youtu.be/zTipERjTTmo) | STONE MUSIC | manual override |
+| DAHYE \(BESTie\) | RACE | [다혜DAHYE - 'RACE' MV](https://youtu.be/w1ffz0t5rRE) | 다혜가다했다DAHYE | manual override |
+| DAHYE \(BESTie\) | 나쁜 피 | [다혜 \(DaHye\) - 나쁜 피 \(Bad Blood\) M/V](https://youtu.be/d8YSuVGvqmk) | STONE MUSIC | manual override |
+| DAHYE \(BESTie\) | 이대로 | [다혜 - 이대로 Visualizer](https://youtu.be/B72bC9Jpvx4) | 다혜가다했다DAHYE | manual override |
+| DAHYE \(BESTie\) | 이별은 처음이라서 | [다혜 - 이별은 처음이라서 Visualizer](https://youtu.be/G5pjHc5ILB8) | 다혜가다했다DAHYE | manual override |
 | DAHYUN & CHAEYOUNG | Switch to me | [“나로 바꾸자 Switch to me” by DAHYUN and CHAEYOUNG – Melody Project](https://youtu.be/5UMgw3V-Q5I) | TWICE | manual override |
 | DAHYUN | CHESS | ["CHESS \(DAHYUN\)" Lyric Video](https://youtu.be/KGIEoc7Ry5k) | JYP Entertainment | manual override |
 | DAHYUN | Glow | [TWICE DAHYUN "Glow \(TWICE\)" Lyrics by DAHYUN](https://youtu.be/rq8qBb4B7CA) | TWICE | manual override |
+| Dal Shabet & MINX | Rockin' Around The Christmas Tree | [Dal★Shabet \(달샤벳\) X Minx \(밍스\) - Rockin' Around The Christmas Tree](https://youtu.be/lDmp6wSbozs) | DREAMCATCHER COMPANY | manual override |
 | DAMI | Beauty Full | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 다미 'Beauty Full'](https://youtu.be/nivI7w9HagI) | Dreamcatcher official | manual override |
 | DAMI | Butterfly | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 다미 'Butterfly' 자작곡](https://youtu.be/w8Tfb2R_-DY) | Dreamcatcher official | manual override |
 | DAMI | Chequered Flag | [다미 \(드림캐쳐\) - Chequered Flag \(Feat. 유현 of 드림캐쳐\) Official Visualizer](https://youtu.be/w-NSDqO5aXE) | DAMI official | manual override |
@@ -1588,6 +1726,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Davichi | First Loss | [다비치 \(DAVICHI\) - 나의 첫사랑 \(First Loss\) Official MV](https://youtu.be/Xn1ZMrGWxjQ) | 다비치 DAVICHI | manual override |
 | Davichi | Forgetting You | [달의 연인 - 보보경심 려 OST - Davichi 다비치 'Forgetting You' 그대를 잊는다는 건](https://youtu.be/o7OkV7QCRgc) | Seoul Kat | manual override |
 | Davichi | Haeundae | [\[MV\] VIBE\(바이브\) \_ Haeundae\(해운대\) \(Feat. Kang MinKyung\(강민경\) Of Davichi\(다비치\)\)](https://youtu.be/rJWS34GdTSA) | 1theK \(원더케이\) | manual override |
+| Davichi | Hot Stuff | [\[MV\] Davichi\(다비치\) - Hot Stuff \| My Fair Lady 아가씨를 부탁해 OST \(Official Music Video\)](https://youtu.be/zyR5TQ3y_FU) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Davichi | I made a mistake | [\[MV\] Davichi\(다비치\) \_ I made a mistake\(사고쳤어요\)](https://youtu.be/rYeRiZF28J4) | 1theK \(원더케이\) | manual override |
 | Davichi | I Wish | [다비치 \(DAVICHI\) - 'I Wish' Special Clip](https://youtu.be/EOy6orNWG3I) | 다비치 DAVICHI | manual override |
 | Davichi | I'll be by your side | [다비치 \(DAVICHI\) - 너의 편이 돼 줄게 \(I'll be by your side\) MV](https://youtu.be/Od8klTsEYAI) | STONE MUSIC | manual override |
@@ -1623,6 +1762,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Davichi | War and love | [\[MV\] Davichi\(다비치\) \_ War and love\(사랑과 전쟁\) \(Narr. HaHa\(하하\)\)](https://youtu.be/jXCnyc6L96k) | 1theK \(원더케이\) | manual override |
 | Davichi | We were in love | [Davichi & T-ara\(다비치&티아라\) \_ We were in love\(우리 사랑했잖아\) MV](https://youtu.be/nJ31sMmytHU) | 1theK \(원더케이\) | manual override |
 | Davichi | Will think of you | [Davichi\(다비치\) \_ Will think of you\(생각날거야\) MV](https://youtu.be/yaByEX5vzsY) | 1theK \(원더케이\) | manual override |
+| Davichi | Your tender heart hurts me | [\[MV\] Davichi\(다비치\) - Your tender heart hurts me\(소녀 같은 맘을 가진 그댈 생각하면 아파요\) \(다비치 X soundtrack \# 1\)](https://youtu.be/NW8QsqKUBeU) | SUPER SOUND Bugs\! | manual override |
 | Davichi | 노래할래요 | [다비치 \(DAVICHI\) - 노래할래요 Official Video](https://youtu.be/GOCBsS43bXk) | 다비치 DAVICHI | manual override |
 | DAVII & Heize | Navigation | [\[MV\] DAVII\(다비\) \_ Navigation \(Feat. Heize\(헤이즈\)\)](https://youtu.be/F1OUiF4km2M) | 1theK \(원더케이\) | manual override |
 | DAWN | Abyss | [던 \(DAWN\) - Abyss \(Official Video\)](https://youtu.be/iuyErBscTdk) | DAWN | manual override |
@@ -1692,6 +1832,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | DEAN | Put My Hands On You | [DEAN - Put My Hands On You \(ft. Anderson .Paak\) Music Video](https://youtu.be/XdfXJyUuy0c) | DEANTRBL | manual override |
 | DEAN | what2do | [DEAN - what2do \(ft. Crush x Jeff Bernat\) Music Video](https://youtu.be/eH3GZkxoZeU) | DEANTRBL | manual override |
 | DEAN | XOXO | [DEAN - XOXO \(feat. Tabber, Rad Museum\)](https://youtu.be/awgAOiRIbuY) | DEANTRBL | manual override |
+| Devine Channel & DAWN | Vanilla sky | [Devine Channel, DAWN - Vanilla sky Official M/V](https://youtu.be/oQAQhdT20P0) | GENIE MUSIC | manual override |
 | DeVita & DAWN | Ride For Me | [DeVita \(드비타\) - 'Ride For Me \(Feat. DAWN\)' Official Music Video \[KOR/CHN\]](https://youtu.be/nhFrXULFKaQ) | AOMGOFFICIAL | manual override |
 | DINDIN & SONG HAYOUNG | Sleepless | [딘딘, 송하영 \(프로미스나인\) DINDIN, Hayoung Song -  잠이 안와 Sleepless \(Prod. 로코베리\) Official M/V](https://youtu.be/5uA8DlSJuo0) | GENIE MUSIC | manual override |
 | DINDIN & YUJU | Melting | [\[SPECIAL CLIP\] DINDIN, YUJU\(딘딘, 유주\) - Melting\(사랑인 걸까\) \(ENG SUB.\) \| 💍Maybe Meant to Be 어쩌다보니 천생연분 OST](https://youtu.be/6WE2z7IIhb4) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -1725,6 +1866,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | DONGHAE | Lost | [Donghae's Solo "Lost" / 동해 솔로 "지독하게"](https://youtu.be/cz-zWG_RSro) | 이동해로 이동해 LEEDONGHAE | manual override |
 | DONGHAE | The Sun Has Risen | [DONGHAE ‘해 떴네’ MV](https://youtu.be/P-v1Eyuo2Vo) | SUPER JUNIOR-D&E | manual override |
 | DONGHAE | V10 | [DONGHAE 'V10' MV](https://youtu.be/liNH8d39mPs) | SUPER JUNIOR-D&E | manual override |
+| DONGHYUN \(KickFlip\) | Don't Be Afraid | [\[기프트 MV\] 동현 \(KickFlip\) - Don't Be Afraid](https://youtu.be/CJbLSnlGMBo) | TOON STUDIO | manual override |
 | Double K, Seo In Guk & Dok2 | OMG | [\[MV\] Double K\(더블 케이\) \_ OMG \(feat. Seo In Guk\(서인국\), Dok2\)](https://youtu.be/MaTfUmA3jX4) | 1theK \(원더케이\) | manual override |
 | Double S 301 | 21GRAM | [\[Double S 301\(더블에스301\)\] - 21GRAM \(MUSIC VIDEO- 허영생THEMA\)](https://youtu.be/z0dXB9eNDNY) | CI ENT | manual override |
 | Double S 301 | AH-HA | [\[Double S 301\(더블에스301\)\] - 아하\(AH-HA\) \(MUSIC VIDEO\)](https://youtu.be/BQEFnUtTd7E) | CI ENT | manual override |
@@ -1822,6 +1964,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Dreamcatcher | Sleep-walking | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 'Sleep-walking'](https://youtu.be/2_GcbZlDnns) | DREAMCATCHER COMPANY | manual override |
 | Dreamcatcher | VISION | [Dreamcatcher\(드림캐쳐\) 'VISION' MV](https://youtu.be/jKrJBVLnRiM) | Dreamcatcher official ✔ |  |
 | Dreamcatcher | What | [Dreamcatcher\(드림캐쳐\) 'What' MV](https://youtu.be/pN0dkjp1deQ) | DREAMCATCHER COMPANY ✔ |  |
+| Dreamcatcher | Wind Blows | [\[PLAY COLOR\] 드림캐쳐 \(Dream Catcher\) - 바람아 \(Wind Blows\)](https://youtu.be/t6FnECoSlrQ) | GENIE MUSIC | manual override |
 | Dreamcatcher | Wonderland | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 'Wonderland'](https://youtu.be/iITO8xBvcHI) | DREAMCATCHER COMPANY | manual override |
 | Dreamcatcher | You and I | [Dreamcatcher\(드림캐쳐\) 'YOU AND I' MV](https://youtu.be/LFxjwBfFIiY) | DREAMCATCHER COMPANY ✔ |  |
 | Dreamcatcher | 괜찮아\! | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) '괜찮아\!'](https://youtu.be/aXFPbEdbe9M) | DREAMCATCHER COMPANY | manual override |
@@ -1851,6 +1994,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | eaJ | right where you left me | [eaJ, Hindia - right where you left me \(Official Visualizer\)](https://youtu.be/X-DZ-hTGn4E) | eaJ | manual override |
 | eaJ | Rose | [eaJ - Rose MV](https://youtu.be/lATuh4bQyYE) | eaJ | manual override |
 | eaJ | ruin my life | [eaJ - "ruin my life" \(Official Lyric Video\)](https://youtu.be/qcpvs8GsnKk) | eaJ | manual override |
+| eaJ | Sincerely, | [eaJ - Sincerely,](https://youtu.be/tcW5D8KidXM) | eaJ | manual override |
 | eaJ | sober go away | [eaJ - sober go away \(visualizer\)](https://youtu.be/D3t0GP1Rqek) | eaJ | manual override |
 | eaJ | when the rain stops | [eaJ - when the rain stops \(Official Visualizer\)](https://youtu.be/Fpkp6EciRN4) | eaJ | manual override |
 | ECLIPSE | Sudden Shower | [\[선재 업고 튀어 \(Lovely Runner\) OST Part 1\] 이클립스 \(ECLIPSE\) - 소나기 \(Sudden Shower\) MV](https://youtu.be/fBB4MaBybyg) | STONE MUSIC | manual override |
@@ -1914,16 +2058,19 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ENHYPEN | We'll Be Fine | [ENHYPEN \(엔하이픈\) ‘We'll Be Fine’ Official MV](https://youtu.be/n2bzA-ksXZI) | HYBE LABELS | manual override |
 | ENHYPEN | XO \(Only If You Say Yes\) | [ENHYPEN \(엔하이픈\) 'XO \(Only If You Say Yes\)' Official MV](https://youtu.be/FPDYeRk2PO8) | HYBE LABELS ✔ |  |
 | ENHYPEN | ZERO MOMENT | [ENHYPEN - ZERO MOMENT \(Sung by 희승, 제이, 제이크\) \(Prod. tearliner\) Official M/V](https://youtu.be/63DLi5ciKn8) | GENIE MUSIC | manual override |
+| Epik High & BiBi Zhou | WITH YOU | [EPIK HIGH x  BiBiZhou\(周笔畅\) - WITH YOU](https://youtu.be/LSu2LBfQXBQ) | EPIK HIGH | manual override |
 | Epik High & Davichi | Mise-en-scène | [에픽하이 x 다비치 '미장센' Official M/V](https://youtu.be/pTziJ4RaYnk) | GENIE MUSIC | manual override |
 | Epik High | 1 Minute 1 Second | [에픽하이\(Epik high\) - 1분 1초 \(Feat. 타루\)](https://youtu.be/TzW9uwfSMv4) | STONE MUSIC | manual override |
 | Epik High | AMOR FATI | [EPIK HIGH \(에픽하이\) - AMOR FATI \[FAN-MADE MV\]](https://youtu.be/oVHKDCn6fjk) | EPIK HIGH | manual override |
 | Epik High | ANTIHERO | [Epik High \(에픽하이\) ‘ANTIHERO’ Official MV](https://youtu.be/GdmxzvZIh70) | EPIK HIGH | manual override |
 | Epik High | Based On A True Story | [Epik High \(에픽하이\) - 내 얘기 같아 \(Based On A True Story\) ft. HEIZE Official MV](https://youtu.be/ZcnnUoyv-hs) | EPIK HIGH | manual override |
 | Epik High | Born Hater | [EPIK HIGH \(에픽하이\) - BORN HATER ft. Beenzino, Verbal Jint, B.I, MINO, BOBBY \[Official MV\]](https://youtu.be/3s1jaFDrp5M) | EPIK HIGH ✔ |  |
+| Epik High | Breakdown | [에픽하이 - Breakdown](https://youtu.be/RTnly5fZvPw) | STONE MUSIC | manual override |
 | Epik High | Can You Hear My Heart | [\[달의 연인 - 보보경심 려 OST Part 6\] 에픽하이 \(EPIK HIGH\) - 내 마음이 들리나요 Can You Hear My Heart \(Feat. 이하이 LEE HI\)](https://youtu.be/F_9pZv0wn9Q) | STONE MUSIC | manual override |
 | Epik High | Catch | [Epik High \(에픽하이\) - Catch ft. Hwa Sa / On My Way ft. Jackson Wang Official MV](https://youtu.be/6rVLxUpUJm4) | EPIK HIGH | manual override |
 | Epik High | DON'T HATE ME | [EPIK HIGH \(에픽하이\) - DON'T HATE ME \[Official MV\]](https://youtu.be/u2ePT5OlZ7o) | EPIK HIGH | manual override |
 | Epik High | EPIKISM | [에픽하이 - EPIKISM ft. Crush \(Official Visualizer\)](https://youtu.be/gDryvvYnVtQ) | OURS Co. | manual override |
+| Epik High | Even Alone | [에픽하이\(Epik High\) - 혼자라도\(Feat. 클래지콰이\)](https://youtu.be/3RdyG1r2WJ4) | STONE MUSIC | manual override |
 | Epik High | Face ID | [Epik High \(에픽하이\) - Face ID ft. GIRIBOY, Sik-K, JUSTHIS Official MV](https://youtu.be/xBsHAyB73Rk) | EPIK HIGH | manual override |
 | Epik High | Fly | [\[MV\] Epik High - Fly](https://youtu.be/_548tQ05LpU) | bpaperwings | unofficial channel |
 | Epik High | God's Latte | [Epik High \(에픽하이\) - 'God's Latte' Visualizer](https://youtu.be/0fiK1t3T4DA) | EPIK HIGH | manual override |
@@ -1936,10 +2083,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Epik High | Love Love Love | [에픽하이\(Epik High\) - Love Love Love](https://youtu.be/qdr0fZbuffY) | STONE MUSIC | manual override |
 | Epik High | LOVE STORY | [EPIK HIGH \(에픽하이\) - 연애소설 \(LOVE STORY\) ft. IU \(아이유\) \[Official MV\]](https://youtu.be/Z3INNjAEqHk) | EPIK HIGH | manual override |
 | Epik High | LOVEDRUNK | [EPIK HIGH \(에픽하이\) - 술이 달다 \(LOVEDRUNK\) ft. CRUSH \[Official MV\]](https://youtu.be/47Vz-ptyKbQ) | EPIK HIGH | manual override |
+| Epik High | LULLABY FOR A CAT | [EPIK HIGH \(에픽하이\) - LULLABY FOR A CAT \(Unedited\)](https://youtu.be/Sb9Xu17T4CU) | EPIK HIGH | manual override |
 | Epik High | Map the Soul | [Map the Soul MV](https://youtu.be/MZbxsM9RUtU) | map the soul | manual override |
 | Epik High | Michelin Cypher | [Epik High \(에픽하이\) '미슐랭 Cypher' Official MV](https://youtu.be/UeyY5i-Fmh0) | EPIK HIGH | manual override |
 | Epik High | On My Way | [Epik High \(에픽하이\) - 'On My Way \(ft. 잭슨\)' Visualizer](https://youtu.be/rcJIKVIPUuU) | EPIK HIGH | manual override |
 | Epik High | One | [에픽하이\(Epik high\) - One \(Feat. 지선\)](https://youtu.be/OpTKLNjUdwQ) | STONE MUSIC | manual override |
+| Epik High | Peace Day | [에픽하이\(Epik High\) - 평화의 날\(Peace Day\)](https://youtu.be/xOALAXrPr6E) | STONE MUSIC | manual override |
 | Epik High | Rain Song | [Epik High \(에픽하이\) - 비 오는 날 듣기 좋은 노래 \(Rain Song\) ft. Colde \| Official MV](https://youtu.be/0CS8qFgFHxU) | EPIK HIGH | manual override |
 | Epik High | Rosario | [Epik High \(에픽하이\) - Rosario ft. CL, ZICO Official MV](https://youtu.be/FCsLikmxhV0) | EPIK HIGH | manual override |
 | Epik High | Screen Time | [Epik High \(에픽하이\) ‘Screen Time’ ft. Hoshi of SEVENTEEN Official MV](https://youtu.be/y2H_5gjqv2w) | EPIK HIGH | manual override |
@@ -1956,9 +2105,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | EUNHA & Kisum | Mr. Stranger | [\[MV\] Eunha\(은하\)\(Gfriend\(여자친구\)\), Kisum\(키썸\) \_ Mr. Stranger \(MY Absolute Boyfriend\(절대그이\) OST Part.3\)](https://youtu.be/DkkWxj-IIM8) | 1theK \(원더케이\) | manual override |
 | EUNHA & RAVI | BLOSSOM | [\[MV\] EUNHA\(은하 \(여자친구\)\), RAVI\(라비\) \_ BLOSSOM \(Prod. Groovyroom\)](https://youtu.be/QYJDDAml6M0) | 1theK \(원더케이\) | manual override |
 | EUNHA | Do You Know That | [\[금혼령, 조선 혼인 금지령 OST Part 2\] 은하 \(EUNHA\) - 알고 있나요 \(Do You Know That\) MV](https://youtu.be/Jt7ISfhb3pA) | STONE MUSIC | manual override |
+| EUNHA | Don't come with Bye | [은하 \(EUNHA\) - 이별로 오지마 Don′t come with Bye Official M/V](https://youtu.be/kW_7kvU55SM) | GENIE MUSIC | manual override |
 | EUNHA | Pat Pat | [\[MV\] EUNHA\(은하\) - Pat Pat\(어루만져 줄게요\)](https://youtu.be/Rn5it_qamWE) | SUPER SOUND Bugs\! | manual override |
 | EUNHA | Pit-A-Pat | [\[MV\] 은하 \(여자친구\) - 설레 \(Pit-A-Pat\) \[선배, 그 립스틱 바르지마요 OST Part.3 \(She Would Never Know OST Part.3\)\]](https://youtu.be/FvczxDyAO4g) | VLENDING 블렌딩 | manual override |
 | EUNHA | So In Love | [\[MV\] EUNHA\(은하\) \(GFRIEND\(여자친구\)\) \_ So In Love \(Lovely Horribly\(러블리 호러블리\) OST Part.4\)](https://youtu.be/40Z5OqBYagU) | 1theK \(원더케이\) | manual override |
+| EUNHA | 사랑 ing | [\[오듣드\] 사랑 ing - 은하\(여자친구\) \(사랑의 온도 OST Part 2\) 《스브스캐치｜사랑의 온도》](https://youtu.be/HUVlRhKAHDY) | SBS Catch | manual override |
 | EUNHYUK | be | [EUNHYUK 은혁 'be' MV](https://youtu.be/OklxvRChfS4) | SMTOWN | manual override |
 | EUNHYUK | Blue Sky | [EUNHYUK ‘Blue Sky’ MV](https://youtu.be/Bkmlr6t3Vs0) | SUPER JUNIOR-D&E | manual override |
 | EUNHYUK | LIKE THIS | [EUNHYUK 'LIKE THIS’ Performance Video](https://youtu.be/dBHQqDTbsj4) | SUPER JUNIOR-D&E | manual override |
@@ -1989,6 +2140,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | EVERGLOW | ZOMBIE | [EVERGLOW\(에버글로우\) - 'ZOMBIE' M/V](https://youtu.be/srA5cabrz1g) | EVERGLOW | manual override |
 | EXID | Ah Yeah | [\[EXID\(이엑스아이디\)\] 아예 \(Ah Yeah\) Music Video \[Official MV\]](https://youtu.be/egqDPipqIAg) | EXID\_OFFICIAL ✔ |  |
 | EXID | B.L.E.S.S.E.D | [EXID - B.L.E.S.S.E.D \[Official Music Video\]](https://youtu.be/i4BINvVM580) | TOKUMAJAPAN | manual override |
+| EXID | CREAM | [EXID - CREAM Official Music Video](https://youtu.be/9Yv5k_q4058) | Banana Culture Music | manual override |
 | EXID | DDD | [\[EXID\(이엑스아이디\)\] 덜덜덜\(DDD\) 뮤직 비디오 \(Official Music Video\)](https://youtu.be/axVvZrDz60k) | EXID\_OFFICIAL | manual override |
 | EXID | Don't Want a Drive | [\[EXID\(이엑스아이디\)\] Re:flower \#2. 데려다줄래](https://youtu.be/1_dT_sdwTbs) | EXID\_OFFICIAL | manual override |
 | EXID | Every night | [EXID \_ Every night\(매일밤\) MV](https://youtu.be/SVgkNW2cENQ) | 1theK \(원더케이\) | manual override |
@@ -2066,19 +2218,29 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | f\(x\) | NU ABO | [f\(x\) 에프엑스 'NU 예삐오 \(NU ABO\)' MV](https://youtu.be/E8ZrPFMr_nY) | SMTOWN | manual override |
 | f\(x\) | Red Light | [f\(x\) 에프엑스 'Red Light' MV](https://youtu.be/iv-8-EgPEY0) | SMTOWN | manual override |
 | f\(x\) | Rum Pum Pum Pum | [f\(x\) 에프엑스 '첫 사랑니 \(Rum Pum Pum Pum\)' MV](https://youtu.be/xnku4o3tRB4) | SMTOWN | manual override |
+| FEI & GenNeo | 你會不會 | [王霏霏（Fei）& GenNeo梁根榮【你會不會】HD 高清官方完整版 MV](https://youtu.be/aA9XH68ZYes) | 太合音樂 Taihe Music-精選 | manual override |
 | FEI | Fantasy | [Fei\(페이\) "Fantasy\(괜찮아 괜찮아 Fantasy\)" M/V](https://youtu.be/GEF1Ah8QaXw) | JYP Entertainment | manual override |
 | FEI | Hello | [王霏霏（Fei）feat. 王嘉爾 Jackson Wang【Hello】HD 高清官方完整版 MV](https://youtu.be/NiEgVEI9COo) | 太合音樂 Taihe Music-精選 | manual override |
+| FEI | OMW\! | [Fei \(王霏霏\) “OMW\!” M/V](https://youtu.be/Q6KPZvwUT2E) | TAOHUA MUSIC | manual override |
+| FEI | RUNAWAY | [Fei \(王霏霏\) “RUNAWAY” M/V](https://youtu.be/Wk30pVIYzWA) | TAOHUA MUSIC | manual override |
+| FEI | Stalker | [Fei \(王霏霏\) “Stalker \(窥探者\)” M/V](https://youtu.be/h75s2rdMOKE) | TAOHUA MUSIC | manual override |
+| FEI | Take A Pose | [Fei \(王霏霏\) “Take A Pose” M/V](https://youtu.be/0CCrfW-k_Vg) | TAOHUA MUSIC | manual override |
+| FEI | The Last Tenderness | [Fei \(王霏霏\) “最后的温柔” M/V](https://youtu.be/3dYLHgpRUww) | TAOHUA MUSIC | manual override |
+| FEI | TOOOOO BUSY | [Fei \(王霏霏\) “TOOOOO BUSY” M/V](https://youtu.be/iiGRjfWKHjQ) | TAOHUA MUSIC | manual override |
 | FELIX | Slow It Down | [Felix "Slow It Down" \| \[Stray Kids : SKZ-PLAYER\]](https://youtu.be/YWsczzufh6Q) | Stray Kids | manual override |
 | FELIX | Unfair | [Felix "Unfair" \| \[Stray Kids : SKZ-PLAYER\]](https://youtu.be/Oswujxm2Ag0) | Stray Kids | manual override |
+| FIFTY FIFTY | Called it Love | [\[SPECIAL CLIP\] FIFTY FIFTY - Called it Love \(ENG SUB.\) \| 👑 Serena 세레나 OST](https://youtu.be/ZwxOv2qkp2Y) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | FIFTY FIFTY | Cupid | [FIFTY FIFTY \(피프티피프티\) - 'Cupid'  Official MV](https://youtu.be/Qc7_zRjH808) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Eeny meeny miny moe | [FIFTY FIFTY \(피프티피프티\) '가위바위보\(Eeny meeny miny moe\)' Official MV](https://youtu.be/xAOT6ISD9jo) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Genie Magic | [FIFTY FIFTY \(피프티피프티\) 'Genie Magic' Performance Video @EVERLAND](https://youtu.be/zPl9advK0sU) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Gravity | [\[Special Clip\] FIFTY FIFTY \(피프티피프티\) 'Gravity'](https://youtu.be/uuLC6wfVA8Q) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Higher | [FIFTY FIFTY \(피프티피프티\) - ‘Higher’ -  Official MV](https://youtu.be/XCikSpjR1ic) | FIFTY FIFTY Official | manual override |
+| FIFTY FIFTY | Hopping | [\[내일도 출근\! OST\] FIFTY FIFTY - Hopping](https://youtu.be/b1O_mC3vheY) | TOON STUDIO | manual override |
 | FIFTY FIFTY | Like a Bubble | [FIFTY FIFTY \(피프티피프티\) 'Like a Bubble' Official MV](https://youtu.be/iZzpq5iqevg) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Log in | [FIFTY FIFTY \(피프티피프티\) - ‘Log in'  - PERFORMANCE VIDEO](https://youtu.be/2OJsgX3hva8) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Lovin' Me | [FIFTY FIFTY \(피프티피프티\) - ‘Lovin' Me’ Official MV](https://youtu.be/4PnFuEbzxos) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Midnight Special | [FIFTY FIFTY \(피프티피프티\) 'Midnight Special' Official Special MV](https://youtu.be/XPbhKiC1JrI) | FIFTY FIFTY Official | manual override |
+| FIFTY FIFTY | My Wonder | [\[내일도 출근\! OST\] FIFTY FIFTY - My Wonder](https://youtu.be/fDoZlOyD5H8) | TOON STUDIO | manual override |
 | FIFTY FIFTY | Perfect Crime | [FIFTY FIFTY \(피프티피프티\) 'Perfect Crime’ Official Lyric Video](https://youtu.be/JfH_Jb8_BOk) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Pookie | [FIFTY FIFTY \(피프티피프티\) 'Pookie' Official MV](https://youtu.be/1ZX1vEDTfY4) | FIFTY FIFTY Official | manual override |
 | FIFTY FIFTY | Skittlez | [FIFTY FIFTY \(피프티피프티\) 'Skittlez' Official MV](https://youtu.be/SmuVjRgnBRM) | FIFTY FIFTY Official | manual override |
@@ -2161,9 +2323,35 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Gaeko, JEON SOYEON, RIEHATA & Takanori Iwata | Do my thang | [개코, 소연 \(i-dle\), RIEHATA, Takanori Iwata - Do my thang \(Producer Ver.\)｜언프리티 랩스타 : 힙팝 프린세스｜Lyric Video](https://youtu.be/cvGj9eO7x7M) | STONE MUSIC | manual override |
 | Gaeko, JOOHONEY & BIG Naughty | Over The Mountain | [\[MV\] 개코\(Gaeko\) X 주헌\(JOOHONEY\) X BIG Naughty \(서동현\) - 산 넘어 산 \(Prod. dress\)](https://youtu.be/XNGSdNNdoLM) | STARSHIP | manual override |
 | GAEUL | Odd | [IVE 아이브 GAEUL 가을 'Odd' PERFORMANCE VIDEO](https://youtu.be/3-l7rpY1Fp0) | IVE | manual override |
+| Gaho & JIAN | THE | [\[Special Clip\] Gaho\(가호\), Jian\(지안\) \(LUNARSOLAR\) - THE \(Drama ver.\)](https://youtu.be/dWVpzr5d6aQ) | SUPER SOUND Bugs\! | manual override |
+| Gaho | A Song for You | [\[MV\] Gaho\(가호\) \_ A song for you](https://youtu.be/bt1hr81hY2E) | 1theK \(원더케이\) | manual override |
+| Gaho | Beautiful Night | [\[MV\] Gaho\(가호\) \_ Beautiful Night](https://youtu.be/XSzi3AwpsTw) | 1theK \(원더케이\) | manual override |
+| Gaho | FLY | [가호 \(Gaho\) - FLY Official M/V](https://youtu.be/ICioBH6IJac) | GENIE MUSIC | manual override |
+| Gaho | HOME | [가호 \(Gaho\) - HOME \[Music Video\]](https://youtu.be/IAGDQuWErto) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| Gaho | Light of My Life | [\[MV\] Gaho\(가호\) - Light of my life\(너란 빛\)](https://youtu.be/6XEeBk7_9vQ) | SUPER SOUND Bugs\! | manual override |
+| Gaho | Like the Moon | [\[Visualizer\] Gaho\(가호\) \_ Like the moon](https://youtu.be/8ZKXN7fpq64) | 1theK \(원더케이\) | manual override |
+| Gaho | Love Me | [\[MV\] 가호\(Gaho\) - Love Me](https://youtu.be/foOHrrPpm1c) | 1theK \(원더케이\) | manual override |
+| Gaho | Memories | [\[지리산 OST\] Part.2 가호 - Memories \(Official\)](https://youtu.be/SBYTyofcDlc) | 에이스토리 ASTORY | manual override |
+| Gaho | Not Over | [\[MV\] 가호 - 끝이 아니길\(Not over\) \[황후의 품격 OST Part.2 \(the last empress OST Part.2\)\]](https://youtu.be/rX3_XCEdurA) | VLENDING 블렌딩 | manual override |
+| Gaho | Only You | [\[MV\] Gaho\(가호\) \_ Only You](https://youtu.be/UDaUNz3fK1o) | 1theK \(원더케이\) | manual override |
+| Gaho | Part Time Lover | [\[MV\] Gaho\(가호\) \_ Part time lover](https://youtu.be/-7BYoBtcX3A) | 1theK \(원더케이\) | manual override |
+| Gaho | Pink Walk | [가호 \(Gaho\) - Pink Walk Official M/V](https://youtu.be/6-g-IY4zez0) | GENIE MUSIC | manual override |
+| Gaho | Preparation for a Journey | [가호 Gaho  - 떠날 준비 Preparation For a Journey Official M/V](https://youtu.be/OeUtQg9A5B4) | GENIE MUSIC | manual override |
+| Gaho | RIDE | [\[MV\] Gaho\(가호\) \_ RIDE](https://youtu.be/Mpf6A2XFBqY) | 1theK \(원더케이\) | manual override |
+| Gaho | Right Now | [\[MV\] Gaho\(가호\) \_ Right Now](https://youtu.be/pFFctUaPxpI) | 1theK \(원더케이\) | manual override |
+| Gaho | Running | [\[MV\] 가호 - Running \[스타트업 OST Part.5 \(START-UP OST Part.5\)\]](https://youtu.be/FrOLeoXrvLU) | VLENDING 블렌딩 | manual override |
+| Gaho | Rush Hour | [\[MV\] Gaho\(가호\) \_ Rush Hour](https://youtu.be/-d7JHcIP7PI) | 1theK \(원더케이\) | manual override |
+| Gaho | Start Over | [\[MV\] 가호 - 시작 \[이태원클라쓰 OST Part.2 \(ITAEWON CLASS OST Part.2\)\]](https://youtu.be/O0StKlRHVeE) | VLENDING 블렌딩 | manual override |
+| Gaho | Stay Here | [가호 Gaho - 있어줘 Stay Here Official M/V](https://youtu.be/-GHvBqysNHg) | GENIE MUSIC | manual override |
+| Gaho | Time | [\[MV\] 가호\(Gaho\) - 시간 \[시간 OST Part.1 \(Time OST Part.1\)\]](https://youtu.be/YiDVfnHrbhY) | VLENDING 블렌딩 | manual override |
+| Gaho | Yellow Light | [\[M/V\] 가호 \(Gaho\) - Yellow Light :: 킹더랜드\(King the Land\) OST Part.1](https://youtu.be/hjEypN9Vr8U) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| Gaho | 그렇게 가슴은 뛴다 | [\[MV\] 가호\(Gaho\) - 그렇게 가슴은 뛴다 \[내 뒤에 테리우스 OST Part.1\(My Secret Terius OST Part.1\)\]](https://youtu.be/mUgrlvoYXfI) | VLENDING 블렌딩 | manual override |
+| Gaho | 바람 | [\[MV\] 가호 - 바람 \[비밀의숲2 OST Part.3 \(Stranger2 OST Part.3\)\]](https://youtu.be/Uaw18WByCvw) | VLENDING 블렌딩 | manual override |
+| Gaho | 안개 속 어디로 | [\[오듣드\] 가호 - 안개 속 어디로 \(왜 오수재인가 OST Part.6\) \#왜오수재인가 \#가호 \#OST \#SBSCatch](https://youtu.be/GlXf5Ob6CZ0) | SBS Catch | manual override |
 | GAHYEON | Playground | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 가현 'Playground'](https://youtu.be/iYvErpLnQ-8) | Dreamcatcher official | manual override |
 | GAIN & CHO HYUNG WOO | Brunch | [\[MV\] GAIN, HYUNGWOO\(가인, 조형우\) \_ Brunch](https://youtu.be/-hjjeCGxUaU) | 1theK \(원더케이\) | manual override |
 | GAIN & Jeff Bernat | Pray | [\[MV\] Gain\(가인\), Jeff Bernat \_ Pray](https://youtu.be/w7zwOgjlcPE) | 1theK \(원더케이\) | manual override |
+| GAIN & JO KWON | 우리 사랑하게 됐어요 | [\[Official\] 가인, 조권 - 우리 사랑하게 됐어요\(2025\) Special Clip](https://youtu.be/7Jv7lUbke8c) | TOON STUDIO | manual override |
 | GAIN & MINSEO | 임이 오는 소리 | [\[MV\] GAIN\(가인\), MINSEO\(민서\) \_ IMI ONEUN SORI\(임이 오는 소리\)](https://youtu.be/F0uk59YY26A) | 1theK \(원더케이\) | manual override |
 | GAIN | A Tempo | [\[MV\] Gain\(가인\) \_ A Tempo\(아 템포\)](https://youtu.be/Sc2I4eU_73A) | 1theK \(원더케이\) | manual override |
 | GAIN | Apple | [\[MV\] GAIN\(가인\) \_ Apple \(Feat. Jay Park\(박재범\)\)](https://youtu.be/qSEtAC8wkhw) | 1theK \(원더케이\) | manual override |
@@ -2193,6 +2381,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | GFRIEND | Apple | [GFRIEND \(여자친구\) 'Apple' Official M/V](https://youtu.be/XQSse3b2ge4) | HYBE LABELS ✔ |  |
 | GFRIEND | Cheers | [여자친구 \(GFRIEND\) - 짠 Cheers \(ZZAN\) Official M/V](https://youtu.be/KMRLR0wwm0Y) | GENIE MUSIC | manual override |
 | GFRIEND | Crossroads | [GFRIEND \(여자친구\) '교차로 \(Crossroads\)' Official M/V](https://youtu.be/kx5TWKPE5sU) | HYBE LABELS ✔ |  |
+| GFRIEND | Fallin' Light | [\[MV\] GFRIEND - Fallin' Light \(天使の梯子\)](https://youtu.be/mc274HUFhQQ) | KING RECORDS | manual override |
 | GFRIEND | Fever | [여자친구 GFRIEND - 열대야 \(Fever\) M/V](https://youtu.be/VMiYLPP4QCg) | 여자친구 GFRIEND OFFICIAL ✔ |  |
 | GFRIEND | FINGERTIP | [여자친구 GFRIEND - FINGERTIP 핑거팁 M/V](https://youtu.be/hRPrpLSo4To) | 여자친구 GFRIEND OFFICIAL ✔ |  |
 | GFRIEND | FLOWER | [【MV】GFRIEND-FLOWER](https://youtu.be/gMHP8ZXvuMM) | KING RECORDS | manual override |
@@ -2200,6 +2389,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | GFRIEND | LOVE WHISPER | [여자친구 GFRIEND - 귀를 기울이면 \(LOVE WHISPER\) M/V](https://youtu.be/wctRcg67E_g) | 여자친구 GFRIEND OFFICIAL ✔ |  |
 | GFRIEND | MAGO | [GFRIEND \(여자친구\) 'MAGO' Official M/V](https://youtu.be/LmBYPXGqtss) | HYBE LABELS ✔ |  |
 | GFRIEND | Me Gustas Tu | [여자친구 GFRIEND - 오늘부터 우리는 Me gustas tu M/V](https://youtu.be/YYHyAIFG3iI) | 여자친구 GFRIEND OFFICIAL ✔ |  |
+| GFRIEND | Memoria | [\[MV\] GFRIEND - Memoria](https://youtu.be/YTWwz6R6jy0) | KING RECORDS | manual override |
 | GFRIEND | NAVILLERA | [\[MV\] 여자친구\(GFRIEND\) \_ 너 그리고 나 \(NAVILLERA\)](https://youtu.be/Se8bbsUFjC8) | 1theK \(원더케이\) ✔ |  |
 | GFRIEND | PADO | [여자친구 GFRIEND X AMERICAN TOURISTER - 파도 M/V](https://youtu.be/l4_IYPH6oiQ) | 여자친구 GFRIEND OFFICIAL | manual override |
 | GFRIEND | Rough | [여자친구 GFRIEND - 시간을 달려서\(ROUGH\) M/V](https://youtu.be/r_6q_-d-7Sk) | 여자친구 GFRIEND OFFICIAL ✔ |  |
@@ -2274,6 +2464,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Girls' Generation-TTS | Holler | [Girls' Generation-TTS 소녀시대-태티서 'Holler' MV](https://youtu.be/uXfxVm3V55I) | SMTOWN | manual override |
 | Girls' Generation-TTS | OMG \(Oh My God\) | [Girls' Generation-TTS 소녀시대-태티서 'OMG \(Oh My God\)' MV](https://youtu.be/V-yT_c8ZL2Y) | SMTOWN | manual override |
 | Girls' Generation-TTS | Twinkle | [Girls' Generation-TTS 소녀시대-태티서 'Twinkle' MV](https://youtu.be/JmM04_OgajU) | SMTOWN | manual override |
+| GIRLSET & Kylie Cantrall | Glown Up | [GIRLSET & Kylie Cantrall "Glown Up" Performance Visualizer](https://youtu.be/PE7jD_z7E6o) | GIRLSET | manual override |
 | GIRLSET | CHAT | [GIRLSET "CHAT" Music Video](https://youtu.be/iQzBz-JV2zg) | JYP Entertainment | manual override |
 | GIRLSET | Commas | [GIRLSET "Commas" Official Video](https://youtu.be/l0JG-eCof1o) | JYP Entertainment | manual override |
 | GIRLSET | Little Miss | [GIRLSET “Little Miss” Music Video](https://youtu.be/spQ6JXmv1do) | JYP Entertainment | manual override |
@@ -2282,6 +2473,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | GISELLE | Love Riot | [aespa GISELLE 에스파 지젤 'Love Riot' MV](https://youtu.be/cU8BEe99RzM) | aespa | manual override |
 | GOMAK BOYS | Sweet Thing | [\[MV\] GOMAK BOYS \(Paul Kim,Kim MinSeok,Jung Seung Hwan,HA HYUN SANG,BIG Naughty\) \_ Sweet Thing\(단거\)](https://youtu.be/iKI5rx1H01I) | 1theK \(원더케이\) | manual override |
 | GOMAK BOYS | You and Me | [\[MV\] GOMAK BOYS\(Paul Kim,Kim MinSeok,Jung Seung Hwan,HA HYUN SANG,BIG Naughty\) \_ You and Me\(사이\)](https://youtu.be/Rrpxg04c7YQ) | 1theK \(원더케이\) | manual override |
+| Gong Min Jeung, Lee Min Ji & SOJIN | FANTASIA | [\[MV\] 공민정, 이민지, 박소진 - FANTASIA \[좀비크러쉬:헤이리 OST \(Zombie Crush in Heyri OST\)\]](https://youtu.be/hidP4ri0OUI) | VLENDING 블렌딩 | manual override |
 | GOO HARA | Choco Chip Cookies | [\[MV\] GUHARA\(구하라\) \_ Choco Chip Cookies\(초코칩쿠키\) \(Feat. Giriboy\(기리보이\)\) Music Video](https://youtu.be/vqCUdlkmalw) | KARA Official | manual override |
 | GOO HARA | Midnight Queen | [HARA \(구하라\) - Midnight Queen \[M/V Full Ver\]](https://youtu.be/ZSduUth6gVc) | K-Land Media | manual override |
 | GOO HARA | Secret Love | [KARA HARA\(구하라\) - SECRET LOVE \(시크릿 러브\)](https://youtu.be/RzSdZy3yBMQ) | KARA Official | manual override |
@@ -2302,6 +2494,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | GOT7 | If You Do | [GOT7 "If You Do\(니가 하면\)" M/V](https://youtu.be/T0iPB_JyS5g) | JYP Entertainment ✔ |  |
 | GOT7 | Just Right | [GOT7 "Just right\(딱 좋아\)" M/V](https://youtu.be/vrdk3IGcau8) | JYP Entertainment ✔ |  |
 | GOT7 | LAST PIECE | [GOT7 "LAST PIECE" M/V](https://youtu.be/z1gxHexN5DI) | JYP Entertainment ✔ |  |
+| GOT7 | LAUGH LAUGH LAUGH | [GOT7 『LAUGH LAUGH LAUGH』MV Short Ver.](https://youtu.be/QnttrgiMYHg) | GOT7 Japan Official YouTube Channel | manual override |
 | GOT7 | Look | [GOT7 "Look" M/V](https://youtu.be/sS0LCjOiIhc) | JYP Entertainment ✔ |  |
 | GOT7 | LOVE LOOP | [GOT7 "LOVE LOOP" M/V](https://youtu.be/_SuVaVKkqqE) | GOT7 | manual override |
 | GOT7 | LOVE TRAIN | [GOT7 『LOVE TRAIN』MV Short Ver.](https://youtu.be/RF8xDuagWbY) | GOT7 Japan Official YouTube Channel | manual override |
@@ -2333,6 +2526,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | gugudan | Shotgun | [gugudan\(구구단\) - 'Shotgun' Christmas Special Video](https://youtu.be/-DnGR2pm57Y) | gugudan | manual override |
 | gugudan | The Boots | [gugudan\(구구단\) - 'The Boots' Official M/V](https://youtu.be/y3KSD5sI0OM) | gugudan ✔ |  |
 | gugudan | Wonderland | [gugudan\(구구단\) - Wonderland Music Video](https://youtu.be/bi8Yi55awg8) | gugudan ✔ |  |
+| gugudan OGUOGU | ICE CHU | [구구단 오구오구\(OGUOGU\) - 'ICE CHU' Official M/V](https://youtu.be/Wut7K5vDjA0) | gugudan | manual override |
 | gugudan SEMINA | SEMINA | [gugudan SEMINA\(구구단 세미나\) - '샘이나' Official M/V](https://youtu.be/UpLwQAN25so) | gugudan | manual override |
 | GUMMY & BOBBY KIM | 요즘사람들 | [GUMMY&BOBBY KIM - 요즘사람들 M/V](https://youtu.be/pPcXRycJyVE) | YG ENTERTAINMENT | manual override |
 | Gummy & Kang Seungwon | Happy Ending | [\[MV\] GUMMY, Seungwon Kang\(거미, 강승원\) - Happy Ending](https://youtu.be/jiez-zcJRaA) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -2342,6 +2536,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Gummy | Autumn Breeze | [\[MV\] Gummy\(거미\) - Autumn Breeze \(re;code Episode Ⅶ\)](https://youtu.be/wnNo7DYHKXk) | 1theK \(원더케이\) | manual override |
 | Gummy | Break-up follows love | [\[MV\] Gummy\(거미\) \_ Break-up follows love\(이별은 사랑 뒤를 따라와\) \(텔레시네마 프로젝트 Vol.3\)](https://youtu.be/5oCuYctauTE) | 1theK \(원더케이\) | manual override |
 | Gummy | CHILDISH ADULT | [GUMMY\(거미\) - CHILDISH ADULT\(어른아이\) M/V](https://youtu.be/NRltHmPIt04) | YG ENTERTAINMENT | manual override |
+| Gummy | Decision to leave | [거미 Gummy - 헤어질 결심 Decision to leave Official M/V](https://youtu.be/pwbTSmj32uY) | GENIE MUSIC | manual override |
 | Gummy | Fade Away | [\[MV\] Gummy\(거미\) - 지워져 \(100 Days My Prince OST Part 1\) 백일의 낭군님 OST Part 1](https://youtu.be/j_hAFSixEjk) | VEM | manual override |
 | Gummy | I I YO | [\[MV\] Gummy\(거미\) \_ I I YO](https://youtu.be/MENQIlEFQDE) | 1theK \(원더케이\) | manual override |
 | Gummy | I Love You Even If I Die | [\[MV\] Gummy\(거미\) - 죽어도 사랑해 \| Big Thing 대물 OST](https://youtu.be/iTtAoMEGaWc) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -2353,6 +2548,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Gummy | LOOKING IN THE MIRROR | [GUMMY\(거미\) - LOOKING IN THE MIRROR\(거울을 보다가\) M/V](https://youtu.be/6ZGJ1DjJW0w) | YG ENTERTAINMENT | manual override |
 | Gummy | LOVE RECIPE | [GUMMY\(거미\) - LOVE RECIPE M/V](https://youtu.be/l0E_2l5vIiY) | YG ENTERTAINMENT | manual override |
 | Gummy | MEMORY LOSS | [GUMMY\(거미\) - MEMORY LOSS\(기억상실\) M/V](https://youtu.be/k0YihgysbVs) | YG ENTERTAINMENT | manual override |
+| Gummy | Missing You Today | [\[MV\] 거미 - 그리운 날\(Missing You Today\) \| 오늘도 매진했습니다\(Sold Out On You\) OST part 9](https://youtu.be/yCgjiYmRtGE) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
 | Gummy | Moonlight Drawn by Clouds | [\[M/V\] 구르미 그린 달빛\(Moonlight Drawn by Clouds\) \(구르미 그린 달빛 OST\) - 거미\(Gummy\)](https://youtu.be/XZqoLX8Gq78) | SUPER SOUND Bugs\! | manual override |
 | Gummy | Most Perfect Days | [\[M/V\] 거미 \(GUMMY\) - 가장 완벽한 날들 \(Most Perfect Days\) :: 조선로코 녹두전 OST Part.4](https://youtu.be/K8EWBUgOeiw) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | Gummy | My Love | [\[더 킹 : 영원의 군주 OST Part 11\] 거미 \(GUMMY\) - My Love MV](https://youtu.be/I1ISdt6Jfp8) | STONE MUSIC | manual override |
@@ -2385,6 +2581,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | H&D | Umbrella | [\[MV\] H&D \(한결, 도현\) \_ '우산\(Umbrella\)' Official Music Video](https://youtu.be/luqWHS513Hs) | 1theK \(원더케이\) | manual override |
 | H&D | Unfamiliar | [\[MV\] H&D\(한결,도현\) \_ Unfamiliar\(낯설어\)](https://youtu.be/N6CB21y9tcE) | 1theK \(원더케이\) | manual override |
 | Ha Ji Won & PSY | 홈런 | [\[MV\] 하지원, Psy\(싸이\) - 홈런 \| 영화 역전에 산다 OST](https://youtu.be/wzpMqwdoKJA) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| HA SUNG WOON | Because Of You | [하성운 \(HA SUNG WOON\) - 나란 사람 Because Of You \(조선혼담공작소 꽃파당 OST\) \[Music Video\]](https://youtu.be/D-091clCCJE) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | HA SUNG WOON | BIRD | [하성운 \(HA SUNG WOON\) - 'BIRD' MV](https://youtu.be/qaiMSEHkFLE) | 하성운 HASUNGWOON | manual override |
 | HA SUNG WOON | Blessed | [\[MV\] HA SUNG WOON\(하성운\) \_ Blessed](https://youtu.be/-N-Ov3EXqiw) | 1theK \(원더케이\) | manual override |
 | HA SUNG WOON | BLUE | [\[MV\] HA SUNG WOON\(하성운\) \_ BLUE](https://youtu.be/Wiq0J7_jHI8) | 1theK \(원더케이\) | manual override |
@@ -2407,6 +2604,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HA SUNG WOON | Strawberry Gum | [하성운 \(HA SUNG WOON\) - 'Strawberry Gum \(Feat. Don Mills\)' M/V \| 하성운](https://youtu.be/SXGXMcf3m2s) | 하성운 HASUNGWOON | manual override |
 | HA SUNG WOON | Tell The World | [하성운 \(HA SUNG WOON\) - 'Tell The World' Special Clip](https://youtu.be/z_ss4Yf-VZ4) | BPM Entertainment | manual override |
 | HA SUNG WOON | Think of You | [\[그녀의 사생활 OST Part 6\] 하성운 \(HA SUNG WOON\) - Think of You MV](https://youtu.be/xPYJqPEgnuM) | STONE MUSIC | manual override |
+| HA SUNG WOON | Us in Those Days | [HA SUNG WOON\(하성운\) - Us in Those Days\(그때의 우리\) \| 🏠 Family by Choice 조립식 가족 OST](https://youtu.be/vLUYIN_uo2w) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | HA SUNG WOON | What are we | [\[엄마친구아들 \(Love Next Door\) OST Part 2\] 하성운 \(HA SUNG WOON\) - What are we  MV](https://youtu.be/kcd1fFy6BOI) | STONE MUSIC | manual override |
 | HA SUNG WOON | 너라는 꿈 | [\[MV\] 하성운 - 너라는 꿈 \[꽃 피면 달 생각하고 OST Part.3 \(Moonshine OST Part.3\)\]](https://youtu.be/rmmYRdJi0kU) | VLENDING 블렌딩 | manual override |
 | HA SUNG WOON | 다시 첫사랑 | [\[MV\] 하성운 - 다시 첫사랑 \[그놈은 흑염룡 \(My Dearest Nemesis\) OST Part.3\]](https://youtu.be/VJF0K4Srr_A) | VLENDING 블렌딩 | manual override |
@@ -2468,8 +2666,36 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Han Young & MIRYO | DIET | [Han Young \_ DIET \(FEAT. Miryo\) \_ MV](https://youtu.be/l2GZ_ZyHOLQ) | 1theK \(원더케이\) | manual override |
 | HAN, FELIX & I.N | GENIE | [스페셜 MV '한, 필릭스, 아이엔 \(Stray Kids\) - GENIE' \| 다 이루어질지니 \| 넷플릭스](https://youtu.be/K5bMW4ObCOo) | Netflix Korea 넷플릭스 코리아 | manual override |
 | HANA \(gugudan\) | Falling Down | [\[MV\]  HANA \(gugudan\) \(하나\(구구단\)\) \_ Falling Down \(Touch your heart\(진심이 닿다\) OST\)](https://youtu.be/iEdkjTXULXw) | 1theK \(원더케이\) | manual override |
+| HANDONG | Gray Zone | [【首专《AtsnstA 镜界》】主打［𝑮𝒓𝒂𝒚 𝒁𝒐𝒏𝒆］𝑴𝑽 正式上线](https://youtu.be/NgRWDXrcU30) | HAN DONG official | manual override |
+| HANDONG | The Best Thing | [【首专《AtsnstA 镜界》】［𝐓𝐡𝐞 𝐁𝐞𝐬𝐭 𝐓𝐡𝐢𝐧𝐠］𝑷𝒆𝒓𝒇𝒐𝒓𝒎𝒂𝒏𝒄𝒆 𝑴𝑽](https://youtu.be/5XeHtLO9lrg) | HAN DONG official | manual override |
 | HANDONG | Winter | [\[Special Clip\] Dreamcatcher\(드림캐쳐\) 한동 '한겨울 \(寒冬\)'](https://youtu.be/jQ_ogJWssXU) | Dreamcatcher official | manual override |
+| HANGENG | Hero | [韩庚 - Hero](https://youtu.be/mLj3UcBV_W8) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | I Don't Give A 屑 | [韩庚 - I Don't Give A 屑](https://youtu.be/fVDY23JHBhc) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | My Logo | [韩庚 - My Logo](https://youtu.be/VyzmnUwO0r4) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | Say No | [韩庚 - Say No](https://youtu.be/aX-eY1tTQpQ) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | Season | [韩庚 - season](https://youtu.be/pVffrgi1GCE) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | Tell Me What You Want | [韩庚 - tell me what you want](https://youtu.be/WjqL-vFVSQs) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | X-Man | [韩庚 - X-man](https://youtu.be/GtXkFZNz6u8) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | Yes, please | [韩庚Han Geng《Yes,please》MV](https://youtu.be/cQXRNLdYXH8) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 三不管地带 | [韩庚 - 三不管地带](https://youtu.be/OWg87WwQknk) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 因为梦 | [韩庚 - 因为梦](https://youtu.be/W4iKuTUNySM) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 夜伴三庚 | [韩庚 - 夜伴三庚](https://youtu.be/MPZzTW3d1g8) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 女皇 | [韩庚 - 女皇](https://youtu.be/BWh7r8ZK0GE) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 小丑面具 | [韩庚 - 小丑面具](https://youtu.be/7hiDArb5d4k) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 心疼笔记本 | [韩庚 - 心疼.笔记本](https://youtu.be/P5nhNyKPTSg) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 我不说 | [韩庚 - 我不说](https://youtu.be/Nu4kLJ-DTSY) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 撑伞 | [韩庚 - 撑伞](https://youtu.be/UtH1e9N8iCc) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 深夜 听歌 流眼泪 | [韩庚 - 深夜 听歌 流眼泪](https://youtu.be/Y7a2hkQWnRA) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 爱的翅膀 | [韩庚 - 爱的翅膀](https://youtu.be/LEwVAzIL6j8) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 狂草 | [韓庚 狂草 完整MV](https://youtu.be/eAgBaTlcju0) | 華納音樂 Warner Music Taiwan | manual override |
+| HANGENG | 痞夫之勇 | [韩庚 - 痞夫之勇](https://youtu.be/pnQj3_5PHeo) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 瞄准心脏开一枪 | [韩庚 - 瞄准心脏开一枪](https://youtu.be/MIXruX-RGwA) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 背叛灵魂 | [韩庚 - 背叛灵魂](https://youtu.be/tf9LOd8QsQc) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 谁来 | [韩庚《谁来》MV](https://youtu.be/NGuydyjqRd0) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 逃不掉 | [韩庚 - 逃不掉](https://youtu.be/O2qmjWP2r_M) | 乐华娱乐 YH Entertainment | manual override |
+| HANGENG | 飞蛾扑火 | [韩庚 - 飞蛾扑火](https://youtu.be/FDT4eZ19B0k) | 乐华娱乐 YH Entertainment | manual override |
 | HANHAE & JEONG EUN JI | EYESCREAM | [\[MV\] HANHAE\(한해\) \_ EYESCREAM\(여름, 아이스크림\) \(feat.Jeong Eun Ji\(정은지\)\)](https://youtu.be/qMKkyB3ajuw) | 1theK \(원더케이\) | manual override |
+| HANHAE, LEE DAEHWI & more | Twelfth Night | [\[MV\] HANHAE, Crystal, Verbal Jint, Kebee, BUMKEY, Vincent Blue, LEE DAE HWI \_ Twelfth Night\(십이야\)](https://youtu.be/SVvzpQNunAA) | 1theK \(원더케이\) | manual override |
 | HANHAE, Moon Se-yoon & CHUU | Airplane | [한해, 문세윤 '비행기 \(feat. 츄 \(CHUU\)\)' Official MV](https://youtu.be/XdAaJoarrS8) | BRANDNEW MUSIC | manual override |
 | HANI | Hello | [\[EXID\(이엑스아이디\)\] \#하니\(HANI\) \_ Hello & 우유](https://youtu.be/ZKN0xu1Mm5s) | EXID\_OFFICIAL | manual override |
 | HARUTO | FLASH | [TREASURE : HARUTO - FLASH](https://youtu.be/ak34tALxjiE) | TREASURE \(트레저\) | manual override |
@@ -2533,6 +2759,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Heize | You, Clouds, Rain | [헤이즈 \(Heize\) - 비도 오고 그래서 \(You, Clouds, Rain\) \(Feat. 신용재 \(Shin Yong Jae\)\) MV](https://youtu.be/afxLaQiLu-o) | STONE MUSIC ✔ |  |
 | Heize | You're Cold | [\[M/V\] Heize\(헤이즈\) - You're Cold \(더 많이 사랑한 쪽이 아프대\)](https://youtu.be/xQTrJyi1sdQ) | SUPER SOUND Bugs\! | manual override |
 | Heize | Your name | [\[MV\] 헤이즈 \(Heize\) - 너의 이름은 \(Your name\) \(Feat. ASH ISLAND\)](https://youtu.be/lvT3LSgHHJ4) | STONE MUSIC | manual override |
+| Heize | 넌 어디에 | [\[Remake\] 헤이즈 \(Heize\) - 넌 어디에 Special Clip](https://youtu.be/16I2N7m_mTw) | TOON STUDIO | manual override |
 | Heize | 세 가지 너 | [\[Birthday Special Film\] 헤이즈\(Heize\) - '세 가지 너' ](https://youtu.be/qOLAo9JWres) | Heize official | manual override |
 | Hello Ga-Young & WONPIL | Did You Wake Up? | [\[MV\] Hello Ga-Young\(안녕하신가영\), WONPIL\(원필\)\(DAY6\) \_ 일어났어? \(유일무이 로맨스 X 안녕하신가영, 원필\(DAY6\)\)](https://youtu.be/uQIecDukgs8) | 1theK \(원더케이\) | manual override |
 | HELLOVENUS, ASTRO & Weki Meki | All I Want | [\[FM201.8\] HELLOVENUS, ASTRO, Weki Meki - 'All I Want' M/V](https://youtu.be/NB9HL867-CQ) | fantagio 판타지오 | manual override |
@@ -2548,6 +2775,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Henry | Fade | [HENRY - '太久\(Fade\)' Official Lyric Video](https://youtu.be/4FnEQxd_M5s) | 헨리 HENRY LAU | manual override |
 | Henry | Fall in Luv | [\[M/V\] HENRY\(헨리\) - Fall in Luv](https://youtu.be/pVbKC6fvZKo) | SUPER SOUND Bugs\! | manual override |
 | Henry | Fantastic | [HENRY 헨리 'Fantastic' MV](https://youtu.be/Xu2yAQEgYLo) | SMTOWN | manual override |
+| Henry | hey bro | [\[M/V\] Henry\(헨리\) - hey bro\(for SK Broadband CM\)](https://youtu.be/wZD-woDCymc) | SUPER SOUND Bugs\! | manual override |
 | Henry | Hypnotized | [HENRY - 'Hypnotized' Official Video](https://youtu.be/19uouOTv8Qc) | 헨리 HENRY LAU | manual override |
 | Henry | I LUV U | [\[MV\] HENRY\(헨리\) \_ I LUV U](https://youtu.be/yf4FaPaBEjs) | 1theK \(원더케이\) | manual override |
 | Henry | I Would | [HENRY - 'I Would' \(Official Lyric Video\)](https://youtu.be/ZZK50cX-waU) | 헨리 HENRY LAU | manual override |
@@ -2566,6 +2794,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Henry | Too Good to Be True | [\[MV\] 헨리 \(HENRY\) - 왜 이렇게 좋아 \(Too Good to Be True\) / Official Music Video](https://youtu.be/iOJvE7wYQuI) | SEOUL MUSIC / 서울뮤직 | manual override |
 | Henry | TRUST YOUR PACE | [\[MV\] HENRY\(헨리\) \_ TRUST YOUR PACE \(힘나쏭\)](https://youtu.be/kBFC-SKRwKg) | 1theK \(원더케이\) | manual override |
 | Henry | Untitled Love Song | [\[MV\] HENRY\(헨리\) \_ Untitled Love Song\(제목 없는 Love Song\)](https://youtu.be/-Xy1BpQ9exQ) | 1theK \(원더케이\) | manual override |
+| Henry | 甘愿 | [HENRY刘宪华《甘愿》\| 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/TlxuxMYJwpI) | 腾讯音乐发行 | manual override |
+| HEO YOUNG SAENG | 1.2.3 | [1.2.3/ホ・ヨンセン \(PV FULL\)](https://youtu.be/20QXLn8rjGw) | ponycanyon | manual override |
 | HEO YOUNG SAENG | After The Rain | [허영생 - 'After The Rain' Official MV](https://youtu.be/CoVPi2orZgc) | KQ ENTERTAINMENT | manual override |
 | HEO YOUNG SAENG | Crying | [Heo Young Saeng\(허영생\) \_ Crying MV](https://youtu.be/mOocelM3YXs) | 1theK \(원더케이\) | manual override |
 | HEO YOUNG SAENG | FIND | [Heo Young-Saeng 허영생 - \[FIND\] official MV](https://youtu.be/4wCdDQsztr8) | 허영생 HEO YOUNG SAENG | manual override |
@@ -2585,6 +2815,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HI SUHYUN | I'M DIFFERENT | [HI SUHYUN - 나는 달라\(I'M DIFFERENT\) \(ft.BOBBY\) M/V](https://youtu.be/2zwTaT0JeOY) | YG ENTERTAINMENT | manual override |
 | HIGH4 & IU | Not Spring, Love, or Cherry Blossoms | [\[MV\] HIGH4, IU\(하이포, 아이유\) \_ Not Spring, Love, or Cherry Blossoms\(봄,사랑,벚꽃 말고\)](https://youtu.be/ouR4nn1G9r4) | 1theK \(원더케이\) | manual override |
 | Higher Brothers & Jay Park | Franklin | [Higher Brothers ft. Jay Park - Franklin \(Official Music Video\)](https://youtu.be/ctKii2-u_T8) | 88rising | manual override |
+| HIGHLIGHT & Kim Yuju | 아프지 말아요 | [\[MV\] 하이라이트, 김유주 - 아프지 말아요 \(Prod. 이수근\) / Official Music Video](https://youtu.be/dVRt-vPb-OM) | SEOUL MUSIC / 서울뮤직 | manual override |
 | HIGHLIGHT | Alone | [\[MV\] Highlight\(하이라이트\) \_ Alone](https://youtu.be/roCIIc72ggg) | 1theK \(원더케이\) | manual override |
 | HIGHLIGHT | BODY | [\[MV\] Highlight\(하이라이트\) \_ BODY](https://youtu.be/_2xKWkgw46M) | 1theK \(원더케이\) | manual override |
 | HIGHLIGHT | CALLING YOU | [\[MV\] Highlight\(하이라이트\) \_ CALLING YOU](https://youtu.be/b6l0x9xxk4k) | 1theK \(원더케이\) | manual override |
@@ -2597,6 +2828,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HIGHLIGHT | Plz Don't Be Sad | [\[MV\] Highlight\(하이라이트\) \_ Plz Don’t Be Sad\(얼굴 찌푸리지 말아요\)](https://youtu.be/1kcwvcbO8MI) | 1theK \(원더케이\) | manual override |
 | HITCHHIKER & TAEYONG | AROUND | [\[STATION\] Hitchhiker X 태용 \(TAEYONG\) 'AROUND' MV](https://youtu.be/aL_mTKWwRto) | SMTOWN | manual override |
 | HOBBY & GAIN | DOLLAR | [\[MV\] HOBBY\(하비\) \_ DOLLAR\(달라\) \(Feat. Gain\(가인\)\)](https://youtu.be/zBXING_hfUI) | 1theK \(원더케이\) | manual override |
+| HONG SEOK & KINO | 낭만 | [홍석\(HONG SEOK\) & 키노\(KINO\) - '낭만' \(To Do List\)](https://youtu.be/rJthSpEBfiI) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | HONGBIN & HYUNGWON | COOL LOVE | [\[MV\] HONG BIN\(홍빈\)\(VIXX\), HYUNG WON\(형원\)\(MONSTA X\) \_ COOL LOVE \(Prod.dress\)](https://youtu.be/RGe8bXYDpGE) | 1theK \(원더케이\) | manual override |
 | HONGJOONG & Bazzi | ENOuGH | [ATEEZ\(에이티즈\) 홍중, Bazzi  - 'ENOuGH' Official MV](https://youtu.be/Q53TqpuiCqU) | KQ ENTERTAINMENT | manual override |
 | HONGJOONG & SEONGHWA | MATZ | [ATEEZ\(에이티즈\) - 'MATZ \(홍중, 성화\)' Official MV](https://youtu.be/3PA5FG1NX9U) | KQ ENTERTAINMENT | manual override |
@@ -2606,6 +2838,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HOOOW | Wing It\! | [\[위대한 쇼 OST Part 1\] 호우 \(HoooW \(손호영 Hoyoung, 김태우 Taewoo\)\) - Wing It\! MV](https://youtu.be/kUpjslsITsU) | STONE MUSIC | manual override |
 | HOSHI | BOYFRIEND | [호시 \(HOSHI\) 'BOYFRIEND' Performance Film](https://youtu.be/_RUY9qgP-5g) | HYBE LABELS | manual override |
 | HOSHI | Fallen Superstar | [호시 \(HOSHI\) 'Fallen Superstar' Official MV](https://youtu.be/sEeXBvk_t8Y) | HYBE LABELS | manual override |
+| HOSHI | I Want You Back | [호시 \(HOSHI\) - I Want You Back](https://youtu.be/BhVu0tIronk) | SEVENTEEN | manual override |
 | HOSHI | SNAPBACK | [호시 \(HOSHI\) ‘SNAPBACK' Performance Film](https://youtu.be/Ar11flLQ-bI) | HYBE LABELS | manual override |
 | HOSHI | Spider | [HOSHI ‘Spider’ Official MV](https://youtu.be/eOOsAeOx5a0) | HYBE LABELS | manual override |
 | HOSHI | STAY | [호시 \(HOSHI\) - STAY](https://youtu.be/RyJlZy3SU6k) | SEVENTEEN | manual override |
@@ -2652,6 +2885,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HUNTR/X | How It’s Done | ["How It's Done" Official Lyric Video \| KPop Demon Hunters \| Sony Animation](https://youtu.be/QGsevnbItdU) | Sony Pictures Animation | manual override |
 | HUNTR/X | Takedown | [“Takedown” KPop Demon Hunters \(Soundtrack from the Netflix Film\) \| HUNTR/X](https://youtu.be/Ve_a9CXjlQc) | Republic Records | manual override |
 | HUNTR/X | What It Sounds Like | [‘What It Sounds Like’ Lyric Video \| KPop Demon Hunters \| Netflix](https://youtu.be/Qz7-Pa3QFQI) | Netflix | manual override |
+| HUR HYUNJUN | Backseat | [현준\(HYUNJUN\) ‘Backseat’ Official MV](https://youtu.be/v-XYH0tk8D8) | Blossom Entertainment | manual override |
+| HUR HYUNJUN | BARAGI | [BARAGI ACOUSTIC 허현준 바라기  M/V  HYUNJUN HUR](https://youtu.be/r_RzMYVzu3c) | Hyunjun Hur | manual override |
+| HUR HYUNJUN | Let Me Drown | [Let Me Drown M/V -  HyunJun Hur \(허현준\)](https://youtu.be/a2TSTYeuV6w) | Hyunjun Hur | manual override |
+| HUR HYUNJUN | VO\!D | [VO\!D\(허현준\) 'VO\!D' M/V  HYUNJUN HUR](https://youtu.be/u1vE80uIwmQ) | Hyunjun Hur | manual override |
 | HUR YOUNGJI | L.O.V.E | [\[M/V\] 허영지 - L.O.V.E](https://youtu.be/l1_c6s9MTcM) | DSPmedia | manual override |
 | HUR YOUNGJI | Memory Clock | [\[MV\] 허영지\(Hur Young Ji\) - 추억시계 Music Video](https://youtu.be/Z2b6z41QzVE) | DSPmedia | manual override |
 | HUTA | BOOM | [이민혁 \(HUTA\) - 'BOOM' Official Music Video](https://youtu.be/tbXhpFa9z5Y) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
@@ -2670,6 +2907,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HWANG MIN HYUN | OUR | [황민현 \(HWANG MIN HYUN\) 'OUR' Official MV](https://youtu.be/vGL5tyee4Xw) | HYBE LABELS | manual override |
 | HWANG MIN HYUN | Tree \(Just Watching You 2\) | [\[환혼: 빛과 그림자 OST Part 2\] 황민현 \(HWANG MIN HYUN\)  - 나무 \(바라만 본다 2\) \(Tree \(Just Watching You 2\)\) MV](https://youtu.be/0F4jg9To53I) | STONE MUSIC | manual override |
 | HWANG MIN HYUN | Universe | [\[M/V\] MINHYUN \(NU'EST\) - Universe \(별의 언어\)](https://youtu.be/OQVZA4qYpEM) | NU'EST ✔ |  |
+| HWANG MIN HYUN | 그게 뭐라고 | [\[최초 공개\] 황민현 - 그게 뭐라고 \(영화 '여름날 우리'\)](https://youtu.be/1ya2CM86qsE) | TOON STUDIO | manual override |
 | Hwang Woo Lim, Kang Hyeyeon & Maria | Why Do You Call Me | [\[MV\] Hwang Woo Lim\(황우림\) \_ Why Do You Call Me\(왜 불러\) \(With Kang Hyeyeon\(강혜연\),Maria Leise\(마리아\)\)](https://youtu.be/JkAr1pm0pF0) | 1theK \(원더케이\) | manual override |
 | HWASA | Be Calm | [\[MV\] 화사\(Hwa Sa\) - 덤덤해지네](https://youtu.be/7kgV7Hrb-1c) | MAMAMOO | manual override |
 | HWASA | Chili | [화사\(HWASA\) X SWF2 - Chili MV](https://youtu.be/_cWIJ9FoqMk) | The CHOOM \(더 춤\) | manual override |
@@ -2711,6 +2949,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HYOJUNG & YUBIN \(OH MY GIRL\) | YOU & I | [\[MV\] Hyo Jung\(효정\),Yubin\(유빈\) \_ YOU & I \(Armored Saurus Season2\(아머드 사우루스 시즌2\) OST Part.1\)](https://youtu.be/1unsQnxLyOY) | 1theK \(원더케이\) | manual override |
 | HYOJUNG | Dear, Beloved | [\[나를 사랑하지 않는 X에게 OST Part 5\] 효정 \(Hyo Jung\) \(오마이걸\) - Dear, Beloved MV](https://youtu.be/C4nCYHM2WQ4) | STONE MUSIC | manual override |
 | HYOJUNG | Hot December | [\[MV\] HyoJung\(효정\) \(OH MY GIRL\) \_ Hot December\(크리스마스 야간열차\)](https://youtu.be/LEj5Hb9LUKk) | 1theK \(원더케이\) | manual override |
+| HYOJUNG | Lead the Way | [HYOJUNG - Lead the Way \(From "Raya and the Last Dragon"\)](https://youtu.be/IAHEZzQEw4o) | DisneyMusicKoreaVEVO | manual override |
 | HYOJUNG | Look Around | [HYOJUNG \(OH MY GIRL\) ‘Look Around’ Special Video](https://youtu.be/hzLameo7R2w) | OH MY GIRL | manual override |
 | HYOJUNG | SKY | [효정\(오마이걸\) - SKY \(Feat.미미\) \(자작곡\)\(MV\)](https://youtu.be/QPAQ3sNsGtw) | OH MY GIRL | manual override |
 | HYOJUNG | Starlight | [\[Lyric Video\] 효정 \(오마이걸\) - Starlight \(뜨거운 안녕 OST Part 3\)｜리릭비디오｜STONE MUSIC Playlist](https://youtu.be/ra56l-BbLqA) | STONE MUSIC | manual override |
@@ -2730,6 +2969,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HYOLYN | BEGAN | [효린 Hyolyn - 비개인 BEGAN Official M/V](https://youtu.be/wJ0BR8YawXo) | GENIE MUSIC | manual override |
 | HYOLYN | BODY TALK | [효린\(HYOLYN\) 'BODY TALK' Dance Performance Video](https://youtu.be/7ANzXN7BpoY) | HYOLYN 효린 | manual override |
 | HYOLYN | ChecK | [HYOLYN \(효린\) 'ChecK' MV](https://youtu.be/QJa8TKXNavc) | HYOLYN 효린 | manual override |
+| HYOLYN | Christmas Day | [\[Special Song\] HYOLYN\(효린\) 'Christmas Day'](https://youtu.be/_Oh5az7ydio) | HYOLYN 효린 | manual override |
 | HYOLYN | Come a little closer | [\[MV\] Hyolyn\(효린\) \_ Come a little closer\(더 가까이\) \(Mendorong Totot\(맨도롱 또똣\) OST Part. 3\)](https://youtu.be/3QQxTkKqLdM) | 1theK \(원더케이\) | manual override |
 | HYOLYN | Dally | [HYOLYN\(효린\) '달리 \(Dally\) \(Feat. GRAY\)' Official MV](https://youtu.be/AoZFLCy-P-8) | HYOLYN 효린 | manual override |
 | HYOLYN | Fade Away | [\[MV\] HYOLYN\(효린\) - Fade Away \| 드라마 UNDER THE GUN 언더더건 OST](https://youtu.be/g04ua6QPqqE) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -2765,8 +3005,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HYOLYN | 사랑할 때 아니야 | [\[언프리티 랩스타 2 Track 5\] 효린 - 사랑 할 때 아니야 \(Money\) \(Prod. by 박재범, Cha Cha Malone / Feat. 박재범, 지구인\)](https://youtu.be/bSyqCExPuR4) | STONE MUSIC | manual override |
 | HYOLYN | 스쳐간 꿈처럼 | [\[M/V\] 효린 - 스쳐간 꿈처럼](https://youtu.be/f2RdXcCLHGA) | SUPER SOUND Bugs\! | manual override |
 | HYOLYN | 태엽시계 | [\[MV\] HYOLYN\(효린\) - 태엽시계 \| Black Knight 흑기사 OST \(Official Music Video\)](https://youtu.be/xCxTGGsWnGQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| HYOLYN | 행복이 뭔데 | [\(ENG SUB\) 효린\(HYOLYN\) '행복이 뭔데 \(Happiness...\)' \| Ramblings](https://youtu.be/kZgmS-ATVnM) | HYOLYN 효린 | manual override |
 | HYOLYN, Bumkey & Jooyoung | Love Line | [\[MV\] 효린X범키X주영\_ Love Line \(Hyolyn, Bumkey, Jooyoung\)](https://youtu.be/ifNA0OnMJzk) | STARSHIP | manual override |
 | HYOLYN, ZICO & Paloalto | DARK PANDA | [\[MV\] 효린, 지코, 팔로알토\(Hyolyn, Zico, Paloalto\) \_ 다크팬더\(DARK PANDA\)](https://youtu.be/XTAZ81djBfg) | 1theK \(원더케이\) | manual override |
+| HYOMIN & JustaTee | Cabinet | [\[MV\] HYOMIN\(효민\) × JustaTee - Cabinet / Official Music Video](https://youtu.be/xwkHU7ovZoM) | SEOUL MUSIC / 서울뮤직 | manual override |
 | HYOMIN | Allure | [\[MV\] HYOMIN\(효민\) \_ Allure\(입꼬리\)](https://youtu.be/LzFhhCxz2Zg) | 1theK \(원더케이\) | manual override |
 | HYOMIN | MANGO | [\[MV\] Hyomin\(효민\) \_ MANGO](https://youtu.be/9gIGR3k-m6o) | 1theK \(원더케이\) | manual override |
 | HYOMIN | Nice Body | [HYO MIN \[효민\] - "Nice Body \[나이스 바디\]" M/V](https://youtu.be/0xi9Zx4_BOg) | PocketDol Labels | manual override |
@@ -2786,10 +3028,25 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HYUK | 서른즈음에 | [HYUK\(혁\) - 서른즈음에 \(Prod. 정동환\) \[Music Video\]](https://youtu.be/Yv8M-0KHd58) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | HYUK | 애일\(愛日\) | [혁\(HYUK\) - '애일\(愛日\)\[æ il\]' M/V](https://youtu.be/rDdZXxuLBl0) | Ad.A | manual override |
 | HYUK | 혼자 남은 밤 | [HYUK\(혁\) - 혼자 남은 밤 \[Music Video\]](https://youtu.be/9mwqw2eLpyA) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| HYUKOH & Leah Dou | Janga | [HYUKOH\(혁오\), Leah Dou - Janga \(Official MV\)](https://youtu.be/iDecSyVqeCA) | HYUKOH | manual override |
+| HYUKOH & Sunset Rollercoaster | Aaaannnnteeeeennnaaaaaa | [HYUKOH\(혁오\), Sunset Rollercoaster - Aaaannnnteeeeennnaaaaaa \(Official MV\)](https://youtu.be/AwhVY2Xh3qs) | HYUKOH | manual override |
+| HYUKOH & Sunset Rollercoaster | Antenna | [HYUKOH\(혁오\), Sunset Rollercoaster - Antenna \(Official MV\)](https://youtu.be/4HZiS4VtscU) | HYUKOH | manual override |
+| HYUKOH & Sunset Rollercoaster | Glue | [HYUKOH\(혁오\), Sunset Rollercoaster - Glue \(Official MV\)](https://youtu.be/Ot38XX3y8Ic) | HYUKOH | manual override |
+| HYUKOH & Sunset Rollercoaster | Young Man | [HYUKOH\(혁오\), Sunset Rollercoaster - Young Man \(Official MV\)](https://youtu.be/Js67kofnQw0) | HYUKOH | manual override |
+| HYUKOH & Yaeji | ICICIC | [HYUKOH\(혁오\), Yaeji - ICICIC \(Official MV\)](https://youtu.be/OgvrUz2M94c) | HYUKOH | manual override |
+| HYUKOH & Yu Su | KoK | [HYUKOH\(혁오\), Yu Su - KoK \(Official MV\)](https://youtu.be/BS99vhGCrAo) | HYUKOH | manual override |
 | HYUKOH | Comes And Goes | [\[MV\] hyukoh\(혁오\) \_ Comes And Goes\(와리가리\)](https://youtu.be/ECMc1SB60E0) | 1theK \(원더케이\) | manual override |
+| HYUKOH | Godspeed\! | [HYUKOH\(혁오\) - Godspeed\! \(Official MV\)](https://youtu.be/-czMu2ADVu4) | HYUKOH | manual override |
 | HYUKOH | Gondry | [\[MV\] hyukoh\(혁오\) \_ Gondry\(공드리\)](https://youtu.be/u3RAU0T2RC4) | 1theK \(원더케이\) | manual override |
 | HYUKOH | Hooka | [\[MV\] hyukoh\(혁오\) \_ Hooka](https://youtu.be/VOpv43AYMlA) | 1theK \(원더케이\) | manual override |
+| HYUKOH | Leather Jacket | [HYUKOH\(혁오\) - Leather Jacket\(가죽자켓 뮤직비디오\)M/V](https://youtu.be/LzUETvviKtA) | HYUKOH | manual override |
+| HYUKOH | LOVE YA\! | [HYUKOH\(혁오\) - LOVE YA\! M/V](https://youtu.be/aKHbqm-D62Y) | HYUKOH | manual override |
 | HYUKOH | MASITNONSOUL | [\[안투라지 MIXTAPE \#1\] 혁오 \(hyukoh\) - MASITNONSOUL \(맛있는술\) MV](https://youtu.be/qDUcBF7Hd3g) | STONE MUSIC | manual override |
+| HYUKOH | Panda Bear | [\[MV\] HYUKOH \(혁오\) - PANDA BEAR \(판다 베어\)](https://youtu.be/hwSF28PG_Fo) | SEOUL MUSIC / 서울뮤직 | manual override |
+| HYUKOH | TOMBOY | [HYUKOH\(혁오\) - TOMBOY\(톰보이 뮤직비디오\) M/V](https://youtu.be/pC6tPEaAiYU) | HYUKOH | manual override |
+| HYUKOH | Wanli万里 | [HYUKOH\(혁오\) - Wanli万里 M/V](https://youtu.be/mmDD-QWlQpU) | HYUKOH | manual override |
+| HYUKOH | Wi Ing Wi Ing | [\[MV\] HYUKOH \(혁오\) - WI ING WI ING \(위잉위잉\)](https://youtu.be/hr4GaRPX6cM) | SEOUL MUSIC / 서울뮤직 | manual override |
+| HYUKOH | 아님의 무게 | [HYUKOH\(혁오\) - 아님의 무게 \(Official MV\)](https://youtu.be/-sZ6_IwtAsk) | HYUKOH | manual override |
 | HyunA & DAWN | PING PONG | [\[HyunA&DAWN\] 'PING PONG' MV](https://youtu.be/0aaeUI1ucfQ) | HyunA ✔ |  |
 | HyunA | Attitude | [This is HyunA’s ‘Attitude’ AT AREA \(Performance Video\)](https://youtu.be/DcsOdk2GjGU) | HyunA | manual override |
 | HyunA | Babe | [\[MV\] HyunA\(현아\) \_ BABE\(베베\)](https://youtu.be/b9xndFqGJ4k) | 1theK \(원더케이\) ✔ |  |
@@ -2911,6 +3168,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | INFINITE | Come Back Again | [Infinite 다시돌아와 MV](https://youtu.be/Hi54WjHr-DA) | woolliment | manual override |
 | INFINITE | D.N.A | [INFINITE - 『BEST OF INFINITE』より新曲「D.N.A」フル ver.](https://youtu.be/Qijtqax_KuY) | InfinitejpnVEVO | manual override |
 | INFINITE | Dangerous | [\[Official MV\]  INFINITE\(인피니트\) 'Dangerous'](https://youtu.be/O4WQFp9oCRQ) | INFINITE Official | manual override |
+| INFINITE | Destiny | ["INFINITE - Destiny M/V \(Ver.B\)"](https://youtu.be/BDbpE6qHDSA) | woolliment | manual override |
 | INFINITE | Dilemma | [INFINITE - Dilemma](https://youtu.be/cUTMi0xzQeM) | InfinitejpnVEVO | manual override |
 | INFINITE | Fantasy | [INFINITE\(인피니트\) \_ Fantasy\(환상그녀\) \(What is mom OST Pt.1\)](https://youtu.be/4VFtbR9MK6s) | 1theK \(원더케이\) | manual override |
 | INFINITE | Last Romeo | [INFINITE "Last Romeo" Official MV](https://youtu.be/L7kaScuQ0KM) | woolliment | manual override |
@@ -2927,6 +3185,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | INFINITE | The Eye | [인피니트\(INFINITE\) "태풍 \(The Eye\)" Official MV](https://youtu.be/Cmhca-ROWwQ) | woolliment | manual override |
 | INFINITE | Together | [INFINITE \[Grow OST\] "함께" Official MV](https://youtu.be/MikOKDhcHBA) | woolliment | manual override |
 | INFINITE | White Confession \(Lately\) | [INFINITE\_하얀고백\_Lately\_Full\_MV](https://youtu.be/mZu3fRDrK5c) | woolliment | manual override |
+| INFINITE | 환상그녀 | [\[PV\]INFINITE\_환상그녀\_MBC엄마가\_뭐길래\_OST](https://youtu.be/yt7yOc1xOfs) | woolliment | manual override |
 | INFINITE F | My Heart Beating | [INFINITE F "가슴이 뛴다"  Official MV](https://youtu.be/4nHMNJczXb0) | woolliment | manual override |
 | INFINITE H | Crazy | [INFINITE H "니가 미치지 않고서야" Official MV](https://youtu.be/efgI9ySMKyk) | woolliment | manual override |
 | INFINITE H | Pretty | [INFINITE H "예뻐 \(Pretty\)" Official MV](https://youtu.be/efK-S_R1tfk) | woolliment | manual override |
@@ -3002,6 +3261,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | IU | Fifth Finger | [\[MV\] IU\(아이유\) \_ Fifth Finger\(다섯째 손가락\) \(텔레시네마 프로젝트 Vol.6\)](https://youtu.be/bIjOrbKyQzU) | 1theK \(원더케이\) | manual override |
 | IU | Friday | [\[MV\] IU\(아이유\) \_ Friday\(금요일에 만나요\) \(Feat. Jang Yi-jeong\(장이정\) of HISTORY\(히스토리\)\)](https://youtu.be/EiVmQZwJhsA) | 1theK \(원더케이\) ✔ |  |
 | IU | Good Day | [IU \(아이유\) \_ Good Day \(좋은 날\) \_ MV](https://youtu.be/jeqdYqsrsA0) | 1theK \(원더케이\) ✔ |  |
+| IU | HEY | [IU\(아이유\) - HEY \(Rock ver.\) M/V](https://youtu.be/Bw5uBt8oRQo) | FAVE ENT Official Channel | manual override |
 | IU | Hold My Hand | [IU\(아이유\) \_ Hold My Hand\(내 손을 잡아\) \_ MV](https://youtu.be/BYQBs_4-MOo) | 1theK \(원더케이\) | manual override |
 | IU | Holssi | [IU '홀씨\(Holssi\)' MV](https://youtu.be/mFbILexYSQg) | 이지금 \[IU Official\] ✔ |  |
 | IU | Into the I-LAND | [\[MV\] IU\(아이유\) \_ Into the I-LAND](https://youtu.be/QYNwbZHmh8g) | 1theK \(원더케이\) | manual override |
@@ -3016,6 +3276,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | IU | marshmallow | [IU\(아이유\) \_ marshmallow\(마쉬멜로우\) \_ MV \(SD\)](https://youtu.be/slT80EySpKk) | 1theK \(원더케이\) | manual override |
 | IU | Meaning of You | [\[Music Clip\] IU\(아이유\) \_ Neoui uimi\(너의 의미\) : Meaning of you \(Feat. Kim Chang-Wan\(김창완\)\)](https://youtu.be/4L-H_cXSNhQ) | 1theK \(원더케이\) | manual override |
 | IU | Midnight Walk | [\[MV\] IU\(아이유\) \_ Midnight Walk\(밤 산책\)](https://youtu.be/nFOws0FC6TY) | 1theK \(원더케이\) | manual override |
+| IU | Monday Afternoon | [IU - Monday Afternoon \(Official Video\)](https://youtu.be/dMZ6KX8etgQ) | VEVO Indonesia | manual override |
 | IU | Mother Nature \(H₂O\) | [\[MV\] IU\(아이유\),Kang Seungwon\(강승원\) \_ Mother Nature \(H₂O\)](https://youtu.be/cB1dGK8DCtw) | 1theK \(원더케이\) | manual override |
 | IU | My Old Story | [\[MV\] IU\(아이유\) \_ Naui Yetnal Iyagi\(나의 옛날이야기\) : My old story](https://youtu.be/npttud7NkL0) | 1theK \(원더케이\) | manual override |
 | IU | Never Ending Story | [IU 'Never Ending Story' MV](https://youtu.be/6J9ixwhDYSM) | 이지금 \[IU Official\] ✔ |  |
@@ -3132,7 +3393,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Ja Mezz, Andup & MINO | Turtle Ship | [\[쇼미더머니4 Episode 2\] 자메즈, 앤덥, 송민호 - 거북선 \(Feat. 팔로알토\) MV](https://youtu.be/amPsxN0ZWP8) | STONE MUSIC | manual override |
 | Ja Mezz, Dok2 & MINO | alchemy | [\[MV\] Ja Mezz\(자메즈\) \_ alchemy\(錬金術\) \(Feat. Dok2, MINO\)](https://youtu.be/4WeIL8FXQtI) | 1theK \(원더케이\) | manual override |
 | Jackson Wang & Ciara | Slow | [Jackson Wang & Ciara - Slow \(Official Music Video\)](https://youtu.be/yWL9dLK2meM) | Jackson Wang | manual override |
+| Jackson Wang & Higher Brothers | Tequila Sunrise | [Jackson Wang & Higher Brothers - Tequila Sunrise ft. AUGUST 08 & Goldlink \(Lyric Video\)](https://youtu.be/OW2MItj6Ta0) | 88rising | manual override |
 | Jackson Wang | 100 Ways | [Jackson Wang - 100 Ways \(Official Music Video\)](https://youtu.be/87VRaM5_bAE) | Jackson Wang ✔ |  |
+| Jackson Wang | All The Way | [Jackson Wang - All The Way \(Official Lyric Video\)](https://youtu.be/EfWXcRbxjG8) | 88rising | manual override |
 | Jackson Wang | Blow | [Jackson Wang - Blow \(Official Music Video\)](https://youtu.be/qCZHarOQvc4) | Jackson Wang ✔ |  |
 | Jackson Wang | Blue | [Jackson Wang - Blue \(Official Music Video\)](https://youtu.be/tct-9S4A56E) | Jackson Wang | manual override |
 | Jackson Wang | BUCK | [Jackson Wang - BUCK \(feat. Diljit Dosanjh\) \[Official Music Video\]](https://youtu.be/mj-DPqiTZzc) | Jackson Wang | manual override |
@@ -3141,13 +3404,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jackson Wang | Come Alive | [Jackson Wang - Come Alive \(Official Music Video\)](https://youtu.be/WvIBitkrdL8) | Jackson Wang ✔ |  |
 | Jackson Wang | Cruel | [Jackson Wang - Cruel \(Official Music Video\)](https://youtu.be/Rhy7_Y15FrI) | Jackson Wang ✔ |  |
 | Jackson Wang | Dawn of us | [Jackson Wang - Dawn of us \[MV\]](https://youtu.be/Jdudq9gHJzY) | JacksonWangVEVO | manual override |
+| Jackson Wang | Dopamine | [Jackson Wang - Dopamine \(Official Lyric Video\)](https://youtu.be/vQYolSu1reM) | 88rising | manual override |
+| Jackson Wang | Drive It Like You Stole It | [Jackson Wang - Drive It Like You Stole It \(Official Lyric Video\)](https://youtu.be/Uviy2iECg4I) | 88rising | manual override |
 | Jackson Wang | Drive You Home | [Jackson Wang, Internet Money - Drive You Home \(Official Music Video\)](https://youtu.be/NOdDeqv2QIM) | Jackson Wang ✔ |  |
 | Jackson Wang | DWAY\! | [Jackson Wang - DWAY\!](https://youtu.be/Y-0y5nUtT80) | Jackson Wang | manual override |
 | Jackson Wang | Feeling Lucky | [BIBI & Jackson Wang - Feeling Lucky \(Official Music Video\)](https://youtu.be/g8BTgbbDYxY) | 88rising | manual override |
 | Jackson Wang | Fendiman | [Jackson Wang - Fendiman \[MV\]](https://youtu.be/AmfNAaK23UU) | JacksonWangVEVO | manual override |
 | Jackson Wang | GBAD | [Jackson Wang - GBAD \(Official Music Video\)](https://youtu.be/zeoRk6dDSFQ) | Jackson Wang ✔ |  |
+| Jackson Wang | Go Ghost | [Jackson Wang - Go Ghost \(Official Lyric Video\)](https://youtu.be/ZFq9VfZWzDk) | 88rising | manual override |
 | Jackson Wang | Hate to Love | [Jackson Wang - Hate to Love \(Official Music Video\)](https://youtu.be/Fd71HoHirUI) | Jackson Wang | manual override |
 | Jackson Wang | High Alone | [Jackson Wang - High Alone \(Official Music Video\)](https://youtu.be/f2ILvf-JKBY) | Jackson Wang ✔ |  |
+| Jackson Wang | Just Like Magic | [Jackson Wang - Just Like Magic \(Official Lyric Video\)](https://youtu.be/8UAZNw4Mtc0) | 88rising | manual override |
 | Jackson Wang | Let Loose | [Jackson Wang - Let Loose \(Official Music Video\)](https://youtu.be/hrtYrPSI8Pw) | Jackson Wang | manual override |
 | Jackson Wang | LMLY | [Jackson Wang - LMLY \(Official Music Video\)](https://youtu.be/QIMihDOXMpY) | Jackson Wang ✔ |  |
 | Jackson Wang | Made It | [GOT7 Jackson "Made It" M/V](https://youtu.be/R-sJp9E3zIY) | JYP Entertainment | manual override |
@@ -3159,9 +3426,20 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jackson Wang | Thank You | [Jackson Wang - Thank You \(Official Music Video\)](https://youtu.be/KzM1arYmO4w) | Jackson Wang | manual override |
 | Jackson Wang | TITANIC | [Jackson Wang - TITANIC \(feat. Rich Brian\)](https://youtu.be/HKCmh9Q0jZg) | Jackson Wang | manual override |
 | Jackson Wang | Walking | [Joji & Jackson Wang - Walking ft. Swae Lee & Major Lazer \(Official Video\)](https://youtu.be/pz1ztvu77FM) | 88rising | manual override |
+| Jackson Wang | Why Why Why | [王嘉尔 - “Why Why Why” \(Official Music Video\)](https://youtu.be/yHZQ0jC3fNc) | TEAM WANG records | manual override |
+| Jackson Wang | 一个人 \(Alone\) | [王嘉尔 - 一个人 Alone \(Official Music Video\)](https://youtu.be/8QZXLF7Drvg) | TEAM WANG records | manual override |
+| Jackson Wang | 王嘉尔 | [王嘉尔 - "王嘉尔 JACKSON WANG" \(Official Music Video\)](https://youtu.be/IkJYCoafReQ) | TEAM WANG records | manual override |
+| JACOB \(THE BOYZ\) | Back & Forth | [JACOB - Back & Forth \[ft. Sunwoo\] \(Visualizer\)](https://youtu.be/gC_JYkX0LzA) | Jacob Bae | manual override |
 | JACOB \(THE BOYZ\) | Endlessly | [\[MV\] Jacob\(제이콥\)\(THE BOYZ\) \_ Endlessly\(언더커버 미쓰홍 OST Part.3\)](https://youtu.be/GBUoWTqnivA) | 1theK \(원더케이\) | manual override |
+| JACOB \(THE BOYZ\) | gives you hell | [Jacob Bae - gives you hell \(Band Visualizer\)](https://youtu.be/EWp6sxvIiXc) | Jacob Bae | manual override |
+| JACOB \(THE BOYZ\) | Misunderstood | [JACOB - Misunderstood \(Visualizer\)](https://youtu.be/_IS7pwaY2Yk) | Jacob Bae | manual override |
+| JACOB \(THE BOYZ\) | Off the Record | [JACOB - Off the Record \(Visualizer\)](https://youtu.be/BThyItW2i8o) | Jacob Bae | manual override |
+| JACOB \(THE BOYZ\) | Promise | [JACOB - Promise \[ft. Wonderframe\] \(Visualizer\)](https://youtu.be/56yHYO3Lq2M) | Jacob Bae | manual override |
 | JACOB \(THE BOYZ\) | Rest of my life | [THE BOYZ JACOB 'Rest of my life' Special Clip](https://youtu.be/0QUMJhevnrw) | 더보이즈 \(THE BOYZ\) | manual override |
+| JACOB \(THE BOYZ\) | SLOW DANCING | [JACOB - SLOW DANCING Official MV](https://youtu.be/5YQqO7jJPOA) | Jacob Bae | manual override |
+| JACOB \(THE BOYZ\) | Stars in the Sky | [JACOB - Stars in the Sky \(Visualizer\)](https://youtu.be/YOaivruxLVs) | Jacob Bae | manual override |
 | JACOB \(THE BOYZ\) | Summer Love | [Summer Love by JACOB](https://youtu.be/Q71fehEwGVk) | THE BOYZ | manual override |
+| JACOB \(THE BOYZ\) | Young & Confused | [JACOB - Young & Confused \(Visualizer\)](https://youtu.be/il4KuW6q34Y) | Jacob Bae | manual override |
 | JAEHYO | Bus Stop | [Bus Stop - feat. Naoko Tanaka \(JAEHYO\) Music Video](https://youtu.be/KUrHYrsZnHc) | Block B JAPAN OFFICIAL | manual override |
 | JAEHYUN | 99 Degrees | [JAEHYUN 재현 '99 Degrees' MV](https://youtu.be/wuF8Q_iq7Bo) | SMTOWN | manual override |
 | JAEHYUN | Dandelion & Roses | [JAEHYUN 재현 'Dandelion & Roses' MV](https://youtu.be/0nPxb9zMBtE) | SMTOWN | manual override |
@@ -3239,6 +3517,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JAY B & Park Seojun | New Dreaming | [OST 정주행📺 \| JAY B & 박서준 \(Seojun Park\) - New Dreaming \| 드라마 '드림하이2' 리릭비디오](https://youtu.be/VelvRugqDbo) | GENIE MUSIC | manual override |
 | JAY B & YOUNGJAE | Closer | [JAY B, 영재 Youngjae - Closer Official M/V](https://youtu.be/FmJ2H_we0ow) | GENIE MUSIC | manual override |
 | JAY B | AGAIN | [Def. - AGAIN \(Feat.LEON\) \(Official Visualizer\)](https://youtu.be/qUIwJiRdRpc) | JAY B | manual override |
+| JAY B | AM PM | [JAY B - AM PM \(Feat. 휘인\) \(Prod. GRAY\) \(Visualizer\)](https://youtu.be/HJS5C0FNiAI) | H1GHR MUSIC | manual override |
 | JAY B | B.T.W | [JAY B - B.T.W \(Feat. Jay Park\) \(Prod. Cha Cha Malone\) \(Official Video\)](https://youtu.be/cUAsTQUU3xk) | H1GHR MUSIC | manual override |
 | JAY B | Be with you | [JB \(GOT7\) "Be with you" M/V \(연애하루전 OST\)](https://youtu.be/SWndYH5vjgI) | GOT7 | manual override |
 | JAY B | BoY | [Def. 1st LP \[2018.12.25\] BoY M/V](https://youtu.be/LLh8Bkw5M88) | JAY B | manual override |
@@ -3276,6 +3555,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jay Park & Yultron | Forget About Tomorrow | [Jay Park \(박재범\) X Yultron \(율트론\) - 'Forget About Tomorrow'  \[Official Music Video\]](https://youtu.be/M2zrC1QF7Zo) | JAY PARK | manual override |
 | Jay Park | 1HUNNIT | [박재범 Jay Park \(feat. Dok2\) '사실이야 1HUNNIT' \[Official Music Video\]](https://youtu.be/jVE3qq9MCyc) | JAY PARK | manual override |
 | Jay Park | All Day \(Flex\) | [박재범 Jay Park - 'All Day \(Flex\) \(Feat. HAON\(김하온\) & 염따\) \(Prod. By OkayJJack\)' Official MV \(ENG/CHN\)](https://youtu.be/clekevuSDQk) | JAY PARK | manual override |
+| Jay Park | ALL I GOT TIME FOR | [JAY PARK - ALL I GOT TIME FOR PROD. BY GRAY](https://youtu.be/EbTU9qvGOSY) | JAY PARK | manual override |
 | Jay Park | All I Wanna Do | [Jay Park X 1MILLION / Jay Park - All I Wanna Do \(Feat.Hoody, Loco\)](https://youtu.be/kqckfuUnC1U) | 1MILLION Dance Studio | manual override |
 | Jay Park | All The Way Up \(K\) | [박재범 Jay Park - 'All The Way Up \(K\)' Dance Visual \(ENG\)](https://youtu.be/w4C03OoKGII) | JAY PARK | manual override |
 | Jay Park | Aquaman | [박재범 Jay Park 'Aquaman' \[Official Music Video\] produced by Cha Cha Malone](https://youtu.be/-qSNMfm1rlg) | JAY PARK | manual override |
@@ -3330,7 +3610,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jay Park | Yesterday | [박재범 \(Jay Park\) - ‘Yesterday’ Official Music Video \(EN/KO/JP/CN\)](https://youtu.be/ATuP6CE0vxM) | JAY PARK | manual override |
 | Jay Park | You Know | [박재범 Jay Park '뻔하잖아 You Know \(feat. Okasian\)' Official Music Video](https://youtu.be/X0PqkT_dnxs) | JAY PARK | manual override |
 | Jay Park | Your/My | [박재범 \(Jay Park\) - ‘Your/My’ Official Music Video](https://youtu.be/M2TAONsxJi4) | JAY PARK ✔ |  |
+| Jay Park, Golden & pH-1 | Afternoon | [Afternoon \(Official Video\) - Jay Park, Golden, pH-1](https://youtu.be/g4WzTYH1HkE) | H1GHR MUSIC | manual override |
 | Jay Park, pH-1, BIG Naughty, Woodie Gochild, HAON, TRADE L & Sik-K | The Purge | [The Purge \(Official Video\) - Jay Park, pH-1, BIG Naughty , Woodie Gochild, HAON, TRADE L, Sik-K](https://youtu.be/tE4PviEbSgA) | H1GHR MUSIC | manual override |
+| Jay Park, pH-1, Sik-K & more | How We Rock | [How We Rock \(Official Video\) - Jay Park, pH-1, Sik-K, BIG Naughty, TRADE L, HAON, Woodie Gochild](https://youtu.be/dQIBK81AEJg) | H1GHR MUSIC | manual override |
 | Jay Park, Simon Dominic, GRAY, CODE KUNST & Woo | Signhere | [박재범, 사이먼 도미닉, 그레이, 코드 쿤스트, 우원재 - Signhere\(사인히어\) Official MV \(ENG\)](https://youtu.be/FdNLFwMw0aQ) | AOMGOFFICIAL | manual override |
 | Jay Park, Simon Dominic, Loco & GRAY | Upside Down | [\[MV\] Jay Park\(박재범\), Simon Dominic\(사이먼 도미닉\), Loco\(로꼬\), GRAY\(그레이\) \_ Upside Down\(뒤집어버려\)](https://youtu.be/VlM8BXylDoQ) | 1theK \(원더케이\) | manual override |
 | JB & JACKSON | U & I | [\[MV\] JB & Jackson\(잭슨\) - U & I](https://youtu.be/fziNjH2uZQo) | SUPER SOUND Bugs\! | manual override |
@@ -3355,6 +3637,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JeA | 길고양이 | [\[JeA\] 길고양이](https://youtu.be/elC7TpKchts) | Brown Eyed Girls | manual override |
 | JeA | 너를 축하해 | [\[MV\] JeA\(제아\)\_너를 축하해\(piano by uniqnote\)](https://youtu.be/JeSuEyC95r4) | 제아 JeA | manual override |
 | JeA, CHEETAH, OH HAYOUNG, SEO EUNKWANG & Parc Jae Jung | With A Song | [\[MV\] 제아, 치타 \(CHEETAH\), 오하영, 서은광 \(비투비\), 박재정 \_ With A Song](https://youtu.be/nSOscbR7m2c) | 1theK \(원더케이\) | manual override |
+| JEJUNG & YUCHUN | COLORS ～Melody and Harmony～ | [JEJUNG & YUCHUN（from 東方神起）/ COLORS ～Melody and Harmony～](https://youtu.be/bL3Y8ZokKKg) | avex | manual override |
 | Jenevieve & JIHYO | Hvnly | [Jenevieve, JIHYO - Hvnly \(Official Music Video\)](https://youtu.be/_opQpDYh33I) | JenevieveVEVO | manual override |
 | JENNIE | Damn Right | [JENNIE, Childish Gambino, Kali Uchis - Damn Right \(Official Lyric Video\)](https://youtu.be/PICpEtPHyZI) | JennieRubyJaneVEVO | manual override |
 | JENNIE | ExtraL | [JENNIE, Doechii - ExtraL \(Official Video\)](https://youtu.be/eWAdpUyzCkI) | JENNIE ✔ |  |
@@ -3376,10 +3659,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JENNIE | with the IE \(way up\) | [JENNIE - with the IE \(way up\) \(Official Lyric Video\)](https://youtu.be/qzE9tNcUUss) | JennieRubyJaneVEVO | manual override |
 | JENNIE | You & Me | [JENNIE - ‘You & Me’ DANCE PERFORMANCE VIDEO](https://youtu.be/eQNHDV7lKgE) | BLACKPINK ✔ | alternate version |
 | JENNIE | ZEN | [JENNIE - ZEN \(Official Video\)](https://youtu.be/cXmYNmQ4BuM) | JENNIE ✔ |  |
+| JENYER & Samuel Seo | CLICHÉ | [\[M/V\]전지윤\(Jeon Jiyoon\) X 서사무엘\(Samuel Seo\) 클리셰\(CLICHE\) 뮤직비디오\(music video\)](https://youtu.be/H1bXx3Pz2ag) | 전지윤 JENYER Official | manual override |
 | JENYER | BAD | [\[MV\] JENYER\(전지윤\) \_ BAD \(Feat. KIMMUSEUM\(김뮤지엄\)\)](https://youtu.be/DqMo4DwdH6k) | 1theK \(원더케이\) | manual override |
 | JENYER | I DO | [\[MV\] JENYER\(전지윤\) \_ I DO\(내가 해\)](https://youtu.be/65I3VFecAfg) | 1theK \(원더케이\) | manual override |
 | JENYER | illusion | [전지윤 \(JENYER\) - 환상 \(illusion\) MV](https://youtu.be/I0vy6TPLtOE) | STONE MUSIC | manual override |
+| JENYER | MAGNET | [전지윤\(Jeon Jiyoon\)\_낮AND밤\_자석\(MAGNET\)\_컨셉비디오\(ConceptVido\)](https://youtu.be/EraWP4gyYCo) | 전지윤 JENYER Official | manual override |
 | JENYER | SOOP | [\[MV\] JENYER\(전지윤\) \_ SOOP\(숲\) \(Feat. Heo Gayoon\(허가윤\)\)](https://youtu.be/hh2BSitU8j4) | 1theK \(원더케이\) | manual override |
+| JENYER | 그건 내가 정할 수가 없는 거라서 | [그건 내가 정할 수가 없는 거라서 클립 \_ official 전지윤 jeon ji yoon \_ jenyer](https://youtu.be/BLzRRb7HaJI) | 전지윤 JENYER Official | manual override |
 | Jeon Seung Woo & Paul Kim | Hello Christmas | [\[MV\] Seungwoo Chon\(전승우\) & Paul Kim\(폴킴\) \_ Hello Christmas](https://youtu.be/TzkNKeSbntQ) | 1theK \(원더케이\) | manual override |
 | JEON SOMI | Anymore | [JEON SOMI \(전소미\) - ‘Anymore’ M/V](https://youtu.be/DOBjwlfIZdE) | THEBLACKLABEL | manual override |
 | JEON SOMI | BIRTHDAY | [JEON SOMI \(전소미\) - 'BIRTHDAY' M/V](https://youtu.be/oDJ4ct59NC4) | THEBLACKLABEL and JEON SOMI \(전소미\) |  |
@@ -3401,6 +3687,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JEON SOYEON | STAR | [소연 \(SOYEON\) 'STAR'](https://youtu.be/MJAveqDtLyc) | i-dle \(아이들\) | manual override |
 | JEON SOYEON | The Loveless | [소연\(SOYEON\) - '애정결핍\(The loveless\)' Drawing Video](https://youtu.be/0Hk8qGSoHnA) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | JEON WOONG & LEE DAEHWI | I'm Crazy | [\[MV\] 전웅 \(AB6IX\), 이대휘 \(AB6IX\) - I'm Crazy \[크레이지 러브 OST Part.1 \(Crazy Love OST Part.1\)\]](https://youtu.be/PlhQbhE7WVM) | VLENDING 블렌딩 | manual override |
+| JEON WOONG & LEE DAEHWI | 불꽃 | [AB6IX\(전웅, 이대휘\) - 불꽃 '소방서 옆 경찰서 그리고 국과수' OST Part.1 M/V \#소방서옆경찰서그리고국과수 \#OST \#SBSCatch](https://youtu.be/C20FXk7nkIs) | SBS Catch | manual override |
 | JEON WOONG | MOONDANCE | [AB6IX \(에이비식스\) 전웅 \(JEON WOONG\) 'MOONDANCE' M/V](https://youtu.be/8guHZbcOe0U) | BRANDNEW MUSIC | manual override |
 | JEON WOONG | PIXEL | [\[MV\] JEON WOONG\(전웅\) \(AB6IX\) \_ PIXEL](https://youtu.be/QlkhP_2tjAk) | 1theK \(원더케이\) | manual override |
 | JEONG DONG HWAN | Flowering | [\[MV\] Jeong DongHwan\(MeloMance\)\(정동환\(멜로망스\)\) \_ Flowering](https://youtu.be/UXUmrdNM85k) | 1theK \(원더케이\) | manual override |
@@ -3445,6 +3732,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jessi | Numb | [Jessi \(제시\) - 'Numb' MV](https://youtu.be/pVTB03ZgHWI) | Jessi | manual override |
 | Jessi | NUNU NANA | [Jessi \(제시\) - '눈누난나 \(NUNU NANA\)' MV](https://youtu.be/tJQaUW36pMw) | Jessi | manual override |
 | Jessi | Put it on ya | [Jessi \(제시\) - 'Put it on ya' feat. BM of KARD, nafla \(Official Lyric Video\)](https://youtu.be/vi36cbHrB9w) | Jessi | manual override |
+| Jessi | SSENUNNI | [\[Lyrics Video\] Jessi\(제시\) - SSENUNNI\(쎈언니\)](https://youtu.be/g4KDag-FlfI) | SUPER SOUND Bugs\! | manual override |
 | Jessi | STAR | [Jessi \(제시\) - 'STAR' \(Official Lyric Video\)](https://youtu.be/wPMANQ9jNSA) | Jessi | manual override |
 | Jessi | What Type of X | [Jessi \(제시\) - '어떤X \(What Type of X\)' MV](https://youtu.be/OEu1OWf8ezU) | Jessi | manual override |
 | Jessi | Who Dat B | [Jessi \(제시\) - 'Who Dat B' MV](https://youtu.be/zaYqW9s9Aok) | Jessi | manual override |
@@ -3452,9 +3740,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Jessi, Cheetah & KangNam | My Type | [\[언프리티 랩스타 Track 3\] 제시, 치타, 강남 \(Jessi, Cheetah, KangNam\) - My Type \(Prod. by 버벌진트\)](https://youtu.be/l7Oc2-bOE2c) | STONE MUSIC | manual override |
 | Jessi, Kim Young-Im & Crispi Crunch | Kwaejina Ching Ching Nane | [제시, 김영임, 크리스피 크런치 - 쾌지나 칭칭나네 \[Music Video\]](https://youtu.be/CyWVRzDWUOM) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | Jessi, Microdot, Dumbfoundead & Lyricks | K.B.B | [Jessi‚ Microdot‚ Dumbfoundead‚ Lyricks - K.B.B \(가위바위보\) MV](https://youtu.be/bvKBsiycHq4) | STONE MUSIC | manual override |
+| JESSICA | Because It's Spring | [JESSICA \(제시카\) - 봄이라서 그래 Music Film](https://youtu.be/RLzhw86-xUU) | CORIDEL ENTERTAINMENT | manual override |
 | JESSICA | BEEP BEEP | [JESSICA \(제시카\) - BEEP BEEP Official Music Video](https://youtu.be/hsyEfMk0j0k) | CORIDEL ENTERTAINMENT | manual override |
+| JESSICA | Can't Sleep | [JESSICA\(제시카\) - 잠이 오지 않아\(Can’t Sleep\) \(OST from Jessica & Krystal - US Road Trip\)](https://youtu.be/SR3f_3tmwyU) | CORIDEL ENTERTAINMENT | manual override |
 | JESSICA | FLY | [JESSICA \(Feat. Fabolous\) - FLY Official Music Video \(English Version\)](https://youtu.be/5Z7feXrR8X8) | CORIDEL ENTERTAINMENT | manual override |
 | JESSICA | Get It? Got It? Good | [JESSICA\(제시카\) - Get it? Got it? Good \(Feat. Amber Liu\) Music Video](https://youtu.be/uedKsnhVEvQ) | CORIDEL ENTERTAINMENT | manual override |
+| JESSICA | LOVE ME THE SAME | [JESSICA \(제시카\) - LOVE ME THE SAME Official Music Video](https://youtu.be/-qPC3rVhlOw) | CORIDEL ENTERTAINMENT | manual override |
+| JESSICA | ONE MORE CHRISTMAS | [JESSICA \(제시카\) - ONE MORE CHRISTMAS Music Film](https://youtu.be/M-yaY_sVsyU) | CORIDEL ENTERTAINMENT | manual override |
+| JESSICA | STARRY NIGHT | [JESSICA \(제시카\) - STARRY NIGHT Lyric Video](https://youtu.be/KpoOFJ8TBkc) | CORIDEL ENTERTAINMENT | manual override |
+| JESSICA | SUMMER STORM | [JESSICA \(제시카\) - SUMMER STORM Official Music Video](https://youtu.be/7zgpdy9Co8k) | CORIDEL ENTERTAINMENT | manual override |
 | JESSICA | Tears Overflow | [제시카\(snsd\) - 눈물이 넘쳐서, Tears overflow \(romance town OST\)](https://youtu.be/WEfnhCossGo) | STONE MUSIC | manual override |
 | JESSICA | The One Like You | [\[Dating Agency Cyrano OST\] 제시카 \(Jessica\) - 그대라는 한 사람 \(The One Like You\) MV](https://youtu.be/92DJFNAlva4) | STONE MUSIC | manual override |
 | JESSICA | WONDERLAND | [JESSICA \(제시카\) - WONDERLAND Official Music Video](https://youtu.be/Q4kTwN_w4jk) | CORIDEL ENTERTAINMENT | manual override |
@@ -3462,6 +3756,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JIHAN | Latte Latte | [지한 \(Weeekly\) - Latte Latte \(꼭두의 계절 OST\) \[Music Video\]](https://youtu.be/Ew7ySIo1ULk) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | JIHYO | A Strange Day | [지효 JIHYO - 이상한 하루 A Strange Day Official M/V](https://youtu.be/eREbRbw2MJc) | GENIE MUSIC | manual override |
 | JIHYO | ATM | ["ATM \(JIHYO\)" Lyric Video](https://youtu.be/lY8jvTG0edQ) | JYP Entertainment | manual override |
+| JIHYO | I FLY | [\[오듣드\] 지효\(TWICE\) - I FLY \(오늘의 웹툰 OST Part.1\) \#오늘의웹툰 \#지효 \#TWICE \#OST \#SBSCatch](https://youtu.be/KgsZw90OuFw) | SBS Catch | manual override |
 | JIHYO | Killin' Me Good | [JIHYO "Killin' Me Good" M/V](https://youtu.be/jyw_vrI4ySg) | JYP Entertainment ✔ |  |
 | JIHYO | New Days | [\[MV\] JIHYO \(TWICE\) - New Days \[내 남편과 결혼해줘 일본판 '私の夫と結婚して' OST Part.2 \(Marry My Husband OST\)\]](https://youtu.be/UIQCiT5UfJM) | VLENDING 블렌딩 | manual override |
 | JIHYO | Room | [JIHYO "Room" Official Lyric Video](https://youtu.be/Rzi9F0nfxMk) | TWICE | manual override |
@@ -3503,6 +3798,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JINHO | LUV 2 MUCH | [\[Special Clip\] 진호\(JINHO\) - LUV 2 MUCH \(Full ver.\)](https://youtu.be/Ixe_zrvaeRI) | S27M ENTERTAINMENT | manual override |
 | JINHO | Teddy Bear | [진호\(JINHO\) - 'Teddy Bear' Official Music Video](https://youtu.be/gt4JXQspng8) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
 | JINHO, HUI & KINO | Miss U | [\[M/V\] JINHO\(진호\), HUI\(후이\), KINO\(키노\) \(PENTAGON\(펜타곤\)\) - Miss U](https://youtu.be/sm9UNjiUKVk) | SUPER SOUND Bugs\! | manual override |
+| JINI | Bad Reputation | [JINI \(지니\) - 'Bad Reputation' Performance Video](https://youtu.be/DDJmpqcYBKI) | ATOC | manual override |
+| JINI | C'mon | [JINI \(지니\) - C'mon \(Feat. Aminé\) M/V](https://youtu.be/amwamQiiGHg) | ATOC | manual override |
+| JINI | Starlight | [\[LYRIC VIDEO\] JINI \(지니\) - Starlight\(나의 별\) \| 웹툰 No Office Romance\! 사내연애 사절\! OST](https://youtu.be/DzJyGRpqG_c) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | JINJIN & ROCKY | Just Breath | [\[MV\] JINJIN\(진진\)&ROCKY\(라키\(ASTRO\)\) \_ Just Breath\(숨 좀 쉬자\)](https://youtu.be/D02OaJmpQ68) | 1theK \(원더케이\) | manual override |
 | JINJIN | Fly | [진진\(ASTRO\) – Fly \(Duet with. 문빈\(ASTRO\)\) Mood Film](https://youtu.be/9d9q-uTNKa4) | ASTRO 아스트로 | manual override |
 | JINJIN | Good Enough | [진진\(JINJIN\) JIN LAB Project 1. 'Good Enough'](https://youtu.be/spma9usO0JY) | ASTRO 아스트로 | manual override |
@@ -3590,6 +3888,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JOOHONEY | INTRO : AMBITION | [\[MIXTAPE\] 주헌 \(JOOHONEY\) - INTRO : AMBITION \(MV\)](https://youtu.be/ue1QU-vCEKQ) | STARSHIP | manual override |
 | JOOHONEY | PSYCHE | [\[MIXTAPE\] 주헌 \(JOOHONEY\) - PSYCHE \(MV\)](https://youtu.be/UZ7wrwEZwR0) | STARSHIP | manual override |
 | JOOHONEY | Push | [JOOHONEY 주헌 'Push \(Feat. 레이 \(IVE\)\)' MV](https://youtu.be/eDSb9J1DJKc) | STARSHIP | manual override |
+| JOOHONEY | RAPPIN | [\[MIXTAPE\] 주헌 - RAPPIN \(short.ver\) MV](https://youtu.be/CqgRrB_iNR0) | STARSHIP | manual override |
 | JOOHONEY | RED CARPET | [\[MIXTAPE\] 주헌 \(JOOHEON\) - RED CARPET \(MV\)](https://youtu.be/fUY8t8vv_DA) | STARSHIP | manual override |
 | JOOHONEY | Rhythm | [\[MIXTAPE\] 주헌\(JOOHEON\)\_Rhythm](https://youtu.be/7A1GW4K-nOk) | STARSHIP | manual override |
 | JOOHONEY | Ride Or Die | [\[MV\] Kei\(러블리즈\), JOOHONEY\(주헌\(몬스타엑스\)\) \_ Ride Or Die \(Run On\(런 온\) OST Part.2\)](https://youtu.be/_yTeDIv1VCg) | 1theK \(원더케이\) | manual override |
@@ -3632,6 +3931,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JUN | LIMBO | [JUN 'LIMBO \(Korean Ver.\)' Official MV](https://youtu.be/k0sKWlEhVRk) | HYBE LABELS | manual override |
 | JUN | PSYCHO | [JUN 'PSYCHO' Official MV](https://youtu.be/2UlASdejUZk) | HYBE LABELS | manual override |
 | JUN | Silent Boarding Gate | [文俊辉 JUN ‘寂寞号登机口\(Silent Boarding Gate\)' Official MV](https://youtu.be/ZZwI0AvNbl8) | SEVENTEEN | manual override |
+| JUN | 焚月 | [文俊輝《焚月》 \(《長安二十四計》電視劇插曲\)｜ 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/viLnTQzSCZc) | 腾讯音乐发行 | manual override |
 | JUN. K & Lim Jeong Hee | Don't Go | [OST 정주행📺 \| 준케이 \(JUN. K\) & 임정희 - 가지마 \| 드라마 '드림하이' 리릭비디오](https://youtu.be/9ccflwXy6jA) | GENIE MUSIC | manual override |
 | JUN. K | 30 Minutes Might Be Too Long | [JUN. K \(준케이\) "30분은 거절할까 봐" M/V](https://youtu.be/EQIYnb3de5s) | JYP Entertainment | manual override |
 | JUN. K | A Moving Day | [JUN. K "이사하는 날" M/V](https://youtu.be/gohfAGDlYaM) | JYP Entertainment | manual override |
@@ -3689,12 +3989,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JUNG YONG HWA | Star, You | [정용화\(Jung Yong Hwa\) 1st Album '어느 멋진 날' 기념 \[별, 그대\] Music Video](https://youtu.be/gyU-AVgrmWg) | CNBLUE \(씨엔블루\) | manual override |
 | JUNG YONG HWA | Summer Dream | [ジョン・ヨンファ（from CNBLUE） - Summer Dream【Official Music Video】](https://youtu.be/cZnGest4NgM) | CNBLUEofficialjp | manual override |
 | JUNG YONG HWA | That Girl | [\[MV\] JUNG YONG HWA\(정용화\) \_ That Girl \(Feat. Loco\)\(여자여자해 \(That Girl\) \(Feat. 로꼬\)\)](https://youtu.be/aXRl8NR5OaI) | 1theK \(원더케이\) ✔ |  |
+| JUNG YONG HWA | The Moment | [ジョン・ヨンファ（from CNBLUE）「The Moment」 Music Video](https://youtu.be/eoBlfKupIMY) | CNBLUEofficialjp | manual override |
 | JUNG YONG HWA | Would You Marry Me? | [\[MV\] JUNG YONG HWA\(정용화\) \_ Would you marry me?\(너,나,우리\) \(Feat. 이준, 윤두준of하이라이트, 광희\)](https://youtu.be/Kiw4ASRPClk) | 1theK \(원더케이\) | manual override |
 | JUNG YONG HWA | Your City | [정용화 \(JUNG YONG HWA\) '너의 도시\(Your City\)' MV](https://youtu.be/A8-PjIQvCQ8) | FNCEnt ✔ |  |
 | JUNGGIGO & CHANYEOL | Let Me Love You | [\[MV\] JUNGGIGO\(정기고\), CHANYEOL\(찬열\) \_ Let Me Love You](https://youtu.be/E-6Tp2Tsb6A) | 1theK \(원더케이\) | manual override |
 | JUNGGIGO, Zion.T, Crush & DEAN | 247 | [\[MV\] JUNGGIGO\(정기고\) \_ 247\(일주일\) \(Feat. Zion.T, Crush, DEAN\)](https://youtu.be/k4LjhA7lPM0) | 1theK \(원더케이\) | manual override |
 | Jungseul & SHINDONG | Tabom | [\[MV\] Jungseul\(정슬\) \_ Tabom \(feat. Shindong\)\(따봉 \(feat. 신동\)\)](https://youtu.be/H9o8XVmFGMg) | 1theK \(원더케이\) | manual override |
 | JUNGWON | Dear Me | [Dear Me - 정원 \(JUNGWON\)](https://youtu.be/9uDVag6HP8g) | ENHYPEN | manual override |
+| JUNGWOO | First Step | [NCT 정우\(JUNGWOO\) / 같이 걸을래 \(First Step\) MV \[체크인 한양 OST Part.2\]](https://youtu.be/83m_oFq3uS4) | PONYCANYON KOREA | manual override |
 | JUNGWOO | Smile Good Bye | [\[푸바오와 할부지 OST Part.1\] 정우 \(JUNGWOO\) - 이젠 웃으며, 안녕 \(Smile Good Bye\) MV](https://youtu.be/8n9q82PG-iw) | STONE MUSIC | manual override |
 | JUNGWOO | SUGAR | [JUNGWOO 정우 'SUGAR' MV](https://youtu.be/bY6_nKTJplA) | SMTOWN | manual override |
 | JUNHO & Lee Yu Bi | Cupid's Arrow | [\[MV\] Junho & Lee Yu-Bi\(준호\(2PM\) & 이유비\) - Cupid's Arrow\(취향저격\) \| 영화 Twenty 스물 OST](https://youtu.be/YUiM2C94YHc) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -3730,6 +4032,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JY | Saigo no Sayonara | [JY - Saigono Sayonara \(Unveil Edit\)](https://youtu.be/40FoVjx6uX0) | JYofficialVEVO | manual override |
 | JY | Sukina Hitoga Irukoto | [JY - Sukina Hitoga Irukoto](https://youtu.be/4ISF8qPupQE) | JYofficialVEVO | manual override |
 | JY | Wanna Do | [KARA Ji Young\(강지영\) - Wanna Do \(워너두\)](https://youtu.be/G7QUhASWc3k) | KARA Official | manual override |
+| JYJ | BACK SEAT | [JYJ 'BACK SEAT' M/V](https://youtu.be/3TyKyeS3P-Q) | JYJ | manual override |
+| JYJ | Get Out | [\[MV\]JYJ Get Out](https://youtu.be/QScKUGCS6Ko) | JYJ | manual override |
+| JYJ | IN HEAVEN | [\[MV\]JYJ IN HEAVEN](https://youtu.be/F3nCVLlhXmc) | JYJ | manual override |
 | JYP Nation | This Christmas | [JYP Nation "This Christmas" M/V](https://youtu.be/Lxb0gd8ytjE) | JYP Entertainment | manual override |
 | K.WILL & BAEKHYUN | The Day | [\[STATION\] 케이윌 X 백현 'The Day' MV](https://youtu.be/4GaVYO2x2Us) | SMTOWN | manual override |
 | K.Will & MAMAMOO | Peppermint Chocolate | [\[MV\] K.will\(케이윌\), Mamamoo\(마마무\) \_ Peppermint Chocolate\(썸남썸녀\) \(Feat. Whee sung\(휘성\)\)](https://youtu.be/R0W-voiYpQk) | 1theK \(원더케이\) | manual override |
@@ -3771,10 +4076,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | K.Will | You | [\[MV\] K.will\(케이윌\) \_ You\(니가\) \(Lovestruck in the City\(도시남녀의 사랑법\) OST Part.5\)](https://youtu.be/5-wWZe9m_SA) | 1theK \(원더케이\) | manual override |
 | K.Will | You call it romance | [\[MV\] 케이윌\(K.will\) \_ 니가 하면 로맨스\(You call it romance\) \(Feat. 다비치\(Davichi\)\)](https://youtu.be/ONPbxm2C-RI) | 1theK \(원더케이\) | manual override |
 | K.Will | You don't know love | [\[MV\] 케이윌\(K.will\) - 촌스럽게 왜 이래 \(You don't know love\)](https://youtu.be/alZ9hvgfIk4) | STARSHIP | manual override |
+| K.Will | 내가 사랑할게요 | [\[오듣드\] 케이윌 - 내가 사랑할게요 \(왜 오수재인가 OST Part.4\) \#왜오수재인가 \#케이윌 \#OST \#SBSCatch](https://youtu.be/OboT7ae2PiY) | SBS Catch | manual override |
 | K.Will | 너 하나만 바라볼 사람 | [\[MV\] 케이윌 - 너 하나만 바라볼 사람 \[스타트업 OST Part.17 \(START-UP OST Part.17\)\]](https://youtu.be/taQQGiEaZIQ) | VLENDING 블렌딩 | manual override |
 | K.Will | 녹는다 | [\[Lyrics Video\] K.Will\(케이윌\) - 녹는다](https://youtu.be/zFXm3li1aSw) | SUPER SOUND Bugs\! | manual override |
 | K/DA | DRUM GO DUM | [K/DA - DRUM GO DUM ft. Aluna, Wolftyla, Bekuh BOOM \(Official Concept Video - Starring Bailey Sok\)](https://youtu.be/E_PbH5y70Tc) | League of Legends | manual override |
 | K/DA | GIRLS | [K/DA, DJ Sona - GIRLS  ft. Sophie Powers, Sorana, Royal & the Serpent \(Official Video\)](https://youtu.be/xl307wZk41E) | League of Legends | manual override |
+| K/DA | I'LL SHOW YOU | [K/DA - I’LL SHOW YOU ft. TWICE, Bekuh BOOM, Annika Wells \(Official Concept Video - Starring Ahri\)](https://youtu.be/WW1BpABbzHs) | League of Legends | manual override |
 | K/DA | MORE | [K/DA - MORE ft. Madison Beer, \(G\)I-DLE, Lexie Liu, Jaira Burns, Seraphine \(Official Music Video\)](https://youtu.be/3VTkBuxU4yk) | League of Legends | manual override |
 | K/DA | NEVER GOING BACK | [K/DA - NEVER GOING BACK ft. MIYEON and SOYEON of i-dle \(Official Visualizer\)](https://youtu.be/WZpcuRYP26E) | League of Legends | manual override |
 | K/DA | POP/STARS | [K/DA - POP/STARS \(ft. Madison Beer, \(G\)I-DLE, Jaira Burns\) \| Music Video - League of Legends](https://youtu.be/UOxkGD8qRB4) | League of Legends ✔ |  |
@@ -3793,6 +4100,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KANG HYEYEON | 가슴 떨릴 때 | [강혜연 \(Kang Hyeyeon\) \_ 가슴 떨릴 때 official video](https://youtu.be/KS4bBc2TY8s) | 강혜연 | manual override |
 | KANG HYEYEON | 가지마오 | [강혜연 \(Kang Hyeyeon\) \_ 가지마오 official video](https://youtu.be/y2Gd11ieJd4) | 강혜연 | manual override |
 | KANG HYEYEON | 그냥가면 어쩌나 | [강혜연 \(Kang Hyeyeon\) \_ 그냥가면 어쩌나 official video](https://youtu.be/IDgUGs0KHl0) | 강혜연 | manual override |
+| KANG HYEYEON | 몰라도 너무 몰랐네 | [강혜연 \(Kang Hyeyeon\) \_ 몰라도 너무 몰랐네 official video](https://youtu.be/wBHofKoOmRI) | 강혜연 | manual override |
 | KANG HYEYEON | 못 견디게 | [강혜연 \(Kang Hyeyeon\) \_ 못 견디게 official video](https://youtu.be/8CElKnzabr0) | 강혜연 | manual override |
 | KANG HYEYEON | 사진첩 | [강혜연 \(Kang Hyeyeon\) \_ 사진첩 official video](https://youtu.be/tXnkLyNRxgA) | 강혜연 | manual override |
 | KANG HYEYEON | 오빠는 몰라 | [강혜연 \(Kang Hyeyeon\) \_ 오빠는 몰라 official video](https://youtu.be/C074S4HC1SY) | 강혜연 | manual override |
@@ -3805,6 +4113,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KANG MIN KYUNG & Electroboyz | Missing You | [\[M/V\] 너를 그린다 - 다비치 강민경 & 일렉트로보이즈 Electroboyz / Missing You - BraveBrothers](https://youtu.be/s4QWxFM7vi4) | Brave Entertainment | manual override |
 | KANG MIN KYUNG | Because I Love You | [강민경 \(KANG MIN KYUNG\) - 사랑해서 그래 \(Because I Love You\) MV](https://youtu.be/VLMenmGfM1o) | STONE MUSIC | manual override |
 | KANG MIN KYUNG | Lasting like the last day | [\[MV\] KANG MINKYUNG\(강민경 \(다비치\)\) \_ Lasting like the last day\(오늘이 마지막인 것처럼\) \(MY DEMON\(마이데몬\) OST Pt. 8\)](https://youtu.be/Herh_5QlFJo) | 1theK \(원더케이\) | manual override |
+| KANG SEUNG YOON & Lee Juck | Smile, My Love | [강승윤 , 이적 \_ 웃어라 그대\(Smile, My Love\) \_ 하이킥 - 짧은 다리의 역습 OST](https://youtu.be/tJ1Xmxek-ZE) | GENIE MUSIC | manual override |
 | KANG SEUNG YOON | BORN TO LOVE YOU | [강승윤 \(KANG SEUNG YOON\) - 'BORN TO LOVE YOU' M/V](https://youtu.be/9mrlCwoOQtQ) | WINNER | manual override |
 | KANG SEUNG YOON | CAN YOU HEAR ME | [강승윤 - CAN YOU HEAR ME \(카이로스 OST\) \[Music Video\]](https://youtu.be/FJEFx9limKg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | KANG SEUNG YOON | Face to face | [\[MV\] KANG SEUNG YOON\(강승윤\) \_ Face to face](https://youtu.be/wdnKgAxdEU8) | 1theK \(원더케이\) | manual override |
@@ -3828,6 +4137,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KANGDANIEL | Episode | [강다니엘\(KANGDANIEL\) - Episode MV](https://youtu.be/eMCLXX4KrT0) | KANGDANIEL OFFICIAL ✔ |  |
 | KANGDANIEL | How We Live | [강다니엘\(KANGDANIEL\) - How We Live \(Feat. sokodomo\) M/V](https://youtu.be/X-XHUVTeSwY) | KONNECT Entertainment | manual override |
 | KANGDANIEL | Hush Hush | [\[MV\] KANGDANIEL\(강다니엘\) - Hush Hush \(Feat. MIYAVI\) \(Korean Ver.\) \| 너와 나의 경찰수업 Rookie Cops OST](https://youtu.be/HuV1l8H9ld0) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| KANGDANIEL | Joy Ride | [KANGDANIEL（カンダニエル）「Joy Ride」 Music Video](https://youtu.be/hHsGAx-u094) | Warner Music Japan | manual override |
 | KANGDANIEL | Mess | [강다니엘\(KANGDANIEL\) - Mess Special Video](https://youtu.be/vHzmHaO5WHw) | KANGDANIEL OFFICIAL | manual override |
 | KANGDANIEL | Move Like This | [\[MV\] KANGDANIEL\(강다니엘\),ANYUJIN\(안유진\)\(IVE\) \_ Move Like This \(Feat. YUNA KIM\(김연아\)\)](https://youtu.be/fjEaAMx4Wz4) | 1theK \(원더케이\) | manual override |
 | KANGDANIEL | Movie | [강다니엘\(KANGDANIEL\) - Movie \(Feat. 다운\) M/V](https://youtu.be/IjVjNJ_Weg0) | 강다니엘 KANGDANIEL | manual override |
@@ -3835,12 +4145,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KANGDANIEL | Outerspace | [강다니엘\(KANGDANIEL\) - 'Outerspace \(Feat. 로꼬\)' Official Music Video](https://youtu.be/0Rgx8yyaYFg) | GENIE MUSIC | manual override |
 | KANGDANIEL | Parade | [강다니엘\(KANGDANIEL\) - Parade M/V](https://youtu.be/SZJR37OtmR4) | KONNECT Entertainment | manual override |
 | KANGDANIEL | PARANOIA | [강다니엘\(KANGDANIEL\) - PARANOIA M/V](https://youtu.be/zLrWIgkvoB0) | 강다니엘 KANGDANIEL |  |
+| KANGDANIEL | RE8EL | [KANGDANIEL（カンダニエル）「RE8EL」 Music Video](https://youtu.be/VTMQIC4Bczo) | Warner Music Japan | manual override |
 | KANGDANIEL | Ready to ride | [강다니엘 \(KANG DANIEL\) - 'Ready to ride' Official Music Video Full Version](https://youtu.be/5AR3UV97w50) | KLAP ENTERTAINMENT | manual override |
 | KANGDANIEL | Refresh | [\[MV\] 지코 \(ZICO\) X 강다니엘 \(KANG DANIEL\) - Refresh](https://youtu.be/k7aIhVBX3hw) | STARSHIP | manual override |
 | KANGDANIEL | Something | [\[M/V\] 강다니엘\(KANGDANIEL\) - Something :: 편의점 샛별이 OST Part. 1](https://youtu.be/mKoFkvXKmsY) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | KANGDANIEL | SOS | [강다니엘\(KANGDANIEL\) - SOS M/V](https://youtu.be/avrzq9WsAUc) | 강다니엘 KANGDANIEL |  |
 | KANGDANIEL | Stay | [강다니엘\(KANGDANIEL\) - Stay Special Video](https://youtu.be/17ko9qZCxhA) | KANGDANIEL OFFICIAL | manual override |
 | KANGDANIEL | Touchin' | [강다니엘\(KANGDANIEL\) - TOUCHIN' M/V](https://youtu.be/aSGisoCdLPc) | 강다니엘 KANGDANIEL |  |
+| KANGDANIEL | TPIR | [KANGDANIEL（カンダニエル）「TPIR \(feat. MIYAVI\)」 Lyric Video](https://youtu.be/eG0NhtPvC-o) | Warner Music Japan | manual override |
 | KANGDANIEL | Upside Down | [강다니엘\(KANGDANIEL\) - Upside Down M/V](https://youtu.be/7ttdmB00qHk) | KONNECT Entertainment |  |
 | KANGDANIEL | WASTELAND | [강다니엘\(KANGDANIEL\) - WASTELAND Music Sequence \(Extended ver.\)](https://youtu.be/sZHNBcatTRI) | 강다니엘 KANGDANIEL | manual override |
 | KANGDANIEL | Waves | [강다니엘\(KANGDANIEL\) - Waves \(Feat. SIMON DOMINIC, JAMIE\) M/V](https://youtu.be/SlNTVljJf3g) | 강다니엘 KANGDANIEL | manual override |
@@ -3874,6 +4186,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KARA | Damaged Lady | [KARA\(카라\) - 숙녀가 못 돼 \(Damaged Lady\) M/V](https://youtu.be/_vHw17-zFa4) | KARA Official | manual override |
 | KARA | Electric Boy | [KARA - エレクトリックボーイ](https://youtu.be/IOk087zgj84) | KaraVEVO | manual override |
 | KARA | French Kiss | [KARA - フレンチキス](https://youtu.be/epyhkGvH9mM) | KARAJAPANChannel | manual override |
+| KARA | Girls Power | [KARA - ガールズ　パワー](https://youtu.be/Q-v6io4lIew) | KaraVEVO | manual override |
 | KARA | Go Go Summer\! | [ＫＡＲＡ - GO GO サマー\!](https://youtu.be/ogVMxZTcoCI) | KaraVEVO | manual override |
 | KARA | Honey | [KARA - Honey M/V](https://youtu.be/R_AQ7AkVzpM) | DSPmedia | manual override |
 | KARA | I Do I Do | [KARA \(카라\) 「 I Do I Do 」 Official MV](https://youtu.be/nlN3f6hCAuQ) | KARA Official | manual override |
@@ -3888,6 +4201,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KARA | Pretty Girl | [KARA - Pretty Girl M/V](https://youtu.be/cSh16dtQYzE) | KARA Official | manual override |
 | KARA | Rock U | [KARA - Rock U M/V](https://youtu.be/aqF3qmxv-H8) | KARA Official | manual override |
 | KARA | Runaway | [KARA\(카라\) - 둘 중에 하나\(Runaway\) Music Video](https://youtu.be/fz7vTZRAStE) | KARA Official | manual override |
+| KARA | Same Heart | [KARA \(카라\) - Same Heart \(똑 같은 맘\)](https://youtu.be/jnPeb33H5LQ) | STONE MUSIC | manual override |
 | KARA | Speed Up | [KARA - スピード　アップ](https://youtu.be/q6tfl41YlJ8) | KaraVEVO | manual override |
 | KARA | Step | [KARA - STEP M/V](https://youtu.be/zYoYoBtLqOY) | KARA Official ✔ |  |
 | KARA | Thank You Summer Love | [KARA - サンキュー サマーラブ](https://youtu.be/sVylwEBENWg) | KARAJAPANChannel | manual override |
@@ -3934,16 +4248,19 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KATSEYE | Touch | [KATSEYE \(캣츠아이\) "Touch" Official MV](https://youtu.be/l9CZykYZkOQ) | HYBE LABELS | manual override |
 | KATSEYE | Unloveu | [KATSEYE \(캣츠아이\) “Unloveu” Visualizer](https://youtu.be/bRrjcdad2Zg) | HYBE LABELS | manual override |
 | KCM, KWON EUNBI, PARK HYUN KYU & Mudd the student | Why Not | [\[MV\] Why Not crew\(와이낫 크루\)\(KCM & KWON EUNBI\(권은비\) & PARK HYUN KYU\(박현규\) & Mudd the student\) \_ Why Not](https://youtu.be/5lxUDZY0BPs) | 1theK \(원더케이\) | manual override |
+| KEENA | Take back my life | [키나 KEENA - Take back my life Official M/V](https://youtu.be/gjkNAs2i6bU) | GENIE MUSIC | manual override |
 | KEN | Dear Little Star | [\[SPECIAL VIDEO\] KEN - 'Dear Little Star'](https://youtu.be/xCOGypc1y-s) | S27M ENTERTAINMENT | manual override |
 | KEN | Gradually | [\[MV\] KEN\(켄\) \_ Gradually\(시나브로\)](https://youtu.be/ZVDksuBjUig) | 1theK \(원더케이\) | manual override |
 | KEN | Higher Now | [\[KEN\] 'Higher Now'ㅣSpecial Clip](https://youtu.be/Zc727yirkUA) | S27M ENTERTAINMENT | manual override |
 | KEN | Just for a moment | [켄\(KEN\) - '10분이라도 더 보려고 \(Just for a moment\)' Official M/V](https://youtu.be/ToYxQRAVuv0) | RealVIXX | manual override |
 | KEN | LOVE DAY | [\[Special Clip\] KEN - 'LOVE DAY'](https://youtu.be/oOadK675xrM) | S27M ENTERTAINMENT | manual override |
+| KEN | Love Me Again | [\[SPECIAL CLIP\] KEN\(켄\) - Love me Again\(ENG SUB.\) \| 🌸 This is a Campus Romance Series 대충 캠퍼스로맨스임 OST](https://youtu.be/l2aYeM4_Aho) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KEN | My girl | [\[MV\] Ken\(켄\) \(VIXX\(빅스\)\) \_ My girl\(마이 걸\) \(You are my destiny\(운명처럼 널 사랑해\) OST Part. 5\)](https://youtu.be/OC8qzKpeq9M) | 1theK \(원더케이\) | manual override |
 | KEN | The Late Regret | [\[MV\] Ken\(켄\)\(VIXX\(빅스\)\) \_ The Late Regret\(늦은 후회\)](https://youtu.be/nelSiMnilRw) | 1theK \(원더케이\) | manual override |
 | KEN | The wind blows | [\[MV\] KEN\(켄\) \_ The wind blows\(바람이 불어와요\)](https://youtu.be/NYYcTRFlti4) | 1theK \(원더케이\) | manual override |
 | KEN | What do you want? | [\[MV\] KEN\(VIXX\) - What do you want?\(뭘 원해?\) \| 웹드라마 Tofu Personified 두부의 의인화 OST](https://youtu.be/JCh3QvE-1kQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KEN | You're My Love Girl | [\[MV\] 켄 \(KEN\) - You're My Love Girl \[일당백집사 OST Part.3\]](https://youtu.be/MuZaPtmTo5g) | VLENDING 블렌딩 | manual override |
+| KEN | 나는 나비 | [\[Special Clip\] KEN - 나는 나비](https://youtu.be/oEFrgSq6LyI) | S27M ENTERTAINMENT | manual override |
 | KEN | 나랑 만나볼래요 | [\[MV\] 켄\(VIXX\) - 나랑 만나볼래요 \[복수가 돌아왔다 OST Part.1 \(mystrangehero OST Part.1\)\]](https://youtu.be/XDAgU_UebHQ) | VLENDING 블렌딩 | manual override |
 | KEN | 너에게 | [\[Special Clip\] KEN -  '너에게'](https://youtu.be/P4EQ2bsD3Qo) | S27M ENTERTAINMENT | manual override |
 | KEN, YOUNGJAE, HUI & CHOI SANG YEOP | Old Song | [\[Official MV\] 켄\(KEN\), 영재\(YOUNGJAE\), 후이\(HUI\), 최상엽\(LUCY\) '오래된 노래'\(Old Song\)](https://youtu.be/2TCncD8cR7I) | 스튜디오:D | manual override |
@@ -3964,6 +4281,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Kep1er | We Fresh | [Kep1er 케플러 \| ‘We Fresh' M/V](https://youtu.be/zkvIzKwzYNc) | Kep1er | manual override |
 | Kep1er | Wing Wing | [Kep1er 케플러 l 'Wing Wing' M/V](https://youtu.be/eK4i2oN8jCk) | Kep1er | manual override |
 | Kep1er | Yum | [Kep1er 케플러 \| 'Yum' M/V](https://youtu.be/3nMOUzBZ0ZI) | Kep1er | manual override |
+| KEVIN MOON | Focus On Me | [Focus On Me \[HEAT SENSOR Lyric Video\]](https://youtu.be/26JGh6fNfZo) | Kevin Moon | manual override |
+| KEVIN MOON | FREECHILD | [Kevin Moon FREECHILD \[OFFICIAL MV\]](https://youtu.be/58fbzWxwDSc) | Kevin Moon | manual override |
+| KEVIN MOON | Manifesto | [Manifesto \[HEAT SENSOR Lyric Video\]](https://youtu.be/4qNHgM-5F0o) | Kevin Moon | manual override |
 | KEY | BAD LOVE | [KEY 키 'BAD LOVE' MV](https://youtu.be/OYWWnd9ACMI) | SMTOWN | manual override |
 | KEY | Cold | [\[STATION 3\] KEY 키 'Cold \(Feat. 한해\)' MV](https://youtu.be/JpprQIYI1Vw) | SMTOWN | manual override |
 | KEY | Easy | [KEY 키 'Easy' Special Video @G.O.A.T. \(Greatest Of All Time\) IN THE KEYLAND](https://youtu.be/KEqHYJhHZPY) | SHINee | manual override |
@@ -3984,6 +4304,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KickFlip | Band-Aid | [KickFlip\(킥플립\) "반창고 \(Band-Aid\)" M/V](https://youtu.be/6KksgSzEZvQ) | JYP Entertainment | manual override |
 | KickFlip | Complicated\!\! | ['Complicated\!\!' Special Clip \(Feat. 전설의 악기\)](https://youtu.be/Z3RkxXwZjdg) | KickFlip | manual override |
 | KickFlip | Electricity | [KickFlip\(킥플립\) "Electricity" Performance Video](https://youtu.be/56_7tF3fjls) | KickFlip | manual override |
+| KickFlip | Everyday, Everynight | [\[SPECIAL CLIP\] KickFlip\(킥플립\) - Everyday, Everynight \(ENG SUB.\) \| 🏫 Youth of Revelation 청춘계시록 OST](https://youtu.be/AvDZV6ooreo) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KickFlip | Eye-Poppin' | [KickFlip\(킥플립\) "눈에 거슬리고 싶어 \(Eye-Poppin’\)" M/V](https://youtu.be/i5S7DBQnqP0) | JYP Entertainment | manual override |
 | KickFlip | FREEZE | [KickFlip\(킥플립\) "FREEZE" M/V](https://youtu.be/Z6fpV6V9y80) | JYP Entertainment | manual override |
 | KickFlip | Gas On It | ['Gas On It' Special Clip \(Feat. 킥킥어워즈\)](https://youtu.be/yY1ZI4Vki2M) | KickFlip | manual override |
@@ -4032,6 +4353,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM DONGHYUN & LEE DAEHWI | PLAYLIST | [김동현 \(AB6IX\), 이대휘 \(AB6IX\), 홍성준 \(BDC\), 윤정환 \(BDC\), 이은상, 칸토, 그리 \(GREE\) 'PLAYLIST' M/V](https://youtu.be/xMzJUF0Es4s) | BRANDNEW MUSIC | manual override |
 | KIM DONGHYUN | MORE | [AB6IX \(에이비식스\) 김동현 \(KIM DONG HYUN\) '더 더 \(MORE\)' M/V](https://youtu.be/VRhO5svfMTI) | BRANDNEW MUSIC | manual override |
 | KIM DONGHYUN | SOME | [\[MV\] 썸탈래 나랑 \(SOME\) - 김동현 \(AB6IX\) \| \[썸타는 편의점 OST\]ㅣ딩고뮤직ㅣDingo Music](https://youtu.be/eBLt8wtTPt4) | 딩고 뮤직 / dingo music | manual override |
+| KIM DONGHYUN | 생각나 it's you | [김동현 KIM DONG HYUN \(AB6IX\) - 생각나 it′s you Official M/V](https://youtu.be/ESZJkev0Roo) | GENIE MUSIC | manual override |
 | Kim Feel & TABLO | LOVE YOU\! | [\[MV\] 김필 \(Kim Feel\) - LOVE YOU\! \(Feat. Tablo\) / Official Music Video](https://youtu.be/GG8-FF88Kq0) | SEOUL MUSIC / 서울뮤직 | manual override |
 | KIM HEECHUL & KIM JUNGMO | Close Ur Mouth | [김희철 KIM HEECHUL & 김정모 KIM JUNGMO 'Close Ur Mouth \(뭘봐\)' MV](https://youtu.be/c4dfLAGJhao) | SMTOWN | manual override |
 | KIM HEECHUL & KIM JUNGMO | I Wish | [김희철 KIM HEECHUL & 김정모 KIM JUNGMO '하고 싶어 \(I Wish\)' MV](https://youtu.be/K6lH6g1Z97E) | SMTOWN | manual override |
@@ -4042,6 +4364,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM HEECHUL | Old Movie | [KIM HEECHUL 김희철 ‘옛날 사람 \(Old Movie\)’ MV](https://youtu.be/4-tH10H6gAk) | SMTOWN ✔ |  |
 | KIM HEECHUL, KIM JUNGMO & WHEEIN | Narcissus | [\[STATION\] 김희철&김정모 X 휘인 \(of 마마무\) '나르시스 \(Narcissus\)' MV](https://youtu.be/W16RU4e_Kf0) | SMTOWN | manual override |
 | KIM HEECHUL, SHINDONG, EUNHYUK & SOLAR | Charm of Life | [\[STATION\] 희철X신동X은혁X솔라 '짬에서 나오는 바이브 \(Charm of Life\)' MV](https://youtu.be/c9fSp5we6w4) | SMTOWN | manual override |
+| Kim Hyun Chul & Gummy | When you cry when you smile | [\[MV\] 김현철 & 거미 \_ When you cry when you smile](https://youtu.be/yBKfOQU5okw) | 1theK \(원더케이\) | manual override |
 | Kim Hyun Chul & Gummy | 우리이제 어떻게 하나요 | [\[MV\] 김현철 & 거미 \_ 우리이제 어떻게 하나요](https://youtu.be/5folW8lQKqQ) | 1theK \(원더케이\) | manual override |
 | KIM HYUN JOONG | A Bell of Blessing | [KIMHYUNJOONG \(김현중\) 'A Bell of Blessing' Official Music Video](https://youtu.be/Co5-RJ2rwDg) | KIM HYUN JOONG.official | manual override |
 | KIM HYUN JOONG | anemone | [KIMHYUNJOONG \(김현중\) - anemone](https://youtu.be/6i6b9_dT9tQ) | KIM HYUN JOONG.official | manual override |
@@ -4052,6 +4375,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM HYUN JOONG | Chicken & Beer | [KIMHYUNJOONG\(김현중\) - 치킨이야\(Chicken & Beer\) \[Official Music Video\]](https://youtu.be/WnYyIAlWsx8) | KIM HYUN JOONG.official | manual override |
 | KIM HYUN JOONG | Childlike | [\[MV\] 김현중\(KIMHYUNJOONG\) - 담벼락\(Childlike\)](https://youtu.be/Dfxr4iAa1tw) | KIM HYUN JOONG.official | manual override |
 | KIM HYUN JOONG | Hello My Daddy | [\[MV\] Hello My Daddy](https://youtu.be/0GoUd1U8j8U) | KIM HYUN JOONG.official | manual override |
+| KIM HYUN JOONG | If you were like me | [김현중 \(Kim Hyun Joong\) - 그대도 나와 같다면 \(If you were like me\)](https://youtu.be/hrAiTBnSmjg) | STONE MUSIC | manual override |
 | KIM HYUN JOONG | Kiss Kiss | [김현중\(Kim Hyun Joong\) - Kiss Kiss](https://youtu.be/uwaVA2ZS1kk) | STONE MUSIC ✔ | no MV marker in title |
 | KIM HYUN JOONG | Lucky Guy | [김현중 'Lucky Guy' M/V \(Full ver.\) \(Kim Hyun Joong - Lucky Guy\)](https://youtu.be/ZTSCdtjcch0) | KIM HYUN JOONG.official ✔ | alternate version |
 | KIM HYUN JOONG | Marry Me | [김현중 Marry Me \(Kim Hyunjoong\_Marry Me\) M/V](https://youtu.be/B5Fg35CPuvY) | KIM HYUN JOONG.official | manual override |
@@ -4066,10 +4390,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM HYUN JOONG | 날 사랑하게 만들 거야 | [KIMHYUNJOONG\(김현중\) - 날 사랑하게 만들 거야 \[Official Music Video\]](https://youtu.be/RN-2OmD5DHE) | KIM HYUN JOONG.official | manual override |
 | KIM HYUN JOONG | 사계\(四季\) | [KIM HYUN JOONG\(김현중\) ‘사계\(四季\)’ Official Music Video](https://youtu.be/ZWq3L5ogkQ0) | KIM HYUN JOONG.official | manual override |
 | KIM HYUN JOONG | 今でも | [キム・ヒョンジュン - 今でも](https://youtu.be/59Isy8EtfTQ) | KimHyunJoongVEVO | manual override |
+| KIM HYUN JOONG | 月と太陽と君の歌 | [KIM HYUN JOONG -「月と太陽と君の歌」\(Official Music Video\)](https://youtu.be/2Sk1NOqBII0) | HENECIA MUSIC | manual override |
+| KIM HYUN JOONG | 桜便り | [KIM HYUN JOONG - 「桜便り」\(Official Music Video\)](https://youtu.be/qCyAN-0sZbg) | HENECIA MUSIC | manual override |
 | KIM HYUN JOONG | 風車 | [Kim Hyun Joong - 「風車＜re:wind＞」](https://youtu.be/req3u95udko) | KimHyunJoongVEVO | manual override |
 | KIM HYUNG JUN | All for you | [2013 Digital Single 'All for you\(우리둘이\)' M/V](https://youtu.be/Q8cZvFAuz1U) | junusofficialtv | manual override |
 | KIM HYUNG JUN | Always love you | [\[MV\] Kim Hyung Jun\(김형준\) \_ Always love you\(우리 둘이\)\(Duet. KOTA\(코타\) of SunnyHill\)](https://youtu.be/lKPV3N2LCVU) | 1theK \(원더케이\) | manual override |
 | KIM HYUNG JUN | Better | [Kim Hyung Jun 2014 Japan Single 'Better' M/V \(Full Ver.\)](https://youtu.be/ewe9LW0FrHE) | junusofficialtv | manual override |
+| KIM HYUNG JUN | Count On You | [\[KIM HYUNG JUN\(김형준\)\] - 기대 \(Count On You\) \(MUSIC VIDEO\)](https://youtu.be/eDC75pG5SW4) | CI ENT | manual override |
 | KIM HYUNG JUN | Long Night | [Kim Hyung Jun 1st Single Album in Japan "Long Night" M/V](https://youtu.be/V2nMWvqZ6HY) | junusofficialtv | manual override |
 | KIM HYUNG JUN | oH\! aH\! | [김형준, 1st Mini Album "oH\! aH\!" M/V](https://youtu.be/Z_p9sR7cCdQ) | junusofficialtv | manual override |
 | KIM HYUNG JUN | SNAP SHOT | [KIM HYUNG JUN \(김형준\) - SNAP SHOT \(스냅샷\) \[Music Video\]](https://youtu.be/Y-ppNbmZOBc) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
@@ -4093,6 +4420,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JAE HWAN | I'm Not Okay | [\[MV\] 김재환 \(Kim Jaehwan\) - 안녕 못 해 \(I'm Not Okay\)](https://youtu.be/ABXW3sPwums) | STONE MUSIC | manual override |
 | KIM JAE HWAN | If I was | [\[MV\] KIM JAE HWAN\(김재환\) - If I was\(그때 내가 지금의 나라면\) \| VAGABOND 배가본드 OST](https://youtu.be/hu1_7q03kVw) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KIM JAE HWAN | Lucky\! | [김재환 \(KIM JAE HWAN\) - 개이득 \(Feat. BOBBY\) official MV](https://youtu.be/BtP6uSIUino) | SWING ENTERTAINMENT | manual override |
+| KIM JAE HWAN | Moving On | [\[MV\] KIM JAE HWAN\(김재환\) - Moving On \(ENG SUB.\) \| 🫱🏻‍🫲🏻Good Partner 2 굿파트너2 OST](https://youtu.be/ibp8xCqNdMQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KIM JAE HWAN | Ponytail | [김재환\(KIM JAE HWAN\) - Ponytail MV](https://youtu.be/rb926gXWeDw) | 김재환 KIM JAE HWAN ✔ |  |
 | KIM JAE HWAN | Promise you | [김재환 \(Kim Jae Hwan\) - Promise you \(보이스4 OST\) \[Music Video\]](https://youtu.be/sIerYX-URC4) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | KIM JAE HWAN | Snail | [김재환 \(KIM JAE HWAN\) - 달팽이 \(Snail\) MV](https://youtu.be/WAerHTTH-p4) | STONE MUSIC | manual override |
@@ -4102,30 +4430,44 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JAE HWAN | Unforgettable | [김재환 \(KIMJAEHWAN\) - 다 잊은 줄 알았어 \(Unforgettable\) MV](https://youtu.be/ix_dXLrokBk) | STONE MUSIC ✔ |  |
 | KIM JAE HWAN | What If? | [김재환 KIM JAE HWAN - 어떻게 될까? What If? Official M/V](https://youtu.be/X_Mrf552qL8) | GENIE MUSIC | manual override |
 | KIM JAE HWAN | 더 짙어져 가 | [\[Lyric Video\] 김재환 - 더 짙어져 가 \(메리 베리 러브 OST Part 1\)｜メリーベリーラブ｜리릭비디오｜STONE MUSIC Playlist](https://youtu.be/Zx7PcqyZX2Y) | STONE MUSIC | manual override |
+| KIM JAE JOONG & Mika Nakashima | One Heart | [J-JUN\(김재중\) with 中島美嘉'One Heart' Official MV](https://youtu.be/1MOF6wUKrlk) | JAEJOONG JAPAN OFFICIAL | manual override |
+| KIM JAE JOONG | Big Revolution | [J-JUN \(김재중\) Big Revolution feat. SUGIZO\(Music Video\)](https://youtu.be/N5jUJEt9uMA) | JAEJOONG JAPAN OFFICIAL | manual override |
+| KIM JAE JOONG | Brava\!\! Brava\!\! Brava\!\! | [ジェジュン\(J-JUN 김재중\)「Brava\!\!Brava\!\!Brava\!\!」\(short ver.\)](https://youtu.be/N7c7ZaVXjvk) | JAEJOONG JAPAN OFFICIAL | manual override |
+| KIM JAE JOONG | BREAKING DAWN | [J-JUN\(김재중\)'BREAKING DAWN \(Japanese Ver.\) Produced by HYDE' Official MV-Short ver.-](https://youtu.be/oVnGFkzbBVw) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | BUL REO BWA DO | [\[MV\] KIM JAE JOONG\(김재중\) - BUL REO BWA DO\(불러봐도\) \| 웹드라마 Mr Heart 미스터하트 OST](https://youtu.be/aGPBMWZnnco) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KIM JAE JOONG | But I | [김재중 \(Kim Jaejoong\) - 싫어도 \(But I\) MV](https://youtu.be/kGw9-trVbmk) | STONE MUSIC | manual override |
+| KIM JAE JOONG | Defiance | [ジェジュン \(JAEJOONG  김재중\) 2nd single「Defiance」\(short ver.\)](https://youtu.be/5vrNw1ScrnY) | JAEJOONG JAPAN OFFICIAL | manual override |
+| KIM JAE JOONG | GLAMOROUS SKY | [Covered by J-JUN『GLAMOROUS SKY』\(Music video\)](https://youtu.be/WkkmS5mxL1g) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Glorious Day | [김재중 \(KIM JAE JOONG\) 'Glorious Day' Official MV](https://youtu.be/ZJbNfBUdNM4) | iNKODE Official | manual override |
 | KIM JAE JOONG | HOPER | [김재중\(KIM JAE JOONG\) 'HOPER' MV](https://youtu.be/eDohIuFKBOk) | 김재중 KIMJAEJOONG | manual override |
 | KIM JAE JOONG | I AM U | [김재중\(KIM JAE JOONG\) 'I AM U' MV](https://youtu.be/M3xVvDX8zlA) | iNKODE Official | manual override |
 | KIM JAE JOONG | I'll Protect You | [김재중 Kim Jae Joong - 지켜줄게 I′ll Protect You Official M/V](https://youtu.be/6mqUtmzgb1k) | GENIE MUSIC | manual override |
+| KIM JAE JOONG | IMPOSSIBLE | [ジェジュン \(JAEJOONG 김재중\) 「IMPOSSIBLE」\(short ver.\)](https://youtu.be/AVOm6PyyXGo) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Just Another Girl | [김재중 \(Kim Jaejoong\) Just Another Girl M/V](https://youtu.be/iVHmIpUpBxI) | JYJ | manual override |
+| KIM JAE JOONG | LAVENDER | [ジェジュン \(JAEJOONG  김재중\) 「LAVENDER」\(short ver.\)](https://youtu.be/5e_1cCJZU5g) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Love You More | [\[MV\] 김재중\(KIM JAE JOONG\) \_ Love You More](https://youtu.be/u_nV6NyrOPM) | 1theK \(원더케이\) | manual override |
 | KIM JAE JOONG | MINE | [김재중\_KIM JAEJOONG\_MINE\_MV](https://youtu.be/GYgTJ9D4Rgg) | JYJ | manual override |
 | KIM JAE JOONG | NOBODY LIKE YOU | [\[M/V\] 김재중\(KIM JAE JOONG\) - NOBODY LIKE YOU](https://youtu.be/Pf7j8OqmVbY) | 김재중 KIMJAEJOONG | manual override |
 | KIM JAE JOONG | OASIS | [JAEJOONG（ジェジュン）'OASIS' MV](https://youtu.be/2vRspK_5oJI) | iNKODE Official | manual override |
+| KIM JAE JOONG | Our Secret | [J-JUN \(김재중\)「Our Secret」\(Lyric Video\)](https://youtu.be/9bZuRqDtloY) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Rhapsody | [JAEJOONG（ジェジュン）'Rhapsody' MV](https://youtu.be/Gor6kwKBU58) | iNKODE Official | manual override |
 | KIM JAE JOONG | ROCK STAR | [김재중\(KIM JAE JOONG\) 'ROCK STAR' MV](https://youtu.be/UrZXzp2t91M) | iNKODE Official | manual override |
+| KIM JAE JOONG | Sweetest Love | [ジェジュン \(JAEJOONG 김재중\) 「Sweetest Love」\(short ver.\)](https://youtu.be/DiPvtChwA1c) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Tender love | [\[MV\] 김재중\(KimJaeJoong\) – 여리디여린 사랑을\(Tender love\)](https://youtu.be/EXEmQpdJTds) | 김재중 KIMJAEJOONG | manual override |
 | KIM JAE JOONG | Tonight | [김재중\(KIM JAE JOONG\) 'Tonight' MV](https://youtu.be/jTVyroDos5U) | iNKODE Official | manual override |
+| KIM JAE JOONG | We're | [J-JUN\(김재중\)'We're（Korean ver.）' Official MV](https://youtu.be/oJbLR3zrlDk) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JAE JOONG | Where Love Stays | [\[MV\] KIM JAE JOONG\(김재중\) \_ Where Love Stays\(내 남은 사랑을 위해\)](https://youtu.be/cTgn9non-CU) | 1theK \(원더케이\) | manual override |
+| KIM JAE JOONG | 六等星 | [J-JUN\(김재중\)'六等星'Official MV](https://youtu.be/CshPTTuKoVk) | JAEJOONG JAPAN OFFICIAL | manual override |
 | KIM JANG HOON & CRAYON POP | HERO | [\[Official M/V\] 히어로\(HERO\)-김장훈&크레용팝\(Kim Jang Hoon&Crayon Pop\)](https://youtu.be/6WB_3b3ARZ8) | CROAYON POP \(크레용팝\) | manual override |
 | KIM JI WOONG & Yoon Seo Bin | Dream of you | [김지웅, 윤서빈 - Dream of you \(풍덕빌라 304호의 사정 OST\) \[Music Video\]](https://youtu.be/aGvmkvWEJfQ) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| KIM JI WOONG | 1214°C | [ZEROBASEONE \(제로베이스원\) 김지웅 ‘1214°C’](https://youtu.be/XRP75v_jTUk) | ZEROBASEONE | manual override |
 | KIM JI WOONG | AFTER | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - AFTER MV](https://youtu.be/B0_CgZT0jcM) | STONE MUSIC | manual override |
 | KIM JI WOONG | CLOSER | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - CLOSER MV](https://youtu.be/DxVohWYKND8) | STONE MUSIC | manual override |
 | KIM JI WOONG | DON'T FORGET | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - 잊지못해 \(DON'T FORGET\) MV](https://youtu.be/XdrRlbESo3g) | STONE MUSIC | manual override |
 | KIM JI WOONG | DRIVE | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - DRIVE MV](https://youtu.be/jTp0GGgCXd8) | STONE MUSIC | manual override |
 | KIM JI WOONG | NOISE | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - NOISE MV](https://youtu.be/SAK7k8B_jdU) | STONE MUSIC | manual override |
 | KIM JI WOONG | SIGN | [김지웅\(KIM JI WOONG\) \(ZEROBASEONE\) - SIGN MV](https://youtu.be/g_XzJGHT13U) | STONE MUSIC | manual override |
+| KIM JI WOONG | Stand by me | [ZEROBASEONE \(제로베이스원\) 김지웅 ‘내 곁에 \(Stand by me\)’](https://youtu.be/CX7Yn7-77is) | ZEROBASEONE | manual override |
 | KIM JI WOONG | 그런사람 | [김지웅 - 그런사람 \(풍덕빌라 304호의 사정 OST\) \[Music Video\]](https://youtu.be/vui7oNbEblg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | KIM JI WOONG, RICKY, KIM GYU VIN & HAN YU JIN | Running | [\[MV\] 김지웅, 리키, 김규빈, 한유진 \(ZEROBASEONE\) - Running\(달려가\) \| 🏃🏻‍♂️ I AM A RUNNING MATE 러닝메이트 OST](https://youtu.be/pF7OmK4TwTw) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Kim Jong Kook & ATEEZ | Be My Lover | [Kim Jong Kook\(김종국\) X ATEEZ\(에이티즈\) - ‘바다 보러 갈래?’ Official MV](https://youtu.be/JUFpIKx6y2c) | KQ ENTERTAINMENT | manual override |
@@ -4133,10 +4475,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JONGHYEON | Happiness Score | [\[MV\] KIM JONGHYEON\(김종현\) \_ Happiness Score\(행복지수\)](https://youtu.be/6hDHIKm0FQE) | 1theK \(원더케이\) | manual override |
 | KIM JONGHYEON | Lights | [\[MV\] KIM JONGHYEON\(김종현\(JR\)\) \_ Lights](https://youtu.be/x5U8qBEYFdY) | 1theK \(원더케이\) | manual override |
 | KIM JONGHYEON | MOTTO | [\[MV\] Kim Jonghyeon\(김종현\(JR\)\) \_ MOTTO](https://youtu.be/WpeB30Gvu7o) | 1theK \(원더케이\) | manual override |
+| KIM JUN, KIM HYUN JOONG & SON DAM BI | Mission No.4 | [김준, 김현중, 손담비 - Mission No.4 \(햅틱미션 O.S.T\)](https://youtu.be/A6-EzlEmYtU) | STONE MUSIC | manual override |
 | KIM KYU JONG | HUG ME | [\[KIM KYU JONG\(김규종\)\] HUG ME \(MUSIC VIDEO\)](https://youtu.be/z0lnyoL8SmY) | CI ENT | manual override |
+| KIM KYU JONG | Melt | [\[KIM KYU JONG\(김규종\)\] 녹는 중 \(Melt\) \(MUSIC VIDEO\)](https://youtu.be/gJD8rgtqjC8) | CI ENT | manual override |
 | KIM KYU JONG | My Precious One | [Kim Kyu Jong\(김규종\) \_ My Precious One\(소중한 사람\) MV](https://youtu.be/fUyU_fFckc0) | 1theK \(원더케이\) | manual override |
 | KIM KYU JONG | Oasis \(go with me\) | [\[MV\] Kim Kyu Jong\(김규종\) - Oasis \(go with me\)](https://youtu.be/4i8tPKbeHiY) | SUPER SOUND Bugs\! | manual override |
+| KIM KYU JONG | OK야 | [MVㅣ김규종X로라 \(Kim kyu-jong X Lola\) - OK야ㅣIt's OK](https://youtu.be/dPbysh0piNM) | DanalEntertainment | manual override |
 | KIM KYU JONG | YESTERDAY | [Kim Kyu Jong\(김규종\) \_ YESTERDAY MV](https://youtu.be/3wSGw8Kw10w) | 1theK \(원더케이\) | manual override |
+| KIM KYU JONG | 안녕, 봄 | [\[KIM KYU JONG\(김규종\)\] 안녕, 봄 \(Special Clip\)](https://youtu.be/cYXZEnhoWi0) | CI ENT | manual override |
 | KIM KYU JONG, JUNG A, HYUN WOO & HYUNG SEOK | Merry Christmas to You | [\[MV\] 김규종\(SS501\), 정아\(AFTER SCHOOL\), 현우 & 형석\(ZENITH\) - Merry Christmas to You](https://youtu.be/4y6SCziYQi8) | 오로지,현우 Only Hyunwoo | manual override |
 | KIM KYUNG ROK & P.O | It's not big deal | [\[MV\] KIM KYUNG ROK\(김경록\) \(V.O.S\) \_ It's not big deal\(별일 아니야\) \(Feat. P.O\(피오\) of Block B\(블락비\)\)](https://youtu.be/MxHPLstG8W8) | 1theK \(원더케이\) | manual override |
 | KIM LIP | Can You Entertain? | [Kim Lip ‘Can You Entertain?’ Official MV \| ARTMS](https://youtu.be/MlI5f90ZBPM) | Official ARTMS | manual override |
@@ -4169,6 +4515,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Kim Na Young | But I Must | [\[MV\] Kim Na Young\(김나영\) \_ But I Must\(헤어질 수 밖에\)](https://youtu.be/vJ4bl_upx3A) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | Cave | [\[뜨거운 안녕 \(Happy Anding\) OST Part 5\] 김나영 \(Kim Na Young\) - 동굴 \(Cave\) MV](https://youtu.be/rPAT2rvV-WU) | STONE MUSIC | manual override |
 | Kim Na Young | Close I'll be | [\[MV\] Kim Na Young\(김나영\) \_ Close I'll be\(너의 모든 기억속에\) \(Romance is a Bonus Book\(로맨스는 별책부록\) OST Part.7\)](https://youtu.be/pJrEiotnUc4) | 1theK \(원더케이\) | manual override |
+| Kim Na Young | Dancing through the night | [\[MV\] Kim Na Young\(김나영\) - Dancing through the night \(ENG SUB.\) \| 🥊Nice to Not Meet You 얄미운 사랑 OST](https://youtu.be/IPnFAQAEvr0) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| Kim Na Young | Dial Your Number | [\[MV\] Kim Na Young\(김나영\) - Dial Your Number\(너의 번호를 누르고\)](https://youtu.be/zmT2p-YSbEY) | SUPER SOUND Bugs\! | manual override |
 | Kim Na Young | Farewell Poem | [\[MV\] Kim Na Young\(김나영\) \_ Farewell Poem\(니가 없다면\)](https://youtu.be/0Y37vi8TW3M) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | Friend, Where Are You | [\[MV\] KimNaYoung\(김나영\) \_ Friend, Where Are You\(친구야 넌 어디에\)](https://youtu.be/MF4OPWWl6FQ) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | From Bottom of My Heart | [\[MV\] Kim Na Young\(김나영\) - From Bottom of My Heart\(일기\)](https://youtu.be/723dp-TbhzY) | SUPER SOUND Bugs\! | manual override |
@@ -4180,6 +4528,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Kim Na Young | I get a little bit lonely | [\[검색어를 입력하세요 WWW OST Part 7\] 김나영 \(Kim na young\) - 조금 더 외로워지겠지 \(I get a little bit lonely\) MV](https://youtu.be/qMrAC_dZiXo) | STONE MUSIC | manual override |
 | Kim Na Young | I see | [\[MV\] Kim Na Young\(김나영\) \_ I see\(그래 그래\)](https://youtu.be/9nx27lwC8QQ) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | I'm Still Into You | [김나영 Kim Na Young - 아직 난 그날에 살아 I’m Still Into You Official M/V](https://youtu.be/oaoDidoHU10) | GENIE MUSIC | manual override |
+| Kim Na Young | I'm Still Living That Day | [\[MV\] 김나영 - 아직 난 그날에 살아 I SBS 우주메리미 \(Would You Marry Me?\) OST Part.2 \#우주메리미 \#SBSCatch](https://youtu.be/Hg7H5K3Cr9k) | SBS Catch | manual override |
 | Kim Na Young | If only | [\[MV\] Kim Na Young\(김나영\) \_ If only\(그럴걸\) \(Loveplaylist2\(연애플레이리스트2\) OST Part.3\)](https://youtu.be/BiC04ThCy4o) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | Last Promise | [김나영 Kim Na Young - 마지막 약속 Last Promise Official M/V](https://youtu.be/qiAIjK0rgJ4) | GENIE MUSIC | manual override |
 | Kim Na Young | Like The Winter That Loved Spring | [\[M/V\] 김나영\(Kim Na Young\) - 봄날을 사랑한 겨울처럼\(Like The Winter That Loved Spring\) :: 그놈이 그놈이다 OST Part.2](https://youtu.be/yZhEpTSGaug) | 모스트콘텐츠 MOSTCONTENTS | manual override |
@@ -4205,6 +4554,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Kim Na Young | What If | [\[MV\] Kim Na Young\(김나영\) - What If\(우린 헤어지지 않았을까\)](https://youtu.be/7Ft7n7QOmeg) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Kim Na Young | Where Are You | [\[MV\] Kim Na Young\(김나영\) \_ Where Are You\(그대는 어디에\) \(Run On\(런 온\) OST Part.8\)](https://youtu.be/9bepDNTsKQU) | 1theK \(원더케이\) | manual override |
 | Kim Na Young | You Are The Sea | [\[MV\] Kim Na Young\(김나영\) \_ You Are The Sea\(너는 바다\) \(CURTAIN CALL\(커튼콜\) OST Part.4\)](https://youtu.be/9iK09gFifPI) | 1theK \(원더케이\) | manual override |
+| Kim Na Young | 세상이 그대를 속일지라도 | [\[Official\] '김나영 - 세상이 그대를 속일지라도' Special Clip \(Full ver.\)](https://youtu.be/o5yOt3pV3Rc) | TOON STUDIO | manual override |
+| Kim Na Young, Shin Jong Wook & Tricky | 미안해 | [\[M/V\] 미안해 - 김나영, 신종욱, 트리키](https://youtu.be/6XckiQ_VGq4) | SUPER SOUND Bugs\! | manual override |
 | KIM NAKYOUNG | Closer | [\[Special Clip\] Kim NaKyoung\(김나경\) - Closer](https://youtu.be/vWrwCtU9-rQ) | SUPER SOUND Bugs\! | manual override |
 | KIM NAM JOO & YOOK SUNGJAE | Photograph | [Kim NamJoo\(김남주\) \(Apink\(에이핑크\)\), Yook SungJae\(육성재\) \(BTOB\(비투비\)\) \_ Photograph\(사진\)](https://youtu.be/mBEJ18AV8gE) | 1theK \(원더케이\) | manual override |
 | KIM NAM JOO | BAD | [Kim Nam Joo \(김남주\) ‘BAD’ MV](https://youtu.be/THFASKhVDYs) | Apink \(에이핑크\) | manual override |
@@ -4254,6 +4605,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM TAE WOO | To You | [\[MV\] 김태우 - 너에게 \(To You\) \[선배, 그 립스틱 바르지마요 OST Part.4 \(She Would Never Know OST Part.4\)\]](https://youtu.be/1K1128L-_UY) | VLENDING 블렌딩 | manual override |
 | KIM TAE WOO | When I look at myself | [Kim Tae Woo\(김태우\) \_ When I look at myself\(내가 나를 봐도 슬퍼..\) MV](https://youtu.be/LMHzaYX5Swg) | 1theK \(원더케이\) | manual override |
 | KIM TAE WOO | You're my wings | [\[MV\] Kim Tae Woo\(김태우\) - You’re my wings\(그대라는 날개\) \| Personal Taste 개인의 취향 OST](https://youtu.be/XCeMdzBQgE8) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| KIM TAE WOO | 너의 하루는 어때 | [\[오듣드\] 김태우 - 너의 하루는 어때 \(오늘의 웹툰 OST Part.4\) \#오늘의웹툰 \#김태우 \#OST \#SBSCatch](https://youtu.be/MBYYCjhNNBk) | SBS Catch | manual override |
 | KIM TAE WOO | 녹 | [\[M/V\] 김태우 - 녹 \(화정 OST Part 2\)](https://youtu.be/f3LaNWZT9p8) | SUPER SOUND Bugs\! | manual override |
 | KIM WAN SUN & SEULGI | Lucky | [MV \| 김완선, 슬기 \(SEULGI\) - Lucky](https://youtu.be/YzBDrq1KBCM) | DanalEntertainment | manual override |
 | KIM WAN SUN & YONG JUNHYUNG | Be Quiet | [Kim Wan Seon&Yong Jun Hyeong\(김완선&용준형\) \_ Be Quiet MV](https://youtu.be/we2_hFaBgbA) | 1theK \(원더케이\) | manual override |
@@ -4267,6 +4619,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM WOOJIN | Drive Away | [KIM WOOJIN 김우진 'Drive Away' Official MV](https://youtu.be/J3crKceDRAE) | 김우진 KIM WOOJIN | manual override |
 | KIM WOOJIN | I Like The Way | [KIM WOOJIN 김우진 'I Like The Way' Official MV](https://youtu.be/BczNuNEdjOM) | 김우진 KIM WOOJIN | manual override |
 | KIM WOOJIN | In my space | [KIM WOOJIN 김우진 'In my space' Official MV](https://youtu.be/MxClYHAoY5w) | 김우진 KIM WOOJIN | manual override |
+| KIM WOOJIN | Lost in Orbit | [\[MV\] Kim WooJin\(김우진\) - Lost in Orbit\(궤도이탈\)](https://youtu.be/mNKdrdThUjU) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KIM WOOJIN | My growing pains | [KIM WOOJIN 김우진 'My growing pains' Official MV](https://youtu.be/TcpUZLUQQq4) | 김우진 KIM WOOJIN | manual override |
 | KIM WOOJIN | On My Way | [KIM WOOJIN 김우진 '어른아이 \(On My Way\)' Official MV](https://youtu.be/JkHDOFLeP40) | 김우진 KIM WOOJIN | manual override |
 | KIM WOOJIN | Purple Sky | [KIM WOOJIN 김우진 'Purple Sky' Official MV](https://youtu.be/DBNM4DxEKCY) | 김우진 KIM WOOJIN | manual override |
@@ -4329,6 +4682,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Kisum & HWASA | LOVE TALK | [\[Special Clip\] Kisum\(키썸\) & Hwa Sa of MAMAMOO\(마마무 화사\) \_ LOVE TALK](https://youtu.be/USPUp1EeUH0) | 1theK \(원더케이\) | manual override |
 | Kisum, Lil Cham, Jace, BORA & Adoonga | Feedback | [\[MV\] Kisum\(키썸\), LilCham\(릴샴\), Jace\(제이스\), Bora\(보라\) \(SISTAR\), Adoonga\(아둥가\) \_  Feedback\(피드백\)](https://youtu.be/tMvg92MXUy0) | 1theK \(원더케이\) | manual override |
 | KRYSTAL | I Don't Wanna Love You | [\[MV\] June One Kim\(김준원\) X Krystal\(크리스탈\) \_ I Don\`t Wanna Love You](https://youtu.be/ahB1T227rpQ) | 1theK \(원더케이\) | manual override |
+| KRYSTAL | Melody | [Krystal \_ Melody \_ Melody Moderato \(설렘편\)](https://youtu.be/M7V-JKJdPLc) | GENIE MUSIC | manual override |
 | KRYSTAL | PWLT | [Krystal 🦢 PWLT \(Official Music Video\)](https://youtu.be/6wHI_rLQiSc) | BANATV | manual override |
 | KRYSTAL | Solitary | [Krystal - Solitary✨\(Official Music Video\)](https://youtu.be/0ZB388Iy7hs) | BANATV | manual override |
 | KWON EUI BIN & Kim Na Young | BLUE | [\[MV\] KWON EUI BIN\(권의빈\) \_ BLUE\(푸를청\(靑\) 봄춘\(春\)\) \(Feat. KIM NA YOUNG\(김나영\)\)](https://youtu.be/PqERZZ3v9VU) | 1theK \(원더케이\) | manual override |
@@ -4347,12 +4701,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KWON EUNBI | The Flash | [\[MV\] KWON EUNBI\(권은비\) \_ The Flash](https://youtu.be/4dwpcSRX-1s) | 1theK \(원더케이\) | manual override |
 | KWON EUNBI | TIME | [\[MV\] KWON EUN BI \(권은비\) - TIME \| 너와 나의 경찰수업 Rookie Cops OST](https://youtu.be/zrWNBzbbOPI) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KWON EUNBI | Underwater | [\[MV\] KWON EUN BI\(권은비\) \_ Underwater](https://youtu.be/vNxavSaoOlc) | 1theK \(원더케이\) | manual override |
+| KWON EUNBI | 세상에 뿌려진 사랑만큼 | [\[MV\] 권은비 \(KWON EUNBI\) - 세상에 뿌려진 사랑만큼\(As much as the love scattered in the world\) \(사랑이 온다 OST Part.1\)](https://youtu.be/dnqQFHksORY) | 요구르트 스튜디오 \(Yoghurt Studio\) | manual override |
 | KWON SOON IL | Change | [\[MV\] KWON SOON IL\(권순일\) \_ Change\(변한 걸까\) \(With Kwon Jin Ah\(권진아\)\)](https://youtu.be/QoJzYHkP4Tw) | 1theK \(원더케이\) | manual override |
 | KWON SOON IL | Finding You | [권순일 KWON SOON IL - 너를 찾을게 Finding You Official M/V](https://youtu.be/d3ZLf_J_yso) | GENIE MUSIC | manual override |
 | KWON SOON IL | I Love You | [권순일 KWON SOON IL - 사랑합니다 I Love You Official M/V](https://youtu.be/MhNm9PxxDqg) | GENIE MUSIC | manual override |
 | KWON SOON IL | Just Broke Up Today | [\[MV\] KWON SOON IL\(권순일 \(어반자카파\)\) \_ Just Broke Up Today\(오늘 내가 한 이별\) \(With Kim Min Seok\(김민석\)\)](https://youtu.be/jnwsiMfwHZ4) | 1theK \(원더케이\) | manual override |
 | KWON SOON IL | 백일몽 | [\[MV\] 권순일\(어반자카파\) - 백일몽 \| Black Knight 흑기사 OST \(Official Music Video\)](https://youtu.be/wLLujhOUhRc) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | KWON SOON IL | 사랑하지 않는 밤 | [\[MV\] KWON SOON IL of Urban Zakapa\(권순일 \(어반자카파\)\) - 사랑하지 않는 밤 \| TwinkIing Watermelon 반짝이는 워터멜론 OST](https://youtu.be/dwGh9W7MwtM) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| KYUHYUN & JEONG EUN JI | 우리 사랑 이대로 | [\[최초 공개\] 규현 \(KYUHYUN\), 정은지 - 우리 사랑 이대로 M/V](https://youtu.be/nrDkKYxpDRA) | TOON STUDIO | manual override |
 | KYUHYUN | 7 Years of Love | [\[M/V\] Kyuhyun\(규현\) - 7Years Of Love\(7년간의 사랑\)](https://youtu.be/dwvsfPwUyNM) | SUPER SOUND Bugs\! | manual override |
 | KYUHYUN | A Million Pieces | [KYUHYUN 규현 '밀리언조각\(A Million Pieces\)' MV](https://youtu.be/wUXdWyCjs8w) | SMTOWN ✔ |  |
 | KYUHYUN | Aewol-ri | [KYUHYUN 규현 '애월리 \(Aewol-ri\)' MV](https://youtu.be/v_s7Vif3oDY) | SMTOWN | manual override |
@@ -4378,7 +4734,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KYUHYUN | Time with you | [KYUHYUN 규현 '그게 좋은거야 \(Time with you\)' Special Video](https://youtu.be/IZtVqvNONt8) | SMTOWN | manual override |
 | KYUHYUN | Together | [KYUHYUN 규현 '투게더 \(Together\)' MV](https://youtu.be/IWFcspPYcfs) | SMTOWN | manual override |
 | KYUHYUN | TRAP | [Henry 헨리 'TRAP' MV \(with Kyuhyun & Taemin\)](https://youtu.be/IsXB5eRMRno) | SMTOWN | manual override |
+| KYUHYUN | Unending Days | [\[MV\] ‘하루마다 끝도 없이 \(Unending Days\)’｜KYUHYUN](https://youtu.be/2EdAaFyU6z4) | 안테나 Antenna | manual override |
 | KYUHYUN | What do you think | [규현 KYUHYUN - 그대는 날 어떻게 생각해 What do you think Official M/V](https://youtu.be/N7tWgDsVvJk) | GENIE MUSIC | manual override |
+| KYUHYUN | 내 맘은 어디에 두죠 | [\[한번 더 해피엔딩 OST Part.5\] 규현\(KYUHUN\) - 내 맘은 어디에 두죠](https://youtu.be/gSZoZpKbdYY) | 소니뮤직코리아 Sony Music Korea | manual override |
+| KYUHYUN | 僕のまじめなラブコメディー | [SUPER JUNIOR-KYUHYUN / 1stアルバム「ONE VOICE」収録のリード曲「僕のまじめなラブコメディー」ミュージックビデオショートVer.](https://youtu.be/VhzE2xsrtG8) | avex | manual override |
 | L & Lim Kim | Love U Like U | [엘\(인피니트\) &  예림\(투개월\) - Love U Like U \(닥치고 꽃미남 밴드 OST Part 5\)](https://youtu.be/Db_wBNCAfrQ) | STONE MUSIC | manual override |
 | L | Memory | [KIM MYUNG SOO\(L\) ‘기억과 기억 사이\(Memory\)’ Official MV](https://youtu.be/_5GsoyqLns4) | 매니지먼트이상 | manual override |
 | L | The Nights That I Miss You | [\[MV\] L\(엘\) \_ The Nights That I Miss You\(널 그리는 밤\) \(Angel's last mission : love\(단, 하나의 사랑\) OST Part.3\)](https://youtu.be/RCjtm1x0kLw) | 1theK \(원더케이\) | manual override |
@@ -4405,6 +4764,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LAY | Victorious Fighting Buddha | [LAY - Victorious Fighting Buddha \(Special Video\)](https://youtu.be/pWTKR-q-Xgs) | LAY | manual override |
 | LAY | What About Love | [LAY - What About Love \(Official Music Video\)](https://youtu.be/oeV9wvqFfFE) | LAY | manual override |
 | LAY | what U need? | [LAY 레이 'what U need?' MV](https://youtu.be/uCMdn61JMd4) | SMTOWN ✔ |  |
+| LAY | 大花轎 | [張藝興&火風《大花轎 \(feat.火風\)》｜ 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/wRyXu6Um5rs) | 腾讯音乐发行 | manual override |
+| LAY | 故香 | [張藝興《故香》官方MV｜騰訊音樂發行頻道](https://youtu.be/NzcQi3aBK-A) | 腾讯音乐发行 | manual override |
 | Layone & Lee Young Ji | Anemone | [\[MV\] 아네모네 \(Anemone\) - 래원X영지](https://youtu.be/1j_rvkg9zeo) | 이영지 | manual override |
 | LC9 & GAIN | MaMa Beat | [\[MV\] LC9 \_ MaMa Beat\(feat. Gain\)\(가인\)](https://youtu.be/HrV_BcWxJRU) | 1theK \(원더케이\) | manual override |
 | LE | Velvet | [\[EXID\(이엑스아이디\)\] \#LE \_ VelVet](https://youtu.be/rvzjHY0hnJw) | EXID\_OFFICIAL | manual override |
@@ -4425,10 +4786,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LE SSERAFIM | Impurities | [LE SSERAFIM \(르세라핌\) 'Impurities' OFFICIAL M/V](https://youtu.be/Ccz123Jlflc) | HYBE LABELS and LE SSERAFIM |  |
 | LE SSERAFIM | Kawaii | [LE SSERAFIM \(르세라핌\) 'Kawaii \(Prod. Gen Hoshino\)' OFFICIAL MV](https://youtu.be/DY4ckIx94xw) | HYBE LABELS | manual override |
 | LE SSERAFIM | Made My Night | [LE SSERAFIM \(르세라핌\) 'Made My Night' OFFICIAL MV with OVERWATCH](https://youtu.be/Y1Lah0BM0KQ) | HYBE LABELS | manual override |
+| LE SSERAFIM | No Celestial | [LE SSERAFIM \(르세라핌\) ’No Celestial’ Special Video \(🎄Holiday ver.\)](https://youtu.be/L8Tbt0duhqk) | LE SSERAFIM | manual override |
 | LE SSERAFIM | Perfect Night | [LE SSERAFIM \(르세라핌\) 'Perfect Night' OFFICIAL M/V with OVERWATCH 2](https://youtu.be/hLvWy2b857I) | HYBE LABELS and LE SSERAFIM |  |
 | LE SSERAFIM | Pierrot | [Pierrot](https://youtu.be/SAmxlMQb4LA) | LE SSERAFIM | manual override |
 | LE SSERAFIM | Smart | [LE SSERAFIM \(르세라핌\) 'Smart' OFFICIAL MV](https://youtu.be/KNexS61fjus) | HYBE LABELS and LE SSERAFIM |  |
 | LE SSERAFIM | So Cynical | [So Cynical \(Badum\)](https://youtu.be/O1iXvRRyaBE) | LE SSERAFIM | manual override |
+| LE SSERAFIM | Sour Grapes | [LE SSERAFIM X ABIR - 'Sour Grapes'](https://youtu.be/CDxfmUdU9vw) | LE SSERAFIM | manual override |
 | LE SSERAFIM | SPAGHETTI | [LE SSERAFIM \(르세라핌\) 'SPAGHETTI \(feat. j-hope of BTS\)' OFFICIAL MV](https://youtu.be/TvVtYaqCni8) | HYBE LABELS and LE SSERAFIM |  |
 | LE SSERAFIM | Star Signs | [LE SSERAFIM \(르세라핌\) 'Star Signs' Lyric Video](https://youtu.be/E3RPpBJrJFQ) | HYBE LABELS | manual override |
 | LE SSERAFIM | UNFORGIVEN | [LE SSERAFIM \(르세라핌\) 'UNFORGIVEN \(feat. Nile Rodgers\)' OFFICIAL M/V](https://youtu.be/UBURTj20HXI) | HYBE LABELS and LE SSERAFIM |  |
@@ -4448,19 +4811,26 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LEE CHAE YEON | No Tears On The Dancefloor | [이채연 \(LEE CHAEYEON\) ‘No Tears On The Dancefloor’ MV](https://youtu.be/kxa11rqAu1g) | LEE CHAEYEON | manual override |
 | LEE CHAE YEON | Standing On My Own | [LEE CHAE YEON\(이채연\) 'Standing On My Own' Special Video](https://youtu.be/_raGfRmNJ4s) | LEE CHAEYEON | manual override |
 | LEE CHANGSUB | 33 | [LEECHANGSUB 이창섭 - '33' M/V](https://youtu.be/kq4GcIzcwXc) | fantagio 판타지오 | manual override |
+| LEE CHANGSUB | 365일 | [이창섭 - 365일 Special Clip \(영화 '오늘 밤, 세계에서 이 사랑이 사라진다 해도'\)](https://youtu.be/kqD63RrMNE8) | TOON STUDIO | manual override |
+| LEE CHANGSUB | All In, Do or Die | [\[MV\] LEECHANGSUB\(이창섭\) - All In, Do or Die\(미치게 만들어\) \(ENG SUB.\) \| 🥊Nice to Not Meet You 얄미운 사랑 OST](https://youtu.be/vqX1W-DqtEk) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LEE CHANGSUB | Alone | [\[Lyric Video\] 이창섭 -혼자 \(달까지 가자 OST Part 1\)｜리릭비디오｜Stone Music Playlist](https://youtu.be/U2MtWJ-w0aw) | STONE MUSIC | manual override |
+| LEE CHANGSUB | Coward | [\[LYRIC VIDEO\] LEECHANGSUB\(이창섭\) - Coward\(겁쟁이\)](https://youtu.be/hjWO1PW4xP8) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LEE CHANGSUB | Feel The Groove | [LEECHANGSUB 이창섭 - 'Feel The Groove' M/V](https://youtu.be/tS1doiMBz4Y) | fantagio 판타지오 | manual override |
 | LEE CHANGSUB | Four seasons, and you | [LEECHANGSUB 이창섭 - '사계, 그리고 너' M/V](https://youtu.be/wmluyZkfFVU) | fantagio 판타지오 | manual override |
+| LEE CHANGSUB | Freedom | [\[MV\] LEE CHANGSUB\(이창섭\) - Freedom \| 🩺 DOCTOR LAWYER 닥터로이어 OST](https://youtu.be/Kd2qtGNtZoQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LEE CHANGSUB | Gone | [이창섭\(LEE CHANGSUB\) - 'Gone' Official Music Video](https://youtu.be/EPVqOy1nwnQ) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
 | LEE CHANGSUB | I Will Be Your Flower | [LEECHANGSUB 이창섭 \[꽃이 되어줄게\] - Special Clip](https://youtu.be/hP092xFmmUo) | fantagio 판타지오 | manual override |
 | LEE CHANGSUB | I'll Wait For You | [\[MV\] LEECHANGSUB\(이창섭\) - I'll Wait For You\(너를 기다릴게\) \| 💎 Buried Hearts 보물섬 OST](https://youtu.be/GzkAHHdwAEo) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LEE CHANGSUB | In Your Light | [\[MV\] Lee Chang Sub\(이창섭\) \(BTOB\) \_ In Your Light \(Lovely Horribly\(러블리 호러블리\) OST Part.5\)](https://youtu.be/l09VIO7LYvA) | 1theK \(원더케이\) | manual override |
+| LEE CHANGSUB | Love from a Real Heart | [\[MV\] LEE CHANGSUB\(이창섭\) - Love from a Real Heart\(사랑은 가슴이 시킨다\)\(2023\)](https://youtu.be/jNhxc1LNKN0) | SUPER SOUND Bugs\! | manual override |
 | LEE CHANGSUB | Run away | [이창섭 - Run away \(조선변호사 오리지널 사운드 트랙 1\) \[Music Video\]](https://youtu.be/iEi1J5cZ8C8) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | LEE CHANGSUB | SURRENDER | [이창섭 \(LEE CHANGSUB\) - 'SURRENDER' Official Music Video](https://youtu.be/Dg5vkzqzr58) | BTOB 비투비 \(Official YouTube Channel\) | manual override |
+| LEE CHANGSUB | That Place, That Time | [이창섭 LEECHANGSUB - 그 자리에, 그 시간에 That Place, That Time Official M/V](https://youtu.be/S1eUWmTiyUI) | GENIE MUSIC | manual override |
 | LEE CHANGSUB | Trickle Down | [LEECHANGSUB 이창섭 - '주르르' M/V](https://youtu.be/jDNCmVejil4) | fantagio 판타지오 | manual override |
 | LEE CHANGSUB | Vroom Vroom | [LEECHANGSUB 이창섭 - ‘부릉부릉\(Vroom Vroom\)’ M/V](https://youtu.be/1_POUdzAiyA) | fantagio 판타지오 | manual override |
 | LEE CHANGSUB | What's On Your Mind | [\[내 사람 친구의 연애 OST\] 이창섭 \(BTOB\) - 너의 마음이 궁금해 \(What's On Your Mind\)](https://youtu.be/mOJwmouny0U) | STONE MUSIC | manual override |
 | LEE CHANGSUB | 너를 그리워하는 밤 | [\[그녀의 버킷리스트 OST\] 이창섭\(LEE CHANGSUB\) – ‘너를 그리워하는 밤’ MV](https://youtu.be/AZh5xUw-4cQ) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
+| LEE CHANGSUB | 한번 더 이별 | [\[영화 '첫사랑 엔딩'\] 이창섭 - 한번 더 이별 Special Clip](https://youtu.be/bfrdTUMms8s) | TOON STUDIO | manual override |
 | LEE CHANHYUK | 1 TRILLION | [이찬혁 \(LEE CHANHYUK\) - ‘1조 \(1 TRILLION\)’ M/V](https://youtu.be/KMlfL9Xy-K4) | AKMU | manual override |
 | LEE CHANHYUK | Cheers | [\[MV\] CODE KUNST\(코드 쿤스트\),LEE CHANHYUK\(이찬혁\),Colde\(콜드\), sogumm \_ Cheers\(치열\) \(with ELLE KOREA\)](https://youtu.be/rCsrPPlVuII) | 1theK \(원더케이\) | manual override |
 | LEE CHANHYUK | Endangered Love | [이찬혁 \(LEE CHANHYUK\) - '멸종위기사랑' M/V](https://youtu.be/19oT04OuBhg) | AKMU | manual override |
@@ -4487,6 +4857,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LEE HAE RI & Hanhae | Evergreen | [이해리, 한해 Lee Hae Ri, Hanhae - Evergreen Official M/V](https://youtu.be/JAUgTg-CxTE) | GENIE MUSIC | manual override |
 | LEE HAE RI | Any Day, With You | [이해리 Lee Hae Ri - 그댄 알고 있나요 Any Day, With You Official M/V](https://youtu.be/584XvvfQcDk) | GENIE MUSIC | manual override |
 | LEE HAE RI | Awaiting | [이해리 \(LEE HAE RI\) - '견애 차이 \(Awaiting\)' Lyric Video](https://youtu.be/hPtnJyuseZY) | 다비치 DAVICHI | manual override |
+| LEE HAE RI | Do You Know | [\[MV\] 이해리 \(다비치\) - 그댄 알고 있나요 I SBS 우주메리미 \(Would You Marry Me?\) OST Part.5 \#우주메리미 \#SBSCatch](https://youtu.be/X0cj4rQr91Y) | SBS Catch | manual override |
 | LEE HAE RI | Hate that I Miss You | [이해리 \(Lee Hae Ri\) \(다비치 \(DAVICHI\)\) - 미운 날 \(Hate that I Miss You\) MV](https://youtu.be/1IXfIGy7kUI) | STONE MUSIC | manual override |
 | LEE HAE RI | Heartache | [이해리 \(Lee Hae Ri\) - 나만 아픈 일 \(Heartache\) MV](https://youtu.be/zsOahfjQ9S0) | STONE MUSIC | manual override |
 | LEE HAE RI | If You Loved Me | [\[MV\] ZIA\(지아\)&LEE HAE RI\(이해리\)\(of DAVICHI\(다비치\)\) \_ If You Loved Me\(사랑했었다면\)](https://youtu.be/TcBRwaQOmK8) | 1theK \(원더케이\) | manual override |
@@ -4496,6 +4867,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LEE HAE RI | THE MIND | [\[MV\] HIGHBROW\(하이브로우\), LEE HAE RI\(이해리\) \(Davichi\(다비치\)\) \_ THE MIND\(마음\)](https://youtu.be/4Ms9Uk9sAGw) | 1theK \(원더케이\) | manual override |
 | LEE HAE RI | 그리워해요 | [이해리 \(다비치\) - 그리워해요 \(춘화연애담 OST\) \[Music Video\]](https://youtu.be/xKQjvtcW4W4) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | LEE HAN GYUL | BUNZI | [LEE HAN GYUL \(이한결\) BUNZI Official MV](https://youtu.be/fKRHJUbqwvA) | LEEHANGYUL | manual override |
+| LEE HAN GYUL | Melody | [\[Music Video\] 한결\(BAE173\) - Melody \(내 모든 밤을 수놓던 네가\) \(러브 인 블랙홀 OST\)](https://youtu.be/aRTUUJkIndA) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | LEE HI | 1.2.3.4 | [LEE HI - '1.2.3.4' M/V](https://youtu.be/1AI7UP1iRAU) | OfficialLEEHI | manual override |
 | LEE HI | 2 EASY | [이하이 \(LEEHI\) - 2 EASY \(Official Lyric Video\)](https://youtu.be/ApnHtB-0PnQ) | OfficialLEEHI | manual override |
 | LEE HI | Alley | [이하이 \(LeeHi\), 성시경 \(SUNG SI KYUNG\) - '골목길 \(Alley\) \(with 성시경\)' Official MV](https://youtu.be/t6l4rrREwIs) | AOMGOFFICIAL | manual override |
@@ -4518,6 +4890,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LEE HI | Savior | [이하이 \(LeeHi\) - '구원자 \(Savior\) \(Feat. B.I\)' Official MV \(ENG/CHN\)](https://youtu.be/fDB4CkyrR4U) | AOMGOFFICIAL | manual override |
 | LEE HI | UP | [이하이 \(LEEHI\) - UP \(Official Visualizer\)](https://youtu.be/D2UK-JVZCVQ) | OfficialLEEHI | manual override |
 | LEE HI | We'll shine brighter than any other stars | [\[MV\] LeeHi\(이하이\) - We'll shine brighter than any other stars\(우린 어떠한 별보다 빛날 거야\) \(Drama ver.\)](https://youtu.be/CwL6tMu7qW8) | SUPER SOUND Bugs\! | manual override |
+| LEE HI | 그 한마디 | [이하이 - 그 한마디 \(바른연애 길잡이 X 이하이\) Lyrics Full ver.](https://youtu.be/8E9Icc6Y-Jg) | TOON STUDIO | manual override |
 | LEE HONGGI & YOO HWE SEUNG | Still Love You | [이홍기,유회승 - 사랑했었다 \(Still love you\) MUSIC VIDEO](https://youtu.be/50TvhCxOyIc) | FNCEnt | manual override |
 | LEE HYORI & Jeon Ki Soon | Lullaby of an island baby | [\[MV\] hyori lee\(이효리\), kisoon jeon\(전기순\) - 섬집아기 \(Prod by 이상순\) \| 엄마, 단둘이 여행갈래? OST](https://youtu.be/MoPiUs8SocY) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LEE HYORI & LEE CHANHYUK | FREE SMILE | [\[MV\] 이효리\(Lee Hyori\), 이찬혁\(LEE CHANHYUK\) - FREE SMILE / Official Music Video](https://youtu.be/i-Vlr4lyjac) | TEO 테오 | manual override |
@@ -4538,16 +4911,26 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Lee Hyori | Shall We Dance? | [\[MV\] Lee Hyori\(이효리\) \_ Shall We Dance?](https://youtu.be/dhu_53UiZVo) | 1theK \(원더케이\) | manual override |
 | Lee Hyori | Straight Up | [\[MV\] Lee Hyori\(이효리\) \_ Straight Up](https://youtu.be/72g2sM6P8ko) | 1theK \(원더케이\) | manual override |
 | Lee Hyori | U-Go-Girl | [Lee Hyo Ri \(이효리\) - U-Go-Girl \(유고걸\) \(With. 낯선\)](https://youtu.be/v8Y3NL1KeNQ) | STONE MUSIC | manual override |
+| Lee Hyori | 안부를 묻진 않아도 | [\[MV\] 이효리 \(Lee Hyo Ri\) - 안부를 묻진 않아도 \(Even Without Me Asking How You Are\) / Official Music Video](https://youtu.be/k30tCptijuk) | SEOUL MUSIC / 서울뮤직 | manual override |
 | Lee Hyun Do & Ailee | Stay With Me | [이현도 \(D.O\) - 곁에만 있어줘 \(Stay With Me\) \(Feat. Ailee\) MV](https://youtu.be/bH355ARyosM) | STONE MUSIC | manual override |
 | Lee Hyun Ji & ONEW | Banila LOVE part2 | [\[MV\] Lee Hyun Ji\(이현지\) \_ Banila LOVE part2\(바닐라 LOVE part2\) \(feat. Onew\(온유\)\)](https://youtu.be/4NVpqJMlk4E) | 1theK \(원더케이\) | manual override |
+| LEE JAEWON | Call me right now | [Lee jaewon \(이재원\) - ‘Call me right now’ OFFICIAL M/V](https://youtu.be/6xAMQ-polIw) | 이재원 Official | manual override |
+| LEE JAEWON | Cloud | [이재원 - Cloud \[Official visualizer\]](https://youtu.be/rtmogasgCBs) | 이재원 Official | manual override |
+| LEE JAEWON | Once again | [이재원 - Official Music video ‘Once again’](https://youtu.be/n6fV8Er5FM0) | 이재원 Official | manual override |
 | LEE JONG HYUN & JUNIEL | Love Falls | [이종현\(CNBLUE\) & 주니엘\(JUNIEL\) - 사랑이 내려\(Love falls\) M/V](https://youtu.be/rqD_zaJAdUY) | FNCEnt | manual override |
+| LEE JONG HYUN | Moonlight Swing | [イ・ジョンヒョン \(from CNBLUE\) - Moonlight Swing](https://youtu.be/YI4daxDUAWc) | Warner Music Japan | manual override |
+| LEE JONG HYUN | Smile | [イ・ジョンヒョン \(from CNBLUE\) - 「Smile」Lyric movie](https://youtu.be/e0_P8yWldhs) | Warner Music Japan | manual override |
+| LEE JONG HYUN | Starry Places | [イ・ジョンヒョン \(from CNBLUE\) - Starry Places](https://youtu.be/79_OaCHm6So) | CNBLUEofficialjp | manual override |
 | LEE KNOW & HAN | Want so BAD | [Lee Know, HAN "Want so BAD" \| \[Stray Kids : SKZ-RECORD\]](https://youtu.be/jbgwkgVW3HQ) | Stray Kids | manual override |
 | LEE KNOW | Youth | [Lee Know "Youth" \| \[Stray Kids : SKZ-PLAYER\]](https://youtu.be/NI2NBjZGYfM) | Stray Kids | manual override |
 | LEE KNOW, SEUNGMIN & I.N | START\! | [\[언젠가는 슬기로울 전공의생활 \(Resident Playbook\) OST Part 1\] 리노, 승민, 아이엔 \(Stray Kids\) - START\! MV](https://youtu.be/ZGcgCSmofZk) | STONE MUSIC | manual override |
 | LEE MOON SAE & Heize | Blur | [\[MV\] LEE MOON SAE\(이문세\) \_ Blur\(희미해서\) \(feat. Heize\(헤이즈\)\)](https://youtu.be/7PLAZu027g8) | 1theK \(원더케이\) | manual override |
 | Lee Mujin & Heize | When it snows | [\[MV\] Lee Mujin\(이무진\) \_ When it snows\(눈이 오잖아\)\(Feat.Heize\(헤이즈\)\)](https://youtu.be/YGsBe3H7QGs) | 1theK \(원더케이\) | manual override |
 | LEE SANG GON & HAN SEUNG YEON | From Now | [\[MV\] LEE SANG GON\(이상곤\) \(Noel\(노을\)\), HAN SEUNG YEON\(한승연\) \(KARA\(카라\)\) \_ From Now\(그땐 알지 못했나봐\)](https://youtu.be/7OXaEPzyovk) | 1theK \(원더케이\) | manual override |
+| LEE SEOK HOON, YOUNHA, CIX & more | 메리 메리 크리스마스 | [C9\(이석훈, 윤하, CIX, cignature, EPEX\) - 메리 메리 크리스마스 M/V](https://youtu.be/ISHmTsDLV58) | C9 Entertainment | manual override |
+| LEE SEOYEON | ENERGY | [이서연 \(Y:SY\) 'ENERGY' Official Video](https://youtu.be/Y4aFNokaT8U) | H1GHR MUSIC | manual override |
 | LEE SEOYEON | From The Day | [\[Special Clip\] 이서연 \(Y:SY\) - From The Day](https://youtu.be/ScJBpYKVN4M) | Sherpamusic | manual override |
+| LEE SEOYEON | NAKED | [이서연 \(Y:SY\) 'NAKED' Official MV](https://youtu.be/LeQxufOUsoY) | H1GHR MUSIC | manual override |
 | LEE SEOYEON | 너는 나 나는 너 | [\[Special Clip\] 이서연 \(프로미스나인\) - 너는 나 나는 너](https://youtu.be/5okP7S2QXTY) | TOON STUDIO | manual override |
 | Lee Seung Chul & TAEYEON | My Love | [\[MV\] Lee Seung Chul\(이승철\), TAEYEON\(태연\) \_ My Love \(Duet Ver.\)](https://youtu.be/l44stchlnkU) | 1theK \(원더케이\) | manual override |
 | Lee Seung Gi, KYUHYUN, JOSHUA, HOSHI & more | Our Vacation | [\[MV\] 이승기, 유연석, 규현, 지석진, 이동휘, 조세호, 조슈아, 호시 \_ Our Vacation \(Bro & Marble\(브로 앤 마블\) OST Part.1\)](https://youtu.be/QMhuxZr2Lmw) | 1theK \(원더케이\) | manual override |
@@ -4562,9 +4945,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LEE SUHYUN | Sori | [\[미스터 션샤인 OST Part 4\] 이수현 \(Lee Suhyun of AKMU\) - 소리 \(Sori\) MV](https://youtu.be/WczI5vaARzg) | STONE MUSIC | manual override |
 | LEE SUHYUN | Stand By Your Side | [\[MV\] LEE SUHYUN\(이수현\) \_ Stand By Your Side \(CURTAIN CALL\(커튼콜\) OST Part.7\)](https://youtu.be/HC6Va2lsRdc) | 1theK \(원더케이\) | manual override |
 | LEE SUHYUN | Your Letter | [\[MV\] LEE SUHYUN\(이수현\) - Your Letter\(연의 편지\) \| 영화 Your Letter 연의 편지 OST](https://youtu.be/SWuxeOI2KcQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
+| LEE SUHYUN | 나의 봄은 | [\[나의 해방일지\] OST Part 7 이수현 - 나의 봄은 M/V](https://youtu.be/r_wlPRnuTS4) | 스튜디오 마음C  | manual override |
 | LEE SUNG JONG | Beside me | [\[MV\] Lee Sung Jong\(이성종\)\(INFINITE\(인피니트\)\) \_ Beside me \(Mysterious Nurse\(갑툭튀간호사\) OST Part.1\)](https://youtu.be/FQT3ny-yFOY) | 1theK \(원더케이\) | manual override |
 | LEE SUNG KYUNG & LEE CHANHYUK | Eat Sleep Live Repeat | [이성경, 이찬혁 - ‘잘 먹고 잘 살아 \(Eat Sleep Live Repeat\)’ M/V](https://youtu.be/mVj5yiaAe2U) | YG ENTERTAINMENT | manual override |
 | LEE SUNG YEOL | Asteroid | [LEE SUNG YEOL ‘Asteroid’ MV](https://youtu.be/gnBeCeyZYRE) | 매니지먼트이상 | manual override |
+| LEE SUNG YEOL | 한 걸음 더 가까이 | [\[Lyric Video\] 이성열 \(Lee Sung Yeol\) - 한 걸음 더 가까이](https://youtu.be/pobEUZSDJ2E) | VOSTOK\_MUSIC / 보스토크뮤직 | manual override |
 | LEE SUNHEE & CHANYEOL | Anbu | [\[MV\] LEE SUNHEE\(이선희\) \_ Anbu\(안부\) \(feat.CHANYEOL\(찬열\)\)](https://youtu.be/Q-Tr9pU0YAw) | 1theK \(원더케이\) | manual override |
 | Lee Young Hyun, YUJU, CHUU & more | Even though I hate you, I love you | [\[MV\] 이영현, 이예준, 유주, 츄, 신예영, 이예지 - Even though I hate you,I love you\(미워도 사랑하니까\)](https://youtu.be/svbekOIQYEA) | SUPER SOUND Bugs\! | manual override |
 | Lee Young Ji | Blade | [\[MV\] Youngji\(이영지\), Zeenan \_ Blade\(칼날\) \(Knight Flower\(밤에 피는 꽃\) OST Part.2\)](https://youtu.be/p3sWhEnYryQ) | 1theK \(원더케이\) | manual override |
@@ -4625,7 +5010,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Lim Young Woong | Don't look back at me | [임영웅 - 돌아보지 마세요](https://youtu.be/4L_YopHT3Gg) | 임영웅 | manual override |
 | Lim Young Woong | Eternal Moment | [임영웅 '순간을 영원처럼' Official M/V](https://youtu.be/sFK89gemgKM) | 임영웅 | manual override |
 | Lim Young Woong | Father | [임영웅 \(Lim Young Woong\) - 아버지 \(Father\) MV](https://youtu.be/An7ZnTEz40s) | 임영웅 | manual override |
+| Lim Young Woong | Fill it up | [\[Lyrics Video\] Lim Young Woong\(임영웅\) - Fill it up\(따라따라\)](https://youtu.be/T9zfE2UpgrE) | SUPER SOUND Bugs\! | manual override |
 | Lim Young Woong | Grain of Sand | [임영웅 '모래 알갱이' Official M/V](https://youtu.be/xuexbvO29Gk) | 임영웅 | manual override |
+| Lim Young Woong | Hate You | [\[Lyrics Video\] Lim Young Woong\(임영웅\) - Hate You\(미워요\)](https://youtu.be/H1p2naPkT-o) | SUPER SOUND Bugs\! | manual override |
 | Lim Young Woong | HERO | [임영웅 \[HERO\] MV](https://youtu.be/4jXLHKMRA-E) | 임영웅 | manual override |
 | Lim Young Woong | Home | [임영웅 \[Home\] SPECIAL MUSIC ANIMATION](https://youtu.be/r9yPek7FhSQ) | 임영웅 | manual override |
 | Lim Young Woong | I Love You | [임영웅 \(Lim Young Woong\) - 사랑해 진짜 \(I Love You\) MV](https://youtu.be/CbhiBN5wpCc) | 임영웅 | manual override |
@@ -4641,11 +5028,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Lim Young Woong | Please Be Happy | [임영웅 '부디 행복해질 것' Official M/V](https://youtu.be/jHQF6OeLlB4) | 임영웅 | manual override |
 | Lim Young Woong | Polaroid | [\[4K\] 임영웅 \(Lim Young Woong\) - 'Polaroid' MV](https://youtu.be/I82pbW2y_cc) | 임영웅 | manual override |
 | Lim Young Woong | Rainbow | [\[4K\] 임영웅 \(Lim Young Woong\) - 무지개 \(Rainbow\) MV](https://youtu.be/jP2J0qnFtV4) | 임영웅 | manual override |
+| Lim Young Woong | Shower | [\[Lyrics Video\] Lim Young Woong\(임영웅\) - Shower\(소나기\)](https://youtu.be/IaATDD_RkNQ) | SUPER SOUND Bugs\! | manual override |
 | Lim Young Woong | To To | [임영웅 '또또' Official M/V](https://youtu.be/d6rrtRhN9YM) | 임영웅 | manual override |
 | Lim Young Woong | Trust in Me | [\[MV\] Lim Young Woong\(임영웅\) \_ Trust in Me\(이제 나만 믿어요\) \(Piano by Cho Youngsoo\(조영수\)\)](https://youtu.be/sLqZxb4xjJw) | 1theK \(원더케이\) | manual override |
 | Lim Young Woong | ULSSIGU | [임영웅 'ULSSIGU' Official M/V](https://youtu.be/30hZXHeB85U) | 임영웅 | manual override |
 | Lim Young Woong | Warmth | [임영웅 '온기' Official M/V](https://youtu.be/2WGc-5VdoGw) | 임영웅 | manual override |
 | Lim Young Woong | Wild Flower | [임영웅 '들꽃이 될게요' Official M/V](https://youtu.be/ewk5MPptBIs) | 임영웅 | manual override |
+| Lim Young Woong | 천국보다 아름다운 | [임영웅 - 천국보다 아름다운 \[Music Video\]](https://youtu.be/95gKcG80rhI) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | LISA | BADGRRRL | [LISA - BADGRRRL \(Lyric Video\)](https://youtu.be/0M_AQYxXfZc) | LLOUD Official | manual override |
 | LISA | Born Again | [LISA - BORN AGAIN feat. Doja Cat & RAYE \(Official Music Video\)](https://youtu.be/kbEC-AGr9n0) | LLOUD Official ✔ |  |
 | LISA | Chill | [LISA - Chill \(Lyric Video\)](https://youtu.be/pZh-Q8wfwU8) | LLOUD Official | manual override |
@@ -4781,12 +5170,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LUCY | Daylight | [LUCY - Daylight Official M/V](https://youtu.be/xPgy3TKRc-A) | GENIE MUSIC | manual override |
 | LUCY | DIAMOND | [LUCY - 눈이 부신다 DIAMOND Official M/V](https://youtu.be/1aEVPX8vaaI) | GENIE MUSIC | manual override |
 | LUCY | Echoes of You | [LUCY - 메아리 Echoes of You Official M/V](https://youtu.be/W4KDT7LwsIo) | GENIE MUSIC | manual override |
+| LUCY | EIO | [LUCY - EIO \(Playing Performance ver.\)](https://youtu.be/BeCM4wC1pOE) | LUCY ISLAND | manual override |
 | LUCY | Enough | [Track 05 - 충분히\(Enough\)  Official Lyric Video](https://youtu.be/kKRqYDFP7s8) | LUCY ISLAND | manual override |
 | LUCY | Feel so good | [LUCY - Feel so good Official M/V](https://youtu.be/1j045zuhVxo) | GENIE MUSIC | manual override |
 | LUCY | Flare | [Track 06 - Flare  Official Lyric Video](https://youtu.be/dT9HFQAwbZE) | LUCY ISLAND | manual override |
 | LUCY | Flowering | [\[MV\] LUCY \_ Flowering\(개화\)](https://youtu.be/WQdFA55hT80) | 1theK \(원더케이\) ✔ |  |
 | LUCY | Haze | [\[MV\] LUCY - 아지랑이 \(Haze\) / ENG, JPN sub](https://youtu.be/uSW1iY2iacc) | LUCY ISLAND | manual override |
 | LUCY | Hero | [\[MV\] LUCY - 히어로\(Hero\) / Eng Sub](https://youtu.be/V-eHkQ_YABo) | LUCY ISLAND | manual override |
+| LUCY | Hey\! | [MV \| LUCY - Hey\! \| 재벌X형사 OST Part.1 Official \#재벌X형사 \#FlexxCop \#OST \#SBSCatch](https://youtu.be/J0fmPaIazS4) | SBS Catch | manual override |
 | LUCY | Hippo | [\[MV\] LUCY - 하마 / ENG sub](https://youtu.be/POxUDjkMTPY) | LUCY ISLAND | manual override |
 | LUCY | I don't wanna heart you | [LUCY - I don’t wanna heart you\(서툴러서\) \| Zombie Detective 좀비탐정 OST](https://youtu.be/I4eSrD6CG9w) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LUCY | I Got U | [\[MV\] LUCY - I Got U / ENG sub](https://youtu.be/p_DczUl8x60) | LUCY ISLAND | manual override |
@@ -4827,11 +5218,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LUCY | 못난이 | [\[MV\] LUCY - 못난이 / ENG sub](https://youtu.be/DhIos84QHHk) | LUCY ISLAND | manual override |
 | LUCY | 발아 | [LUCY - 발아 Official Visualizer](https://youtu.be/wVaQIjHzyW8) | LUCY ISLAND | manual override |
 | LUCY | 봄인지 여름인지 | [LUCY - 봄인지 여름인지 \(Official Lyrics Video\) / ENG sub](https://youtu.be/jw7GWyR5OTc) | LUCY ISLAND | manual override |
+| LUCY | 첫사랑 | [\[Special Clip\] LUCY - 첫사랑](https://youtu.be/1uCMeuBsMGg) | TOON STUDIO | manual override |
 | LUCY | 카멜레온 | [LUCY - 카멜레온 Official Visualizer](https://youtu.be/uXL3dZmJGhY) | LUCY ISLAND | manual override |
+| LUHAN & Z.TAO | 敏感 | [鹿晗、黄子韬最新合作单曲《敏感（LHxZ.TAO\)》▏Lu Han & Huang Zi Tao's cooperative song 《sensitive》▏鹿ハンX黄子韜 協力のシングル「敏感」](https://youtu.be/DhXB--SZURQ) | 风华秋实 RF ENTERTAINMENT | manual override |
 | LUHAN | Adventure Time | [LuHan\_ADVENTURE TIME\(冒险时间\)\_MUSIC VIDEO](https://youtu.be/ObT9fu3SRTM) | LuHan Studio | manual override |
 | LUHAN | Catch Me When I Fall | [LuHan鹿晗\_Catch me When I fall（某时某刻）\_Music Video](https://youtu.be/bcHsWONb27o) | LuHan Studio | manual override |
 | LUHAN | Deep | [LuHan鹿晗\_Deep/海底\_Music Video\(Kung Fu Panda3 Official Promotion Song\)](https://youtu.be/J1vb8F0rRto) | LuHan Studio | manual override |
 | LUHAN | Don't bother | [LuHan鹿晗\_Don't bother 别来烦我\_Official Music Video](https://youtu.be/t0YCriXIRvs) | LuHan Studio | manual override |
+| LUHAN | Dream Land | [鹿晗《梦寐之地》【《穿越火线》主题曲】▏《Dream land》The theme song of Lu Han's new TV drama『《Cross Fire》 』](https://youtu.be/giazjcYDjzk) | 风华秋实 RF ENTERTAINMENT | manual override |
 | LUHAN | Dream Up | [LUHAN鹿晗\_Dream Up\_Official Music Video](https://youtu.be/Le92fPSBE2E) | LuHan Studio | manual override |
 | LUHAN | Excited | [LuHan鹿晗\_Excited封印\_Official Music Video](https://youtu.be/AbCU00-3qQk) | LuHan Studio | manual override |
 | LUHAN | Football Gang | [LuHan鹿晗\_FootballGang超级冠军\_MV](https://youtu.be/vgU9FVP_NUo) | LuHan Studio | manual override |
@@ -4856,6 +5250,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | LUHAN | What If I Said | [Luhan鹿晗《如果》What If I Said 完整MV](https://youtu.be/A1eaeSbOxH4) | 风华秋实 RF ENTERTAINMENT | manual override |
 | LUHAN | Winter Song | [LuHan鹿晗\_Winter Song\(微白城市\)\_Official Music Video](https://youtu.be/G6zaUvf7YWk) | LuHan Studio | manual override |
 | LUHAN | Your Song | [LuHan-Your Song-Music Video](https://youtu.be/hK3EOGMyeEE) | LuHan Studio | manual override |
+| LUHAN | 我們的明天 | [鹿晗《我们的明天》（《重返20岁》电影主题曲） \| 官方動態歌詞版MV \[4K 60HZ超高清畫質\]｜騰訊音樂發行頻道](https://youtu.be/DNjGx02V_II) | 腾讯音乐发行 | manual override |
 | LUNA & UL | When this night is over | [\[MV\] LUNA&UL\(루나&울\) - When this night is over\(이 밤이 지나면\) \(Feat.  Danny Jung\)](https://youtu.be/Ayw4r0-FiOs) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | LUNA | Bluffing | [\[M/V\] 루나 \(LUNA\) - Bluffing](https://youtu.be/aW3RpyQkyOQ) | SUPER SOUND Bugs\! | manual override |
 | LUNA | BYE BYE | [LUNA 루나 '안녕 이대로 안녕 \(BYE BYE\)' MV](https://youtu.be/leiLl603fvg) | SMTOWN | manual override |
@@ -4907,6 +5302,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MAMAMOO | Paint Me | [\[MV\] MAMAMOO \(마마무\) \_ Paint Me \(칠해줘\)](https://youtu.be/S10azlzvS_8) | 1theK \(원더케이\) | manual override |
 | MAMAMOO | Piano Man | [마마무 \(Mamamoo\) - Piano Man MV](https://youtu.be/3IIBVnn4eTM) | STONE MUSIC ✔ |  |
 | MAMAMOO | Recipe | [마마무 \(MAMAMOO\) - 나만의 Recipe \(Recipe\) MV](https://youtu.be/TRzTZs3Fqik) | STONE MUSIC | manual override |
+| MAMAMOO | Smile | [MAMAMOO - Smile \(Lyric Video\)](https://youtu.be/HnUfbM_1-Uw) | MAMAMOO JAPAN OFFICIAL | manual override |
 | MAMAMOO | Star Wind Flower Sun | [\[MV\] 마마무\(MAMAMOO\) - 별 바람 꽃 태양\(Star Wind Flower Sun\)](https://youtu.be/kLeBQWw11yw) | MAMAMOO | manual override |
 | MAMAMOO | Starry Night | [\[MV\] MAMAMOO - Starry Night](https://youtu.be/LjUXm0Zy_dk) | MAMAMOO ✔ |  |
 | MAMAMOO | Taller than You | [마마무 \(MAMAMOO\) - 1cm의 자존심 \(Taller than You\) MV](https://youtu.be/h41Rrk_6rzs) | STONE MUSIC | manual override |
@@ -4925,12 +5321,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MAMAMOO\+ | GGBB | [\[MV\] MAMAMOO\+ 'GGBB'](https://youtu.be/I4HWnYSiRtE) | MAMAMOO ✔ |  |
 | MAMAMOO\+ | LLL | [\[MV\] MAMAMOO\+ ‘LLL’](https://youtu.be/uR9v4a02DDg) | MAMAMOO | manual override |
 | MAMAMOO\+ | Save Me | [\[MV\] MAMAMOO\+ '지구에 혼자 남게 된다면 \(Save Me\)'](https://youtu.be/RxPFyXjWBGU) | MAMAMOO | manual override |
+| MARK | "What's your dream?", "Don't have one" | [Mark Lee - “What’s your dream?”, “Don’t have one” \(Official Music Video\)](https://youtu.be/NGIt3asVAXk) | Mark Lee | manual override |
 | MARK | \+82 Pressin' | [MARK 마크 '\+82 Pressin' \(Feat. 해찬\)' MV](https://youtu.be/dAvDMSPt7BM) | SMTOWN | manual override |
 | MARK | 1999 | [MARK 마크 '1999' MV](https://youtu.be/c6PeWqj-moU) | SMTOWN | manual override |
 | MARK | 200 | [MARK 마크 '200' MV](https://youtu.be/qkJ3P-9ofhE) | SMTOWN | manual override |
 | MARK | Child | [\[STATION : NCT LAB\] MARK 마크 'Child' MV](https://youtu.be/VbIf3z2SqHg) | SMTOWN | manual override |
 | MARK | Fraktsiya | [MARK 마크 '프락치 \(Fraktsiya\) \(Feat. 이영지\)' MV](https://youtu.be/_GS3nQQex1g) | SMTOWN | manual override |
 | MARK | Golden Hour | [\[STATION : NCT LAB\] MARK 마크 'Golden Hour' MV](https://youtu.be/EUsUqd20c_k) | SMTOWN | manual override |
+| MARK | Happiest | [Mark Lee \(마크리\) - Happiest \(Official Music Video\)](https://youtu.be/7aIOY0UZXTA) | Mark Lee | manual override |
+| MARK | My Friend | [Mark Lee \(마크리\) - My Friend \(Official Music Video\)](https://youtu.be/mZcr-ALcRmQ) | Mark Lee | manual override |
 | MARK TUAN & Sanjoy | One in a Million | [Mark Tuan x Sanjoy - One in a Million \(Animated Video\)](https://youtu.be/Jh_cYFlcjUM) | Mark Tuan | manual override |
 | MARK TUAN | Alone | [Mark Tuan - Alone \(Official Music Video\)](https://youtu.be/waPmQeaziEk) | Mark Tuan | manual override |
 | MARK TUAN | Everyone Else Fades | [Mark Tuan - Everyone Else Fades \(Official Music Video\)](https://youtu.be/S9EQvgy8hRo) | Mark Tuan | manual override |
@@ -4947,6 +5346,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MARK TUAN | save me | [Mark Tuan - save me \(Official Video\)](https://youtu.be/lD-evwOGaJ8) | Mark Tuan | manual override |
 | MARK TUAN | Sunsets & Cigarettes | [Mark Tuan - Sunsets & Cigarettes \(Official Music Video\)](https://youtu.be/fDMFONaXAso) | Mark Tuan | manual override |
 | MARK TUAN | Your World | [Mark Tuan - Your World \(Official Music Video\)](https://youtu.be/j56iINI7We8) | Mark Tuan | manual override |
+| MASHIHO | Be mine | [MASHIHO - Be mine \(Official Music Video\)](https://youtu.be/UO3JM3Znhtk) | MASHIHO | manual override |
+| MASHIHO | Dance with me | [MASHIHO - Dance with me \(Official Music Video\)](https://youtu.be/LYS-GygGAe4) | MASHIHO | manual override |
+| MASHIHO | Just the 2 of us | [MASHIHO - Just the 2 of us \(Official Music Video\)](https://youtu.be/83uNJeP0Nlg) | MASHIHO | manual override |
+| MASHIHO | P.S. | [MASHIHO - P.S. \(Official Lyric Video\)](https://youtu.be/7oNy9D4ZjIo) | MASHIHO | manual override |
+| MASHIHO | UV | [MASHIHO - UV \(Official Music Video\)](https://youtu.be/pJknJyZ1P6U) | MASHIHO | manual override |
+| MASHIRO | HOTLINE | [MASHIRO - HOTLINE \(feat. BOBBY\) MV](https://youtu.be/tSA4D6_b51w) | MADEIN | manual override |
 | Masiwei, Jay Park & HARIKIRI | Promise | [Masiwei & Jay Park & HARIKIRI - Promise Official Lyric Video](https://youtu.be/OJBY6dn64Jw) | HIGHER BROADCAST | manual override |
 | MASTA WU, Dok2 & BOBBY | COME HERE | [MASTA WU – 이리와봐\(COME HERE\) \(feat. Dok2, BOBBY\) M/V](https://youtu.be/yiK9Hnxlgrk) | YG ENTERTAINMENT | manual override |
 | Mavis, KIM NAM JOO & OTWO | MARTINI | [瑪菲司 Mavis feat. KIM NAM JOO \(APINK\) & OTWO【MARTINI】- Official Music Video](https://youtu.be/zdy6FEbOSSM) | HALO MAVIS國際連線 | manual override |
@@ -4956,11 +5361,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MAX CHANGMIN | All That Love | [\[STATION\] MAX CHANGMIN 최강창민 'All That Love' MV](https://youtu.be/LvNUCqHvjeI) | SM STATION | manual override |
 | MAX CHANGMIN | Chocolate | [MAX CHANGMIN 최강창민 'Chocolate' MV](https://youtu.be/-sKqPjhSiq0) | SMTOWN ✔ |  |
 | MAX CHANGMIN | Devil | [MAX CHANGMIN 최강창민 'Devil' MV](https://youtu.be/XVwi2VF7_R4) | SMTOWN ✔ |  |
+| MAX CHANGMIN | Don't Let Me Down | [CHANGMIN from 東方神起 / 「Don’t Let Me Down」Lyric Video](https://youtu.be/s-QkUbZAOPg) | avex | manual override |
 | MAX CHANGMIN | Fever | [MAX CHANGMIN 최강창민 'Fever' Stage Video](https://youtu.be/JO-jX9fn97Q) | TVXQ\! | manual override |
+| MAX CHANGMIN | Gold Dust | [CHANGMIN from 東方神起 / 「Gold Dust -English Ver.-」Lyric Video](https://youtu.be/nDUBZrCrE6M) | avex | manual override |
 | MAX CHANGMIN | Human | [CHANGMIN from 東方神起 / 「Human」Music Video（Full Version）](https://youtu.be/mfSU080-TMU) | avex | manual override |
 | MAX CHANGMIN | HYBRID | [\[STATION\] 최강창민 X 하현우 \(국카스텐\) 'HYBRID' MV](https://youtu.be/CCODvb5wGLc) | SMTOWN | manual override |
 | MAX CHANGMIN | In A Different Life | [\[STATION\] MAX CHANGMIN 최강창민 '여정 \(In A Different Life\)' MV](https://youtu.be/UrcJylXQe0M) | SMTOWN | manual override |
 | MAX CHANGMIN | Me, Myself & I | [MAX CHANGMIN 최강창민 'Me, Myself & I' Special Video](https://youtu.be/o6AYn9RHoj4) | SMTOWN | manual override |
+| MAX CHANGMIN | もう愛してると言えない | [CHANGMIN from 東方神起 / 「もう愛してると言えない」Lyric Video](https://youtu.be/qnsio3xIslY) | avex | manual override |
 | MC MONG & KIM JAE HWAN | COLD | [\[MV\] MC MONG\(MC몽\), KIM JAE HWAN\(김재환\) \_ COLD\(봄 같던 그녀가 춥대\) \(Feat. PENOMECO\(페노메코\)\)](https://youtu.be/OobLO-iIkFU) | 1theK \(원더케이\) | manual override |
 | MC MONG & PARK BOM | Chanel | [\[MV\] MC MONG\(MC몽\) \_ Chanel \(feat. Park Bom\)\(샤넬 \(Feat. 박봄\)\)](https://youtu.be/FyL4PB1Bi2Q) | 1theK \(원더케이\) | manual override |
 | MC MONG & SOYOU | Don't Wake Me Up | [\[MV\] MC MONG\(MC몽\),SOYOU\(소유\) \_ Don’t Wake Me Up\(깨우지 마\)](https://youtu.be/lWDA9YgAm6I) | 1theK \(원더케이\) | manual override |
@@ -4971,6 +5379,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MeloMance | Deepen | [\[MV\] MeloMance\(멜로망스\) \_ Deepen\(짙어져\) \(Yellow OST part.2\)](https://youtu.be/4SFBvyGFV48) | 1theK \(원더케이\) | manual override |
 | MeloMance | Festival | [\[MV\] MeloMance\(멜로망스\) \_ Festival\(축제\)](https://youtu.be/-7JA28kX8S8) | 1theK \(원더케이\) | manual override |
 | MeloMance | Gift | [\[MV\] MeloMance\(멜로망스\) \_ Gift\(선물\)](https://youtu.be/qYYJqWsBb1U) | 1theK \(원더케이\) | manual override |
+| MeloMance | Glass | [\[M/V\] MeloMance\(멜로망스\) - Glass\(유리\)](https://youtu.be/xk8Ne8TI9gs) | SUPER SOUND Bugs\! | manual override |
 | MeloMance | Go Back | [\[MV\] MeloMance\(멜로망스\) \_ Go Back\(고백\)](https://youtu.be/IgPcbE--mMA) | 1theK \(원더케이\) | manual override |
 | MeloMance | Good Day | [\[미스터 션샤인 OST Part 5\] 멜로망스 \(MeloMance\) - 좋은 날 \(Good Day\) MV](https://youtu.be/5uEVbzD_Ta4) | STONE MUSIC | manual override |
 | MeloMance | Happy Song | [\[OFFICIAL Lyric\] 멜로망스\(MeloMance\) - Happy Song \| 우리들의 블루스\(Our Blues\) OST Part 7](https://youtu.be/ReIcZK1P18U) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
@@ -4987,7 +5396,19 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MeloMance | Tale | [\[MV\] MeloMance\(멜로망스\) \_ Tale\(동화\)](https://youtu.be/FoYyqHqbnxc) | 1theK \(원더케이\) | manual override |
 | MeloMance | Tomorrow | [멜로망스 \(MeloMance\) - 내일 Tomorrow Official M/V](https://youtu.be/AgAppV-X8GI) | GENIE MUSIC | manual override |
 | MeloMance | You&I | [\[MV\] MeloMance\(멜로망스\) \_ You&I\(인사\)](https://youtu.be/-zVL1JRDYxg) | 1theK \(원더케이\) | manual override |
+| MeloMance | 꿈의 왈츠 | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.5 나는 살짝 그렇게 살짝 잠든 네 머릴 쓰다듬네 \| 멜로망스 '꿈의 왈츠' Lyric Video](https://youtu.be/Sk8cQaCVcIg) | ABYSS COMPANY | manual override |
+| MeloMance | 다시 사랑할 수 있게 | [멜로망스 - 다시 사랑할 수 있게 \(나쁜엄마 OST Part.4\) \[Music Video\]](https://youtu.be/urS1REzHlZ8) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| MeloMance | 둘만의 비밀로 | [멜로망스 - 둘만의 비밀로 \(오늘도 사랑스럽개 OST\) \[Music Video\]](https://youtu.be/nu-pVkwWl1w) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| MeloMance | 예뻤어 | [\[여름날 우리\] 김민석 \(멜로망스\) - 예뻤어 M/V](https://youtu.be/UkcCLUpx8bM) | TOON STUDIO | manual override |
 | MeloMance | 하나의 답 | [멜로망스 \(MeloMance\) X 이상한 나라의 수학자 '하나의 답' MV](https://youtu.be/lkqvZjeDwTQ) | 멜로망스 MeloMance | manual override |
+| MeloMance | 함께란 이유 | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.12 길었던 소란에 편히 잠들지 못해도 감사한 그대 행복하네요 \| 멜로망스 '함께란 이유' Lyric Video](https://youtu.be/uVKiQVq392k) | ABYSS COMPANY | manual override |
+| MENG JIA & Jackson Wang | MOOD | [Meng Jia & Jackson Wang \(孟佳 & 王嘉尔）- MOOD Official Music Video](https://youtu.be/REbjfHF0N0s) | Banana Culture Music | manual override |
+| MENG JIA | Candy | [孟佳 Meng Jia - 糖果（Candy）Official Lyric Video](https://youtu.be/080xpWNul5E) | Banana Culture Music | manual override |
+| MENG JIA | CLOSER | [孟佳JIA《CLOSER》Official Music Video](https://youtu.be/BOgOC2XtniQ) | JSJMUSIC 杰思國際娛樂官方頻道 | manual override |
+| MENG JIA | Drip | [孟佳 Meng Jia - 给我乖（Drip）Official Music Video](https://youtu.be/5kZl5qWoS7A) | Banana Culture Music | manual override |
+| MENG JIA | GOOD GOOD LOVE | [孟佳《GOOD GOOD LOVE》Official Music Video](https://youtu.be/RX1k6QNLOrE) | JSJMUSIC 杰思國際娛樂官方頻道 | manual override |
+| MENG JIA | KNOCKOUT | [孟佳《KNOCKOUT》Official Music Video](https://youtu.be/Vyc6ITSyiFo) | JSJMUSIC 杰思國際娛樂官方頻道 | manual override |
+| MENG JIA | Who's That Girl | [孟佳 Meng Jia - 她是誰（Who's That Girl）Official Music Video](https://youtu.be/JIyZy7iL078) | Banana Culture Music | manual override |
 | MEOVV | BODY | [MEOVV - ‘BODY’ PERFORMANCE VIDEO](https://youtu.be/yFGsw8phPn4) | THEBLACKLABEL | manual override |
 | MEOVV | BURNING UP | [MEOVV\(미야오\) - ‘BURNING UP’ M/V](https://youtu.be/hlULtigNNao) | THEBLACKLABEL | manual override |
 | MEOVV | DDI RO RI | [MEOVV\(미야오\) - ‘띠로리 \(DDI RO RI\)’ M/V](https://youtu.be/aHM2RKeMaeM) | THEBLACKLABEL | manual override |
@@ -5034,6 +5455,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MINJE | Welcome Lover \+ Yellow | [\[MV\] MINJE\(민제\) \_ Welcome Lover \+ Yellow](https://youtu.be/MM4avrLdJSA) | 1theK \(원더케이\) | manual override |
 | MINKYUN & LEE CHAE YEON | Super Color | [\[MV\] 민균, 이채연 - Super Color \[스피릿 핑거스 \(Spirit Fingers\) OST Part.4\]](https://youtu.be/Sc00sJKrQeo) | VLENDING 블렌딩 | manual override |
 | MINNIE & SHUHUA | Burn Me Into the Light | [The Resurrected \| Burn Me Into the Light by i-dle MINNIE & SHUHUA \| Music Video \| Netflix](https://youtu.be/_NJfo6qnXq8) | Netflix | manual override |
+| MINNIE | Answer | [\[MV\] 민니 \(\(여자\)아이들\) - Answer I SBS 나의 완벽한 비서 \(Love Scout\) OST Part.7 \#나의완벽한비서 \#LOVESCOUT \#SBSCatch](https://youtu.be/3J_Ev390Q9Q) | SBS Catch | manual override |
 | MINNIE | Blind Eyes Red | [민니\(MINNIE\) - 'Blind Eyes Red' Official Music Video](https://youtu.be/8KpvPHcXr1c) | i-dle \(아이들\) ✔ |  |
 | MINNIE | Breath | [\[언젠가는 슬기로울 전공의생활 \(Resident Playbook\) OST Part 5\] 민니 \(MINNIE\) - 숨 \(Breath\) MV](https://youtu.be/sTNXFgl-US4) | STONE MUSIC | manual override |
 | MINNIE | Cherry Sky | [민니\(MINNIE\) - 'Cherry Sky' SPECIAL CLIP](https://youtu.be/jRkUik5EJwU) | i-dle \(아이들\) | manual override |
@@ -5060,6 +5482,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MINO | Victim | [\[쇼미더머니 4 Episode 6\] 송민호 \(MINO\) - Victim \+ 위하여 \(Feat. B-Free, Paloalto\) MV](https://youtu.be/6fHwT17P9P8) | STONE MUSIC | manual override |
 | MINO | Wild Boy | [\[MV\] Yoon Jong Shin, Kang Seung Yoon, MINO\(윤종신, 강승윤, 송민호\) \_ Wild Boy](https://youtu.be/edW5vixCvWU) | 1theK \(원더케이\) | manual override |
 | MINSEO & Paul Kim | 2cm | [\[MV\] MINSEO\(민서\) \_ 2cm \(Feat. Paul Kim\(폴킴\)\)](https://youtu.be/9Ps44WnACWU) | 1theK \(원더케이\) | manual override |
+| MINX | Love Shake | [\[MV\] 밍스\(MINX\) \_ Love Shake](https://youtu.be/iLXyoC2HRgY) | DREAMCATCHER COMPANY | manual override |
+| MINX | Why Did You Come To My Home? | [\[MV\] 밍스\(MINX\) \_ 우리 집에 왜 왔니? \(Why Did You Come To My Home?\)](https://youtu.be/wqiEAod0LYI) | DREAMCATCHER COMPANY | manual override |
+| MINYOUNG \(BBGIRLS\) | What're you doing tonight? | [민영 Minyoung \(BBGIRLS\) - 오늘 밤 뭐해? What′re you doing tonight? Official M/V](https://youtu.be/Fp2BBQ5WKK0) | GENIE MUSIC | manual override |
 | MINZY | ALL OF YOU SAY | [Minzy \(공민지\) - 'ALL OF YOU SAY' Music Video](https://youtu.be/v_TqpWGYXeI) | MUSICWORKSOFFICIAL | manual override |
 | MINZY | Calling | [MINZY \(공민지\) - Calling KOR ver. \(Official Lyric Video\)](https://youtu.be/zYcYlIas_ls) | MINZY TV | manual override |
 | MINZY | LOVELY | [공민지 \(MINZY\) - LOVELY MV](https://youtu.be/aI8LjixJn48) | STONE MUSIC | manual override |
@@ -5128,6 +5553,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MOMOLAND | Hug me | [\[MV\] MOMOLAND\(모모랜드\) \_ Hug me\(안아줘\) \(Tempted\(위대한 유혹자\) OST Part.1\)](https://youtu.be/O7NwSLV_A3o) | 1theK \(원더케이\) | manual override |
 | MOMOLAND | I'm So Hot | [\[MV\] MOMOLAND\(모모랜드\) \_ I'm So Hot](https://youtu.be/tsN-MkpiZB0) | 1theK \(원더케이\) | manual override |
 | MOMOLAND | JJan\! Koong\! Kwang\! | [\[MV\] MOMOLAND\(모모랜드\) \_ JJan\! Koong\! Kwang\!\(짠쿵쾅\)](https://youtu.be/sE3z5Wjcw7E) | 1theK \(원더케이\) | manual override |
+| MOMOLAND | Merry Go Round | [\[Special Video\] 모모랜드\(MOMOLAND\) “Merry Go Round”](https://youtu.be/H0o6qiVRr94) | MLD ENTERTAINMENT | manual override |
 | MOMOLAND | Ready Or Not | [모모랜드\(MOMOLAND\) "Ready Or Not" M/V](https://youtu.be/MsNH0qBoJQs) | MLD ENTERTAINMENT | manual override |
 | MOMOLAND | RODEO | [모모랜드 \(MOMOLAND\) - RODEO \[Music Video\]](https://youtu.be/f8mkCg5T2gE) | MOMOLAND \(모모랜드\) | manual override |
 | MOMOLAND | Starry Night | [\[Special Video\] MOMOLAND\(모모랜드\) \_ Starry Night](https://youtu.be/a9wtk92Ik_Q) | 1theK \(원더케이\) | manual override |
@@ -5140,6 +5566,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MONDAY \(Weeekly\) | Like A Star | [\[MV\] Monday\(먼데이\)\(Weeekly\) \_ Like A Star\(별처럼 니가 내려와\) \(Police University\(경찰수업\) OST Part.2\)](https://youtu.be/Xrmw_mqKEno) | 1theK \(원더케이\) | manual override |
 | Monday Kiz & Kim Na Young | Tears | [\[MV\] Monday Kiz\(먼데이 키즈\), Kim Na Young\(김나영\) \_ Tears\(눈물\)](https://youtu.be/5tK0lzkoMQ4) | 1theK \(원더케이\) | manual override |
 | Monday Kiz & Punch | Another Day | [\[MV\] 먼데이 키즈\(Monday Kiz\), 펀치\(Punch\) - Another Day \(tvN 호텔 델루나 OST Part.1 Hotel Del Luna\)](https://youtu.be/G6tW8eKUR1E) | 먼데이 키즈 Monday Kiz | manual override |
+| Monday Kiz, DK, YOO HWE SEUNG, BANG YEDAM & Woody | I Still Love You | [\[MV\] Monday Kiz, DK\(DECEMBE\), 유회승\(N.Flying\), 방예담, Woody\(우디\) - I Still Love You\(추억은 만남보다 이별에 남아\)](https://youtu.be/kNzoFebcn-k) | SUPER SOUND Bugs\! | manual override |
 | MONSTA X & Sebastian Yatra | Magnetic | [Monsta X, Sebastián Yatra - "Magnetic" \(Official Video\)](https://youtu.be/4DQlncYMCyw) | SebastianYatraVEVO | manual override |
 | MONSTA X | 5:14 \(Last Page\) | [\[몬채널\]\[S\] 몬스타엑스 \(MONSTA X\) - 5:14 \(Last Page\) Special Clip](https://youtu.be/T9_1eHBqtE0) | STARSHIP | manual override |
 | MONSTA X | All in | [\[MV\] 몬스타엑스 \(MONSTA X\) \_ 걸어 \(ALL IN\)](https://youtu.be/wNxPGbk-gwA) | STARSHIP and MONSTA X |  |
@@ -5160,7 +5587,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MONSTA X | For The Love Of It | [\[MV\] Monsta X – Pepsi For The Love Of It \(Korean Version\)](https://youtu.be/IPxSQTRLss0) | STARSHIP | manual override |
 | MONSTA X | GAMBLER | [MONSTA X 몬스타엑스 'GAMBLER' MV](https://youtu.be/yY13X0BKaUw) | STARSHIP and MONSTA X |  |
 | MONSTA X | glass half empty | [MONSTA X 몬스타엑스 'glass half empty' Lyric Video \(A Special Gift for 514\)](https://youtu.be/xtdn6mv0gCY) | MONSTA X | manual override |
+| MONSTA X | GOT MY NUMBER | [MONSTA X - GOT MY NUMBER](https://youtu.be/4f1o3_kvlHQ) | MONSTA X | manual override |
 | MONSTA X | growing pains | [MONSTA X 몬스타엑스 'growing pains' Self-cam MV](https://youtu.be/tUHmmMqV7pI) | STARSHIP | manual override |
+| MONSTA X | HAPPY WITHOUT ME | [MONSTA X - HAPPY WITHOUT ME](https://youtu.be/rMC5Y6C1KUY) | MONSTA X | manual override |
 | MONSTA X | heal | [MONSTA X 몬스타엑스 'heal' MV](https://youtu.be/2EFwncas9Z4) | STARSHIP | manual override |
 | MONSTA X | HERO | [\[Special Clip\] 몬스타엑스 \(MONSTAX\) - 히어로 \(HERO\) Rooftop Ver.](https://youtu.be/FZ9lJ5ctd0s) | STARSHIP | manual override |
 | MONSTA X | Honestly | [\[Special Clip\] MONSTA X\(몬스타엑스\)\_솔직히 말할까\(Honestly\)](https://youtu.be/L4g9VSimh3Q) | STARSHIP | manual override |
@@ -5177,6 +5606,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MONSTA X | Love Killa | [MONSTA X 몬스타엑스 'Love Killa' MV](https://youtu.be/-ToHbHcolfA) | STARSHIP and MONSTA X |  |
 | MONSTA X | MAGIC | [MONSTA X 몬스타엑스 'MAGIC' MV](https://youtu.be/QqqrJle7dRA) | STARSHIP | manual override |
 | MONSTA X | MIDDLE OF THE NIGHT | [Monsta X - MIDDLE OF THE NIGHT \(Official Video\)](https://youtu.be/hx4TOIy902E) | MONSTAXVEVO | manual override |
+| MONSTA X | MISBEHAVE | [MONSTA X - MISBEHAVE](https://youtu.be/8sajmUJsSWY) | MONSTA X | manual override |
 | MONSTA X | Monologue | [독백 \(Feat. GSoul\)](https://youtu.be/pxau8ulVE_I) | MONSTA X | manual override |
 | MONSTA X | N the Front | [MONSTA X 몬스타엑스 'N the Front' MV](https://youtu.be/ykFHzr0oVog) | STARSHIP and MONSTA X |  |
 | MONSTA X | NEWTON | [\[MV\] 몬스타엑스\(MONSTA X\) - NEWTON](https://youtu.be/TFk0M_Jhr_A) | STARSHIP | manual override |
@@ -5241,6 +5671,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | MOONBIN & SANHA \(ASTRO\) | WHO | [ASTRO 아스트로 문빈&산하 - WHO ​M/V](https://youtu.be/3QlnzXjc4oI) | fantagio 판타지오 ✔ |  |
 | MRSHLL & MIN \(miss A\) | RULL IT OUT | [MRSHLL & MIN - Rull it out \(Feat. Ugly Duck\)](https://youtu.be/8FD9nBOqlkE) | 더리얼민 | manual override |
 | Muzie & JO HYUN AH | Us Again | [뮤지, 조현아 \(어반자카파\) '우리 다시' Official MV](https://youtu.be/S5EONjSbBJQ) | BRANDNEW MUSIC | manual override |
+| N & Gong Won | 이 밤은 왜 | [\[로맨스의 절댓값 OST Part 3\] 차학연\(N\), 공원 - 이 밤은 왜](https://youtu.be/OPnEXsC6Cu0) | 스튜디오 마음C  | manual override |
 | N & Park | Why This Night | [\[MV\] 차학연\(N\), 공원 – 이 밤은 왜 / Official Music Video](https://youtu.be/LEYxeCri4fo) | SEOUL MUSIC / 서울뮤직 | manual override |
 | N & YEOEUN | Without You | [\[MV\] N\(엔\) \(VIXX\(빅스\)\) X YEOEUN\(여은\) \(MelodyDay\(멜로디데이\)\) \_ Without You\(니가 없는 난\) \(W OST Part.9\)](https://youtu.be/xn1Jk9w3Fjg) | 1theK \(원더케이\) | manual override |
 | N | 가장자리 | [\[MV\] 엔\(VIXX\) - 가장자리 \[붉은 달 푸른 해 OST Part.4\(Children Of Nobody OST Part.4\)\]](https://youtu.be/D-rgRBM6zuM) | VLENDING 블렌딩 | manual override |
@@ -5264,11 +5695,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | N.Flying | I Like You | [N.Flying \(엔플라잉\) '폭망 \(I Like You\)' MV](https://youtu.be/YDSSk-YaZ0s) | FNCEnt | manual override |
 | N.Flying | Into You | [N.Flying \(엔플라잉\) '네가 내 마음에 자리 잡았다 \(Into You\)' SPECIAL CLIP](https://youtu.be/Y6WPPJonNWA) | N.Flying \(엔플라잉\) | manual override |
 | N.Flying | Kick-Ass | [N.Flying -「Kick-Ass」Music Video](https://youtu.be/aVvSVMuR7KE) | N.Flying JAPAN | manual override |
+| N.Flying | Knock Knock | [N.Flying - 「Knock Knock –Japanese ver.-」Music Video](https://youtu.be/_o5QfuPdgpo) | NFlyingVEVO | manual override |
 | N.Flying | Leave It | [\[MV\] N.Flying\(엔플라잉\) \_ Leave It\(놔\)](https://youtu.be/BMRtx-4GXEk) | 1theK \(원더케이\) | manual override |
 | N.Flying | Let Me Show You | [\[아는 와이프 OST Part 4\] 엔플라잉 \(N.Flying\) - Let Me Show You MV](https://youtu.be/DWd-0zR6qrI) | STONE MUSIC | manual override |
 | N.Flying | LIKE A FLOWER | [\[MV\] N.Flying\(엔플라잉\) \_ LIKE A FLOWER\(꽃\)](https://youtu.be/B6fTdRyaRO0) | 1theK \(원더케이\) | manual override |
 | N.Flying | LIKE YOU | [\[MV\] YOON CHAE KYUNG\(윤채경\), CHA HUN \(N.Flying\)\(차훈 \(엔플라잉\)\) \_ LIKE YOU\(좋아\) \(카밍시그널 멍냥멍냥 OST\)](https://youtu.be/CTLs3Y0yb4g) | 1theK \(원더케이\) | manual override |
 | N.Flying | Lonely | [N.Flying \(엔플라잉\) - Lonely \(론리\) Music Video](https://youtu.be/D5BlM1NMP5c) | N.Flying \(엔플라잉\) | manual override |
+| N.Flying | LOVER | [\[Official\] '엔플라잉 - LOVER' Special Clip.1 \(Full ver.\)](https://youtu.be/Mvx8If7Tzk0) | 리본 프로젝트 - Re:born project | manual override |
 | N.Flying | Lupin | [N.Flying -「Lupin」Music Video](https://youtu.be/j1WsSJ9SFls) | N.Flying JAPAN | manual override |
 | N.Flying | Moonshot | [엔플라잉 \(N.Flying\) 'Moonshot' MV](https://youtu.be/aJX1rqwmlLw) | FNCEnt | manual override |
 | N.Flying | Oh really. | [N.Flying \(엔플라잉\) – 아 진짜요. \(Oh really.\) MV](https://youtu.be/kT3Swso1is0) | FNCEnt | manual override |
@@ -5289,6 +5722,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | N.Flying | The World Is Mine | [N.Flying -「The World Is Mine」Music Video](https://youtu.be/L9knGNACP-E) | N.Flying JAPAN | manual override |
 | N.Flying | Wanna Be | [N.Flying -「Wanna Be」Music Video](https://youtu.be/HLz6vsdf910) | N.Flying JAPAN | manual override |
 | N.Flying | Wonderful Night | [\[MV\] N.Flying\(엔플라잉\) \_ Wonderful Night\(아름다운 밤\)](https://youtu.be/qNFdA7NMfEc) | 1theK \(원더케이\) | manual override |
+| N.Flying | 너에게로 가는 길 | [엔플라잉 \(N.Flying\) - 너에게로 가는 길 \(영화 '동감' OST Part.1\)](https://youtu.be/1X4P8R5L5NQ) | TOON STUDIO | manual override |
 | Na Yoon Kwon & D.O. | If It Were Me | [\[Special Clip\] 나윤권\(Na Yoon Kwon\) & 도경수\(Doh kyung Soo\) - '나였으면'](https://youtu.be/tflr4ab-Bik) | S27M ENTERTAINMENT | manual override |
 | NakJoon & LUNA | Still | [NakJoon \(Bernard Park\) "Still \(Feat. LUNA\)" M/V](https://youtu.be/fcBh_tm8V-w) | JYP Entertainment | manual override |
 | NAM TAEHYUN | Anyone | [\[M/V\] 남태현 - Anyone](https://youtu.be/RkfPiB-WAJQ) | SUPER SOUND Bugs\! | manual override |
@@ -5333,6 +5767,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | NARSHA | GAME | [나르샤 \(NARSHA\) - GAME \(Feat. 버벌진트 \(Verbal Jint\)\) MV](https://youtu.be/yYEslPvr360) | STONE MUSIC | manual override |
 | NARSHA | Mamma Mia | [Narsha '맘마미아 Mama Mia'](https://youtu.be/5FLHSlnrNd0) | Brown Eyed Girls | manual override |
 | NARSHA | What Planet Are You From? | [\[MV\] Narsha\(나르샤\) - What Planet Are You From?\(어느 별에서 왔길래\)](https://youtu.be/Irc24QD1cQc) | SUPER SOUND Bugs\! | manual override |
+| Nasty Nasty | KNOCK | [\[MV\] Nasty Nasty\(네스티네스티\) \(KEVIN\(케빈\), KYEONG REE\(경리\), SO JIN\(소진\)\) \_  KNOCK\(노크\)](https://youtu.be/5MTNJALBXzs) | 1theK \(원더케이\) | manual override |
 | NATTY | NINETEEN | [나띠\(NATTY\) - ‘NINETEEN’ M/V](https://youtu.be/rQpWdm5zHOU) | STONE MUSIC | manual override |
 | NATTY | Teddy Bear | [나띠\(NATTY\) - ‘Teddy Bear’ M/V](https://youtu.be/FDAzLvAvrsA) | Official NT | manual override |
 | Naul | 1985 | [\[MV\] 나얼\(Naul\) - 1985](https://youtu.be/FS8yXEUxz7M) | 1theK \(원더케이\) | manual override |
@@ -5350,6 +5785,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | NAVI & K.Will | We Really Loved Each Other | [\[MV\] NAVI\(나비\) \_ 우리 정말 사랑했어요 \(WITH 케이윌\)](https://youtu.be/oYq0GbJuYHg) | 1theK \(원더케이\) | manual override |
 | NAYEON | ABCD | [NAYEON "ABCD" M/V](https://youtu.be/oUZttxRcPZw) | JYP Entertainment ✔ |  |
 | NAYEON | BABY ANGEL | [NAYEON “BABY ANGEL” M/V](https://youtu.be/0JQ9k6kcKVs) | JYP Entertainment | manual override |
+| NAYEON | Beyond | [Nayeon - 저 너머로 \(Beyond\) \(모아나 2 OST\) ft. Te Vaka](https://youtu.be/Kdubj6Rr-wE) | DisneyMusicKoreaVEVO | manual override |
 | NAYEON | BOY | [NAYEON “BOY” M/V](https://youtu.be/QrxDetnioXA) | JYP Entertainment | manual override |
 | NAYEON | Love Is Enough | [\[MV\] 나연 \(TWICE\) - 괜찮아 사랑이니까\(Love Is Enough\)  \| 오늘도 매진했습니다\(Sold Out On You\) OST part 7](https://youtu.be/bcAp9yicW7M) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
 | NAYEON | MEEEEEE | ["MEEEEEE \(NAYEON\)" Lyric Video](https://youtu.be/16_2Z--YW7s) | JYP Entertainment | manual override |
@@ -5477,6 +5913,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | NCT WISH | Steady | [NCT WISH 엔시티 위시 'Steady' MV](https://youtu.be/IKlkZZv76Ho) | SMTOWN | manual override |
 | NCT WISH | Sticky | [NCT WISH 엔시티 위시 'Sticky' MV](https://youtu.be/Q120WlxVxdk) | SMTOWN | manual override |
 | NCT WISH | Surf | [NCT WISH 엔시티 위시 'Surf' MV](https://youtu.be/1pyO6oNmACs) | SMTOWN | manual override |
+| NCT WISH | To the End of This World | [\[MV\] NCT WISH - 이 세상 끝까지 I SBS 우주메리미 \(Would You Marry Me?\) OST Part.3 \#우주메리미 \#SBSCatch](https://youtu.be/Z2oWlJqbyyI) | SBS Catch | manual override |
 | NCT WISH | WISH | [NCT WISH 엔시티 위시 'WISH \(Japanese Ver.\)' MV](https://youtu.be/ZgrEZmAgzM8) | SMTOWN | manual override |
 | NCT WISH | Wishful Winter | [NCT WISH 엔시티 위시 'Wishful Winter' MV](https://youtu.be/NAhEwvI9TGE) | SMTOWN | manual override |
 | NCT WISH | YO-I-DON\! | [NCT WISH 엔시티 위시 'YO-I-DON\!' MV](https://youtu.be/E1d8dVSs0Bg) | SMTOWN | manual override |
@@ -5529,11 +5966,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | NICHKHUN | Story of... | [NICHKHUN \(From 2PM\) 「Story of... \(Japanese ver.\)」 Music Video](https://youtu.be/wvIXR_nn4WY) | 2PM Japan Official YouTube Channel | manual override |
 | NICHKHUN | Umbrella | [NICHKHUN \(From 2PM\) "Umbrella" M/V](https://youtu.be/FfoMjZ4tgaM) | 2PM | manual override |
 | NICOLE | 5\! 6\! 7\! 8\! | [\[MV\] Nicole\(니콜\) \_ 5\!6\!7\!8\!](https://youtu.be/YZCsHQnUo_s) | 1theK \(원더케이\) | manual override |
+| NICOLE | DON'T STOP | [ニコル  \`DON'T STOP\`  \(MUSIC VIDEO\)](https://youtu.be/5f02iYZyFpE) | Victor K-POP | manual override |
 | NICOLE | Gravity | [NICOLE「Gravity」Music Video](https://youtu.be/oqmWODiEsgQ) | dreamusic | manual override |
 | NICOLE | Lost | [KARA Nicole\(니콜\) - LOST \(로스트\)　\(feat.2AM진운\)](https://youtu.be/GXuUiyMvIJw) | KARA Official | manual override |
 | NICOLE | MAMA | [니콜 \(Nicole\) -  MAMA MV](https://youtu.be/JLw2pnZEKeY) | STONE MUSIC | manual override |
 | NICOLE | Mysterious | [\[MV\] Nicole\(니콜\) \_ Mysterious](https://youtu.be/ceieHmOrZZw) | 1theK \(원더케이\) | manual override |
 | NICOLE | Selfish | [NICOLE 「Selfish」Music Video](https://youtu.be/Ua-vzscoIbw) | dreamusic | manual override |
+| NICOLE | Something Special | [ニコル 'Something Special'  \(MUSIC VIDEO\)](https://youtu.be/-Wax11lTKvI) | Victor K-POP | manual override |
 | NICOLE | YOU.F.O | [Nicole\(니콜\) - YOU.F.O Music Video](https://youtu.be/q_NA3zbjTyw) | JWK Entertainment | manual override |
 | NINA | Why | [\[MV\] NINA\(니나\) \_ Why \(Korean Ver.\)](https://youtu.be/_2eH8PvM8UA) | 1theK \(원더케이\) | manual override |
 | NINGNING | Count On Me | [\[야한\(夜限\) 사진관 OST Part 1\] 닝닝 \(NINGNING\) - Count On Me MV](https://youtu.be/sihjz9TcbW8) | STONE MUSIC | manual override |
@@ -5548,6 +5987,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | NiziU | COCONUT | [NiziU\(니쥬\) 2nd Album「COCONUT」M/V](https://youtu.be/RRUa9HqURPs) | JYP Entertainment | manual override |
 | NiziU | Dear･･･ | [NiziU\(니쥬\)「Dear･･･」M/V](https://youtu.be/59dVIJn0q78) | NiziU Official | manual override |
 | NiziU | Fairy Magic | [NiziU「Fairy Magic」Performance Video](https://youtu.be/dB9ycVl1NMU) | NiziU Official | manual override |
+| NiziU | Happy day | [NiziU「Happy day」Special Video \(Xmas ver.\)](https://youtu.be/Z3V0kY3bZZw) | NiziU Official | manual override |
 | NiziU | HEARTRIS | [NiziU\(니쥬\) "HEARTRIS" M/V](https://youtu.be/gRfDY9WrGwk) | JYP Entertainment | manual override |
 | NiziU | Jolly Jolly | [NiziU\(니쥬\) "Jolly Jolly" M/V](https://youtu.be/AE8HrVUTqaU) | JYP Entertainment | manual override |
 | NiziU | LOVE LINE | [NiziU\(니쥬\) "LOVE LINE \(운명선\)" M/V](https://youtu.be/RkPj6AnKm0Y) | JYP Entertainment | manual override |
@@ -5644,6 +6084,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | OH HAYOUNG | GIRLS | [Hayoung - GIRLS MV](https://youtu.be/qCBqOgBaGpA) | STONE MUSIC | manual override |
 | OH HAYOUNG | I'm fine | [\[Official 영혼수선공 OST Part.1 MV\] 오하영\(Apink\) - I'm fine l OH HAYOUNG - I'm fine l 에이핑크l 드라마 OST l 뮤직비디오](https://youtu.be/loBfWFjm4zQ) | 비비 플레이리스트 BB Playlist  | manual override |
 | OH HAYOUNG | Someday | [Hayoung - Someday Lyric Video](https://youtu.be/JcxMuFMr6Vk) | STONE MUSIC | manual override |
+| OH HYUK & CIFIKA | MOMOM | [\[MV\] OHHYUK, CIFIKA\(오혁, 씨피카\) \_ MOMOM\(몸마음\)](https://youtu.be/S5yMSI1LT0Q) | HYUKOH | manual override |
 | OH HYUK | A Little Girl | [\[응답하라 1988 Part 3\] 오혁 \(OH HYUK\) - 소녀 \(A Little Girl\) MV](https://youtu.be/bLoO0FSXncg) | STONE MUSIC | manual override |
 | OH HYUK | Golden Goat | [\[MV\] 오혁-Golden Goat \[배드파파 OST Part.2\(Badpapa OSt Part.2\)](https://youtu.be/DS3wFeeyS5U) | VLENDING 블렌딩 | manual override |
 | OH MY GIRL | Bara Bam | [\[MV\] OH MY GIRL\(오마이걸\) \_ Bara Bam\(바라밤\)](https://youtu.be/Q9uj41yLSFY) | 1theK \(원더케이\) | manual override |
@@ -5700,6 +6141,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ONEW | Way | [\[STATION\] 온유 \(ONEW\) X 펀치 \(Punch\) '별 하나 \(Way\)' Lyric Video](https://youtu.be/hIU0ICjNsS4) | SMTOWN | manual override |
 | ONEW | Winner | [온유 ONEW 'Winner' M/V](https://youtu.be/tS48SnvPFI0) | 온유 ONEW | manual override |
 | ONEW | 그림자 | [\[MV\] 온유 \(ONEW\) - 그림자 \[이별유예, 일주일 OST Part.3 \(A Week Before Farewell OST Part.3\)\]](https://youtu.be/UWZGjf9h9xQ) | VLENDING 블렌딩 | manual override |
+| ONEW | 다정한 봄에게 | [\[너는 나의 봄\] OST Part 7 온유 \(ONEW\)  - 다정한 봄에게 M/V](https://youtu.be/TvZXQ2kjuVU) | 스튜디오 마음C  | manual override |
 | ONEW | 만세 | [온유 ONEW '만세' M/V](https://youtu.be/Bgpcm9HbqS0) | 온유 ONEW | manual override |
 | ONEW | 월화수목금토일 | [온유 ONEW '월화수목금토일' Special Clip](https://youtu.be/Ewp7t_llpSQ) | 온유 ONEW | manual override |
 | ONEW | 착각 | [온유 ONEW '착각' MV](https://youtu.be/z_Y932BHvUE) | 온유 ONEW | manual override |
@@ -5752,6 +6194,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | P1Harmony | Wednesday Girl | [P1Harmony \(피원하모니\) - ‘Wednesday Girl’ SPECIAL CLIP](https://youtu.be/tbN9LQ-rb4g) | P1Harmony | manual override |
 | Pabllo Vittar & NMIXX | MEXE | [Pabllo Vittar, NMIXX - MEXE \(Official Music Video\)](https://youtu.be/0zgJgsbcAN8) | Pabllo Vittar | manual override |
 | Padi, SOLE & MINO | LEMON | [\[SUB\] 페디\(Padi\) - 'LEMON \(Feat. SOLE, MINO\)' M/V](https://youtu.be/OCTSzRyMu3U) | Amoeba Culture \(아메바컬쳐\) | manual override |
+| PANTHEPACK | BUZZ | [PANTHEPACK - BUZZ \(Official Music Video\)](https://youtu.be/n_MzbLB9wpE) | TEAM WANG records | manual override |
+| PANTHEPACK | Gut Feeling | [PANTHEPACK - Gut Feeling \(Official Music Video\)](https://youtu.be/tDjOw3qwO60) | TEAM WANG records | manual override |
+| PANTHEPACK | Pull Up | [PANTHEPACK - Pull Up \(Official Music Video\)](https://youtu.be/TLkll86FKJQ) | TEAM WANG records | manual override |
+| PANTHEPACK | Shanghai Dream | [PANTHEPACK - Shanghai Dream \(Official Visualizer\)](https://youtu.be/MJOzh-GD-8o) | TEAM WANG records | manual override |
+| PANTHEPACK | Too Many | [PANTHEPACK - Too Many \(Official Visualizer\)](https://youtu.be/T5kGtNWALis) | TEAM WANG records | manual override |
 | Parc Jae Jung & MARK | Lemonade Love | [\[STATION\] 박재정 X 마크 'Lemonade Love' MV](https://youtu.be/wFPd3eN64mc) | SMTOWN | manual override |
 | PARC JAE JUNG & SULLYOON | Always | [\[MV\] Parc Jae Jung\(박재정\), SULLYOON \(NMIXX\)\(설윤 \(NMIXX\)\) \_ Always\(지금 이대로만\)](https://youtu.be/x6peEfIQVGE) | 1theK \(원더케이\) | manual override |
 | PARK BOM | 4:44 | [\[M/V\] 박봄\(PARK BOM\) - 4시44분 \(feat. 휘인 of 마마무\(Wheein of MAMAMOO\)\)](https://youtu.be/uaAAG1e4mTc) | D-NATION | manual override |
@@ -5768,6 +6215,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | PARK BOM | To you I, to me you | [\[싱포레스트2 \(설레임\)\] 박봄 \(Park Bom\) - 너에게 난 나에게 넌 \(To you I, to me you\) MV](https://youtu.be/GjAfUEYIT5U) | STONE MUSIC | manual override |
 | PARK BOM | YOU AND I | [PARK BOM - YOU AND I M/V](https://youtu.be/64VZUNTmGQM) | 2NE1 | manual override |
 | PARK CHORONG | Don't You Know? | [박초롱 \(에이핑크\) \(PARK CHORONG \(Apink\)\) '모르시나요' MV \| Official](https://youtu.be/p4An4H8n5ic) | Dreamus Music | manual override |
+| PARK GUN WOOK & KIM TAE RAE | 솔직하지 못해서 | [ZEROBASEONE \(제로베이스원\) 박건욱 & 김태래 ‘솔직하지 못해서‘ ](https://youtu.be/LH3avcYcBms) | ZEROBASEONE | manual override |
+| PARK GUN WOOK | Day After Day | [ZEROBASEONE \(제로베이스원\) 박건욱 'Day After Day'](https://youtu.be/cPWa_Qjus90) | ZEROBASEONE | manual override |
+| PARK GUN WOOK | Placebo | [ZEROBASEONE \(제로베이스원\) 박건욱 ‘Placebo’](https://youtu.be/0dGB3fS0MXg) | ZEROBASEONE | manual override |
 | PARK GYURI | Daydream | [KARA KyuRee\(박규리\) - 백일몽 \(白日夢\)](https://youtu.be/kxkndG0WG3A) | KARA Official | manual override |
 | PARK GYURI | The Little Prince | [\[MV\] Park Gyu Ri\(박규리\)\(KARA\), From The Airport\(프럼 디 에어포트\) \_ The Little Prince\(어린왕자\)](https://youtu.be/kwP7jplJY5Y) | 1theK \(원더케이\) | manual override |
 | PARK GYURI | 운명을 깨고 | [대풍수 OST Part.1\_박규리 \(카라\)\_01 운명을 깨고](https://youtu.be/JadfH431QMk) | DanalEntertainment | manual override |
@@ -5836,19 +6286,24 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | PARK WOO JIN | STAMINA | [\[MV\] PARK WOO JIN\(박우진\) \_ STAMINA](https://youtu.be/0w0gvFOzsog) | 1theK \(원더케이\) | manual override |
 | PARK WOO JIN | SYNCOPATION | [박우진\(PARK WOO JIN\) ‘SYNCOPATION’ M/V](https://youtu.be/bmRib_VCYKY) | 박우진 \(PARK WOO JIN\) | manual override |
 | PARK WOO JIN | Top Tier | [박우진 \(PARK WOO JIN\) 'Top Tier' M/V](https://youtu.be/8JEaDnxMmE8) | BRANDNEW MUSIC | manual override |
+| PARK YONG IN | Love again? | [\[MV\] Park Yongin\(박용인\) \_ Love again? \(다시 사랑할까요\) \(Divorcelaywer\(이혼 변호사는 연애중\) OST Part. 1\)](https://youtu.be/MoWk18x5bRw) | 1theK \(원더케이\) | manual override |
 | PARK YU CHUN | 153cm | [PARK YUCHUN 「153cm」Music Video 《4K》](https://youtu.be/EOUMmnsGphE) | KIZUNA Entertainment World Inc | manual override |
 | PARK YU CHUN | How Much Love Do You Have In Your Wallet | [\[MV\] 박유천\(PARK YU CHUN\) \_ 당신의 지갑에는 얼마의 사랑이 있나요.\(How Much Love Do You Have In Your Wallet\)](https://youtu.be/JhllTPvlyjE) | 1theK \(원더케이\) | manual override |
 | PARK YU CHUN | MOON | [PARK YUCHUN「MOON」Music Video\(4K\)](https://youtu.be/LPsOeGS1qYQ) | Melvista Record 公式 YOUTUBE チャンネル | manual override |
 | PARK YU CHUN | Slow dance | [\[MV\] PARK YU CHUN\(박유천\) \_ Slow dance](https://youtu.be/a6dO_o5PmI0) | 1theK \(원더케이\) | manual override |
+| PARK YU CHUN | 時計 | [MV「時計」　〜from JAPAN MINI ALBUM「Where I Walk」〜](https://youtu.be/uPkIXNuJFf4) | DIAMOND MUSIC | manual override |
 | Paul Blanco & Heize | On my mind | [\[환승연애3 OST Part 1\] Paul Blanco, 헤이즈 \(Heize\) - 예고 없이 \(On my mind\) MV](https://youtu.be/gTNAsvldqeo) | STONE MUSIC | manual override |
+| Paul Blanco & Heize | 예고 없이 | [Paul Blanco , 헤이즈 \(Heize\) - 예고 없이 \(환승연애3 OST Part1\)｜\#세로듣는노래｜\#환승연애 \#OST｜ Stone Music Playlist](https://youtu.be/9ehxjV9wRpE) | STONE MUSIC | manual override |
 | Paul Kim & 10CM | In Summer | [폴킴 \(Paul Kim\) X 십센치 \(10CM\) - 여름안에서](https://youtu.be/NjHYwrVktyM) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim & CHUNG HA | Loveship | [\[MV\] Paul Kim\(폴킴\), CHUNG HA\(청하\) \_ Loveship](https://youtu.be/dM5gMsePq-o) | 1theK \(원더케이\) | manual override |
+| Paul Kim & Han Ji Min | Next stop heart | [폴킴, 한지민 '한 정거장 더 가서 내릴래요 \(Next stop heart\)' \| MV](https://youtu.be/ssYjJVeX7_E) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim & YUQI | Have A Good Time | [폴킴, 우기 \(YUQI\) 'Have A Good Time' \| MV](https://youtu.be/-F9zsez4vRA) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | A Snowy Night | [폴킴 \(Paul Kim\) - 눈 \[가사 비디오\]](https://youtu.be/uoYbKPZeZBs) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | About You | [폴킴 \(Paul Kim\) - 너에 대하여 \(About You\) \(나쁜엄마 OST Part.3\) \[Music Video\]](https://youtu.be/MFtZbSzTtL0) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | Paul Kim | Additional | [\[MV\] Paul Kim\(폴킴\) \_ Additional](https://youtu.be/8mbtXoil3po) | 1theK \(원더케이\) | manual override |
 | Paul Kim | After Summer | [폴킴 \(Paul Kim\) - 찬란한 계절 \[Music Video\]](https://youtu.be/87E6ES3OtHI) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Always With You | [\[지리산 OST \| MV \] Part.9 폴킴 - 늘 곁에서 지금처럼 \(Always With You\) \(Official\)](https://youtu.be/xhJxnlFsO48) | 에이스토리 ASTORY | manual override |
+| Paul Kim | Beyond the sunset | [폴킴 \(Paul Kim\) - 지금 이대로도 좋아 \(Beyond the sunset\) \| 덕마니 Lyric Video](https://youtu.be/ZcFpBF-G4qY) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | Big heart | [폴킴 \(Paul Kim\) - 마음 \(Song Ver.\)  \[Official Video\]](https://youtu.be/LOZ3HJIrtk8) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Bruising | [폴킴 \(Paul Kim\) - 투성이 \[가사비디오\]](https://youtu.be/bB0eOK-HRlg) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | But I'll Miss You | [\[MV\] Paul Kim\(폴킴\) \_ But I'll Miss You\(우리 만남이\)](https://youtu.be/FEI_imQ1Eaw) | 1theK \(원더케이\) | manual override |
@@ -5856,6 +6311,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Paul Kim | Christmas Love | [\[MV\] Paul Kim\(폴킴\) \_ Christmas Love \[\#Dearmuse \#201512 \#PinkRibbon\]](https://youtu.be/vDMaBGJtiEc) | 1theK \(원더케이\) | manual override |
 | Paul Kim | Coffee With Me | [\[MV\] Paul Kim\(폴킴\) \_ Coffee With Me\(커피한잔할래요\)](https://youtu.be/l7PgoVBZpc8) | 1theK \(원더케이\) | manual override |
 | Paul Kim | dear my Love | [폴킴 \(Paul Kim\) - 내 사랑 \[가사 비디오\]](https://youtu.be/SRy9BQ1xT5o) | 뉴런뮤직 neuron music | manual override |
+| Paul Kim | Don't be mad | [폴킴 \(Paul Kim\) '화 좀 풀어봐 \(Don't be mad\)' \| MV](https://youtu.be/Inkr9_3arto) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | DooWap | [폴킴 \(Paul Kim\) - 너란 주의보 \[Music Video\]](https://youtu.be/49RpkZbI_YM) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Dream | [\[더 킹 : 영원의 군주 OST Part 8\] 폴킴 \(Paul Kim\) - Dream MV](https://youtu.be/TI7faxoSRcA) | STONE MUSIC | manual override |
 | Paul Kim | empty | [\[MV\] Paul Kim\(폴킴\) \_ empty\(허전해\)](https://youtu.be/Y99b-ITzPU4) | 1theK \(원더케이\) | manual override |
@@ -5863,6 +6319,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Paul Kim | Everything will be fine | [\[MV\] Paul Kim\(폴킴\) - Everything will be fine\(괜찮을거예요\)](https://youtu.be/it1mCwPd55A) | SUPER SOUND Bugs\! | manual override |
 | Paul Kim | Ex | [\[MV\] Paul Kim\(폴킴\) \_ Ex](https://youtu.be/2rEMNLhYqAM) | 1theK \(원더케이\) | manual override |
 | Paul Kim | Fallin' | [폴킴 \(Paul Kim\) - Fallin' \(feat.일리닛\) \[가사 비디오\]](https://youtu.be/A1oQ6htI1cU) | 뉴런뮤직 neuron music | manual override |
+| Paul Kim | Game | [Paul Kim\(폴킴\)\_'Game' Lyric Video](https://youtu.be/YwjnKpZGLLk) | 1theK \(원더케이\) | manual override |
 | Paul Kim | Gloomy Sunday | [폴킴 \(Paul Kim\) - Gloomy Sunday \[Music Video\]](https://youtu.be/3aGcUNkXrbM) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Good Person | [폴킴 \(Paul Kim\) - 좋은 사람 \[가사 비디오\]](https://youtu.be/hI0UBcN-FJI) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Goodbye Days | [폴킴 \(Paul Kim\) - Goodbye Days \[가사 비디오\]](https://youtu.be/FroC-2yqobQ) | 뉴런뮤직 neuron music | manual override |
@@ -5876,8 +6333,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Paul Kim | I Remember \(yours\) | [폴킴 \(Paul Kim\) '난 기억해 \(yours\)' \| MV](https://youtu.be/t20DdLZ8I7I) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | I Will Miss You | [폴킴 \(Paul Kim\) - 이별 \[가사 비디오\]](https://youtu.be/TUzQr4sCrL0) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Inexplicable | [폴킴 \(Paul Kim\) - 사랑 알 수 없나봐 \[가사 비디오\]](https://youtu.be/Tfyt8gDD12Q) | 뉴런뮤직 neuron music | manual override |
+| Paul Kim | Journey of the heart | [폴킴 \(Paul Kim\) - 마음의 여행 \(Journey of the heart\) \| 덕마니 Lyric Video](https://youtu.be/JGRMRazPhYY) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | Letter | [폴킴 \(Paul Kim\) - 편지 \[가사 비디오\]](https://youtu.be/JbMK5wmYsa0) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Like Yesterday | [폴킴 \(Paul Kim\) - 어제처럼 \[Official Video\]](https://youtu.be/3m2F8F7YSZc) | 뉴런뮤직 neuron music | manual override |
+| Paul Kim | Little Star | [\[Special Clip\] 폴킴 \(Paul Kim\) - Little Star](https://youtu.be/h4-EA_lLGso) | TOON STUDIO | manual override |
 | Paul Kim | Lost in the Woods | [폴킴 \(Paul Kim\) - Lost in the Woods \(겨울왕국2 OST\)](https://youtu.be/KfIFSJw65zc) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Love Letter | [\[MV\] Paul Kim\(폴킴\) \_ Love Letter\(사랑하는 당신께\)](https://youtu.be/Wy-OkbPj8hY) | 1theK \(원더케이\) | manual override |
 | Paul Kim | Love Me Hard | [폴킴 \(Paul Kim\) 'Love Me Hard' \| MV](https://youtu.be/21Y6QbOVof0) | 폴킴 Paul Kim Official | manual override |
@@ -5895,6 +6354,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Paul Kim | Premonition | [\[MV\] Paul Kim\(폴킴\) \_ Premonition\(느낌\)](https://youtu.be/TOUCh_lcjik) | 1theK \(원더케이\) | manual override |
 | Paul Kim | quarantine | [폴킴 \(Paul Kim\) - 집돌이 \[Music Video\]](https://youtu.be/_tYBbz_RDSI) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Rain | [폴킴 \(Paul Kim\) - 비 \[Music Video\]](https://youtu.be/Q0sGc0WUago) | 뉴런뮤직 neuron music | manual override |
+| Paul Kim | Really Really | [폴킴 \(Paul Kim\) 'っちゃめっちゃ会いたい \(Really Really\)' \| 덕마니 Lyric Video](https://youtu.be/AxjJm3hfsYk) | 폴킴 Paul Kim Official | manual override |
 | Paul Kim | Say You Love Me | [폴킴 \(Paul Kim\) - Say You Love Me \(Feat. 오늘\) \[가사 비디오\]](https://youtu.be/mNBQ8RQGBLk) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Spell | [폴킴 \(Paul Kim\) - Spell \[가사 비디오\]](https://youtu.be/KYIxu2YPvp8) | 뉴런뮤직 neuron music | manual override |
 | Paul Kim | Star | [폴킴 \(Paul Kim\) - Star \[Official Video\]](https://youtu.be/TPXxHen2VsU) | 뉴런뮤직 neuron music | manual override |
@@ -5913,6 +6373,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Paul Kim | Would you like a cup of coffee? | [\[MV\] Paul Kim\(폴킴\) \_ Would you like a cup of coffee?\(커피 한 잔 할래요\)](https://youtu.be/M7FtwJXfnMg) | 1theK \(원더케이\) | manual override |
 | Paul Kim | You Remember | [\[더 글로리 \(The Glory\) OST\] 폴킴 \(Paul Kim\) - 너는 기억한다 \(You Remember\) MV](https://youtu.be/8oR5Ztkvr-U) | STONE MUSIC | manual override |
 | Paul Kim | Zombie Loves Matcha | [폴킴 \(Paul Kim\) 'Zombie Loves Matcha' \| MV](https://youtu.be/zwhclhKvSXU) | 폴킴 Paul Kim Official | manual override |
+| Paul Kim | 내가 널 지켜줄게 | [\[MV\] 나의 완벽한 비서 OST Special Track '폴킴 - 내가 널 지켜줄게' \(Short Ver.\) 공개\! \#나의완벽한비서 \#LOVESCOUT \#SBSCatch](https://youtu.be/aCKP5Mvp5Wc) | SBS Catch | manual override |
 | Paul Kim | 君をメロディにしてみたよ | [ポール・キム \(Paul Kim\) '君をメロディにしてみたよ' \| MV](https://youtu.be/cjUFdHPhykU) | Paul Kim Japan Official | manual override |
 | Paul Kim, Heize & Peakboy | 눈치 | [\[Special Clip\] 폴킴\(Paul Kim\), 헤이즈\(Heize\), 픽보이\(Peakboy\) - 눈치](https://youtu.be/pZmWl_q2Sqs) | SUPER SOUND Bugs\! | manual override |
 | paulkyte & Young K | Even if I'm dying | [paulkyte \(폴카이트\) - Even if I’m dying \(feat. Young K \(DAY6\)\) MV](https://youtu.be/fct9sDdzPpU) | STONE MUSIC | manual override |
@@ -5929,6 +6390,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | PENTAGON | Beautiful | [PENTAGON\(펜타곤\) - 'Beautiful \(Prod. by 정일훈 of BTOB\)' Music Clip](https://youtu.be/RscLqJOUSg0) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | PENTAGON | Can You Feel It | [\[MV\] PENTAGON\(펜타곤\) \_ Can You Feel It\(감이 오지\)](https://youtu.be/5_Dz-hOiZUE) | 1theK \(원더케이\) | manual override |
 | PENTAGON | Cerberus \(Song By Yuto, Kino, Wooseok\) | [펜타곤\(PENTAGON\) - 'Cerberus \(Song By 유토, 키노, 우석\)' Official Music Video](https://youtu.be/lhh5FzzQY38) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
+| PENTAGON | COSMO | [PENTAGON - 「COSMO」MUSIC VIDEO](https://youtu.be/IF7alX8aud0) | PENTAGONVEVO | manual override |
 | PENTAGON | Coward | [펜타곤\(PENTAGON\) - ‘겁쟁이’ Official Music Video](https://youtu.be/ZEjlls0-4Ag) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
 | PENTAGON | Critical Beauty | [\[MV\] PENTAGON\(펜타곤\) \_ Critical Beauty\(예뻐죽겠네\)](https://youtu.be/LsbWd6sVFeo) | 1theK \(원더케이\) | manual override |
 | PENTAGON | Daisy | [펜타곤\(PENTAGON\) - '데이지\(Daisy\)' Official Music Video](https://youtu.be/W7ZIz4w9Edo) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
@@ -5996,6 +6458,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Punch & Glabingo | Beautiful Beautiful | [\[최고의 한방 OST Part 1\] 펀치 \(Punch\) & GLABINGO \(글라빙고\) - Beautiful Beautiful MV](https://youtu.be/An0KNf70lHE) | STONE MUSIC | manual override |
 | Punch & Mad Clown | I Miss You | [펀치 \(Punch\), 매드 클라운 \(Mad Clown\) - 보고 싶단 말이야 \(I Miss You\) MV](https://youtu.be/B7KVmoGWgw8) | STONE MUSIC | manual override |
 | Punch & MOON BYUL | Say Yes | [\[MV\] Punch\(펀치\) \_ Say Yes \(Feat. Moon Byul\(문별\) of MAMAMOO\(마마무\)\)](https://youtu.be/WpLkJD5jKrQ) | 1theK \(원더케이\) | manual override |
+| Punch | Beautiful | [\[MV\] Punch\(펀치\) - Beautiful \(ENG SUB.\) \| 🤝Good Partner 굿파트너 OST](https://youtu.be/TxoaiMzUoz8) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Punch | BOM BOM BOM | [\[MV\] Punch\(펀치\) \_ BOM BOM BOM\(봄봄봄\) \(At a Distance, Spring is Green\(멀리서 보면 푸른 봄\) OST Part.1\)](https://youtu.be/tPQT7wEat2I) | 1theK \(원더케이\) | manual override |
 | Punch | Breeze | [\[MV\] 펀치 \(feat. 그리\(GREE\)\) - Breeze \[열혈사제 OST Part.2\(The Fiery Priest OST Part.2\)\]](https://youtu.be/EpnnQc3g8jY) | VLENDING 블렌딩 | manual override |
 | Punch | Bye Bye | [\[MV\] 펀치\(Punch\) - Bye Bye \| 우리들의 블루스\(Our Blues\) OST Part 9](https://youtu.be/oV62O-jaYU4) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
@@ -6013,6 +6476,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Punch | Love me | [\[MV\] Punch\(펀치\) \_ Love me\(널 사랑했던 한 사람\) \(Do You Like Brahms?\(브람스를 좋아하세요?\) OST Part.4\)](https://youtu.be/k3mGnW0Pt48) | 1theK \(원더케이\) | manual override |
 | Punch | Memory | [펀치 \(Punch\) - 이 밤이 가면 그대 올까요 \(Memory\) MV](https://youtu.be/Tr99dbaqU6E) | STONE MUSIC | manual override |
 | Punch | My everything | [\[MV\] Punch\(펀치\) \_ My everything\(안녕 내 전부였던 너\)](https://youtu.be/WZ-fe6LWx6E) | 1theK \(원더케이\) | manual override |
+| Punch | Reset | [\[MV\] Punch\(펀치\) - Reset \(ENG SUB.\) \| 🫱🏻‍🫲🏻Good Partner 2 굿파트너2 OST](https://youtu.be/enzf7dnP60c) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Punch | Run Far Away | [\[멱살 한번 잡힙시다 OST Part 3\] 펀치 \(Punch\) - Run Far Away MV](https://youtu.be/qy7oy1OBuZw) | STONE MUSIC | manual override |
 | Punch | Say hello | [\[MV\] Punch\(펀치\) \_ Say hello\(안부\)](https://youtu.be/IFhx_E_Y2lg) | 1theK \(원더케이\) | manual override |
 | Punch | Sometimes | [\[MV\] Punch\(펀치\) \_ Sometimes\(가끔 이러다\)](https://youtu.be/fJubafP3IMI) | 1theK \(원더케이\) | manual override |
@@ -6023,6 +6487,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Punch | When My Loneliness Calls You | [\[STATION\] 펀치 \(Punch\) '나의 외로움이 널 부를 때' MV](https://youtu.be/DkHibG4Ox4s) | SMTOWN | manual override |
 | Punch | Yesterday | [\[MV\] Punch\(펀치\) \_ Yesterday\(그때의 우리\)](https://youtu.be/GFAGNbyBKbc) | 1theK \(원더케이\) | manual override |
 | Punch | 아름다운 날들이여 사랑스런 눈동자여 | [\[MV\] 펀치 \(Punch\) - 아름다운 날들이여 사랑스런 눈동자여  \| 오늘도 매진했습니다\(Sold Out On You\) OST part 11](https://youtu.be/CN-OCSAYI2A) | 냠냠엔터테인먼트 YAMYAM ENTERTAINMENT | manual override |
+| Punch | 어떤 날도, 어떤 말도 | [\[최초 공개\] 펀치 \(Punch\) - 어떤 날도, 어떤 말도 \(영화 '여름날 우리'\)](https://youtu.be/IQQYLoTLrNo) | TOON STUDIO | manual override |
 | punchnello & Crush | CORONA | [\[MV\] PUNCHNELLO - CORONA \(Feat. CRUSH\)](https://youtu.be/Cs9VB2CzDiE) | SEOUL MUSIC / 서울뮤직 | manual override |
 | punchnello & Yerin Baek | doodle | [펀치넬로 \(punchnello\) - '낙서 \(Feat. 백예린\) \(Prod. by WOOGIE\)' Official MV \(ENG/CHN\)](https://youtu.be/BwhK8YwKrZk) | AOMGOFFICIAL | manual override |
 | punchnello, Crush & PENOMECO | Blue Hawaii | [펀치넬로 \(punchnello\) - Blue Hawaii \(Feat. Crush, PENOMECO\) \(Prod. by 0channel\) Official Music Video](https://youtu.be/TkazWUjYfdE) | AOMGOFFICIAL | manual override |
@@ -6038,6 +6503,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | PURPLE KISS | Pretty Psycho | [퍼플키스\(PURPLE KISS\) 'Pretty Psycho' Performance Video](https://youtu.be/wUuruvYbp14) | PURPLE KISS | manual override |
 | PURPLE KISS | Sweet Juice | [퍼플키스\(PURPLE KISS\) 'Sweet Juice' MV](https://youtu.be/WFqGKa6p1V8) | PURPLE KISS | manual override |
 | PURPLE KISS | Zombie | [퍼플키스\(PURPLE KISS\) 'Zombie' MV](https://youtu.be/-UroBRG1rY8) | PURPLE KISS | manual override |
+| QBS | 風のように | [QBS - 「風のように」Music Video](https://youtu.be/N00-XpcmQWI) | QBSVEVO | manual override |
 | QWER | Blue Whale | [QWER '흰수염고래\(Blue Whale\)' Official Special Clip](https://youtu.be/h_S_Un3YoFo) | QWER | manual override |
 | QWER | CEREMONY | [QWER 'CEREMONY' Official MV](https://youtu.be/A8d2Gx91zwk) | QWER | manual override |
 | QWER | Dear | [QWER '눈물참기' Official MV](https://youtu.be/pifz9JH1Re8) | QWER | manual override |
@@ -6060,6 +6526,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RAIN & SOYOU | Beginning | [\[MV\] 비\(RAIN\) X 소유\(SOYOU\) - 시작할까, 나](https://youtu.be/Pot72yWrtPU) | STARSHIP | manual override |
 | Rain | 30SEXY | [\[MV\] RAIN\(비\) \_ 30SEXY](https://youtu.be/DIDYpFGDBDI) | 1theK \(원더케이\) | manual override |
 | Rain | Bad Man | [RAIN \(비\) - Bad Man \(나쁜 남자\) \(Official Music Video\)](https://youtu.be/Lfgg_AVzyIg) | JYP Entertainment | manual override |
+| Rain | Be Here | [RAIN/Bi\] 141029 Movie '로수홍안\(露水红颜\)' 주제곡 MV 'Be Here'](https://youtu.be/_1WojFgyIDg) | RAIN's Official Channel | manual override |
 | Rain | Busan Woman | [비 \(Rain\) - 부산여자 \(Busan Woman\) MV](https://youtu.be/rnxZkCL26bk) | STONE MUSIC | manual override |
 | Rain | DOMESTIC | [비\(RAIN\) X SMF - DOMESTIC \(팔각정\) MV](https://youtu.be/3P8GqaecZJg) | The CHOOM \(더 춤\) | manual override |
 | Rain | Feel It | [RAIN - Feel It \(너야\) Official MV](https://youtu.be/QiQJxMQ6TMU) | RAIN's Official Channel | manual override |
@@ -6099,6 +6566,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RAINA | You End, And Me | [\[MV\] Raina\(레이나\) \_ You End, And Me\(장난인거 알아\) \(Feat. Kanto\(칸토\) Of TROY\)](https://youtu.be/EwiNWI-glBA) | 1theK \(원더케이\) | manual override |
 | RAINA | 그때 우리처럼 | [레이나\(Raina\) - 그때 우리처럼 \[Music Video\]](https://youtu.be/JlBRv5d4cjU) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | RAINA | 끝나지 않는 밤 | [레이나 \(Raina\) -  끝나지 않는 밤 \(미남당 OST\) \[Music Video\]](https://youtu.be/Hnc6cdqufUg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| RAINA | 너는 모르는 밤 | [\[MV\] 레이나 - 너는 모르는 밤 / Official Music Video](https://youtu.be/ydIEf2K2Wdc) | SEOUL MUSIC / 서울뮤직 | manual override |
 | RAINA | 널 사랑하나봐 | [레이나 - 널 사랑하나봐 \(Feat.안재우\)](https://youtu.be/_uUfu23TWb8) | 아임레이나 I'm Raina | manual override |
 | RAINA | 스치듯 다시 만나요 | [레이나 - 스치듯 다시 만나요\(Lyric Video\)](https://youtu.be/slTg4NDFXoU) | 아임레이나 I'm Raina | manual override |
 | RAINA, Ryu Sera, DALsooobin, Gayoung, Soyul & NADA | Finale | [\[MV\] Raina\(레이나\), Ryu Sera\(류세라\), DALsooobin\(달수빈\), Gayoung\(가영\), Soyul\(소율\), 나다, 정유진 \_ Finale](https://youtu.be/X9gqqQxFTOU) | 1theK \(원더케이\) | manual override |
@@ -6115,6 +6583,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RAVI | FLOWER GARDEN | [라비\(RAVI\) - '꽃밭\(FLOWER GARDEN\)' MV](https://youtu.be/8Q58Cu1iFgw) | GROOVL1N | manual override |
 | RAVI | KISS YOU | [라비\(RAVI\) - 'KISS YOU' MV](https://youtu.be/amTyyFoyRrI) | GROOVL1N | manual override |
 | RAVI | LIMITLESS | [라비\(RAVI\) - LIMITLESS \(Feat. Sik-K, Xydo\)\(Prod. YUTH\) Official M/V](https://youtu.be/KE-8K4nUP1I) | GROOVL1N | manual override |
+| RAVI | MOVE | [\[Mixtape\] 라비\(Ravi\) - MOVE \(prod. by Ravi\)](https://youtu.be/arv3dETL_rM) | RealVIXX | manual override |
+| RAVI | NIRVANA | [라비\(Ravi\) - NIRVANA \(Feat. 박지민\) \+ ALCOHOL REMIX Official M/V](https://youtu.be/qmJL2_9BscM) | RealVIXX | manual override |
 | RAVI | PARADISE | [라비\(RAVI\) - PARADISE\(Feat. 하성운\) Official M/V](https://youtu.be/XNVK2nG8aMU) | GROOVL1N | manual override |
 | RAVI | REVOIR | [라비\(RAVI\) - REVOIR MV](https://youtu.be/96ISqpO6ySg) | GROOVL1N | manual override |
 | RAVI | ROCKSTAR | [라비\(RAVI\) - ROCKSTAR \(Feat. 팔로알토\(Paloalto\)\)\(Prod. YUTH\) Official M/V](https://youtu.be/jHf8EXC5rd8) | GROOVL1N | manual override |
@@ -6122,9 +6592,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RAVI | STILL NIRVANA | [라비\(RAVI\) - STILL NIRVANA \(Feat. 김하온\(HAON\), Xydo\(시도\)\)\(Prod. PUFF\) Official M/V](https://youtu.be/5JPGujmFbis) | GROOVL1N | manual override |
 | RAVI | TUXEDO | [라비\(RAVI\) - 'TUXEDO' Official M/V](https://youtu.be/oURt9tYjGwE) | RealVIXX | manual override |
 | RAVI | VIRUS | [라비\(RAVI\) - 'VIRUS \(feat. JUSTHIS\)' MV](https://youtu.be/WBaw6AFdCUk) | GROOVL1N | manual override |
+| RAVI | Who are U | [\[Mixtape\] 라비\(Ravi\) - Who are U \(Feat.Superbee\)](https://youtu.be/jdTJymqNo5o) | RealVIXX | manual override |
 | RAVI | WINNER | [라비\(RAVI\) - 'WINNER \(feat. ASH ISLAND\)' MV](https://youtu.be/mjeanZhmAlU) | GROOVL1N | manual override |
 | RAVI | 범 | [라비\(RAVI\) - '범\(Feat. Chillin Homie, Kid Milli\)' PERFORMANCE VIDEO](https://youtu.be/t8WM6I3XPBg) | GROOVL1N | manual override |
 | RAVI | 유행 지난 춤 | [라비\(RAVI\) - '유행 지난 춤' MV](https://youtu.be/pxORFT7kbI4) | GROOVL1N | manual override |
+| RAVI | 자각몽 | [\[Mixtape\] 라비\(Ravi\) - 자각몽 \(Feat. MICRODOT\) \(prod. by Ravi\)](https://youtu.be/rNjCOlr2gaY) | RealVIXX | manual override |
+| RAVI | 착한 여자 | [\[Mixtape\] 라비\(Ravi\) - 착한 여자 \(feat. 한해, Soulman\) \(prod. by Ravi\)](https://youtu.be/UhwwtRTOmb4) | RealVIXX | manual override |
 | RAVI, Cold Bay & Xydo | FASHIONABLE | [라비\(RAVI\), Cold Bay\(콜드베이\), Xydo\(시도\) - FASHIONABLE \(Prod. GXXD\) Official M/V](https://youtu.be/TJFjCgWcd54) | GROOVL1N | manual override |
 | RAVI, YERI & KIM WOO SEOK | Sorrow | [라비\(RAVI\), 예리\(YERI\), 김우석\(KIMWOOSEOK\) : ‘애상’ \[Sorrow\] M/V Official @피버뮤직-16](https://youtu.be/D6tePwG6sss) | 피버TV - FEVER TV | manual override |
 | Red Velvet - IRENE & SEULGI | Cheetah | [Red Velvet - IRENE & SEULGI 'Cheetah' MV](https://youtu.be/Ts8HTHBRxvw) | SMTOWN | manual override |
@@ -6185,9 +6658,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RESCENE | UhUh | [RESCENE \(리센느\) ‘UhUh’ MV](https://youtu.be/zpSejlkSXLA) | RESCENE | manual override |
 | RESCENE | With | [RESCENE \(리센느\) 'With' Official MV](https://youtu.be/pey3E47eSc8) | RESCENE | manual override |
 | RESCENE | YoYo | [RESCENE \(리센느\) ‘YoYo’ MV](https://youtu.be/uDYy2UyO1X4) | RESCENE | manual override |
+| RESCENE | 고백주파수 | [\[Official\] RESCENE \(리센느\) - 고백주파수 Special Clip](https://youtu.be/Ihsh9VRZLlo) | TOON STUDIO | manual override |
 | Resonar | Tantara | [\[MV\] Resonar\(레소나\)\(레이나X소율X나다\) \_ tantara](https://youtu.be/EjEAYc-W1p0) | 1theK \(원더케이\) | manual override |
 | Rhythm Power & Crush | Dongseong-Ro | [리듬파워\(Rhythm Power\) - '동성로 \(Feat. Crush\)' M/V](https://youtu.be/4EEDrM9sODc) | Amoeba Culture \(아메바컬쳐\) | manual override |
 | Rhythm Power & Crush | Stupid Love | [리듬파워\(Rhythm Power\) - 'Stupid Love \(Feat. Crush\)' M/V](https://youtu.be/3K9jUSKyTG0) | Amoeba Culture \(아메바컬쳐\) | manual override |
+| RICH BRIAN & CHUNG HA | These Nights | [RICH BRIAN & CHUNG HA - THESE NIGHTS \(OFFICIAL VIDEO\)](https://youtu.be/qQjMMEWaWsc) | 88rising | manual override |
 | RICKY, PARK GUN WOOK & HAN YU JIN | Salvation | [\[MV\]RICKY\(리키\), PARK GUN WOOK\(박건욱\), HAN YU JIN\(한유진\) \(ZEROBASEONE\)\_Salvation\(구원\)](https://youtu.be/MrpsxMy7k3I) | 1theK \(원더케이\) | manual override |
 | RIIZE | 9 Days | [RIIZE 라이즈 '9 Days' MV](https://youtu.be/YVwNxYhgCdg) | SMTOWN | manual override |
 | RIIZE | All of You | [RIIZE 라이즈 'All of You' MV](https://youtu.be/yfKBI5l81-A) | SMTOWN | manual override |
@@ -6238,6 +6713,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RM | Wild Flower | [RM 'Wild Flower \(with youjeen\)' Official MV](https://youtu.be/u18be_kRmC0) | HYBE LABELS ✔ |  |
 | RM | ㅠㅠ \(Credit Roll\) | [RM 'ㅠㅠ \(Credit Roll\)' Official MV](https://youtu.be/p6w64hIPloI) | HYBE LABELS | manual override |
 | ROCKY | BA BA BYE | [ROCKY 라키 \[BA BA BYE\] Official MV](https://youtu.be/AxCkfMBTlAg) | ROCKY | manual override |
+| ROCKY | Book Mark | [라키\(ROCKY\) / 책갈피 \(Book Mark\) \[허식당 OST Part.5\]](https://youtu.be/DGNaewgFADU) | PONYCANYON KOREA | manual override |
 | ROCKY | Bounce Man | [‘Bounce Man’ Special Clip \| 우리 함께 만든 이야기 💜](https://youtu.be/DUw7fQBy6eo) | ROCKY | manual override |
 | ROCKY | Fake It | [ROCKY ‘Fake It’ MV](https://youtu.be/zZRGvsW6_p4) | ROCKY | manual override |
 | ROCKY | Forever and Ever | [ROCKY \(라키\) — ‘Forever and Ever’ Special Video](https://youtu.be/NTv59DN8NC8) | ROCKY | manual override |
@@ -6302,9 +6778,12 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | San E & RAINA | Sugar and Me | [\[MV\] San E, Raina\(레이나\) \_ Sugar and Me\(달고나\)](https://youtu.be/8avNw5EWBYs) | 1theK \(원더케이\) | manual override |
 | San E & RAINA | 한 여름밤의 꿀:다시 여름 | [San E,레이나\(Raina\) - 한 여름밤의 꿀:다시 여름 M/V](https://youtu.be/cGf2oSnLqQo) | 아임레이나 I'm Raina | manual override |
 | SANA | DECAFFEINATED | ["DECAFFEINATED \(SANA\)" Lyric Video](https://youtu.be/wfsrUojDPtg) | JYP Entertainment | manual override |
+| SANDARA PARK | DARA DARA | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.8 달빛 아래 우리 둘이서 세상 가장 달콤한 말을 건네고 \| 산다라박 'DARA DARA' Lyric Video](https://youtu.be/KccNZ6ZQHPg) | ABYSS COMPANY | manual override |
 | SANDARA PARK | FESTIVAL | [산다라박 \(Sandara Park\) 'FESTIVAL' MV](https://youtu.be/ejdqUXXy1Rc) | DARA TV | manual override |
+| SANDARA PARK | HAPPY ENDING | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.19 상처 난 두렵지 않아 \| 산다라박 'HAPPY ENDING \(Prod. 선우정아\)' Lyric Video](https://youtu.be/LTlmuuzbCmA) | ABYSS COMPANY | manual override |
 | SANDARA PARK | KISS | [DARA - KISS M/V](https://youtu.be/ZAqiMCp9zrI) | 2NE1 | manual override |
 | SANDARA PARK | Smile In Your Heart | [Sandara Park – Smile In Your Heart \(2025 Ver.\)](https://youtu.be/CtQiARznm0E) | DARA TV | manual override |
+| SEEYA & DAVICHI | Grown Up | [SEEYA & DAVICHI 씨야 & 다비치 - Grown Up 다 컸잖아](https://youtu.be/0BqWn2BTkzs) | PocketDol Labels | manual override |
 | SEHUN | Dear my girl | [\[Votiz vol.4\] 세훈 \(SEHUN\) - 'Dear my girl' Official MV](https://youtu.be/Sn07_etWCMw) | The VoiceTuning | manual override |
 | SEHUN | On Me | [EXO-SC 세훈&찬열 'On Me' Track MV \(SEHUN Solo\)](https://youtu.be/6SbXGBC7GU4) | EXO ✔ |  |
 | SEJEONG | All of My Days | [\[사랑의 불시착 OST Part 8\] 세정 \(SEJEONG\) - 나의 모든 날 \(All of My Days\) MV](https://youtu.be/bFLMKECxUMY) | STONE MUSIC | manual override |
@@ -6314,6 +6793,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SEJEONG | If We Do | [김세정\(KIM SEJEONG\) 'If We Do' Track Video](https://youtu.be/e-gsPGfVN8s) | OFFICIAL KIMSEJEONG | manual override |
 | SEJEONG | Indigo Promise | [김세정\(KIM SEJEONG\) 'Indigo Promise' Track Video](https://youtu.be/Xj_oDhs2WAE) | OFFICIAL KIMSEJEONG | manual override |
 | SEJEONG | Love, Maybe | [\[MV\] KIMSEJEONG\(김세정\) \_ Love, Maybe\(사랑인가 봐\)\(Acoustic Ver.\)\(A Business Proposal\(사내맞선\) OST Bonus Track\)](https://youtu.be/V3qCiCv_WIo) | 1theK \(원더케이\) | manual override |
+| SEJEONG | Meet Again | [\[MV\] SEJEONG \(세정\) - "재회\(再會\) Meet Again” \(경이로운 소문 The Uncanny Counter OST Part 2\)](https://youtu.be/x8ixnkG4YPk) | gugudan | manual override |
+| SEJEONG | My Season | [\[Perfect Match\] KIM SEJEONG 김세정 - My Season 계절 너머 \| Official MV](https://youtu.be/ZJJS0iGn_dA) | NSMG 新湃传媒 | manual override |
 | SEJEONG | Once Again | [\[Lyric Video\] 세정 - 다시 그렇게 \(경이로운 소문2: 카운터 펀치 OST Part 2\)｜Stone Music\+](https://youtu.be/yGfB8pbClTY) | STONE MUSIC | manual override |
 | SEJEONG | Paramour | [\[미스터 션샤인 OST Part 13\] 세정 \(구구단\) \(SEJEONG \(gugudan\)\) - 정인 \(情人\) \(Paramour\) MV](https://youtu.be/8P-06-8-5HM) | STONE MUSIC | manual override |
 | SEJEONG | Plant | [\[MV\] SEJEONG\(세정\) \_ Plant\(화분\)](https://youtu.be/vDdQv-safCs) | 1theK \(원더케이\) ✔ |  |
@@ -6381,8 +6862,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Seo In Guk | Tipsy | [서인국 \(ソイングク Seo In Guk\) - Tipsy \[Music Video\]](https://youtu.be/hRKEnT05vKQ) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | Seo In Guk | We Can Dance Tonight | [ソ・イングク「We Can Dance Tonight」MV](https://youtu.be/MFHVZX1UvOQ) | crownrecord | manual override |
 | Seo In Guk | with laughter or with tears | [서인국\(Seo In Guk\) - 웃다 울다 \(with laughter or with tears\) Music Video](https://youtu.be/y2alzxPKQAc) | Jellyfishenter | manual override |
+| Seo In Guk | 날 채워준 한 사람 | [\[내일도 출근\! OST\] 서인국 - 날 채워준 한 사람](https://youtu.be/zGSQkVE_qUE) | TOON STUDIO | manual override |
 | Seo In Guk | 너랑은 뭐든 | [\[MV\] 서인국\(SEO IN GUK\) ‘너랑은 뭐든’ Official MV](https://youtu.be/q76QhackG5g) | 서인국 Seo In Guk | manual override |
 | Seo In Guk | 너를 좋아해 | [서인국 \(Seo In Guk\) - 너를 좋아해 \(미남당 OST\) \[Music Video\]](https://youtu.be/PfBZeTP4FhI) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| Seo In Guk | 어린날 | [서인국 - 어린날\(youth\)](https://youtu.be/Dfydx_-NiP8) | 서인국 Seo In Guk | manual override |
 | Seo In Guk | もう、会えなくて。 | [ソ・イングク「もう、会えなくて。」MV](https://youtu.be/z3aMhQL3I_8) | crownrecord | manual override |
 | Seo In Guk | 昼寝 | [\[MV\] 서인국 \(SEO IN GUK\) ‘昼寝’ Official Music Video](https://youtu.be/ZPPLvw2nrxg) | 서인국 Seo In Guk | manual override |
 | Seo In Guk | 空のかおり | [\[MV\] 서인국 \(SEO IN GUK\) ’空のかおり ' Official Music Video](https://youtu.be/Zug2L8F7i9A) | 서인국 Seo In Guk | manual override |
@@ -6392,6 +6875,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SEOHYUN | Milky Way | [\[MV\] SEOHYUN\(서현\) - Milky Way](https://youtu.be/yUzdTntWAZ0) | SUPER SOUND Bugs\! | manual override |
 | SEOHYUN | Up & Down | [서현진 \(Seo Hyun Jin\) - Up & Down MV](https://youtu.be/gityo_pCwVE) | STONE MUSIC | manual override |
 | SEOK MATTHEW & PARK GUN WOOK | Backpacker | [석매튜 \(ZEROBASEONE\), 박건욱 \(ZEROBASEONE\) - Backpacker \(스터디그룹 OST\) \[Music Video\]](https://youtu.be/B93veLfx3aU) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| SEOK MATTHEW | Love Ain't Easy | [ZEROBASEONE \(제로베이스원\) 석매튜 'Love Ain't Easy'](https://youtu.be/nZS9J20OWog) | ZEROBASEONE | manual override |
+| SEOK MATTHEW | Say Yes | [ZEROBASEONE \(제로베이스원\) 석매튜 ‘Say Yes’](https://youtu.be/2FgpChmtImA) | ZEROBASEONE | manual override |
 | SEONGHWA | Skin | [ATEEZ\(에이티즈\) 성화 'Skin' \| ATEEZ Present](https://youtu.be/XP7zqLMu-mM) | ATEEZ | manual override |
 | SEULGI | 28 Reasons | [SEULGI 슬기 '28 Reasons' MV](https://youtu.be/G_BYjnopO6U) | SMTOWN ✔ |  |
 | SEULGI | Anywhere But Home | [SEULGI 슬기 'Anywhere But Home' Special Film](https://youtu.be/2hVimOZHbOI) | Red Velvet | manual override |
@@ -6503,6 +6988,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SF9 | LOVE RACE | [\[MV\] SF9 \_ LOVE RACE](https://youtu.be/kxZBqPvstxE) | 1theK \(원더케이\) | manual override |
 | SF9 | MAMMA MIA | [\[MV\] SF9 \(에스에프나인\) \_ MAMMA MIA](https://youtu.be/PR4w-XPnpB8) | 1theK \(원더케이\) ✔ |  |
 | SF9 | Midnight Road | [SF9 - 『Midnight Road』 Special Clip](https://youtu.be/cQKWpFOytmE) | FNCEnt | manual override |
+| SF9 | My Story, My Song | [SF9 「My Story, My Song -Japanese ver.-」Official Music Video](https://youtu.be/PdPH3u21Dc4) | SF9 | manual override |
 | SF9 | Now or Never | [\[MV\] SF9 \(에스에프나인\) \_ Now or Never\(질렀어\)](https://youtu.be/rQ8MFfg3DHA) | 1theK \(원더케이\) ✔ |  |
 | SF9 | O Sole Mio | [\[MV\] SF9 \(에스에프나인\) \_ O Sole Mio\(오솔레미오\)](https://youtu.be/sUZeYOLp8Ys) | 1theK \(원더케이\) ✔ |  |
 | SF9 | Puzzle | [SF9 'Puzzle' MUSIC VIDEO](https://youtu.be/PGGdneG9g3Y) | FNCEnt ✔ |  |
@@ -6519,9 +7005,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SF9 | Trauma | [SF9 'Trauma' MUSIC VIDEO](https://youtu.be/1HesnepeVkU) | FNCEnt ✔ |  |
 | SF9 | Without Wings | [SF9 ‘Without Wings’ MUSIC VIDEO](https://youtu.be/w54M18oEv8k) | SF9 | manual override |
 | SF9 | 나랑 놀자 | [SF9 – 나랑 놀자 SPECIAL MUSIC VIDEO : For FANTASY ver](https://youtu.be/dBHu2M7fT6w) | FNCEnt | manual override |
+| SHIN GWANG IL & HARAM | Still in you | [\[MV\] Shin Gwang Il\(신광일\),HARAM\(하람\) \_ Still in you \(Kor ver.\)](https://youtu.be/OSW4FKS7PCY) | 1theK \(원더케이\) | manual override |
 | SHIN JIYOON | Did You Love Me? | [Shin Jiyoon 신지윤 - 'Did You Love Me?' Official music video](https://youtu.be/YNoXkrM00lk) | 신지윤 \(Shin Jiyoon\) Official  | manual override |
 | SHIN JIYOON | Logout | [\[사랑해 악마 OST X 신지윤\] Logout - Official Lyrics Video](https://youtu.be/-HblCggPbAE) | 신지윤 \(Shin Jiyoon\) Official  | manual override |
 | SHIN JIYOON | Madagascar | [신지윤\(Shin Jiyoon\) - '마다가스카\(Madagascar\)'  OFFICIAL MUSIC VIDEO](https://youtu.be/4gH-rF91TVQ) | 신지윤 \(Shin Jiyoon\) Official  | manual override |
+| SHIN YECHAN | End of Summer | [신예찬 SHIN YECHAN - 여름의 끝 End of Summer Official M/V](https://youtu.be/cPFxEoMy--Q) | GENIE MUSIC | manual override |
 | SHINDONG | Marry Man | [\[STATION\] SUV \(신동&UV\) 'Marry Man' MV](https://youtu.be/dislD8JqdmE) | SMTOWN | manual override |
 | SHINee | 1 of 1 | [SHINee 샤이니 '1 of 1' MV](https://youtu.be/WJua7KEP_oE) | SMTOWN ✔ |  |
 | SHINee | 1000年、ずっとそばにいて・・・ | [SHINee - 「1000年、ずっとそばにいて・・・」 Music Video](https://youtu.be/z7e18C-Bbyc) | EMI Records Japan | manual override |
@@ -6538,6 +7026,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SHINee | Dazzling Girl | [SHINee - 「Dazzling Girl」 Music Video \(short ver.\)](https://youtu.be/f8-aYW2biys) | EMI Records Japan | manual override |
 | SHINee | Don't Call Me | [SHINee 샤이니 'Don't Call Me' MV](https://youtu.be/p6OoY6xneI0) | SMTOWN ✔ |  |
 | SHINee | Dream Girl | [SHINee 샤이니 'Dream Girl' MV](https://youtu.be/vhxjEXDAy6s) | SMTOWN ✔ |  |
+| SHINee | Every Time | [SHINee -「Every Time」プロモーションビデオ](https://youtu.be/lClARHWctmI) | UNIVERSAL MUSIC JAPAN | manual override |
 | SHINee | Everybody | [SHINee 샤이니 'Everybody' MV](https://youtu.be/hKbNV-4b_g8) | SMTOWN ✔ |  |
 | SHINee | Fire | [SHINee - 「Fire」 Music Video](https://youtu.be/BWsSiuU0ThY) | EMI Records Japan | manual override |
 | SHINee | Get The Treasure | [SHINee シャイニー 'Get The Treasure' MV](https://youtu.be/P4Qyk9IBI2s) | SMTOWN | manual override |
@@ -6573,6 +7062,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SHOWNU X HYUNGWON | Love Me A Little | [SHOWNU X HYUNGWON 셔누X형원 'Love Me A Little' MV](https://youtu.be/a_9p1S6QKPs) | STARSHIP | manual override |
 | Sik-K, Golden, pH-1 & Jay Park | Gotta Go | [Gotta Go \(Official Video\) - Sik-K, Golden, pH-1, Jay Park](https://youtu.be/TdrImFuBD-s) | H1GHR MUSIC | manual override |
 | Sik-K, HAON, pH-1, Woodie Gochild & Jay Park | GIDDY UP | [\[MV\] GIDDY UP \(Prod. GroovyRoom\) - 식케이\(Sik-K\), 김하온\(HAON\), pH-1, Woodie Gochild, 박재범\(Jay Park\)](https://youtu.be/Iym1lN-Kno0) | df 디에프 | manual override |
+| Sik-K, pH-1, Jay Park & HAON | GANG | [Sik-K, pH-1, Jay Park, HAON - GANG Official Remix \(Official MV\) \(SUB ENG/KOR\)](https://youtu.be/Mn3qh0XrLcc) | H1GHR MUSIC | manual override |
 | Simon Dominic & Jay Park | WON & ONLY | [\[MV\] Simon Dominic \_ WON\(￦\) & ONLY \(Feat. Jay Park\(박재범\)\)](https://youtu.be/9vUmV7bSwpE) | 1theK \(원더케이\) | manual override |
 | Simon Dominic & Loco | 밤이 되면 | [사이먼 도미닉 \(Simon Dominic\) & 로꼬 \(Loco\) – ‘밤이 되면’ Official Music Video \[ENG/CHN\]](https://youtu.be/_iOVHaDxXgM) | AOMGOFFICIAL | manual override |
 | Simon Dominic, Loco, Woo & Coogie | TTFU | [사이먼 도미닉 \(Simon Dominic\), 로꼬 \(Loco\), 우원재 \(Woo\), 쿠기 \(Coogie\) - 'TTFU' Official Music Video \[ENG/CHN\]](https://youtu.be/eK1pD-DXVzk) | AOMGOFFICIAL | manual override |
@@ -6625,6 +7115,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | sogumm & OH HYUK | yayou hoi | [sogumm \(소금\), 오혁 \(OHHYUK\) - '야유회 \(yayou hoi\)' Official Music Video \[ENG/CHN\]](https://youtu.be/aAbm4j2WpEQ) | AOMGOFFICIAL | manual override |
 | sogumm, dress & ZICO | My Taste | [sogumm \(소금\), dress \(드레스\) - '내 입맛 \(Feat. ZICO\)' Official Music Video \(ENG/CHN\)](https://youtu.be/jKRYUrXTTjQ) | AOMGOFFICIAL | manual override |
 | SOHEE \(RIIZE\) | Love on the canvas | [\[환승연애4 \(EXchange4\) OST Part 2\] 소희 \(SOHEE\) - Love on the canvas MV](https://youtu.be/m6y_b4jOFfU) | STONE MUSIC | manual override |
+| SOJIN | dizzy | [\[MV\] Sojin\(소진\) - dizzy\(아찔아찔\)](https://youtu.be/EZV3P96nhBI) | SUPER SOUND Bugs\! | manual override |
 | SOJIN | Every Day with You | [\[응답하라 1988 Part 8\] 소진 \(걸스데이\) - 매일 그대와 MV](https://youtu.be/2t-fMNu-C_Y) | STONE MUSIC | manual override |
 | SOLAR & Accusefive | Your Own Star | [\[MV\] Solar \(頌樂 / 颂乐\) x 告五人 '總有一顆屬於你的星球 \(Your Own Star\)'](https://youtu.be/RcU8cCdhNp4) | MAMAMOO | manual override |
 | SOLAR & Kassy | A Song From the Past | [\[Special Clip\] Solar x Kassy - 이 노랜 꽤 오래된 거야](https://youtu.be/BDLofrz510Q) | MAMAMOO | manual override |
@@ -6660,6 +7151,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SOLJI & HANI | Goodbye | [Dasoni\(다소니\)\_Good Bye MV](https://youtu.be/ZpMScAlOzHo) | 1theK \(원더케이\) | manual override |
 | SOLJI & HANI | ONLY ONE | [\[EXID\(이엑스아이디\)\] 솔지하니\(SoljiHani\) ONLY ONE MV](https://youtu.be/yFXuO-LKGnc) | EXID\_OFFICIAL | manual override |
 | SOLJI | By Your Side | [\[M/V\] 솔지 - 사랑스런 너의 곁에 :: 조선 정신과 의사 유세풍\(Poong, the Joseon Psychiatrist\) OST Part.1](https://youtu.be/jvtws618J_k) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| SOLJI | Dear Child | [\[Lyric Video\] 솔지\(Solji\) - 아이야\(Dear Child\)](https://youtu.be/jjnUBdKRcSs) | VOSTOK\_MUSIC / 보스토크뮤직 | manual override |
 | SOLJI | Dreaming | [\[EXID\(이엑스아이디\)\] Re:flower \#1. 꿈에 \(솔지SOLO\) \(2018 Remastering Ver.\)](https://youtu.be/J6N8jOxd-2c) | EXID\_OFFICIAL | manual override |
 | SOLJI | Fade Away | [\[MV\] Solji\(솔지\) \_ Fade away\(계절의 끝에서\)](https://youtu.be/dl-mIpKsPaE) | 1theK \(원더케이\) | manual override |
 | SOLJI | If you're gonna hurt me like this | [\[MV\] Solji\(솔지\) \_ If you're gonna hurt me like this\(입버릇\)](https://youtu.be/F2Xq3Kt3WHA) | 1theK \(원더케이\) | manual override |
@@ -6689,10 +7181,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SON HO YOUNG | My Weak Point | [손호영 \(Son Ho Young\) - 나의 약점 \(My Weak Point\) MV](https://youtu.be/n8slyH3B0So) | STONE MUSIC | manual override |
 | SON HO YOUNG | None Like You | [손호영 \(Son Ho Young\) - 너 같은 사람 없어 \(None like you\) MV](https://youtu.be/6Z-BZxD6c_w) | STONE MUSIC | manual override |
 | SON HO YOUNG | Within Flowing Time | [SHY \(손호영\) - 흘러가는 시간 속에서 \(Within Flowing Time\) MV](https://youtu.be/4olm-yusM1Y) | STONE MUSIC | manual override |
+| SON HO YOUNG | 예쁘고 미웠다 | [손호영\(Son, Ho Young\) - 예쁘고 미웠다 \(Feat. BIZZY\)](https://youtu.be/IWJ4I3a-0iA) | STONE MUSIC | manual override |
 | Son Min Su & RAVI | ParaPara Queen | [\[MV\] Son Min Su\(Lee Eun Ji\)\(손민수\(이은지\)\) \_ ParaPara Queen\(파라파라 퀸\) \(feat. RAVI\(라비\)\)](https://youtu.be/HRtoWqkF054) | 1theK \(원더케이\) | manual override |
 | Son Tae Jin & WENDY | Be Deep | [\[MV\] Tae Jin Son\(손태진\) \_ Be Deep\(깊어지네\) \(Duet With WENDY\(웬디\)\)](https://youtu.be/aD7ayWLMtUg) | 1theK \(원더케이\) | manual override |
 | SONG | 콜이야 | [SONG - "콜이야" \(It's call\) MV](https://youtu.be/qlrkEwKIXsQ) | iKON | manual override |
 | SONG HAYOUNG & LEE NAGYUNG | Come Closer Like Spring | [송하영, 이나경 Hayoung Song, Lee Na Kyung - 봄처럼 다가와 Come Closer Like Spring Official M/V](https://youtu.be/xGeUI2WDO4A) | GENIE MUSIC | manual override |
+| SONG HAYOUNG | Give U the Universe | [\[우주를 줄게 OST\] 송하영 \(프로미스나인\) - Give U the Universe](https://youtu.be/bXxquVKnNaI) | TOON STUDIO | manual override |
+| SONG HAYOUNG | Love Story | [\[SPECIAL CLIP\] SONG HA YOUNG\(fromis\_9\)\(송하영 \(프로미스나인\)\) - Love Story \(ENG SUB.\) \| 🏫 청춘계시록 OST](https://youtu.be/Gu7-FR9Vgoo) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | SONG HAYOUNG | still love me? | [\[MV\] SONG HA YOUNG\(송하영\) \(fromis\_9\) - still love me?\(그래도 나 사랑하지\) \(My Sweden Laundry \#2\)](https://youtu.be/l0_CuASBn1s) | SUPER SOUND Bugs\! | manual override |
 | SONG HAYOUNG | The Shape of Memories | [\[MV\] Hayoung Song\(송하영 \(프로미스나인\)\) \_ The Shape of Memories\(기억앨범\)\(언더커버 미쓰홍 OST Part.1\)](https://youtu.be/TV8ztCQedcc) | 1theK \(원더케이\) | manual override |
 | SONG HAYOUNG | 처음 그 자리에 | [송하영\(fromis\_9\) '처음 그 자리에' Official MV](https://youtu.be/GKLbw1laYaQ) | 이다락 | manual override |
@@ -6703,6 +7198,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SOOBIN | The Light in My Memory | [\[MV\] 수빈 \(TXT\) - 기억속 켜진불 \| 샤이닝 OST Part.5 \| Still Shining](https://youtu.be/vkXFrkCWajQ) | 고고씽 GOGOSING  | manual override |
 | SOOJIN | AGASSY | [수진 \(SOOJIN\) '아가씨' Official MV](https://youtu.be/1p2cafgpD1M) | SOOJIN | manual override |
 | SOOJIN | BADITUDE | [수진 \(SOOJIN\) 'BADITUDE' MV](https://youtu.be/XBDll5HO9Rc) | SOOJIN | manual override |
+| SOOJIN | Lime | [수진 \(SOOJIN\) 'Lime' Special Clip \(Summer Daze ver.\)](https://youtu.be/femz8Xb9QWE) | SOOJIN | manual override |
 | SOOJIN | MONA LISA | [수진 \(SOOJIN\) 'MONA LISA' MV](https://youtu.be/Vkoc2a7hj9k) | SOOJIN | manual override |
 | SOOJIN | RIZZ ME UP | [수진 \(SOOJIN\) 'RIZZ ME UP' Special Clip](https://youtu.be/t_GR_y55jxY) | SOOJIN | manual override |
 | Sool J & KIM TAE WOO | Bongousse | [\[MV\] Sool J\(술제이\), Kim Tae Woo\(김태우\) \_ Bongousse\(봉구스\)](https://youtu.be/yFK9gZ1NwCs) | 1theK \(원더케이\) | manual override |
@@ -6719,6 +7215,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SORN | RUN | [손\(SORN\) - 'RUN' Official Music Video](https://youtu.be/cAKSKi_KbcQ) | CLC 씨엘씨 \(Official YouTube Channel\) | manual override |
 | SORN | Scorpio | [SORN - Scorpio \(Official Music Video\)](https://youtu.be/KRSXB_H73wc) | SORN | manual override |
 | SORN | Sharp Objects | [SORN - Sharp Objects \(Official Music Video\)](https://youtu.be/7AYjhG20VBs) | SORN | manual override |
+| SOULBYSEL & I.M | nvrmnd | [SOULBYSEL, I.M \(of MONSTA X\) - nvrmnd \[SOULBYSEL VISUALS.\]](https://youtu.be/kCDcne2uHV8) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | Sous Chefs & Jay Park | New Wave Attitude | [\[MV\] Sous Chefs \_ New Wave Attitude \(feat. KIM HYO EUN\(김효은\), nafla, Jay Park\)](https://youtu.be/l-AMurO7Vro) | 1theK \(원더케이\) | manual override |
 | SOYEON \(T-ARA\) | How Does It End | [MV \| 티아라 \(소연\) \(T-ARA \(Soyeon\)\) - 뭐라고 끝낼까 \(How Does It End\) \| 고사2 OST Part.1 \(Death Bell 2 OST\)](https://youtu.be/GOccMHK-cUM) | DanalEntertainment | manual override |
 | SOYEON, WINTER & LIZ | NOBODY | [\[MV\] SOYEON of \(G\)I-DLE X WINTER of aespa X LIZ of IVE 'NOBODY'](https://youtu.be/N68rwFjyinI) | M:USB 뮤스비 | manual override |
@@ -6758,6 +7255,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SOYOU | The Only One | [\[MV\] 소유\(SOYOU\) - 하나면 돼요 \(The Only One\) \(18 어게인 OST\) 18 Again OST Part 1](https://youtu.be/hEe2E_-07GM) | youngJU\_the muze | manual override |
 | SOYOU | 사랑을 말해요 | [\[MV\] 소유 \(SOYOU\) - 사랑을 말해요 \| 착한 사나이 OST Part.2 \| The Nice Guy](https://youtu.be/G4etDoJL2O8) | 고고씽 GOGOSING  | manual override |
 | SOYOU | 시간을 돌려서 | [소유 - 시간을 돌려서 \(조선변호사 오리지널 사운드 트랙 4\) \[Music Video\]](https://youtu.be/kIuEX64H_ao) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| SOYOU | 오늘밤 | [허수아비 OST \| 소유 \(SOYOU\) ‘오늘밤’ Official MV](https://youtu.be/cHe1ysZOCxU) | MAGIC STRAWBERRY SOUND | manual override |
 | SOYOU | 웃어주지 말아요 | [소유 \(SOYOU\) - 웃어주지 말아요 \(안녕? 나야\! OST\) \[Music Video\]](https://youtu.be/6YXJqZGzqtI) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | SOYOU, KWON SOON IL & PARK YONG IN | The Space Between | [\[MV\] SoYou\(소유\), Kwon Soonil\(권순일\), Park Yongin\(박용인\)\(Urban Zakapa\) \_ The Space Between\(틈\)](https://youtu.be/kqj0B-lwm9I) | 1theK \(원더케이\) | manual override |
 | SOYUL \(Crayon Pop\) | Y-Shirt | [\[MV\] CrayonPop\(크레용팝\)-SoYul\(소율\) \_ Y-Shirt \(Feat. Yang JeongMo\(양정모\)\)](https://youtu.be/QlJRgtVX1TE) | 1theK \(원더케이\) | manual override |
@@ -6775,6 +7273,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SS501 | Warning | [\[MV\] SS501 \_ 경고](https://youtu.be/RhtHN9aOofM) | 1theK \(원더케이\) | manual override |
 | SS501 | You Are My Heaven | [SS501 \(더블에스오공일\)\_넌 나의 천국\_MV Full ver.](https://youtu.be/FtnqY06mlCM) | DanalEntertainment | manual override |
 | SS501 | 널 부르는 노래 | [SS501 - 널부르는 노래 Single 3rd](https://youtu.be/DVpymhGpyIc) | DSPmedia | manual override |
+| SS501 | 바라보며 | [\[MV\] SS501 \_ 바라보며 \(Original Ver.\)](https://youtu.be/KusipWJPOfo) | 1theK \(원더케이\) | manual override |
 | SSAK3 | Beach Again | [\[MV\] 싹쓰리 \(유두래곤, 린다G, 비룡\) \_ Beach Again\(다시 여기 바닷가\)](https://youtu.be/JAy88PDxMIM) | 1theK \(원더케이\) | manual override |
 | STARSHIP PLANET | Christmas Day | [\[MV\] 케이윌, 소유, 보이프렌드, 매드클라운, 정기고, 유승우, 브라더수, 몬스타엑스, 우주소녀, 샵건, 마인드유, 듀에토, 정세운, 광현 \_ Christmas Day](https://youtu.be/qFgZcjeWciw) | 1theK \(원더케이\) | manual override |
 | STARSHIP PLANET | Christmas Time | [\[MV\] 케이윌, 소유, 보이프렌드, 몬스타엑스, 우주소녀, 유승우, 브라더수, 마인드유, 듀에토, 정세운 \_ Christmas Time\(벌써 크리스마스\)](https://youtu.be/A9RxfLajtvg) | 1theK \(원더케이\) | manual override |
@@ -6791,6 +7290,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | STAYC | I WANT IT | [\[MV\] STAYC\(스테이씨\) \_ I WANT IT](https://youtu.be/VWFyImsWFr4) | 1theK \(원더케이\) | manual override |
 | STAYC | LIT | [STAYC\(ステイシー\) 'LIT' MV](https://youtu.be/hB6B70NyZ7s) | STAYC Japan Official | manual override |
 | STAYC | Lover, Killer | [STAYC（ステイシー）'Lover, Killer'  Performance Video](https://youtu.be/YcLXuUpZ-bs) | STAYC Japan Official | manual override |
+| STAYC | MEOW | [STAYC（ステイシー）'MEOW' MV](https://youtu.be/b8yjHGQ4hA4) | STAYC Japan Official | manual override |
 | STAYC | MWUAH | [STAYC（ステイシー）'MWUAH' MV](https://youtu.be/udOf9JGMA7U) | STAYC Japan Official | manual override |
 | STAYC | Not Like You | [STAYC\(스테이씨\) 'Not Like You' Performance Video](https://youtu.be/lHoqyw5QxT0) | STAYC | manual override |
 | STAYC | Over U | [STAYC\(스테이씨\) 'Over U, 안녕 \(Seeun x J\)' Visualizer](https://youtu.be/05zPopMSexw) | STAYC | manual override |
@@ -6953,6 +7453,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Sung Si Kyung, Park Hyo Shin, Lee Seok Hoon, Seo In Guk & VIXX | Because It's Christmas | [성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video](https://youtu.be/JkRKxxLiDNI) | Jellyfishenter | manual override |
 | Sung Si Kyung, Park Hyo Shin, Seo In Guk, VIXX & Little Sister | Winter Propose | [성시경, 박효신, 서인국, 빅스\(VIXX\), 여동생-겨울고백\(Winter Propose\) Official M/V](https://youtu.be/jwS_UbJ2Geg) | Jellyfishenter | manual override |
 | SUNGHO | One more time, One more chance | [\[M/V\] 성호 \(BOYNEXTDOOR\) - One more time, One more chance :: 초속 5센티미터 X 성호 \(BOYNEXTDOOR\)](https://youtu.be/J7G8B_oxuYo) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| SUNGJE & JIYOUNG | Merry Love | [성제\(초신성\), 강지영 - Merry Love](https://youtu.be/MZBhPP3INko) | STONE MUSIC | manual override |
 | SUNGJIN | Check Pattern | [성진\(SUNGJIN\) "Check Pattern" M/V](https://youtu.be/3qcX_kz84bo) | JYP Entertainment | manual override |
 | SUNGMIN | Blooming | [SUNGMIN 성민 '설렘꽃 \(Blooming\)' Special Video](https://youtu.be/8sY7uUMkFdo) | SMTOWN | manual override |
 | SUNGMIN | Dancing under the Stars | [성민 \(SUNGMIN\) - 별빛 아래 \(Dancing under the Stars\) MV](https://youtu.be/He3X6EVXYWw) | STONE MUSIC | manual override |
@@ -6962,6 +7463,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUNGMIN | Lovesick | [SUNGMIN 성민 '사랑이 따끔 \(Lovesick\)' MV](https://youtu.be/0Wn8S14byoY) | SMTOWN | manual override |
 | SUNGMIN | Orgel | [SUNGMIN 성민 '오르골 \(Orgel\)' MV](https://youtu.be/GtPe93Ie4U8) | SMTOWN | manual override |
 | SUNGMIN | YO.YO.YO. | [SUNGMIN 성민 '요.요.요. \(YO.YO.YO.\)' MV](https://youtu.be/adT2SwCkG2Y) | SMTOWN | manual override |
+| SUNMI | 1/6 | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.13 미움도 참 덧없다 이 밤도 저만치 저무는 것을 \| 선미 \(SUNMI\) '6분의1' Lyric Video](https://youtu.be/xWgN2HHj1jg) | ABYSS COMPANY | manual override |
 | SUNMI | 24 hours | [Sunmi\(선미\) "24 hours\(24시간이 모자라\)" M/V](https://youtu.be/2UmDrsMlXXg) | JYP Entertainment ✔ |  |
 | SUNMI | ADDICT | [\[Official Lyric Video\] 선미\(SUNMI\) - ADDICT](https://youtu.be/ZeZ059Kn3C4) | 선미 SUNMI | manual override |
 | SUNMI | Balloon in Love | [선미\(SUNMI\) 'Balloon in Love' MV](https://youtu.be/JXhbBbe0i-I) | SUNMI ✔ |  |
@@ -6993,7 +7495,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUNNY & HENRY | U&I | [\[STATION\] 써니 \(SUNNY\) X HENRY '쟤 보지 마 \(U&I\)' MV](https://youtu.be/xhyl2HGXjts) | SMTOWN | manual override |
 | SUNNY | Collar | [MV \| 써니\(SUNNY\) - 옷깃 \(Collar\) \| 보쌈-운명을 훔치다 OST Part.7](https://youtu.be/o51kViT-cWc) | DanalEntertainment | manual override |
 | SUNNY | Heart Throbbing | [\[MV\] Sunny\(써니\) \(Girls Generation\(소녀시대\)\), Rooftop House Studio\(옥탑방 작업실\) \_ Heart Throbbing\(심쿵주의보\)](https://youtu.be/EFiGlJgt6vA) | 1theK \(원더케이\) | manual override |
+| SUNNY | The Second Drawer | [Sunny 써니 of Girls' Generation\_The Second Drawer \(From MBC Drama "여왕의 교실"\)\_Music Video](https://youtu.be/3qJtdsiI-do) | SMTOWN | manual override |
 | SUNWOO \(THE BOYZ\) | Cotton Candy | [Cotton Candy \(feat. Yoon Min\) by SUNWOO](https://youtu.be/rgTu3cEgfss) | THE BOYZ | manual override |
+| SunWoo Jung A & JUNG YONG HWA | Fireworks | [SUNWOO JUNG-A / 선우정아 X JUNG YONG HWA / 정용화 - '불꽃놀이 \(Fireworks\)' MV](https://youtu.be/A8QJ0ZnNX0E) | MAGIC STRAWBERRY SOUND | manual override |
 | SUNYE & JO KWON | First Page | [\[MV\] SUNYE\(선예\), JO KWON\(조권\) \_ First Page\(첫 페이지\) \(Lyric Video\)](https://youtu.be/PgVYwSOTflc) | 1theK \(원더케이\) | manual override |
 | SUNYE & Kim Da Hyun | Love is Magnificent | [뮤지컬 루쓰 MV "사랑은 아름다워" - 선예&김다현 \(Love is Magnificent\! Musical "Ruth"\)](https://youtu.be/xv6foHdhB_w) | SUNYE Official | manual override |
 | SUNYE | Genuine | [선예\(SUNYE\) "Genuine" Performance Video](https://youtu.be/_73i5A27lOE) | SUNYE Official | manual override |
@@ -7008,6 +7512,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUPER JUNIOR | Animals | [SUPER JUNIOR 슈퍼주니어 'Animals' Visual Pack](https://youtu.be/b7VReS2tMsI) | SMTOWN | manual override |
 | SUPER JUNIOR | Bite the lips | [\[MV\] SUPER JUNIOR\(슈퍼주니어\)\_Bite the lips\(입술을 깨물고\) \(THE PRESIDENT DRAMA OST Part.1\)](https://youtu.be/BEuoo9OLiyA) | 1theK \(원더케이\) | manual override |
 | SUPER JUNIOR | Black Suit | [SUPER JUNIOR 슈퍼주니어 'Black Suit' MV](https://youtu.be/MvqB6JsRbsc) | SMTOWN ✔ |  |
+| SUPER JUNIOR | Blue World | [SUPER JUNIOR / 「Blue World」MUSIC VIDEO（Short ver.）](https://youtu.be/GYdQYOGdizQ) | avex | manual override |
 | SUPER JUNIOR | Bonamana | [SUPER JUNIOR 슈퍼주니어 '미인아 \(Bonamana\)' MV](https://youtu.be/tSOSxwEWFA4) | SMTOWN ✔ |  |
 | SUPER JUNIOR | Burn The Floor | [SUPER JUNIOR The 10th Album \#2 ‘Burn The Floor’ Performance Video](https://youtu.be/kEo14-UOM80) | SUPER JUNIOR | manual override |
 | SUPER JUNIOR | Callin' | [SUPER JUNIOR 슈퍼주니어 'Callin'' MV \(Winter for Spring ver.\)](https://youtu.be/i74J9TKRYSw) | SMTOWN | manual override |
@@ -7033,6 +7538,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUPER JUNIOR | One Love | [SUPER JUNIOR 슈퍼주니어 'One Love' MV](https://youtu.be/UwsDyXBPakg) | SMTOWN | manual override |
 | SUPER JUNIOR | One More Chance | [SUPER JUNIOR 슈퍼주니어 '비처럼 가지마요 \(One More Chance\)' MV](https://youtu.be/-UROg0lsqW0) | SMTOWN | manual override |
 | SUPER JUNIOR | One More Time \(Otra Vez\) | [SUPER JUNIOR \(슈퍼주니어\) X REIK 'One More Time \(Otra Vez\)' MV](https://youtu.be/7GqYSbc1tsM) | SMTOWN | manual override |
+| SUPER JUNIOR | Opera | [Opera / SUPER JUNIOR](https://youtu.be/r0UnFPcdr2c) | avex | manual override |
 | SUPER JUNIOR | Sexy, Free & Single | [SUPER JUNIOR 슈퍼주니어 'Sexy, Free & Single' MV](https://youtu.be/gWIkiI_UmeE) | SMTOWN ✔ |  |
 | SUPER JUNIOR | Show | [SUPER JUNIOR 슈퍼주니어 'Show' Special Video](https://youtu.be/VRuLUt-Pz88) | SMTOWN | manual override |
 | SUPER JUNIOR | Show Time | [SUPER JUNIOR 슈퍼주니어 'Show Time' MV](https://youtu.be/zm9kaaXSBu4) | SMTOWN | manual override |
@@ -7054,13 +7560,18 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUPER JUNIOR-83z | Promise | [SUPER JUNIOR-83z 슈퍼주니어-83z '너를 위한 약속 \(Promise\)' MV](https://youtu.be/JebaOMAuIyw) | SMTOWN | manual override |
 | SUPER JUNIOR-D&E | 'Bout You | [SUPER JUNIOR-D&E 슈퍼주니어-D&E '머리부터 발끝까지 \('Bout you\)' MV](https://youtu.be/6GBbTqsFog8) | SMTOWN ✔ |  |
 | SUPER JUNIOR-D&E | B.A.D | [SUPER JUNIOR-D&E 슈퍼주니어-D&E 'B.A.D' MV](https://youtu.be/f5uu30E_tL0) | SMTOWN ✔ |  |
+| SUPER JUNIOR-D&E | Can I Stay... | [SUPER JUNIOR-D&E / 4月25配信限定楽曲「Can I Stay...」リリックビデオ公開](https://youtu.be/uxSPHa8v-T4) | avex | manual override |
 | SUPER JUNIOR-D&E | Danger | [SUPER JUNIOR-D&E 슈퍼주니어-D&E '땡겨 \(Danger\)' MV](https://youtu.be/5672cZAxRMw) | SMTOWN ✔ |  |
 | SUPER JUNIOR-D&E | FACE CHECK | [SUPER JUNIOR-D&E ‘FACE CHECK’ MV](https://youtu.be/NlR5SLvu1mI) | SUPER JUNIOR-D&E | manual override |
 | SUPER JUNIOR-D&E | GGB | [SUPER JUNIOR-D&E '지지배\(GGB\)' MV](https://youtu.be/nrVyPVk8s4k) | SUPER JUNIOR-D&E ✔ |  |
 | SUPER JUNIOR-D&E | Go High | [SUPER JUNIOR-D&E ‘Go High’ MV](https://youtu.be/ijZ2n8ujFi8) | SUPER JUNIOR-D&E | manual override |
 | SUPER JUNIOR-D&E | Growing Pains | [SUPER JUNIOR-D&E 슈퍼주니어-D&E '너는 나만큼 \(Growing Pains\)' MV](https://youtu.be/Zs2NibgZgR4) | SMTOWN ✔ |  |
+| SUPER JUNIOR-D&E | Here We Are | [SUPER JUNIOR-D&E / 11月29日配信限定楽曲「Here We Are」ミュージックビデオ フルVer.公開！！](https://youtu.be/-59nK36Z_rQ) | avex | manual override |
 | SUPER JUNIOR-D&E | Hot Babe | [SUPER JUNIOR-D&E 'Hot Babe' Lyric Video](https://youtu.be/8J3UFVKSCQs) | SMTOWN | manual override |
+| SUPER JUNIOR-D&E | I WANNA DANCE | [SUPER JUNIOR DONGHAE & EUNHYUK / 「I WANNA DANCE」/MUSICVIDEO　\(Short ver.\)](https://youtu.be/gaT8j1yIbCg) | avex | manual override |
+| SUPER JUNIOR-D&E | IF YOU | [SUPER JUNIOR-D&E / 「IF YOU」（Mobile Concept Video\)](https://youtu.be/ryxWUHZDJwI) | avex | manual override |
 | SUPER JUNIOR-D&E | Jingle Jingle | [SUPER JUNIOR-D&E DIGITAL SINGLE \[Jingle Jingle\] SPECIAL VIDEO](https://youtu.be/xZtEcamIobY) | SUPER JUNIOR-D&E | manual override |
+| SUPER JUNIOR-D&E | LOSE IT | [SUPER JUNIOR-D&E / 3月28日配信限定楽曲「LOSE IT」コンセプトムービー〜Full Ver〜](https://youtu.be/cu-Bt1oM470) | avex | manual override |
 | SUPER JUNIOR-D&E | Need U | [SUPER JUNIOR-D&E 슈퍼주니어-D&E 'Need U' Special Video \| ‘COUNTDOWN TO ZERO' Epilogue](https://youtu.be/ugqgHooymxk) | SUPER JUNIOR | manual override |
 | SUPER JUNIOR-D&E | No Love | [SUPER JUNIOR-D&E 슈퍼주니어-D&E 'No Love' MV](https://youtu.be/IDMQQ88kjug) | SMTOWN | manual override |
 | SUPER JUNIOR-D&E | Oppa, Oppa | [SUPER JUNIOR-D&E 슈퍼주니어-D&E '떴다 오빠 \(Oppa, Oppa\)' MV](https://youtu.be/LloLMZlnLXQ) | SMTOWN ✔ |  |
@@ -7068,17 +7579,20 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | SUPER JUNIOR-D&E | Still You | [SUPER JUNIOR-D&E 슈퍼주니어-D&E '아직도 난 \(Still You\)' MV](https://youtu.be/IQAu_QX6hVE) | SMTOWN | manual override |
 | SUPER JUNIOR-D&E | SUNRISE | [SUPER JUNIOR-D&E 'SUNRISE' MV](https://youtu.be/3auavb5f0bw) | SMTOWN | manual override |
 | SUPER JUNIOR-D&E | Wings | [SUPER JUNIOR-D&E 'Wings' MV](https://youtu.be/S2IlLXwu2iI) | SMTOWN | manual override |
+| SUPER JUNIOR-D&E | You don't go | [SUPER JUNIOR-D&E / 12月27日配信限定楽曲「You don't go」オフィシャルビデオ フルVer.公開！！](https://youtu.be/GBA0wE7qgWk) | avex | manual override |
 | SUPER JUNIOR-D&E | You&Me | [SUPER JUNIOR-D&E ‘You&Me’ MV](https://youtu.be/2E2l8awghec) | SUPER JUNIOR-D&E | manual override |
 | SUPER JUNIOR-D&E | ZERO | [SUPER JUNIOR-D&E 슈퍼주니어-D&E 'ZERO' MV](https://youtu.be/uUWjTEYWBvA) | SMTOWN ✔ |  |
 | SUPER JUNIOR-D&E | 僕らのStory | [SUPER JUNIOR-D&E JAPAN Digital Single 『僕らのStory』 Official Lyric Video](https://youtu.be/SNf1CuvUX9U) | SUPER JUNIOR-D&E | manual override |
 | SUPER JUNIOR-Happy | Cooking? Cooking\! | [SUPER JUNIOR-Happy 슈퍼주니어-해피 '요리왕 \(Cooking? Cooking\!\)' MV](https://youtu.be/OCK5FX0Y-7A) | SMTOWN | manual override |
 | SUPER JUNIOR-Happy | Pajama Party | [SUPER JUNIOR-Happy 슈퍼주니어-해피 '파자마파티 \(Pajama Party\)' MV](https://youtu.be/Cehi-lCqSX0) | SMTOWN | manual override |
 | SUPER JUNIOR-K.R.Y. | FLY | [Super Junior K.R.Y. - FLY](https://youtu.be/3E1UjzvsP-U) | STONE MUSIC | manual override |
+| SUPER JUNIOR-K.R.Y. | Promise You | [SUPER JUNIOR-K.R.Y. / 「Promise You」ミュージックビデオ　\(Short ver.\)](https://youtu.be/RlmhROGThG0) | avex | manual override |
 | SUPER JUNIOR-K.R.Y. | Shadow of You | [\[MV\] SUPER JUNIOR-K.R.Y.\(슈퍼주니어-K.R.Y.\) \_ Shadow of You\(그림자 사랑\)](https://youtu.be/v0AOm0SadbU) | 1theK \(원더케이\) | manual override |
 | SUPER JUNIOR-K.R.Y. | The One I Love | [SUPER JUNIOR-K.R.Y. 슈퍼주니어-K.R.Y. '한 사람만을' MV](https://youtu.be/HYt-1l7xhZQ) | SMTOWN | manual override |
 | SUPER JUNIOR-K.R.Y. | Traveler | [SUPER JUNIOR-K.R.Y. 'Traveler' MV](https://youtu.be/ULjCVKeYFyQ) | SMTOWN | manual override |
 | SUPER JUNIOR-K.R.Y. | When We Were Us | [SUPER JUNIOR-K.R.Y. '푸르게 빛나던 우리의 계절 \(When We Were Us\)' MV](https://youtu.be/n0LZmB2UjxA) | SMTOWN | manual override |
 | SUPER JUNIOR-L.S.S. | C'MON | [SUPER JUNIOR-L.S.S. 슈퍼주니어-L.S.S. 'C'MON \(질러\)' MV](https://youtu.be/xzXfe_zf2hk) | SMTOWN | manual override |
+| SUPER JUNIOR-L.S.S. | CEREMONY | [SUPER JUNIOR-L.S.S. / 「CEREMONY」リリックビデオ](https://youtu.be/Xmq_LzSthl4) | avex | manual override |
 | SUPER JUNIOR-L.S.S. | JOKE | [SUPER JUNIOR-L.S.S. 슈퍼주니어-L.S.S. '조크든요 \(JOKE\)' MV](https://youtu.be/GL3dqYg705I) | SMTOWN | manual override |
 | SUPER JUNIOR-L.S.S. | PON PON | [SUPER JUNIOR-L.S.S. 슈퍼주니어-L.S.S. 'PON PON' MV](https://youtu.be/9DhGdqrD3zo) | SMTOWN | manual override |
 | SUPER JUNIOR-L.S.S. | Suit Up | [SUPER JUNIOR-L.S.S. 슈퍼주니어-L.S.S. 'Suit Up' MV](https://youtu.be/4wUkrDxrcgc) | SMTOWN | manual override |
@@ -7138,6 +7652,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | T-ARA | Little Apple | [T-ARA\[티아라\]"Little Apple \(With 젓가락형제\)"M/V](https://youtu.be/uY_SVsA-nKo) | PocketDol Labels | manual override |
 | T-ARA | LOG-IN | [T-ARA \(티아라\) \_ LOG-IN\(로그인\) \_ MV](https://youtu.be/xlGDca_0wVk) | 1theK \(원더케이\) | manual override |
 | T-ARA | Lovey-Dovey | [T-ara\(티아라\) \_ Lovey-Dovey \(좀비 ver.\) MV](https://youtu.be/CJ0djllyqwY) | 1theK \(원더케이\) | manual override |
+| T-ARA | Lucky Wannabeee\! | [T-ARA - 「Lucky Wannabeee\!」リリックビデオ](https://youtu.be/0QhbS6vCSnA) | UNIVERSAL MUSIC JAPAN | manual override |
 | T-ARA | Number Nine | [T-ARA\[티아라\] "NUMBER NINE \[넘버나인\]" M/V](https://youtu.be/Qk52ypnGs68) | PocketDol Labels | manual override |
 | T-ARA | Painkiller | [\[MV\] T-ARA & THE SEE YA & 5DOLLS & SPEED\(티아라 & 더 씨야 & 파이브돌스 & 스피드\) \_ Painkiller\(진통제\)](https://youtu.be/yCSfaHeIinE) | 1theK \(원더케이\) | manual override |
 | T-ARA | Roly-Poly | [T-ARA\(티아라\) \_ Roly-Poly in Copacabana MV](https://youtu.be/3Xolk2cFzlo) | 1theK \(원더케이\) ✔ |  |
@@ -7172,6 +7687,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TAEHYUN | Bird of Night | [태현 \(TAEHYUN\) 'Bird of Night' Official MV](https://youtu.be/0NpyuuGqK9k) | HYBE LABELS | manual override |
 | TAEIL \(BLOCK B\) & KIM SO HEE | Falling You | [\[M/V\] TAEIL \(BLOCK B\) & KIM SO HEE\(태일 \(블락비\) & 김소희\) - Falling You](https://youtu.be/bFhmONvGAJg) | SUPER SOUND Bugs\! | manual override |
 | TAEIL \(BLOCK B\) | Fluttering | [\[식샤를 합시다3: 비긴즈 OST Part 5\] 태일 \(블락비\) \(TAEIL \(BLOCK B\)\) - 설렘각 \(Fluttering\) MV](https://youtu.be/wKNYjQLtMxY) | STONE MUSIC | manual override |
+| TAEIL \(BLOCK B\) | Lost & Found | [TAEIL \(Block B PROJECT-1\) - Lost & Found feat. KEITA \(w-inds.\) P/V](https://youtu.be/iedSv5Yi15I) | KING RECORDS | manual override |
 | TAEIL \(BLOCK B\) | 인형의 꿈 | [\[M/V\] 인형의 꿈 \(캐리어를 끄는 여자OST\) - 태일\(Taeil\)](https://youtu.be/6QPdCy2RaPg) | SUPER SOUND Bugs\! | manual override |
 | TAEIL \(BLOCK B\) | 흔들린다 | [\[MV\] 태일\(TAEIL\) - 흔들린다 Official Music Video](https://youtu.be/CYMQXpiU56M) | Block B | manual override |
 | TAEMIN | 2 KIDS | [TAEMIN 태민 ‘2 KIDS’ MV](https://youtu.be/7UZRHi0kh3c) | SMTOWN | manual override |
@@ -7260,6 +7776,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TAEYEON | Weekend | [TAEYEON 태연 'Weekend' MV](https://youtu.be/RmuL-BPFi2Q) | SMTOWN ✔ |  |
 | TAEYEON | What Do I Call You | [TAEYEON 태연 'What Do I Call You' MV](https://youtu.be/5LbFdY6vGsQ) | SMTOWN ✔ |  |
 | TAEYEON | Why | [TAEYEON 태연 'Why' MV](https://youtu.be/WkdtmT8A2iY) | SMTOWN ✔ |  |
+| TAEYEON | 숨겨진 세상 | [TAEYEON - 숨겨진 세상 \(From “겨울왕국 2”/Official Video\)](https://youtu.be/GLj0MyVyhaU) | DisneyMusicKoreaVEVO | manual override |
+| TAEYEON | 춘천가는 기차 | [\[MV\] 2019 월간 윤종신 5월호 '별책부록' / 태연 - 춘천가는 기차](https://youtu.be/ipexZoSyyAY) | 월간 윤종신 | manual override |
 | TAEYONG & HAECHAN | Bitter Sweet \(Addiction\) | [\[대한민국에서 건물주 되는 법 \(Mad Concrete Dreams\) OST\] 태용 \(TAEYONG\), 해찬 \(HAECHAN\) - Bitter Sweet \(Addiction\) MV](https://youtu.be/jyUGIDbK12I) | STONE MUSIC | manual override |
 | TAEYONG | 501 | [TAEYONG 태용 '501' Special Video](https://youtu.be/Fj8tlP51-Hc) | NCT | manual override |
 | TAEYONG | Cure | [\[STATION\] 유영진 X 태용 \(TAEYONG\) '함께 \(Cure\)' MV](https://youtu.be/Fila4yLICUE) | SMTOWN | manual override |
@@ -7292,11 +7810,15 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TEN | STUNNER | [TEN 텐 'STUNNER' MV](https://youtu.be/LfoIQZf9Hqs) | SMTOWN | manual override |
 | THE 8 | 54321 \(Lift Off\) | [THE 8 '54321 \(Lift Off\) \(feat. Vernon of SEVENTEEN\)' Official Visualizer](https://youtu.be/EohMjV81uNI) | HYBE LABELS | manual override |
 | THE 8 | 8DM | [𝗧𝗛𝗘 𝟴 '8DM' Official Video](https://youtu.be/dNimGCqZOI0) | HYBE LABELS | manual override |
+| THE 8 | Caught in Bloom, Caught on You | [THE 8 - 마침 봄, 널 봄 \(Caught in Bloom, Caught on You\)](https://youtu.be/S2qKaeacMSs) | SEVENTEEN | manual override |
 | THE 8 | Cold Love | [THE 8 'Cold Love' Official Visualizer](https://youtu.be/1kL-J6ovYmM) | HYBE LABELS | manual override |
 | THE 8 | Falling Down | [\[THE 8 Contemporary ART\] 徐明浩 THE 8 - 那幕 \(Falling Down\)](https://youtu.be/9fpxY6E8AfU) | SEVENTEEN | manual override |
 | THE 8 | Hai Cheng | [THE 8 '海城 \(Hai Cheng\)' Official MV](https://youtu.be/C_eSHj7W54E) | HYBE LABELS | manual override |
 | THE 8 | Orbit | [THE 8 ‘Orbit \(轨道\) \(feat. JinJiBeWater\_隼\)’ Official MV](https://youtu.be/UNEi6kDNmRE) | HYBE LABELS | manual override |
 | THE 8 | Side By Side | [THE 8 '나란히 \(Side By Side\) \(Korean Ver.\)' Official MV](https://youtu.be/e5bqgvfz84E) | HYBE LABELS | manual override |
+| THE 8 | 四月的漂流 | [徐明浩THE8《四月的漂流\(April Drift\)》官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/K_aJd7ly9FI) | 腾讯音乐发行 | manual override |
+| THE 8 | 本 | [\[THE 8 Contemporary ART\] 徐明浩 THE 8 - 本](https://youtu.be/MuEU0Kd_VP4) | SEVENTEEN | manual override |
+| THE 8 | 風吹來的時候 | [徐明浩《風吹來的時候》電視劇【四海重明】悸動曲 Official Music Video](https://youtu.be/Se1JQnhvnXM) | JSJMUSIC 杰思國際娛樂官方頻道 | manual override |
 | THE 8 | 飞翔吧！Birdy Friends | [\[MV\] THE 8\(디에잇\)\(SEVENTEEN\) - 飞翔吧！Birdy Friends \(Chinese ver.\) \| 거멍숲을 지켜라\! 버디프렌즈 OST](https://youtu.be/dpWrBXACIBg) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | The BLANK Shop & WONPIL | Love song | [\[MV\] The BLANK Shop \_ Love song\(사랑노래\) \(Feat. WONPIL\(원필\)\(DAY6\)\)](https://youtu.be/Il-0Pqg92gk) | 1theK \(원더케이\) | manual override |
 | The BLANK Shop & Yerin Baek | We are all Muse | [\[MV\] The BLANK Shop \_ We are all Muse \(Feat. Yerin Baek\(백예린\)\)](https://youtu.be/7uh_TBl40iQ) | 1theK \(원더케이\) | manual override |
@@ -7355,13 +7877,19 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | THE BOYZ | Will Be | [\[MV\] THE BOYZ\(더보이즈\) - Will Be\(지금처럼\) \| 라켓소년단 OST](https://youtu.be/P9QMMh_EcBI) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | THE BOYZ Q | ANYTIME | [THE BOYZ Q \(더보이즈 큐\) 'ANYTIME' MV l 최애 데뷔](https://youtu.be/mpMzwH8Zafc) | ALL THE K-POP | manual override |
 | The Kid LAROI, Jung Kook & Central Cee | TOO MUCH | [The Kid LAROI, Jung Kook, Central Cee - TOO MUCH \(Official Video\)](https://youtu.be/83Lv790h79k) | TheKidLAROIVEVO | manual override |
+| THE LISTEN | My First Love | [허각, 2F\(신용재, 김원주\), 임한별, 손동운\(하이라이트\), 주호, 김희재 'My First Love' \[Special Clip\] \| SBS '더 리슨: 우리가 사랑한 목소리'](https://youtu.be/avZQrR5gnnQ) | 스튜디오:D | manual override |
+| THE LISTEN | 밤하늘의 별을 | [\[Official MV\] '밤하늘의 별을\(더 리슨 5\)' 허각, 켄\(KEN\), 권진아, ASH ISLAND, BIG Naughty \(서동현\), 방예담, 전상근, \#안녕](https://youtu.be/bILmjvViKOE) | 스튜디오:D | manual override |
 | The Rose | Alive | [The Rose \(더로즈\) – Alive \| Official Video](https://youtu.be/Pp2o5B8rFmQ) | The Rose | manual override |
+| The Rose | BABY | [The Rose \(더 로즈\) - BABY Official M/V](https://youtu.be/3NVDYfiSBsM) | GENIE MUSIC | manual override |
 | The Rose | Back to Me | [The Rose \(더로즈\) – Back To Me \| Official Video](https://youtu.be/fuzLp9gDcwY) | The Rose | manual override |
 | The Rose | Beauty and the Beast | [The Rose \(더로즈\) - Beauty and the Beast \(미녀와 야수\) \| Official Video](https://youtu.be/xUodb7ltZ6M) | The Rose | manual override |
 | The Rose | Childhood | [The Rose \(더로즈\) – Childhood \| Official Video](https://youtu.be/UHJmMYAp518) | The Rose | manual override |
+| The Rose | Cure | [The Rose \(더로즈\) – Cure \| Official Tour MV](https://youtu.be/E5RLAyU_6Tk) | The Rose | manual override |
 | The Rose | Lifeline | [The Rose \(더로즈\) – Lifeline \(Reborn\) \| Official Video](https://youtu.be/VFfhmsAXV-8) | The Rose | manual override |
+| The Rose | Like We Used To | [The Rose \(더 로즈\) - 좋았는데 Like We Used To Official M/V](https://youtu.be/BHw_m785ef0) | GENIE MUSIC | manual override |
 | The Rose | O | [The Rose \(더로즈\) – O \| Official Video](https://youtu.be/161RWaQ4wrs) | The Rose | manual override |
 | The Rose | RED | [더로즈\(The Rose\) - "RED" Official Music Video](https://youtu.be/Ru8LG-_HGd4) | The Rose | manual override |
+| The Rose | She's In The Rain | [The Rose \(더 로즈\) - She's In The Rain Official M/V](https://youtu.be/IN1Bmqn3JXI) | GENIE MUSIC | manual override |
 | The Rose | Sorry | [The Rose 'Sorry' MV](https://youtu.be/B-cKxO0m8g4) | The Rose ✔ |  |
 | The Rose | Sour | [The Rose \(더로즈\) – Sour \| Official Video](https://youtu.be/bAbwLuoxAlA) | The Rose | manual override |
 | The Rose | Trauma | [The Rose \(더로즈\) – Trauma \| Official Video](https://youtu.be/r5D9msWXSSo) | The Rose | manual override |
@@ -7432,7 +7960,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | tripleS | Cherry Gene | [트리플에스\(tripleS Acid Eyes\) ‘Cherry Gene’ Visualizer](https://youtu.be/MfGdF9fftx4) | tripleS official | manual override |
 | tripleS | Cherry Talk | [트리플에스\(tripleS \+\(KR\)ystal Eyes\) ‘Cherry Talk’ MV](https://youtu.be/uE_T_t6s_Go) | tripleS official | manual override |
 | tripleS | Christmas Alone | [tripleS\(트리플에스\) ‘Christmas Alone’ Special Clip](https://youtu.be/28mVLa2S9yw) | tripleS official | manual override |
+| tripleS | DNA | [tripleS\(트리플에스\) sun ‘DNA’ Special Visual Clip](https://youtu.be/QhOtp2tWTY0) | tripleS official | manual override |
 | tripleS | Door | [tripleS\(트리플에스\) Aria ‘Door’ MV](https://youtu.be/PqKZctzEW1o) | tripleS official | manual override |
+| tripleS | Dream Dress | [tripleS\(트리플에스\) moon ‘Dream Dress’ Special Visual Clip](https://youtu.be/zqUO3zwllhc) | tripleS official | manual override |
 | tripleS | Dream Drip | [tripleS\(트리플에스\) Aura ‘Dream Drip’ Official MV](https://youtu.be/eznv4iznl_w) | tripleS official | manual override |
 | tripleS | Fly Up | [tripleS\(트리플에스\) msnz neptune ‘Fly Up’ Official MV](https://youtu.be/vpXtzSpyV_8) | tripleS official | manual override |
 | tripleS | Generation | [트리플에스\(tripleS AAA\) ‘Generation’ MV](https://youtu.be/0cZ7o0Wn_dc) | tripleS official | manual override |
@@ -7450,8 +7980,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | tripleS | Q&A | [tripleS\(트리플에스\) msnz zenith ‘Q&A’ Official MV](https://youtu.be/TvmLPQ7iBLQ) | tripleS official | manual override |
 | tripleS | Rising | [트리플에스\(tripleS\) 'Rising' MV](https://youtu.be/3TQd2ahq6oU) | tripleS official | manual override |
 | tripleS | Rolex | [tripleS\(트리플에스\) 'Rolex' Official Performance \(SeoYeon, JooBin, HaYeon, Sullin Ver.\)](https://youtu.be/lCTU5t465D4) | tripleS official | manual override |
+| tripleS | See You | [tripleS\(트리플에스\) zenith ‘See You’ Special Visual Clip](https://youtu.be/WkptjgfQA40) | tripleS official | manual override |
 | tripleS | Touch\+ | [tripleS\(트리플에스\) \+\(KR\)ystal Eyes ‘Touch\+’ MV](https://youtu.be/xYXqVV4biGY) | tripleS official | manual override |
 | tripleS | Untitled | [tripleS\(トリプルエス\) ∞\! ‘アンタイトル \(Untitled\)’ Official MV](https://youtu.be/2EtFv4apgvo) | tripleS | manual override |
+| tripleS | Welcome to Heaven | [tripleS\(트리플에스\) neptune ‘Welcome to Heaven’ Special Visual Clip](https://youtu.be/7MMIyGA5pOA) | tripleS official | manual override |
+| tripleS | 오늘도 너야 | [\[오듣드\] 서다현\(트리플에스\) - 오늘도 너야 \(낭만닥터 김사부3 OST Part.7\) \#낭만닥터김사부3 \#서다현 \#OST \#SBSCatch](https://youtu.be/z7ppc1LSDF8) | SBS Catch | manual override |
 | Trouble Maker | Now | [Trouble Maker - '내일은 없어 \(Now\)' M/V](https://youtu.be/6pw972Kl3L0) | Trouble Maker \(Official YouTube Channel\) ✔ |  |
 | Trouble Maker | Trouble Maker | [Trouble Maker 'Trouble Maker' M/V](https://youtu.be/s-zRAQmKUkI) | Trouble Maker \(Official YouTube Channel\) ✔ |  |
 | Trouble Maker, G.NA & Ryu Hyun Jin | Smile Again | [\[MV\] Trouble Maker\(트러블메이커\), G.NA\(지나\), RYU HYUNJIN\(류현진\) \_ Smile Again](https://youtu.be/mccKCIm5M8E) | 1theK \(원더케이\) | manual override |
@@ -7462,43 +7995,104 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TVXQ\! & SUPER JUNIOR | Show Me Your Love | [TVXQ\! & SUPER JUNIOR 동방신기 & 슈퍼주니어 'Show Me Your Love' MV](https://youtu.be/ZgXa7AIqd6A) | SMTOWN | manual override |
 | TVXQ\! | "O"-Jung.Ban.Hap. | [TVXQ\! 동방신기 'O -正.反.合. \(정반합\)' MV](https://youtu.be/NWkS9S8QWm8) | SMTOWN | manual override |
 | TVXQ\! | Always There... | [TVXQ\! 동방신기 '약속했던 그 때에 \(Always There...\)' MV](https://youtu.be/Mmp0r7Ofc6E) | SMTOWN | manual override |
+| TVXQ\! | ANDROID | [東方神起 / 「ANDROID」Music Video（Full Version）](https://youtu.be/62rIHMDGpso) | avex | manual override |
 | TVXQ\! | Are You A Good Girl? | [TVXQ\! 동방신기 '악녀 \(Are You A Good Girl?\)' MV](https://youtu.be/DSSegg5GEMY) | SMTOWN | manual override |
 | TVXQ\! | ATHENA | [TVXQ\! 동방신기 '아테나 \(ATHENA\)' \(From SBS Drama "아테나 : 전쟁의 여신"\) MV](https://youtu.be/L3uCgtrZLEk) | SMTOWN | manual override |
+| TVXQ\! | B.U.T \(BE-AU-TY\) | [東方神起 / 「B.U.T \(BE-AU-TY\)」」Music Video（Full Version）](https://youtu.be/Dqf7AF4m3Ic) | avex | manual override |
 | TVXQ\! | Balloons | [TVXQ\! 동방신기 '풍선 \(Balloons\)' MV](https://youtu.be/rdTVb64pfMs) | SMTOWN | manual override |
 | TVXQ\! | Beautiful Life | [TVXQ\! 동방신기 'Beautiful Life' MV](https://youtu.be/1qIt7992To8) | SMTOWN | manual override |
+| TVXQ\! | Beautiful you | [東方神起 / Beautiful you](https://youtu.be/gpZKXc0HmF4) | avex | manual override |
 | TVXQ\! | Before U Go | [TVXQ\! 동방신기 '이것만은 알고 가 \(Before U Go\)' MV](https://youtu.be/b-yLX4DFKyM) | SMTOWN | manual override |
+| TVXQ\! | Begin | [東方神起 / Begin](https://youtu.be/vspiIpTdg3Q) | avex | manual override |
+| TVXQ\! | Bolero | [東方神起 / Bolero](https://youtu.be/s-WwbFyD98w) | avex | manual override |
 | TVXQ\! | Catch Me | [TVXQ\! 동방신기 'Catch Me' MV](https://youtu.be/PfUlE2LlGro) | SMTOWN ✔ |  |
 | TVXQ\! | Champagne | [TVXQ\! 동방신기 '샴페인 \(Champagne\) \(Sung By U-KNOW\)' MV](https://youtu.be/EQQajFf6IYQ) | SMTOWN | manual override |
+| TVXQ\! | Chandelier | [東方神起 / 「Chandelier」Music Video（Full Version）](https://youtu.be/Q4tsozhDUJI) | avex | manual override |
+| TVXQ\! | Choosey Lover | [東方神起 / Choosey Lover](https://youtu.be/044f9C9LBlE) | avex | manual override |
 | TVXQ\! | DEAREST | [東方神起 / 「DEAREST」Music Video（Full Version）](https://youtu.be/gM8GKI4pVcE) | avex | manual override |
 | TVXQ\! | Down | [TVXQ\! 동방신기 'Down' MV](https://youtu.be/CyUPvo6nsHQ) | SMTOWN | manual override |
 | TVXQ\! | Drive | [TVXQ\! 동방신기 'Drive' MV](https://youtu.be/ypBPzuD3dVU) | SMTOWN | manual override |
+| TVXQ\! | Duet | [東方神起 / 「Duet」Music Video（Full Version）](https://youtu.be/4DD9_02ASv0) | avex | manual override |
+| TVXQ\! | Epitaph -for the future- | [東方神起 / 「Epitaph -for the future-」Music Video （Full Version）](https://youtu.be/vdec9LXFg-o) | avex | manual override |
+| TVXQ\! | Forever Love | [東方神起 / Forever Love](https://youtu.be/vXY50vchux4) | avex | manual override |
 | TVXQ\! | Free Your Mind | [TVXQ\! 동방신기 'Free Your Mind \(Feat. TRAX\)' MV](https://youtu.be/OXKM4p7LdHs) | SMTOWN | manual override |
+| TVXQ\! | Guilty | [東方神起 / Guilty Music Video（Full Version）](https://youtu.be/1XLxZ5rJzQs) | avex | manual override |
 | TVXQ\! | Hi Ya Ya | [TVXQ\! 동방신기 'Hi Ya Ya 여름날' MV](https://youtu.be/Bsj8WEyRV1g) | SMTOWN | manual override |
 | TVXQ\! | Holding Back The Tears | [TVXQ\! 동방신기 '그리고… \(Holding Back The Tears\)' MV](https://youtu.be/shW7s8C4S_s) | SMTOWN | manual override |
+| TVXQ\! | Hot Hot Hot | [東方神起 / 「Hot Hot Hot」Music Video（Full Version）](https://youtu.be/4Bq2pJnJ8kg) | avex | manual override |
+| TVXQ\! | Hot Sauce | [東方神起 / 「Hot Sauce」Music Video](https://youtu.be/v0hq5rJJqJI) | avex | manual override |
 | TVXQ\! | How can I | [TVXQ\! 동방신기 '믿기 싫은 이야기 \(How can I\)' MV](https://youtu.be/WhZwdMgloK0) | SMTOWN | manual override |
 | TVXQ\! | Hug | [TVXQ\! 동방신기 'Hug \(포옹\)' MV](https://youtu.be/xQ635vE2RQI) | SMTOWN ✔ |  |
 | TVXQ\! | Humanoids | [TVXQ\! 동방신기 'Humanoids' MV](https://youtu.be/XAC5KRMyiQk) | SMTOWN | manual override |
 | TVXQ\! | I Believe | [TVXQ\! 동방신기 '믿어요' MV](https://youtu.be/5OrIrW3nhtc) | SMTOWN | manual override |
+| TVXQ\! | I Don't Know | [東方神起 / 「I Don't Know」Music Video（Full Version）](https://youtu.be/mYaFMTzpAEE) | avex | manual override |
+| TVXQ\! | I Know | [東方神起 / I Know](https://youtu.be/a7P4MkxSRFI) | avex | manual override |
+| TVXQ\! | IDENTITY | [東方神起 / 『IDENTITY』Promotion Video](https://youtu.be/7eohHeQmmq4) | avex | manual override |
+| TVXQ\! | In Our Time | [東方神起 / 「In Our Time」Music Video（Full Version）](https://youtu.be/TUMG7ujRNrE) | avex | manual override |
+| TVXQ\! | IT'S TRUE IT'S HERE | [東方神起 / 「IT’S TRUE IT’S HERE」Music Video With TOHO BAND](https://youtu.be/WfwAhjDtkI0) | avex | manual override |
+| TVXQ\! | Jealous | [東方神起 / 「Jealous」MUSIC　VIDEO （FULL Version）](https://youtu.be/VXYGHMGUXAo) | avex | manual override |
 | TVXQ\! | Keep Your Head Down | [TVXQ\! 동방신기 '왜 \(Keep Your Head Down\)' MV](https://youtu.be/djJb5iSL0Do) | SMTOWN ✔ |  |
+| TVXQ\! | Kiss The Baby Sky | [東方神起 / Kiss The Baby Sky](https://youtu.be/TuR5L7HKp_E) | avex | manual override |
+| TVXQ\! | Light My Moon Like THIS | [東方神起 / 「Light My Moon Like THIS」Lyric Music Video](https://youtu.be/ZwSxZviv9T4) | avex | manual override |
+| TVXQ\! | Like Snow-White | [東方神起 / 「Like Snow-White」Lyric Video](https://youtu.be/5qzAeMjhHaU) | avex | manual override |
+| TVXQ\! | Lime & Lemon | [東方神起 / 「Lime ＆ Lemon」Music Video（Full Version）](https://youtu.be/0X8lEvQXq1I) | avex | manual override |
 | TVXQ\! | Love Line | [TVXQ\! 동방신기 '평행선 \(Love Line\)' MV](https://youtu.be/vHvwuBzimIU) | SMTOWN | manual override |
+| TVXQ\! | Lovin' you | [東方神起 / Lovin' you](https://youtu.be/eJ9y7yzZTI8) | avex | manual override |
 | TVXQ\! | Magic Castle | [TVXQ\! 동방신기 '마법의 성 \(Magic Castle\)' MV](https://youtu.be/jMyBI0V6h9U) | SMTOWN | manual override |
+| TVXQ\! | MAHOROBA | [東方神起 / 「MAHOROBA」Lyric Video](https://youtu.be/16xNUfucpRc) | avex | manual override |
 | TVXQ\! | MIROTIC | [TVXQ\! 동방신기 '주문 - MIROTIC' MV](https://youtu.be/HtJS32n6LNQ) | SMTOWN ✔ |  |
+| TVXQ\! | miss you | [東方神起 / miss you](https://youtu.be/Vn6FwVK80KE) | avex | manual override |
+| TVXQ\! | My Destiny | [東方神起 / My Destiny](https://youtu.be/AP9Z2oHtjq0) | avex | manual override |
 | TVXQ\! | My Little Princess | [TVXQ\! 동방신기 'My Little Princess \(있잖아요...\)' MV](https://youtu.be/0gvYIQvWwFs) | SMTOWN | manual override |
+| TVXQ\! | No Sympathy | [東方神起 / 「No Sympathy」Lyric Video](https://youtu.be/_scObGSZMSY) | avex | manual override |
+| TVXQ\! | OCEAN | [東方神起 / 「OCEAN」Music Video（Full Version）](https://youtu.be/6QUr8fX-cRI) | avex | manual override |
 | TVXQ\! | One | [TVXQ\! 동방신기 'One' MV](https://youtu.be/5ncykvIuuns) | SMTOWN | manual override |
 | TVXQ\! | PARALLEL PARALLEL | [東方神起 / 「PARALLEL PARALLEL」Music Video（Full Version）](https://youtu.be/LjbSHXCqd5Q) | avex | manual override |
 | TVXQ\! | Purple Line | [TVXQ\! 동방신기 'Purple Line' MV](https://youtu.be/_1OIO3cYpzo) | SMTOWN ✔ |  |
 | TVXQ\! | Rebel | [TVXQ\! 동방신기 'Rebel' MV](https://youtu.be/ECSZ3zy9Ifw) | SMTOWN ✔ |  |
+| TVXQ\! | Reboot | [東方神起 / 「Reboot」Music Video（Full Version）](https://youtu.be/sGrdxo27QJs) | avex | manual override |
 | TVXQ\! | Rise As One | [TVXQ\! 동방신기 'Rise As One \(Sung By MAX CHANGMIN\)' MV](https://youtu.be/BziPov944O4) | SMTOWN | manual override |
 | TVXQ\! | Rising Sun | [TVXQ\! 동방신기 'Rising Sun \(순수\)' MV](https://youtu.be/2ZxK60hbX-s) | SMTOWN ✔ |  |
+| TVXQ\! | Road | [東方神起 / 「Road」MUSIC VIDEO（FULL Version）](https://youtu.be/EaAFyKL43hw) | avex | manual override |
+| TVXQ\! | SCREAM | [東方神起 / 「SCREAM」Music Video（Full Version）](https://youtu.be/_l9juBv-9RI) | avex | manual override |
+| TVXQ\! | Sentimental Mood | [東方神起 / 「Sentimental Mood」Lyric Video](https://youtu.be/gyYvNet4Krw) | avex | manual override |
+| TVXQ\! | Share The World | [東方神起 / Share The World](https://youtu.be/2AfIQX8YUVw) | avex | manual override |
+| TVXQ\! | SHINE | [東方神起 / SHINE](https://youtu.be/hQsfKY4MKdo) | avex | manual override |
+| TVXQ\! | Sky | [東方神起 / Sky](https://youtu.be/_CZDRgcKpnM) | avex | manual override |
+| TVXQ\! | Somebody To Love | [東方神起 / Somebody To Love](https://youtu.be/pMYPVXksEQc) | avex | manual override |
 | TVXQ\! | Something | [TVXQ\! 동방신기 'Something' MV](https://youtu.be/U9HBT6sRSZ8) | SMTOWN ✔ |  |
 | TVXQ\! | Spellbound | [TVXQ\! 동방신기 '수리수리 \(Spellbound\)' MV](https://youtu.be/2rU_RZy2XhI) | SMTOWN ✔ |  |
+| TVXQ\! | Spinning | [東方神起　/ 「Spinning」Music Video（Full Version）](https://youtu.be/JMv89pzXVg8) | avex | manual override |
+| TVXQ\! | Stand by U | [東方神起 / Stand by U](https://youtu.be/LLzujr-rgkI) | avex | manual override |
+| TVXQ\! | Stay With Me Tonight | [東方神起 / Stay With Me Tonight](https://youtu.be/IddDMuyeIww) | avex | manual override |
+| TVXQ\! | Step by Step | [東方神起 / Step by Step](https://youtu.be/bqWvECA7v1w) | avex | manual override |
+| TVXQ\! | STILL | [東方神起 / 「STILL」Music Video（Full Version）](https://youtu.be/RTKxxeOLknw) | avex | manual override |
+| TVXQ\! | Storm chaser | [東方神起 / 「Storm chaser」Lyric Video](https://youtu.be/A0Z5CddiNb0) | avex | manual override |
+| TVXQ\! | Summer Dream | [東方神起 / Summer Dream](https://youtu.be/va4eNqvEi1E) | avex | manual override |
+| TVXQ\! | Superstar | [東方神起 / 「Superstar」Music Video（Full Version）](https://youtu.be/7K7uFBcbmSU) | avex | manual override |
+| TVXQ\! | Survivor | [東方神起 / Survivor](https://youtu.be/6g56wdpXAos) | avex | manual override |
+| TVXQ\! | Sweat | [東方神起 / 「Sweat」Music Video（Full Version）](https://youtu.be/q31NCj3bYz4) | avex | manual override |
+| TVXQ\! | SWEET SURRENDER | [東方神起 / 「SWEET SURRENDER」Music Video（Full Version）](https://youtu.be/cI4U_oZi5mo) | avex | manual override |
 | TVXQ\! | The Chance of Love | [TVXQ\! 동방신기 '운명 \(The Chance of Love\)' MV](https://youtu.be/3wnHiK5sKgA) | SMTOWN ✔ |  |
+| TVXQ\! | The Reflex | [東方神起 / 「The Reflex」Lyric Video](https://youtu.be/pv2nV3cx7nQ) | avex | manual override |
 | TVXQ\! | The Way U Are | [TVXQ\! 동방신기 'The Way U Are' MV](https://youtu.be/RXPFBbu3tiY) | SMTOWN | manual override |
+| TVXQ\! | Time Works Wonders | [東方神起 / 「Time Works Wonders」Music Video（Full Version）](https://youtu.be/d-xr51nvvLk) | avex | manual override |
+| TVXQ\! | Together | [東方神起 / Together](https://youtu.be/tU_w5iY4GtA) | avex | manual override |
 | TVXQ\! | Tonight | [TVXQ\! 동방신기 'Tonight' MV](https://youtu.be/FJlXalr3A9E) | SMTOWN | manual override |
+| TVXQ\! | TREE OF LIFE | [東方神起 / 「TREE OF LIFE」Music Video（Full Version）](https://youtu.be/ztfNRvx6kow) | avex | manual override |
+| TVXQ\! | Tri-Angle | [TVXQ\! 동방신기 'Tri-Angle \(Extended Ver.\) \(Feat. BoA & TRAX\)' MV](https://youtu.be/GM8wZRaHXTg) | SMTOWN | manual override |
 | TVXQ\! | Truth | [TVXQ\! 동방신기 'Truth' MV](https://youtu.be/0-FgX8wLNzY) | SMTOWN ✔ |  |
+| TVXQ\! | UTSUROI | [東方神起 / 「UTSUROI」Music Video（Full Version）](https://youtu.be/GNhDuQvCifk) | avex | manual override |
+| TVXQ\! | Very Merry Xmas | [東方神起　/ 「Very Merry Xmas」Music Video（Full Version）](https://youtu.be/xXbDF5vVquY) | avex | manual override |
+| TVXQ\! | Wedding Dress | [東方神起 / Wedding Dress \(Memories ver.\)](https://youtu.be/huB7jm_kVHM) | avex | manual override |
+| TVXQ\! | White | [東方神起　/ 「White」Music Video（Full Version）](https://youtu.be/OM51aVRZy2s) | avex | manual override |
+| TVXQ\! | Winter Rose | [東方神起 / 「Winter Rose」Music Video（Full Version）](https://youtu.be/VrhwC7iv4qE) | avex | manual override |
 | TVXQ\! | Wrong Number | [TVXQ\! 동방신기 'Wrong Number' MV](https://youtu.be/rwagNDrh1DA) | SMTOWN | manual override |
 | TVXQ\! | You're My Miracle | [TVXQ\! 동방신기 '세상에 단 하나뿐인 마음 \(You're My Miracle\)' MV](https://youtu.be/1m2CRonyzNY) | SMTOWN | manual override |
 | TVXQ\! | 동방의 투혼 | [TVXQ\! 동방신기 '동방의 투혼' MV](https://youtu.be/tomDm8c_qww) | SMTOWN | manual override |
+| TVXQ\! | サクラミチ | [東方神起 / 「サクラミチ」Music Video（Full Version）](https://youtu.be/8twoSqZT5ZU) | avex | manual override |
+| TVXQ\! | どうして君を好きになってしまったんだろう？ | [東方神起 / どうして君を好きになってしまったんだろう？](https://youtu.be/XcAr48e2x68) | avex | manual override |
+| TVXQ\! | 明日は来るから | [東方神起 / 明日は来るから](https://youtu.be/Uc70f7lXdWM) | avex | manual override |
 | TVXQ\!, SUPER JUNIOR & SHINee | BOOM BOOM | [SMTOWN\_BOOM BOOM\(SUNG BY TVXQ\!, Super Junior, SHINee\)\_MUSIC VIDEO](https://youtu.be/nFJC4nt-OoM) | SMTOWN | manual override |
 | TWICE | Alcohol-Free | [TWICE "Alcohol-Free" M/V](https://youtu.be/XA2YEHn-A8Q) | JYP Entertainment ✔ |  |
 | TWICE | BDZ | [TWICE「BDZ」Music Video](https://youtu.be/CMNahhgR_ss) | TWICE JAPAN OFFICIAL YouTube Channel | manual override |
@@ -7569,6 +8163,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TWS | SODA SODA | [TWS \(투어스\) 'SODA SODA' Official MV](https://youtu.be/d1rWv8VeQO0) | HYBE LABELS | manual override |
 | TWS | You, You | [TWS \(투어스\) '널 따라가 \(You, You\)' Official MV](https://youtu.be/MiO16KlMPaU) | HYBE LABELS | manual override |
 | TWS | 내일이 되어 줄게 | [TWS \(투어스\) '내일이 되어 줄게' Special Video](https://youtu.be/2Rj5ila0eCg) | TWS | manual override |
+| TWS | 너의 이름 | [TWS \(투어스\) ‘너의 이름 \(Holiday ver.\)’ Special Video](https://youtu.be/mmVHP8y1Gvc) | TWS | manual override |
 | TXT & Anitta | Back for More | [TXT \(투모로우바이투게더\), Anitta ‘Back for More’ Official MV](https://youtu.be/e42AhJzYpVE) | HYBE LABELS | manual override |
 | TXT & Jonas Brothers | Do It Like That | [TXT \(투모로우바이투게더\), Jonas Brothers 'Do It Like That' Official MV](https://youtu.be/C0EYKxF1oTI) | HYBE LABELS | manual override |
 | TXT | 0X1=LOVESONG | [TXT \(투모로우바이투게더\) '0X1=LOVESONG \(I Know I Love You\) feat. Seori' Official MV](https://youtu.be/d5bbqKYu51w) | HYBE LABELS ✔ |  |
@@ -7590,14 +8185,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TXT | Frost | [TXT \(투모로우바이투게더\) 'Frost' Official MV](https://youtu.be/X3lA4EeeXtM) | HYBE LABELS | manual override |
 | TXT | Good Boy Gone Bad | [TXT \(투모로우바이투게더\) 'Good Boy Gone Bad' Official MV](https://youtu.be/Os_6c5j6YiQ) | HYBE LABELS ✔ |  |
 | TXT | Goodbye Now | [\[M/V\] 투모로우바이투게더 - 이젠 안녕 :: 연애혁명 X 투모로우바이투게더](https://youtu.be/BiusOLBqxFs) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| TXT | Happily Ever After | [\[T:TIME\] ‘Happily Ever After’ Special Video \(Holiday ver.\) - TXT \(투모로우바이투게더\)](https://youtu.be/WChuKW2I6xA) | TOMORROW X TOGETHER OFFICIAL | manual override |
 | TXT | Kitto Zutto | [TXT \(투모로우바이투게더\) ‘きっとずっと \(Kitto Zutto\)' Official MV](https://youtu.be/f0ZuP1Da948) | HYBE LABELS | manual override |
 | TXT | LO$ER=LO♡ER | [TXT \(투모로우바이투게더\) 'LO$ER=LO♡ER' Official MV](https://youtu.be/JzODRUBBXpc) | HYBE LABELS ✔ |  |
 | TXT | Love Language | [TXT \(투모로우바이투게더\) 'Love Language' Official MV](https://youtu.be/8aRTMQvbODs) | HYBE LABELS ✔ |  |
 | TXT | Love Sight | [\[MV\] 투모로우바이투게더\(TOMORROW X TOGETHER\) - 널 보면 시간이 멈춰 어느 순간에도\(Love Sight\) \| 어느 날 우리 집 현관으로 멸망이 들어왔다 OST](https://youtu.be/mfIASwGJG6E) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | TXT | Magic | [TXT \(투모로우바이투게더\) 'Magic' Official MV](https://youtu.be/FQRnJvbLTAo) | HYBE LABELS | manual override |
+| TXT | MOA Diary \(Dubaddu Wari Wari\) | [TXT \(투모로우바이투게더\) '교환일기 \(두밧두 와리와리\)' Special Thanks to MOA](https://youtu.be/ugPutzQD1yk) | TOMORROW X TOGETHER OFFICIAL | manual override |
 | TXT | Nap of a star | [TXT \(투모로우바이투게더\) '별의 낮잠 \(Nap of a star\)' Official MV](https://youtu.be/XkDA02FHHik) | HYBE LABELS | manual override |
 | TXT | Over The Moon | [TXT \(투모로우바이투게더\) 'Over The Moon' Official MV](https://youtu.be/80SH8Z_DOnY) | HYBE LABELS ✔ |  |
 | TXT | PUMA | [TXT \(투모로우바이투게더\) '동물원을 빠져나온 퓨마' Official MV](https://youtu.be/ImTgS5OXgbU) | HYBE LABELS | manual override |
+| TXT | Resist \(Not Gonna Run Away\) | ['Resist \(Not Gonna Run Away\)' Performance Video \(raw ver.\) \| TXT \(투모로우바이투게더\)](https://youtu.be/CgT_947y954) | TOMORROW X TOGETHER OFFICIAL | manual override |
 | TXT | Run Away | [TXT \(투모로우바이투게더\) '9와 4분의 3 승강장에서 너를 기다려 \(Run Away\)' Official MV](https://youtu.be/6yWPfUz0z94) | HYBE LABELS ✔ |  |
 | TXT | Setsuna Hanabi | [TXT \(투모로우바이투게더\) 'セツナハナビ \(Setsuna Hanabi\)' Official MV](https://youtu.be/Tg076GY2a-Q) | HYBE LABELS | manual override |
 | TXT | SSS \(Sending Secret Signals\) | [TXT \(투모로우바이투게더\) 'SSS \(Sending Secret Signals\) \(feat. HYDE\)' Official MV](https://youtu.be/vlmXpQOE75c) | HYBE LABELS | manual override |
@@ -7611,17 +8209,26 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TXT | We'll Never Change | [TXT \(투모로우바이투게더\) 'We’ll Never Change' Official MV](https://youtu.be/5BVC6VggY3A) | HYBE LABELS | manual override |
 | TXT | When the Day Comes | [\[언젠가는 슬기로울 전공의생활 OST Part 9\] 투모로우바이투게더 \(TOMORROW X TOGETHER\) - 그날이 오면 \(When the Day Comes\) MV](https://youtu.be/FtEgUrOTkXM) | STONE MUSIC | manual override |
 | TXT | Where Do You Go? | [TXT \(투모로우바이투게더\) 'Where Do You Go?' Official MV](https://youtu.be/4-U5xMpVeBw) | HYBE LABELS | manual override |
+| TXT | 밸런스 게임 | [\[T:TIME\] ‘밸런스 게임’ Special Video \(Holiday ver.\) - TXT \(투모로우바이투게더\)](https://youtu.be/nP8ufqmw-pk) | TOMORROW X TOGETHER OFFICIAL | manual override |
 | TZUYU | DIVE IN | ["DIVE IN \(TZUYU\)" Lyric Video](https://youtu.be/jI_rZqZcSEA) | JYP Entertainment | manual override |
 | TZUYU | Run Away | [TZUYU "Run Away" M/V](https://youtu.be/IIrCrGAX03Y) | JYP Entertainment ✔ |  |
 | U Sung Eun & Henry | Love\+ | [유성은, 헨리 \(U Sung Eun, Henry of Super Junior\) - 사랑\+ \(Love\+\) MV](https://youtu.be/CrhQMzvDZbw) | STONE MUSIC | manual override |
 | U-KNOW | Body Language | [U-KNOW 유노윤호 'Body Language' MV](https://youtu.be/TQNtH-4ruGE) | SMTOWN | manual override |
 | U-KNOW | DROP | [\[STATION\] U-KNOW 유노윤호 'DROP' MV](https://youtu.be/eol-un2oKSk) | SMTOWN | manual override |
+| U-KNOW | Easy to know | [YUNHO from 東方神起 / 「Easy to know」Lyric Video](https://youtu.be/dATWdSytdOc) | avex | manual override |
 | U-KNOW | Eeny Meeny | [U-KNOW 유노윤호 'Eeny Meeny' MV](https://youtu.be/2gvbKJYWaRA) | SMTOWN | manual override |
 | U-KNOW | Follow | [U-KNOW 유노윤호 'Follow' MV](https://youtu.be/9_gmjmIqA4M) | SMTOWN ✔ |  |
+| U-KNOW | Refill | [YUNHO from 東方神起 / 「Refill」Lyric Video](https://youtu.be/UeFyrkkV1fI) | avex | manual override |
 | U-KNOW | Set In Stone | [U-KNOW 유노윤호 'Set In Stone' MV](https://youtu.be/Pjnk_lKQuqU) | SMTOWN | manual override |
+| U-KNOW | Stay... | [YUNHO from 東方神起 / 「Stay...」Lyric Video](https://youtu.be/D5AmEcrWEAQ) | avex | manual override |
 | U-KNOW | Stretch | [U-KNOW 유노윤호 'Stretch' MV](https://youtu.be/ciYSctwotMM) | SMTOWN | manual override |
 | U-KNOW | Time's Tickin' | [U-KNOW 유노윤호 'Time's Tickin'' MV](https://youtu.be/2CsQyB-Psys) | SMTOWN | manual override |
 | U-KNOW | Vuja De | [U-KNOW 유노윤호 'Vuja De' MV](https://youtu.be/szZq9FGIeSY) | SMTOWN ✔ |  |
+| U-KNOW | Waterfall | [\[Lyrics Video\] U-KNOW\(유노윤호\) - Waterfall](https://youtu.be/6zEzbXSsuSg) | SUPER SOUND Bugs\! | manual override |
+| U-KNOW | サイレン | [YUNHO from 東方神起 / 「サイレン」Lyric Video](https://youtu.be/r-Rz_BEO4JE) | avex | manual override |
+| U-KNOW | ジレンマ | [YUNHO from 東方神起 / 「ジレンマ」Lyric Video](https://youtu.be/S_0Xg6OZWjA) | avex | manual override |
+| U-KNOW | ナイフ | [YUNHO from 東方神起 / 「ナイフ」Lyric Video](https://youtu.be/erX0QTiMaDk) | avex | manual override |
+| U-KNOW | 君は先へ行く | [YUNHO from 東方神起 / 「君は先へ行く」Music Video（Full Version）](https://youtu.be/1255a5WarAU) | avex | manual override |
 | U-KWON & Rothy | Baby Baby | [\[MV\] U-KWON\(유권\)\(Block B\(블락비\)\), Rothy\(로시\) \_ Baby Baby\(애기애기해\) \(Jugglers\(저글러스\) OST Part.5\)](https://youtu.be/GaK7PdbWYlM) | 1theK \(원더케이\) | manual override |
 | U-KWON | FUEGO | [유권 \(U-KWON\) - 'FUEGO \(feat. 레게 강 같은 평화\)' Official MV](https://youtu.be/MyAoZfwWdgk) | 유권 U-Kwon Official | manual override |
 | U-KWON | Rise Up | [유권 \(U-KWON\) - 'Rise Up \(Feat. Koonta\)' MV](https://youtu.be/RiXKNu-eknc) | 유권 U-Kwon Official | manual override |
@@ -7633,9 +8240,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | UAU | Good Luck | [유아유\(UAU\) 'Good Luck' Performance Video](https://youtu.be/KH-3HLUBCQo) | Dreamcatcher official | manual override |
 | UAU | Sacrifice | [유아유\(UAU\) 'Sacrifice' Performance Video](https://youtu.be/WWrT39E_zLE) | Dreamcatcher official | manual override |
 | UAU | Tuesday | [유아유\(UAU\) 'Tuesday' Performance Video](https://youtu.be/Kk8gvl8cLb0) | Dreamcatcher official | manual override |
+| UHM JUNG HWA & BANG MINAH | MISS FORTUNE | [엄정화 \(Uhm Jung Hwa\), 방민아 \(Bang Minah\)  - 화사한 그녀 \(MISS FORTUNE\) Special Studio Clip](https://youtu.be/1nQ9IICJhC8) | STONE MUSIC | manual override |
 | Uhm Jung Hwa, HWASA & DPR LIVE | Hop in | [\[MV\] Uhm Jung Hwa\(엄정화\) \_ Hop in\(호피무늬\)\(Feat. Hwa Sa\(화사\), DPR LIVE\)](https://youtu.be/8AekHr7ci6A) | 1theK \(원더케이\) | manual override |
 | UJI | Autumn Leaves | [\[MV\] UJi\(유지\) \(BESTie\(베스티\)\) \_ Autumn Leaves\(걷던 그 길\) \(Prod. By 40\)](https://youtu.be/HWrvZefMNdA) | 1theK \(원더케이\) | manual override |
 | UJI | Love Letter | [\[MV\] UJI\(유지\) \(BESTie\) \_ Love Letter\(너만 봐\) \(Feat. The Channels\)](https://youtu.be/dqV3Jep5NHQ) | 1theK \(원더케이\) | manual override |
+| UJI | Memory | [\[MV\] 유지\(Uji\) - Memory / Official Music Video](https://youtu.be/63EJN95SJjI) | SEOUL MUSIC / 서울뮤직 | manual override |
+| UJI | 너만 봐 | [\[MV\] UJI\(유지\) \(BESTie\) - 너만 봐 \(Feat. The Channels\)](https://youtu.be/k-ZF3CQXZu8) | BESTieStory | manual override |
+| UJI | 사랑, 아니라면 | [\[MV\] 정유지 \(Uji\) - 사랑, 아니라면 \(Love, If not\) / Official Music Video](https://youtu.be/p_HEkdAAQd8) | SEOUL MUSIC / 서울뮤직 | manual override |
 | UMJI | eve love | [\[자작곡\] GFRIEND UMJI\(엄지\) - eve love](https://youtu.be/a63JJo5Fagw) | 여자친구 GFRIEND OFFICIAL | manual override |
 | UMJI | The Way | [\[MV\] UMJI\(엄지\) \(GFRIEND\(여자친구\)\) \_ The Way\(SHOPAHOLIC LOUIS\(쇼핑왕 루이\) OST Part.2\)](https://youtu.be/3M6VCcHHnjQ) | 1theK \(원더케이\) | manual override |
 | UNIS | BBYBBY | [SPECIAL CLIP I UNIS\(유니스\) 'BBYBBY'](https://youtu.be/TgE1qhtFMzs) | UNIS | manual override |
@@ -7648,6 +8259,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | UNIS | Spring Rain | [SPECIAL CLIP I UNIS\(유니스\) ‘봄비’](https://youtu.be/LRMRr22T7UQ) | UNIS | manual override |
 | UNIS | SUPERWOMAN | [UNIS\(유니스\) 'SUPERWOMAN' Official M/V](https://youtu.be/eNdOWsNPmf8) | UNIS | manual override |
 | UNIS | SWICY | [UNIS\(유니스\) ‘SWICY’ Official M/V](https://youtu.be/R-6qq-o16uA) | UNIS | manual override |
+| UNIS | Wonderful Life | [\[M/V\] UNIS\(방윤하, 엘리시아\) - Wonderful Life \(엄마가 미쳤어요 OST Part.01\)](https://youtu.be/AA_1rPurhPI) | 요구르트 스튜디오 \(Yoghurt Studio\) | manual override |
 | Unnies \(Season 1\) | Shut Up | [\[MV\] Unnies\(언니쓰\) \_ Shut Up \(feat.You Hee Yeol\(유희열\)\)](https://youtu.be/gluvBLJYBjs) | 1theK \(원더케이\) | manual override |
 | Unnies \(Season 2\) | Right? | [\[MV\] Unnies\(언니쓰\) \_ Right?\(맞지?\) \(Sister's Slam Dunk Season 2\(언니들의 슬램덩크 시즌 2\)\)](https://youtu.be/Nv5_uvyqI9s) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | 2 1 2 | [어반자카파\(Urban Zakapa\) - 둘 하나 둘 M/V \(from EP \[UZ\]\)](https://youtu.be/aDsXRSvJkNY) | 어반자카파 URBAN ZAKAPA | manual override |
@@ -7666,11 +8278,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Urban Zakapa | I Hate You | [어반자카파\(URBAN ZAKAPA\) - 니가 싫어\(I Hate You\) M/V](https://youtu.be/_X02RAdUYjk) | 어반자카파 URBAN ZAKAPA | manual override |
 | Urban Zakapa | I'll Never Know You | [\[MV\] URBAN ZAKAPA\(어반자카파\) \_ I’ll Never Know You\(모르겠어\)](https://youtu.be/yQ8YDjtawg8) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | Just a Little Bit | [\[나인 NINE OST\] 어반자카파 \(Urban Zakapa\) - 그냥 조금 MV](https://youtu.be/lvx8NejYwtM) | STONE MUSIC | manual override |
+| Urban Zakapa | Like a Bird | [\[MV\] 어반자카파 \(Urban Zakapa\) - Like a bird](https://youtu.be/MgrQXgARh7M) | Bit More Than K-Pop  \|  FLUXUS INC. | manual override |
 | Urban Zakapa | Moai | [어반자카파 \(URBAN ZAKAPA\) - Moai MV](https://youtu.be/CuFtHgjdCII) | STONE MUSIC | manual override |
 | Urban Zakapa | My Love | [\[MV\] Urban Zakapa\(어반자카파\) \_ My Love\(그날에 우리\)](https://youtu.be/qSQ5_7BZHBU) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | One Spring Day | [\[MV\] Urban Zakapa\(어반자카파\) \_ One Spring Day\(봄을 그리다\)](https://youtu.be/swE8keHo8q0) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | Play | [\[MV\] 어반자카파 \(URBAN ZAKAPA\) - Play](https://youtu.be/70317x_asn8) | Bit More Than K-Pop  \|  FLUXUS INC. | manual override |
 | Urban Zakapa | River | [어반자카파\(URBAN ZAKAPA\) - River M/V \(from 2nd album '02'\)](https://youtu.be/i3hmG7TcVdQ) | 어반자카파 URBAN ZAKAPA | manual override |
+| Urban Zakapa | Self Hatred | [\[MV\] 어반자카파 \(URBAN ZAKAPA\) - 미운 나 \(Self Hatred\)](https://youtu.be/tAjvFyaBb0A) | Bit More Than K-Pop  \|  FLUXUS INC. | manual override |
+| Urban Zakapa | Seoul Night | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.7 다신 오지 않을 오늘의 밤 너랑 나 우리 둘 \| 어반자카파 '서울 밤 \(feat. 빈지노\)' Lyric Video](https://youtu.be/pFZAy08aczM) | ABYSS COMPANY | manual override |
 | Urban Zakapa | Stay | [어반자카파 \(URBAN ZAKAPA\) ‘Stay’ Official M/V](https://youtu.be/FZtZnRXlmv4) | 어반자카파 URBAN ZAKAPA | manual override |
 | Urban Zakapa | That kind of night | [\[MV\] Urban Zakapa\(어반자카파\) \_ That kind of night\(그런 밤\) \(Listen To Love\(이번 주 아내가 바람을 핍니다\) OST Part.3\)](https://youtu.be/3WwlzPJlFdA) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | Thursday Night | [\[MV\] Urban Zakapa\(어반자카파\) \_ Thursday Night\(목요일 밤\) \(feat. Beenzino\(빈지노\)\)](https://youtu.be/Rcagb_psrbs) | 1theK \(원더케이\) | manual override |
@@ -7680,6 +8295,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Urban Zakapa | When Winter Comes | [\[MV\] Urban Zakapa\(어반자카파\) \_ When Winter Comes\(코끝에 겨울\)](https://youtu.be/WnXQJJl1ZzA) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | Wish | [\[도깨비 OST Part 10\] 어반자카파 \(URBAN ZAKAPA\) - 소원 \(Wish\) MV \(ENG Sub\)](https://youtu.be/E8mi-j2dKSk) | STONE MUSIC | manual override |
 | Urban Zakapa | You're The Reason | [\[MV\] URBAN ZAKAPA\(어반자카파\) \_ You're The Reason\(이 밤이 특별해진 건\)](https://youtu.be/4zRwL6B9zZ4) | 1theK \(원더케이\) | manual override |
+| Urban Zakapa | 기분 좋은 날 | [\[MV\] 2019 월간 윤종신 6월호 '별책부록' / 어반자카파 - 기분 좋은 날](https://youtu.be/jddrAzpXeJo) | 월간 윤종신 | manual override |
 | UV & CHOI SIWON | Riding | [UV X 최시원 \(CHOI SIWON\) '내 낡은 자전거 \(Riding\)' MV](https://youtu.be/pcG87k_LvLA) | SMTOWN | manual override |
 | UV & J.Y. Park | ITAEWON FREEDOM | ["ITAEWON FREEDOM\(이태원 프리덤\) \(with J.Y. Park\(박진영\)\)" M/V](https://youtu.be/3N8c1t1QTDI) | JYP Entertainment | manual override |
 | V BTS & Jin BTS | It's Definitely You | [화랑\[official\] OST M/V 죽어도 너야 by 뷔, 진\_방탄소년단 ㅣ KBS방송](https://youtu.be/TOP1B-xzZJ4) | KBS 한국방송 | manual override |
@@ -7700,12 +8316,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | VCHA | Only One | [VCHA "Only One" Performance Video](https://youtu.be/brCsmmAlsck) | JYP Entertainment | manual override |
 | VCHA | Ready for the World | [VCHA "Ready for the World" Performance Video](https://youtu.be/wrnaIP-idnA) | JYP Entertainment | manual override |
 | VCHA | Y.O.Universe | [VCHA "Y.O.Universe" M/V](https://youtu.be/M8EsxRh0zOc) | JYP Entertainment | manual override |
+| Verbal Jint, San E, As One & more | Brand New Day | [\[MV\] Verbal Jint\(버벌진트\), San E, PHANTOM, 애즈원, 피타입, 태완, 강민희, 칸토, 샴페인&캔들, 양다일, DJ IT \_ Brand New Day](https://youtu.be/PWzW5sGFM5A) | 1theK \(원더케이\) | manual override |
 | VERNON | BANDS BOY | [Vernon - BANDS BOY](https://youtu.be/3skWxrsmuBE) | SEVENTEEN | manual override |
 | VERNON | Black Eye | [VERNON 'Black Eye' Official MV](https://youtu.be/vPQasPdd6fI) | HYBE LABELS | manual override |
 | VERNON | Stray Child | [𝗩𝗘𝗥𝗡𝗢𝗡 '미아' Official Film](https://youtu.be/ltZuC48-PuQ) | HYBE LABELS | manual override |
 | VIBE & GUMMY | 1 year, 365 days | [\[MV\] Vibe\(바이브\) \_ 1 year, 365 days\(1년 365일\) \(Feat.Gummy\(거미\)\)](https://youtu.be/uY-gG5Rc1mo) | 1theK \(원더케이\) | manual override |
 | VIBE, CHEN & HEIZE | Lil' Something | [\[STATION\] 바이브 X 첸 X 헤이즈 '썸타 \(Lil' Something\)' MV](https://youtu.be/Npxqg9p1Q94) | SMTOWN | manual override |
+| VICTORIA | Elevation | [宋茜 Victoria《Elevation》官方MV｜騰訊音樂發行頻道](https://youtu.be/-LUBBWXja_s) | 腾讯音乐发行 | manual override |
 | VICTORIA | Up To Me | [《Up to me》Music Video - Victoria Song 1st Album「VICTORIA」](https://youtu.be/nEFnYv7bSUo) | VictoriaSong Studio | manual override |
+| VICTORIA | 官能支配 | [《官能支配》MV Dance.ver - Victoria Song 1st Album「VICTORIA」](https://youtu.be/xbrO6Xiy4I4) | VictoriaSong Studio | manual override |
+| VICTORIA | 怀念 | [《怀念》Music Video - Victoria Song 1st Album「VICTORIA」](https://youtu.be/8rLVOHEE96s) | VictoriaSong Studio | manual override |
+| VICTORIA | 飛鳥 | [宋茜《飛鳥》官方MV｜騰訊音樂發行頻道](https://youtu.be/A44oIQoIWp8) | 腾讯音乐发行 | manual override |
 | Vince & G-DRAGON | CHA CHA CHA | [Vince - '차차차 \(feat. G-DRAGON\)' SPECIAL VIDEO with TARZZAN](https://youtu.be/deyjdbilMlw) | THEBLACKLABEL | manual override |
 | VIVIZ | BOP BOP\! | [\[MV\] VIVIZ \_ BOP BOP\!](https://youtu.be/KLF85_qHujQ) | 1theK \(원더케이\) ✔ |  |
 | VIVIZ | La La Love Me | [VIVIZ - 'La La Love Me' MV](https://youtu.be/gjHcbWTXqEY) | BPM Entertainment |  |
@@ -7720,6 +8341,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | VIVIZ | Untie | [VIVIZ \(비비지\) - 'Untie' Performance Video](https://youtu.be/pCbPwpcgUbM) | BPM Entertainment | manual override |
 | VIXX | Amnesia | [VIXX 'Amnesia' Official M/V](https://youtu.be/r58zujy-71s) | RealVIXX | manual override |
 | VIXX | Chained up | [빅스\(VIXX\) - 사슬 \(Chained up\) Official M/V](https://youtu.be/vqzBrI76e4g) | RealVIXX | manual override |
+| VIXX | Depend on me | [VIXX - Depend on me \(Music Video\)](https://youtu.be/ZyiraigKjU8) | Victor K-POP | manual override |
 | VIXX | Dynamite | [VIXX 빅스\_다이너마이트 \(Dynamite\)\_Music Video](https://youtu.be/4bnIb1JJHdA) | RealVIXX | manual override |
 | VIXX | Error | [빅스\(VIXX\) - Error Official Music Video](https://youtu.be/IF8kySIcWNw) | RealVIXX | manual override |
 | VIXX | ETERNITY | [빅스\(VIXX\) - 기적 \(ETERNITY\) Official Music Video](https://youtu.be/cIfoNcm8Psw) | RealVIXX | manual override |
@@ -7732,6 +8354,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | VIXX | Milky Way | [빅스\(VIXX\) - Milky Way Official M/V](https://youtu.be/-f_AfN9CNmQ) | RealVIXX | manual override |
 | VIXX | On and On | [빅스 \(VIXX\) - 다칠 준비가 돼 있어 \(On and On\) Official Music Video](https://youtu.be/d0C6EktpC20) | RealVIXX | manual override |
 | VIXX | ONLY U | [빅스\(VIXX\) - 대답은 너니까 \(ONLY U\) Official Music Video](https://youtu.be/JGNT6GCU4I8) | RealVIXX | manual override |
+| VIXX | Reincarnation | [VIXX  'Reincarnation \(Story ver.\)' \(Music Video\)](https://youtu.be/0IP7FVtdHs4) | Victor K-POP | manual override |
 | VIXX | Rock Ur Body | [빅스\(VIXX\) - Rock Ur Body 뮤직비디오 \[VIXX\] Rock Ur Body Official Music Video](https://youtu.be/_uRrv67FCb0) | RealVIXX | manual override |
 | VIXX | Scentist | [빅스\(VIXX\) - '향 \(Scentist\)' Official M/V](https://youtu.be/MctZLEYlU4s) | RealVIXX | manual override |
 | VIXX | Shangri-La | [빅스 \(VIXX\) - 도원경\(桃源境\) \(Shangri-La\) Official M/V](https://youtu.be/CYEaI5y7QaM) | RealVIXX | manual override |
@@ -7741,6 +8364,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | VIXX | The Closer | [빅스\(VIXX\) - The Closer Official M/V](https://youtu.be/Q2Rsmi7jhg8) | RealVIXX | manual override |
 | VIXX | Voodoo Doll | [빅스\(VIXX\) - 저주인형 \(VOODOO DOLL\) Official Music Video](https://youtu.be/MOG7BexjPjM) | RealVIXX ✔ |  |
 | VIXX | WALKING | [빅스\(VIXX\) - '걷고있다 \(WALKING\)' Official M/V](https://youtu.be/0eSGW6xaWF4) | RealVIXX | manual override |
+| VIXX | ラララ ～愛をありがとう～ | [VIXX  - ラララ ～愛をありがとう～ \(Music Video\)](https://youtu.be/lg8oRmncAG0) | Victor K-POP | manual override |
+| VIXX | 花風 | [VIXX - 花風 \(Music Video\)](https://youtu.be/ojfvQPQfZRk) | Victor K-POP | manual override |
 | VIXX LR | Beautiful Liar | [빅스LR\(VIXX LR\) - 'Beautiful Liar' Official M/V](https://youtu.be/ZKTaIsFkCcY) | RealVIXX | manual override |
 | VIXX LR | Whisper | [빅스LR\(VIXX LR\) - 'Whisper' Official M/V](https://youtu.be/aOnHdPZqSuI) | RealVIXX | manual override |
 | Wanna One | Beautiful | [Wanna One l 워너원 'Beautiful \(Part.3\)' MV](https://youtu.be/mSnz7g0J-eA) | Wanna One 워너원 ✔ |  |
@@ -7753,24 +8378,35 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Spring Breeze, Again | [\[워너원고 : 백투베이스 \(WANNA ONE GO : Back to Base\) OST\] Wanna One \(워너원\) - 다시, 봄바람 \(Spring Breeze, Again\) MV](https://youtu.be/TOdEX5Adm1Y) | STONE MUSIC | manual override |
 | Wanna One | WE WANNA GO | [\[워너원고 : 백투베이스 \(WANNA ONE GO : Back to Base\) OST\] Wanna One \(워너원\) - WE WANNA GO MV](https://youtu.be/HCAlaiqSUec) | STONE MUSIC | manual override |
 | wave to earth | are you bored? | [wave to earth - are you bored? \[Visualizer\]](https://youtu.be/JW6TapHpBe4) | wave to earth | manual override |
+| wave to earth | babo | [wave to earth - babo](https://youtu.be/INBhi8KuYCk) | wave to earth | manual override |
 | wave to earth | bad | [wave to earth - bad \(Official Lyric Video\)](https://youtu.be/6Q5xqNkCk7w) | wave to earth | manual override |
 | wave to earth | beck. | [wave to earth - beck. \[Visualizer\]](https://youtu.be/KJL0jK-IDkk) | wave to earth | manual override |
+| wave to earth | closing. | [wave to earth - closing.](https://youtu.be/Y2gep7MqCVQ) | wave to earth | manual override |
+| wave to earth | courage | [wave to earth - courage](https://youtu.be/CEfjpeSownQ) | wave to earth | manual override |
 | wave to earth | dried flower | [wave to earth - dried flower \[Visualizer\]](https://youtu.be/6tqFCcERhoQ) | wave to earth | manual override |
+| wave to earth | everything comes and goes | [wave to earth - everything comes and goes](https://youtu.be/e_V_dY54N1I) | wave to earth | manual override |
+| wave to earth | heaven and hell | [wave to earth - heaven and hell](https://youtu.be/53Ot9E5QG_I) | wave to earth | manual override |
 | wave to earth | holyland | [wave to earth - holyland \[Visualizer\]](https://youtu.be/VzayimarIog) | wave to earth | manual override |
 | wave to earth | homesick | [wave to earth - homesick \(Official Lyric Video\)](https://youtu.be/RxiTWxP9Xf4) | wave to earth | manual override |
+| wave to earth | hyang | [wave to earth - hyang](https://youtu.be/FIqdZatWQUY) | wave to earth | manual override |
 | wave to earth | love. | [wave to earth - love. \(Official Lyric Video\)](https://youtu.be/Q49pnA4jsp8) | wave to earth | manual override |
 | wave to earth | nouvelle vague | [\[Lyric Video\] wave to earth 웨이브투어스 - nouvelle vague](https://youtu.be/Py-czm5opEM) | wave to earth | manual override |
 | wave to earth | play with earth\! | [wave to earth - play with earth\! \[Visualizer\]](https://youtu.be/t3Lwj7lpZGo) | wave to earth | manual override |
 | wave to earth | pueblo | [\[official MV\] wave to earth - pueblo](https://youtu.be/Eh7xsHKQ_6k) | wave to earth | manual override |
 | wave to earth | Ride | [wave to earth\(웨이브투어스\) - Ride \[Official M/V\]](https://youtu.be/wiBKivWYxAU) | wave to earth | manual override |
+| wave to earth | sing it all again | [wave to earth - sing it all again](https://youtu.be/TEZuZr7X0rk) | wave to earth | manual override |
+| wave to earth | skylark | [wave to earth - skylark](https://youtu.be/7PajP4bkjd4) | wave to earth | manual override |
 | wave to earth | slow dive | [wave to earth - slow dive \[Visualizer\]](https://youtu.be/hUnnAhAfTZI) | wave to earth | manual override |
 | wave to earth | sunny days | [\[MV\] wave to earth 웨이브 투 어스 - sunny days](https://youtu.be/jHQv4c7qLjc) | WAVY 웨이비 | manual override |
+| wave to earth | talking 'bout u | [wave to earth - talking 'bout u](https://youtu.be/B0u6hmEjpG0) | wave to earth | manual override |
+| wave to earth | you | [wave to earth - you](https://youtu.be/WySinJBB8OY) | wave to earth | manual override |
 | WayV | Action Figure | [WayV 威神V 'Action Figure' Performance Video](https://youtu.be/6MEyBnVss9Q) | WayV | manual override |
 | WayV | BIG BANDS | [WayV 威神V 'BIG BANDS \(狂想曲\)' MV](https://youtu.be/JK-7RKsU3fw) | SMTOWN | manual override |
 | WayV | Call Me | [WayV 威神V 'Call Me' Special Video](https://youtu.be/Xgndojs79ps) | WayV | manual override |
 | WayV | Diamonds Only | [WayV 威神V 'Diamonds Only' Track Video](https://youtu.be/IKydz5_eTPg) | WayV | manual override |
 | WayV | Dream Launch | [WayV 威神V '梦想发射计划 \(Dream Launch\)' MV](https://youtu.be/jxKIOhAwrik) | SMTOWN | manual override |
 | WayV | Eternal White | [WayV 威神V '白色定格 \(Eternal White\)' MV](https://youtu.be/5RfCf1TV1Io) | SMTOWN | manual override |
+| WayV | Everytime | [WayV 威神V - Everytime \| Official MV \("Falling Into Your Smile" OST《你微笑时很美》插曲 - FNC战队曲\)](https://youtu.be/W1dgzmEWUKs) | NSMG 新湃传媒 | manual override |
 | WayV | FREQUENCY | [WayV 威神V 'FREQUENCY \(超频率\)' MV](https://youtu.be/iWgE9MfGYl8) | SMTOWN ✔ |  |
 | WayV | Give Me That | [WayV 威神V 'Give Me That' MV](https://youtu.be/9wFJJiLKzgs) | SMTOWN ✔ |  |
 | WayV | Go Higher | [WayV 威神V 'Go Higher' MV](https://youtu.be/NksBeamzhu0) | SMTOWN | manual override |
@@ -7820,6 +8456,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | WENDY | Blazing Steps | [\[MV\] WENDY - Blazing Steps \[내 남편과 결혼해줘 일본판 '私の夫と結婚して' OST Part.4 \(Marry My Husband OST\)\]](https://youtu.be/0YybNR4OT-8) | VLENDING 블렌딩 | manual override |
 | WENDY | Daydream | [\[MV\] 웬디 \(WENDY\) - Daydream / Official Music Video](https://youtu.be/L1rR_smhD78) | SEOUL MUSIC / 서울뮤직 | manual override |
 | WENDY | Even That Is Love | [\[100일의 거짓말 \(100 Days of Deception\) OST Part 5\] 웬디 \(WENDY\) - 그마저도 사랑이라 \(Even That Is Love\) MV](https://youtu.be/kYkcUE126-k) | STONE MUSIC | manual override |
+| WENDY | FLY | [WENDY’s "FLY" \(Short Ver.\) \| Believe Movie OST \| Official Lyric Video](https://youtu.be/mILCFNjj_lE) | GENIE MUSIC | manual override |
 | WENDY | Goodbye | [\[LYRIC VIDEO\] WENDY\(웬디\) - Goodbye  \| The Beauty Inside 뷰티 인사이드 OST](https://youtu.be/1GARcEUAW2M) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | WENDY | Have Yourself A Merry Little Christmas | [\[STATION\] 웬디 X 문정재 X 이나일 'Have Yourself A Merry Little Christmas' MV](https://youtu.be/SrzQk8moDaM) | SMTOWN | manual override |
 | WENDY | If I Could Read Your Mind | [\[유미의 세포들 OST Part 1\] 웬디 \(WENDY\) - 나를 신경 쓰고 있는 건가 MV](https://youtu.be/_jTlyYtzieE) | STONE MUSIC | manual override |
@@ -7861,7 +8498,9 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | WHEE IN | TRASH | [\[휘인\] 'TRASH \(Feat. pH-1\)' Performance Video](https://youtu.be/cnnaBrj_Ses) | MAMAMOO | manual override |
 | WHEE IN | water color | [\[MV\] 휘인 \(Whee In\) - water color](https://youtu.be/ShFKF2YN7H0) | MAMAMOO ✔ |  |
 | WHEE IN | With My Tears | [\[슬기로운 의사생활 OST Part 8\] 휘인 \(마마무\) \(\(Whee In\) Mamamoo\) - 내 눈물 모아 \(With My Tears\) MV](https://youtu.be/g5W9KnbtIac) | STONE MUSIC | manual override |
+| WHEE IN | 너, 너 | [휘인 \(Whee In\) - 너, 너 \(N번째 연애 X 휘인\) Full ver.](https://youtu.be/vDo8zFMJc1Y) | TOON STUDIO | manual override |
 | WHEE IN | 다 핀 꽃 | [\[Special Clip\] 휘인 \(Whee In\) - 다 핀 꽃 \(영화 '괜찮아 괜찮아 괜찮아' X 휘인 \(Whee In\)\)](https://youtu.be/k9p9qGOo-ag) | TOON STUDIO | manual override |
+| WHEE IN | 바라고 바라 | [휘인 \(Whee In\) - 바라고 바라 \(옷소매 붉은 끝동 OST\) M/V 선공개](https://youtu.be/RXj7pLU2sRg) | TOON STUDIO | manual override |
 | WheeSung & LE | Hold Over | [휘성 WheeSung - 제껴 Hold Over \(feat. LE of EXID\) Official M/V](https://youtu.be/R_dcmPBd12M) | GENIE MUSIC | manual override |
 | WINNER | AH YEAH | [WINNER - 'AH YEAH \(아예\)' M/V](https://youtu.be/Pm0_G8Zl0ek) | WINNER ✔ |  |
 | WINNER | BABY BABY | [WINNER - 'BABY BABY' M/V](https://youtu.be/jBBy2p5EQhs) | WINNER ✔ |  |
@@ -7935,9 +8574,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | WONHO | Test Drive | [WONHO 원호 'Test Drive' Special Clip](https://youtu.be/FdJuRLbwH_s) | WONHO | manual override |
 | WONHO | WENEED | [\[ohhoho😎\] WONHO 원호 'WENEED' Special Clip](https://youtu.be/H_Q-PsSjbTI) | ohhoho 오호호 | manual override |
 | WONHO | What Would You Do | [WONHO 원호 'What Would You Do' MV](https://youtu.be/f4VhwarQc6M) | WONHO | manual override |
+| WONHO | WHITE MIRACLE | [WONHO 원호 'WHITE MIRACLE' Special Clip \(Christmas ver.\)](https://youtu.be/HcDd7dUsduE) | WONHO | manual override |
 | WONPIL | After | [\[Special Clip\] 원필 \(DAY6\) - 시간의 잔상 \(Full ver.\) \(선녀외전 OST\)](https://youtu.be/Hii7ZEDZo84) | TOON STUDIO | manual override |
 | WONPIL | Echoes of You | [\[두번째 시그널 OST\] 원필 \(DAY6\) - 너의 목소리가 들려](https://youtu.be/nYuxDx7QSjo) | TOON STUDIO | manual override |
 | WONPIL | Highs and Lows | [원필\(WONPIL\) "사랑병동" M/V](https://youtu.be/yiPTOpGWaeM) | JYP Entertainment | manual override |
+| WONPIL | Like A Fire | [WONPIL \(원필 \(DAY6\)\) - Like A Fire \| Best Mistake 3 \(일진에게 반했을때\) OST Part.2](https://youtu.be/0l5V_6xfq44) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | WONPIL | Piano | [원필\(WONPIL\) "피아노" M/V](https://youtu.be/PpPDrorhQFc) | JYP Entertainment | manual override |
 | WONPIL | Voiceless | [WONPIL "Voiceless\(안녕, 잘 가\)" M/V](https://youtu.be/mLujariVSJs) | JYP Entertainment | manual override |
 | WONPIL | Wish | [\[essential; studio\] '원필 \(DAY6\) - Wish' Official MV](https://youtu.be/VMJZi579yRA) | essential; | manual override |
@@ -8045,13 +8686,18 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | XG | XDM Unidentified Waves | [XG - XDM Unidentified Waves \(Visualizer\)](https://youtu.be/ED0pgqgVUE4) | XG | manual override |
 | XIA & IM CHANG JUNG | We were.. | [\[MV\] XIA\(준수\), IM CHANG JUNG\(임창정\) \_ We were..\(우리도 그들처럼\)](https://youtu.be/0jlOwdlH-Q8) | 1theK \(원더케이\) | manual override |
 | XIA | 11am | [\[Special clip\] XIA\(준수\)\(JUNSU\) \_11am\(11시 그 적당함\) \[ENG/JPN SUB\]](https://youtu.be/8cuorSMOvDQ) | 1theK \(원더케이\) | manual override |
+| XIA | CAKE LOVE | [\[Lyric Video\] XIA \(준수\) - CAKE LOVE \(PROD. BY 검정치마\)](https://youtu.be/7Tuq7jDacK0) | SEOUL MUSIC / 서울뮤직 | manual override |
 | XIA | Childhood Dreams | [\[M/V\] XIA\(준수\) - 어린 날의 꿈처럼 :: 연예인 매니저로 살아남기\(Behind Every Star\) OST Part.2](https://youtu.be/xtvSimnG134) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| XIA | Even though I already know | [김준수\_XIA\_알면서도\_Even though I already know](https://youtu.be/xf6rCPnfTwI) | JYJ | manual override |
+| XIA | Everything of Us | [XIA \(준수\) - 우리의 모든 Everything of Us Official M/V](https://youtu.be/QuBWfe4Eawk) | GENIE MUSIC | manual override |
 | XIA | FLOWER | [\[M/V\] XIA 준수 - 꽃 \(FLOWER \)](https://youtu.be/TK9gEpUVFyo) | JYJ | manual override |
+| XIA | Good Bye | [SBS 금요드라마 〈펜트하우스3〉 OST Part.1 '김준수\(XIA\)  - Good Bye' M/V  \#펜트하우스3 \#SBSCatch](https://youtu.be/ZQQsl98CfxA) | SBS Catch | manual override |
 | XIA | GRAVITY | [김준수\(XIA\) ‘GRAVITY’ MV](https://youtu.be/bdctjZjx5Hs) | 김준수 XIA | manual override |
 | XIA | HANA | [김준수 KIMJUNSU ‘HANA\(하나\)’ MV](https://youtu.be/xHpi0vHaErU) | 김준수 XIA | manual override |
 | XIA | How Can I Love You | [\[MV\] XIA\(JUNSU\) - How Can I Love You l Descendants of the Sun 태양의 후예 OST](https://youtu.be/kTCmv8_AnhM) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | XIA | Incredible | [\[MV\] XIA\(준수\)\(JUNSU\)Incredible \(feat. Quincy\) \(인크레더블 Feat. 퀸시\)](https://youtu.be/h0qN-o0nxWs) | 1theK \(원더케이\) | manual override |
 | XIA | Lean on me | [\[MV\] XIA\(준수\) \_ Lean on me\(내게 기대\) \(Lucky romance\(운빨로맨스\) OST\)](https://youtu.be/OGVTWDKNCUM) | 1theK \(원더케이\) | manual override |
+| XIA | Loving You Keeps Me Alive | [뮤지컬 \[드라큘라\] 'Loving You Keeps Me Alive' MV](https://youtu.be/3fpCgovgti4) | JYJ | manual override |
 | XIA | OeO | [\[Special Clip\] XIA\(준수\) \_ OeO \[ENG SUB\]](https://youtu.be/yWRQOSj6kbg) | 1theK \(원더케이\) | manual override |
 | XIA | Our Season | [김준수\(XIA\) ‘스물한 번째 계절이 널 기다릴 테니까\(Our Season\)’ MV](https://youtu.be/E7zZDPzygGg) | 김준수 XIA | manual override |
 | XIA | Pit A Pat | [\[MV\] XIA\(준수\) - Pit A Pat\(핏어팻\)](https://youtu.be/zCOEA0KRblQ) | 김준수 XIA | manual override |
@@ -8060,11 +8706,17 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | XIA | TARANTALLEGRA | [JUNSU\(준수\)\_XIA\(시아\)\_TARANTALLEGRA\(타란탈레그라\)\_MV](https://youtu.be/UslqIyPZsic) | JYJ | manual override |
 | XIA | The Last Dance \(Der letzte Tanz\) | [\[M/V\] 김준수\(XIA\) - 2018 뮤지컬 엘리자벳 '마지막 춤 \(Der letzte Tanz\)'](https://youtu.be/9WEzgSx-u58) | 김준수 XIA | manual override |
 | XIA | The Memory of Wind | [\[MV\] XIA\(준수\) - The Memory of Wind\(기억을 실어 온 바람\)](https://youtu.be/XTS4tkTcnXA) | SUPER SOUND Bugs\! | manual override |
+| XIA | The time is you | [XIA \(준수\) - 너라는 시간이 흐른다 The time is you Official M/V](https://youtu.be/XSZiAg9xjTw) | GENIE MUSIC | manual override |
+| XIA | UNCOMMITTED | [JUNSU\_XIA\_\(준수 영어 싱글\)\_UNCOMMITTED\_MV](https://youtu.be/KEo6AdSTVfI) | JYJ | manual override |
 | XIA | Yesterday | [\[MV\] XIA\(준수\) \_ Yesterday\(꼭 어제\)](https://youtu.be/RRh1LP9wCZs) | 1theK \(원더케이\) | manual override |
 | XIA | 내가 죽으려고 생각한 것은 | [\[Official\] 'XIA \(준수\) - 내가 죽으려고 생각한 것은' Special Clip \(Full ver.\)](https://youtu.be/Vd65l451KI4) | 리본 프로젝트 - Re:born project | manual override |
+| XIA | 축가 | [\[최초 공개\] XIA\(준수\) - 축가 \(영화 '여름날 우리'\)](https://youtu.be/SQEBvOyz9V8) | TOON STUDIO | manual override |
 | XIA | 흩날린다 | [\[MV\] XIA\(준수\) - 흩날린다 \[녹두꽃 OST Part.2\(Nokdu Flower OST Part.2\)\]](https://youtu.be/ycVtz_Qxdzs) | VLENDING 블렌딩 | manual override |
+| XIA, Kim So Hyun, Jung Sun Ah & more | MY CHRISTMAS WISH | [\[MV\] XIA \(준수\), 김소현, 정선아, 손준호, 진태화, 서경수, 서윤 - MY CHRISTMAS WISH  / Official Music Video](https://youtu.be/y4pwroRDVJY) | SEOUL MUSIC / 서울뮤직 | manual override |
 | XIAOJUN | Hey, Somebody | [XIAOJUN 샤오쥔 'Hey, Somebody \(English Ver.\)' MV](https://youtu.be/JvzbFG4-5W4) | SMTOWN | manual override |
+| XIAOJUN | 幸逢你 | [肖俊【《幸逢你》（電視劇《暗河傳》插曲）】HD 高清官方歌詞版 MV](https://youtu.be/1CapCj_RnAU) | 太合音樂 Taihe Music-精選 | manual override |
 | XIAOTING | LEGEND | [XIAOTING 샤오팅 l 'LEGEND' M/V](https://youtu.be/61mQuZDp450) | Kep1er | manual override |
+| XIAOTING | 我即坐標 | [沈小婷《我即坐標》\(《無可替代》電視劇片頭曲\) 官方動態歌詞版MV｜騰訊音樂發行頻道](https://youtu.be/m5ABDmdIImw) | 腾讯音乐发行 | manual override |
 | xikers | Bittersweet | [xikers\(싸이커스\) - 'Bittersweet' Performance Video](https://youtu.be/1DVqzqdHorw) | KQ ENTERTAINMENT | manual override |
 | xikers | Break A Leg | [xikers\(싸이커스\) - ‘Break A Leg’ Special Video for road𝓨](https://youtu.be/77xw8Deg1_Q) | xikers | manual override |
 | xikers | BREATHE | [xikers\(싸이커스\) - ‘BREATHE’ Official MV](https://youtu.be/aUMr0Oi1I-E) | KQ ENTERTAINMENT | manual override |
@@ -8098,7 +8750,14 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | XngHan&Xoul | Waste No Time | [XngHan&Xoul 승한앤소울 'Waste No Time' MV](https://youtu.be/n1bzcMrjZtk) | SMTOWN | manual override |
 | XngHan&Xoul | Who Knew? | [XngHan&Xoul 승한앤소울 'Who Knew?' Lyric Video](https://youtu.be/KtXwggwkXUE) | XngHan | manual override |
 | Y TEEN | Do Better | [\[MV\] Y틴\(몬스타엑스 X 우주소녀\) \_ Do Better](https://youtu.be/1JX48ClBg9E) | STARSHIP | manual override |
+| YANAN | Floating | [闫桉《Floating》官方MV｜騰訊音樂發行頻道](https://youtu.be/I3O-O90grNM) | 腾讯音乐发行 | manual override |
+| YANAN | Trouble | [閆桉《Trouble》官方動態歌詞版MV｜騰訊音樂發行頻道](https://youtu.be/27iyrYtKTJE) | 腾讯音乐发行 | manual override |
+| YANAN | U | [闫桉《U》 \| 官方MV｜騰訊音樂發行頻道](https://youtu.be/pmrQb2s7Sn0) | 腾讯音乐发行 | manual override |
+| YANAN | Wild Heart | [閆桉《Wild Heart》 官方歌詞版MV｜騰訊音樂發行頻道](https://youtu.be/AVGPbgbf-lo) | 腾讯音乐发行 | manual override |
+| YANAN | 天地無侖 | [閆桉《天地無侖》影視劇【大夢歸離】離侖·人物曲Official Music Video](https://youtu.be/qk9Z3ce8518) | JSJMUSIC 杰思國際娛樂官方頻道 | manual override |
+| YANAN | 黑白者說 | [閆桉《黑白者說》 \(《月鱗綺紀》網絡劇厲劫角色曲\)  官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/Y_HhZoHcvRw) | 腾讯音乐发行 | manual override |
 | Yang Da Il & HYOLYN | And Then | [\[MV\] Yang Da Il\(양다일\), Hyorin\(효린\) \_ And Then\(그리워\)](https://youtu.be/Wk6YkCYiDQo) | 1theK \(원더케이\) | manual override |
+| Yang Da Il, As One & more | Already Christmas | [\[MV\] Yang Da Il\(양다일\), 챈슬러, MC그리, 애즈원, 강민희 \(미스에스\) \_ Already Christmas\(어느새 크리스마스\) \(Prod. by 양다일\)](https://youtu.be/IdgLfipEyFE) | 1theK \(원더케이\) | manual override |
 | YANG YOSEOP & JEONG EUN JI | LOVE DAY | [\[MV\] Yang YoSeop\(양요섭\) \(BEAST\), Jeong EunJi\(정은지\) \(Apink\) \_  LOVE DAY](https://youtu.be/wu0HYUDKxis) | 1theK \(원더케이\) | manual override |
 | YANG YOSEOP | Again, goodbye | [\[MV\] YANG YOSEOP\(양요섭\) \_ Again, goodbye\(덤덤하게 또, 안녕\)](https://youtu.be/WRze2WPx_II) | 1theK \(원더케이\) | manual override |
 | YANG YOSEOP | Although I | [Yoseop Yang \(양요섭\) - 그래도 나는 \(Although I\) \(Official Music Video\)](https://youtu.be/5Ez1OnDcpSY) | BEAST 비스트 \(Official YouTube Channel\) | manual override |
@@ -8119,8 +8778,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YDG, Dynamic Duo & Crush | JAJAJA | [\[MV\] YDG\(양동근\) \_ JAJAJA\(자자자\) \(Feat. Dynamic Duo\(다이나믹듀오\), Crush\(크러쉬\)\)](https://youtu.be/IyJg7DJvGXU) | 1theK \(원더케이\) | manual override |
 | YEEUN | Cherry Coke | [\[MV\] YEEUN\(예은\)\_ Cherry Coke](https://youtu.be/SAN_mlCFNZw) | 1theK \(원더케이\) | manual override |
 | YEEUN | Strange Way To Love | [\[MV\] YEEUN\(예은\)\_ Strange Way To Love](https://youtu.be/ot0WIMLx_Es) | 1theK \(원더케이\) | manual override |
+| YEJI ITZY | 258 | [YEJI "258"](https://youtu.be/5WcrGqFdzAY) | ITZY | manual override |
 | YEJI ITZY | Air | [YEJI "Air" M/V](https://youtu.be/TamDOXponnM) | JYP Entertainment ✔ |  |
 | YEJI ITZY | Crown On My Head | [ITZY YEJI "Crown On My Head" M/V @ITZY](https://youtu.be/OSRMoNKftyk) | JYP Entertainment ✔ |  |
+| YEJI ITZY | Think about you | [\[사랑은 외나무다리에서 OST Part 3\] 예지 \(ITZY\) - Think about you M/V](https://youtu.be/Uv9mIoiWouA) | 스튜디오 마음C  | manual override |
 | YENA | Being a Good Girl Hurts | [YENA \(최예나\) - 착하다는 말이 제일 싫어 \(Being a Good Girl Hurts\) MV](https://youtu.be/m0SgymNMkpI) | STONE MUSIC ✔ |  |
 | YENA | Catch Catch | [YENA\(최예나\) - '캐치 캐치' M/V](https://youtu.be/ItSKahBISg0) | YENA\(최예나\) | manual override |
 | YENA | Dime Girl | [\[MV\] YENA\(최예나\) \_ Dime Girl\(보기 드문 여자\) \(Feat. NOWIMYOUNG \(나우아임영\)\)](https://youtu.be/16RfOon7X5U) | 1theK \(원더케이\) | manual override |
@@ -8142,6 +8803,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YEO ONE | Begin Again | [여원\(YEOONE\) - '우리, 다시\(Begin again\)'](https://youtu.be/XwuI96ehJxg) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
 | YEO ONE | Her Voice | [여원\(YEOONE\) - '그녀의 목소리'](https://youtu.be/Z3fwIBh2L1s) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | YEO ONE | Hope | [여원\(YEOONE\) - 'Hope'](https://youtu.be/QpquFrLid9Q) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
+| YEO ONE | 가자 | [여원\(YEO ONE\) - '가자' \(To Do List\)](https://youtu.be/3Eq5xuhSGLU) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | YEO ONE | 토닥토닥 | [여원\(YEOONE\) - '토닥토닥'](https://youtu.be/KsdHVSEI8Hk) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
 | YEOJIN | 11/11\(HBD\) | [여진\(YeoJin\) \(L∞na\) - 11/11\(HBD\) Special Video](https://youtu.be/MPAU2nuf5b8) | STONE MUSIC | manual override |
 | YEOJIN | Dancing in the dark | [여진 \(Loossemble\) - Dancing in the dark \| Official Lyric Video](https://youtu.be/ykYwX00SIOM) | MUMW | manual override |
@@ -8152,6 +8814,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YEOJIN | Sugar talk | [여진\(Loossemble\) \(YEOJIN\) - Sugar talk MV](https://youtu.be/Wy4DRb1KfJ0) | STONE MUSIC | manual override |
 | YEOJIN, KIM LIP, CHOERRY & GO WON | Yum-Yum | [코코몽 X 이달의 소녀\(여진, 김립, 최리, 고원\) - 얌얌\(Yum-Yum\) MV](https://youtu.be/oz4coWtJdVs) | STONE MUSIC | manual override |
 | YEOJIN, KIM LIP, CHOERRY & GO WON | Yummy-Yummy | [코코몽&여진, 김립, 최리, 고원\(이달의 소녀\) - 더주세요\(Yummy-Yummy\) MV](https://youtu.be/iVAzjg93WcA) | STONE MUSIC | manual override |
+| YEONJUN | Boyfriend | [\[새벽 2시의 신데렐라 OST Part 4\] 연준 of 투모로우바이투게더 - Boyfriend M/V](https://youtu.be/KxUffsBZ4F4) | 스튜디오 마음C  | manual override |
 | YEONJUN | Coma | ['Coma' Performance Video \| NO LABELS: PART 01 \| 연준 \(YEONJUN\)](https://youtu.be/bwuOE9YdG9M) | TOMORROW X TOGETHER OFFICIAL | manual override |
 | YEONJUN | Fxxking Star | [YEONJUN \(연준\) 'Fxxking Star' Official MV](https://youtu.be/wNBzt5O1iyw) | HYBE LABELS | manual override |
 | YEONJUN | GGUM | [연준 \(YEONJUN\) ‘GGUM’ Official MV](https://youtu.be/1T9tLMh99Wo) | HYBE LABELS | manual override |
@@ -8164,6 +8827,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YERI | Dear Diary | [\[STATION 3\] YERI 예리 '스물에게 \(Dear Diary\)' MV](https://youtu.be/-mE4hSQ7j0M) | SMTOWN ✔ |  |
 | YERI | Nap Fairy | [\[STATION\] 예리 \(YERI\) X 샘김 \(Sam Kim\) '낮잠 \(Nap Fairy\)' MV](https://youtu.be/CAL_9pdMAaI) | SMTOWN | manual override |
 | YERI, RENJUN, JENO & JAEMIN | Hair in the Air | [\[STATION 3\] 예리X런쥔X제노X재민 'Hair in the Air \(Trolls: The Beat Goes On Theme\)' MV](https://youtu.be/3vKhnTAsLhE) | SMTOWN | manual override |
+| YERIN | 4U | [예린\(YERIN\) - ‘4U’ Performance Video](https://youtu.be/hAE3-ZvPMMc) | Bill Entertainment \[빌엔터테인먼트\] | manual override |
 | YERIN | ARIA | [\[MV\] YERIN\(예린\) \_ ARIA](https://youtu.be/_DHGGzPgjTU) | 1theK \(원더케이\) | manual override |
 | YERIN | Awake | [예린\(YERIN\) 'Awake' MV](https://youtu.be/c4VZHTWBCzg) | 에이사이드컴퍼니 \[A SIDE COMPANY\] | manual override |
 | YERIN | Bambambam | [예린\(YERIN\) '밤밤밤 \(Bambambam\)' M/V](https://youtu.be/0jLUKJiSJa4) | Bill Entertainment \[빌엔터테인먼트\] | manual override |
@@ -8171,6 +8835,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YERIN | Polaris | [예린\(YERIN\) 'Polaris' Loop Visualizer](https://youtu.be/hAZXC0h3w-0) | 에이사이드컴퍼니 \[A SIDE COMPANY\] | manual override |
 | YERIN | Shooting Star | [예린\(YERIN\) '조각별 \(Shooting Star\) \(Prod. PATEKO \(파테코\)\)' MV](https://youtu.be/iZFRT-umFHI) | 에이사이드컴퍼니 \[A SIDE COMPANY\] | manual override |
 | YERIN | Time | [\[Special Clip\] 예린\(YERIN\) - ‘시간\(Time\)’](https://youtu.be/XW5QWh-7jug) | 예린 YERIN | manual override |
+| YERIN | To Be Honest | [\[SPECIAL CLIP\] YERIN\(예린\) - To Be Honest\(이것저것 재지 말고 솔직해볼까\)\(ENG SUB.\) \| 웹툰 🌸대충 캠퍼스로맨스임 OST](https://youtu.be/yOtIy-MugS4) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | YERIN | Wavy | [\[MV\] YERIN\(예린\) \_ Wavy](https://youtu.be/oS056kLdx6Q) | 1theK \(원더케이\) | manual override |
 | YERIN | 춘곤 | [예린\(YERIN\) '춘곤 \(春困\) \(Prod. PATEKO \(파테코\)\)' Loop Visualizer](https://youtu.be/ByLEuIvEZ1o) | 에이사이드컴퍼니 \[A SIDE COMPANY\] | manual override |
 | Yerin Baek | 0310 | [백예린 \(Yerin Baek\) - '0310' M/V](https://youtu.be/ryGjZ2f6yQU) | Yerin Baek | manual override |
@@ -8252,6 +8917,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YESUNG | 마음에 그리다 | [예성 \(YESUNG\) - 마음에 그리다 \(조선혼담공작소 꽃파당 OST \) \[Music Video\]](https://youtu.be/zkLUiYlQSEA) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YESUNG | いま会いにゆきます \(IF you\) | [SUPER JUNIOR-YESUNG 'いま会いにゆきます 〜IF you〜' MV](https://youtu.be/jwH-VAX96UI) | SMTOWN | manual override |
 | YESUNG | 束の間の恋 | [YESUNG '束の間の恋' MV](https://youtu.be/TojVe_CYHjk) | SMTOWN | manual override |
+| YESUNG | 雨のち晴れの空の色 | [SUPER JUNIOR-YESUNG / 1stシングル「雨のち晴れの空の色」ミュージックビデオショートVer.](https://youtu.be/wqTl0XFfaIo) | avex | manual override |
 | YEWON | Dive For You | [\[MV\] YEWON \(신예원\) \_ Dive For You](https://youtu.be/bpNNmh7Fn34) | 1theK \(원더케이\) | manual override |
 | Yim Siwan & WINTER | Win For You | [\[MV\] Yim Siwan\(임시완\), WINTER\(윈터\) \_ Win For You](https://youtu.be/tojgJ9C4p_k) | 1theK \(원더케이\) | manual override |
 | YONG JUNHYUNG | After Time Passes | [\[몬스타 OST Part 2\] 용준형\(비스트\), 비투비 - 시간이 흐른 뒤엔 MV](https://youtu.be/ZmZ2MmIaZJw) | STONE MUSIC | manual override |
@@ -8286,9 +8952,11 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YOO YEONJUNG | Secret Love | [\[MV\] YOO YEONJUNG\(유연정\(WJSN\)\) \_ Secret Love](https://youtu.be/GJm8dw9aoe0) | 1theK \(원더케이\) | manual override |
 | YOO YEONJUNG | Somebody Like | [유연정 Yoo Yeon Jung - Somebody Like \(Special Clip\)](https://youtu.be/q8QVNDXFaTY) | GENIE MUSIC | manual override |
 | YOO YOUNG-JIN & D.O. | Tell Me \(What Is Love\) | [\[STATION\] 유영진 X D.O. 'Tell Me \(What Is Love\)' Epilogue](https://youtu.be/57LbVkW5Gbw) | SMTOWN | manual override |
+| YooA & ASH ISLAND | STORM | [유아 \(yooa\), ASH ISLAND - 'STORM' official Music Video](https://youtu.be/KsAetYMKMPc) | 소니뮤직코리아 Sony Music Korea | manual override |
 | YooA | Abracadabra | [유아\(YooA\) - 자각몽 \(Abracadabra\) \(Black Performance Video\)](https://youtu.be/BnMq0xQ0GoY) | OH MY GIRL | manual override |
 | YooA | Bon voyage | [\(MV\)유아\(YooA\)\_숲의 아이 \(Bon voyage\)](https://youtu.be/AAOOKbk-knM) | OH MY GIRL ✔ |  |
 | YooA | Lay Low | [\(MV\)유아\(YooA\)\_Lay Low](https://youtu.be/UFf9ifk0lB4) | OH MY GIRL | manual override |
+| YooA | Love Myself | [유아 \(YooA\) 'Love Myself' VISUAL CLIP](https://youtu.be/NmobTHXuySU) | OH MY GIRL | manual override |
 | YooA | Melody | [\(MV\)유아\(YooA\)\_Melody](https://youtu.be/YWnb7Z3Ml4k) | OH MY GIRL | manual override |
 | YooA | Rocket to the Moon | [오버 더 문 OST '로켓 투 더 문\!\(Rocket to the Moon\)' Performed by YooA\(OH MY GIRL\)](https://youtu.be/Cu6p-b0N7BM) | OH MY GIRL | manual override |
 | YooA | Rooftop | [유아 \(YooA\) 'Rooftop' MV](https://youtu.be/4T2Yay5w8mE) | OH MY GIRL ✔ |  |
@@ -8429,23 +9097,31 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YUJU | Real Love | [\[월수금화목토 OST Part 1\] 유주 \(YUJU\) - Real Love MV](https://youtu.be/GP9GevMf4Jo) | STONE MUSIC | manual override |
 | YUJU | REPLY | [유주 \(YUJU\) - REPLY \(Official Video\)](https://youtu.be/rr8OHwCDirY) | 유주 YUJU | manual override |
 | YUJU | Secret | [\[MV\] YUJU\(유주\) \_ Secret \(Feat. ISHXRK\) \(Alice\(앨리스\) OST Pt.1\)](https://youtu.be/W7ByxBNf2rU) | 1theK \(원더케이\) | manual override |
+| YUJU | Stay | [\[MV\]유주 - 남아있어 \(Prod. by 진영\)\(경찰수업 OST Part.5\)\| Yuju - Stay \(Prod. by Jinyoung\)\(Police University OST\)](https://youtu.be/9j2Fnd6VCCo) | FLEX M OFFICIAL | manual override |
 | YUJU | Tell me this is real | [유주 \(YUJU\) - Tell me this is real \(오싹한 동거 OST\) \[Music Video\]](https://youtu.be/2aDlDMD-bVY) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YUJU | What If | [\[SPECIAL CLIP\] 유주 \(YUJU\) - What If :: 내향남녀 X 유주 \(YUJU\)](https://youtu.be/9jzki3UEbS0) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | YUJU | Without U | [유주\(YUJU\) - Without U M/V](https://youtu.be/viNH39eWi-E) | KONNECT Entertainment | manual override |
 | YUJU | 눈꽃사랑 | [\[MV\]유주\(여자친구\) - 눈꽃사랑 \[복수가 돌아왔다 OST Part.5\(mystrangehero OST Part.5\)\]](https://youtu.be/OBtWbJsJAOw) | VLENDING 블렌딩 | manual override |
 | YUJU | 미제 | [유주 \(YUJU\) - 미제 \(Official Video\)](https://youtu.be/aYj0FnBrTN0) | AT AREA | manual override |
 | YUJU | 온 세상이 나에게 | [유주 - 온 세상이 나에게 \(열녀박씨 계약결혼뎐 OST\) \[Special Clip\]](https://youtu.be/yCTAtvSeJxw) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| YUJU | 이랬다 저랬다 | [유주 Yuju \(여자친구\) - 이랬다 저랬다 \(유별나\! 문셰프 OST\)](https://youtu.be/gE5jKHUoPz8) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| Yultron & Jay Park | On Fire | [Yultron X Jay Park 'On Fire' Official Music Video](https://youtu.be/D39-aFC7XNU) | H1GHR MUSIC | manual override |
+| Yultron & Jay Park | Say Goodbye | [Yultron X Jay Park 'Say Goodbye' \(Feat. Sik-K & pH-1\) M/V](https://youtu.be/BraA6lIkcDE) | H1GHR MUSIC | manual override |
+| Yultron & Jay Park | Us2 | [Yultron X Jay Park - Us2 \(Visualizer\)](https://youtu.be/rZq7960qWYM) | H1GHR MUSIC | manual override |
+| Yultron, Kellin Quinn & AMBER LIU | No Fear | [Yultron x Kellin Quinn x Amber Liu - No Fear \(Official Lyric Video\)](https://youtu.be/2lNuI_hGP0E) | H1GHR MUSIC | manual override |
 | YUNA \(AOA\) | 위로 | [유나 YUNA \(AOA\) - 위로 \(빅픽처하우스 Big Picture House OST\)](https://youtu.be/7Cf1xwJPc2Y) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YUNA ITZY | Ice Cream | [YUNA “Ice Cream” M/V](https://youtu.be/x0FwbTiD3iA) | JYP Entertainment | manual override |
 | YUNA ITZY | Yet, but | [ITZY YUNA "Yet, but" M/V  @ITZY](https://youtu.be/1843Q679cvg) | JYP Entertainment ✔ |  |
 | YUNAH & MINJU \(ILLIT\) | Love Smile | [\[마지막 썸머 \(Last Summer\) OST\] 윤아\(YUNAH\), 민주\(MINJU\)\(아일릿\(ILLIT\)\) - 널 처음 본 순간 하루종일 생각나 \(Love Smile\) MV](https://youtu.be/7MQ8ovTIKg4) | STONE MUSIC | manual override |
 | YUNGIN & Jay Park | Stand Out | [YUNGIN \(영인\), Jay Park - Stand Out \[Music Video\]](https://youtu.be/mU6B_D1iI60) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YUNGIN, BM & BOBBY | Run It Up | [YUNGIN \(영인\), BM of KARD, Bobby of iKON - 'Run It Up' \[Music Video\]](https://youtu.be/8MJyb8Pnwmg) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| YUNGIN, Jessi & CAMO | No Lowkey | [YUNGIN, 제시 \(Jessi\), CAMO - No Lowkey \[Music Video\]](https://youtu.be/F9THmTDzX10) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YUNHO \(ATEEZ\) | Slide to me | [ATEEZ\(에이티즈\) 윤호 'Slide to me' \| ATEEZ Present](https://youtu.be/4IVedQnXps0) | ATEEZ | manual override |
 | YUNHO \(ATEEZ\) | 널 만나러 가 | [널 만나러 가 OST 뮤직비디오 - 윤호 of 에이티즈🎵 \[독수리 5형제를 부탁해\!\] \| KBS 방송](https://youtu.be/TF4BCqNMVS8) | KBS Drama | manual override |
 | YUNHO & MINGI \(ATEEZ\) | Youth | [ATEEZ\(에이티즈\) - 'Youth \(윤호, 민기\)' Official MV](https://youtu.be/Wv1moh1Dvqw) | KQ ENTERTAINMENT | manual override |
 | YUQI | Bonnie & Clyde | [우기 \(YUQI\) - 'Bonnie & Clyde' Official Music Video](https://youtu.be/AE8yKldv_oo) | i-dle \(아이들\) ✔ |  |
 | YUQI | Chamomile Tea | [YUQI 'Chamomile Tea' SPECIAL CLIP](https://youtu.be/Eo6epRYIwGM) | i-dle \(아이들\) | manual override |
+| YUQI | COPDD | [宋雨琦《COPDD》 \(穿越火线手游“爽扣节”主题曲\)  \| 官方MV \[4K 60HZ超高清畫質\]｜騰訊音樂發行頻道](https://youtu.be/OEtzJSwJNvE) | 腾讯音乐发行 | manual override |
 | YUQI | Could It Be | [우기\(YUQI\) - 'Could It Be' Official Music Video](https://youtu.be/ZqU4oTDy3XE) | i-dle \(아이들\) ✔ |  |
 | YUQI | Dance of the Galaxy | [YUQI '银河之舞' SPECIAL CLIP](https://youtu.be/1-JWfoE-P1Q) | i-dle \(아이들\) | manual override |
 | YUQI | Everytime | [우기\(YUQI\) - 'Everytime \(With MINNIE \(\(G\)I-DLE\)\)' Special Clip](https://youtu.be/uSddv1T7Byg) | i-dle \(아이들\) | manual override |
@@ -8460,6 +9136,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YUQI | Sadness | [YUQI '快乐' SPECIAL CLIP](https://youtu.be/KxYKbbN6g8o) | i-dle \(아이들\) | manual override |
 | YUQI | Stay | [YUQI 'Stay' Official Music Video](https://youtu.be/GdBXgPHM3h0) | i-dle \(아이들\) | manual override |
 | YUQI | 연극 | [\[MV\] 우기 \(\(여자\)아이들\) - 연극 \[내 남편과 결혼해줘 OST Special Track \(Marry My Husband OST Special Track\)\]](https://youtu.be/8yM26c7RpB4) | VLENDING 블렌딩 | manual override |
+| YUQI | 圓缺 | [宋雨琦 \(YUQI\) \(우기\)《圓缺》\| 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/ynPgI_iS99o) | 腾讯音乐发行 | manual override |
+| YUQI | 燕尾蝶 | [女也 2：Herstory 2 with Mayday｜宋雨琦 YUQI \[ 燕尾蝶 Swallowtail Butterfly \] Official Music Video](https://youtu.be/7c-lePhtEmc) | 相信音樂BinMusic | manual override |
 | YUQI | 还痛吗 | [우기 \(YUQI\) '还痛吗' SPECIAL CLIP](https://youtu.be/iGNd-8gkB5E) | i-dle \(아이들\) | manual override |
 | YURI | Into You | [YURI 유리 '빠져가 \(Into You\)' MV](https://youtu.be/hsJ2c3k_XeE) | SMTOWN | manual override |
 | YURI | Secret | [\[STATION\] 유리 X 서현 'Secret' MV](https://youtu.be/ZRPgtoEO6OM) | SMTOWN | manual override |
@@ -8469,7 +9147,10 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YUTA | Off The Mask | [YUTA ユウタ 'Off The Mask' MV](https://youtu.be/-oqEUl4e9kM) | SMTOWN | manual override |
 | YUTA | TO LOVE SOMEONE | [YUTA ユウタ 'TO LOVE SOMEONE' Special Video](https://youtu.be/ZXx0q7yijCQ) | NCT | manual override |
 | YUTA | TWISTED PARADISE | [YUTA ユウタ 'TWISTED PARADISE' MV](https://youtu.be/REvRiHwfUqg) | SMTOWN | manual override |
+| YUTO | BLUE SPRING | [安達祐人 - BLUE SPRING \(Official Music Video\)](https://youtu.be/p1d3Bdg4EVo) | YUTO ADACHI 安達祐人 | manual override |
+| YUTO | Hate to LOVE YOU | [安達祐人 - Hate to LOVE YOU feat. Aile The Shota \(Official Music Video\)](https://youtu.be/-8PGIimlhK0) | YUTO ADACHI 安達祐人 | manual override |
 | YUTO | Trust ME | [유토\(YUTO\) - 'Trust ME \(With. E'DAWN, WOOSEOK\)'](https://youtu.be/aD5U9jcCuEc) | United CUBE \(CUBE Entertainment Official YouTube Channel\) | manual override |
+| YUTO | 頑張らなくてもいいよ | [유토\(YUTO\) - '頑張らなくてもいいよ' Music Clip](https://youtu.be/MFsAlxWJjyE) | PENTAGON 펜타곤 \(Official YouTube Channel\) | manual override |
 | YVES | Bat | [Yves ‘Bat’ Official Visualizer](https://youtu.be/h2gvMh5RzPQ) | PAIX PER MIL | manual override |
 | YVES | Break it | [Yves ‘Break it \(feat.Lexie Liu\)’ Official MV](https://youtu.be/5KOzD-S1B-4) | PAIX PER MIL | manual override |
 | YVES | Breath | [\[MV\] Yves \(LOONA\)\(이브 \(이달의 소녀\)\) - Breath\(한숨\) \| Missing Crown Prince 세자가 사라졌다 OST](https://youtu.be/Jr3sqKiNwQQ) | MUSIC&NEW 뮤직앤뉴 | manual override |
@@ -8505,10 +9186,13 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ZEROBASEONE | ROSES | [ZEROBASEONE \(제로베이스원\) ‘ROSES’ MV](https://youtu.be/JUeZL0TyT3I) | ZEROBASEONE | manual override |
 | ZEROBASEONE | Running to Future | [ZEROBASEONE \(제로베이스원\) ‘Running to Future’ MV](https://youtu.be/v5_GoNFr5wc) | ZEROBASEONE | manual override |
 | ZEROBASEONE | SLAM DUNK | [ZEROBASEONE \(제로베이스원\) 'SLAM DUNK' MV](https://youtu.be/05P1XXRmOYI) | ZEROBASEONE | manual override |
+| ZEROBASEONE | SWEAT | [ZEROBASEONE \(제로베이스원\) 'SWEAT' Special Summer Video](https://youtu.be/6J2tyiQ_V6s) | ZEROBASEONE | manual override |
 | ZEROBASEONE | TOP 5 | [ZEROBASEONE \(제로베이스원\) 'TOP 5' MV](https://youtu.be/7QGRDC7ngpE) | ZEROBASEONE | manual override |
 | ZEROBASEONE | YURA YURA | [ZEROBASEONE \(제로베이스원\) 'ゆらゆら -運命の花-' MV](https://youtu.be/xx8qT6H8bkM) | ZEROBASEONE | manual override |
 | ZHANG HAO | Coming for you | [ZHANG HAO《Coming for you \(為你而來\) 》\(《驕陽似我》電視劇奔赴曲\)\| 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/KlCMi-_7ghs) | 腾讯音乐发行 | manual override |
 | ZHANG HAO | Refresh\! | [\[달까지 가자 \(To The Moon\) OST Part 3\] 장하오 \(ZHANG HAO\) \(ZEROBASEONE\) - Refresh\! MV](https://youtu.be/w3zttRvDBms) | STONE MUSIC | manual override |
+| ZHANG HAO | 同往 | [章昊 \(AND2BLE\)《同往》（電視劇《嫁金釵》陸濯·情深曲）官方動態歌詞版MV｜騰訊音樂發行頻道](https://youtu.be/r8RgNJYlnCI) | 腾讯音乐发行 | manual override |
+| ZHANG HAO | 紅顏為誰開 | [ZHANG HAO《紅顏為誰開 》\(《玄界之門》動畫片尾曲）\| 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/4NuGcXc0Rlo) | 腾讯音乐发行 | manual override |
 | ZHOUMI & RYEOWOOK | Starry Night | [ZHOUMI 'Starry Night \(With RYEOWOOK\)' \(Korean Ver.\) Special Video](https://youtu.be/6Vli3asCZQY) | SMTOWN | manual override |
 | ZHOUMI & ZHANG LI YIN | Please don't go today | [\[MV\] Zhoumi\(조미\), Zhang Li Yin\(장리인\) \_ Please don't go today\(오늘은 가지마\)](https://youtu.be/2JCFF5QfVSo) | 1theK \(원더케이\) | manual override |
 | ZHOUMI | 6570 | [ZHOUMI 조미 '6570' Special Video](https://youtu.be/RlJUF1O8ZVY) | ZHOUMI | manual override |
@@ -8520,7 +9204,64 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ZHOUMI | The Lonely Flame | [ZHOUMI 조미 ‘寂寞烟火 \(The Lonely Flame\)’ MV](https://youtu.be/Rkn6-dXo3Oo) | SMTOWN | manual override |
 | ZHOUMI | Utopia | [ZHOUMI 조미 'Utopia \(Feat. HENDERY of WayV\)' Lyric Video](https://youtu.be/cVKKjcJl4e4) | SMTOWN | manual override |
 | ZHOUMI | What's Your Number? | [ZHOUMI 조미 'What’s Your Number?' MV](https://youtu.be/i9mLRuFGHBk) | SMTOWN | manual override |
+| ZIA & 4MEN | Crying Calling | [\[MV\] ZIA&4men\(지아&포맨\)\_Crying Calling\(울고, 불고\)](https://youtu.be/ci4vHEJQ1KE) | 1theK \(원더케이\) | manual override |
+| ZIA & HANBYUL | With Coffee | [\[MV\] ZIA & HANBYUL\(지아&한별\)\(of LED APPLE\) \_ With Coffee](https://youtu.be/DK9ShdWC7GI) | 1theK \(원더케이\) | manual override |
+| ZIA & Heart B | Missing You | [\[MV\] Zia\(지아\), Heart B\(하트비\) \_ missing you\(혼잣말\)](https://youtu.be/0QFsD6RR-T4) | 1theK \(원더케이\) | manual override |
+| ZIA & Huh Gak | Drunken Night | [\[MV\] Zia\(지아\),Huh Gak\(허각\) \_ Drunken Night\(술이 뭐길래\)](https://youtu.be/wmdQtdYGzlM) | 1theK \(원더케이\) | manual override |
 | ZIA & K.Will | Hope It's You | [ZIA \(지아\) \_ Hope it's you With K.Will MV](https://youtu.be/KNZFXrW46Ps) | 1theK \(원더케이\) | manual override |
+| ZIA & Lee Hyun | It's Raining | [\[Lyric Video\] ZIA\(지아\), Lee Hyun\(이현\) \_ It’s raining\(비가 내려와\)](https://youtu.be/bRCpoZ7fI9U) | 1theK \(원더케이\) | manual override |
+| ZIA | A Song for You | [\[MV\] Zia\(지아\) \_ A Song For You\(여가\)](https://youtu.be/SlROUbjhRdw) | 1theK \(원더케이\) | manual override |
+| ZIA | A Timid Woman | [\[MV\] Zia\(지아\) \_ A Timid Woman\(소심한 여자\) \(PROD. ROCOBERRY\(로코베리\)\)](https://youtu.be/m86sLOp89Ow) | 1theK \(원더케이\) | manual override |
+| ZIA | Bad Habit | [\[MV\] ZIA\(지아\)\_Bad Habit\(나쁜 버릇\)](https://youtu.be/kTbnaZTfTwE) | 1theK \(원더케이\) | manual override |
+| ZIA | Because You Don't Love Me | [\[MV\] Zia\(지아\) \_ Because You Don't Love Me\(사랑하지 않아서 그랬니\)](https://youtu.be/JIFBmAILXVE) | 1theK \(원더케이\) | manual override |
+| ZIA | Can You Hear Me? | [\[MV\] ZIA\(지아\)\_ Can you hear me?\(들리나요?\)](https://youtu.be/o35dF0Caq40) | 1theK \(원더케이\) | manual override |
+| ZIA | Crybaby | [\[MV\] Zia\(지아\) \_ Crybaby\(울보라 그래\)](https://youtu.be/_YtZrlok3sY) | 1theK \(원더케이\) | manual override |
+| ZIA | Dear. My Fool | [\[MV\] ZIA\(지아\) \_ Dear. My Fool\(바보에게 바보가\)](https://youtu.be/SX9gkwlnC0E) | 1theK \(원더케이\) | manual override |
+| ZIA | Depressed | [\[MV\] ZIA\(지아\) \_ DEPRESSED \(속상해서\) \(술 한잔 해요 PART.2\)](https://youtu.be/w2gISDPd1RE) | 1theK \(원더케이\) | manual override |
+| ZIA | Doll | [\[MV\] ZIA\(지아\) \_ doll\(인형\)](https://youtu.be/acfb-Svl89c) | 1theK \(원더케이\) | manual override |
+| ZIA | Dream on You | [\[MV\] ZIA\(지아\) \_ Dream on you\(꿈에서라도\)\(JangokJeong\(장옥정, 사랑에 살다\) OST Part.2\)](https://youtu.be/k23ug1k8rE4) | 1theK \(원더케이\) | manual override |
+| ZIA | Even If I Can't Have You | [지아 Zia - 가질 수 없어도 Even If I Can't Have You Official M/V](https://youtu.be/CWKK17MU7Xc) | GENIE MUSIC | manual override |
+| ZIA | Even Though Me | [\[MV\] ZIA\(지아\) \_ Even Though Me\(이런 나라도 괜찮나요\) \(Prod. Kim Hyun-Chul\(김현철\)\)](https://youtu.be/Als1bFGgGoc) | 1theK \(원더케이\) | manual override |
+| ZIA | Falling in Love | [\[MV\] ZIA\(지아\) \_ Falling In Love \(Duet With Hwanhee\(환희\)\)](https://youtu.be/AjIuiFwaEtY) | 1theK \(원더케이\) | manual override |
+| ZIA | Farewell Ridden | [\[MV\] 지아\(ZIA\) \_ 이별쟁이\(FAREWELL RIDDEN\)](https://youtu.be/HGRzM5JwVkU) | 1theK \(원더케이\) | manual override |
+| ZIA | For a Year | [\[MV\] ZIA\(지아\) \_ For a year\(일 년째\)](https://youtu.be/iJCUkvTIsxE) | 1theK \(원더케이\) | manual override |
+| ZIA | Full-Hearted | [\[MV\] ZIA\(지아\) \_ Full-hearted\(뭉클\)](https://youtu.be/mVs8z0yJZP0) | 1theK \(원더케이\) | manual override |
+| ZIA | Gazing Blankly | [\[MV\] ZIA\(지아\) \_ gazing blankly\(물끄러미\)](https://youtu.be/MhUCIJ3xDQY) | 1theK \(원더케이\) | manual override |
+| ZIA | Guardian Angel | [\[MV\] ZIA\(지아\) \_ guardian angel\(수호천사\)](https://youtu.be/0jZLaOKMHfc) | 1theK \(원더케이\) | manual override |
+| ZIA | Hard To Say I Love You | [\[M/V\] 지아 - 사랑 그 말은 못하고 :: 빨간풍선\(Red Balloon\) OST Part.3](https://youtu.be/xNDDmuANGho) | 모스트콘텐츠 MOSTCONTENTS | manual override |
+| ZIA | Have a Drink | [\[MV\] ZIA\(지아\) \_ Have a drink\(술 한잔 해요\)](https://youtu.be/j2t_VmzuZSc) | 1theK \(원더케이\) | manual override |
+| ZIA | Have a Drink Today | [\[MV\] ZIA\(지아\) \_ HAVE A DRINK TODAY\(술 한잔해요 오늘\)](https://youtu.be/R9gLvKpDvvg) | 1theK \(원더케이\) | manual override |
+| ZIA | Have You Ever Cried | [\[MV\] ZIA\(지아\) \_ Have You Ever Cried\(울어본 적 있나요\)](https://youtu.be/PVEkKJJSaIg) | 1theK \(원더케이\) | manual override |
+| ZIA | Heartbreaking Love | [\[MV\] ZIA\(지아\) \_ Heartbreaking love\(지독하게 가슴 아픈 사랑\)](https://youtu.be/4JbM65p3ino) | 1theK \(원더케이\) | manual override |
+| ZIA | I Am Happy | [\[MV\] ZIA\(지아\) \_ I am hapy\(난 행복해\)](https://youtu.be/KyBDdQ84g2I) | 1theK \(원더케이\) | manual override |
+| ZIA | I Become Love to You | [\[MV\] ZIA\(지아\) \_ I become love to you\(누군가의 무엇이 되어\) \(River Where the Moon Rises\(달이 뜨는 강\) OST Part.1\)](https://youtu.be/CQVoz6ecs1A) | 1theK \(원더케이\) | manual override |
+| ZIA | I Love You, I Am Sorry | [\[MV\] ZIA\(지아\) \_ I love you I am sorry\(사랑해 미안해\)](https://youtu.be/thMCi_TuKaE) | 1theK \(원더케이\) | manual override |
+| ZIA | I Think He's a Good Person | [\[MV\] Zia\(지아\) \_ I think he's a good person\(좋은 사람 같아요\)](https://youtu.be/EKuYUAE9vXg) | 1theK \(원더케이\) | manual override |
+| ZIA | If I Were Also a Man | [\[MV\] ZIA\(지아\) \_ If I were also a Man\(나도 남자였다면\)](https://youtu.be/G4849jsKjCY) | 1theK \(원더케이\) | manual override |
+| ZIA | It Just Happened | [\[MV\] Zia\(지아\) \_ It Just Happened\(그냥 그렇게 됐어\)](https://youtu.be/5JCZeMsGauk) | 1theK \(원더케이\) | manual override |
+| ZIA | It's Over | [\[MV\] ZIA\(지아\) \_ It’s over\(더 만나봤자 뭐해\) \(Triple Some 2\(트리플 썸 2\) OST Part.2\)](https://youtu.be/bUlyW7wVSS8) | 1theK \(원더케이\) | manual override |
+| ZIA | Like Her | [\[MV\] ZIA\(지아\) \_ Like Her\(그녀처럼\)](https://youtu.be/Ws54iNUSVdE) | 1theK \(원더케이\) | manual override |
+| ZIA | Like Moon in the Day | [지아 Zia - 낮에 뜨는 달처럼 Like Moon in the day Official M/V](https://youtu.be/pKvP8P5AvOg) | GENIE MUSIC | manual override |
+| ZIA | My Heart Is Like a Star | [\[MV\] ZIA\(지아\) \_ my heart is like a star\(내마음 별과 같이\)](https://youtu.be/1jQYCWnIrz8) | 1theK \(원더케이\) | manual override |
+| ZIA | Nostalgic Autumn | [\[MV\] ZIA\(지아\) \_ Nostalgic autumn\(가을타나 봐\) \(Duet. Hong Dae Kwang\(홍대광\)\)](https://youtu.be/dYX2CZJm_hQ) | 1theK \(원더케이\) | manual override |
+| ZIA | Only One | [지아 \(ZIA\) - Only One \(신데렐라와 네 명의 기사 OST\) \[Music Video\]](https://youtu.be/5EvRTc9q8OQ) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
+| ZIA | Please | [\[MV\] Zia\(지아\) \_ Please\(부디\)](https://youtu.be/wnlh9yoxBek) | 1theK \(원더케이\) | manual override |
+| ZIA | Remember You | [\[MV\] Zia\(지아\) \_ Remember You\(너를 기억한다\) \(re;code Episode Ⅷ\)](https://youtu.be/WhnVI5G-rpw) | 1theK \(원더케이\) | manual override |
+| ZIA | Rumor | [\[MV\] Zia\(지아\) \_ Rumor\(나쁜 소문\)](https://youtu.be/NPK-Lswal7w) | 1theK \(원더케이\) | manual override |
+| ZIA | Sad Eyes | [\[MV\] ZIA\(지아\) \_ Sad eyes\(시선 \(당신이 싫어요\)\)](https://youtu.be/pVnIeaMAmZI) | 1theK \(원더케이\) | manual override |
+| ZIA | Snowflake | [\[MV\] Zia\(지아\) \_ Snowflake\(눈꽃\)](https://youtu.be/oP9U3-kKnPQ) | 1theK \(원더케이\) | manual override |
+| ZIA | Sometimes | [\[MV\] ZIA\(지아\) \_ SOMETIMES\(가끔\) \(She was pretty\(그녀는 예뻤다\) OST Part.2\)](https://youtu.be/p4gD_NkS2VQ) | 1theK \(원더케이\) | manual override |
+| ZIA | Tears | [\[MV\] ZIA\(지아\) \_ TEARS\(눈물\)](https://youtu.be/ojgP53GKjnM) | 1theK \(원더케이\) | manual override |
+| ZIA | The Day After | [\[MV\] Zia\(지아\) - The Day After\(오늘부터 1일\)](https://youtu.be/851fLN-J3p4) | SUPER SOUND Bugs\! | manual override |
+| ZIA | The Doctor Says I'm Fine | [\[MV\] Zia\(지아\) \_ The Doctor Says I'm Fine\(병원에선 괜찮다고 해\)](https://youtu.be/yequfNhTeTI) | 1theK \(원더케이\) | manual override |
+| ZIA | The Way I Am | [\[MV\] ZIA\(지아\) \_ The Way I Am \(내가 이렇지\) \(Feat. Ha Dong-Kyun\(하동균\)\)](https://youtu.be/c7JDh9SKAY0) | 1theK \(원더케이\) | manual override |
+| ZIA | Why | [\[MV\] ZIA\(지아\) \_ Why\(왜 그댈\) \(Saimdang, Memoir of Colors \(사임당, 빛의 일기\) OST Part.5](https://youtu.be/OV7xugdQNBA) | 1theK \(원더케이\) | manual override |
+| ZIA | Wish | [\[MV\] Zia\(지아\) \_ Wish\(소원\)](https://youtu.be/kg5LhvpbOkk) | 1theK \(원더케이\) | manual override |
+| ZIA | 가지 말아요 | [\[MV\] 지아 \_ 가지 말아요](https://youtu.be/1aSM3iMAGdo) | 1theK \(원더케이\) | manual override |
+| ZIA | 결혼 말고는 다했나 봐 | [\[Lyric Video\(리릭 비디오\)\] 지아 - 결혼 말고는 다했나 봐](https://youtu.be/HuWlyEk7cYw) | DSPmedia | manual override |
+| ZIA | 웃음만.. | [\[MV\] 지아 \_ 웃음만..](https://youtu.be/L0jOUY5a9xo) | 1theK \(원더케이\) | manual override |
+| ZIA | 한참 지나서 | [\[말하고 싶은 비밀 OST\] 지아 - 한참 지나서 Full ver.](https://youtu.be/ltcYjgbsaQA) | TOON STUDIO | manual override |
+| ZIA | 해바라기 | [\[Official\] 지아 \(Zia\) - 해바라기 \(가사 / Lyrics\)](https://youtu.be/cym1F6RB4lM) | 리본 프로젝트 - Re:born project | manual override |
 | ZICO & Crush | Yin and Yang | [ZICO, Crush - 'Yin and Yang \(FANXY CHILD Ver.\)\(Feat. DEAN, PENOMECO\)' Visualizer](https://youtu.be/oyXx7MDqZ-Q) | Crush | manual override |
 | ZICO & KANG DANIEL | Refresh | [\[MV\] ZICO\(지코\), KANG DANIEL\(강다니엘\) \_ Refresh](https://youtu.be/QdrMqoXMbPM) | 1theK \(원더케이\) | manual override |
 | ZICO & SOJIN | Sick | [\[MV\] ZICO,\(지코\), Sojin\(소진\) \(GIRL'S DAY\) \_ Sick\(아프다\) \(Mask\(가면\) OST Part.2\)](https://youtu.be/c7yz9nO_erg) | 1theK \(원더케이\) | manual override |
@@ -8555,6 +9296,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Zion.T & Kang Seungwon | 20th Century Peoples | [\[MV\] Zion.T, Seungwon Kang\(Zion.T, 강승원\) - 20th Century Peoples\(20세기 사람들\)](https://youtu.be/_l2twNoezv0) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | Zion.T | A Gift\! | [Zion.T - '선물을 고르며\(A Gift\!\)’ M/V](https://youtu.be/ctAmUvoDkXE) | THEBLACKLABEL | manual override |
 | Zion.T | Babay \(feat.Gaeko\) | [\[MV\] Zion.T \_ Babay \(feat.Gaeko\)](https://youtu.be/84m-0uO39SY) | 1theK \(원더케이\) | manual override |
+| Zion.T | Click Me | [Zion.T - Click Me \(2013\) \(Feat. Dok2\) \[1집 Red Light\]](https://youtu.be/Ax8waD5rqvI) | OROMOTION | manual override |
 | Zion.T | Eat | [\[MV\] Zion.T \_ Eat\(꺼내 먹어요\)](https://youtu.be/Ibb5RhoKfzE) | 1theK \(원더케이\) ✔ |  |
 | Zion.T | Hello Tutorial | [Zion.T - '멋지게 인사하는 법\(Hello Tutorial\) \(feat. 슬기 of Red Velvet\)' M/V](https://youtu.be/nqMYG2Riq54) | THEBLACKLABEL | manual override |
 | Zion.T | Heroine | [Zion.T ‘Heroine’ Official MV](https://youtu.be/oUZx9-VMURw) | Zion.T | manual override |
