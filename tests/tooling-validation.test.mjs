@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../scripts/safe-fetch.mjs';
 import { escapeMarkdown, escapeRegExp, requestHash } from '../scripts/safe-text.mjs';
 import { relativeInside } from '../scripts/static-server.mjs';
@@ -76,4 +81,15 @@ test('roster names with regex metacharacters match literally', () => {
   const pattern = new RegExp('^' + escapeRegExp(name) + '-');
   assert.equal(pattern.test(name + '-Song'), true);
   assert.equal(pattern.test('ABC Live-Song'), false);
+});
+
+test('npm start serves every file that is published, and no script', { timeout: 30000 }, async () => {
+  const root = new URL('../', import.meta.url), port = await new Promise((done) => { const s = createServer().listen(0, () => { const { port: free } = s.address(); s.close(() => done(free)); }); });
+  const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: fileURLToPath(root), env: { ...process.env, PORT: String(port) }, windowsHide: true });
+  try {
+    await once(server.stdout, 'data');
+    const status = async (file) => { const answer = await fetch(`http://localhost:${port}/${file}`); await answer.arrayBuffer(); return answer.status; };
+    for (const file of JSON.parse(await readFile(new URL('site-files.json', root), 'utf8')).filter((name) => !name.endsWith('/'))) assert.equal(await status(file), 200, file);
+    for (const file of ['scripts/serve.mjs', 'package.json', 'REVIEW.md']) assert.equal(await status(file), 404, file);
+  } finally { server.kill(); }
 });

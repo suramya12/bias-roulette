@@ -41,7 +41,7 @@ export default [{
   name: 'home: without its script the four kinds of music are a list', seconds: 18,
   async run({ cdp, size, evaluate, until, navigate, click }) {
     await cdp('Network.enable');
-    await cdp('Network.setBlockedURLs', { urls: ['*landing.js'] });
+    await cdp('Network.setBlockedURLs', { urls: ['*landing.js', '*landing.*.js'] }); // the second is its name in a build;
     for (const at of SIZES) {
       await size(at);
       await navigate(`?none=${at[0]}`);
