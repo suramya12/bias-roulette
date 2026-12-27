@@ -1,6 +1,6 @@
 # Video matches
 
-9250 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
+9252 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (9250)
+## All matches (9252)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -4460,6 +4460,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JONGHYEON | Lights | [\[MV\] KIM JONGHYEON\(김종현\(JR\)\) \_ Lights](https://youtu.be/x5U8qBEYFdY) | 1theK \(원더케이\) | manual override |
 | KIM JONGHYEON | MOTTO | [\[MV\] Kim Jonghyeon\(김종현\(JR\)\) \_ MOTTO](https://youtu.be/WpeB30Gvu7o) | 1theK \(원더케이\) | manual override |
 | KIM JUN, KIM HYUN JOONG & SON DAM BI | Mission No.4 | [김준, 김현중, 손담비 - Mission No.4 \(햅틱미션 O.S.T\)](https://youtu.be/A6-EzlEmYtU) | STONE MUSIC | manual override |
+| KIM KYU JONG | Autumn Night | [MVㅣKim Kyu Jong \(김규종\) - Autumn Night \(가을밤\)](https://youtu.be/NH9E5rbd3dE) | DanalEntertainment | manual override |
 | KIM KYU JONG | HUG ME | [\[KIM KYU JONG\(김규종\)\] HUG ME \(MUSIC VIDEO\)](https://youtu.be/z0lnyoL8SmY) | CI ENT | manual override |
 | KIM KYU JONG | Melt | [\[KIM KYU JONG\(김규종\)\] 녹는 중 \(Melt\) \(MUSIC VIDEO\)](https://youtu.be/gJD8rgtqjC8) | CI ENT | manual override |
 | KIM KYU JONG | My Precious One | [Kim Kyu Jong\(김규종\) \_ My Precious One\(소중한 사람\) MV](https://youtu.be/fUyU_fFckc0) | 1theK \(원더케이\) | manual override |
@@ -8550,6 +8551,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | WONPIL | After | [\[Special Clip\] 원필 \(DAY6\) - 시간의 잔상 \(Full ver.\) \(선녀외전 OST\)](https://youtu.be/Hii7ZEDZo84) | TOON STUDIO | manual override |
 | WONPIL | Echoes of You | [\[두번째 시그널 OST\] 원필 \(DAY6\) - 너의 목소리가 들려](https://youtu.be/nYuxDx7QSjo) | TOON STUDIO | manual override |
 | WONPIL | Highs and Lows | [원필\(WONPIL\) "사랑병동" M/V](https://youtu.be/yiPTOpGWaeM) | JYP Entertainment | manual override |
+| WONPIL | Like A Fire | [\[M/V\] 꺼지지 않는 내 맘은 너를 향해 번져가 \[일진에게 반했을 때\] MV \| 원필 \(DAY6\) - Like A Fire](https://youtu.be/xc5ryvHac70) | 콬TV | manual override |
 | WONPIL | Piano | [원필\(WONPIL\) "피아노" M/V](https://youtu.be/PpPDrorhQFc) | JYP Entertainment | manual override |
 | WONPIL | Voiceless | [WONPIL "Voiceless\(안녕, 잘 가\)" M/V](https://youtu.be/mLujariVSJs) | JYP Entertainment | manual override |
 | WONPIL | Wish | [\[essential; studio\] '원필 \(DAY6\) - Wish' Official MV](https://youtu.be/VMJZi579yRA) | essential; | manual override |
