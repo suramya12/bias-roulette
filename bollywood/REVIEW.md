@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 15225 / 15225; resolved 15092; flagged 4; dropped 133.
-Artists: stars 318; voices 0; dropped 1.
+Processed 15239 / 15239; resolved 15106; flagged 4; dropped 133.
+Artists: stars 319; voices 0; dropped 1.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -15097,6 +15097,20 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Teri Masumiyat | Bezubaan Ishq: HVeA7jItHBg | Sony Music India | Teri Masumiyat Full Video - Bezubaan Ishq \| Mugdha, Sneha, Nishant \| Altamash Faridi
 - Ankhon Mein Basa Lunga | Bezubaan Ishq: pdqIwAZ6DW4 | SonyMusicIndiaVEVO | Ankhon Mein Basa Lunga Full Video - Bezubaan Ishq \| Mugdha,Sneha,Nishant \| Mohit Chauhan
 - Dil Parinda | Bezubaan Ishq: 2AkluQyXSSY | SonyMusicIndiaVEVO | Dil Parinda Full Video - Bezubaan Ishq\|Mugdha,Sneha,Nishant\|Tochi Raina, Anita Bhatt
+- Adiyae Azhagae | Oru Naal Koothu: SDAMyv1hbCo | Think Music India | Oru Naal Koothu Songs \| Adiyae Azhagae Video Song \| Dinesh, Nivetha Pethuraj \| Justin Prabhakaran
+- Kokkarako | Ghilli: L1MLc8GvSLQ | Sun Music | Kokkara Kokkarako - Video Song \| Ghilli \| Thalapathy Vijay \| Trisha \| Vidyasagar \| Sun Music
+- Adada Mazhaida | Paiyaa: IngvLGgX-YU | SonyMusicSouthVEVO | Paiya - Adada Mazhaida Video \| Karthi, Tamannah \| Yuvan Shankar Raja
+- Holi Mein Rangeele | Single: XBqzieMSz-Y | BLive Music | HOLI MEIN RANGEELE \| ABHINAV S \| MOUNI R \| VARUN S \| SUNNY S \| MIKA S \| MK BLIVE \| HOLI SONG \| 2025
+- Manjha | Single: gzmXpwF\_MK4 | Desi Music Factory | MANJHA - Aayush Sharma & Saiee M Manjrekar \| Vishal Mishra \| Riyaz Aly \| Anshul Garg
+- Alaakaa Loova | OM Chapter 1: Udhiram: 7VsejGzcJmM | Divo Music | Alaakaa Loova Lyrical \(Tamil\) \| OM \| Dhanush \| Mammootty \| Sai Pallavi \| Sreeleela \| Rajkumar \| Sai
+- Veezha Veera | OM Chapter 1: Udhiram: -ZnYdmreOrk | Divo Music | Veezha Veera Lyrical \(Tamil\) \| OM \| Dhanush \| Mammootty \| Sai Pallavi \| Rajkumar \| Sai Abhyankkar
+- Prema Vennela | Chitralahari: tpvNtKjlf5E | SonyMusicSouthVEVO | Chitralahari - Prema Vennela Video \(Telugu\) \| Sai Tej \| Devi Sri Prasad
+- Aankh Hai Bhari Bhari | Tum Se Achcha Kaun Hai: aKJnyFuUV7g | Ishtar Music | Aankh Hai Bhari Bhari \(Duet\) - Lyrical Video \| Tum Se Achcha Kaun Hai \| Ishtar Music
+- Kaattu Payale | Soorarai Pottru: vbApNvaaYbc | Sony Music South | Soorarai Pottru - Kaattu Payale Video \| Suriya, Aparna \| G.V. Prakash Kumar \| Sudha Kongara
+- Mazha Paadum | Sunday Holiday: PibwQDNmbCU | Sony Music Malayalam | Mazha Paadum Video Song \| Sunday Holiday \| Asif Ali \| Aparna Balamurali \| Deepak
+- Mounangal | Maheshinte Prathikaaram: O9768O9ezRA | Muzik247 | Maheshinte Prathikaaram \| Mounangal \| Fahadh Faasil, Aparna Balamurali \| Bijibal \| Rafeeq Ahamed
+- Neeye Nenjil | Mindiyum Paranjum: OuDcHNA6ntI | Sony Music Malayalam | Mindiyum Paranjum - Neeye Nenjil Video \| Unni Mukundan, Aparna Balamurali, Sooraj S Kurup, Arun Bose
+- Melleyenne | Ini Utharam: i6qNyoCVMic | Think Music India | Melleyenne Video Song \| Ini Utharam \| Aparna Balamurali \| Hesham Abdul Wahab \| Sudheesh Ramachandran
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
