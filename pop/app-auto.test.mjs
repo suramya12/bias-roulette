@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 class Element {
   constructor() {
-    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false; this.style = {}; this.classes = new Set();
+    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false; this.style = {}; this.clientHeight = 0; this.classes = new Set();
     this.classList = { add: (c) => this.classes.add(c), remove: (c) => this.classes.delete(c), toggle: (c, on) => (on ? this.classes.add(c) : this.classes.delete(c)) };
   }
   addEventListener(name, fn) { this.listeners[name] = fn; }
@@ -17,12 +17,14 @@ class Element {
     this.parts ??= {}; return this.parts[selector] ||= new Element();
   }
   contains() { return false; }
+  getBoundingClientRect() { return { top: 0, bottom: 0 }; }
   closest(selector) { return selector === '[hidden]' && this.hidden ? this : null; }
 }
 
 test('Top 100: keep playing skips stale timers, resumes after three failures, waits for a hidden tab, and stops on mode exit', async () => {
   const section = new Element(), listeners = {}, replaced = [], stored = {};
   const get = (selector) => section.querySelector(selector), autoInput = get('#chartAuto');
+  Object.assign(get('#tResult').style, { setProperty() {}, removeProperty() {} });
   const doc = globalThis.document = {
     hidden: false, activeElement: null, createElement: () => new Element(), querySelector: () => null, querySelectorAll: () => [],
     addEventListener: (name, fn) => (listeners[name] ??= []).push(fn),
