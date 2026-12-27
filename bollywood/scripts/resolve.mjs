@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
-import { cleanNames, parseCSV, readAliases } from './names.mjs';
+import { cleanNames, parseCSV, readAliases, readCredits } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
@@ -19,6 +19,7 @@ const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).map(
   singers: unique(cleanNames(r.singers).map(n => aliases.singer(n))).join(', '), composer: unique(cleanNames(r.composer).map(n => aliases.singer(n))).join(', '),
   picturised_on: unique(cleanNames(r.picturised_on).flatMap(n => aliases.star(n, r.film).split(', '))).join(', '),
 }));
+const sungBy = readCredits(await optional('data/credits.csv'), aliases.singer, unique(rows.filter(r => r.deck === 'STARS').map(r => r.name)));
 // Videos somebody checked by hand or by script: they win over a search. See readPicks.
 const picks = readPicks(await optional('data/picks.csv'));
 const fold = foldText;
@@ -108,14 +109,15 @@ const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), ol
 const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
 const starsOf = group => [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
 /** Whose song it is. Where no source names a singer, `by` says who made the music, or else who is on screen. */
-function credits(group) {
-  const seed = group[0], singers = seed.singers.split(', ').filter(Boolean), { composer } = seed, stars = starsOf(group);
+function credits(group, video) {
+  const seed = group[0], { composer } = seed, stars = starsOf(group);
+  const singers = sungBy(video, seed.singers.split(', ').filter(Boolean), stars);
   const by = singers.length ? '' : composer ? `${composer} (music)` : stars.length ? `${stars.slice(0, 3).join(', ')} (on screen)` : '';
   return { singers, composer, stars, ...(by && { by }) };
 }
 function entry(key, group, video) {
   const seed = group[0];
-  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), ...credits(group), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
+  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), ...credits(group, video.id), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
 }
 // Two passes: everything kept or still dropped is settled first, so a run that stops early never writes a short data.json.
 const todo = [];
@@ -133,7 +135,7 @@ for (const [key, group] of groups) {
   if (kept) {
     used.add(kept.id);
     const { by, ...same } = kept; // the credits are those of the seed list as it is now
-    output.push({ key, group, song: { ...same, ...credits(group) }, line: keptLines.get(kept.id) });
+    output.push({ key, group, song: { ...same, ...credits(group, kept.id) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
   }

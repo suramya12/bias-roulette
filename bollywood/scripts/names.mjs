@@ -1,5 +1,6 @@
 // The names of people in the lists of the Bollywood side.
 //   cleanNames(text)      singers or composers as a film's track list or a video's title gives them -> the names in them
+//   readCredits(rows)     data/credits.csv -> who sings on a video
 //   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name) }: the one name a person has here
 // data/aliases.csv: kind (star or singer), name (as the person writes it today), also (another spelling), film (only there;
 // empty: everywhere). A bare "Anushka" is somebody else in another film, so it needs the film.
@@ -45,6 +46,22 @@ export function cleanNames(text) {
   for (let before = ''; before !== rest;) { before = rest; rest = rest.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, ' '); }
   // An open bracket without its other half takes the rest of its own name along, "Mahalakshmi Iyer (Chorus".
   return [...new Set(rest.split(BETWEEN).map((part) => cleanName(part.replace(/[([{].*$/, ''))).filter(Boolean))];
+}
+
+/**
+ * data/credits.csv (video, song, film, singers, source): who sings on a video, from a source that says so.
+ * -> (video, singers of the seed list, stars of the song) => the singers to show. A row of the file wins. Without one, a star of
+ * the song or of the wheel (`wheel`) is not taken for the singer: the names in a video's title are mostly the actors.
+ */
+export function readCredits(rows, singer = (name) => name, wheel = []) {
+  const acts = new Set(wheel.map((name) => key(name)));
+  const known = new Map();
+  for (const { video, singers, source } of rows) {
+    if (!/^[\w-]{11}$/.test(video) || !source) throw new Error(`credits.csv: incomplete row for ${video}`);
+    if (known.has(video)) throw new Error(`credits.csv: ${video} twice`);
+    known.set(video, [...new Set(cleanNames(singers).map((name) => singer(name)))]);
+  }
+  return (video, singers, stars = []) => known.get(video) ?? singers.filter((name) => !acts.has(key(name)) && !stars.some((star) => key(star) === key(name)));
 }
 
 const key = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

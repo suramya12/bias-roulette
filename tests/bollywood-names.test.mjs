@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cleanNames, parseCSV, readAliases, renamePhotos } from '../bollywood/scripts/names.mjs';
+import { cleanNames, parseCSV, readAliases, readCredits, renamePhotos } from '../bollywood/scripts/names.mjs';
 import { createSavedCards } from '../pop/src/saved-cards.js';
 import { exportAll, importAll } from '../src/progress.js';
 import { RENAMED } from '../src/validation.js';
@@ -14,6 +14,7 @@ import { RENAMED } from '../src/validation.js';
 const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const data = JSON.parse(await readFile(file('bollywood/data/data.json'), 'utf8'));
 const aliasRows = parseCSV(await readFile(file('bollywood/data/aliases.csv'), 'utf8'));
+const creditRows = parseCSV(await readFile(file('bollywood/data/credits.csv'), 'utf8'));
 
 test('a singer is a name: letters, no stray bracket, no remark', () => {
   for (const [text, names] of [
@@ -88,6 +89,31 @@ test('every singer and star in the data is a name, and nobody is there under two
   }
   const known = new Set(data.artists.map((a) => a.name));
   for (const { kind, also, film } of aliasRows) assert.ok(kind !== 'star' || film || !known.has(also), `${also} is on the wheel`);
+});
+
+test('the singer is who sings, not who is on screen', () => {
+  const sings = readCredits([
+    { video: 'videoid0000', singers: 'K. K., Shaan', source: 'description of videoid0000' }, { video: 'videoid0001', singers: '', source: 'no source names the singer' },
+  ], (name) => (name === 'K. K.' ? 'KK' : name), ['Salman Khan']);
+  assert.deepEqual(sings('videoid0000', ['Salman Khan']), ['KK', 'Shaan'], 'a source wins over the list');
+  assert.deepEqual(sings('videoid0001', ['Bob']), []);
+  assert.deepEqual(sings('videoid0002', ['Salman  khan', 'Shaan']), ['Shaan'], 'on screen and in no source');
+  assert.deepEqual(sings('videoid0002', ['Bobby Deol', 'Shaan'], ['Bobby Deol']), ['Shaan'], 'on screen in this song only');
+  assert.throws(() => readCredits([{ video: 'videoid0000', singers: 'Shaan', source: '' }]), /incomplete/);
+  assert.throws(() => readCredits([{ video: 'videoid0000', singers: 'A b', source: 's' }, { video: 'videoid0000', singers: 'A b', source: 's' }]), /twice/);
+  // The descriptions of the labels name these singers; the list had the actor.
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  for (const [id, singers] of Object.entries({
+    'B5r_Z6sot1c': ['Shaan', 'Shreya Ghoshal'], 'hguCl0Z8-0Q': ['Alka Yagnik', 'Kumar Sanu'], 'dT-8bORRsrU': ['Jaishree Shivram'], ramWhUINlfQ: ['Sonu Nigam', 'Alka Yagnik'], '5iaBnk7GV4o': ['Kumar Sanu', 'Devki Pandit'],
+    qdWrh00pLqw: ['Abhijeet Bhattacharya', 'Udit Narayan', 'Kavita Krishnamurthy', 'Sapna Mukherjee'], '0DOOnuChLF0': ['Abhijeet Bhattacharya', 'Poornima'], Gsl8Y11HsVo: ['Vinod Rathod', 'Udit Narayan', 'Sadhana Sargam'],
+    LyT0TDK70zA: ['Alka Yagnik'], xwtd3pXuuGw: ['Udit Narayan', 'Bela'], CSzh_6Kjjxc: ['Mohammed Aziz'], AVEfqGEILTA: ['Kishore Kumar', 'Asha Bhosle', 'Bappi Lahiri', 'Amit Kumar', 'Vijay Vandict'],
+    // These two do sing.
+    Zp6eB612Scs: ['Shraddha Kapoor'], QPGmwRNkffc: ['Ranveer Singh'],
+  })) assert.deepEqual(byId.get(id).singers, singers, `${id} ${byId.get(id).t}`);
+  // Whoever is on screen in this game and sings has a source that says so.
+  const credits = new Map(creditRows.map((r) => [r.video, r])), acts = new Set(data.artists.map((a) => a.name));
+  for (const s of data.songs) if (s.singers.some((name) => acts.has(name) || s.stars.includes(name))) assert.ok(credits.has(s.id), `${s.id} ${s.t}: ${s.singers}`);
+  for (const { video, song } of creditRows) assert.ok(byId.has(video), `credits.csv: ${song} is not in the game`);
 });
 
 test('the card of a star who has a new name stays: in the browser and in a backup', () => {
