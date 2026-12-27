@@ -24,13 +24,17 @@ The last two parts are optional. `yt` names up to four official videos you have 
 
 `npm run anime:resolve -- --trust-catalog` looks for new and changed lines and leaves the rest as it is. `--only "text"` takes only songs with this text, `--refresh` looks for all of them again. YouTube is asked once every 2.5 seconds.
 
-A song keeps up to four videos, so that another one can step in. The first never changes while it plays, because saved cards are stored under it. The order is: official without credits, official as on television, official music video, upload by a fan. Each has to
+A song keeps up to four videos, so that another one can step in. The first does not change by itself while it plays, because saved cards are stored under it. The order is: official without credits, official as on television, official music video, upload by a fan. Each has to
 
 - be the song itself: no covers, no fan edits, no other speed, no loops;
 - be allowed to play on other sites;
 - be at least 720 lines high.
 
 An upload by a fan also needs a million views or three years online.
+
+53 songs still play an upload by a fan, all from version 1.2.0, because no official video of that recording was found that plays on other sites. An official id behind `yt` takes the place of the fan uploads.
+
+When a song gets another video, `npm run data:anime-engine` notes the old id in `data/retired.json` and in `new-videos.js`, and a saved card of the old video becomes the card of the new one.
 
 ## Videos that disappear
 

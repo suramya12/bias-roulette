@@ -59,7 +59,8 @@ export function checkSide(side, data, portraits, before = { artists: [], songs: 
     if (weight === undefined) say('photos: nobody knows how much the one of', name, 'weighs. Run npm run photos');
     else if (weight && !(weight[1] > 0 && weight[1] <= PHOTO_LIMIT)) say('photos: the one of', name, `may weigh ${PHOTO_LIMIT} KB before the first video, and data/photo-weights.json says ${weight[1]}. Run npm run photos -- --fresh`);
   }
-  for (const id of before.songs.split(' ').filter((one) => one && !winnable.has(one) && !gone[one])) say('cards: a song of the last release cannot be won any more:', id);
+  const replaced = new Set(data.songs.flatMap((song) => song.was ?? [])); // the card is the one of the new video
+  for (const id of before.songs.split(' ').filter((one) => one && !winnable.has(one) && !gone[one] && !replaced.has(one))) say('cards: a song of the last release cannot be won any more:', id);
   for (const name of before.artists.filter((one) => !names.has(one) && !gone[one])) say('cards: not on the dial any more:', name);
   const nobody = data.songs.length - songs.length;
   const strangers = Object.keys(portraits).filter((name) => !known.has(name)).length;

@@ -2,7 +2,7 @@
 import { fold } from '../type.js';
 
 /** The words of a song a visitor may look for. */
-const wordsOf = (song) => [song.t, song.by, song.film, song.show].filter(Boolean).join(' ');
+const wordsOf = (song) => [song.t, song.by, song.film, song.show, song.aka].filter(Boolean).join(' ');
 
 /**
  * find(query, most) -> { artists, songs, more }: every word of the query must be there, in any order. First come those whose

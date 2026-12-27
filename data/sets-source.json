@@ -241,8 +241,8 @@
       "songs": [
         { "side": "anime", "artist": "Naruto", "song": "Haruka Kanata", "id": "RiQrbSuLrsU" },
         { "side": "anime", "artist": "Bleach", "song": "Asterisk", "id": "iqCu1cnJTjU" },
-        { "side": "anime", "artist": "One Piece", "song": "We Are!", "id": "73jx8_D-35k" },
-        { "side": "anime", "artist": "Fullmetal Alchemist: Brotherhood", "song": "again", "id": "zWqiVM4ma-k" },
+        { "side": "anime", "artist": "One Piece", "song": "We Are!", "id": "YoeP9w5UIlg" },
+        { "side": "anime", "artist": "Fullmetal Alchemist: Brotherhood", "song": "again", "id": "S2IOrt-n2fc" },
         { "side": "anime", "artist": "Code Geass: Lelouch of the Rebellion", "song": "COLORS", "id": "G8CFuZ9MseQ" }
       ]
     },
@@ -252,7 +252,7 @@
       "name": "God-Tier Endings",
       "songs": [
         { "side": "anime", "artist": "Jujutsu Kaisen", "song": "LOST IN PARADISE", "id": "AWEm4tA2hMc" },
-        { "side": "anime", "artist": "Hunter x Hunter (2011)", "song": "HUNTING FOR YOUR DREAM", "id": "5snpK8At5AM" },
+        { "side": "anime", "artist": "Hunter x Hunter (2011)", "song": "HUNTING FOR YOUR DREAM", "id": "tK-d2LJlaaQ" },
         { "side": "anime", "artist": "Cowboy Bebop", "song": "The Real Folk Blues", "id": "zG-Izk2dvy0" },
         { "side": "anime", "artist": "Samurai Champloo", "song": "Shiki no Uta", "id": "mQAfG3DgG7M" },
         { "side": "anime", "artist": "Bakemonogatari", "song": "Kimi no Shiranai Monogatari", "id": "rZZzlY8vUf8" }
@@ -268,7 +268,7 @@
         { "side": "anime", "artist": "Jujutsu Kaisen", "song": "Kaikai Kitan", "id": "v8bZVdTgXoY" },
         { "side": "anime", "artist": "Jujutsu Kaisen", "song": "SPECIALZ", "id": "5yb2N3pnztU" },
         { "side": "anime", "artist": "Chainsaw Man", "song": "KICK BACK", "id": "dFlDRhvM4L0" },
-        { "side": "anime", "artist": "Demon Slayer: Kimetsu no Yaiba", "song": "Gurenge", "id": "pmanD_s7G3U" },
+        { "side": "anime", "artist": "Demon Slayer: Kimetsu no Yaiba", "song": "Gurenge", "id": "x1FV6IrjZCY" },
         { "side": "anime", "artist": "Tokyo Ghoul", "song": "unravel", "id": "7aMOurgDB-o" }
       ]
     },
@@ -278,11 +278,11 @@
       "name": "Sports & Adrenaline",
       "blurb": "Songs from sports and racing series",
       "songs": [
-        { "side": "anime", "artist": "Haikyu!!", "song": "Imagination", "id": "SF7r61u_cQg" },
-        { "side": "anime", "artist": "Haikyu!! Second Season", "song": "Fly High!!", "id": "kDfqdmrRRSA" },
-        { "side": "anime", "artist": "Yuri!!! on Ice", "song": "History Maker", "id": "5u3RGhznctE" },
+        { "side": "anime", "artist": "Haikyu!!", "song": "Imagination", "id": "2QpeSCXP2t0" },
+        { "side": "anime", "artist": "Haikyu!! Second Season", "song": "Fly High!!", "id": "YX74EyoEVKc" },
+        { "side": "anime", "artist": "Yuri!!! on Ice", "song": "History Maker", "id": "6bGivPNjbrw" },
         { "side": "anime", "artist": "Blue Lock", "song": "Chaos ga Kiwamaru", "id": "5Iv3Fi8eb7w" },
-        { "side": "anime", "artist": "Initial D", "song": "around the world", "id": "DDNHHQlzxwc" }
+        { "side": "anime", "artist": "Initial D", "song": "around the world", "id": "67K6oXHyf_Q" }
       ]
     },
     {
@@ -292,10 +292,10 @@
       "blurb": "Songs from school and romance series",
       "songs": [
         { "side": "anime", "artist": "Bocchi the Rock!", "song": "Seishun Complex", "id": "dlSbEP4V-gI" },
-        { "side": "anime", "artist": "Your Lie in April", "song": "Hikaru Nara", "id": "fWRPihlt2ho" },
-        { "side": "anime", "artist": "Horimiya", "song": "Iro Kousui", "id": "12-Am8NVTfg" },
+        { "side": "anime", "artist": "Your Lie in April", "song": "Hikaru Nara", "id": "IeJTNN8_jLI" },
+        { "side": "anime", "artist": "Horimiya", "song": "Iro Kousui", "id": "kQYLHjgUh_g" },
         { "side": "anime", "artist": "K-On!", "song": "Cagayake! GIRLS", "id": "MvRqOXfRApk" },
-        { "side": "anime", "artist": "Toradora!", "song": "Pre-Parade", "id": "ZW2WDW7yumw" }
+        { "side": "anime", "artist": "Toradora!", "song": "Pre-Parade", "id": "F0_tR6kZVI4" }
       ]
     },
     {
@@ -306,9 +306,9 @@
       "songs": [
         { "side": "anime", "artist": "Sword Art Online", "song": "crossing field", "id": "Y4kfe8R1Iqs" },
         { "side": "anime", "artist": "No Game No Life", "song": "This Game", "id": "mG-cSP19QQE" },
-        { "side": "anime", "artist": "Re:Zero − Starting Life in Another World", "song": "STYX HELIX", "id": "uU5SoIjlk3s" },
+        { "side": "anime", "artist": "Re:Zero − Starting Life in Another World", "song": "STYX HELIX", "id": "tIhL2KHVdgE" },
         { "side": "anime", "artist": "KonoSuba", "song": "fantastic dreamer", "id": "fpG3BPNQepY" },
-        { "side": "anime", "artist": "Gurren Lagann", "song": "Sorairo Days", "id": "93YiJx4Sj7k" }
+        { "side": "anime", "artist": "Gurren Lagann", "song": "Sorairo Days", "id": "vVGa8I0Atcg" }
       ]
     },
     {
@@ -390,7 +390,7 @@
         { "side": "kpop", "artist": "Dreamcatcher", "song": "Scream", "id": "FKlGHHhTOsQ" },
         { "side": "pop", "artist": "Billie Eilish", "song": "bad guy", "id": "DyDfgMOUjCI" },
         { "side": "pop", "artist": "ROSALÍA", "song": "MALAMENTE", "id": "Rht7rBHuXW8" },
-        { "side": "anime", "artist": "Death Note", "song": "the WORLD", "id": "lnVDIA0QIvY" },
+        { "side": "anime", "artist": "Death Note", "song": "the WORLD", "id": "D7MMMNTQ7H0" },
         { "side": "anime", "artist": "Jujutsu Kaisen", "song": "SPECIALZ", "id": "5yb2N3pnztU" }
       ]
     },

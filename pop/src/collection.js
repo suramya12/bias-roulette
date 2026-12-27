@@ -180,7 +180,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
   // ---------- the lists ----------
   const haystack = new Map();
   const found = (kind, x, query) => {
-    if (!haystack.has(x)) haystack.set(x, fold(kind === 'a' ? `${x.name} ${x.group ?? ''}` : [x.t, x.by, x.film, x.show].join(' ')));
+    if (!haystack.has(x)) haystack.set(x, fold(kind === 'a' ? `${x.name} ${x.group ?? ''}` : [x.t, x.by, x.film, x.show, x.aka].join(' ')));
     return haystack.get(x).includes(query);
   };
   function render() {
