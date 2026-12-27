@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T02:17:51.903Z",
+  "generated": "2026-12-27T02:18:59.009Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -186,49 +186,52 @@
       "show": "Neon Genesis Evangelion",
       "use": "OP",
       "year": 1995,
+      "picked": [
+        "o6wtDPVkKqI"
+      ],
       "videos": [
         {
-          "id": "nU21rCWkuJw",
-          "kind": "tv",
-          "channel": "Menelamdir",
-          "channelId": "UCKSekytdLHLIepk8aWs742w",
-          "title": "Neon Genesis Evangelion (A Cruel Angel's Thesis) Anime Intro Opening Theme BluRay (Epilepsy Warning)",
-          "source": "fan",
-          "seconds": 91,
-          "views": 20159371,
-          "published": "2017-08-10",
+          "id": "o6wtDPVkKqI",
+          "kind": "mv",
+          "channel": "KING RECORDS",
+          "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+          "title": "「残酷な天使のテーゼ」MUSIC VIDEO（HDver.）/Zankoku na Tenshi no Te-ze“The Cruel Angel's Thesis”",
+          "source": "official",
+          "seconds": 244,
+          "views": 144380948,
+          "published": "2018-06-19",
           "hd": true,
           "quality": {
             "hd": true,
             "width": 1920,
             "height": 1080,
-            "label": "1080p60",
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:09:35.604Z"
+            "checked": "2026-12-27T02:18:32.798Z"
           },
-          "checked": "2026-11-20T10:09:35.604Z"
+          "checked": "2026-12-27T02:18:32.798Z"
         }
       ],
       "video": {
-        "id": "nU21rCWkuJw",
-        "kind": "tv",
-        "channel": "Menelamdir",
-        "channelId": "UCKSekytdLHLIepk8aWs742w",
-        "title": "Neon Genesis Evangelion (A Cruel Angel's Thesis) Anime Intro Opening Theme BluRay (Epilepsy Warning)",
-        "source": "fan",
-        "seconds": 91,
-        "views": 20159371,
-        "published": "2017-08-10",
+        "id": "o6wtDPVkKqI",
+        "kind": "mv",
+        "channel": "KING RECORDS",
+        "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+        "title": "「残酷な天使のテーゼ」MUSIC VIDEO（HDver.）/Zankoku na Tenshi no Te-ze“The Cruel Angel's Thesis”",
+        "source": "official",
+        "seconds": 244,
+        "views": 144380948,
+        "published": "2018-06-19",
         "hd": true,
         "quality": {
           "hd": true,
           "width": 1920,
           "height": 1080,
-          "label": "1080p60",
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:09:35.604Z"
+          "checked": "2026-12-27T02:18:32.798Z"
         },
-        "checked": "2026-11-20T10:09:35.604Z"
+        "checked": "2026-12-27T02:18:32.798Z"
       },
       "flag": null
     },
@@ -473,28 +476,10 @@
       "show": "Gurren Lagann",
       "use": "OP",
       "year": 2007,
+      "picked": [
+        "vVGa8I0Atcg"
+      ],
       "videos": [
-        {
-          "id": "93YiJx4Sj7k",
-          "kind": "tv",
-          "channel": "AnimotionTV",
-          "channelId": "UCFLAJHJvLlTofPFnh_YYelQ",
-          "title": "Tengen Toppa Gurren Lagann-Sorairo Days (Opening 1)",
-          "source": "fan",
-          "seconds": 91,
-          "views": 981573,
-          "published": "2011-02-13",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1200,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:09:53.432Z"
-          },
-          "checked": "2026-11-20T10:09:53.432Z"
-        },
         {
           "id": "vVGa8I0Atcg",
           "kind": "mv",
@@ -518,27 +503,27 @@
         }
       ],
       "video": {
-        "id": "93YiJx4Sj7k",
-        "kind": "tv",
-        "channel": "AnimotionTV",
-        "channelId": "UCFLAJHJvLlTofPFnh_YYelQ",
-        "title": "Tengen Toppa Gurren Lagann-Sorairo Days (Opening 1)",
-        "source": "fan",
-        "seconds": 91,
-        "views": 981573,
-        "published": "2011-02-13",
+        "id": "vVGa8I0Atcg",
+        "kind": "mv",
+        "channel": "Shoko Nakagawa OFFICIAL YouTube CHANNEL",
+        "channelId": "UCLW97wZQjnzStp4eMxRf3Kg",
+        "title": "中川翔子『空色デイズ』 ～ 天元突破グレンラガン special music video ～",
+        "source": "official",
+        "seconds": 262,
+        "views": 23311404,
+        "published": "2023-09-22",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1200,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:09:53.432Z"
+          "checked": "2026-11-20T10:09:55.737Z"
         },
-        "checked": "2026-11-20T10:09:53.432Z"
+        "checked": "2026-11-20T10:09:55.737Z"
       },
-      "flag": "PKRUKalbx3s: fan MV for a theme; JrBvEFH7fU8: Topic channel; galkY9ER-Mk: SD source"
+      "flag": null
     },
     {
       "id": "yui|again",
@@ -1279,70 +1264,52 @@
       "show": "Oshi no Ko",
       "use": "OP",
       "year": 2023,
+      "picked": [
+        "PgBvV9ofjmA"
+      ],
       "videos": [
         {
-          "id": "Q4TuZdZyOqI",
+          "id": "PgBvV9ofjmA",
           "kind": "creditless",
-          "channel": "Just Anime Things",
-          "channelId": "UC_o4mWar8igTM8Oef38W5ug",
-          "title": "Oshi No Ko Opening [4K] [Creditless] [60FPS] || Idol - by YOASOBI ||",
-          "source": "fan",
+          "channel": "TVアニメ【推しの子】公式チャンネル",
+          "channelId": "UCe99rWETP-MludmmCqUuBRw",
+          "title": "【推しの子】ノンクレジットオープニング｜YOASOBI「アイドル」",
+          "source": "official",
           "seconds": 90,
-          "views": 15398,
-          "published": "2023-08-06",
+          "views": 54212819,
+          "published": "2023-04-19",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:10:41.053Z"
+            "checked": "2026-12-27T02:18:33.143Z"
           },
-          "checked": "2026-11-20T10:10:41.053Z"
-        },
-        {
-          "id": "X8TqiN2RNQQ",
-          "kind": "creditless",
-          "channel": "NeobraneUHD",
-          "channelId": "UCr7k5RGUlP1AUXBlhJdOnBQ",
-          "title": "Oshi No Ko - Opening 【Idol】 4K 60FPS Creditless | CC",
-          "source": "fan",
-          "seconds": 122,
-          "views": 3008,
-          "published": "2023-07-25",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:10:43.585Z"
-          },
-          "checked": "2026-11-20T10:10:43.585Z"
+          "checked": "2026-12-27T02:18:33.143Z"
         }
       ],
       "video": {
-        "id": "Q4TuZdZyOqI",
+        "id": "PgBvV9ofjmA",
         "kind": "creditless",
-        "channel": "Just Anime Things",
-        "channelId": "UC_o4mWar8igTM8Oef38W5ug",
-        "title": "Oshi No Ko Opening [4K] [Creditless] [60FPS] || Idol - by YOASOBI ||",
-        "source": "fan",
+        "channel": "TVアニメ【推しの子】公式チャンネル",
+        "channelId": "UCe99rWETP-MludmmCqUuBRw",
+        "title": "【推しの子】ノンクレジットオープニング｜YOASOBI「アイドル」",
+        "source": "official",
         "seconds": 90,
-        "views": 15398,
-        "published": "2023-08-06",
+        "views": 54212819,
+        "published": "2023-04-19",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:10:41.053Z"
+          "checked": "2026-12-27T02:18:33.143Z"
         },
-        "checked": "2026-11-20T10:10:41.053Z"
+        "checked": "2026-12-27T02:18:33.143Z"
       },
       "flag": null
     },
@@ -1682,70 +1649,52 @@
       "show": "Beyond the Boundary",
       "use": "ED",
       "year": 2013,
+      "picked": [
+        "pgCNibhSYsY"
+      ],
       "videos": [
         {
-          "id": "kxWtU7Zhkuw",
-          "kind": "creditless",
-          "channel": "Shoyochi",
-          "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-          "title": "Kyoukai No Kanata (Beyond The Boundary) - Ending Song - Daisy [Creditless]",
-          "source": "fan",
-          "seconds": 79,
-          "views": 1249,
-          "published": "2020-12-12",
+          "id": "pgCNibhSYsY",
+          "kind": "mv",
+          "channel": "Lantis Channel",
+          "channelId": "UCpRh2xmGtaVhFVuyCB271pw",
+          "title": "Daisy（TVアニメ『境界の彼方』EDテーマ）- STEREO DIVE FOUNDATION - [Official Video]",
+          "source": "official",
+          "seconds": 280,
+          "views": 5018522,
+          "published": "2019-11-08",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:11:08.336Z"
+            "checked": "2026-12-27T02:18:35.676Z"
           },
-          "checked": "2026-11-20T10:11:08.336Z"
-        },
-        {
-          "id": "hPGebzPeuzE",
-          "kind": "tv",
-          "channel": "Dr. Onii-chan Tv",
-          "channelId": "UCS0Ic2U6VBxFg66X2fhokDg",
-          "title": "kyoukai no Kanata (Beyond the Boundary) Ending Song - Daisy - STEREO DIVE FOUNDATION.",
-          "source": "fan",
-          "seconds": 111,
-          "views": 26,
-          "published": "2020-09-22",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:11:11.011Z"
-          },
-          "checked": "2026-11-20T10:11:11.011Z"
+          "checked": "2026-12-27T02:18:35.676Z"
         }
       ],
       "video": {
-        "id": "kxWtU7Zhkuw",
-        "kind": "creditless",
-        "channel": "Shoyochi",
-        "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-        "title": "Kyoukai No Kanata (Beyond The Boundary) - Ending Song - Daisy [Creditless]",
-        "source": "fan",
-        "seconds": 79,
-        "views": 1249,
-        "published": "2020-12-12",
+        "id": "pgCNibhSYsY",
+        "kind": "mv",
+        "channel": "Lantis Channel",
+        "channelId": "UCpRh2xmGtaVhFVuyCB271pw",
+        "title": "Daisy（TVアニメ『境界の彼方』EDテーマ）- STEREO DIVE FOUNDATION - [Official Video]",
+        "source": "official",
+        "seconds": 280,
+        "views": 5018522,
+        "published": "2019-11-08",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:11:08.336Z"
+          "checked": "2026-12-27T02:18:35.676Z"
         },
-        "checked": "2026-11-20T10:11:08.336Z"
+        "checked": "2026-12-27T02:18:35.676Z"
       },
       "flag": null
     },
@@ -3048,28 +2997,10 @@
       "show": "One Piece",
       "use": "OP",
       "year": 1999,
+      "picked": [
+        "YoeP9w5UIlg"
+      ],
       "videos": [
-        {
-          "id": "73jx8_D-35k",
-          "kind": "creditless",
-          "channel": "Anikoto",
-          "channelId": "UCXZSq-daMNVCJhtMJEGTD5g",
-          "title": "One Piece OP 1 - We Are! | 4K-24FPS | Creditless",
-          "source": "fan",
-          "seconds": 139,
-          "views": 54478,
-          "published": "2023-06-20",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:11.095Z"
-          },
-          "checked": "2026-11-20T10:12:11.095Z"
-        },
         {
           "id": "YoeP9w5UIlg",
           "kind": "tv",
@@ -3090,51 +3021,30 @@
             "checked": "2026-11-20T10:12:16.097Z"
           },
           "checked": "2026-11-20T10:12:16.097Z"
-        },
-        {
-          "id": "q5sgVYwQR3M",
-          "kind": "creditless",
-          "channel": "Nakama",
-          "channelId": "UCsSmtKeun1EpPwFRGP73MQQ",
-          "title": "One Piece - Opening 1 | We Are! (4K/60FPS/Creditless)",
-          "source": "fan",
-          "seconds": 124,
-          "views": 12265,
-          "published": "2022-02-20",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:13.946Z"
-          },
-          "checked": "2026-11-20T10:12:13.946Z"
         }
       ],
       "video": {
-        "id": "73jx8_D-35k",
-        "kind": "creditless",
-        "channel": "Anikoto",
-        "channelId": "UCXZSq-daMNVCJhtMJEGTD5g",
-        "title": "One Piece OP 1 - We Are! | 4K-24FPS | Creditless",
-        "source": "fan",
-        "seconds": 139,
-        "views": 54478,
-        "published": "2023-06-20",
+        "id": "YoeP9w5UIlg",
+        "kind": "tv",
+        "channel": "ONE PIECE Official - ENG",
+        "channelId": "UCwz6BWiifRgjPIVE8QdNEHA",
+        "title": "Opening Theme | We Are! | Hiroshi Kitadani",
+        "source": "official",
+        "seconds": 110,
+        "views": 7102649,
+        "published": "2024-09-08",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:12:11.095Z"
+          "checked": "2026-11-20T10:12:16.097Z"
         },
-        "checked": "2026-11-20T10:12:11.095Z"
+        "checked": "2026-11-20T10:12:16.097Z"
       },
-      "flag": "XpSp86FnhkI: fan age/views gate unknown or unmet; j8sfqv9jZTA: fan age/views gate unknown or unmet; JTNL6ZvadGY: fan age/views gate unknown or unmet; 8r2d2mX9Sok: fan age/views gate unknown or unmet; 2ELhNtLA2pU: fan age/views gate unknown or unmet; F3r0n84BEe8: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "matsuko-mawatari|hohoemi-no-bakudan",
@@ -4064,28 +3974,10 @@
       "show": "Fullmetal Alchemist",
       "use": "OP",
       "year": 2003,
+      "picked": [
+        "1HOhxibhCWg"
+      ],
       "videos": [
-        {
-          "id": "6YdTnsYWnQM",
-          "kind": "creditless",
-          "channel": "Gxnzo",
-          "channelId": "UCwbgyilMMWThdeiFKq-t9hA",
-          "title": "Fullmetal Alchemist OP 1 ''Melissa'' (60 FPS Creditless)",
-          "source": "fan",
-          "seconds": 101,
-          "views": 69791,
-          "published": "2017-11-14",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1440,
-            "height": 1080,
-            "label": "1080p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:56.551Z"
-          },
-          "checked": "2026-11-20T10:12:56.551Z"
-        },
         {
           "id": "1HOhxibhCWg",
           "kind": "tv",
@@ -4109,27 +4001,27 @@
         }
       ],
       "video": {
-        "id": "6YdTnsYWnQM",
-        "kind": "creditless",
-        "channel": "Gxnzo",
-        "channelId": "UCwbgyilMMWThdeiFKq-t9hA",
-        "title": "Fullmetal Alchemist OP 1 ''Melissa'' (60 FPS Creditless)",
-        "source": "fan",
-        "seconds": 101,
-        "views": 69791,
-        "published": "2017-11-14",
+        "id": "1HOhxibhCWg",
+        "kind": "tv",
+        "channel": "KSM Anime",
+        "channelId": "UCmDoIcW2_XBDS-w4ljUz4bg",
+        "title": "FULLMETAL ALCHEMIST | Opening 1 | Melissa - Porno Graffitti | Anime",
+        "source": "official",
+        "seconds": 102,
+        "views": 1179591,
+        "published": "2026-01-10",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1440,
+          "width": 1920,
           "height": 1080,
-          "label": "1080p60",
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:12:56.551Z"
+          "checked": "2026-11-20T10:12:58.788Z"
         },
-        "checked": "2026-11-20T10:12:56.551Z"
+        "checked": "2026-11-20T10:12:58.788Z"
       },
-      "flag": "nvQO8KyLKJA: fan age/views gate unknown or unmet; asKpIGSXkHU: SD source"
+      "flag": null
     },
     {
       "id": "yuki|dramatic",
@@ -4852,16 +4744,19 @@
       "show": "Frieren: Beyond Journey's End",
       "use": "OP",
       "year": 2023,
+      "picked": [
+        "QoGM9hCxr4k"
+      ],
       "videos": [
         {
-          "id": "dixMkwGJhlc",
+          "id": "QoGM9hCxr4k",
           "kind": "creditless",
-          "channel": "Bruh Clan",
-          "channelId": "UC3mZvZYxau7ngCxKSJy31jA",
-          "title": "Frieren Beyond Journey's End Opening 1 - Yuusha | Creditless | English / Romaji Subtitles",
-          "source": "fan",
-          "seconds": 113,
-          "views": 56623,
+          "channel": "TOHO animation チャンネル",
+          "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+          "title": "『葬送のフリーレン』ノンクレジットOP(第1クール)／OPテーマ：YOASOBI「勇者」",
+          "source": "official",
+          "seconds": 93,
+          "views": 13355812,
           "published": "2023-09-29",
           "hd": true,
           "quality": {
@@ -4870,41 +4765,20 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:13:33.966Z"
+            "checked": "2026-12-27T02:18:38.090Z"
           },
-          "checked": "2026-11-20T10:13:33.966Z"
-        },
-        {
-          "id": "R1rh7LDkzz8",
-          "kind": "tv",
-          "channel": "Anicrad",
-          "channelId": "UCY7Ku9z2i8gxyxQj-cMUuHQ",
-          "title": "TVアニメ『SOUSOU NO FRIEREN』-  OPENING  1  |  4K  |  60FPS  |  OPテーマ：YOASOBI「Yuusha」",
-          "source": "fan",
-          "seconds": 125,
-          "views": 262873,
-          "published": "2023-09-29",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:13:36.437Z"
-          },
-          "checked": "2026-11-20T10:13:36.437Z"
+          "checked": "2026-12-27T02:18:38.090Z"
         }
       ],
       "video": {
-        "id": "dixMkwGJhlc",
+        "id": "QoGM9hCxr4k",
         "kind": "creditless",
-        "channel": "Bruh Clan",
-        "channelId": "UC3mZvZYxau7ngCxKSJy31jA",
-        "title": "Frieren Beyond Journey's End Opening 1 - Yuusha | Creditless | English / Romaji Subtitles",
-        "source": "fan",
-        "seconds": 113,
-        "views": 56623,
+        "channel": "TOHO animation チャンネル",
+        "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+        "title": "『葬送のフリーレン』ノンクレジットOP(第1クール)／OPテーマ：YOASOBI「勇者」",
+        "source": "official",
+        "seconds": 93,
+        "views": 13355812,
         "published": "2023-09-29",
         "hd": true,
         "quality": {
@@ -4913,11 +4787,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:13:33.966Z"
+          "checked": "2026-12-27T02:18:38.090Z"
         },
-        "checked": "2026-11-20T10:13:33.966Z"
+        "checked": "2026-12-27T02:18:38.090Z"
       },
-      "flag": "DMVt0QxUTHA: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "yorushika|haru",
@@ -5488,17 +5362,20 @@
       "show": "Demon Slayer: Kimetsu no Yaiba",
       "use": "OP",
       "year": 2019,
+      "picked": [
+        "x1FV6IrjZCY"
+      ],
       "videos": [
         {
-          "id": "pmanD_s7G3U",
-          "kind": "tv",
-          "channel": "animelab",
-          "channelId": "UCWt3xWeVSCnVPZFdhcjFsUQ",
-          "title": "Demon Slayer | OP | \"Gurenge\" by LiSA HD",
-          "source": "fan",
-          "seconds": 89,
-          "views": 171185234,
-          "published": "2019-04-09",
+          "id": "x1FV6IrjZCY",
+          "kind": "mv",
+          "channel": "LiSA Official YouTube",
+          "channelId": "UCqEfdEvLG5oQWNYlDQrGlKw",
+          "title": "LiSA『紅蓮華』-MUSiC CLiP-（テレビアニメ「鬼滅の刃」竈門炭治郎 立志編 オープニングテーマ）",
+          "source": "official",
+          "seconds": 235,
+          "views": 34268770,
+          "published": "2023-12-30",
           "hd": true,
           "quality": {
             "hd": true,
@@ -5506,21 +5383,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:14:09.947Z"
+            "checked": "2026-12-27T02:18:40.588Z"
           },
-          "checked": "2026-11-20T10:14:09.947Z"
+          "checked": "2026-12-27T02:18:40.588Z"
         }
       ],
       "video": {
-        "id": "pmanD_s7G3U",
-        "kind": "tv",
-        "channel": "animelab",
-        "channelId": "UCWt3xWeVSCnVPZFdhcjFsUQ",
-        "title": "Demon Slayer | OP | \"Gurenge\" by LiSA HD",
-        "source": "fan",
-        "seconds": 89,
-        "views": 171185234,
-        "published": "2019-04-09",
+        "id": "x1FV6IrjZCY",
+        "kind": "mv",
+        "channel": "LiSA Official YouTube",
+        "channelId": "UCqEfdEvLG5oQWNYlDQrGlKw",
+        "title": "LiSA『紅蓮華』-MUSiC CLiP-（テレビアニメ「鬼滅の刃」竈門炭治郎 立志編 オープニングテーマ）",
+        "source": "official",
+        "seconds": 235,
+        "views": 34268770,
+        "published": "2023-12-30",
         "hd": true,
         "quality": {
           "hd": true,
@@ -5528,11 +5405,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:14:09.947Z"
+          "checked": "2026-12-27T02:18:40.588Z"
         },
-        "checked": "2026-11-20T10:14:09.947Z"
+        "checked": "2026-12-27T02:18:40.588Z"
       },
-      "flag": "CwkzK-F0Y00: excluded title"
+      "flag": null
     },
     {
       "id": "lisa|homura",
@@ -5607,51 +5484,54 @@
       "show": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
       "use": "OP",
       "year": 2021,
+      "picked": [
+        "tLQLa6lM3Us"
+      ],
       "videos": [
         {
-          "id": "tj7WB1JWMiE",
-          "kind": "tv",
-          "channel": "Crazy Animated",
-          "channelId": "UCWX0ROBUzAvoARWO2IZbMdQ",
-          "title": "Demon Slayer | Entertainment District Arc | Official Opening | Zankyosanka",
-          "source": "fan",
-          "seconds": 121,
-          "views": 37,
-          "published": "2023-09-21",
+          "id": "tLQLa6lM3Us",
+          "kind": "mv",
+          "channel": "Aimer Official YouTube Channel",
+          "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+          "title": "Aimer「Zankyosanka」MUSIC VIDEO（Demon Slayer:Kimetsu no Yaiba Entertainment District Arc Theme Song）",
+          "source": "official",
+          "seconds": 181,
+          "views": 313038370,
+          "published": "2021-12-12",
           "hd": true,
           "quality": {
             "hd": true,
             "width": 1920,
             "height": 1080,
-            "label": "1080p60",
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:14:11.583Z"
+            "checked": "2026-12-27T02:18:43.123Z"
           },
-          "checked": "2026-11-20T10:14:11.583Z"
+          "checked": "2026-12-27T02:18:43.123Z"
         }
       ],
       "video": {
-        "id": "tj7WB1JWMiE",
-        "kind": "tv",
-        "channel": "Crazy Animated",
-        "channelId": "UCWX0ROBUzAvoARWO2IZbMdQ",
-        "title": "Demon Slayer | Entertainment District Arc | Official Opening | Zankyosanka",
-        "source": "fan",
-        "seconds": 121,
-        "views": 37,
-        "published": "2023-09-21",
+        "id": "tLQLa6lM3Us",
+        "kind": "mv",
+        "channel": "Aimer Official YouTube Channel",
+        "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+        "title": "Aimer「Zankyosanka」MUSIC VIDEO（Demon Slayer:Kimetsu no Yaiba Entertainment District Arc Theme Song）",
+        "source": "official",
+        "seconds": 181,
+        "views": 313038370,
+        "published": "2021-12-12",
         "hd": true,
         "quality": {
           "hd": true,
           "width": 1920,
           "height": 1080,
-          "label": "1080p60",
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:14:11.583Z"
+          "checked": "2026-12-27T02:18:43.123Z"
         },
-        "checked": "2026-11-20T10:14:11.583Z"
+        "checked": "2026-12-27T02:18:43.123Z"
       },
-      "flag": "SHxzLV2X86Q: fan age/views gate unknown or unmet; AgT4BtXggQQ: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "aimer|asa-ga-kuru",
@@ -10086,28 +9966,10 @@
       "show": "Shakugan no Shana",
       "use": "OP",
       "year": 2005,
+      "picked": [
+        "It40QocKltc"
+      ],
       "videos": [
-        {
-          "id": "FcPyXp5_8fk",
-          "kind": "creditless",
-          "channel": "Shoyochi",
-          "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-          "title": "Shakugan no Shana - Opening 1 - Hishoku no Sora [Creditless]",
-          "source": "fan",
-          "seconds": 90,
-          "views": 20300,
-          "published": "2021-01-29",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:45.566Z"
-          },
-          "checked": "2026-11-20T10:17:45.566Z"
-        },
         {
           "id": "It40QocKltc",
           "kind": "tv",
@@ -10131,27 +9993,27 @@
         }
       ],
       "video": {
-        "id": "FcPyXp5_8fk",
-        "kind": "creditless",
-        "channel": "Shoyochi",
-        "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-        "title": "Shakugan no Shana - Opening 1 - Hishoku no Sora [Creditless]",
-        "source": "fan",
-        "seconds": 90,
-        "views": 20300,
-        "published": "2021-01-29",
+        "id": "It40QocKltc",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ『灼眼のシャナ』OP映像（川田まみ／緋色の空）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 105,
+        "views": 1721466,
+        "published": "2022-03-25",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:45.566Z"
+          "checked": "2026-11-20T10:17:47.898Z"
         },
-        "checked": "2026-11-20T10:17:45.566Z"
+        "checked": "2026-11-20T10:17:47.898Z"
       },
-      "flag": "KeZ9vUW3RAA: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "kotoko|re-sublimity",
@@ -11188,17 +11050,20 @@
       "show": "The Melancholy of Haruhi Suzumiya",
       "use": "ED",
       "year": 2006,
+      "picked": [
+        "Lz8hIzfXU1s"
+      ],
       "videos": [
         {
-          "id": "GLlH8jMBeR8",
-          "kind": "tv",
-          "channel": "ScarsCity",
-          "channelId": "UCePeHULBCeETy1CvsNSzzcg",
-          "title": "Suzumiya Haruhi no Yuuutsu ED/ Ending (Hare Hare Yukai [TV Edition] [Non-Dance])",
-          "source": "fan",
-          "seconds": 66,
-          "views": 13872,
-          "published": "2020-05-23",
+          "id": "Lz8hIzfXU1s",
+          "kind": "creditless",
+          "channel": "KADOKAWAanime",
+          "channelId": "UCY5fcqgSrQItPAX_Z5Frmwg",
+          "title": "【TVアニメ『涼宮ハルヒの憂鬱』ノンクレジットED】「ハレ晴レユカイ」｜TVアニメ20周年記念 参加型企画 #ハルヒ歌ってみた #ハルヒ弾いてみた #ハルヒ踊ってみた 開催！",
+          "source": "official",
+          "seconds": 67,
+          "views": 654886,
+          "published": "2026-04-19",
           "hd": true,
           "quality": {
             "hd": true,
@@ -11206,21 +11071,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:18:30.675Z"
+            "checked": "2026-12-27T02:18:45.636Z"
           },
-          "checked": "2026-11-20T10:18:30.675Z"
+          "checked": "2026-12-27T02:18:45.636Z"
         }
       ],
       "video": {
-        "id": "GLlH8jMBeR8",
-        "kind": "tv",
-        "channel": "ScarsCity",
-        "channelId": "UCePeHULBCeETy1CvsNSzzcg",
-        "title": "Suzumiya Haruhi no Yuuutsu ED/ Ending (Hare Hare Yukai [TV Edition] [Non-Dance])",
-        "source": "fan",
-        "seconds": 66,
-        "views": 13872,
-        "published": "2020-05-23",
+        "id": "Lz8hIzfXU1s",
+        "kind": "creditless",
+        "channel": "KADOKAWAanime",
+        "channelId": "UCY5fcqgSrQItPAX_Z5Frmwg",
+        "title": "【TVアニメ『涼宮ハルヒの憂鬱』ノンクレジットED】「ハレ晴レユカイ」｜TVアニメ20周年記念 参加型企画 #ハルヒ歌ってみた #ハルヒ弾いてみた #ハルヒ踊ってみた 開催！",
+        "source": "official",
+        "seconds": 67,
+        "views": 654886,
+        "published": "2026-04-19",
         "hd": true,
         "quality": {
           "hd": true,
@@ -11228,9 +11093,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:18:30.675Z"
+          "checked": "2026-12-27T02:18:45.636Z"
         },
-        "checked": "2026-11-20T10:18:30.675Z"
+        "checked": "2026-12-27T02:18:45.636Z"
       },
       "flag": null
     },
@@ -14349,28 +14214,10 @@
       "show": "Re:Zero − Starting Life in Another World",
       "use": "ED",
       "year": 2016,
+      "picked": [
+        "tIhL2KHVdgE"
+      ],
       "videos": [
-        {
-          "id": "uU5SoIjlk3s",
-          "kind": "tv",
-          "channel": "VidereMemoria",
-          "channelId": "UCyaiAzQ5dK30Dy34OyqdERg",
-          "title": "Re:Zero STYX HELIX ED TV Size Episode 2 Version | Re：ゼロから始める異世界生活",
-          "source": "fan",
-          "seconds": 103,
-          "views": 39812,
-          "published": "2016-12-22",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:51.255Z"
-          },
-          "checked": "2026-11-20T10:20:51.255Z"
-        },
         {
           "id": "tIhL2KHVdgE",
           "kind": "mv",
@@ -14394,15 +14241,15 @@
         }
       ],
       "video": {
-        "id": "uU5SoIjlk3s",
-        "kind": "tv",
-        "channel": "VidereMemoria",
-        "channelId": "UCyaiAzQ5dK30Dy34OyqdERg",
-        "title": "Re:Zero STYX HELIX ED TV Size Episode 2 Version | Re：ゼロから始める異世界生活",
-        "source": "fan",
-        "seconds": 103,
-        "views": 39812,
-        "published": "2016-12-22",
+        "id": "tIhL2KHVdgE",
+        "kind": "mv",
+        "channel": "KADOKAWAanime",
+        "channelId": "UCY5fcqgSrQItPAX_Z5Frmwg",
+        "title": "【MV】 MYTH&ROID - STYX HELIX(OFFICIAL)",
+        "source": "official",
+        "seconds": 285,
+        "views": 40433868,
+        "published": "2016-06-10",
         "hd": true,
         "quality": {
           "hd": true,
@@ -14410,9 +14257,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:51.255Z"
+          "checked": "2026-11-20T10:20:53.323Z"
         },
-        "checked": "2026-11-20T10:20:51.255Z"
+        "checked": "2026-11-20T10:20:53.323Z"
       },
       "flag": null
     },
@@ -16175,28 +16022,10 @@
       "show": "Attack on Titan",
       "use": "ED",
       "year": 2022,
+      "picked": [
+        "9lnh--ZOPyo"
+      ],
       "videos": [
-        {
-          "id": "BxZD-AlOYL0",
-          "kind": "creditless",
-          "channel": "McBaws",
-          "channelId": "UCs832oxgpTzvLZg1Trac7uA",
-          "title": "Attack on Titan Ending 7 | Akuma no Ko (8K CREDITLESS)",
-          "source": "fan",
-          "seconds": 91,
-          "views": 695,
-          "published": "2022-09-05",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 7680,
-            "height": 4320,
-            "label": "4320p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:06.474Z"
-          },
-          "checked": "2026-11-20T10:22:06.474Z"
-        },
         {
           "id": "9lnh--ZOPyo",
           "kind": "creditless",
@@ -16220,25 +16049,25 @@
         }
       ],
       "video": {
-        "id": "BxZD-AlOYL0",
+        "id": "9lnh--ZOPyo",
         "kind": "creditless",
-        "channel": "McBaws",
-        "channelId": "UCs832oxgpTzvLZg1Trac7uA",
-        "title": "Attack on Titan Ending 7 | Akuma no Ko (8K CREDITLESS)",
-        "source": "fan",
-        "seconds": 91,
-        "views": 695,
-        "published": "2022-09-05",
+        "channel": "進撃の巨人 - Attack on Titan Official",
+        "channelId": "UC6CSkrMJkDjLrtPiNXxPXxw",
+        "title": "「進撃の巨人」The Final Season Part 2ノンクレジットED｜ヒグチアイ「悪魔の子」",
+        "source": "official",
+        "seconds": 90,
+        "views": 32714163,
+        "published": "2022-01-09",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 7680,
-          "height": 4320,
-          "label": "4320p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:22:06.474Z"
+          "checked": "2026-11-20T10:22:08.722Z"
         },
-        "checked": "2026-11-20T10:22:06.474Z"
+        "checked": "2026-11-20T10:22:08.722Z"
       },
       "flag": null
     },
@@ -19040,51 +18869,54 @@
       "show": "Fullmetal Alchemist: Brotherhood",
       "use": "ED",
       "year": 2009,
+      "picked": [
+        "eglYGbybkrY"
+      ],
       "videos": [
         {
-          "id": "-XlSNDOhuI0",
-          "kind": "tv",
-          "channel": "Light Yagami",
-          "channelId": "UCSdUZhR04lqdkM14FOXPwag",
-          "title": "Fullmetal Alchemist Brotherhood • Ending 1 •『Uso』• HQ",
-          "source": "fan",
-          "seconds": 89,
-          "views": 840034,
-          "published": "2013-12-23",
+          "id": "eglYGbybkrY",
+          "kind": "mv",
+          "channel": "SID",
+          "channelId": "UCv0TN5C8z6JMaWTVKcrHGzg",
+          "title": "シド 『嘘』Music Video",
+          "source": "official",
+          "seconds": 211,
+          "views": 12560770,
+          "published": "2023-03-19",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:24:19.133Z"
+            "checked": "2026-12-27T02:18:48.136Z"
           },
-          "checked": "2026-11-20T10:24:19.133Z"
+          "checked": "2026-12-27T02:18:48.136Z"
         }
       ],
       "video": {
-        "id": "-XlSNDOhuI0",
-        "kind": "tv",
-        "channel": "Light Yagami",
-        "channelId": "UCSdUZhR04lqdkM14FOXPwag",
-        "title": "Fullmetal Alchemist Brotherhood • Ending 1 •『Uso』• HQ",
-        "source": "fan",
-        "seconds": 89,
-        "views": 840034,
-        "published": "2013-12-23",
+        "id": "eglYGbybkrY",
+        "kind": "mv",
+        "channel": "SID",
+        "channelId": "UCv0TN5C8z6JMaWTVKcrHGzg",
+        "title": "シド 『嘘』Music Video",
+        "source": "official",
+        "seconds": 211,
+        "views": 12560770,
+        "published": "2023-03-19",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:24:19.133Z"
+          "checked": "2026-12-27T02:18:48.136Z"
         },
-        "checked": "2026-11-20T10:24:19.133Z"
+        "checked": "2026-12-27T02:18:48.136Z"
       },
-      "flag": "a3PgEfI_vt8: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "ali-project|yuukyou-seishunka",
@@ -21276,17 +21108,20 @@
       "show": "One Punch Man",
       "use": "OP",
       "year": 2015,
+      "picked": [
+        "oZU6QvWHBxY"
+      ],
       "videos": [
         {
-          "id": "atxYe-nOa9w",
-          "kind": "tv",
-          "channel": "animelab",
-          "channelId": "UCWt3xWeVSCnVPZFdhcjFsUQ",
-          "title": "One Punch Man - Official Opening - The Hero!! Set Fire to the Furious Fist",
-          "source": "fan",
+          "id": "oZU6QvWHBxY",
+          "kind": "creditless",
+          "channel": "バンダイナムコフィルムワークス チャンネル",
+          "channelId": "UCQ5URCSs1f5Cz9rh-cDGxNQ",
+          "title": "『ワンパンマン』第1期ノンクレジットOP | One-Punch Man Season 1 Opening | JAM Project - THE HERO!! 〜怒れる拳に火をつけろ〜",
+          "source": "official",
           "seconds": 90,
-          "views": 106705532,
-          "published": "2015-10-12",
+          "views": 1176609,
+          "published": "2024-12-12",
           "hd": true,
           "quality": {
             "hd": true,
@@ -21294,21 +21129,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:12.421Z"
+            "checked": "2026-12-27T02:18:50.615Z"
           },
-          "checked": "2026-11-20T10:26:12.421Z"
+          "checked": "2026-12-27T02:18:50.615Z"
         }
       ],
       "video": {
-        "id": "atxYe-nOa9w",
-        "kind": "tv",
-        "channel": "animelab",
-        "channelId": "UCWt3xWeVSCnVPZFdhcjFsUQ",
-        "title": "One Punch Man - Official Opening - The Hero!! Set Fire to the Furious Fist",
-        "source": "fan",
+        "id": "oZU6QvWHBxY",
+        "kind": "creditless",
+        "channel": "バンダイナムコフィルムワークス チャンネル",
+        "channelId": "UCQ5URCSs1f5Cz9rh-cDGxNQ",
+        "title": "『ワンパンマン』第1期ノンクレジットOP | One-Punch Man Season 1 Opening | JAM Project - THE HERO!! 〜怒れる拳に火をつけろ〜",
+        "source": "official",
         "seconds": 90,
-        "views": 106705532,
-        "published": "2015-10-12",
+        "views": 1176609,
+        "published": "2024-12-12",
         "hd": true,
         "quality": {
           "hd": true,
@@ -21316,9 +21151,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:26:12.421Z"
+          "checked": "2026-12-27T02:18:50.615Z"
         },
-        "checked": "2026-11-20T10:26:12.421Z"
+        "checked": "2026-12-27T02:18:50.615Z"
       },
       "flag": null
     },
@@ -21412,51 +21247,54 @@
       "show": "Darling in the FranXX",
       "use": "OP",
       "year": 2018,
+      "picked": [
+        "A4kLcDWBYcQ"
+      ],
       "videos": [
         {
-          "id": "aBjxQ_F93CY",
+          "id": "A4kLcDWBYcQ",
           "kind": "tv",
-          "channel": "Crunchyroll Deutschland",
-          "channelId": "UC9yobUXOa4WNswj_JLZf8Lg",
-          "title": "DARLING in the FRANXX - OPENING 2 | Kiss of Death (HD)",
-          "source": "fan",
-          "seconds": 103,
-          "views": 202409,
-          "published": "2018-05-06",
+          "channel": "Crunchyroll",
+          "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+          "title": "DARLING in the FRANXX Opening 1 \"KISS OF DEATH\" by Mika Nakashima x Hyde",
+          "source": "official",
+          "seconds": 90,
+          "views": 15195443,
+          "published": "2018-02-24",
           "hd": true,
           "quality": {
             "hd": true,
             "width": 1920,
-            "height": 1080,
-            "label": "1080p",
+            "height": 1072,
+            "label": "1080p60",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:19.676Z"
+            "checked": "2026-12-27T02:18:53.121Z"
           },
-          "checked": "2026-11-20T10:26:19.676Z"
+          "checked": "2026-12-27T02:18:53.121Z"
         }
       ],
       "video": {
-        "id": "aBjxQ_F93CY",
+        "id": "A4kLcDWBYcQ",
         "kind": "tv",
-        "channel": "Crunchyroll Deutschland",
-        "channelId": "UC9yobUXOa4WNswj_JLZf8Lg",
-        "title": "DARLING in the FRANXX - OPENING 2 | Kiss of Death (HD)",
-        "source": "fan",
-        "seconds": 103,
-        "views": 202409,
-        "published": "2018-05-06",
+        "channel": "Crunchyroll",
+        "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+        "title": "DARLING in the FRANXX Opening 1 \"KISS OF DEATH\" by Mika Nakashima x Hyde",
+        "source": "official",
+        "seconds": 90,
+        "views": 15195443,
+        "published": "2018-02-24",
         "hd": true,
         "quality": {
           "hd": true,
           "width": 1920,
-          "height": 1080,
-          "label": "1080p",
+          "height": 1072,
+          "label": "1080p60",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:26:19.676Z"
+          "checked": "2026-12-27T02:18:53.121Z"
         },
-        "checked": "2026-11-20T10:26:19.676Z"
+        "checked": "2026-12-27T02:18:53.121Z"
       },
-      "flag": "NxllEh0GQOU: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "amazarashi|kyoukaisen",
@@ -21923,17 +21761,20 @@
       "show": "Solo Leveling",
       "use": "OP",
       "year": 2024,
+      "picked": [
+        "XqD0oCHLIF8"
+      ],
       "videos": [
         {
-          "id": "0HwnlgjICx4",
+          "id": "XqD0oCHLIF8",
           "kind": "tv",
-          "channel": "Crunchyroll FR",
-          "channelId": "UCf2L21tpe1P-Y4QjOXkCIvQ",
-          "title": "Solo Leveling - Opening (HD) | LEvel",
-          "source": "fan",
-          "seconds": 90,
-          "views": 3871678,
-          "published": "2024-01-17",
+          "channel": "Crunchyroll",
+          "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+          "title": "Solo Leveling Opening | \"LEveL\" by Hiroyuki Sawano [nZk] and TOMORROW X TOGETHER",
+          "source": "official",
+          "seconds": 100,
+          "views": 13875710,
+          "published": "2024-01-13",
           "hd": true,
           "quality": {
             "hd": true,
@@ -21941,21 +21782,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:29.640Z"
+            "checked": "2026-12-27T02:18:55.611Z"
           },
-          "checked": "2026-11-20T10:26:29.640Z"
+          "checked": "2026-12-27T02:18:55.611Z"
         }
       ],
       "video": {
-        "id": "0HwnlgjICx4",
+        "id": "XqD0oCHLIF8",
         "kind": "tv",
-        "channel": "Crunchyroll FR",
-        "channelId": "UCf2L21tpe1P-Y4QjOXkCIvQ",
-        "title": "Solo Leveling - Opening (HD) | LEvel",
-        "source": "fan",
-        "seconds": 90,
-        "views": 3871678,
-        "published": "2024-01-17",
+        "channel": "Crunchyroll",
+        "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+        "title": "Solo Leveling Opening | \"LEveL\" by Hiroyuki Sawano [nZk] and TOMORROW X TOGETHER",
+        "source": "official",
+        "seconds": 100,
+        "views": 13875710,
+        "published": "2024-01-13",
         "hd": true,
         "quality": {
           "hd": true,
@@ -21963,11 +21804,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:26:29.640Z"
+          "checked": "2026-12-27T02:18:55.611Z"
         },
-        "checked": "2026-11-20T10:26:29.640Z"
+        "checked": "2026-12-27T02:18:55.611Z"
       },
-      "flag": "HZYzzkHJzHw: fan age/views gate unknown or unmet; sSyUREZzGc4: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "krage|request",

@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T02:17:51.903Z
+Generated: 2026-12-27T02:18:59.009Z
 
 ## Flagged
 
@@ -12,7 +12,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | Seatbelts — Tank\! | T6zDfxZ4NcE: SD source |
 | bôa — Duvet | mv used for a theme |
 | FLOW — GO\!\!\! | bchuU57eTjA: SD source |
-| Shoko Nakagawa — Sorairo Days | PKRUKalbx3s: fan MV for a theme; JrBvEFH7fU8: Topic channel; galkY9ER-Mk: SD source |
 | YUI — again | cMi-QhJthGM: fan age/views gate unknown or unmet; a-Jr5JW-EMQ: fan age/views gate unknown or unmet |
 | ClariS — Connect | set aside: no picked copy works; eNvD-D6Gw6c: booted by health |
 | Linked Horizon — Guren no Yumiya | 5TRktZ698qE: fan age/views gate unknown or unmet; FtFW9BqcAEI: fan age/views gate unknown or unmet; h5LyZNHnv9U: fan age/views gate unknown or unmet |
@@ -42,7 +41,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | Yuki Saito — Kanashimi yo Konnichiwa | set aside: no eligible HD copy |
 | Hironobu Kageyama — Cha-La Head-Cha-La | sbijaXmbEME: SD source; 1QMAxVsdY8U: fan age/views gate unknown or unmet; R6vHbf\_-aEA: SD source; AxSSdXffSBY: fan age/views gate unknown or unmet; \_ACFgCvTWO8: SD source; VrJubs1QCfY: SD source; ORsp33t66og: fan age/views gate unknown or unmet |
 | Maki Otsuki — Memories | N90B-bMWHR4: fan age/views gate unknown or unmet; XeeR8nG3gac: SD source; N8XorsUsoL4: fan age/views gate unknown or unmet |
-| Hiroshi Kitadani — We Are\! | XpSp86FnhkI: fan age/views gate unknown or unmet; j8sfqv9jZTA: fan age/views gate unknown or unmet; JTNL6ZvadGY: fan age/views gate unknown or unmet; 8r2d2mX9Sok: fan age/views gate unknown or unmet; 2ELhNtLA2pU: fan age/views gate unknown or unmet; F3r0n84BEe8: fan age/views gate unknown or unmet |
 | Matsuko Mawatari — Hohoemi no Bakudan | IMkmbAP0CAo: fan age/views gate unknown or unmet |
 | BAAD — Kimi ga Suki da to Sakebitai | L4VF4xfERRs: fan age/views gate unknown or unmet |
 | JUDY AND MARY — Sobakasu | set aside: no eligible HD copy |
@@ -57,7 +55,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | Susumu Hirasawa — Parade | set aside: no eligible HD copy |
 | Susumu Hirasawa — Byakkoya no Musume | set aside: no eligible HD copy |
 | ASIAN KUNG-FU GENERATION — Rewrite | VcsSgDulm0I: fan age/views gate unknown or unmet; T2VfMKpmdnI: SD source |
-| Porno Graffitti — Melissa | nvQO8KyLKJA: fan age/views gate unknown or unmet; asKpIGSXkHU: SD source |
 | Chara — Kataomoi | OZNSNX9jzbM: fan age/views gate unknown or unmet; SzfziRai8F4: SD source; Vurr59c29Wo: SD source; -yOB0sD00-0: SD source |
 | Tomofumi Tanizawa — Kimi ni Todoke | OZNSNX9jzbM: fan age/views gate unknown or unmet; xKsip3TzJ64: fan age/views gate unknown or unmet; qU1MhsaHrc0: fan age/views gate unknown or unmet; mnIAvx2uL5E: fan age/views gate unknown or unmet; PTzUTMLNqyM: fan age/views gate unknown or unmet; eeDouWRdsvY: fan age/views gate unknown or unmet; sjJzR6ghQ2c: SD source |
 | abingdon boys school — HOWLING | set aside: no eligible HD copy |
@@ -66,7 +63,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | FLOW — COLORS | pPC35AL30GI: fan age/views gate unknown or unmet; mFCZDChGf8Y: fan age/views gate unknown or unmet |
 | BUMP OF CHICKEN — Souvenir | mv used for a theme; 9j6er-D3kok: fan age/views gate unknown or unmet |
 | Ado — Kura Kura | JTRV5qgWvro: fan age/views gate unknown or unmet |
-| YOASOBI — Yuusha | DMVt0QxUTHA: fan age/views gate unknown or unmet |
 | Yorushika — Haru | iV5IIZGg6fY: fan age/views gate unknown or unmet; agq2Pu1Vp1M: fan age/views gate unknown or unmet |
 | Tatsuya Kitani — Ao no Sumika | 1zzoHDaqVEE: fan age/views gate unknown or unmet; -xjM6cYK6MU: fan age/views gate unknown or unmet; Ud2xQvcVxQY: fan age/views gate unknown or unmet; tz1mf-nF\_IQ: fan age/views gate unknown or unmet; 03EAYEDWWiw: fan age/views gate unknown or unmet |
 | King Gnu — SPECIALZ | alX2TT-4Jow: fan age/views gate unknown or unmet; H4NWlhq\_0d0: fan age/views gate unknown or unmet; OexzcPdyblY: fan age/views gate unknown or unmet; ngQGO6r5tMk: fan age/views gate unknown or unmet |
@@ -74,8 +70,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | MAXIMUM THE HORMONE — Hawatari Nioku Centi | KjsupltJHjk: fan age/views gate unknown or unmet |
 | Kenshi Yonezu — IRIS OUT | mv used for a theme; FkS-ugHAQ-8: fan age/views gate unknown or unmet |
 | Kenshi Yonezu & Hikaru Utada — JANE DOE | mv used for a theme |
-| LiSA — Gurenge | CwkzK-F0Y00: excluded title |
-| Aimer — Zankyosanka | SHxzLV2X86Q: fan age/views gate unknown or unmet; AgT4BtXggQQ: fan age/views gate unknown or unmet |
 | Creepy Nuts — Otonoke | rl2AsWx8BA4: fan age/views gate unknown or unmet; bqeFbpNSpR4: fan age/views gate unknown or unmet; LUMs3ACM70Q: fan age/views gate unknown or unmet |
 | ZUTOMAYO — TAIDADA | 20laZ8MM0JQ: fan age/views gate unknown or unmet; L7CoTReTWwM: fan age/views gate unknown or unmet; yUP4KXvU-H4: fan age/views gate unknown or unmet; NSMCxeKdv-0: fan age/views gate unknown or unmet; DWH1QluSu-k: fan age/views gate unknown or unmet |
 | AiNA THE END — Kakumei Douchuu | wRpfPZQhD0s: fan age/views gate unknown or unmet; f9B7CPGytNU: fan age/views gate unknown or unmet; JyA8iFAZwxI: fan age/views gate unknown or unmet |
@@ -120,7 +114,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | Kinya Kotani — Aerial | set aside: no eligible HD copy |
 | angela — Shangri-La | MSDygYZWP2E: fan age/views gate unknown or unmet; ENS4gq1ElZQ: fan age/views gate unknown or unmet; EXil8hmTM-Y: SD source |
 | angela — Asu e no Brilliant Road | F5TST9XOyNM: fan age/views gate unknown or unmet; gNpnuDYwwQo: SD source |
-| Mami Kawada — Hishoku no Sora | KeZ9vUW3RAA: fan age/views gate unknown or unmet |
 | KOTOKO — Re-sublimity | UEWRujtQsZ8: SD source; 7WpG7a1ikGo: SD source |
 | HIGH and MIGHTY COLOR — Ichirin no Hana | 25b4GC1QjUE: SD source; km1CEwOaXsg: fan age/views gate unknown or unmet; E8C1Us39abo: fan age/views gate unknown or unmet |
 | ORANGE RANGE — Asterisk | 6WtTdabDZdw: SD source |
@@ -195,7 +188,6 @@ Generated: 2026-12-27T02:17:51.903Z
 | CLAIRE — Fly Me to the Moon | Od25sqWuGEE: fan age/views gate unknown or unmet |
 | dream — My Will | 8BLF8CZ89WU: SD source; \_-ESytkTfek: fan age/views gate unknown or unmet; K\_bdQ78uutE: SD source |
 | WANDS — Sekai ga Owaru Made wa... | V\_qRZcXRQUw: SD source |
-| SID — Uso | a3PgEfI\_vt8: fan age/views gate unknown or unmet |
 | Rie Kugimiya, Yui Horie, Eri Kitamura — Orange | PKjekLGZEII: SD source; 50qkh1qV3kc: fan age/views gate unknown or unmet |
 | Galneryus — HUNTING FOR YOUR DREAM | 9xNHHMgb-m4: fan age/views gate unknown or unmet |
 | TOOBOE — Jouzai | ZXkHf8H8e\_U: fan age/views gate unknown or unmet |
@@ -213,11 +205,9 @@ Generated: 2026-12-27T02:17:51.903Z
 | MYTH & ROID — Paradisus-Paradoxum | mv used for a theme; Jo5HjzgoiZA: fan age/views gate unknown or unmet |
 | Takuma Terashima — Nameless Story | 1XwOvGJyEXY: fan age/views gate unknown or unmet; Kph-R9zjZ7Q: fan age/views gate unknown or unmet; K-S8DZJfpk0: fan age/views gate unknown or unmet |
 | YOASOBI — The Blessing | 7QrZUhiTK8s: Topic channel; Vj4pnb2By6c: fan age/views gate unknown or unmet |
-| Mika Nakashima — KISS OF DEATH \(Produced by HYDE\) | NxllEh0GQOU: fan age/views gate unknown or unmet |
 | amazarashi — Kyoukaisen | pFFWpvgBIEs: fan age/views gate unknown or unmet; R3h79QoiQNs: fan age/views gate unknown or unmet |
 | Yumi Arai — Rouge no Dengon | set aside: no eligible HD copy |
 | WurtS — Doukashiteru | b0W5ZbmZs7s: fan age/views gate unknown or unmet; lcjVjlGDq1I: fan age/views gate unknown or unmet |
-| SawanoHiroyuki\[nZk\]:TOMORROW X TOGETHER — LEveL | HZYzzkHJzHw: fan age/views gate unknown or unmet; sSyUREZzGc4: fan age/views gate unknown or unmet |
 | krage — request | 0RVWbmHHqgI: fan age/views gate unknown or unmet; Yx6VZ3Fx4UU: fan age/views gate unknown or unmet |
 | LiSA feat. Felix — ReawakeR | etxYrOHTghU: fan age/views gate unknown or unmet; OZtWtiIqVfM: fan age/views gate unknown or unmet; SwcrvJ7VljY: fan age/views gate unknown or unmet; o5A95N277ew: fan age/views gate unknown or unmet |
 | YUNGBLUD — Abyss | 2of\_7Y9pBAA: fan age/views gate unknown or unmet |
@@ -470,11 +460,11 @@ Generated: 2026-12-27T02:17:51.903Z
 | Yuko Matsutani — Lum no Love Song | [qxWOieHDcSY](https://www.youtube.com/watch?v=qxWOieHDcSY) | Urusei FS | creditless | 91 |
 | Hiroki Takahashi — Makafushigi Adventure\! | [Wcd2VmONxO4](https://www.youtube.com/watch?v=Wcd2VmONxO4) | Charlottear | creditless | 110 |
 | DALI — Moonlight Densetsu | — | — | — | — |
-| Yoko Takahashi — Zankoku na Tenshi no Thesis | [nU21rCWkuJw](https://www.youtube.com/watch?v=nU21rCWkuJw) | Menelamdir | tv | 91 |
+| Yoko Takahashi — Zankoku na Tenshi no Thesis | [o6wtDPVkKqI](https://www.youtube.com/watch?v=o6wtDPVkKqI) | KING RECORDS | mv | 244 |
 | Seatbelts — Tank\! | [vyyrv7qNAfY](https://www.youtube.com/watch?v=vyyrv7qNAfY) | Netflix Anime | tv | 116 |
 | bôa — Duvet | [Uoox9fpmDP0](https://www.youtube.com/watch?v=Uoox9fpmDP0) | Bôa | mv | 212 |
 | FLOW — GO\!\!\! | [GBE1VkrL8b0](https://www.youtube.com/watch?v=GBE1VkrL8b0) | Crunchyroll | tv | 100 |
-| Shoko Nakagawa — Sorairo Days | [93YiJx4Sj7k](https://www.youtube.com/watch?v=93YiJx4Sj7k) | AnimotionTV | tv | 91 |
+| Shoko Nakagawa — Sorairo Days | [vVGa8I0Atcg](https://www.youtube.com/watch?v=vVGa8I0Atcg) | Shoko Nakagawa OFFICIAL YouTube CHANNEL | mv | 262 |
 | YUI — again | [zWqiVM4ma-k](https://www.youtube.com/watch?v=zWqiVM4ma-k) | CyberCodeFX | creditless | 97 |
 | ClariS — Connect | — | — | — | — |
 | Linked Horizon — Guren no Yumiya | [8OkpRK2\_gVs](https://www.youtube.com/watch?v=8OkpRK2_gVs) | Crunchyroll | tv | 92 |
@@ -486,12 +476,12 @@ Generated: 2026-12-27T02:17:51.903Z
 | Eve — Kaikai Kitan | [v8bZVdTgXoY](https://www.youtube.com/watch?v=v8bZVdTgXoY) | TOHO animation チャンネル | creditless | 90 |
 | Skirt and PUNPEE — ODDTAXI | [jX-Ry1VxeDQ](https://www.youtube.com/watch?v=jX-Ry1VxeDQ) | オッドタクシーOfficial | creditless | 90 |
 | QUEENDOM — Chiki Chiki Banban | [TyqDOOpJlcA](https://www.youtube.com/watch?v=TyqDOOpJlcA) | HIDIVE | tv | 99 |
-| YOASOBI — Idol | [Q4TuZdZyOqI](https://www.youtube.com/watch?v=Q4TuZdZyOqI) | Just Anime Things | creditless | 90 |
+| YOASOBI — Idol | [PgBvV9ofjmA](https://www.youtube.com/watch?v=PgBvV9ofjmA) | TVアニメ【推しの子】公式チャンネル | creditless | 90 |
 | TM NETWORK — Get Wild | [wK3\_ZhGpKsQ](https://www.youtube.com/watch?v=wK3_ZhGpKsQ) | RetroCrush | tv | 78 |
 | Akeboshi — Wind | [bdCzOWnEJYc](https://www.youtube.com/watch?v=bdCzOWnEJYc) | vizmedia | tv | 97 |
 | Maaya Sakamoto — gravity | [zmrAjNVxp94](https://www.youtube.com/watch?v=zmrAjNVxp94) | Crunchyroll | tv | 92 |
 | MINMI — Shiki no Uta | [mQAfG3DgG7M](https://www.youtube.com/watch?v=mQAfG3DgG7M) | Crunchyroll | tv | 104 |
-| STEREO DIVE FOUNDATION — Daisy | [kxWtU7Zhkuw](https://www.youtube.com/watch?v=kxWtU7Zhkuw) | Shoyochi | creditless | 79 |
+| STEREO DIVE FOUNDATION — Daisy | [pgCNibhSYsY](https://www.youtube.com/watch?v=pgCNibhSYsY) | Lantis Channel | mv | 280 |
 | UNISON SQUARE GARDEN — Sugar Song to Bitter Step | [mcsEhkGprbg](https://www.youtube.com/watch?v=mcsEhkGprbg) | TOHO animation チャンネル | creditless | 90 |
 | Sayuri — Heikousen | [kKOkybfh9bE](https://www.youtube.com/watch?v=kKOkybfh9bE) | 酸欠少女 さユり\(Sanketsu-girl Sayuri\) | mv | 299 |
 | Gen Hoshino — Kigeki | [nRKJBpFFsuI](https://www.youtube.com/watch?v=nRKJBpFFsuI) | TOHO animation チャンネル | creditless | 90 |
@@ -518,7 +508,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | Akira Kushida — Kinnikuman Go Fight\! | [x4scqkonxEw](https://www.youtube.com/watch?v=x4scqkonxEw) | TAB Channel / タブ【Toei Animation Beyond】 | tv | 91 |
 | Yumiko Takahashi — Step by Step | [DP8AqkPj8qE](https://www.youtube.com/watch?v=DP8AqkPj8qE) | Yann - Solo | tv | 92 |
 | Maki Otsuki — Memories | [dVySC2UOEgY](https://www.youtube.com/watch?v=dVySC2UOEgY) | Fujitora | tv | 70 |
-| Hiroshi Kitadani — We Are\! | [73jx8\_D-35k](https://www.youtube.com/watch?v=73jx8_D-35k) | Anikoto | creditless | 139 |
+| Hiroshi Kitadani — We Are\! | [YoeP9w5UIlg](https://www.youtube.com/watch?v=YoeP9w5UIlg) | ONE PIECE Official - ENG | tv | 110 |
 | Matsuko Mawatari — Hohoemi no Bakudan | [eHf0-CHdQCo](https://www.youtube.com/watch?v=eHf0-CHdQCo) | Crunchyroll | tv | 97 |
 | Maki Ohguro — Anata Dake Mitsumeteru | [9w3g-B4u-zU](https://www.youtube.com/watch?v=9w3g-B4u-zU) | Jose Sugar | tv | 90 |
 | BAAD — Kimi ga Suki da to Sakebitai | [XlIgxrgu8NI](https://www.youtube.com/watch?v=XlIgxrgu8NI) | LK\_KVMD | tv | 107 |
@@ -539,7 +529,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | Susumu Hirasawa — Byakkoya no Musume | — | — | — | — |
 | Sowelu — I Will | [rIiDuLK0Z1Y](https://www.youtube.com/watch?v=rIiDuLK0Z1Y) | Off Topic Brother | creditless | 90 |
 | ASIAN KUNG-FU GENERATION — Rewrite | [oPg1J79sgkQ](https://www.youtube.com/watch?v=oPg1J79sgkQ) | CofeMax & Elijah | tv | 99 |
-| Porno Graffitti — Melissa | [6YdTnsYWnQM](https://www.youtube.com/watch?v=6YdTnsYWnQM) | Gxnzo | creditless | 101 |
+| Porno Graffitti — Melissa | [1HOhxibhCWg](https://www.youtube.com/watch?v=1HOhxibhCWg) | KSM Anime | tv | 102 |
 | YUKI — Dramatic | [\_fhmxyhVRjE](https://www.youtube.com/watch?v=_fhmxyhVRjE) | n.o.v.a | tv | 90 |
 | Chara — Kataomoi | [S8o0xMLJFgQ](https://www.youtube.com/watch?v=S8o0xMLJFgQ) | sofiee | tv | 69 |
 | Tomofumi Tanizawa — Kimi ni Todoke | [oDx\_KACChSs](https://www.youtube.com/watch?v=oDx_KACChSs) | Prez | creditless | 91 |
@@ -552,7 +542,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | BUMP OF CHICKEN — Souvenir | [ck2OiGpXaXw](https://www.youtube.com/watch?v=ck2OiGpXaXw) | TOHO animation チャンネル | mv | 266 |
 | Official HIGE DANdism — Mixed Nuts | [U\_rWZK\_8vUY](https://www.youtube.com/watch?v=U_rWZK_8vUY) | TOHO animation チャンネル | tv | 90 |
 | Ado — Kura Kura | [gz--GkzpAf8](https://www.youtube.com/watch?v=gz--GkzpAf8) | TOHO animation チャンネル | creditless | 90 |
-| YOASOBI — Yuusha | [dixMkwGJhlc](https://www.youtube.com/watch?v=dixMkwGJhlc) | Bruh Clan | creditless | 113 |
+| YOASOBI — Yuusha | [QoGM9hCxr4k](https://www.youtube.com/watch?v=QoGM9hCxr4k) | TOHO animation チャンネル | creditless | 93 |
 | Yorushika — Haru | [iqsnJJK8GA4](https://www.youtube.com/watch?v=iqsnJJK8GA4) | TOHO animation チャンネル | creditless | 93 |
 | Tatsuya Kitani — Ao no Sumika | [gcgKUcJKxIs](https://www.youtube.com/watch?v=gcgKUcJKxIs) | TOHO animation チャンネル | creditless | 90 |
 | King Gnu — SPECIALZ | [5yb2N3pnztU](https://www.youtube.com/watch?v=5yb2N3pnztU) | TOHO animation チャンネル | creditless | 90 |
@@ -561,9 +551,9 @@ Generated: 2026-12-27T02:17:51.903Z
 | MAXIMUM THE HORMONE — Hawatari Nioku Centi | [HEwAiwttN10](https://www.youtube.com/watch?v=HEwAiwttN10) | MAPPA CHANNEL | creditless | 90 |
 | Kenshi Yonezu — IRIS OUT | [LmZD-TU96q4](https://www.youtube.com/watch?v=LmZD-TU96q4) | Kenshi Yonezu  米津玄師 | mv | 153 |
 | Kenshi Yonezu & Hikaru Utada — JANE DOE | [E8N8CAihLT0](https://www.youtube.com/watch?v=E8N8CAihLT0) | Kenshi Yonezu  米津玄師 | mv | 237 |
-| LiSA — Gurenge | [pmanD\_s7G3U](https://www.youtube.com/watch?v=pmanD_s7G3U) | animelab | tv | 89 |
+| LiSA — Gurenge | [x1FV6IrjZCY](https://www.youtube.com/watch?v=x1FV6IrjZCY) | LiSA Official YouTube | mv | 235 |
 | LiSA — Homura | [4DxL6IKmXx4](https://www.youtube.com/watch?v=4DxL6IKmXx4) | LiSA Official YouTube | mv | 301 |
-| Aimer — Zankyosanka | [tj7WB1JWMiE](https://www.youtube.com/watch?v=tj7WB1JWMiE) | Crazy Animated | tv | 121 |
+| Aimer — Zankyosanka | [tLQLa6lM3Us](https://www.youtube.com/watch?v=tLQLa6lM3Us) | Aimer Official YouTube Channel | mv | 181 |
 | Aimer — Asa ga Kuru | [QORbTrXHpsA](https://www.youtube.com/watch?v=QORbTrXHpsA) | Aimer Official YouTube Channel | mv | 291 |
 | Creepy Nuts — Bling-Bang-Bang-Born | [210R0ozmLwg](https://www.youtube.com/watch?v=210R0ozmLwg) | アニプレックス チャンネル | creditless | 90 |
 | Creepy Nuts — Otonoke | [a4na2opArGY](https://www.youtube.com/watch?v=a4na2opArGY) | Crunchyroll | tv | 100 |
@@ -635,7 +625,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | Kinya Kotani — Aerial | — | — | — | — |
 | angela — Shangri-La | [XTfLTwL2chI](https://www.youtube.com/watch?v=XTfLTwL2chI) | Toma | tv | 89 |
 | angela — Asu e no Brilliant Road | [XtV5cDTOSPs](https://www.youtube.com/watch?v=XtV5cDTOSPs) | RetroCrush | tv | 90 |
-| Mami Kawada — Hishoku no Sora | [FcPyXp5\_8fk](https://www.youtube.com/watch?v=FcPyXp5_8fk) | Shoyochi | creditless | 90 |
+| Mami Kawada — Hishoku no Sora | [It40QocKltc](https://www.youtube.com/watch?v=It40QocKltc) | NBCUniversal Anime/Music | tv | 105 |
 | KOTOKO — Re-sublimity | [6Hln\_3v6E0k](https://www.youtube.com/watch?v=6Hln_3v6E0k) | Shooting Star Max | tv | 93 |
 | KOTOKO — Being | [mRr4QAtlKqM](https://www.youtube.com/watch?v=mRr4QAtlKqM) | NBCUniversal Anime/Music | tv | 105 |
 | HIGH and MIGHTY COLOR — Ichirin no Hana | [UkdbbMMjpT8](https://www.youtube.com/watch?v=UkdbbMMjpT8) | AkaMugiwara | tv | 92 |
@@ -655,7 +645,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | SPYAIR — Samurai Heart \(Some Like It Hot\!\!\) | [2FNnbxQKgTg](https://www.youtube.com/watch?v=2FNnbxQKgTg) | Zenon Excellion | tv | 90 |
 | ecosystem — Dilemma | [DdFo-L-i3tk](https://www.youtube.com/watch?v=DdFo-L-i3tk) | Anime Yesterday | tv | 104 |
 | Aya Hirano, Emiri Katou, Kaori Fukuhara & Aya Endou — Motteke\! Sailor Fuku | [lAaU7EO\_8AA](https://www.youtube.com/watch?v=lAaU7EO_8AA) | KADOKAWAanime | creditless | 90 |
-| Aya Hirano, Minori Chihara & Yuko Goto — Hare Hare Yukai | [GLlH8jMBeR8](https://www.youtube.com/watch?v=GLlH8jMBeR8) | ScarsCity | tv | 66 |
+| Aya Hirano, Minori Chihara & Yuko Goto — Hare Hare Yukai | [Lz8hIzfXU1s](https://www.youtube.com/watch?v=Lz8hIzfXU1s) | KADOKAWAanime | creditless | 67 |
 | Ho-kago Tea Time — Don't Say Lazy | [xTd9E6YHsQU](https://www.youtube.com/watch?v=xTd9E6YHsQU) | Shoyochi | creditless | 90 |
 | Ho-kago Tea Time — NO, Thank You\! | — | — | — | — |
 | eufonius — Megumeru | [F00tr-Or0\_0](https://www.youtube.com/watch?v=F00tr-Or0_0) | Sera Mun Doremi | creditless | 90 |
@@ -710,7 +700,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | Konomi Suzuki — This Game | [mG-cSP19QQE](https://www.youtube.com/watch?v=mG-cSP19QQE) | Kuroi Kenshi | tv | 87 |
 | Mayu Maeshima — Long Shot | [uQfd61IZjMM](https://www.youtube.com/watch?v=uQfd61IZjMM) | KADOKAWAanime | tv | 89 |
 | Konomi Suzuki — Redo | [0L02Zsr9Quc](https://www.youtube.com/watch?v=0L02Zsr9Quc) | KADOKAWAanime | mv | 185 |
-| MYTH & ROID — STYX HELIX | [uU5SoIjlk3s](https://www.youtube.com/watch?v=uU5SoIjlk3s) | VidereMemoria | tv | 103 |
+| MYTH & ROID — STYX HELIX | [tIhL2KHVdgE](https://www.youtube.com/watch?v=tIhL2KHVdgE) | KADOKAWAanime | mv | 285 |
 | OxT — Clattanoia | [gme1ffqskew](https://www.youtube.com/watch?v=gme1ffqskew) | KADOKAWAanime | creditless | 90 |
 | MYTH & ROID — L.L.L. | [uB6jeUe6ec0](https://www.youtube.com/watch?v=uB6jeUe6ec0) | KADOKAWAanime | creditless | 90 |
 | SPYAIR — Imagination | [SF7r61u\_cQg](https://www.youtube.com/watch?v=SF7r61u_cQg) | Shin Chan TV Anime | tv | 92 |
@@ -740,7 +730,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | Rica Matsumoto — Mezase Pokémon Master | — | — | — | — |
 | Linked Horizon — Shinzou wo Sasageyo\! | [LKP-vZvjbh8](https://www.youtube.com/watch?v=LKP-vZvjbh8) | Crunchyroll | tv | 89 |
 | SiM — The Rumbling | [2S4qGKmzBJE](https://www.youtube.com/watch?v=2S4qGKmzBJE) | 進撃の巨人 - Attack on Titan Official | creditless | 90 |
-| Ai Higuchi — Akuma no Ko | [BxZD-AlOYL0](https://www.youtube.com/watch?v=BxZD-AlOYL0) | McBaws | creditless | 91 |
+| Ai Higuchi — Akuma no Ko | [9lnh--ZOPyo](https://www.youtube.com/watch?v=9lnh--ZOPyo) | 進撃の巨人 - Attack on Titan Official | creditless | 90 |
 | Kessoku Band — Distortion\!\! | [wbQEA\_nxLaE](https://www.youtube.com/watch?v=wbQEA_nxLaE) | Crunchyroll | tv | 100 |
 | Hironobu Kageyama — We Gotta Power | [pAMY8oAUlN4](https://www.youtube.com/watch?v=pAMY8oAUlN4) | DBZ DAN | creditless | 108 |
 | FIELD OF VIEW — Dan Dan Kokoro Hikareteku | — | — | — | — |
@@ -787,7 +777,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | dream — My Will | [p9js99myfcQ](https://www.youtube.com/watch?v=p9js99myfcQ) | ECL | tv | 95 |
 | Do As Infinity — Fukai Mori | [LUMvLOC4gkg](https://www.youtube.com/watch?v=LUMvLOC4gkg) | Shoyochi | creditless | 97 |
 | WANDS — Sekai ga Owaru Made wa... | [IFuXc65VI3w](https://www.youtube.com/watch?v=IFuXc65VI3w) | FufiPlay | tv | 125 |
-| SID — Uso | [-XlSNDOhuI0](https://www.youtube.com/watch?v=-XlSNDOhuI0) | Light Yagami | tv | 89 |
+| SID — Uso | [eglYGbybkrY](https://www.youtube.com/watch?v=eglYGbybkrY) | SID | mv | 211 |
 | ALI PROJECT — Yuukyou Seishunka | [b2SxY0zYNRM](https://www.youtube.com/watch?v=b2SxY0zYNRM) | FlyingDog | mv | 271 |
 | STANCE PUNKS — I Wanna Be | [C\_y09j8KPA8](https://www.youtube.com/watch?v=C_y09j8KPA8) | Crunchyroll | tv | 87 |
 | Rie Kugimiya, Yui Horie, Eri Kitamura — Orange | [cJCpocXmLI4](https://www.youtube.com/watch?v=cJCpocXmLI4) | What Even Is This | tv | 91 |
@@ -820,9 +810,9 @@ Generated: 2026-12-27T02:17:51.903Z
 | MYTH & ROID — Paradisus-Paradoxum | [Yc8pu8TC7IM](https://www.youtube.com/watch?v=Yc8pu8TC7IM) | KADOKAWAanime | mv | 236 |
 | Yuiko Ohara — Tabibito no Uta | [pEoCT-Kv5CI](https://www.youtube.com/watch?v=pEoCT-Kv5CI) | izuka yuki | tv | 89 |
 | Takuma Terashima — Nameless Story | [ZhvUomsfG8o](https://www.youtube.com/watch?v=ZhvUomsfG8o) | Crunchyroll | tv | 100 |
-| JAM Project — THE HERO\!\! | [atxYe-nOa9w](https://www.youtube.com/watch?v=atxYe-nOa9w) | animelab | tv | 90 |
+| JAM Project — THE HERO\!\! | [oZU6QvWHBxY](https://www.youtube.com/watch?v=oZU6QvWHBxY) | バンダイナムコフィルムワークス チャンネル | creditless | 90 |
 | YOASOBI — The Blessing | [2GHdVY47INw](https://www.youtube.com/watch?v=2GHdVY47INw) | Hakko\_08 | tv | 89 |
-| Mika Nakashima — KISS OF DEATH \(Produced by HYDE\) | [aBjxQ\_F93CY](https://www.youtube.com/watch?v=aBjxQ_F93CY) | Crunchyroll Deutschland | tv | 103 |
+| Mika Nakashima — KISS OF DEATH \(Produced by HYDE\) | [A4kLcDWBYcQ](https://www.youtube.com/watch?v=A4kLcDWBYcQ) | Crunchyroll | tv | 90 |
 | amazarashi — Kyoukaisen | [HWDNbgoYgvU](https://www.youtube.com/watch?v=HWDNbgoYgvU) | ESMERALDA PREMIUM | tv | 111 |
 | Joe Hisaishi — One Summer's Day | [TK1Ij\_-mank](https://www.youtube.com/watch?v=TK1Ij_-mank) | JoeHisaishiVEVO | mv | 245 |
 | Joe Hisaishi — Merry-Go-Round of Life | [2pQKqQ9sG50](https://www.youtube.com/watch?v=2pQKqQ9sG50) | JoeHisaishiVEVO | mv | 166 |
@@ -831,7 +821,7 @@ Generated: 2026-12-27T02:17:51.903Z
 | King Gnu — Ichizu | [hm1na9R2uYA](https://www.youtube.com/watch?v=hm1na9R2uYA) | King Gnu official YouTube channel | mv | 190 |
 | Kessoku Band — If I Could Be a Constellation | [wSTbdqo-j74](https://www.youtube.com/watch?v=wSTbdqo-j74) | アニメ「ぼっち・ざ・ろっく！」公式チャンネル | mv | 255 |
 | WurtS — Doukashiteru | [AhNYcpN1pEU](https://www.youtube.com/watch?v=AhNYcpN1pEU) | Netflix Anime | tv | 102 |
-| SawanoHiroyuki\[nZk\]:TOMORROW X TOGETHER — LEveL | [0HwnlgjICx4](https://www.youtube.com/watch?v=0HwnlgjICx4) | Crunchyroll FR | tv | 90 |
+| SawanoHiroyuki\[nZk\]:TOMORROW X TOGETHER — LEveL | [XqD0oCHLIF8](https://www.youtube.com/watch?v=XqD0oCHLIF8) | Crunchyroll | tv | 100 |
 | krage — request | [HCqVYCNZIrQ](https://www.youtube.com/watch?v=HCqVYCNZIrQ) | アニプレックス チャンネル | creditless | 90 |
 | LiSA feat. Felix — ReawakeR | [sgnYEfM7U2U](https://www.youtube.com/watch?v=sgnYEfM7U2U) | アニプレックス チャンネル | creditless | 90 |
 | YUNGBLUD — Abyss | [CFjI21M9wZs](https://www.youtube.com/watch?v=CFjI21M9wZs) | TOHO animation チャンネル | creditless | 90 |
