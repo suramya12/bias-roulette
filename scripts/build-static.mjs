@@ -1,22 +1,15 @@
-// Copy just the browser runtime and the published data. Run from any directory.
-import { cp, mkdir } from 'node:fs/promises';
+// Build the public site from the files in site-files.json. Run from any directory.
+//   node scripts/build-static.mjs [output folder] [--remove-worker]
+// --remove-worker is the way out if the offline copy ever misbehaves: publish that build once, and every browser
+// drops its copy and its worker at the next visit.
 import { fileURLToPath } from 'node:url';
-import { resolve, join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { buildSite } from './pwa/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = resolve(process.argv[2] || join(root, '.cache/site'));
-const files = [
-  'index.html', 'landing.css', 'landing.js', 'favicon.svg', 'og.png', 'landing-art',
-  'data/landing.json', 'data/sets.json', 'pop/styles.css', 'pop/src',
-  'src/outfit.woff2', 'src/outfit-LICENSE.txt', 'src/identity.css',
-  ...['ambience', 'auto-advance', 'display-scale', 'fx', 'game', 'landing-redirect', 'passport', 'pull-machine',
-    'share-card', 'sound', 'strikes', 'toast', 'validation', 'version', 'youtube-api']
-    .map(name => 'src/' + name + '.js'),
-];
-for (const side of ['anime', 'bollywood', 'kpop', 'pop']) {
-  files.push(side + '/index.html', side + '/data/data.json', side + '/data/portraits.json');
-  if (side !== 'pop') files.push(side + '/entry.js');
-}
-await mkdir(output, { recursive: true });
-for (const file of files) await cp(join(root, file), join(output, file), { recursive: true });
-console.log('Built Bias Roulette in', output);
+const args = process.argv.slice(2);
+const output = resolve(args.find((arg) => !arg.startsWith('--')) || join(root, '.cache/site'));
+const unknown = args.find((arg) => arg.startsWith('--') && arg !== '--remove-worker');
+if (unknown) throw new Error(`Unknown option ${unknown}`);
+const { files, build } = await buildSite({ root, output, worker: !args.includes('--remove-worker') });
+console.log(`Built Bias Roulette ${build}, ${files.size} files, in ${output}`);

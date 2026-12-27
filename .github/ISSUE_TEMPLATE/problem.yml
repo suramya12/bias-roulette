@@ -1,0 +1,39 @@
+name: Something does not work
+description: The game or the companion does something it should not
+title: "Problem: "
+body:
+  - type: markdown
+    attributes:
+      value: A way for other web pages or people to get at the companion does not belong here. [SECURITY.md](https://github.com/suramya12/bias-roulette/blob/main/SECURITY.md) says where it does.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options: [The public site, My own copy with npm start, The companion]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: Step by step, with the address of the page. A picture helps.
+      placeholder: |
+        1. I opened .../pop/#cup
+        2. I pressed ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and version of the game
+      description: The version is at the end of Settings in the game. For the companion, add what its command "doctor" prints. Its README shows how to start it.
+      placeholder: iPhone 15, Safari 26, version 2.0.0
+    validations:
+      required: true

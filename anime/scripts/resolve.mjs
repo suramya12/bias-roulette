@@ -8,7 +8,6 @@ import {
   parseSeedLine, extractInitialData, assertSearchLayout, extractPlayerResponse, videosFromSearch,
   playability, classify, score, watchMetadata, copySource, copyGate, orderCopies, sameSong, COPY_POLICY,
 } from './lib.mjs';
-import { writeRuntimeCatalog } from './runtime.mjs';
 
 const animeRoot = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -142,16 +141,46 @@ async function manualPick(seed, id, channels, loadPage, checked, health) {
     };
     const result = classify(candidate, seed, channels);
     const gate = copyGate(candidate, seed, channels, checked, { manual: true });
-    if (gate) return failed(`override rejected: ${gate}`);
-    const video = pickedVideo(candidate, result.kind, checked, channels);
+    // An id that the seed line names as well has been looked at, as in pickedCopies(): title words don't decide.
+    const looked = seed.picked?.includes(id) && copySource(candidate, channels) === 'official';
+    if (gate && !looked) return failed(`override rejected: ${gate}`);
+    const kind = result.kind === 'other' ? 'mv' : result.kind;
+    const video = pickedVideo(candidate, kind, checked, channels);
     return { videos: [video], video,
-      flag: seed.kind === 'theme' && result.kind === 'mv' ? 'mv used for a theme' : null, complete: true };
+      flag: seed.kind === 'theme' && kind === 'mv' ? 'mv used for a theme' : null, complete: true };
   } catch (error) {
     return failed(`override check failed: ${error.message}`, false);
   }
 }
 
-export async function resolveSeed(seed, { channels, overrides, loadPage, checked, health = {}, existing = [] }) {
+// Copies named in the seed line itself ("yt ID; ID"). Somebody looked at them, so title words and picture size
+// don't decide. They must still play here and be on a reviewed channel.
+async function pickedCopies(seed, { channels, loadPage, checked, health, existing, main }) {
+  const copies = new Map(existing.filter(v => !health[v.id]?.booted && !Object.hasOwn(channels.blocked ?? {}, v.channelId))
+    .map(v => [v.id, { ...v, source: copySource(v, channels) }]));
+  const problems = [];
+  let complete = true;
+  for (const id of seed.picked) {
+    if (health[id]?.booted) { problems.push(`${id}: booted by health`); continue; }
+    try {
+      const html = await loadPage(watchURL(id));
+      const { status, embed } = playability(html);
+      if (status !== 'OK' || embed !== true) { copies.delete(id); problems.push(`${id}: not playable (${status}, embed=${embed})`); continue; }
+      const video = { id, title: '', channel: '', channelId: '', seconds: 0, ...watchMetadata(html, checked) };
+      if (copySource(video, channels) !== 'official') { copies.delete(id); problems.push(`${id}: channel ${video.channelId} is not in channels.json`); continue; }
+      const { kind } = classify(video, seed, channels);
+      copies.set(id, pickedVideo(video, kind === 'other' ? 'mv' : kind, checked, channels));
+    } catch (error) { complete = false; problems.push(`${id}: ${error.message}`); }
+  }
+  // An official video takes the place of the fan uploads, also of the one that cards are saved under:
+  // engine-data.mjs notes the old id in retired.json, so those cards stay.
+  const playable = [...copies.values()], official = playable.filter(v => v.source === 'official');
+  const videos = orderCopies(official.length ? official : playable, main), video = videos[0] ?? null;
+  if (!video) problems.unshift('set aside: no picked copy works');
+  return { videos, video, flag: problems.join('; ') || null, complete };
+}
+
+export async function resolveSeed(seed, { channels, overrides, loadPage, checked, health = {}, existing = [], main }) {
   const key = `${seed.artist} | ${seed.title}`;
   if (Object.hasOwn(overrides, key)) {
     const result = await manualPick(seed, overrides[key], channels, loadPage, checked, health);
@@ -162,6 +191,7 @@ export async function resolveSeed(seed, { channels, overrides, loadPage, checked
     }
     return result;
   }
+  if (seed.picked) return pickedCopies(seed, { channels, loadPage, checked, health, existing, main });
   const candidates = new Map(), errors = [];
   for (const query of queriesFor(seed)) {
     try {
@@ -191,7 +221,7 @@ export async function resolveSeed(seed, { channels, overrides, loadPage, checked
       copies.set(candidate.id, pickedVideo(exact, kind, checked, channels));
     } catch (error) { errors.push(`watch failed (${candidate.id}): ${error.message}`); }
   }
-  const videos = orderCopies([...copies.values()]), video = videos[0] ?? null;
+  const videos = orderCopies([...copies.values()], main), video = videos[0] ?? null;
   const flags = video ? [] : ['set aside: no eligible HD copy'];
   if (video?.kind === 'mv' && seed.kind === 'theme') flags.push('mv used for a theme');
   if (errors.length) flags.push(...new Set(errors));
@@ -230,6 +260,7 @@ export function seedFields(song) {
   const { video, videos, flag, ...seed } = song;
   return seed;
 }
+const names = ({ id, artist, title, aliases }) => ({ id, artist, title, aliases });
 
 function fingerprint(seed, overrides, channels, health) {
   const key = `${seed.artist} | ${seed.title}`;
@@ -264,6 +295,8 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
     if (id !== null && (typeof id !== 'string' || !videoIdPattern.test(id))) throw new Error(`Invalid override for ${key}`);
   }
   const oldSongs = new Map(previous.songs.map(song => [song.id, song]));
+  // An entry whose seed line is gone: a line with another spelling of the artist or title finds it by its picked video.
+  const renamed = new Map(previous.songs.filter(song => !ids.has(song.id)).flatMap(song => song.videos.map(v => [v.id, song])));
   // A fresh clone has the committed catalogue but no state file (.cache is not committed). By default
   // that re-checks everything; --trust-catalog keeps songs whose seed line and override are unchanged,
   // so only new lines are searched.
@@ -272,12 +305,12 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
   const nextState = {}, songs = [];
   const loader = loadPage ?? createPageLoader({ cacheDir, refresh });
   for (const seed of seeds) {
-    const old = oldSongs.get(seed.id), stamp = fingerprint(seed, overrides, channels, health);
+    const old = oldSongs.get(seed.id) ?? seed.picked?.map(id => renamed.get(id)).find(Boolean), stamp = fingerprint(seed, overrides, channels, health);
     const overrideKey = `${seed.artist} | ${seed.title}`;
     const hasOverride = Object.hasOwn(overrides, overrideKey);
     const oldCopies = orderCopies((hasOverride && overrides[overrideKey] === null ? [] : old?.videos ?? (old?.video ? [old.video] : []))
       .filter(v => !health[v.id]?.booted && !Object.hasOwn(channels.blocked ?? {}, v.channelId))
-      .map(v => ({ ...v, source: copySource(v, channels) })));
+      .map(v => ({ ...v, source: copySource(v, channels) })), old?.video?.id);
     const selected = !only || [seed.artist, seed.title, seed.show ?? seed.source, seed.kind, ...seed.aliases]
       .join(' | ').toLowerCase().includes(only.toLowerCase());
     const sameSeed = old && JSON.stringify(seedFields(old)) === JSON.stringify(seed);
@@ -293,8 +326,20 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
       else if (known[seed.id]) nextState[seed.id] = known[seed.id];
       continue;
     }
+    // The trusted catalogue has the videos already: another spelling of a name or a pick among the official copies
+    // needs no request. A pick makes the fan uploads give way, as in pickedCopies().
+    const official = oldCopies.filter(v => v.source === 'official');
+    const namesOnly = old?.video && seed.picked === undefined &&
+      JSON.stringify({ ...seedFields(old), ...names(seed) }) === JSON.stringify(seed);
+    const pickedHere = seed.picked?.every(id => official.some(v => v.id === id));
+    if (bootstrap && !refill && !refresh && !hasOverride && (namesOnly || pickedHere)) {
+      const videos = orderCopies(pickedHere ? official : oldCopies, old.video?.id);
+      songs.push({ ...seed, videos, video: videos[0], flag: pickedHere ? null : old.flag });
+      nextState[seed.id] = stamp;
+      continue;
+    }
     log(`Resolving ${seed.artist} | ${seed.title}`);
-    const { videos, video, flag, complete } = await resolveSeed(seed, { channels, overrides, loadPage: loader, checked: now(), health, existing: oldCopies });
+    const { videos, video, flag, complete } = await resolveSeed(seed, { channels, overrides, loadPage: loader, checked: now(), health, existing: oldCopies, main: old?.video?.id });
     songs.push({ ...seed, videos, video, flag });
     // Failed requests are retryable on the next run; successful no-match results
     // are incremental and require --refresh or a seed/policy change to retry.
@@ -304,7 +349,6 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
   const catalog = { generated: now(), songs };
   await mkdir(cacheDir, { recursive: true });
   await writeFile(join(dataDir, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
-  await writeRuntimeCatalog({ root, catalog });
   await writeFile(join(root, 'REVIEW.md'), reviewMarkdown(catalog), 'utf8');
   await writeFile(join(cacheDir, 'resolve-state.json'), `${JSON.stringify(nextState, null, 2)}\n`, 'utf8');
   log(summary(catalog));
@@ -315,6 +359,7 @@ export async function main(args = process.argv.slice(2)) {
   const options = parseArgs(args);
   if (options.help) { console.log(usage); return; }
   await runResolver(options);
+  console.log('Next: npm run data:anime-engine, npm run landing, npm run check:data');
 }
 
 if (process.argv[1] && pathToFileURL(resolvePath(process.argv[1])).href === import.meta.url) {

@@ -1,11 +1,17 @@
 // Picks a freely licensed Wikimedia Commons photo for every artist card.
-//   node scripts/portraits.mjs [--fresh]
+//   node scripts/portraits.mjs [--fresh] [--missing]
+// --missing: only artists without a picture; every picture there is stays as it is.
 // - Only the article about that person (pinned in roster.mjs) is used, never their band's.
 // - Only files hosted on Commons are accepted; non-free local uploads are skipped.
 // - Requests are batched (50 files per API call) and back off on HTTP 429.
 // - Artists with no usable photo get a frame from an MV they lead; no two artists share a picture.
 import { getJSON, fold, readJSON, writeJSON } from './lib.mjs';
-import { ALL as ROSTER } from './roster.mjs';
+import { ALL } from './roster.mjs';
+import { photoAuthor } from '../../scripts/photo-author.mjs';
+import { withoutTags } from '../../scripts/safe-text.mjs';
+
+const kept = process.argv.includes('--missing') ? await readJSON('data/portraits.json') : {};
+const ROSTER = ALL.filter((r) => !kept[r.name]);
 
 // Pin an exact Commons file when the article's lead image is wrong: name -> 'File name.jpg'.
 const FILE = {
@@ -13,8 +19,10 @@ const FILE = {
   'Travis Scott': 'TravisScott-byPhilipRomano (cropped).jpg',
 };
 
+// Files whose author field on Commons describes the picture. The name stands on the page of the photo it was cut from.
+const AUTHOR = { 'File:Sia (cropped 2).jpg': 'Charlie Llewellin' };
+
 const W = 'https://en.wikipedia.org';
-const strip = (h = '') => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const NOT_PERSON = /\b(band|group|duo|trio|quartet|boy band|girl group|record label|album|song)\b/i;
 const tokens = (name) => fold(name).split(/[^a-z0-9]+/).filter((t) => t.length > 2);
 const norm = (f) => decodeURIComponent(f).replace(/^File:/, '').replace(/_/g, ' ');
@@ -30,7 +38,7 @@ async function fileInfo(files) {
     for (const p of Object.values(j?.query?.pages || {})) {
       if (p.imagerepository !== 'shared' || !p.imageinfo) continue;
       const i = p.imageinfo[0], m = i.extmetadata || {};
-      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: strip(m.Artist?.value) || 'Unknown', license: strip(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
+      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: photoAuthor(AUTHOR[p.title] ?? withoutTags(m.Artist?.value)), license: withoutTags(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
       out.set(norm(p.title), info);
       if (alias.has(p.title)) out.set(norm(alias.get(p.title)), info);
     }
@@ -88,8 +96,8 @@ for (const r of ROSTER) {
 
 // 3. Licence + author for every candidate, then assign (never the same file twice).
 const info = await fileInfo([...cand.values()].flat());
-const out = {};
-const usedFiles = new Map();
+const out = { ...kept };
+const usedFiles = new Map(Object.entries(kept).filter(([, p]) => p.file).map(([n, p]) => [p.file, n]));
 const fallback = [];
 for (const r of ROSTER) {
   const p = cand.get(r.name).map((f) => info.get(norm(f))).find((x) => usable(x) && !usedFiles.has(x.file));
@@ -100,7 +108,7 @@ for (const r of ROSTER) {
 // 4. MV-frame fallback, planned for all at once: own solo MVs first, then band MVs; never reused.
 const data = await readJSON('data/data.json');
 const songsById = new Map(data.songs.map((s) => [s.id, s]));
-const usedVideos = new Set();
+const usedVideos = new Set(Object.values(kept).map((p) => p.mv).filter(Boolean));
 for (const [r, reason] of fallback) {
   const a = data.artists.find((x) => x.name === r.name);
   const songs = (a?.songs || []).map((id) => songsById.get(id)).sort((x, y) => (x.by === r.name ? 0 : 1) - (y.by === r.name ? 0 : 1) || x.o - y.o);
@@ -117,5 +125,5 @@ for (const r of ROSTER) {
   const p = out[r.name];
   if (p?.file && !tokens(r.name).some((t) => fold(p.file).includes(t))) console.warn(`check: ${r.name} -> ${p.file}`);
 }
-await writeJSON('data/portraits.json', out);
-console.log(`${Object.keys(out).length}/${ROSTER.length} artists have a picture (${fallback.length} MV frames).`);
+await writeJSON('data/portraits.json', Object.fromEntries(ALL.filter((r) => out[r.name]).map((r) => [r.name, out[r.name]])));
+console.log(`${Object.keys(out).length}/${ALL.length} artists have a picture (${fallback.length} MV frames).`);

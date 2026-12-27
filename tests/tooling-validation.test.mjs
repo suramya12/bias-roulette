@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../scripts/safe-fetch.mjs';
-import { escapeMarkdown, escapeRegExp, requestHash } from '../scripts/safe-text.mjs';
+import { decodeHtml, escapeMarkdown, escapeRegExp, requestHash, withoutTags } from '../scripts/safe-text.mjs';
 import { relativeInside } from '../scripts/static-server.mjs';
 
 const start = 'https://example.test/start';
@@ -76,4 +81,27 @@ test('roster names with regex metacharacters match literally', () => {
   const pattern = new RegExp('^' + escapeRegExp(name) + '-');
   assert.equal(pattern.test(name + '-Song'), true);
   assert.equal(pattern.test('ABC Live-Song'), false);
+});
+
+test('npm start serves every file that is published, and no script', { timeout: 30000 }, async () => {
+  const root = new URL('../', import.meta.url), port = await new Promise((done) => { const s = createServer().listen(0, () => { const { port: free } = s.address(); s.close(() => done(free)); }); });
+  const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: fileURLToPath(root), env: { ...process.env, PORT: String(port) }, windowsHide: true });
+  try {
+    await once(server.stdout, 'data');
+    const status = async (file) => { const answer = await fetch(`http://localhost:${port}/${file}`); await answer.arrayBuffer(); return answer.status; };
+    for (const file of JSON.parse(await readFile(new URL('site-files.json', root), 'utf8')).filter((name) => !name.endsWith('/'))) assert.equal(await status(file), 200, file);
+    for (const file of ['scripts/serve.mjs', 'package.json', 'REVIEW.md']) assert.equal(await status(file), 404, file);
+  } finally { server.kill(); }
+});
+
+test('the text of a page is decoded once, and what is unknown stays as it is', () => {
+  assert.equal(decodeHtml('Tom &amp; Jerry&#39;s &quot;A&quot;&#x2F;B &lt;3&nbsp;&apos;'), 'Tom & Jerry\'s "A"/B <3 \'');
+  assert.equal(decodeHtml('&amp;lt;b&amp;gt; &#38;amp;'), '&lt;b&gt; &amp;');
+  assert.equal(decodeHtml('R&B; &constructor; &#99999999999; &x'), 'R&B; &constructor; &#99999999999; &x');
+});
+
+test('no tag is left of a name with tags, also not one that was put together or cut off', () => {
+  assert.equal(withoutTags('<a href="//x">Kim  <b>Min</b></a>\n <span lang="ko">김민</span>'), 'Kim Min 김민');
+  for (const html of ['<<b>script>alert(1)</script>', '<scr<b>ipt>x', 'name <img src=x onerror=', '<<<']) assert.ok(!withoutTags(html).includes('<'), html);
+  assert.equal(withoutTags(undefined), '');
 });

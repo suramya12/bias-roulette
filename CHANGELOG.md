@@ -1,5 +1,56 @@
 # Changelog
 
+## 2.0.0 (2026-12-27)
+
+A new game on the old collection: one dial, a Cup to play and to send, your own wheel, and it works without a connection. Every card you have won is still there.
+
+### Play
+- **One dial for everything.** It carries every artist of a side and stands at the edge of the window, with one round button that does what comes next. One press picks an artist, then one of their songs, and the video plays. Press again and the dial stops within a second. Throw it by hand, or turn it to a name and choose that one.
+- **Cup.** 8, 16 or 32 songs or artists, two at a time, and you choose the one that stays. A finished cup has a link: a friend plays the same one and sees where you agree. A cup you leave waits for you.
+- **Today's cup.** Eight songs, the same for everybody, from another side each day. The home page names your champion and counts the days in a row. The text to send gives nothing away.
+- **My wheel.** Put the artists you like on a wheel of your own, or leave out those of whom you have every song. A cup can be drawn from it too. After your first spin, the button under the video leads to it: *All idols*, *All artists*, *All titles* or *All stars*.
+- **Decide together.** Behind the same button: 2 to 12 people around one phone name a song or an artist each, and the dial decides. What several people name has the larger share.
+- **Ranking.** The songs you chose in cups, in your order. It appears in the Collection after 20 choices in two cups.
+- **Showdowns are an option now.** A spin goes straight to one artist and one song. In Settings you can have the finalists back: up to three and the first to two hits, or up to five and the first to three.
+- **Pictures to send** of a spin, a cup and your collection, all in one style.
+
+### Music
+- **Many more songs, on every side.** Each artist was looked through from the first release to 26 December 2026, and new artists, shows and stars came with it. The home page has the numbers. [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names the songs that were looked for and are not here, and why.
+- **Cards play the song they name.** Where 1.2.0 had a cover, a dance video or another song of the film, the card plays the official video now. The card you have counts for it.
+
+### Look
+- New on every page, light and dark as your device has it. There are four places, always in the same order: Spin, Cup, Top 100, Collection.
+- Top 100: large ranks, with the video views behind each, and the Spotify streams on K-pop and Pop. The list and the dial move together.
+- Collection: what you won as pictures, what is missing as names. One search finds artists and songs, and every artist, song and set has a page of its own. The Passport is part of it now.
+- An artist without a photo is shown by their song titles.
+- Everything works with the keyboard, at a width of 320 pixels and with reduced motion, and axe, a checker for accessibility, finds no serious fault.
+- Gone: the pull machine, stage pictures, particles, confetti and foil cards.
+
+### On your device
+- The site can be installed as an app. A side where a video has played once starts, spins and shows your collection without a connection. Videos and photos need one, and a line at the top says when there is none.
+- A first visit loads at most 260 KB up to the video of a spin, the photo of the artist included and YouTube's own files not. That holds with 10,000 songs on a side too. Until the first video plays, an artist whose photo has no light size is shown by their song titles.
+- When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
+- *Save to a file* in Settings holds your cards, cups, ranking, wheel and days in a row, and brings them to another browser. Of more than 40 cups of a side the newest are kept.
+- The video player keeps to YouTube's rules: nothing lies over it, and a video starts by itself only while you can see it.
+
+### The companion
+- New and optional: a program for your own computer that runs the game there and can save songs as files. It is not part of the site. Downloading from YouTube is against YouTube's terms unless the video's licence or its owner allows it, and most music videos do not. Read `companion/README.md` before you use it.
+
+### For developers
+- `CONTRIBUTING.md` is new: set-up, checks, how to add a song, an artist, a photo or a set, how to write a mode, and how a release is made.
+- Node.js 22 or newer. `npm test` runs every test; `test:browser`, `test:cup` and `test:offline` run the game in Chrome.
+- `npm run check:data` says whether the songs can be published. `npm run landing` also writes the numbers in `README.md`. `npm run photos` asks Wikimedia how much new photos weigh; run it after each change to a `portraits.json`.
+- The build cuts each side's data into parts that load when they are needed. A mode asks for songs with `songsOf` and `allSongs`, which are promises. `pop/src/modes.js` describes all a mode gets.
+- Every pull request is checked by GitHub Actions. The site is published from there as well, so Settings, Pages, Source has to be "GitHub Actions". A tag makes a draft release.
+- The code is under the MIT licence. Artwork, photos and song data are not covered by it.
+- `npm run anime:resolve -- --trust-catalog` works: npm gave the option to another program before, and every song was searched again. For the same reason `npm run pop:resolve` no longer fetches photos; that is `npm run pop:portraits`.
+
+### Removed
+- `pop/package.json` and `pop/scripts/serve.mjs`: `npm start` in the main folder serves all sides.
+- `src/identity.css`, `src/outfit.woff2`, `src/art.js`, `src/pull-machine.js`, `src/wheel.js`, `src/fx.js`, `landing-art/` and other files of the old look.
+- `anime/src/`, the old Anime page, and `anime/DESIGN.md` and `anime/briefs/`, which described it.
+- `npm run video-ids` and `npm run anime:runtime`, with the files they wrote. Nothing read them.
+
 ## 1.2.0 (2026-12-13)
 
 ### Design

@@ -1,132 +1,134 @@
+// Top 100 on its own: the mode is mounted with a stand-in for the page, the dial and the player.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 
 class Element {
   constructor() {
-    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false;
-    this.classList = { add() {}, toggle() {} }; this.style = { setProperty() {} }; this.open = false;
+    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false; this.style = {}; this.clientHeight = 0; this.classes = new Set();
+    this.classList = { add: (c) => this.classes.add(c), remove: (c) => this.classes.delete(c), toggle: (c, on) => (on ? this.classes.add(c) : this.classes.delete(c)) };
   }
   addEventListener(name, fn) { this.listeners[name] = fn; }
   click() { this.listeners.click?.({ target: this }); }
   append(...items) { this.children.push(...items); }
   replaceChildren(...items) { this.children = items; }
   setAttribute() {}
-  querySelector(selector) { this.parts ??= {}; return this.parts[selector] ||= new Element(); }
-  querySelectorAll() { return []; }
-  closest(selector) { return selector === '[hidden]' && (this.hidden || this.hiddenParent) ? this : null; }
-  scrollIntoView() {}
+  querySelector(selector) {
+    if (selector === '.at') return this.children.find((child) => child.classes.has('at')) ?? null;
+    this.parts ??= {}; return this.parts[selector] ||= new Element();
+  }
+  contains() { return false; }
+  getBoundingClientRect() { return { top: 0, bottom: 0 }; }
+  closest(selector) { return selector === '[hidden]' && this.hidden ? this : null; }
 }
 
-test('Top 100 Auto skips stale timers, resumes after three failures, plays hidden, and stops on mode exit', async () => {
-  const elements = new Map();
-  const get = (selector) => {
-    if (!elements.has(selector)) { const el = new Element(); el.parts = {}; elements.set(selector, el); }
-    return elements.get(selector);
-  };
-  const chartAuto = get('#chartAuto'); chartAuto.nextElementSibling = new Element();
-  const topMode = new Element(); topMode.dataset.mode = 'top100';
-  const rouletteMode = new Element(); rouletteMode.dataset.mode = 'roulette';
+test('Top 100: keep playing skips stale timers, resumes after three failures, waits for a hidden tab, and stops on mode exit', async () => {
+  const section = new Element(), listeners = {}, replaced = [], stored = {};
+  const get = (selector) => section.querySelector(selector), autoInput = get('#chartAuto');
+  Object.assign(get('#tResult').style, { setProperty() {}, removeProperty() {} });
   const doc = globalThis.document = {
-    hidden: false, createElement: () => { const el = new Element(); el.parts = {}; return el; },
-    createDocumentFragment: () => new Element(), querySelector: get,
-    querySelectorAll: (s) => s === '.top .toggle button' ? [topMode, rouletteMode] : [],
-    addEventListener() {},
+    hidden: false, activeElement: null, createElement: () => new Element(), querySelector: () => null, querySelectorAll: () => [],
+    addEventListener: (name, fn) => (listeners[name] ??= []).push(fn),
   };
-  globalThis.window = { addEventListener() {} };
-  globalThis.addEventListener = () => {};
-  globalThis.location = { hash: '#top100' };
-  globalThis.history = { replaceState() {} };
-  globalThis.innerWidth = 1000;
-  const stored = {};
+  Element.prototype.getContext = () => ({ measureText: () => ({ width: 1 }) });
+  globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+  globalThis.history = { replaceState: (...args) => replaced.push(args[2]) };
   globalThis.localStorage = { getItem: (k) => stored[k] ?? null, setItem(k, v) { stored[k] = String(v); } };
-  globalThis.requestIdleCallback = (fn) => fn();
-  let rafs = 0;
-  globalThis.requestAnimationFrame = (fn) => { rafs++; fn(); };
+  const setTab = (hidden) => { doc.hidden = hidden; for (const fn of listeners.visibilitychange) fn(); };
+  const { top100Mode: mode } = await import('./src/top100.js');
+
   const timers = new Map(); let timerId = 0;
   const originalSet = globalThis.setTimeout, originalClear = globalThis.clearTimeout;
   globalThis.setTimeout = (fn, ms) => { const id = ++timerId; timers.set(id, { fn, ms }); return id; };
   globalThis.clearTimeout = (id) => timers.delete(id);
-  const fire = () => { const [id, timer] = timers.entries().next().value; timers.delete(id); timer.fn(); return timer.ms; };
-  const songs = [1, 2, 3].map((o) => ({ id: 'song' + o, t: 'Song ' + o, by: 'Artist', o }));
-  const song = songs[0];
-  globalThis.fetch = async (path) => ({ ok: true, json: async () => path.includes('portraits') ? {} : { artists: [], songs, updated: 'today' } });
-  const players = [];
-  const h = globalThis.popHarness = {
-    game: { top100: (s) => s, wheelSongs: () => [], dealRing: (pool) => [pool[0]], songRarity: () => ({ id: 'gold', label: 'Gold' }), collect: (col) => ({ col, isNew: true }), fmt: String, score: () => 1 },
-    cards: { makeCard: () => { const el = new Element(); el.classList = { 1: 'gold', add() {}, toggle() {} }; return el; }, reveal: () => { h.reveals++; }, songModel: () => ({}), artistModel: () => ({}), setCardImage() {}, creditLine() {}, reduced: { matches: false } },
-    player: { createPlayer: (host, callbacks) => { const p = { callbacks, plays: [], stops: 0, play(id, token) { this.plays.push({ id, token }); }, stop() { this.stops++; }, showAutoPaused(resume) { this.resume = resume; }, clearAutoPaused() { this.resume = null; } }; players.push(p); return p; } },
-    roulette: { createRoulette: () => ({ stop() {} }), configureAutoplay() {} }, shell: { renderShell() {} },
-    passport: { report() {}, loadSets: async () => [], checkSets: () => ({ completed: [] }) }, toast: { showToast() {} },
-    sound: { Sound: class { constructor(enabled) { this.enabled = enabled; } unlock() {} } },
-    pull: { PullMachine: class {
-      constructor(opts) { this.opts = opts; this.generation = 0; h.machine = this; }
-      setPool(items) { this.pool = items; this.opts.onCancel(); }
-      activate() { this.active = true; }
-      deactivate() { this.active = false; this.generation++; this.opts.onCancel(); }
-      cancel() { this.generation++; this.opts.onCancel(); }
-      pull(options = {}) { if (!this.active) return; this.generation++; this.opts.onPull(options); this.pulls ??= []; this.pulls.push(options); this.opts.onReveal(song, options); }
-    } }, reveals: 0,
+  const settle = () => new Promise((done) => setImmediate(done));
+  const fire = async () => { const [id, timer] = timers.entries().next().value; timers.delete(id); timer.fn(); await settle(); return timer.ms; };
+  const songs = [1, 2, 3].map((o) => ({ id: 'song' + o, t: 'Song ' + o, by: 'Artist', o, s: 0, v: 7 }));
+  // The dial: a spin lands when the test says so, or at once.
+  const desk = {
+    on: {}, index: 0, spins: 0, hold: false, engrave(band) { this.band = band; }, level() {}, flood() {}, focusHub() {}, brake() {},
+    hub(label, press) { this.label = label; this.press = press; },
+    spinTo(index) { this.spins++; this.index = index; this.on.tick(index, 0); if (!this.hold) return Promise.resolve(index); return new Promise((land) => { this.finish = () => land(index); }); },
+    land() { this.finish?.(); }, cancel() {}, goTo(index) { this.index = index; }, follow(index) { this.index = index; },
   };
-  const stub = (key, names) => `data:text/javascript,${encodeURIComponent(names.map((name) => `export const ${name}=globalThis.popHarness.${key}.${name};`).join(''))}`;
+  const p = { plays: [], cues: [], stops: 0, pauses: 0, play(id, token) { this.plays.push({ id, token }); }, cue(id, token) { this.cues.push({ id, token }); }, stop() { this.stops++; }, pause() { this.pauses++; },
+    showAutoPaused(resume) { this.resume = resume; }, clearAutoPaused() { this.resume = null; } };
   try {
-    const appUrl = new URL('./src/app.js', import.meta.url);
-    const stubs = {
-      './game.js': ['game', Object.keys(h.game)], './cards.js': ['cards', Object.keys(h.cards)],
-      './player.js': ['player', ['createPlayer']], './roulette.js': ['roulette', ['createRoulette', 'configureAutoplay']],
-      './shell.js': ['shell', ['renderShell']],
-      '../../src/pull-machine.js': ['pull', ['PullMachine']], '../../src/sound.js': ['sound', ['Sound']],
-      '../../src/passport.js': ['passport', ['report', 'loadSets', 'checkSets']], '../../src/toast.js': ['toast', ['showToast']],
-    };
-    const source = (await readFile(appUrl, 'utf8')).replace(/from '(\.[^']+)'/g, (_, path) => {
-      const stubbed = stubs[path];
-      return 'from ' + JSON.stringify(stubbed ? stub(stubbed[0], stubbed[1]) : new URL(path, appUrl).href);
+    mode.mount(section, {
+      config: { storage: 'test', chartMethod: 'Method.' },
+      top: songs, updated: 'today', win: () => true, sound: { chime() {} }, desk: () => desk,
+      createPlayer: (host, callbacks) => Object.assign(p, { callbacks }),
     });
-    const app = await import(`data:text/javascript,${encodeURIComponent(source)}`);
-    await app.start({
-      side: 'pop', label: 'Pop', noun: 'artist', storage: 'test', deck: 'all', deckNote: '', chartMethod: 'Method.',
-      pool: () => [], statStrip: (s) => [{ label: 'Views', value: '1' }, { label: 'Score', value: '' }],
-    });
-    const p = players[0], m = h.machine;
-    chartAuto.checked = true; chartAuto.listeners.change();
-    assert.equal(p.plays.length, 1);
-    p.callbacks.onEnd(p.plays.at(-1).token);
+    mode.resume(null);
+    const press = async () => { desk.press(); await settle(); if (desk.label === 'Skip') { desk.press(); await settle(); } };
+    const look = async () => { await settle(); if (desk.label === 'Skip') await fire(); }; // the moment a result stands before its video
+    const end = () => p.callbacks.onEnd(p.plays.at(-1).token);
+    assert.equal(p.plays.length, 0, 'opening the mode is silent');
+    autoInput.checked = true; autoInput.listeners.change(); await look();
+    assert.equal(p.plays.length, 1, 'keep playing starts with a first song');
+    end();
     assert.equal(timers.size, 1);
-    m.pull(); // manual Skip invalidates the pending advance
+    await press(); // a pick by hand takes the place of the one that was coming
     assert.equal(timers.size, 0);
-    p.callbacks.onEnd(p.plays.at(-1).token);
-    doc.hidden = true;
-    const beforeRafs = rafs, beforeReveals = h.reveals;
-    assert.equal(fire(), 1200);
-    assert.deepEqual(m.pulls.at(-1), { short: true, immediate: true });
-    assert.equal(rafs, beforeRafs); assert.equal(h.reveals, beforeReveals + 1);
-    doc.hidden = false;
+    assert.equal(p.plays.length, 2);
+    // A hidden tab: the next one waits, and comes once when the visitor returns.
+    end();
+    setTab(true);
+    const spins = desk.spins;
+    assert.equal(await fire(), 1200);
+    assert.equal(desk.spins, spins, 'nothing is picked or played in a hidden tab');
+    setTab(false); await look();
+    assert.equal(desk.spins, spins + 1);
+    setTab(true); setTab(false); await settle();
+    assert.equal(desk.spins, spins + 1);
     for (let i = 0; i < 3; i++) {
       p.callbacks.onFail(p.plays.at(-1).token);
-      if (i < 2) assert.equal(fire(), 4000);
+      assert.match(get('#topAnnounce').textContent, /^No\. \d, Song \d by Artist/);
+      assert.doesNotMatch(get('#topAnnounce').textContent, /playing/i, 'a video that failed is not said to play');
+      if (i < 2) { assert.equal(await fire(), 4000); await look(); }
     }
-    assert.equal(chartAuto.nextElementSibling.textContent, 'paused');
-    assert.equal(typeof p.resume, 'function'); p.resume();
-    assert.equal(chartAuto.nextElementSibling.textContent, 'on');
-    p.callbacks.onEnd(p.plays.at(-1).token);
+    assert.equal(typeof p.resume, 'function', 'three in a row that do not play: it stops');
+    p.resume(); await look();
+    assert.equal(p.resume, null);
+    // Leaving the mode: nothing that was coming survives, the video is paused and kept, and it can still lead to the next one.
+    end();
     assert.equal(timers.size, 1);
-    rouletteMode.click(); assert.equal(timers.size, 0);
-    const count = p.plays.length;
-    topMode.click(); assert.equal(p.plays.length, count);
-    // Result block: stats strip drops empty stats, Next walks the chart and wraps, Pull from is remembered.
-    topMode.click(); // back on Top 100 (the pull above plays song 1 first)
-    m.pull();
+    const [count, stops, pauses] = [p.plays.length, p.stops, p.pauses];
+    section.hidden = true; mode.stop();
+    assert.equal(timers.size, 0);
+    assert.equal(p.stops, stops, 'the video is kept');
+    assert.ok(p.pauses > pauses);
+    section.hidden = false; mode.resume(null); await settle();
+    assert.equal(p.plays.length, count, 'and nothing starts on return');
+    p.callbacks.onPlay(p.plays.at(-1).token); end();
+    assert.equal(timers.size, 0, 'an attempt that led to an advance once does not do so again');
+    await press();
+    section.hidden = true; mode.stop(); section.hidden = false; mode.resume(null);
+    p.callbacks.onPlay(p.plays.at(-1).token); end();
+    assert.equal(timers.size, 1, 'a video resumed by the visitor still leads to the next one');
+    await fire(); await look();
+    // Leaving in the middle of a pick: it ends unseen, and its video waits without a sound.
+    desk.hold = true; desk.press(); await settle();
+    section.hidden = true; mode.stop(); await settle();
+    assert.equal(p.cues.length, 1);
+    section.hidden = false; mode.resume(null); desk.hold = false;
+    assert.equal(desk.label, 'Pick another');
+    // The result: a number nobody has counted (0 streams) is left out, Next walks the chart and comes round, the range is remembered.
     const strip = get('#tStats');
-    assert.equal(strip.hidden, false); assert.equal(strip.children.length, 1);
-    assert.match(get('#tNext').textContent, /^Next: #2 Song 2$/);
-    get('#tNext').click(); assert.equal(p.plays.at(-1).id, 'song2');
-    get('#tNext').click(); assert.match(get('#tNext').textContent, /^Next: #1 Song 1$/);
-    assert.equal(p.plays.at(-1).id, 'song3');
-    get('#tNext').click(); assert.equal(p.plays.at(-1).id, 'song1'); // wraps
-    const stops = p.stops;
+    assert.equal(strip.hidden, false); assert.deepEqual(strip.children.map((group) => group.children.map((node) => node.children[0])), [['Video views', '7']]);
+    get('#chart').children[0].children[0]?.click();
+    const walk = () => { get('#tNext').click(); return p.plays.at(-1).id; };
+    while (walk() !== 'song3');
+    const words = (node) => (typeof node === 'string' ? node : node.textContent || node.children.map(words).join(''));
+    assert.equal(words(get('#tNext')), 'Next: Song 1');
+    assert.equal(walk(), 'song1', 'round again');
     get('#r10').click();
-    assert.equal(stored['test.range'], '10'); assert.equal(m.pool.length, 3);
-    assert.equal(p.stops, stops, 'changing the range leaves the playing video alone');
+    assert.equal(stored['test.range'], '10'); assert.equal(desk.band.count, 3);
+    assert.equal(p.stops, 0, 'only a new song replaces the video');
+    // "Surprise me" picks once and leaves the address.
+    const before = desk.spins;
+    mode.resume('surprise'); await settle();
+    assert.equal(desk.spins, before + 1);
+    assert.deepEqual(replaced, ['#top100']);
   } finally {
     globalThis.setTimeout = originalSet; globalThis.clearTimeout = originalClear;
   }

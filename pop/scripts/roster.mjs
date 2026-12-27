@@ -25,6 +25,8 @@ export const BANDS = {
   'The Corrs': { spid: '1VbWUxZTRNY2gw3qZ1tg9W' },
   'Miami Sound Machine': { spid: '18xgcedCGxFbqLbIQn5R8F' },
   RBD: {},
+  '*NSYNC': {},
+  'Måneskin': {},
 };
 
 const P = 'person', G = 'group';
@@ -196,13 +198,63 @@ export const ROSTER = [
   ['Gracie Abrams', 'Gracie Abrams', {}],
   ['Teddy Swims', 'Teddy Swims', {}],
   ['RAYE', 'Raye', {}],
+  // Added in December 2026: an official video with 50 million views, or 20 million if it came out since January 2025
+  ['Justin Timberlake', 'Justin Timberlake', { bands: ['*NSYNC'] }],
+  ['Chris Brown', 'Chris Brown', {}],
+  ['Kanye West', 'Kanye West', {}],
+  ['Flo Rida', 'Flo Rida', {}],
+  ['Nelly', 'Nelly', {}],
+  ['Alex Warren', 'Alex Warren', {}],
+  ['sombr', 'Sombr', {}],
+  ['Olivia Dean', 'Olivia Dean', {}],
+  ['Lola Young', 'Lola Young (singer)', {}],
+  ['Gigi Perez', 'Gigi Perez', {}],
+  ['Myles Smith', 'Myles Smith', {}],
+  ['Doechii', 'Doechii', {}],
+  ['Damiano David', 'Damiano David', { bands: ['Måneskin'] }],
+  ['Shaboozey', 'Shaboozey', {}],
+  ['Morgan Wallen', 'Morgan Wallen', {}],
+  ['Jessie Murph', 'Jessie Murph', {}],
+  ['Ella Langley', 'Ella Langley', {}],
+  ['Zach Bryan', 'Zach Bryan', {}],
+  ['Addison Rae', 'Addison Rae', {}],
+  ['Kehlani', 'Kehlani', {}],
+  ['Tame Impala', 'Tame Impala', {}],
+  ['Rema', 'Rema (musician)', {}],
+  ['Central Cee', 'Central Cee', {}],
+  ['Dave', 'Dave (rapper)', { spotify: 'Dave' }],
+  ['Reik', 'Reik', { kind: G, latin: 1 }],
+  ['CNCO', 'CNCO', { kind: G, latin: 1 }],
+  ['Xavi', 'Xavi (singer)', { latin: 1 }],
+  ['Beéle', 'Beéle', { latin: 1 }],
+  ['Kapo', 'Kapo (singer)', { latin: 1 }],
+  ['Blessd', 'Blessd', { latin: 1 }],
+  ['Ryan Castro', 'Ryan Castro', { latin: 1 }],
+  ['Ovy On The Drums', 'Ovy on the Drums', { latin: 1 }],
+  ['Emilia', 'Emilia Mernes', { latin: 1 }],
+  ['Cazzu', 'Cazzu', { latin: 1 }],
+  ['Omar Courtz', 'Omar Courtz', { latin: 1 }],
+  ['Jombriel', 'Jombriel', { latin: 1 }],
+  ['Carín León', 'Carín León', { latin: 1 }],
+  ['Tito Double P', 'Tito Double P', { latin: 1 }],
+  ['Junior H', 'Junior H', { latin: 1 }],
+  ['Netón Vega', 'Netón Vega', { latin: 1 }],
+  ['Gabito Ballesteros', 'Gabito Ballesteros', { latin: 1 }],
+  ['Óscar Maydon', 'Óscar Maydon', { latin: 1 }],
+  ['Luis R Conriquez', 'Luis R. Conriquez', { latin: 1 }],
+  ['Noah Kahan', 'Noah Kahan', {}],
+  ['Trueno', 'Trueno (rapper)', { latin: 1 }],
+  ['Milo J', 'Milo J', { latin: 1 }],
+  ['FloyyMenor', 'FloyyMenor', { latin: 1 }],
+  ['Cris MJ', 'Cris MJ', { latin: 1 }],
+  ['Eslabon Armado', 'Eslabon Armado', { kind: G, latin: 1 }],
 ].map(entry);
 
 function entry([name, wiki, o]) {
   return { name, wiki, kind: o.kind || P, bands: o.bands || [], latin: !!o.latin, spotify: o.spotify, spid: o.spid, yt: o.yt };
 }
 
-// Bias Roulette: extra artists that are not in the main roster above (same format).
+// The names of BIAS (below) that ROSTER does not have, in the same format. Not a lesser list: every script reads ALL.
 // spid pins a Spotify artist id for acts outside kworb's top-3000 list.
 export const BIAS_EXTRA = [
   ['Madonna', 'Madonna', {}],
@@ -292,7 +344,7 @@ export const BIAS = [
   'Vanessa Carlton', 'Fifth Harmony', 'Tate McRae',
 ];
 
-// Every artist card: main roster first, then the bias-only artists.
+// Every artist card. All of them are on the wheel.
 export const ALL = [...ROSTER, ...BIAS_EXTRA];
 
 // Songs led by a roster act that belong to another genre (roster act only nominally lead

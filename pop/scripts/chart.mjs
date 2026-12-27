@@ -1,12 +1,13 @@
-// Builds data/data.json: every roster act's songs (Spotify totals across versions, lead
-// credits only) matched to an official MV (YouTube views), scored and ranked.
+// Builds data/data.json from the song list data/catalog.json: Spotify totals across versions (lead
+// credits only) and YouTube views from kworb.net give the score, the rank and the artists' wheels.
 //   node scripts/chart.mjs [--fresh]
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { safeFetch } from '../../scripts/safe-fetch.mjs';
-import { escapeRegExp, requestHash } from '../../scripts/safe-text.mjs';
-import { getText, decode, fold, key, cleanTitle, num, writeJSON, readJSON, sleep, CACHE } from './lib.mjs';
-import { ROSTER, ALL, BIAS, BANDS, EXCLUDE, EXTRA_VIDEOS, BAD_VIDEOS } from './roster.mjs';
+// Every song of the catalog is in the result. Songs kworb knows and the catalog lacks are printed.
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { ROOT, getText, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
+import { decodeHtml } from '../../scripts/safe-text.mjs';
+import { ALL, BIAS, BANDS, EXCLUDE, EXTRA_VIDEOS, BAD_VIDEOS } from './roster.mjs';
+import { newVideos, readCatalog, readChannels, readRetired, readVideos, writeCatalog, writeVideos, problems, round3, score, songKey, wheels } from './catalog.mjs';
 
 const K = 'https://kworb.net';
 const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, '');
@@ -14,10 +15,10 @@ const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, '');
 // ---- 1. kworb directories: Spotify artist ids, YouTube artist slugs ----
 const spIds = new Map();
 for (const m of (await getText(`${K}/spotify/artists.html`)).matchAll(/artist\/([A-Za-z0-9]{22})_songs\.html">([^<]+)</g))
-  if (!spIds.has(nameKey(decode(m[2])))) spIds.set(nameKey(decode(m[2])), m[1]);
+  if (!spIds.has(nameKey(decodeHtml(m[2])))) spIds.set(nameKey(decodeHtml(m[2])), m[1]);
 const ytSlugs = new Map();
 for (const m of (await getText(`${K}/youtube/archive.html`)).matchAll(/href="artist\/([^".]+)\.html">([^<]+)</g))
-  ytSlugs.set(nameKey(decode(m[2])), m[1]);
+  ytSlugs.set(nameKey(decodeHtml(m[2])), m[1]);
 
 // ---- 2. Acts: solo persons, groups and bands ----
 const acts = [];
@@ -28,8 +29,14 @@ for (const [name, o] of Object.entries(BANDS)) {
   else acts.push({ name, spotify: o.spotify || name, spid: o.spid, yt: o.yt, latin: false, isBand: true });
 }
 for (const r of ALL) for (const b of r.bands) if (r.latin) acts.find((a) => a.name === b).latin = true;
-const allNames = new Set(ALL.map((r) => r.name));
-for (const n of BIAS) if (!allNames.has(n)) throw new Error(`BIAS name not in roster: ${n}`);
+const actNames = new Set(acts.map((a) => a.name));
+const catalog = await readCatalog(), channels = await readChannels(), retired = await readRetired(), videos = await readVideos();
+const left = new Set(retired.map((r) => r.id)); // these videos do not come back
+const bands = Object.fromEntries(ALL.map((r) => [r.name, r.bands]));
+const wrong = problems(catalog, actNames, { channels, retired, bands, videos });
+if (wrong.length) throw new Error(`data/catalog.json:\n  ${wrong.join('\n  ')}`);
+const unknown = catalog.songs.filter((s) => !videos[s.id][1]).length;
+if (unknown) console.warn(`${unknown} videos have no length in data/videos.json: nothing says they are not too short or too long`);
 
 const REJECT = /\b(audio|lyrics?|letra|visuali[sz]er|teaser|trailer|dance practice|practice|live|en vivo|ao vivo|fan ?made|reaction|8d|karaoke|instrumental|slowed|sped up|cover|shorts|rehearsal|behind the scenes|making of|concert|tour|vertical|color coded|acoustic|official audio|animated|dance video|choreography|commentary|interview|documentary|full album|mashup|stadium|anniversary|fan edition|weekends with|unplugged|mtv|grammys?|awards|festival|glastonbury|coachella|snl|tiny desk|tiktok|compilation|speed up|sessions?|coke studio|relief|premios?|vevo presents|acustic[oa]|stripped|asl)\b/;
 
@@ -60,14 +67,18 @@ const missing = [];
 for (const a of acts) {
   const id = a.spotify && (a.spid || spIds.get(nameKey(a.spotify)));
   const slug = a.yt || ytSlugs.get(nameKey(a.name)) || nameKey(a.name);
-  if (!id) { if (a.spotify) missing.push(`spotify:${a.name}`); a.songs = []; } else {
+  a.songs = [];
+  a.streams = new Map();
+  if (!id) { if (a.spotify) missing.push(`spotify:${a.name}`); } else {
     const html = (await getText(`${K}/spotify/artist/${id}_songs.html`)) || '';
     if (!html) missing.push(`spotify page:${a.name} (${id})`);
     const groups = new Map();
     for (const m of html.matchAll(/<td class="text"><div>(\* )?<a href="https:\/\/open\.spotify\.com\/track\/[^"]+"[^>]*>([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g)) {
       if (m[1]) continue; // featured only: never credit to this act
-      const title = decode(m[2]), k = key(title), s = num(m[3]);
-      if (!k || EXCLUDE.has(`${a.name}|${k}`)) continue;
+      const title = decodeHtml(m[2]), k = key(title), s = num(m[3]);
+      if (!k) continue;
+      a.streams.set(k, (a.streams.get(k) || 0) + s);
+      if (EXCLUDE.has(`${a.name}|${k}`)) continue;
       const g = groups.get(k) || { k, title: cleanTitle(title), best: 0, s: 0 };
       g.s += s;
       if (s > g.best) { g.best = s; g.title = cleanTitle(title); }
@@ -81,16 +92,16 @@ for (const a of acts) {
   if (!yt) missing.push(`youtube:${a.name} (${slug})`);
   a.videos = [];
   for (const m of (yt || '').matchAll(/href="\.\.\/video\/([\w-]{11})\.html">([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g)) {
-    const v = { id: m[1], title: decode(m[2]), views: num(m[3]) };
+    const v = { id: m[1], title: decodeHtml(m[2]), views: num(m[3]) };
     a.videos.push(v);
     if (!allVideos.has(v.id) || allVideos.get(v.id).views < v.views) allVideos.set(v.id, v);
   }
 }
 for (const m of (await getText(K + '/youtube/topvideos.html')).matchAll(/href="video\/([\w-]{11})\.html">([^<]+)<\/a><\/div><\/td><td>([\d,]+)</g))
-  if (!allVideos.has(m[1])) allVideos.set(m[1], { id: m[1], title: decode(m[2]), views: num(m[3]) });
+  if (!allVideos.has(m[1])) allVideos.set(m[1], { id: m[1], title: decodeHtml(m[2]), views: num(m[3]) });
 if (missing.length) console.warn('Missing pages:', missing.join(', '));
 
-// ---- 3. Match each song to its MV ----
+// ---- 3. Songs kworb has an MV for and the catalog lacks ----
 const vids = [...allVideos.values()];
 function findVideo(a, g) {
   const extra = EXTRA_VIDEOS[`${a.name}|${g.k}`];
@@ -109,131 +120,31 @@ function featured(title, a) {
   const ft = rest.join(' - ').match(/\b(?:ft|feat|featuring)\b\.?\s(.*)/);
   return !!ft && ft[1].includes(n);
 }
-/** Best official MV for a song: verified channel first, then views. */
+/** Best official MV for a song: the one with the most views. */
 function pickBest(pool, g, a) {
   let best = null;
-  const rank = (v) => (v.verified ? 1 : 0);
   for (const v of pool) {
-    if (BAD_VIDEOS.has(v.id) || rejected(v.title, g.k) || featured(v.title, a)) continue;
+    if (BAD_VIDEOS.has(v.id) || left.has(v.id) || rejected(v.title, g.k) || featured(v.title, a)) continue;
     // A remix video is not the song's MV (unless the song is the remix).
     if (/\bremix\b/i.test(v.title) && !g.k.includes('remix')) continue;
-    // Search hits with far fewer views than the song's streams are re-uploads, not the official MV.
-    if (v.src === 'search' && v.views < Math.max(1e5, g.s / 500)) continue;
     if (!(v.keys ??= videoKeys(v.title, actNameKeys)).includes(g.k)) continue;
-    if (!best || rank(v) > rank(best) || (rank(v) === rank(best) && v.views > best.views)) best = v;
+    if (!best || v.views > best.views) best = v;
   }
   return best;
 }
-/** Fallback for songs kworb has no MV for: YouTube search "<act> <song> official music video". */
-function ytSearch(a, g) { return ytQuery(a, `${a.name} ${g.title} official music video`); }
-async function ytQuery(a, query) {
-  const q = encodeURIComponent(query);
-  const url = `https://www.youtube.com/results?search_query=${q}&hl=en&gl=US`;
-  let html = await getText(url, { delay: 400 });
-  // YouTube serves some result pages in a newer layout with no videoRenderer entries: ask again.
-  for (let i = 0; i < 3 && html && !html.includes('"videoRenderer"') && html.includes('"lockupViewModel"'); i++) html = await getText(url, { delay: 1500, force: true });
-  const ak = fold(a.name).replace(/[^a-z0-9]+/g, '');
-  const str = (re, s) => { const m = s.match(re); return m ? JSON.parse(`"${m[1]}"`) : ''; };
-  const out = [];
-  for (const chunk of (html || '').split('"videoRenderer":{"videoId":"').slice(1, 12)) {
-    const head = chunk.split('"lengthText"')[0];
-    const title = str(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/, chunk);
-    const channel = str(/"ownerText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/, chunk);
-    const views = num((chunk.match(/"viewCountText":\{"simpleText":"([\d,]+) views"/) || [])[1] || 0);
-    if (!title || !views) continue;
-    // Official uploads only: the artist's own channel or VEVO, never "- Topic" art tracks or fan channels,
-    // and the title must name the artist (art tracks are titled with the song alone).
-    const chk = fold(channel).replace(/[^a-z0-9]+/g, '');
-    if (!chk.includes(ak) || / - topic$/i.test(channel) || /fan/.test(chk.replace(ak, ''))) continue; // "ArtistFans", "Artist Fanpage"
-    if (!fold(title).replace(/[^a-z0-9]+/g, '').includes(ak)) continue;
-    // The artist's own channel may title MVs "Artist - Song" with no "official".
-    const own = [ak, ak + 'vevo', ak + 'official', 'official' + ak].includes(chk);
-    if (!own && !/official|oficial|video|\bmv\b/i.test(title)) continue;
-    if (/\b(parody|legendado|subtitulad[oa]|traducid[oa]|tradu[cç][aã]o|spoken word|tonight show|fallon|kimmel|snl|late show|bbc|vevo dscvr|vevo lift|1 hour|extended)\b/i.test(title)) continue;
-    out.push({ id: chunk.slice(0, 11), title, views, channel, src: 'search', verified: /BADGE_STYLE_TYPE_VERIFIED/.test(head) || /BADGE_STYLE_TYPE_VERIFIED/.test(chunk.slice(0, 4000)) });
-  }
-  return out;
-}
 
-// Acts kworb has no Spotify page for: songs come from their official MVs alone (streams unknown, shown as —).
-for (const a of acts.filter((x) => x.spotify && !x.songs.length)) {
-  const ak = key(a.name);
-  a.videos.push(...(await ytQuery(a, `${a.name} official music video`).catch(() => [])));
-  const groups = new Map();
-  for (const v of [...a.videos].sort((x, y) => y.views - x.views)) {
-    const k = (v.keys ??= videoKeys(v.title, actNameKeys)).find((x) => x && x !== ak);
-    if (!k || v.views < 150e3 || groups.has(k) || rejected(v.title, k) || EXCLUDE.has(`${a.name}|${k}`)) continue;
-    const bare = v.title.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s*[([][^)\]]*[)\]]/g, ' ').replace(FEAT, ' ');
-    const q = bare.match(/(?:^|\s)['"]([^'"]{1,80})['"](?=$|[\s,|.!-])/);
-    const part = q ? q[1] : bare.split(/\s*[-–—|:]\s+|\s+[-–—]|[-–—]\s+/).find((p) => key(p) === k);
-    const named = (part || k).replace(new RegExp(`^\\s*${escapeRegExp(a.name)}\\s*[-–—:|]\\s*`, 'i'), ''); // "Artist-Song" with no spaces
-    groups.set(k, { k, title: cleanTitle(named), s: 0, yt: true });
-  }
-  a.songs = [...groups.values()].slice(0, 8);
-  console.log(`YouTube-only songs for ${a.name}: ${a.songs.map((g) => g.title).join(' / ') || 'none'}`);
-}
-
-const byVideo = new Map();
-const unmatched = [];
-// Search YouTube (6 at a time) for big songs kworb has no MV for.
-const found = new Map();
-const need = [];
+const byId = new Map(catalog.songs.map((s) => [s.id, s]));
+const has = new Set(catalog.songs.flatMap((s) => [s.by, ...(s.with || [])].map((a) => songKey({ by: a, t: s.t }))));
+const lacking = [];
 for (const a of acts) for (const g of a.songs) {
+  if (has.has(`${a.name}|${g.k}`)) continue;
   const v = findVideo(a, g);
-  if (v) found.set(g, v); else if (g.s >= 300e6) need.push([a, g]);
+  if (v && !byId.has(v.id)) lacking.push({ act: a.name, key: g.k, title: g.title, streams: g.s, id: v.id, views: v.views, video: v.title });
 }
-// Acts with few kworb MVs (smaller or older artists): also search their next biggest songs.
-for (const a of acts) {
-  const have = a.songs.filter((g) => found.has(g)).length;
-  if (have >= 6) continue;
-  const more = a.songs.filter((g) => !found.has(g) && g.s < 300e6 && g.s >= 2e6).sort((x, y) => y.s - x.s).slice(0, 8 - have);
-  for (const g of more) need.push([a, g]);
-}
-console.log(`searching YouTube for ${need.length} songs…`);
-for (let i = 0; i < need.length; i += 6)
-  await Promise.all(need.slice(i, i + 6).map(async ([a, g]) => {
-    const v = pickBest(await ytSearch(a, g).catch(() => []), g, a);
-    if (v) found.set(g, v);
-  }));
-for (const a of acts) for (const g of a.songs) {
-  const v = found.get(g);
-  if (!v) { if (g.s >= 1e9) unmatched.push(`${a.name}|${g.k}  "${g.title}"  ${(g.s / 1e9).toFixed(2)}B streams`); continue; }
-  if (v.title === '(manual)' && !v.views) v.views = await ytViews(v.id); // an EXTRA_VIDEOS id kworb does not list
-  const song = { id: v.id, t: g.title, by: a.name, s: g.s, v: v.views, vt: v.title, ch: v.channel, src: v.src, ver: v.verified, latin: a.latin, band: a.isBand };
-  const prev = byVideo.get(v.id);
-  if (!prev) { byVideo.set(v.id, song); continue; }
-  if (prev.by === a.name) { prev.s += song.s; continue; } // two Spotify keys, one song
-  if (key(prev.t) !== key(song.t)) { // one video, two different songs: keep the bigger
-    console.warn(`video ${v.id} claimed by "${prev.t}" and "${song.t}"`);
-    if (song.s > prev.s) byVideo.set(v.id, song);
-    continue;
-  }
-  // Same song credited to two acts (A & B): lead = the name that comes first in the MV title.
-  const ft = fold(v.title), pos = (n) => { const i = ft.indexOf(fold(n)); return i < 0 ? 1e9 : i; };
-  if (pos(a.name) < pos(prev.by)) byVideo.set(v.id, { ...song, s: Math.max(song.s, prev.s) });
-  else prev.s = Math.max(prev.s, song.s);
-}
+await writeJSON('.cache/lacking.json', lacking);
 
 // ---- 3b. Newest official MV per artist (data/latest.json, written by scripts/latest.mjs) ----
-// Each one is always on its artist's wheel. A song kworb does not list gets streams 0 and its
-// YouTube view count, like the YouTube-only songs above.
-const latest = await readJSON('data/latest.json').catch(() => ({}));
-async function ytViews(id) {
-  const url = `https://www.youtube.com/watch?v=${id}`;
-  const file = `${CACHE}/${requestHash(url)}.txt`;
-  if (existsSync(file)) return Number(await readFile(file, 'utf8'));
-  for (let attempt = 0; attempt < 3; attempt++) {
-    await sleep(300 * (attempt + 1));
-    try {
-      const r = await safeFetch(url, {
-        hosts: ['www.youtube.com'], headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en' },
-      });
-      const n = num(((await r.text()).match(/"viewCount":"(\d+)"/) || [])[1] || 0);
-      if (n) { await mkdir(CACHE, { recursive: true }); await writeFile(file, String(n)); return n; }
-    } catch { /* try again */ }
-  }
-  return 0;
-}
+// One that the catalog lacks is added to it, unless the same song is there under another video or the channel is not accepted.
 /** Song title out of an MV title: the quoted part, else what is left after the act name and "Official Music Video". */
 function songTitleOf(title, names) {
   const t = title.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
@@ -250,72 +161,48 @@ function songTitleOf(title, names) {
     .filter((p) => !nameKeys.has(key(p)) && !/^(official )?(music )?video$|^official mv$/i.test(p));
   return cleanTitle(parts[0] || rest.trim() || title);
 }
-const mustHave = new Map(); // artist name -> video id that has to be on the wheel
+const accepted = new Set(channels.map((c) => c.at));
+const latest = await readJSON('data/latest.json').catch(() => ({}));
+let added = 0;
 for (const r of ALL) {
   const l = latest[r.name];
-  if (!l?.id) continue;
-  const ft = fold(l.title);
-  const by = r.name; // a soloist only gets an MV credited to the soloist, never the band's
-  const prev = byVideo.get(l.id);
-  // The same song under another video id is not added a second time.
-  const t0 = songTitleOf(l.title, [r.name]);
-  const twin0 = !prev && [...byVideo.values()].find((x) => x.id !== l.id && (x.by === by || (r.kind !== 'group' ? r.bands : []).includes(x.by)) && key(x.t) === key(t0));
-  if (twin0) { console.warn(`latest MV ${l.id} "${t0}" (${r.name}) skipped: same song as ${twin0.id}`); continue; }
-  mustHave.set(r.name, l.id);
-  if (prev) { // already scored (or added for another act): it only needs its wheel place
-    // A duet found for two acts is credited to the name that comes first in the MV title.
-    const pos = (n) => { const i = ft.indexOf(fold(n)); return i < 0 ? 1e9 : i; };
-    if (prev.fresh && prev.by !== by && pos(by) < pos(prev.by)) Object.assign(prev, { by, latin: acts.find((x) => x.name === by).latin, band: acts.find((x) => x.name === by).isBand });
-    continue;
-  }
-  const a = acts.find((x) => x.name === by);
-  // `views` in latest.json is a fallback for when YouTube refuses the watch page.
-  const views = allVideos.get(l.id)?.views || (await ytViews(l.id)) || l.views || 0;
-  if (!views) console.warn(`no view count for latest MV ${l.id} (${r.name})`);
-  const t = t0;
-  byVideo.set(l.id, { id: l.id, t, by, s: 0, v: views, vt: l.title, ch: l.channel, src: 'latest', ver: false, latin: a.latin, band: a.isBand, fresh: true });
-  console.log(`latest MV added: ${by} | ${t} | ${l.published} | ${l.id} | ${views} views`);
+  if (!l?.id || byId.has(l.id) || left.has(l.id)) continue;
+  const said = await getText(`https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${l.id}`, { json: true }).catch(() => null);
+  const at = said && decodeURIComponent(JSON.parse(said).author_url).replace(/^https?:\/\/www\.youtube\.com\//, '');
+  if (!accepted.has(at)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" at ${at} is not in data/channels.json`); continue; }
+  const song = { id: l.id, t: songTitleOf(l.title, [r.name]), by: r.name, y: Number(l.published?.slice(0, 4)), up: l.published, kind: 'mv', ch: l.channel, v: l.views };
+  if ([r.name, ...r.bands].some((by) => has.has(songKey({ by, t: song.t })))) { console.warn(`latest MV ${l.id} "${song.t}" (${r.name}) skipped: the catalog has the song`); continue; }
+  videos[l.id] = [l.title, null, at];
+  catalog.songs.push(song); byId.set(l.id, song); has.add(songKey(song)); added++;
+  console.log(`latest MV added: ${r.name} | ${song.t} | ${l.published} | ${l.id}`);
 }
+if (added) { await writeCatalog(catalog); await writeVideos(videos); }
+await writeFile(join(ROOT, 'src/new-videos.js'), newVideos(retired));
 
-// ---- 4. Score, rank, and keep what the game needs ----
-const songs = [...byVideo.values()];
-for (const s of songs) s.score = (s.s + s.v) / 2;
-songs.sort((x, y) => y.score - x.score);
-songs.forEach((s, i) => (s.o = i + 1));
-
-const actSongs = new Map(acts.map((a) => [a.name, []]));
-for (const s of songs) actSongs.get(s.by).push(s);
-const PER_ACT = 15;
-const keep = new Set(songs.filter((s) => s.o <= 100).map((s) => s.id));
-for (const list of actSongs.values()) list.slice(0, PER_ACT).forEach((s) => keep.add(s.id));
-for (const id of mustHave.values()) keep.add(id);
-
-const mainNames = new Set(ROSTER.map((r) => r.name));
+// ---- 4. Score, rank, and write what the game needs ----
+const byName = new Map(acts.map((a) => [a.name, a]));
+const rows = score(catalog.songs, {
+  streams: (act, k) => byName.get(act).streams.get(k) || 0,
+  views: (id) => allVideos.get(id)?.views || 0,
+});
+const cards = new Map(wheels(rows, ALL).map((w) => [w.name, w]));
 const artists = ALL.map((r) => {
-  const solo = r.kind === 'group' ? [] : actSongs.get(r.name);
-  const band = r.kind === 'group' ? actSongs.get(r.name) : r.bands.flatMap((b) => actSongs.get(b));
-  // The newest-MV songs (no streams) do not count towards Power.
-  const weight = solo.filter((s) => !s.fresh).reduce((t, s) => t + s.score, 0) + band.filter((s) => !s.fresh).reduce((t, s) => t + s.score, 0) / (r.kind === 'group' ? 1 : 3);
-  const pool = [...solo, ...band].filter((s) => keep.has(s.id)).sort((x, y) => x.o - y.o);
-  let top = pool.slice(0, 12);
-  const must = mustHave.get(r.name);
-  // The newest MV always makes the wheel; on a full wheel it takes the lowest-scored song's place.
-  if (must && !top.some((s) => s.id === must)) {
-    top = [...pool.slice(0, 11), byVideo.get(must)].sort((x, y) => x.o - y.o);
-    console.log(`wheel: ${r.name} lost "${pool[11]?.t ?? '(none, wheel not full)'}" for the newest MV`);
-  }
-  return { name: r.name, kind: r.kind, latin: r.latin, bands: r.bands, main: mainNames.has(r.name), bias: BIAS.indexOf(r.name) + 1, nBand: band.length, nSolo: solo.length, weight, songs: top.map((s) => s.id) };
+  const { weight, nBand, nSolo, songs } = cards.get(r.name);
+  return { name: r.name, kind: r.kind, latin: r.latin, bands: r.bands, main: true, bias: BIAS.indexOf(r.name) + 1, nBand, nSolo, weight, songs };
 });
 // Power 1-10 by rank: each step is a tenth of the artists (10 = top 10%).
 const order = [...artists].sort((x, y) => x.weight - y.weight);
 order.forEach((a, i) => { a.power = Math.min(10, 1 + Math.floor((10 * i) / order.length)); });
 artists.forEach((a) => delete a.weight);
 
-const out = songs.filter((s) => keep.has(s.id)).map(({ id, t, by, s, v, o, latin, band }) => ({ id, t, by, s, v, o, latin, band }));
-await writeJSON('.cache/matches.json', songs.map(({ id, t, by, o, vt, ch, src, ver, v }) => ({ o, id, t, by, vt, ch, src, ver, v })));
-const file = await writeJSON('data/data.json', { updated: new Date().toISOString().slice(0, 10), scored: songs.length, artists, songs: out });
+// `latin` and `band` are written only when true, numbers with three figures: the page shows no more.
+const songs = rows.map(({ id, t, by, s, v, o }) => {
+  const a = byName.get(by);
+  return { id, t, by, s: round3(s), v: round3(v), o, ...(a.latin && { latin: true }), ...(a.isBand && { band: true }) };
+});
+const file = await writeJSON('data/data.json', { updated: new Date().toISOString().slice(0, 10), scored: songs.length, artists, songs });
 
-console.log(`${songs.length} songs scored, ${out.length} kept, ${artists.length} artists -> ${file}`);
+console.log(`${songs.length} songs, ${artists.length} artists -> ${file}`);
 const empty = artists.filter((a) => a.songs.length < 3).map((a) => `${a.name}(${a.songs.length})`);
 if (empty.length) console.warn('Artists with < 3 songs:', empty.join(', '));
-if (unmatched.length) console.warn(`\nBig songs without an MV (add to EXTRA_VIDEOS):\n  ${unmatched.join('\n  ')}`);
+if (lacking.length) console.warn(`\n${lacking.length} songs with an MV on kworb that the catalog lacks (all in .cache/lacking.json), the biggest:\n  ${lacking.sort((x, y) => y.streams - x.streams).slice(0, 40).map((x) => `${x.act} | ${x.title} | ${x.id} | ${x.video}`).join('\n  ')}`);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import {
   parseSeedLine, songKey, extractInitialData, videosFromSearch, playability,
-  classify, score, trustLevel, knownNames,
+  classify, score, trustLevel, knownNames, orderCopies,
 } from '../scripts/lib.mjs';
 
 const fixture = name => readFile(new URL(`fixtures/${name}.html.txt`, import.meta.url), 'utf8');
@@ -24,6 +24,23 @@ test('seed fields, aliases, comments, and extensible registry kinds', () => {
   for (const bad of ['A | B', 'A | B | C | OP | year', 'A | B | C | MV | 2000', 'A | B | C | OP | 2000 | bad', '| B | C | OP | 2000']) {
     assert.throws(() => parseSeedLine(bad), /Invalid seed line/);
   }
+});
+
+test('a seed line can name its own videos, with or without other names of the song', () => {
+  const line = 'Vaundy | Tobu Toki | Daemons of the Shadow Realm | OP | 2026';
+  assert.deepEqual(parseSeedLine(`${line} | yt ARj1adoUoEU`).picked, ['ARj1adoUoEU']);
+  const both = parseSeedLine(`${line} | aka 飛ぶ時 | yt ARj1adoUoEU; abc-_123456`);
+  assert.deepEqual(both.aliases, ['飛ぶ時']);
+  assert.deepEqual(both.picked, ['ARj1adoUoEU', 'abc-_123456']);
+  assert.equal('picked' in parseSeedLine(line), false);
+  for (const bad of ['yt short', 'yt ARj1adoUoEU; ARj1adoUoEU', 'yt ARj1adoUoEU | aka 飛ぶ時', 'yt https://youtu.be/ARj1adoUoEU'])
+    assert.throws(() => parseSeedLine(`${line} | ${bad}`), /Invalid seed line/);
+});
+
+test('the copy with a saved card stays first, whatever ranks above it', () => {
+  const copies = [{ id: 'b', kind: 'creditless', source: 'official' }, { id: 'a', kind: 'mv', source: 'fan' }];
+  assert.deepEqual(orderCopies(copies).map(v => v.id), ['b', 'a']);
+  assert.deepEqual(orderCopies(copies, 'a').map(v => v.id), ['a', 'b']);
 });
 
 test('stable keys strip accents, collapse punctuation, and preserve artist/title boundary', () => {
@@ -70,7 +87,7 @@ test('playability distinguishes missing embed evidence from explicit denial', as
   assert.deepEqual(playability('<html>challenge</html>'), { status: 'UNKNOWN', embed: null, reason: 'Missing or malformed player response', parsed: false });
 });
 
-for (const term of ['AMV', 'cover', 'lyric', 'lyrics', 'nightcore', 'slowed', 'reverb', '1 hour', '10 hours', 'reaction', 'piano', 'guitar', 'drum', 'karaoke', 'instrumental', '8D', 'fanmade', 'fan made', 'edit', 'live', 'concert']) {
+for (const term of ['AMV', 'cover', 'lyric', 'lyrics', 'nightcore', 'slowed', 'reverb', '1 hour', '10 hours', 'reaction', 'piano', 'guitar', 'drum', 'karaoke', 'instrumental', '8D', 'fanmade', 'fan made', 'edit', 'live', 'concert', 'Official Choreography', 'Dance Practice']) {
   test(`rejects ${term}`, () => {
     assert.ok(classify({ ...video, title: `${video.title} ${term}` }, seed, channels).reject);
   });

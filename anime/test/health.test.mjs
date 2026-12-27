@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { healthEvidence, recordCheck, runHealth } from '../scripts/health.mjs';
 import { watchMetadata, fanEligible, copySource, classify, orderCopies, parseSeedLine } from '../scripts/lib.mjs';
 import { resolveSeed, runResolver, createPageLoader } from '../scripts/resolve.mjs';
+import { folder } from '../../tests/folder.mjs';
 
 const checked = '2026-11-17T00:00:00.000Z';
 const seed = parseSeedLine('Artist | Song | Show | OP | 2020');
@@ -146,7 +146,7 @@ test('strikes are cumulative across successes and unknown checks', () => {
 });
 
 async function sandbox(songs = [{ ...seed, videos: [copy(1)], video: copy(1), flag: null }]) {
-  const root = await mkdtemp(join(tmpdir(), 'anime-health-'));
+  const root = await folder('anime-health');
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
   const json = (name, data) => writeFile(join(root, 'data', name), `${JSON.stringify(data)}\n`, 'utf8');
   await Promise.all([json('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]), json('channels.json', channels),

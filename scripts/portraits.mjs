@@ -9,9 +9,11 @@
 // the app falls back to a music video still for them.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { safeFetch } from './safe-fetch.mjs';
+import { photoAuthor } from './photo-author.mjs';
+import { withoutTags } from './safe-text.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, '.cache', 'wiki');
@@ -27,11 +29,46 @@ const HINT = {};
 const TITLE = {
   'Park Jihoon': 'Park Ji-hoon', Hanni: 'Hanni (singer)', Haerin: 'Haerin', Miyeon: 'Miyeon',
   Mingyu: 'Mingyu', Eunkwang: 'Seo Eun-kwang', Woojin: 'Park Woo-jin',
+  // Soloists whose name is also a word or another artist's name.
+  DEAN: 'Dean (South Korean singer)', Jessi: 'Jessi (musician)', 'K.Will': 'K.Will', Loco: 'Loco (rapper)',
+  Crush: 'Crush (singer)', PSY: 'Psy', Punch: 'Punch (singer)', Yoonmirae: 'Yoon Mi-rae',
+  'CHO JUNG SEOK': 'Jo Jung-suk', Naul: 'Naul (singer)', Henry: 'Henry Lau',
+  // Members whose article has another spelling, or leaves the group out of its first lines.
+  Joshua: 'Joshua (American singer)', Jeonghan: 'Jeonghan', Wonwoo: 'Wonwoo', 'S.Coups': 'S.Coups',
+  Xiaojun: 'Xiaojun', Winwin: 'Winwin', Chenle: 'Chenle', 'Kang Min Hyuk': 'Kang Min-hyuk', Chanmi: 'Im Do-hwa',
+  Hyejeong: 'Shin Hye-jeong', Yoseob: 'Yang Yo-seob', 'Park Kyung': 'Park Kyung', 'Yoon Dujun': 'Yoon Doo-joon',
+  Sulli: 'Sulli', 'Jimin (AOA)': 'Shin Ji-min', 'Yuna (AOA)': 'Yuna (singer, born 1992)', 'Min (miss A)': 'Min (South Korean singer)',
+  'Soyeon (T-ARA)': 'Park So-yeon (singer)', 'Yeeun (Wonder Girls)': 'Park Ye-eun', 'Taeil (Block B)': 'Lee Tae-il',
+  'Yoo Yeonjung': 'Yoo Yeon-jung', Kangin: 'Kangin', 'Park Yu Chun': 'Park Yoo-chun', 'Audrey Nuna': 'Audrey Nuna',
+  'Rei Ami': 'Rei Ami', 'Lee Sung Jong': 'Lee Seong-jong', Sungyeol: 'Lee Sung-yeol', 'Jang Dong Woo': 'Jang Dong-woo',
+  Hyerin: 'Seo Hye-lin', Jeonghwa: 'Park Jeong-hwa', Minah: 'Bang Min-ah', 'Nam Woo Hyun': 'Nam Woo-hyun', Eunjung: 'Hahm Eun-jung',
+  Huta: 'Lee Min-hyuk (singer, born 1990)', Donghyun: 'Kim Dong-hyun (singer, born 1998)', Junkyu: 'Junkyu', Kun: 'Kun (singer)',
+};
+// Entries that are a whole group and whose article has another name than the roster's label.
+const ACT_TITLE = {
+  KARA: 'Kara (South Korean group)', 'Brave Girls': 'BB Girls', PENTAGON: 'Pentagon (South Korean band)', KARD: 'Kard (group)',
+  LUCY: 'Lucy (band)', TWS: 'TWS (group)', fromis_9: 'Fromis 9', EVERGLOW: 'Everglow (group)', CLC: 'CLC (group)', '&TEAM': '&Team',
+  UNIS: 'Unis (group)', BESTie: 'Bestie (group)', CIX: 'CIX (band)', 'The Rose': 'The Rose (band)', 'KISS OF LIFE': 'Kiss of Life (group)',
+  'FIFTY FIFTY': 'Fifty Fifty (group)', izna: 'Izna (group)', 'f(x)': 'F(x) (group)', BEAST: 'Highlight (band)', INFINITE: 'Infinite (group)',
+  'THE BOYZ': 'The Boyz (South Korean band)', X1: 'X1 (band)', XG: 'XG (group)', 'HUNTR/X': 'Huntrix', 'As One': 'As One (duo)',
+  'g.o.d': 'G.o.d (band)', "Girl's Day": "Girl's Day", 'Baby DONT Cry': "Baby Don't Cry (group)",
 };
 
+const cacheFile = (key) => path.join(cacheDir, key.replace(/[^\w.-]+/g, '_').slice(0, 120) + '.json');
+const asked = new Set(); // answers of this run: good even with --fresh
+
+async function saved(key) {
+  if (fresh && !asked.has(key)) return null;
+  try { const kept = JSON.parse(await readFile(cacheFile(key), 'utf8')); return kept.error ? null : kept; } catch { return null; }
+}
+async function save(key, json) {
+  await writeFile(cacheFile(key), JSON.stringify(json));
+  asked.add(key);
+}
+
 async function getJson(url, key) {
-  const f = path.join(cacheDir, key.replace(/[^\w.-]+/g, '_').slice(0, 120) + '.json');
-  if (!fresh) { try { return JSON.parse(await readFile(f, 'utf8')); } catch { /* not cached */ } }
+  const kept = key && await saved(key);
+  if (kept) return kept;
   for (let attempt = 0; ; attempt++) {
     await new Promise((r) => setTimeout(r, 1100)); // stay well under Wikimedia's rate limits
     const res = await safeFetch(url, {
@@ -40,52 +77,107 @@ async function getJson(url, key) {
     if (res.status === 429 && attempt < 5) { await new Promise((r) => setTimeout(r, 8000 * (attempt + 1))); continue; }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    await writeFile(f, JSON.stringify(json));
+    // "Search is currently too busy" comes with status 200: it is no answer, so it is asked again and never kept.
+    if (json.error) {
+      if (attempt < 5) { await new Promise((r) => setTimeout(r, 8000 * (attempt + 1))); continue; }
+      throw new Error(json.error.code || 'the wiki answered with an error');
+    }
+    if (key) await save(key, json);
     return json;
   }
 }
 
-const strip = (html) => String(html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+/** An article without a photo often shows a logo or a signature. Oh Hyuk's shows his whole band. */
+export const isPhoto = (file) => !/\.svg$|\b(?:signature|autograph|wordmark)\b/i.test(file.replace(/_/g, ' ')) && file.replace(/_/g, ' ') !== '180110 혁오밴드.jpg';
+
+// Which of the articles found is this entry's own? An entry that is a whole group takes the group's
+// article and never one member's; a person takes the person's article and never a list or the group's.
+export function pick(pages, idol, group, exact) {
+  const solo = group.label === 'Solo';
+  const name = norm(idol.name);
+  const act = !solo && !TITLE[idol.name] && [group.label, group.act].some((x) => x && norm(x) === name);
+  const groupWords = solo ? [] : (GROUP_TEXT[group.label] || [norm(group.label)]);
+  return pages.find((p) => {
+    if (p.missing !== undefined || /^List of /.test(p.title)) return false;
+    const extract = p.extract || '';
+    const title = norm(p.title.replace(/\(.*\)/, ''));
+    const pop = /Korea|K-pop|Japan/.test(extract);
+    if (act) return pop && /\b(group|band|duo|trio|supergroup)\b/.test(extract) && (exact || title === name);
+    const text = norm(extract);
+    // The article must be about the person, not their group.
+    const lead = norm(extract.split(/[.(]/)[0] + ' ' + extract.slice(0, 220));
+    const isGroupPage = groupWords.some((g) => title === g) || /\((?:[\w ]*group|[\w ]*band)\)/i.test(p.title);
+    if (isGroupPage) return false;
+    if (exact) return pop || groupWords.some((g) => text.includes(g));
+    const nameOk = title.includes(name) || name.includes(title) || lead.includes(name);
+    return nameOk && (solo ? pop && /singer|rapper|entertainer/.test(extract) : groupWords.some((g) => text.includes(g)));
+  });
+}
+
+const WIKI = 'https://en.wikipedia.org/w/api.php?';
+const COMMONS = 'https://commons.wikimedia.org/w/api.php?';
+const ARTICLE = {
+  action: 'query', format: 'json', prop: 'pageimages|extracts|info', inprop: 'url', piprop: 'name',
+  exintro: '1', explaintext: '1', exsentences: '4', exlimit: 'max', redirects: '1',
+};
+const FILE = { action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '480' };
+
+const exactTitle = (idol, group) => {
+  const act = group.label !== 'Solo' && !TITLE[idol.name] && [group.label, group.act].some((x) => x && norm(x) === norm(idol.name));
+  return act ? ACT_TITLE[idol.name] || idol.name : TITLE[idol.name];
+};
+
+// One answer for many titles, cut into the answers that single questions would have given.
+export function split(json, titles) {
+  const follow = (t) => {
+    for (const list of [json.query?.normalized, json.query?.redirects]) t = list?.find((r) => r.from === t)?.to ?? t;
+    return t;
+  };
+  const pages = Object.values(json.query?.pages || {});
+  return titles.map((t) => {
+    const page = pages.find((p) => p.title === follow(t));
+    return page && { query: { pages: { [page.pageid ?? -1]: page } } };
+  });
+}
+
+// Asks for up to twenty titles in one request, so that a long roster stays a short visit.
+async function ahead(base, query, names, prefix, title) {
+  const todo = [];
+  for (const n of new Set(names)) if (!await saved(prefix + n)) todo.push(n);
+  for (let i = 0; i < todo.length; i += 20) {
+    const part = todo.slice(i, i + 20);
+    const json = await getJson(base + new URLSearchParams({ ...query, titles: part.map(title).join('|') }), null);
+    const answers = split(json, part.map(title));
+    for (const [k, a] of answers.entries()) if (a) await save(prefix + part[k], a);
+  }
+}
+
+async function article(idol, group) {
+  const exact = exactTitle(idol, group);
+  const q = HINT[idol.name] || `${idol.name} ${group.label === 'Solo' ? '' : group.label} singer`;
+  const data = await getJson(WIKI + new URLSearchParams({
+    ...ARTICLE, ...(exact ? { titles: exact } : { generator: 'search', gsrsearch: q, gsrlimit: '5' }),
+  }), exact ? `t_${exact}` : `s_${q}`);
+  const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
+  return { pages, p: pick(pages, idol, group, Boolean(exact)) };
+}
 
 async function find(idol, group) {
-  const solo = group.label === 'Solo';
-  const groupWords = solo ? [] : (GROUP_TEXT[group.label] || [norm(group.label)]);
-  const q = HINT[idol.name] || `${idol.name} ${solo ? '' : group.label} singer`;
-  const exact = TITLE[idol.name];
-  const url = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
-    action: 'query', format: 'json', prop: 'pageimages|extracts|info', inprop: 'url', piprop: 'name',
-    exintro: '1', explaintext: '1', exsentences: '4', exlimit: 'max', redirects: '1',
-    ...(exact ? { titles: exact } : { generator: 'search', gsrsearch: q, gsrlimit: '5' }),
-  });
-  const data = await getJson(url, exact ? `t_${exact}` : `s_${q}`);
-  const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
-  const name = norm(idol.name);
-  for (const p of pages) {
-    const text = norm(p.extract || '');
-    // The article must be about the person, not their group.
-    const title = norm(p.title.replace(/\(.*\)/, ''));
-    const lead = norm((p.extract || '').split(/[.(]/)[0] + ' ' + (p.extract || '').slice(0, 220));
-    const isGroupPage = groupWords.some((g) => title === g) || /\((?:[\w ]*group|[\w ]*band)\)/i.test(p.title);
-    const nameOk = !isGroupPage && (title.includes(name) || name.includes(title) || lead.includes(name));
-    const groupOk = solo ? /singer|rapper|entertainer/.test(p.extract || '') : groupWords.some((g) => text.includes(g));
-    if (!exact && (!nameOk || !groupOk)) continue;
-    if (!p.pageimage) return { page: p.fullurl, why: 'article has no image' };
-    const info = await getJson('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
-      action: 'query', format: 'json', titles: `File:${p.pageimage}`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '480',
-    }), `f_${p.pageimage}`);
-    const ii = Object.values(info.query?.pages || {})[0]?.imageinfo?.[0];
-    if (!ii) return { page: p.fullurl, why: 'image is not on Commons' };
-    const meta = ii.extmetadata || {};
-    return {
-      src: ii.thumburl || ii.url,
-      page: p.fullurl,
-      file: ii.descriptionurl,
-      author: strip(meta.Artist?.value) || 'Unknown',
-      license: strip(meta.LicenseShortName?.value) || 'see file page',
-      article: p.title,
-    };
-  }
-  return { why: `no article matched (${pages.map((p) => p.title).join(', ') || 'no results'})` };
+  const { pages, p } = await article(idol, group);
+  if (!p) return { why: `no article matched (${pages.map((x) => x.title).join(', ') || 'no results'})` };
+  if (!p.pageimage || !isPhoto(p.pageimage)) return { page: p.fullurl, why: 'article has no photo' };
+  const info = await getJson(COMMONS + new URLSearchParams({ ...FILE, titles: `File:${p.pageimage}` }), `f_${p.pageimage}`);
+  const ii = Object.values(info.query?.pages || {})[0]?.imageinfo?.[0];
+  if (!ii) return { page: p.fullurl, why: 'image is not on Commons' };
+  const meta = ii.extmetadata || {};
+  return {
+    src: ii.thumburl || ii.url,
+    page: p.fullurl,
+    file: ii.descriptionurl,
+    author: photoAuthor(withoutTags(meta.Artist?.value)),
+    license: withoutTags(meta.LicenseShortName?.value) || 'see file page',
+    article: p.title,
+  };
 }
 
 async function main() {
@@ -94,8 +186,15 @@ async function main() {
   const out = {};
   const misses = [];
   const seen = new Map();
+  const groupOf = (idol) => roster.groups.find((g) => g.id === idol.group);
+  await ahead(WIKI, ARTICLE, roster.idols.map((i) => exactTitle(i, groupOf(i))).filter(Boolean), 't_', (t) => t);
+  const images = [];
   for (const idol of roster.idols) {
-    const group = roster.groups.find((g) => g.id === idol.group);
+    try { const { p } = await article(idol, groupOf(idol)); if (p?.pageimage) images.push(p.pageimage); } catch { /* reported below */ }
+  }
+  await ahead(COMMONS, FILE, images, 'f_', (f) => `File:${f}`);
+  for (const idol of roster.idols) {
+    const group = groupOf(idol);
     let r;
     try { r = await find(idol, group); } catch (e) { r = { why: e.message }; }
     if (r.src) {
@@ -110,4 +209,4 @@ async function main() {
   if (misses.length) console.log(`\nNo photo (${misses.length}):\n  ` + misses.join('\n  '));
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e.message); process.exit(1); });

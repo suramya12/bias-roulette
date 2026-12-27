@@ -1,0 +1,14 @@
+{
+  "anime.collection.v1": "{\"a\":[\"Love Live! Sunshine!!\"],\"s\":[\"rwqpA0v9H54\",\"Qp3b-RXtz4w\",\"a4na2opArGY\",\"04mfKJWDSzI\"]}",
+  "bias-roulette.lastSide": "bollywood",
+  "bias-roulette.passport.v1": "{\"owned\":{\"kpop\":12,\"pop\":8,\"anime\":5,\"bollywood\":6},\"total\":{\"kpop\":1404,\"pop\":1958,\"anime\":719,\"bollywood\":1018},\"ids\":{\"kpop\":[\"2wA_b6YHjqQ\",\"YYHyAIFG3iI\",\"V2hlQkVJZhE\",\"kOHB85vDuow\",\"vRXZj0DzXIA\",\"CuklIb9d3fI\",\"kTlv5_Bs8aw\",\"nOI67IDlNMQ\",\"XsX3ATc3FbA\"],\"pop\":[\"8einbrSxt0M\",\"9hGdmEwBwbg\",\"JGwWNGJdvx8\",\"2Vv-BfVoq4g\",\"fRh_vgS2dFE\",\"hT_nvWreIhg\"],\"anime\":[\"rwqpA0v9H54\",\"Qp3b-RXtz4w\",\"a4na2opArGY\",\"04mfKJWDSzI\"],\"bollywood\":[\"0BOekEZXjmQ\",\"X7ydyJxQJE4\",\"qoq8B8ThgEM\",\"k4yXQkG2s1E\"]},\"dust\":0,\"streak\":{\"count\":0,\"best\":0,\"last\":null},\"day\":{\"date\":null,\"sealed\":{}},\"tour\":null,\"completedSets\":[],\"recent\":[{\"side\":\"bollywood\",\"id\":\"k4yXQkG2s1E\"},{\"side\":\"bollywood\",\"id\":\"qoq8B8ThgEM\"},{\"side\":\"bollywood\",\"id\":\"X7ydyJxQJE4\"},{\"side\":\"bollywood\",\"id\":\"0BOekEZXjmQ\"},{\"side\":\"anime\",\"id\":\"04mfKJWDSzI\"},{\"side\":\"anime\",\"id\":\"a4na2opArGY\"}]}",
+  "bolly.collection.v1": "{\"a\":[\"Katrina Kaif\",\"Asin\"],\"s\":[\"0BOekEZXjmQ\",\"X7ydyJxQJE4\",\"qoq8B8ThgEM\",\"k4yXQkG2s1E\"]}",
+  "bolly.sound": "off",
+  "encore.chartAuto": "on",
+  "encore.collection.v1": "{\"a\":[\"Don Omar\",\"Joe Jonas\"],\"s\":[\"8einbrSxt0M\",\"9hGdmEwBwbg\",\"JGwWNGJdvx8\",\"2Vv-BfVoq4g\",\"fRh_vgS2dFE\",\"hT_nvWreIhg\"]}",
+  "encore.range": "10",
+  "kpop.autoplay": "{\"on\":false,\"same\":true}",
+  "kpop.collection.v1": "{\"a\":[\"Pharita\",\"Eunha\",\"Jihyo\"],\"s\":[\"2wA_b6YHjqQ\",\"YYHyAIFG3iI\",\"V2hlQkVJZhE\",\"kOHB85vDuow\",\"vRXZj0DzXIA\",\"CuklIb9d3fI\",\"kTlv5_Bs8aw\",\"nOI67IDlNMQ\",\"XsX3ATc3FbA\"]}",
+  "kpop.range": "50",
+  "kpop.sound": "off"
+}

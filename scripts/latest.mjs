@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { safeFetch } from './safe-fetch.mjs';
+import { decodeHtml } from './safe-text.mjs';
 
 const hosts = ['www.youtube.com'];
 
@@ -84,18 +85,15 @@ async function channelOf(videoId) {
   return id;
 }
 
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 
 async function feedOf(channelId) {
   const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
   if (!xml) return { channel: '', items: [] };
-  const channel = decode((xml.match(/<author>\s*<name>([^<]*)<\/name>/) || [])[1] || '');
+  const channel = decodeHtml((xml.match(/<author>\s*<name>([^<]*)<\/name>/) || [])[1] || '');
   const items = [];
   for (const e of xml.split('<entry>').slice(1)) {
     const id = (e.match(/<yt:videoId>([\w-]{11})</) || [])[1];
-    const title = decode((e.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+    const title = decodeHtml((e.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
     const published = (e.match(/<published>([^<]*)</) || [])[1] || '';
     if (id && title && published) items.push({ id, title, published, channel });
   }

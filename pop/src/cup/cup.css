@@ -1,0 +1,206 @@
+/* The cup: a match, a result, and what is said before the first match. Colours and type: src/look.css.
+   layout.js measures and view.js sets: --pw --ph (a picture), --lead (the space above it all), --gap, --by --line (type and
+   line of the small text), --headline, --vw --vh (the player), --hw --hh (the champion's picture).
+   The colour marks the one that stays and what the pointer of the dial is on. */
+.cup { scrollbar-width: none; }
+.cup > :is(.cup-stage, .cup-result) { padding-inline: var(--m); }
+.up { --m: 24px; }
+.side .cup > :is(.cup-stage, .cup-result) { padding-inline: var(--x) 0; }
+.cup [aria-disabled=true], .cup-picture.off { cursor: default; }
+
+/* ---------- where we are ---------- */
+.cup-stage { padding-top: var(--lead); }
+.cup-stage.has-video { padding-top: var(--vlead); }
+.cup-head { display: flex; align-items: center; height: var(--headline); }
+/* The round gives way in a narrow window: the count, "Undo", which wheel it is from, and "Cups" are always there. */
+.cup-head h2 { font-size: clamp(15px, var(--w) * .05, 20px); letter-spacing: -.01em; white-space: nowrap; }
+.large .cup-head h2 { font-size: clamp(17px, (var(--w) - 180px) / 6, var(--top, 40px)); letter-spacing: -.035em; }
+@media (min-width: 700px) { .up .large { --top: 56px; } }
+.side:not(.short, .tight) .large { --top: 72px; }
+.cup-count { margin-left: 8px; color: var(--mid); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cup-corner { margin: 0 16px 0 auto; padding-left: 8px; color: var(--mid); font-size: 15px; white-space: nowrap; }
+.cup-head .text-btn { justify-content: flex-end; color: var(--ink); font-size: 15px; }
+.narrow .cup-ask { display: none; }
+.narrow .cup-head { font-stretch: 75%; }
+.cup-rail { display: flex; gap: 8px; }
+.cup-rail span { display: flex; flex: 1 1 0; gap: 2px; min-width: 0; }
+.cup-rail i { flex: 1 1 0; height: 4px; background: var(--rule); }
+.cup-rail .done { background: var(--ink); }
+.cup-rail .at { background: var(--accent); }
+
+/* ---------- the two ---------- */
+.cup-pair { display: grid; grid-template-columns: repeat(2, var(--pw)); gap: var(--gap); margin-top: 24px; }
+.cup-side { min-width: 0; }
+.cup-picture { position: relative; display: block; width: var(--pw); height: var(--ph); }
+.cup-picture::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; transform: translateY(100%) scaleX(0); transform-origin: 0 0; background: var(--accent); }
+.cup-pic { display: block; width: 100%; height: 100%; overflow: hidden; background: #000; }
+.cup-pic.photo { background: var(--rule); }
+.cup-pic.words { background: var(--sleeve); color: var(--on-sleeve); }
+.cup-pic.words :is(.poster, .poster > span) { overflow-wrap: anywhere; }
+.cup-pic .poster > span { display: block; letter-spacing: -.03em; }
+.cup-pic .poster.running > span { display: inline; }
+/* In a running poster every other song is paler. */
+.cup-pic .dim { color: var(--dim); }
+.cup-pic img { width: 100%; height: 100%; }
+.cup-pic.photo img { object-fit: cover; object-position: 50% 8%; }
+.cup-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding-top: 8px; }
+.cup-sleeve { min-width: 44px; min-height: 44px; }
+/* as fitName() measures it */
+.cup-sleeve strong { display: inline-block; line-height: 1.06; letter-spacing: -.035em; }
+.cup-sleeve strong span, .cup-large span { display: block; white-space: nowrap; }
+:is(.cup-sleeve strong, .cup-large).long { font-stretch: 75%; letter-spacing: -.02em; }
+.cup-sleeve small.long { font-stretch: 75%; }
+.cup-sleeve small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; color: var(--mid); font-size: var(--by); line-height: var(--line); }
+.cup-side:has(:is(.cup-picture, .cup-sleeve):hover) strong { text-decoration: underline 1.5px; text-underline-offset: 4px; }
+.cup-foot .cup-play { justify-content: flex-end; margin-top: -8px; font-size: 15px; }
+.cup-foot .credit { grid-column: 1 / -1; padding-top: 8px; }
+.cup-verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cup-sleeve:focus-visible { outline: none; }
+.cup-side:has(.cup-sleeve:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
+:is(.lit .cup-picture, .won .cup-picture, .cup-side:active .cup-picture:not(.off))::after { transform: translateY(100%); }
+.cup-stage:has(.lit) .cup-side:not(.lit), .lost { opacity: .45; }
+
+:is(.up, .tight, .short) .cup-pair { margin-top: 8px; }
+/* The text beside its picture: photos of artists, and stills on an upright tablet. */
+.beside .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.beside .cup-side { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); column-gap: 16px; }
+.beside .cup-foot { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding-top: 0; }
+.beside .cup-foot .cup-play { justify-content: flex-start; margin-top: 0; }
+.beside .cup-foot .credit { margin-top: auto; }
+@media (max-width: 699px), (max-height: 480px) {
+  .beside .cup-foot .credit { max-width: 100%; padding-top: 0; font-stretch: 75%; }
+  .beside .cup-foot .credit > span { display: block; white-space: nowrap; }
+  .beside .cup-foot .credit > .cup-from { display: flex; white-space: pre; }
+  .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* --names: as many lines as are free (view.js) */
+  .beside .cup-foot.tall .credit > .cup-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--names); overflow: hidden; white-space: normal; }
+}
+
+/* beside a large picture there is room */
+.roomy .cup-sleeve small { -webkit-line-clamp: 5; }
+/* No longer in the deck: a place that is empty on purpose, not a picture that failed to load. */
+.cup-pic.left { display: flex; align-items: flex-end; padding: 8px 16px; background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--mid); font-weight: 700; font-stretch: 75%; letter-spacing: -.03em; line-height: 1; }
+.gone .cup-sleeve strong { color: var(--mid); }
+
+/* One above the other. */
+/* it scrolls, and nothing is cut */
+.short .rows .cup-sleeve small { -webkit-line-clamp: none; font-stretch: 75%; }
+.short .rows .cup-foot { row-gap: 0; }
+.short .rows .cup-side:has(.cup-sleeve:focus-visible) { outline-offset: -3px; }
+.side:not(.short) .rows.beside .cup-side { column-gap: 24px; }
+.rows .cup-pair { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- a video: the player once, the choices as two lines ---------- */
+.cup-video { width: var(--vw); margin-top: 8px; }
+.up .cup-video { margin-inline: calc((100% - var(--vw)) / 2); }
+.cup .player { height: var(--vh); aspect-ratio: auto; }
+.has-video :is(.cup-picture, .credit) { display: none; }
+.has-video .cup-pair { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; }
+.has-video .cup-side { position: relative; display: block; }
+.has-video .cup-side + .cup-side { border-top: 1px solid var(--rule); }
+.has-video .cup-foot { display: grid; align-items: center; min-height: 60px; padding: 4px 0; }
+/* --size: verb and title. The title brings a size of its own for its place under a picture. */
+.has-video { --size: 20px; }
+:is(.tight, .short) .has-video { --size: 15px; }
+.has-video :is(.cup-verb, .cup-sleeve strong) { font-size: var(--size) !important; }
+.has-video .cup-verb { position: static; width: auto; height: auto; clip-path: none; color: var(--mid); }
+.has-video .cup-sleeve strong { display: inline; letter-spacing: -.01em; font-stretch: 100%; line-height: 1.2; }
+.has-video .cup-sleeve strong span { display: inline; white-space: normal; }
+.has-video .cup-foot .cup-play { justify-content: flex-end; margin-top: 0; }
+/* "Tap to play" in the place of "Close", in two lines: as wide, so that no title breaks anew. */
+.cup-play:has(+ .tap-to-play) { display: none; }
+.cup-foot .tap-to-play { width: 44px; font-size: 15px; line-height: 18px; text-align: right; }
+.has-video .cup-sleeve small { -webkit-line-clamp: 1; font-size: 15px; line-height: 20px; }
+.has-video .playing::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
+.up:not(.tight) .has-video .cup-foot { min-height: 76px; }
+.tight .has-video .cup-foot { min-height: 48px; padding: 0; }
+/* On a small phone name and maker run on, in three lines at most: a long name takes its room from the maker. */
+.tight:not(.short) .has-video .cup-sleeve { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; line-height: 18px; }
+.tight:not(.short) .has-video .cup-sleeve :is(.cup-verb, strong, small) { line-height: 18px; }
+.tight:not(.short) .has-video .cup-sleeve small { display: inline; }
+.tight:not(.short) .has-video .cup-sleeve small::before { content: " "; }
+.side:not(.short) .has-video .cup-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: var(--vw); margin-top: 16px; }
+.side:not(.short) .has-video .cup-side + .cup-side { border-top: 0; }
+/* A word may be wider than half a video: the narrow letter it has under a picture, and a break when that is not enough. */
+.side:not(.short) .has-video .cup-sleeve { overflow-wrap: anywhere; }
+.side:not(.short) .has-video .cup-sleeve strong.long { font-stretch: 75%; }
+.short .has-video { display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); column-gap: 16px; align-content: start; }
+.short .has-video.under { display: block; }
+.short .has-video :is(.cup-head, .cup-rail) { grid-column: 1 / -1; }
+.short .has-video .cup-foot { grid-template-columns: minmax(0, 1fr); padding: 0; }
+.short .has-video .cup-sleeve { overflow-wrap: anywhere; line-height: 18px; }
+.short .has-video .cup-foot .cup-play { justify-content: flex-start; }
+.short .has-video .tap-to-play { justify-self: start; width: auto; }
+/* Titles that leave no line for it: "Play" stands at the end of the line that says who made the song, and is a thumb high below that. */
+.short .has-video.snug .cup-foot { grid-template-columns: minmax(0, 1fr) auto; }
+.short .has-video.snug .cup-sleeve { grid-area: 1 / 1 / 2 / 3; padding-bottom: 24px; }
+.short .has-video.snug .cup-sleeve small { min-height: 20px; margin-right: 56px; font-stretch: 75%; }
+.short .has-video.snug .cup-foot :is(.cup-play, .tap-to-play) { grid-area: 1 / 2; align-self: end; align-items: flex-start; justify-content: flex-end; min-height: 44px; }
+.short .has-video.snug .tap-to-play { width: 44px; }
+.short .has-video .playing::before { left: -8px; }
+@media (max-height: 600px) { .up .has-video :is(.cup-head, .cup-rail) { display: none; } }
+
+/* ---------- something to say first: a friend's cup, a link that does not work ---------- */
+.cup-opening { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 var(--m) 16px; text-align: center; }
+.cup-over { color: var(--mid); font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.cup-large { font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.cup-text { margin-top: 16px; color: var(--mid); text-wrap: balance; }
+.cup-opening .pairs { margin-top: 8px; }
+.up .cup-opening .pairs { justify-content: center; }
+.side .cup-opening { align-items: flex-start; height: calc(100% - var(--head)); padding: 0 0 0 var(--x); text-align: left; }
+.side:not(.short) .cup-text { font-size: 20px; }
+
+/* ---------- the champion ---------- */
+.cup-result { padding-bottom: 40px; }
+/* The picture or the video has the height, not the box: "Tap to play" stands under the video, in line with the words. */
+.cup-screen { width: var(--hw); margin-left: var(--hx); }
+.cup-screen > :is(.cup-pic, .player) { height: var(--hh); }
+.cup-screen .cup-pic { transform-origin: 0 0; }
+.cup-screen .tap-to-play { margin-left: calc(0px - var(--hx)); }
+.cup-words { margin-top: 16px; }
+.cup-words h2 { outline: none; }
+.cup-words .cup-over { display: block; font-size: 17px; }
+.cup-by { margin-top: 8px; color: var(--mid); font-size: 20px; line-height: 1.3; }
+.cup-agree { margin-top: 8px; text-wrap: pretty; }
+.cup-actions { margin-top: 8px; }
+:is(.tight, .short) .cup-actions { gap: 0 12px; }
+:is(.tight, .short) .cup-actions .text-btn { font-size: 15px; }
+.cup-said { min-height: 20px; margin-top: 4px; font-size: 15px; line-height: 20px; }
+.cup-said.new { padding-left: 8px; border-left: 4px solid var(--accent); font-weight: 600; }
+.cup-link { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--mid); font-size: 17px; text-overflow: ellipsis; }
+.cup-words .credit { margin-top: 8px; }
+.beside .cup-hero { display: grid; grid-template-columns: var(--hw) minmax(0, 1fr); column-gap: 40px; align-items: center; }
+.beside .cup-words { margin-top: 0; }
+.short .beside .cup-hero { column-gap: 24px; }
+.short .has-video .cup-hero { align-items: start; }
+:is(.tight, .short) .cup-words { margin-top: 8px; }
+:is(.tight, .short) .cup-words :is(.cup-over, .cup-by) { font-size: 15px; }
+:is(.tight, .short) .cup-by { margin-top: 0; }
+.cup-block { min-width: 0; margin-top: 40px; }
+.cup-block h3 { margin-bottom: 8px; }
+.cup-path li { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 16px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.cup-path span { color: var(--mid); }
+.cup-path b { color: var(--ink); overflow-wrap: anywhere; }
+.cup-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cup-whose { display: block; margin-bottom: 4px; color: var(--mid); font-size: 15px; }
+.cup-score { margin-bottom: 16px; }
+.cup-score b { display: block; font-size: 56px; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.cup-songs:not(:empty) { margin-top: 24px; }
+.cup-after { margin-top: 24px; }
+.short .cup-path li { grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; font-size: 15px; }
+.side .cup-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; max-width: 1100px; }
+
+/* ---------- pairs of names: the bracket in the sheet, the first round of two friends ---------- */
+.cup-matches li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.3; }
+.cup-matches span { color: var(--mid); overflow-wrap: anywhere; }
+.cup-matches .chosen { color: var(--ink); font-weight: 600; }
+.cup-matches em { display: block; color: var(--mid); font-size: 14px; font-style: normal; font-weight: 400; }
+.cup-matches li > small { grid-column: 1 / -1; color: var(--mid); font-size: 14px; }
+.cup-matches .next { position: relative; }
+.cup-matches .next::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; background: var(--accent); }
+.cup-matches .next span { color: var(--ink); }
+.cup-sheet .range { flex-wrap: wrap; gap: 0 24px; }
+.cup-sheet section .range .choice-btn { font-size: 20px; white-space: nowrap; }
+.cup-sheet .choice-btn[aria-disabled=true] { color: var(--rule); }
+.cup-why { margin: 4px 0; color: var(--mid); }
+.cup-sheet .text-btn { font-size: 17px; }

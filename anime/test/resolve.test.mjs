@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseSeedLine } from '../scripts/lib.mjs';
 import { parseArgs, queriesFor, resolveSeed, runResolver, createPageLoader, reviewMarkdown, summary } from '../scripts/resolve.mjs';
+import { folder } from '../../tests/folder.mjs';
 
 const fixture = name => readFile(new URL(`fixtures/${name}.html.txt`, import.meta.url), 'utf8');
 const checked = '2026-11-17T00:00:00.000Z';
@@ -141,6 +141,80 @@ test('manual drop never fetches; manual picks bypass searches but still check em
   assert.match(blocked.flag, /override not playable: LOGIN_REQUIRED/);
 });
 
+test('picked videos are checked without a search: playable, reviewed channel, any picture size', async () => {
+  const page = (channelId, embed = true, height = 480) => `var ytInitialPlayerResponse = ${JSON.stringify({
+    playabilityStatus: { status: 'OK', playableInEmbed: embed },
+    videoDetails: { title: '歌詞ビデオ', author: 'Label', channelId, lengthSeconds: '240', viewCount: '5' },
+    streamingData: { formats: [{ width: 640, height, qualityLabel: `${height}p` }] } })};`;
+  const picked = { ...seed, picked: [id(1), id(2), id(3)] };
+  const pages = { [id(1)]: page('stranger'), [id(2)]: page('reviewed', false), [id(3)]: page('reviewed') }, calls = [];
+  const run = extra => resolveSeed(picked, { channels, overrides: {}, checked, loadPage: async url => {
+    calls.push(url); return pages[url.slice(-11)];
+  }, ...extra });
+  const result = await run();
+  assert.equal(calls.some(url => url.includes('/results?')), false);
+  assert.deepEqual(result.videos.map(v => [v.id, v.kind, v.source, v.hd]), [[id(3), 'mv', 'official', false]]);
+  assert.match(result.flag, /00000000001: channel stranger is not in channels\.json/);
+  assert.match(result.flag, /00000000002: not playable/);
+  const booted = await run({ health: { [id(3)]: { booted: { at: checked, reason: 'gone' } } } });
+  assert.equal(booted.video, null);
+  const saved = video(9, { kind: 'mv' });
+  assert.equal((await run({ existing: [saved], main: saved.id })).video.id, saved.id);
+  const fan = video(8, { kind: 'mv', channelId: 'fan', source: 'fan' });
+  const replaced = await run({ existing: [fan], main: fan.id });
+  assert.deepEqual(replaced.videos.map(v => v.id), [id(3)], 'an official video takes the place of a fan upload');
+  const none = await run({ existing: [fan], main: fan.id, health: { [id(3)]: { booted: { at: checked, reason: 'gone' } } } });
+  assert.equal(none.video.id, fan.id, 'the fan upload stays while no official video works');
+});
+
+test('an official lyric video takes the place of another official video when the seed line and the override name it', async () => {
+  const page = title => `var ytInitialPlayerResponse = ${JSON.stringify({ playabilityStatus: { status: 'OK', playableInEmbed: true },
+    videoDetails: { title, author: 'Reviewed', channelId: 'reviewed', lengthSeconds: '249', viewCount: '1000' },
+    streamingData: { formats: [{ width: 1280, height: 720, qualityLabel: '720p' }] } })};`;
+  const run = line => resolveSeed(line, { channels, overrides: { [`${seed.artist} | ${seed.title}`]: id(5) }, checked, existing: [video(4)],
+    main: id(4), loadPage: async () => page('unravel Lyric Movie') });
+  const named = await run({ ...seed, picked: [id(5)] });
+  assert.deepEqual(named.videos.map(v => [v.id, v.kind]), [[id(5), 'mv']]);
+  assert.equal((await run(seed)).flag, 'override rejected: excluded title');
+});
+
+test('a newly reviewed channel never changes the video a saved card points to', async () => {
+  const root = await folder('anime-main');
+  await mkdir(join(root, 'data', 'seeds'), { recursive: true });
+  const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
+  await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
+  await put('seeds/themes.txt', 'TK from Ling tosite sigure | unravel | Tokyo Ghoul | OP | 2014');
+  await put('overrides.json', {}); await put('health.json', {});
+  await put('channels.json', { trusted: { reviewed: 'Reviewed', label: 'Label' }, blocked: {}, knownNames: [] });
+  const saved = video(1, { kind: 'tv', channelId: 'fan', source: 'fan' }), other = video(2, { kind: 'creditless', channelId: 'label', source: 'fan' });
+  await put('catalog.json', { songs: [{ ...seed, videos: [saved, other], video: saved, flag: null }] });
+  const catalog = await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } });
+  assert.equal(catalog.songs[0].video.id, saved.id);
+  assert.deepEqual(catalog.songs[0].videos.map(v => v.source), ['fan', 'official']);
+});
+
+test('a new spelling or a pick among the copies of the catalogue needs no request', async () => {
+  const root = await folder('anime-names');
+  await mkdir(join(root, 'data', 'seeds'), { recursive: true });
+  const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
+  await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
+  await put('seeds/themes.txt', `Ling tosite sigure TK | unravel | Tokyo Ghoul | OP | 2014 | yt ${id(2)}`);
+  await put('overrides.json', {}); await put('health.json', {});
+  await put('channels.json', { trusted: { label: 'Label' }, blocked: {}, knownNames: [] });
+  const fan = video(1, { kind: 'tv', channelId: 'fan', source: 'fan' }), label = video(2, { kind: 'mv', channelId: 'label', source: 'official' });
+  await put('catalog.json', { songs: [{ ...seed, videos: [fan, label], video: fan, flag: null }] });
+  const catalog = await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } });
+  assert.equal(catalog.songs.length, 1);
+  assert.deepEqual([catalog.songs[0].artist, catalog.songs[0].video.id], ['Ling tosite sigure TK', label.id]);
+  assert.deepEqual(catalog.songs[0].videos.map(v => v.id), [label.id]);
+
+  await put('seeds/themes.txt', 'TK FROM LING TOSITE SIGURE | unravel | Tokyo Ghoul | OP | 2014 | aka アンラベル');
+  await put('catalog.json', { songs: [{ ...seed, videos: [fan], video: fan, flag: null }] });
+  await rm(join(root, '.cache'), { recursive: true });
+  const [song] = (await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } })).songs;
+  assert.deepEqual([song.artist, song.aliases, song.video.id], ['TK FROM LING TOSITE SIGURE', ['アンラベル'], fan.id]);
+});
+
 test('network failures remain visible and retryable', async () => {
   const result = await resolveSeed(seed, { channels, overrides: {}, checked, loadPage: async () => { throw new Error('offline'); } });
   assert.equal(result.complete, false);
@@ -148,7 +222,7 @@ test('network failures remain visible and retryable', async () => {
 });
 
 test('raw-page cache avoids duplicate requests, refresh bypasses disk, and requests use a 2.5 s gap', async () => {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'anime-pages-'));
+  const cacheDir = await folder('anime-pages');
   let time = 1000, requests = 0;
   const starts = [], waits = [];
   const fetchImpl = async (_url, options) => {
@@ -172,7 +246,7 @@ test('raw-page cache avoids duplicate requests, refresh bypasses disk, and reque
 });
 
 test('HTTP errors and malformed challenge responses are not cached', async () => {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'anime-errors-'));
+  const cacheDir = await folder('anime-errors');
   const url = 'https://www.youtube.com/results?search_query=x';
   const badHTTP = createPageLoader({ cacheDir, fetchImpl: async () => ({ ok: false, status: 503 }) });
   await assert.rejects(badHTTP(url), /HTTP 503/);
@@ -181,7 +255,7 @@ test('HTTP errors and malformed challenge responses are not cached', async () =>
 });
 
 async function sandbox() {
-  const root = await mkdtemp(join(tmpdir(), 'anime-resolver-'));
+  const root = await folder('anime-resolver');
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
   const json = (name, data) => writeFile(join(root, 'data', name), JSON.stringify(data), 'utf8');
   await json('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);

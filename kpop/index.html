@@ -2,31 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org; font-src 'self'; connect-src 'self'; frame-src https://www.youtube.com; media-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org; font-src 'self'; connect-src 'self'; frame-src https://www.youtube.com; media-src 'self'; manifest-src 'self'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- YouTube needs a Referer from the embedding page (player error 153 without it). -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#0c0a12">
-  <title>Bias Roulette</title>
-  <meta name="description" content="Spin for K-pop idols and songs, or pull a photocard from the K-pop Top 100 and watch the music video.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e6e8ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
+  <title>Bias Roulette · K-pop</title>
+  <meta name="description" content="One press picks a K-pop idol and one of their songs, and the music video plays.">
   <meta property="og:title" content="K-pop Roulette and Top 100 · Bias Roulette">
-  <meta property="og:description" content="Spin for K-pop idols and songs, or pull a photocard from the K-pop Top 100 and watch the music video.">
+  <meta property="og:description" content="One press picks a K-pop idol and one of their songs, and the music video plays.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://suramya12.github.io/bias-roulette/kpop/">
   <meta property="og:image" content="https://suramya12.github.io/bias-roulette/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bias Roulette: four dials inside each other, for K-pop, Pop &amp; Latin, Anime and Bollywood">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="K-pop Roulette and Top 100 · Bias Roulette">
-  <meta name="twitter:description" content="Spin for K-pop idols and songs, or pull a photocard from the K-pop Top 100 and watch the music video.">
+  <meta name="twitter:description" content="One press picks a K-pop idol and one of their songs, and the music video plays.">
   <meta name="twitter:image" content="https://suramya12.github.io/bias-roulette/og.png">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="preload" href="../src/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../src/display-scale.js"></script>
-  <link rel="stylesheet" href="../src/identity.css">
+  <link rel="preload" href="../src/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/look.css">
   <link rel="stylesheet" href="../pop/styles.css">
-  <script type="module" src="../src/ambience.js"></script>
 </head>
 <body data-side="kpop">
-  <div class="stage-bg" aria-hidden="true"></div>
   <noscript><p class="noscript">This game needs JavaScript.</p></noscript>
   <script type="module" src="entry.js"></script>
 </body>

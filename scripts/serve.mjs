@@ -1,14 +1,12 @@
 // Tiny static file server for local play and testing: npm start
 // YouTube players need a real http(s) address, so don't open index.html from disk.
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { serveStatic } from './static-server.mjs';
 
-// Publish page assets only; update scripts and review files stay private.
-const PUBLIC = ['index.html', 'landing.css', 'landing.js', 'favicon.svg', 'og.png', 'kpop/index.html', 'kpop/entry.js', 'kpop/data/data.json', 'kpop/data/portraits.json', 'styles.css', 'src/', 'data/', 'art/', 'landing-art/',
-  'pop/index.html', 'pop/styles.css', 'pop/src/', 'pop/data/',
-  'anime/index.html', 'anime/entry.js', 'anime/src/', 'anime/data/',
-  'bollywood/index.html', 'bollywood/entry.js',
-  'bollywood/data/data.json', 'bollywood/data/portraits.json'];
+// What is published (site-files.json), and the folders the pages are made from. The scripts and the review files stay private.
+const read = async (name) => JSON.parse(await readFile(new URL(`../${name}`, import.meta.url), 'utf8'));
+const PUBLIC = [...await read('site-files.json'), 'src/', 'data/', 'art/', 'pop/src/', 'pop/data/', 'anime/data/'];
 
 await serveStatic({
   root: fileURLToPath(new URL('..', import.meta.url)),

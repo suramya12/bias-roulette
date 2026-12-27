@@ -21,11 +21,14 @@ export function parseSeedLine(line, kind = 'theme') {
   const text = line.trim();
   if (!text || text.startsWith('#')) return null;
   const fields = text.split('|').map(part => part.trim());
+  // "yt ID; ID" at the end: official videos picked and checked by hand, so nothing is searched for this song.
+  const picked = fields.length > 5 && /^yt\s+\S/i.test(fields.at(-1)) ? fields.pop().replace(/^yt\s+/i, '').split(';').map(id => id.trim()) : null;
   const [artist, title, source, use, year, aka] = fields;
   if (fields.length < 5 || fields.length > 6 || !artist || !title || !source ||
       !['OP', 'ED', 'IN', 'MV'].includes(use) || !/^\d{4}$/.test(year) ||
       (kind === 'theme' ? use === 'MV' : use !== 'MV') ||
-      (aka !== undefined && !/^aka\s+\S/i.test(aka))) {
+      (aka !== undefined && !/^aka\s+\S/i.test(aka)) ||
+      (picked && (picked.length > 4 || new Set(picked).size !== picked.length || !picked.every(id => /^[\w-]{11}$/.test(id))))) {
     throw new Error(`Invalid seed line: ${line}`);
   }
   const aliases = aka ? [...new Set(aka.replace(/^aka\s+/i, '').split(';')
@@ -33,6 +36,7 @@ export function parseSeedLine(line, kind = 'theme') {
   return {
     id: songKey(artist, title), artist, title, aliases, kind,
     [kind === 'theme' ? 'show' : 'source']: source, use, year: Number(year),
+    ...(picked ? { picked } : {}),
   };
 }
 
@@ -148,12 +152,13 @@ export function copyGate(video, seed, channels, checked, { manual = false } = {}
   return null;
 }
 
-export function orderCopies(videos) {
+// `main` is the copy players already have a card for (cards are saved by video id): it stays first.
+export function orderCopies(videos, main) {
   // TV-size first (DESIGN: full MVs are opt-in): official creditless > official tv >
   // fan creditless > fan tv > official mv > fan mv.
   const rank = v => ({ creditless: 4, tv: 2, mv: 0 })[v.kind] + (v.source === 'official' ? 1 : 0) +
     (v.kind === 'mv' ? 0 : v.source === 'official' ? 2 : 0);
-  return [...new Map(videos.map(v => [v.id, v])).values()].sort((a, b) => rank(b) - rank(a) ||
+  return [...new Map(videos.map(v => [v.id, v])).values()].sort((a, b) => (b.id === main) - (a.id === main) || rank(b) - rank(a) ||
     Math.min(b.quality?.width ?? 0, b.quality?.height ?? 0) - Math.min(a.quality?.width ?? 0, a.quality?.height ?? 0) ||
     (b.views ?? 0) - (a.views ?? 0) || a.id.localeCompare(b.id)).slice(0, 4);
 }
@@ -231,7 +236,7 @@ export function classify(video, seed, channels = defaultChannels) {
   let outside = ` ${normalize(video.title)} `;
   for (const name of [seed.title, seed.show ?? seed.source, ...(seed.aliases ?? [])].filter(Boolean)
     .map(normalize).sort((a, b) => b.length - a.length)) outside = outside.replaceAll(` ${name} `, ' ');
-  const unwanted = /\b(?:AMVs?|MAD|MMD|covers?|lyrics?|nightcore|slowed|reverb|react(?:ions?|s|ing)?|mashups?|montage|parody|meme|remix|medley|compilation|sings|plays|piano|guitar|drums?|karaoke|instrumental|no\s+vocals?|off\s+vocal|8D|fan\s*made|edits?|mirrored|extended|audio|trailer|teaser|preview|commentary|openings|endings)\b|\bsped\s+up\b|\bai\s+upscal|\benglish\b(?!\s+(?:romaji\s+)?sub)|\b(?:chiptune|8\s*bit|lo\s*fi|cosplay|minecraft|roblox|genshin|avatar|making\s+of|behind\s+the\s+scenes|ceremony|sign\s+language|music\s*box|multi\s*-?\s*languages?)\b|予告|再現|実写|マイクラ|\b(?:1|10)\s*(?:hours?|hrs?)\b/i;
+  const unwanted = /\b(?:AMVs?|MAD|MMD|covers?|lyrics?|nightcore|slowed|reverb|react(?:ions?|s|ing)?|mashups?|montage|parody|meme|remix|medley|compilation|sings|plays|piano|guitar|drums?|karaoke|instrumental|no\s+vocals?|off\s+vocal|8D|fan\s*made|edits?|mirrored|extended|audio|trailer|teaser|preview|commentary|choreography|dance\s+practice|openings|endings)\b|\bsped\s+up\b|\bai\s+upscal|\benglish\b(?!\s+(?:romaji\s+)?sub)|\b(?:chiptune|8\s*bit|lo\s*fi|cosplay|minecraft|roblox|genshin|avatar|making\s+of|behind\s+the\s+scenes|ceremony|sign\s+language|music\s*box|multi\s*-?\s*languages?)\b|予告|再現|実写|マイクラ|\b(?:1|10)\s*(?:hours?|hrs?)\b/i;
   if (unwanted.test(outside)) return rejected('excluded title');
   // Re-edits: "HOMURA VER.", "Show x Other Show" crossovers (song/show names are already removed).
   if (/\b(?!tv\b|full\b|short\b|size\b|anime\b|op\b|ed\b)[a-z]+\s+ver(?:sion)?\b|\bx\b/i.test(outside)) return rejected('re-edit or crossover');
