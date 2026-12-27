@@ -13,3 +13,32 @@ export const SONG_IDS = {
   'r7qovpFAGrQ': 'LwJ2FsAljLc', // g.o.d | Road
   'tngDB-qo2A0': 'dE_Ro8Sac2M', // ENHYPEN | I Want You
 };
+
+/** The first K-pop page saved a song as "artist | title". The names that have changed since -> the video of that song. */
+export const SONG_KEYS = {
+  '(G)I-DLE | Nxde': 'fCO7f0SmrDc',
+  '(G)I-DLE | Queencard': '7HDeem-JaSY',
+  '(G)I-DLE | TOMBOY': 'Jh4QFaPmdss',
+  'BIGBANG | FANTASTIC BABY': 'AAbokV76tkU',
+  'BLACKPINK | Playing with Fire': '9pdj4iJD08s',
+  'BLACKPINK | Whistle': 'dISNgvVpWlo',
+  'BTS | DOPE': 'BVwAVbKYYeM',
+  'BTS | Save ME': 'GZjt_sA2eso',
+  'Jimin BTS | Like Crazy': 'nOI67IDlNMQ',
+  'Jimin BTS | Who': 'Av9DvtlJ9_M',
+  "Jin BTS | Don't Say You Love Me": 'o7BcyAd6rqg',
+  'Jin | The Astronaut': 'c6ASQOwKkhk',
+  'ROSÉ & Bruno Mars | APT.': 'ekr2nIex040',
+  'TWICE | YES or YES': 'mAKsZ26SabQ',
+  'TXT | Sugar Rush Ride': 'P9tKTxbgdkk',
+  'V BTS | FRI(END)S': '62peQdQv4uo',
+  'V BTS | Love Me Again': 'HYzyRHAHJl8',
+  'V BTS | Slow Dancing': 'eI0iTRS0Ha8',
+  'V | Winter Ahead': 'HAWYOuMGkK0',
+};
+
+/** "artist | title" -> song id, for the names of today and the earlier ones. */
+export function idsByKey(songs) {
+  const now = new Set(songs.map((s) => s.id));
+  return new Map([...Object.entries(SONG_KEYS).filter(([, id]) => now.has(id)), ...songs.map((s) => [`${s.by} | ${s.t}`, s.id])]);
+}

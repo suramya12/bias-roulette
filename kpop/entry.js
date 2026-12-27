@@ -3,7 +3,7 @@ import { DECKS } from '../pop/src/deck.js';
 import * as G from '../pop/src/game.js';
 import { renew } from '../pop/src/saved-cards.js';
 import { videoThumbnail } from '../src/validation.js';
-import { SONG_IDS } from './earlier.js';
+import { SONG_IDS, idsByKey } from './earlier.js';
 
 renew('kpop.collection.v1', SONG_IDS);
 
@@ -15,7 +15,7 @@ function migrateCollection(data, key) {
     const old = JSON.parse(localStorage.getItem('bias-roulette.collection'));
     if (!old || typeof old !== 'object') return;
     const names = new Set(data.artists.map((a) => a.name));
-    const bySong = new Map(data.songs.map((s) => [`${s.by} | ${s.t}`, s.id]));
+    const bySong = idsByKey(data.songs);
     const a = Object.keys(old.idol ?? {}).filter((name) => old.idol[name] > 0 && names.has(name));
     const s = Object.keys(old.song ?? {}).filter((k) => old.song[k] > 0 && bySong.has(k)).map((k) => bySong.get(k));
     if (a.length || s.length) localStorage.setItem(key, JSON.stringify({ a, s }));
