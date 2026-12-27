@@ -345,6 +345,8 @@ test('the songs everybody knows are on the wheel of who is in the video', () => 
     ['Q7F6ZlEoIUI', 'Haanikaarak Bapu', 'Zaira Wasim'], ['kuhKHiJx8NM', 'Gilehriyaan', 'Sanya Malhotra'], ['HfMTwkVQohM', 'Jimikki Ponnu', 'Rashmika Mandanna'],
     ['k73w-k9_e7g', 'Thenmozhi', 'Nithya Menen'], ['aP7qPDeoIv0', 'Simtaangaran', 'Keerthy Suresh'], ['i1BqRYMFS08', 'Appadi Podu', 'Trisha Krishnan'],
     ['ggJMQHltiQc', 'Diamond', 'Roopi Gill'], ['NwdQx2P_ytk', 'Bijlee Bijlee', 'Palak Tiwari'],
+    ['u6bk53x2Kno', 'Koi Ladki Hai', 'Karisma Kapoor'], ['yjYE41bYnUM', 'In Aankhon Ki Masti', 'Rekha'], ['g8waHAV2lwM', 'Maar Dala', 'Madhuri Dixit'],
+    ['-Px0efU00uQ', 'O Mere Dil Ke Chain', 'Tanuja'], ['R54SD2EHtVc', 'Jai Jai Shiv Shankar', 'Mumtaz'], ['PQrLPtHtP_Y', 'Rishta Dilon Ka Tode Na Toote', 'Shilpa Shetty'],
   ]) {
     assert.equal(byId.get(id)?.t, song, id);
     assert.ok(data.artists.some((a) => a.name === star && a.songs.includes(id)), `${song}: ${star}`);

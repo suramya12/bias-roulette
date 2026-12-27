@@ -1,10 +1,14 @@
 # Bollywood resolution review
 
-Processed 15409 / 15409; resolved 15278; flagged 1; dropped 131.
+Processed 15413 / 15413; resolved 15284; flagged 1; dropped 129.
 Artists: stars 370; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
+- Koi Ladki Hai | Dil To Pagal Hai: u6bk53x2Kno | YRF | Koi Ladki Hai Song \| Dil To Pagal Hai \| Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor \| Lata, Udit
+- O Mere Dil Ke Chain | Mere Jeevan Saathi: -Px0efU00uQ | Shemaroo Filmi Gaane | O Mere Dil Ke Chain \| Rajesh Khanna, Tanuja \| Mere Jeevan Saathi \(1972\) \| R.D Burman \| Kishore Kumar
+- Jai Jai Shiv Shankar | Aap Ki Kasam: R54SD2EHtVc | Saregama Music | Jai Jai Shiv Shankar with lyrics \| जय जय शिव शंकर के बोल \| Lata Mangeshkar & Kishore Kumar
+- Rishta Dilon Ka Tode Na Toote | Jaanwar: PQrLPtHtP\_Y | Shemaroo Movie Clips | Rishta Dilon Ka Tode Na Toote \| Jaanwar \| Akshay Kumar \| Shilpa Shetty
 - Chaiyya Chaiyya | Dil Se..: lZLxjLYyhYQ | Ishtar Music | Chaiyya Chaiyya Full Lyrical Video \| Dil Se \| A.R Rahman \| Shahrukh Khan \| Malika Arora
 - Munni Badnaam Hui | Dabangg: Jn5hsfbhWx4 | T-Series | Munni Badnaam Hui Full Song \| Feat. Malaika Arora \| Dabangg \| Salman Khan
 - Anarkali Disco Chali | Housefull 2: sONw3dihCRs | T-Series | "Anarkali Disco Chali Full Song" \| Housefull 2 \| Malaika Arora Khan
@@ -250,6 +254,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Choli Ke Peeche Kya Hai | Khalnayak: 3OXiqmUhB70 | Tips Official | Choli Ke Peeche Kya Hai \| Khal Nayak \| Sanjay Dutt \| Madhuri Dixit \| Alka Yagnik \| Ila Arun
 - Didi Tera Devar Deewana | Hum Aapke Hain Koun..\!: ZqcDGvCM\_w0 | Rajshri | Didi Tera Devar Deewana Full Song \| Salman Khan, Madhuri Dixit, Lata Mangeshkar \|Hum Aapke Hain Koun
 - Chane Ke Khet Mein | Anjaam: ti3-y50DsMk | Red Chillies Entertainment | Channe Ke Khet Mein \| Full Song \| Anjaam \| Poornima \| Shah Rukh Khan, Madhuri Dixit, Deepak Tijori
+- Maar Dala | Devdas: g8waHAV2lwM | Universal Music India | Maar Daala \(Lyrical Video\) - Devdas \| Kavita Krishnamurthy \| K.K. \| Revibe \| Hindi Songs
 - Aaja Nachle | Aaja Nachle: MP4F0ZcW\_G0 | YRF | Aaja Nachle Title Song \| Madhuri Dixit \| Sunidhi Chauhan \| Salim–Sulaiman, Piyush Mishra \| Full Song
 - Ghagra | Yeh Jawaani Hai Deewani: caoGNx1LF2Q | T-Series | Ghagra Full Video Song \| Yeh Jawaani Hai Deewani \| Pritam \| Madhuri Dixit, Ranbir Kapoor
 - Dil To Pagal Hai | Dil To Pagal Hai: lZ2PhyBF3GQ | YRF | Dil To Pagal Hai Song \| Shah Rukh Khan, Madhuri, Karisma, Akshay \| Lata Mangeshkar, Udit Narayan
@@ -379,6 +384,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Panna Ki Tamanna Hai | Heera Panna: I2QxiYOjiCE | Saregama Music | Panna Ki Tamanna - Full Audio \| Heera Panna \| Dev Anand  \| Zeenat A\| Kishore Kumar \| Lata Mangeshkar
 - Lekar Hum Deewana Dil | Yaadon Ki Baaraat: DJdXDv9TjKo | Old Hindi Songs | Lekar Hum Diwana Dil \| Yaadon Ki Baaraat \| Asha Bhosle \| Kishore Kumar
 - Dil Cheez Kya Hai | Umrao Jaan: eFcs3p1moMA | Saregama Music | Dil Cheez Kya Hai with lyrics \| दिल चीज़ क्या है गाने के बोल \| Umrao Jaan \| Rekha \| Asha Bhosle
+- In Aankhon Ki Masti | Umrao Jaan: yjYE41bYnUM | Saregama Music | In Ankhon Ki Masti with lyrics \| इन आँखों की मस्ती गाने के बोल \| Umrao Jaan \| Rekha, Farouque Shaikh
 - Dekha Ek Khwab | Silsila: 7dO\_MS9tZ5E | YRF | Dekha Ek Khwab Song \| Silsila \| Amitabh Bachchan, Rekha \| Kishore Kumar, Lata Mangeshkar, Shiv-Hari
 - Yeh Kahan Aa Gaye Hum | Silsila: 43wT0xhvfsA | YRF | Yeh Kahaan Aa Gaye Hum \| Full Song \| Silsila \| Amitabh Bachchan, Rekha \| Lata Mangeshkar \| Shiv-Hari
 - Tere Bina Jiya Jaye Na | Ghar: H9qs3sFJ2g4 | Saregama Music | Tere Bina Jiya Jaye Na with lyrics \| तेरे बिना जिया जाये न गाने के बोल \| Ghar \| Vinod Mehra, Rekha
@@ -15304,10 +15310,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Neethane | Mersal: No candidate passed channel, identity, duration and embed checks.
 - Sajan Tumse Pyar Ki Ladai Mein | Maine Pyaar Kyun Kiya?: No candidate passed channel, identity, duration and embed checks.
 - Pyaar Mein Sau Uljhane Hai | Kyon Ki... Main Jhuth Nahin Bolta: No candidate passed channel, identity, duration and embed checks.
-- Maar Dala | Devdas: No candidate passed channel, identity, duration and embed checks.
 - Oh Gujariya | Queen: No candidate passed channel, identity, duration and embed checks.
 - Yeh Raat Aur Yeh Doori | Andaz Apna Apna: No candidate passed channel, identity, duration and embed checks.
-- In Aankhon Ki Masti | Umrao Jaan: No candidate passed channel, identity, duration and embed checks.
 - Salaam-e-Ishq Meri Jaan | Muqaddar Ka Sikandar: No candidate passed channel, identity, duration and embed checks.
 - Pardesiya Yeh Sach Hai Piya | Mr. Natwarlal: No candidate passed channel, identity, duration and embed checks.
 - Sach Keh Raha Hai Deewana | Rehnaa Hai Terre Dil Mein: No candidate passed channel, identity, duration and embed checks.
