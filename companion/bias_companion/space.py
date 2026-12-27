@@ -21,3 +21,6 @@ def size(count: float) -> str:
     if count >= 1e9:
         return f"{count / 1e9:.1f} GB"
     return f"{count / 1e6:.{0 if count >= 1e7 else 1}f} MB"
+
+
+KEPT = f"{size(RESERVE)} always stay free on the drive."  # without it, "needs 18 MB, and only 300 MB is free" makes no sense

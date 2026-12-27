@@ -423,7 +423,7 @@ def test_cancelling_everything(make_queue, until):
 def test_a_full_drive_is_noticed_before_anything_is_queued(make_queue, monkeypatch):
     queue = make_queue(0)
     monkeypatch.setattr(space, "free", lambda folder: 700_000_000)
-    with pytest.raises(BadRequest, match="200 songs need about 800 MB, and only 700 MB is free"):
+    with pytest.raises(BadRequest, match="200 songs need about 800 MB, and only 700 MB is free. 300 MB always stay free on the drive."):
         queue.add_many([song(f"s{n}") for n in range(200)])
     assert not queue.list()
     assert queue.add_many([song(f"s{n}") for n in range(50)])["added"] == 50
