@@ -428,10 +428,9 @@ export default [...SIZES.map((at) => ({
     const type = async (words) => { await evaluate(`{ const n = document.querySelector('#colSearch'); n.focus(); n.value = ${JSON.stringify(words)}; n.dispatchEvent(new Event('input')); }`); await delay(250); };
     const missing = artists.find((a) => a.main && !some.a.includes(a.name)), song = songs.find((s) => !some.s.includes(s.id));
     await type(missing.name.toUpperCase());
-    assert.ok((await text('#colMissing')).includes(missing.name));
+    await until(`document.querySelector('#colMissing').textContent.includes(${JSON.stringify(missing.name)})`);
     await type(song.t);
-    await until('document.querySelector("#colMissing").childElementCount > 0');
-    assert.ok((await text('#colMissing')).includes(song.t.replace(/ \(.*/, '')), await text('#colMissing'));
+    await until(`document.querySelector('#colMissing').textContent.includes(${JSON.stringify(song.t.replace(/ \(.*/, ''))})`);
     await type(star.name);
     assert.equal(await evaluate(`!!document.querySelector('#colWon [data-open="${star.name}"]')`), true, 'and what is won');
     await type('xyzq');

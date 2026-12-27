@@ -463,7 +463,7 @@ const checks = {
     await page.go(site.url);
     await page.until('[...document.querySelectorAll(".band small")].filter((node) => /[0-9]/.test(node.textContent)).length === 4');
     await page.until('document.querySelector(".offline-note")?.offsetHeight > 20');
-    assert.match(await page.eval('document.querySelector(".offline-note").textContent'), /No connection.*videos/);
+    assert.match(await page.eval('document.querySelector(".offline-note").textContent'), /No connection\. Videos need one/);
     /** The line about the connection covers nothing: what is at the top begins under it. */
     const clear = (what, where) => page.until(`document.querySelector('.offline-note').getBoundingClientRect().bottom <= document.querySelector('${what}').getBoundingClientRect().top`).catch(() => assert.fail(`${where}: the line covers ${what}`));
     await clear('header button', 'home');

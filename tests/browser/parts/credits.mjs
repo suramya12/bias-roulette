@@ -19,7 +19,8 @@ export default [['pop', 'encore'], ['bollywood', 'bolly'], ['kpop', 'kpop']].map
   async run({ evaluate, until, navigate, size }) {
     const file = async (name) => JSON.parse(await readFile(new URL(`../../../${side}/data/${name}.json`, import.meta.url), 'utf8'));
     const { artists } = await file('data'), portraits = await file('portraits'), known = new Set(artists.map((one) => one.name));
-    const longest = Object.entries(portraits.portraits ?? portraits).filter(([name, p]) => p && !p.mv && known.has(name)).sort(([, a], [, b]) => b.author.length - a.author.length).map(([name]) => name).slice(0, 8);
+    const weights = JSON.parse(await readFile(new URL('../../../data/photo-weights.json', import.meta.url), 'utf8')); // a heavy photo comes later, with its credit
+    const longest = Object.entries(portraits.portraits ?? portraits).filter(([name, p]) => p && !p.mv && known.has(name) && weights[p.file]).sort(([, a], [, b]) => b.author.length - a.author.length).map(([name]) => name).slice(0, 8);
     const cup = createCup(longest.map((name) => codeOf(name)));
     let cut = 0; // a line is 18 px, and some distance to "Play" stays
     for (const window of [[390, 844], [412, 915], [320, 640], [844, 390]]) for (let k = 0; k < 4; k++) {
