@@ -432,6 +432,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     turn++;
     show = list;
     search.value = '';
+    askAgain();
     render();
   }
   /** The address says which list is there now, not the one the visitor came for: Back leads to what they chose last. */
@@ -445,9 +446,11 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     try { await (await import('../../src/passport-picture.js')).savePassport(); } catch { showToast('The picture could not be made. Check the connection, then try again.'); } finally { node.removeAttribute('aria-disabled'); }
   });
 
+  /** The songs may have come in the meantime, for another part of the page, and the connection may be back. */
+  function askAgain() { if (failed) { failed = false; drawn = null; } }
   function refresh() {
     readRanking();
-    failed = false; // the songs may have come in the meantime, for another part of the page
+    askAgain();
     if (opened === null) render(); else if (won !== wonNow()) open(opened, true);
   }
   /** A page from the address. The list stands there until it comes, and when it does not. */
@@ -476,7 +479,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
         // The first time it takes a moment. Without enough choices there is none, and the artists are there.
         worked.then(() => { if (ranking && show === was && !search.value && opened === null && !section.closest('[hidden]')) choose('r'); });
       }
-      if (opened !== null) close(); else if (list && list !== show && (list !== 'r' || ranking)) choose(list); else render();
+      if (opened !== null) close(); else if (list && list !== show && (list !== 'r' || ranking)) choose(list); else { askAgain(); render(); }
     },
     stop() { turn++; leaving = null; left = opened !== null; player.pause(); },
   };
