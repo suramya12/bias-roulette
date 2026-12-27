@@ -5,7 +5,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SIDES, csv, leftOut, page, parseCsv } from '../scripts/songs-left-out.mjs';
+import { SIDES, csv, known, leftOut, page, parseCsv } from '../scripts/songs-left-out.mjs';
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -22,6 +22,19 @@ test('the list names a song once, with its film or show, and leaves out what the
   assert.equal(albumTracks, 0);
   assert.equal(leftOut('anime', [{ artist: 'V6', song: 'X', released: '', status: 'no official video', remark: 'Inuyasha ED; searched' }]).list[0].from, 'Inuyasha ED');
   assert.equal(leftOut('kpop', [{ artist: 'EXO', song: 'Haka', released: '', status: 'no official video', remark: 'album track or recording' }]).albumTracks, 1);
+});
+
+test('a song of the game is found under one of its singers, its show, another name and without its brackets', () => {
+  const has = new Set([
+    { id: 'aaaaaaaaaaa', t: 'Til My Fingers Bleed', by: 'DINO, Duckwrth & The Word Alive' }, { id: 'bbbbbbbbbbb', t: 'Imagínate (Acústico)', by: 'Sech' },
+    { id: 'ccccccccccc', t: 'Zankoku na Tenshi no Thesis', by: 'Yoko Takahashi', show: 'Evangelion', aka: "A Cruel Angel's Thesis; 残酷な天使のテーゼ" },
+  ].flatMap(known));
+  const rest = (side, artist, song, remark = '') => leftOut(side, [{ artist, song, released: '', status: 'no official video', remark }], has).list.length;
+  assert.equal(rest('kpop', 'DINO', 'Til My Fingers Bleed'), 0);
+  assert.equal(rest('pop', 'Sech', 'Imaginate'), 0);
+  assert.equal(rest('anime', '', "A Cruel Angel's Thesis", 'Evangelion OP'), 0);
+  assert.equal(rest('kpop', 'JUN', 'Til My Fingers Bleed'), 1);
+  assert.equal(rest('pop', 'Sech', 'Another'), 1);
 });
 
 test('the marks of a wiki are taken off a name', () => {

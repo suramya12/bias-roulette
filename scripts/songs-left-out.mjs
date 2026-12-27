@@ -34,26 +34,35 @@ const cell = (text) => (/[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` 
 /** Without the marks of a wiki: [[Page|Name]] is Name. */
 const plain = (text) => text.replace(/\[\[(?:[^|]*?\|)?([\s\S]*?)\]\](?!\])/g, '$1').replace(/\s+/g, ' ').trim(), key = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
+const names = (text) => [text, ...text.split(/\s*[,;&×]\s*|\s+(?:feat\.?|ft\.?|with|and|x)\s+/i)].map(key).filter(Boolean);
+const titles = (text) => [text, text.replace(/\s*[([][^)\]]*[)\]]/g, '')].map(key).filter(Boolean);
+const pairs = (who, what) => who.flatMap((name) => what.map((title) => `${name} ${title}`));
+/** Every way a list may write a song of the game: under one of its singers or its show, without what stands in brackets, under its other names. */
+export const known = ({ id, t, by = '', singers = [], show = '', aka = '' }) => [id, ...pairs([by, ...singers].flatMap(names).concat(key(show) || []), [t, ...aka.split(';')].flatMap(titles))];
+
 /** What the list says of one song, or null when it is none of its business: the game has it, or it is no song. */
 export function entry(side, row) {
-  const known = row.remark.startsWith('OPEN');
-  if (row.status !== 'no official video' && !known) return null;
+  const isOpen = row.remark.startsWith('OPEN');
+  if (row.status !== 'no official video' && !isOpen) return null;
   let song = plain(row.song), from = '';
   if (side === 'anime') from = plain(row.remark.split(';')[0]).replace(/ \?$/, '');
   if (side === 'bollywood') { // "Raat (Remix) (Savera (1958 film))": the film is in the last brackets
     const film = song.replace(/ \([^()]*film\)\)$/, ')').match(/^(.*) \((.*?)\)$/);
     if (film) [, song, from] = film;
   }
-  return { artist: plain(row.artist), song, released: row.released.slice(0, 4), from, why: known ? 'open' : 'none', albumTrack: row.remark.startsWith('album track') };
+  return { artist: plain(row.artist), song, released: row.released.slice(0, 4), from, why: isOpen ? 'open' : 'none', albumTrack: row.remark.startsWith('album track') };
 }
 
-/** rows: a coverage file. has: the ids and "artist song" keys of what is in the game. -> { list, albumTracks } */
+/** Is the song in the game? A show stands with its use behind it, "Naruto ED", when nobody wrote down who sings. */
+const isIn = (has, one, row) => has.has(row.video_id || row.video) || pairs([...names(one.artist), key(one.from.replace(/ (?:OP|ED|IN)$/, ''))].filter(Boolean), titles(one.song)).some((name) => has.has(name));
+
+/** rows: a coverage file. has: what known() says of every song in the game. -> { list, albumTracks } */
 export function leftOut(side, rows, has = new Set()) {
   const seen = new Set(), list = [];
   let albumTracks = 0;
   for (const row of rows) {
     const one = entry(side, row), name = one && [key(one.artist), key(one.song), key(one.from)].join(' ');
-    if (!one || !key(one.song) || seen.has(name) || has.has(row.video_id || row.video) || has.has(`${key(one.artist)} ${key(one.song)}`)) continue;
+    if (!one || !key(one.song) || seen.has(name) || isIn(has, one, row)) continue;
     seen.add(name);
     if (one.albumTrack) albumTracks++; else list.push(one);
   }
@@ -101,7 +110,7 @@ async function main([folder, day]) {
   for (const side of Object.keys(SIDES)) {
     const text = await readFile(path.join(folder, side, 'coverage.csv'), 'utf8').catch((error) => { if (error.code === 'ENOENT') return null; throw error; });
     if (text === null) { console.log(`${side}: no coverage.csv, the list stays as it is`); continue; }
-    const { songs } = await read(`${side}/data/data.json`), has = new Set(songs.flatMap((s) => [s.id, `${key(s.by ?? '')} ${key(s.t)}`]));
+    const { songs } = await read(`${side}/data/data.json`), has = new Set(songs.flatMap(known));
     const { list, albumTracks } = leftOut(side, parseCsv(text), has), open = list.filter((one) => one.why === 'open').length;
     counts[side] = { none: list.length - open, open, albumTracks };
     await writeFile(path.join(root, `docs/songs-left-out/${side}.csv`), csv(list));
