@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 14133 / 14133; resolved 13946; flagged 4; dropped 187.
+Processed 14132 / 14132; resolved 13945; flagged 4; dropped 187.
 Artists: stars 225; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -12967,7 +12967,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Mere Kurte Me Lag Ja Batan Banke | All-rounder: nHDENqtdlkw | Shemaroo Filmi Gaane | Mere Kurte Me Lag Ja Batan Banke \(HD\) - All Rounder Songs - Kumar Gaurav - Rati Agnihotri
 - Endhukila Nannu Vedhisthunavey | Heart Attack: 6l30evKRj78 | Aditya Music | Endhukila Nannu Vedhisthunavey Full Video Song \| Heart Attack \| Nithiin, Adah Sharma \| Anup Rubens
 - Enna Aachi | Vedi: T5ZSjrSvWFY | Think Music India | Enna Aachi Official Video Song \| Vedi \| Vishal \| Sameera Reddy
-- Muddu Mudduga Vertical | Bhale Bullodu: 516gAPq706s | Mango Music | Muddu Mudduga Vertical Video \| Bhale Bullodu Movie Songs \| Jagapathi Babu \| Soundarya \| Koti \| SPB
 - Kuchi Karuvadu | Mazhai: XptIXHPWUBs | Star Music India | Kuchi Karuvadu Video Song \| Mazhai Tamil Movie Songs HD \| Shriya \| Jayam Ravi \| Devi Sri Prasad
 - Maine Dekha Ek Sapna | Samadhi: FjqA-aD2P88 | Shemaroo Filmi Gaane | Maine Dekha Ek Sapna - Samadhi Songs - Dharmendra - Jaya Bhaduri - Lata Mangeshkar - Kishore Kumar
 - Idu Nanna Ninna | Premaloka: KP0OesOJjSo | Lahari Music | Premaloka Video Songs \| Idu Nanna Ninna Video Song \| V Ravichandran, Juhi Chawla \| Hamsalekha
@@ -13129,7 +13128,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Pondicherry Vazhiyela | Irumbu Kuthirai: JD6veB3C40c | SonyMusicSouthVEVO | Irumbu Kuthirai - Pondicherry Vazhiyela Video \| Atharvaa, Priya Anand \| G V Prakash
 - Pawan Purwaiyaa Chale | All-rounder: LRF\_JsH38UU | Shemaroo Filmi Gaane | Pawan Purwaiyaa Chale \(HD\) - All Rounder Songs - Kumar Gaurav - Rati Agnihotri - Vinod Mehra
 - Naina Barase Rimjhim Rimjhim | Woh Kaun Thi?: 2d8iFAUibFE | Saregama Music | Naina Barase Rimjhim Rimjhim \| Lata Mangeshkar \| Woh Kaun Thi \[1964\] \| Manoj Kumar
-- Amma Nanna Leni Vertical | Bhale Bullodu: IYu4iX12\_tY | Mango Music | Amma Nanna Leni Vertical Video \| Bhale Bullodu Movie Songs \| Jagapathi Babu \| Soundarya \| Koti \| SPB
+- Amma Nanna Leni | Bhale Bullodu: IYu4iX12\_tY | Mango Music | Amma Nanna Leni Vertical Video \| Bhale Bullodu Movie Songs \| Jagapathi Babu \| Soundarya \| Koti \| SPB
 - Bezuban Dil Ki | Jack and Dil: wjcFaAwo9Yk | Zee Music Company | Bezuban Dil Ki - Shibani Version \| Jack & Dil \| Ramji Gulati \| Amit Sadh, Arbaaz Khan, Sonal Chauhan
 - Say Tu Dissda | Single: QLKXnHGw1go | Ishtar Music | Rakhi Sawant : Hot & Sexy Video ~ Say Tu Dissda
 - Sneak Peek | Kootathil Oruthan: OSBbg1BFG3M | Think Music India | Kootathil Oruthan - Sneak Peek \| Ashok Selvan, Priya Anand \| Nivas K Prasanna \| T. J. Gnanavel
