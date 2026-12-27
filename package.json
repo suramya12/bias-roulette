@@ -26,6 +26,7 @@
     "charts": "node scripts/charts.mjs",
     "portraits": "node scripts/portraits.mjs",
     "photos": "node scripts/photo-weights.mjs",
+    "photos:lighter": "node scripts/lighter-photos.mjs",
     "sets": "node scripts/sets.mjs",
     "data:kpop": "node scripts/kpop-engine-data.mjs",
     "kpop:views": "node scripts/kpop-views.mjs",
