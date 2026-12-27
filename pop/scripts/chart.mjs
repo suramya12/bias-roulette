@@ -2,9 +2,11 @@
 // credits only) and YouTube views from kworb.net give the score, the rank and the artists' wheels.
 //   node scripts/chart.mjs [--fresh]
 // Every song of the catalog is in the result. Songs kworb knows and the catalog lacks are printed.
-import { getText, decode, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { ROOT, getText, decode, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
 import { ALL, BIAS, BANDS, EXCLUDE, EXTRA_VIDEOS, BAD_VIDEOS } from './roster.mjs';
-import { readCatalog, writeCatalog, problems, round3, score, songKey, wheels } from './catalog.mjs';
+import { newVideos, readCatalog, readChannels, readRetired, writeCatalog, problems, round3, score, songKey, wheels } from './catalog.mjs';
 
 const K = 'https://kworb.net';
 const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, '');
@@ -27,8 +29,10 @@ for (const [name, o] of Object.entries(BANDS)) {
 }
 for (const r of ALL) for (const b of r.bands) if (r.latin) acts.find((a) => a.name === b).latin = true;
 const actNames = new Set(acts.map((a) => a.name));
-const catalog = await readCatalog();
-const wrong = problems(catalog, actNames);
+const catalog = await readCatalog(), channels = await readChannels(), retired = await readRetired();
+const left = new Set(retired.map((r) => r.id)); // these videos do not come back
+const bands = Object.fromEntries(ALL.map((r) => [r.name, r.bands]));
+const wrong = problems(catalog, actNames, { channels, retired, bands });
 if (wrong.length) throw new Error(`data/catalog.json:\n  ${wrong.join('\n  ')}`);
 
 const REJECT = /\b(audio|lyrics?|letra|visuali[sz]er|teaser|trailer|dance practice|practice|live|en vivo|ao vivo|fan ?made|reaction|8d|karaoke|instrumental|slowed|sped up|cover|shorts|rehearsal|behind the scenes|making of|concert|tour|vertical|color coded|acoustic|official audio|animated|dance video|choreography|commentary|interview|documentary|full album|mashup|stadium|anniversary|fan edition|weekends with|unplugged|mtv|grammys?|awards|festival|glastonbury|coachella|snl|tiny desk|tiktok|compilation|speed up|sessions?|coke studio|relief|premios?|vevo presents|acustic[oa]|stripped|asl)\b/;
@@ -117,7 +121,7 @@ function featured(title, a) {
 function pickBest(pool, g, a) {
   let best = null;
   for (const v of pool) {
-    if (BAD_VIDEOS.has(v.id) || rejected(v.title, g.k) || featured(v.title, a)) continue;
+    if (BAD_VIDEOS.has(v.id) || left.has(v.id) || rejected(v.title, g.k) || featured(v.title, a)) continue;
     // A remix video is not the song's MV (unless the song is the remix).
     if (/\bremix\b/i.test(v.title) && !g.k.includes('remix')) continue;
     if (!(v.keys ??= videoKeys(v.title, actNameKeys)).includes(g.k)) continue;
@@ -137,7 +141,7 @@ for (const a of acts) for (const g of a.songs) {
 await writeJSON('.cache/lacking.json', lacking);
 
 // ---- 3b. Newest official MV per artist (data/latest.json, written by scripts/latest.mjs) ----
-// One that the catalog lacks is added to it, unless the same song is there under another video.
+// One that the catalog lacks is added to it, unless the same song is there under another video or the channel is not accepted.
 /** Song title out of an MV title: the quoted part, else what is left after the act name and "Official Music Video". */
 function songTitleOf(title, names) {
   const t = title.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
@@ -153,17 +157,21 @@ function songTitleOf(title, names) {
   const parts = rest.split(/\s*[|:]\s+|\s+[-–—]|[-–—]\s+/).map((p) => p.trim()).filter(Boolean)
     .filter((p) => !nameKeys.has(key(p)) && !/^(official )?(music )?video$|^official mv$/i.test(p));
   return cleanTitle(parts[0] || rest.trim() || title);
-}const latest = await readJSON('data/latest.json').catch(() => ({}));
+}
+const accepted = new Set(channels.map((c) => c.name));
+const latest = await readJSON('data/latest.json').catch(() => ({}));
 let added = 0;
 for (const r of ALL) {
   const l = latest[r.name];
-  if (!l?.id || byId.has(l.id)) continue;
+  if (!l?.id || byId.has(l.id) || left.has(l.id)) continue;
+  if (!accepted.has(l.channel)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" is not in data/channels.json`); continue; }
   const song = { id: l.id, t: songTitleOf(l.title, [r.name]), by: r.name, y: Number(l.published?.slice(0, 4)), up: l.published, kind: 'mv', ch: l.channel, v: l.views };
-  if (has.has(songKey(song))) { console.warn(`latest MV ${l.id} "${song.t}" (${r.name}) skipped: the catalog has the song`); continue; }
+  if ([r.name, ...r.bands].some((by) => has.has(songKey({ by, t: song.t })))) { console.warn(`latest MV ${l.id} "${song.t}" (${r.name}) skipped: the catalog has the song`); continue; }
   catalog.songs.push(song); byId.set(l.id, song); has.add(songKey(song)); added++;
   console.log(`latest MV added: ${r.name} | ${song.t} | ${l.published} | ${l.id}`);
 }
 if (added) await writeCatalog(catalog);
+await writeFile(join(ROOT, 'src/new-videos.js'), newVideos(retired));
 
 // ---- 4. Score, rank, and write what the game needs ----
 const byName = new Map(acts.map((a) => [a.name, a]));

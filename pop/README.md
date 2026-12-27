@@ -6,7 +6,9 @@ This folder is two things. `data/` and `scripts/` are the Pop & Latin side. **`s
 
 | File | What it is |
 |---|---|
-| `data/catalog.json` | Edit this. The songs, a line for each. A line is never removed and its `id` never changes, because saved cards are stored under it |
+| `data/catalog.json` | Edit this. The songs, a line for each. Saved cards are stored under the `id`, so a line leaves, or gets another video, only together with a line in `data/retired.json` |
+| `data/retired.json` | Edit this. Videos that left the list, and why. `now` names the video that took the place: whoever has the old card then has the new one |
+| `data/channels.json` | Edit this. The channels a video may come from, whose they are, and what says so. `npm run pop:resolve` refuses a song from any other channel |
 | `scripts/roster.mjs` | Edit this. The artists (`ROSTER`, `BIAS_EXTRA`) and their bands |
 | `data/data.json` | What the game loads. Written by `npm run pop:resolve` |
 | `data/portraits.json` | Written by `npm run pop:portraits` |

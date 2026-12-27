@@ -242,13 +242,19 @@ export const ROSTER = [
   ['Gabito Ballesteros', 'Gabito Ballesteros', { latin: 1 }],
   ['Óscar Maydon', 'Óscar Maydon', { latin: 1 }],
   ['Luis R Conriquez', 'Luis R. Conriquez', { latin: 1 }],
+  ['Noah Kahan', 'Noah Kahan', {}],
+  ['Trueno', 'Trueno (rapper)', { latin: 1 }],
+  ['Milo J', 'Milo J', { latin: 1 }],
+  ['FloyyMenor', 'FloyyMenor', { latin: 1 }],
+  ['Cris MJ', 'Cris MJ', { latin: 1 }],
+  ['Eslabon Armado', 'Eslabon Armado', { kind: G, latin: 1 }],
 ].map(entry);
 
 function entry([name, wiki, o]) {
   return { name, wiki, kind: o.kind || P, bands: o.bands || [], latin: !!o.latin, spotify: o.spotify, spid: o.spid, yt: o.yt };
 }
 
-// Bias Roulette: extra artists that are not in the main roster above (same format).
+// The names of BIAS (below) that ROSTER does not have, in the same format. Not a lesser list: every script reads ALL.
 // spid pins a Spotify artist id for acts outside kworb's top-3000 list.
 export const BIAS_EXTRA = [
   ['Madonna', 'Madonna', {}],
@@ -338,7 +344,7 @@ export const BIAS = [
   'Vanessa Carlton', 'Fifth Harmony', 'Tate McRae',
 ];
 
-// Every artist card: main roster first, then the bias-only artists.
+// Every artist card. All of them are on the wheel.
 export const ALL = [...ROSTER, ...BIAS_EXTRA];
 
 // Songs led by a roster act that belong to another genre (roster act only nominally lead
