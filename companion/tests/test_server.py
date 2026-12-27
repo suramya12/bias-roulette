@@ -352,6 +352,10 @@ def test_show_in_folder(server, until, monkeypatch):
     server.queue.path(job["id"]).unlink()
     status, body, _ = ask(server, f"/_companion/jobs/{job['id']}/show", "POST", {})
     assert status == 409 and b"no longer there" in body
+    # A folder in the place of the song: on a Mac it could be an app, which "open" would start.
+    server.queue.path(job["id"]).mkdir()
+    assert ask(server, f"/_companion/jobs/{job['id']}/show", "POST", {})[0] == 409
+    assert len(shown) == 2
 
 
 def test_the_file_manager_command(tmp_path):
