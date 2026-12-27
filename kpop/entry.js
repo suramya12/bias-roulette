@@ -21,7 +21,7 @@ async function carryOver({ artists, allSongs }) {
 
 start({
   side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop',
-  chartMethod: 'Ranked by the average of Spotify streams and official video views.',
+  chartMethod: 'Ranked by the average of Spotify streams and official video views. Versions of a song share one place.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.kpop.pool,
   carryOver,

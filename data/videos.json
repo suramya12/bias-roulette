@@ -2312,12 +2312,11 @@
   "source": "search"
  },
  "BTS | I NEED U": {
-  "id": "jjskoRh8GTE",
-  "title": "BTS (방탄소년단) 'I NEED U' Official MV (Original ver.)",
-  "channel": "HYBE LABELS",
-  "verified": true,
+  "id": "NMdTd9e-LEI",
+  "title": "[MV] BTS(방탄소년단) _ I NEED U",
+  "channel": "1theK (원더케이)",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "BTS | RUN": {
   "id": "wKysONrSmew",
@@ -3751,12 +3750,11 @@
   "source": "search"
  },
  "EXO | MAMA": {
-  "id": "AOzVyVv1HtQ",
-  "title": "EXO-CBX (첸백시) 'Hey Mama!' MV",
+  "id": "KH6ZwnqZ7Wo",
+  "title": "EXO-K 엑소케이 'MAMA' MV (Korean ver.)",
   "channel": "SMTOWN",
-  "verified": true,
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "EXO | Overdose": {
   "id": "TI0DGvqKZTI",
@@ -8534,12 +8532,11 @@
   "source": "search"
  },
  "D.O. | Mars": {
-  "id": "ekr2nIex040",
-  "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
-  "channel": "ROSÉ and Bruno Mars",
-  "verified": true,
+  "id": "BzJdUkpKVA4",
+  "title": "도경수 Doh Kyung Soo 'Mars' MV",
+  "channel": "컴퍼니수수 Company Soosoo",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "D.O. | Popcorn": {
   "id": "3AoruwUKQ3I",
@@ -12635,13 +12632,6 @@
   "flags": [],
   "source": "override"
  },
- "AB6IX | MIRROR": {
-  "id": "rSXiUDOe-8w",
-  "title": "AB6IX (에이비식스) 'MIRROR' HALLOWEEN SPECIAL CHOREOGRAPHY VIDEO",
-  "channel": "AB6IX",
-  "flags": [],
-  "source": "override"
- },
  "AB6IX | CHANDELIER": {
   "id": "frcCQL6Y5bQ",
   "title": "[MV] AB6IX(에이비식스), BDC, Lee Eun Sang(이은상) _ CHANDELIER(샹들리에)",
@@ -12688,13 +12678,6 @@
   "id": "0v10NRDyio4",
   "title": "[MV] Yoon Jisung, LEE JIN HYUK, LEE DAEHWI(AB6IX) _ Sun shower(여우비) (Music in the trip OST Part.3)",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "AB6IX | TRAVELER": {
-  "id": "LGTxSXpyVQM",
-  "title": "AB6IX (에이비식스) 'TRAVELER' CHOREOGRAPHY VIDEO",
-  "channel": "AB6IX",
   "flags": [],
   "source": "override"
  },
@@ -13346,13 +13329,6 @@
   "id": "8y5RFHR1hhQ",
   "title": "[SUB] 다이나믹 듀오(Dynamicduo), 거미(GUMMY) - 'Take Care' M/V",
   "channel": "Amoeba Culture (아메바컬쳐)",
-  "flags": [],
-  "source": "override"
- },
- "Gummy | Flip Flop": {
-  "id": "O1kEWPHPFtg",
-  "title": "[#WSWF/풀버전] 루키 계급 댄스 비디오 | Flip Flop (Prod. Padi) - 거미 (GUMMY) & SINCE @CLASS MISSION",
-  "channel": "The CHOOM (더 춤)",
   "flags": [],
   "source": "override"
  },
@@ -17017,13 +16993,6 @@
   "flags": [],
   "source": "override"
  },
- "JIHYO | Closer": {
-  "id": "zcSB9oHz5AU",
-  "title": "JIHYO \"Closer\" Choreography Video",
-  "channel": "TWICE",
-  "flags": [],
-  "source": "override"
- },
  "JIHYO | ATM": {
   "id": "lY8jvTG0edQ",
   "title": "\"ATM (JIHYO)\" Lyric Video",
@@ -17207,9 +17176,9 @@
   "source": "override"
  },
  "YENA | STAR!": {
-  "id": "FJgQkBQXm-o",
-  "title": "YENA(최예나) - 'STAR! (feat. Hatsune Miku)' Choreography Video",
-  "channel": "YENA(최예나)",
+  "id": "I52yC34Ji2k",
+  "title": "YENA「STAR! (feat. Hatsune Miku)」 Music Video",
+  "channel": "Victor Entertainment",
   "flags": [],
   "source": "override"
  },
@@ -19615,8 +19584,8 @@
   "source": "override"
  },
  "idntt | Adolescence": {
-  "id": "pSKoZwm6yZs",
-  "title": "idntt 아이덴티티 'Adolescence' Choreography Video",
+  "id": "bWNZz2pcup8",
+  "title": "idntt 아이덴티티 'Adolescence' Special Clip in TAIPEI",
   "channel": "idntt",
   "flags": [],
   "source": "override"
@@ -19677,20 +19646,6 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Nemonade": {
-  "id": "4DsgVpFPSOc",
-  "title": "P1Harmony (피원하모니) – ‘네모네이드 (Nemonade)' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | That's It": {
-  "id": "QqBBvohoIvo",
-  "title": "P1Harmony (피원하모니) – ‘이거지 (That’s It)' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Scared": {
   "id": "US8zsyQm3kc",
   "title": "P1Harmony (피원하모니) - '겁나니 (Scared)' MV",
@@ -19698,38 +19653,10 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Reset": {
-  "id": "615v1irUgOI",
-  "title": "P1Harmony (피원하모니) – ‘Reset' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Do It Like This": {
   "id": "oPXKWkSVDdE",
   "title": "P1Harmony (피원하모니) - 'Do It Like This' MV",
   "channel": "FNCEnt",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Peacemaker": {
-  "id": "XDPk1y2dAQQ",
-  "title": "P1Harmony (피원하모니) – ‘Peacemaker’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Follow Me": {
-  "id": "zF39OnqUwJk",
-  "title": "P1Harmony (피원하모니) – ‘Follow Me’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Bop": {
-  "id": "AeCy__EownE",
-  "title": "P1Harmony (피원하모니) – ‘Bop’ Choreography Video",
-  "channel": "P1Harmony",
   "flags": [],
   "source": "override"
  },
@@ -19747,24 +19674,10 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Black Hole": {
-  "id": "Qb9Ujo30hNo",
-  "title": "P1Harmony (피원하모니) – ‘Black Hole’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Back Down": {
   "id": "hE_I_HunRWQ",
   "title": "P1Harmony (피원하모니) - 'Back Down' MV",
   "channel": "FNCEnt",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | BFF (Best Friends Forever)": {
-  "id": "wVjJLGPPQvo",
-  "title": "P1Harmony (피원하모니) - ‘BFF (Best Friends Forever)’ Choreography Video",
-  "channel": "P1Harmony",
   "flags": [],
   "source": "override"
  },
@@ -20224,8 +20137,8 @@
   "source": "override"
  },
  "Ali & Paul Kim | For Less Than a Month": {
-  "id": "M7FtwJXfnMg",
-  "title": "[MV] Paul Kim(폴킴) _ Would you like a cup of coffee?(커피 한 잔 할래요)",
+  "id": "Nk4Ugd6_0zI",
+  "title": "[MV] Ali(알리), Paul Kim(폴킴)  _ For Less Than a Month(한 달을 못 가서)",
   "channel": "1theK (원더케이)",
   "flags": [],
   "source": "override"
@@ -24840,13 +24753,6 @@
   "id": "ypwW-86Emr8",
   "title": "[MV] MIRYO (미료) _ Can I See You Again",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "MIRYO | How Come": {
-  "id": "onQtpAja7Qo",
-  "title": "MIRYO - '어쩌다' 안무 동영상",
-  "channel": "Miryo",
   "flags": [],
   "source": "override"
  },
@@ -32165,13 +32071,6 @@
   "flags": [],
   "source": "override"
  },
- "gugudan OGUOGU | ICE CHU": {
-  "id": "Wut7K5vDjA0",
-  "title": "구구단 오구오구(OGUOGU) - 'ICE CHU' Official M/V",
-  "channel": "gugudan",
-  "flags": [],
-  "source": "override"
- },
  "gugudan SEMINA | SEMINA": {
   "id": "UpLwQAN25so",
   "title": "gugudan SEMINA(구구단 세미나) - '샘이나' Official M/V",
@@ -32690,23 +32589,9 @@
   "flags": [],
   "source": "override"
  },
- "SEVENTEEN | Without You": {
-  "id": "gXpCm-IFBgE",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 모자를 눌러쓰고",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
  "SEVENTEEN | TRAUMA": {
   "id": "4tRsEUB6-bk",
   "title": "[M/V] SEVENTEEN(세븐틴) _ SVT HIPHOPTEAM - 'TRAUMA'",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Crazy in Love": {
-  "id": "gxsKfg0xK7Q",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - Crazy in Love",
   "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
@@ -32715,13 +32600,6 @@
   "id": "wvBtrgTeeTs",
   "title": "[MV] SEVENTEEN(세븐틴) _ SVT PERFORMANCETEAM – ‘13월의 춤’",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Our Dawn Is Hotter Than Day": {
-  "id": "MAWM7Y9Wnd0",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 우리의 새벽은 낮보다 뜨겁다 (Our Dawn Is Hotter Than Day)",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32757,13 +32635,6 @@
   "id": "cA1b99JSQq0",
   "title": "[MV]SEVENTEEN - Happy Ending MV",
   "channel": "SEVENTEEN Japan official Youtube",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Good to Me": {
-  "id": "KFV7FMNWh0I",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - Good to Me",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32813,13 +32684,6 @@
   "id": "ck538udT0b8",
   "title": "SEVENTEEN (세븐틴) 슬기로운 의사생활 시즌2 OST Part 8 '여전히 아름다운지' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | LIGHT A FLAME": {
-  "id": "nFSV1bK6-kI",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 마음에 불을 지펴",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32886,13 +32750,6 @@
   "flags": [],
   "source": "override"
  },
- "SEVENTEEN | DON QUIXOTE": {
-  "id": "SMlhFiZ2-8k",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - DON QUIXOTE",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
  "SEVENTEEN | Cheers to youth": {
   "id": "bw4AuPrLWeA",
   "title": "SEVENTEEN (세븐틴) '청춘찬가' Official MV",
@@ -32946,13 +32803,6 @@
   "id": "EJF2PV3BQtQ",
   "title": "JEONGHAN X WONWOO (SEVENTEEN) '어젯밤 (Guitar by 박주원)' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "S.COUPS X MINGYU | Worth it": {
-  "id": "osKZnpRhOn8",
-  "title": "[Choreography Video] S.COUPS X MINGYU (SEVENTEEN) - 'Worth it'",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -33054,13 +32904,6 @@
   "flags": [],
   "source": "override"
  },
- "NU'EST | Look(A Starlight Night)": {
-  "id": "rKNL7eME7JY",
-  "title": "[Choreography Video] NU'EST 5th Mini Album CANVAS 'Look(A Starlight Night)'",
-  "channel": "NU'EST",
-  "flags": [],
-  "source": "override"
- },
  "NU'EST | Daybreak (Minhyun&JR)": {
   "id": "GCa1fS0Mv4M",
   "title": "[MV] NU'EST(뉴이스트) _ Daybreak (Minhyun&JR)",
@@ -33071,13 +32914,6 @@
  "NU'EST | Talk about love": {
   "id": "ScsqaLQamTE",
   "title": "[SPECIAL VIDEO] NU'EST (뉴이스트) - Talk about love",
-  "channel": "NU'EST",
-  "flags": [],
-  "source": "override"
- },
- "NU'EST | Shadow": {
-  "id": "mUz1E7b6Diw",
-  "title": "[Choreography Video] NU'EST - Shadow",
   "channel": "NU'EST",
   "flags": [],
   "source": "override"
@@ -34528,13 +34364,6 @@
   "id": "JC6budcACNE",
   "title": "fromis_9 (프로미스나인) 'Stay This Way' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "fromis_9 | Rewind": {
-  "id": "dmsxXRqR9F4",
-  "title": "fromis_9 (프로미스나인) ‘Rewind’ Choreography Video",
-  "channel": "Official fromis_9",
   "flags": [],
   "source": "override"
  },
@@ -36282,8 +36111,8 @@
   "source": "override"
  },
  "HOSHI | Tiger": {
-  "id": "JMadvfCrF5M",
-  "title": "[Choreography Video] 호시 (HOSHI) - 호랑이 (Feat. Tiger JK)",
+  "id": "VIX5cpGIvgw",
+  "title": "호시 (HOSHI) - 호랑이 (Feat. Tiger JK)",
   "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
@@ -36383,13 +36212,6 @@
   "id": "vPQasPdd6fI",
   "title": "VERNON 'Black Eye' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "THE 8 | Dreams Come True": {
-  "id": "pxTL3o9tJTo",
-  "title": "[Choreography Video] 徐明浩 THE 8 - Dreams Come True",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -37649,13 +37471,6 @@
  "Dreamcatcher | Fairytale": {
   "id": "_9A1eCgVliI",
   "title": "[Special Clip] Dreamcatcher(드림캐쳐) 'Fairytale'",
-  "channel": "Dreamcatcher official",
-  "flags": [],
-  "source": "override"
- },
- "Dreamcatcher | Shatter": {
-  "id": "Cwx8LTB9PGI",
-  "title": "[Dance Video] Dreamcatcher(드림캐쳐) 'Shatter'",
   "channel": "Dreamcatcher official",
   "flags": [],
   "source": "override"
@@ -41041,44 +40856,9 @@
   "flags": [],
   "source": "override"
  },
- "CLC | To the sky": {
-  "id": "6iCb2U4VP5w",
-  "title": "[CLC X 성동 도시재생] 유진(YUJIN) - 'To the sky' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | SUMMER KISS": {
-  "id": "geQsnXSIYgg",
-  "title": "[CLC X 성동 도시재생] 승희(SEUNGHEE) & 엘키(ELKIE) - 'SUMMER KISS' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | SHOW": {
-  "id": "QfhBxZgN8vk",
-  "title": "[CLC X 성동 도시재생] 예은(YEEUN) - 'SHOW' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
  "CLC | HELICOPTER": {
   "id": "NeUODC6F7zk",
   "title": "CLC(씨엘씨) - 'HELICOPTER' Official Music Video",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | Breakdown": {
-  "id": "nMD7CF5bui0",
-  "title": "[CLC X 성동 도시재생] 승연(SEUNGYEON) - 'Breakdown' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | I Need U": {
-  "id": "LiKkydPHo7o",
-  "title": "[CLC X 성동 도시재생] 손(SORN) & 은빈(EUNBIN) - 'I Need U' (Choreography Video)",
   "channel": "CLC 씨엘씨 (Official YouTube Channel)",
   "flags": [],
   "source": "override"
@@ -41098,8 +40878,8 @@
   "source": "override"
  },
  "Crayon Pop | Bar Bar Bar": {
-  "id": "yMqL1iWfku4",
-  "title": "[Crayon Pop] 크레용팝 빠빠빠(Bar Bar Bar) - M/V (안무버젼)",
+  "id": "fX08TMfLu3I",
+  "title": "[Crayon Pop] 크레용팝 빠빠빠(Bar Bar Bar) 뮤직비디오 - Story Ver. MV",
   "channel": "CROAYON POP (크레용팝)",
   "flags": [],
   "source": "override"
@@ -41275,13 +41055,6 @@
  "NiziU | Sweet Bomb !": {
   "id": "LrLTnmzhhJE",
   "title": "NiziU「Sweet Bomb !」 Dance Performance -jjimjilbang ver.-",
-  "channel": "NiziU Official",
-  "flags": [],
-  "source": "override"
- },
- "NiziU | LOOK AT ME": {
-  "id": "wqTDFlCqAHE",
-  "title": "NiziU「LOOK AT ME」 Choreography Video",
   "channel": "NiziU Official",
   "flags": [],
   "source": "override"
@@ -44177,13 +43950,6 @@
   "flags": [],
   "source": "override"
  },
- "SORN | Nobody ( Dance)": {
-  "id": "WNswlgZ45Iw",
-  "title": "SORN - Nobody (Official Dance Video)",
-  "channel": "SORN",
-  "flags": [],
-  "source": "override"
- },
  "SORN | Good Luck!": {
   "id": "hjiNdWNvanc",
   "title": "SORN - Good Luck! (Official Music Video)",
@@ -45539,13 +45305,6 @@
   "id": "NB9HL867-CQ",
   "title": "[FM201.8] HELLOVENUS, ASTRO, Weki Meki - 'All I Want' M/V",
   "channel": "fantagio 판타지오",
-  "flags": [],
-  "source": "override"
- },
- "CHA EUN-WOO | Fu*king Great Time": {
-  "id": "cSt6gkeF2Lk",
-  "title": "CHA EUN-WOO 차은우 - 'Fu*king Great Time' Choreography Clip",
-  "channel": "차은우 CHAEUNWOO",
   "flags": [],
   "source": "override"
  },
@@ -48321,20 +48080,6 @@
   "flags": [],
   "source": "override"
  },
- "Apink | Be Myself": {
-  "id": "QVrgquqLEsQ",
-  "title": "Apink 주지롱 Be Myself 안무영상 Choreography Video",
-  "channel": "Apink (에이핑크)",
-  "flags": [],
-  "source": "override"
- },
- "Apink | Love is Blind": {
-  "id": "Gs5dtaTZNSc",
-  "title": "Apink YOS Love is Blind 안무영상 Choreography Video",
-  "channel": "Apink (에이핑크)",
-  "flags": [],
-  "source": "override"
- },
  "Apink | Tap Clap": {
   "id": "zA0kX7V5x30",
   "title": "Apink 에이핑크 ‘Tap Clap' MV",
@@ -48444,34 +48189,6 @@
   "id": "_JrM7i2_k9s",
   "title": "[M/V] 하니, 솔지(EXID) - Flame",
   "channel": "SUPER SOUND Bugs!",
-  "flags": [],
-  "source": "override"
- },
- "KARD | Push & Pull": {
-  "id": "d-apYbGYNBk",
-  "title": "KARD - 'Push & Pull' Choreography Video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | Knockin' on my heaven's door": {
-  "id": "CMY14zAYUCA",
-  "title": "KARD - Knockin' on my heaven's door Choreography video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | GO BABY": {
-  "id": "kzW6V4m49_Y",
-  "title": "KARD - GO BABY _ Choreography Video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | ENEMY": {
-  "id": "5QFxsrPNw6E",
-  "title": "KARD - ENEMY _ Choreography Video",
-  "channel": "KARD",
   "flags": [],
   "source": "override"
  },
@@ -49455,20 +49172,6 @@
   "flags": [],
   "source": "override"
  },
- "Weeekly | My Earth": {
-  "id": "TRUgFbJcFFQ",
-  "title": "Weeekly(위클리) : My Earth Choreography Video",
-  "channel": "Weeekly 위클리",
-  "flags": [],
-  "source": "override"
- },
- "Weeekly | Hello": {
-  "id": "bzBZqc6_He8",
-  "title": "Weeekly(위클리) : Hello Choreography Video (Baseball Team Ver.)",
-  "channel": "Weeekly 위클리",
-  "flags": [],
-  "source": "override"
- },
  "Weeekly | Holiday Party": {
   "id": "DZEOt4pQXXk",
   "title": "[MV] Weeekly(위클리) _ Holiday Party",
@@ -49536,13 +49239,6 @@
   "id": "VACXoKdmofo",
   "title": "[MV] Weeekly(위클리) _ Love(Weeekly X Kim Eana Project) (위클리 X 김이나 프로젝트)",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "Weeekly | Solar": {
-  "id": "WsoE-HRNa6U",
-  "title": "Weeekly(위클리) : Solar Choreography Video (School-look Ver.)",
-  "channel": "Weeekly 위클리",
   "flags": [],
   "source": "override"
  },
@@ -49731,13 +49427,6 @@
  "izna | IZNA": {
   "id": "d3mqW9wqqx0",
   "title": "izna 'IZNA' MV",
-  "channel": "izna (이즈나)",
-  "flags": [],
-  "source": "override"
- },
- "izna | SASS": {
-  "id": "FFkxUtzd4vI",
-  "title": "izna (이즈나) 'SASS (Prod. THE HUB)' Choreography Video",
   "channel": "izna (이즈나)",
   "flags": [],
   "source": "override"
@@ -53886,13 +53575,6 @@
   "flags": [],
   "source": "override"
  },
- "YOUNGJAE | Tasty": {
-  "id": "Qmaou51wq9g",
-  "title": "영재(Youngjae) - 'Tasty' Choreography Video",
-  "channel": "영재 YOUNGJAE",
-  "flags": [],
-  "source": "override"
- },
  "YOUNGJAE | Day by Day": {
   "id": "iic8w-J4NnQ",
   "title": "[러브 앤 위시 OST] 영재 (Youngjae) – ‘Day by Day’ MV",
@@ -54177,13 +53859,6 @@
   "id": "ErKT_F8KRX8",
   "title": "Toheart (WooHyun&Key) \"Tell Me Why\" Official Music Video",
   "channel": "woolliment",
-  "flags": [],
-  "source": "override"
- },
- "NAM WOO HYUN | Stranger": {
-  "id": "gMhLl3QcAxM",
-  "title": "남우현(Nam Woo Hyun) “Stranger” Choreography Video",
-  "channel": "INFINITE",
   "flags": [],
   "source": "override"
  },
@@ -59704,9 +59379,9 @@
   "source": "override"
  },
  "LIZ | Heavy Love": {
-  "id": "UOd7er2Fgb4",
-  "title": "[FULL] 리즈 (IVE) - Heavy Love | 천국보다 아름다운 OST Part.5 | Heavenly Ever After | 녹음실 풀버전🎙️",
-  "channel": "고고씽 GOGOSING ",
+  "id": "NGHFNp2UxGY",
+  "title": "리즈 (IVE) - Heavy Love [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
   "flags": [],
   "source": "override"
  },
@@ -59714,6 +59389,1609 @@
   "id": "ScFeylQa_Ds",
   "title": "[MV] 리즈 (IVE) - 첫 눈 그날처럼(First Snow, That Day) | 오늘도 매진했습니다(Sold Out On You) OST part 1",
   "channel": "냠냠엔터테인먼트 YAMYAM ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "CHANCELLOR & TAEYEON | Angel": {
+  "id": "SRPyCD4j5Ek",
+  "title": "[MV] CHANCELLOR(챈슬러) _ Angel (Feat.TAEYEON)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "BASICK, G2 & HWASA | Nice": {
+  "id": "iXU-z8vKetM",
+  "title": "베이식 (BASICK) -  Nice (Feat. G2, Hwasa Of MAMAMOO) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Ja Mezz & HWASA | Drinks Up": {
+  "id": "WTV7wzbhi4g",
+  "title": "[MV] Ja Mezz _ Drinks Up (Feat. Hwasa(화사) Of MAMAMOO(마마무))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Uhm Jung Hwa, HWASA & DPR LIVE | Hop in": {
+  "id": "8AekHr7ci6A",
+  "title": "[MV] Uhm Jung Hwa(엄정화) _ Hop in(호피무늬)(Feat. Hwa Sa(화사), DPR LIVE)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "MAX & HUH YUNJIN | STUPID IN LOVE": {
+  "id": "cfA_ZNkvwsU",
+  "title": "MAX - STUPID IN LOVE (Feat. HUH YUNJIN of LE SSERAFIM) [OFFICIAL MUSIC VIDEO]",
+  "channel": "MAX",
+  "flags": [],
+  "source": "override"
+ },
+ "GroovyRoom, HUH YUNJIN & Crush | Yes or No": {
+  "id": "zZwFi86zIZM",
+  "title": "GroovyRoom - Yes or No (Feat. 허윤진 of LE SSERAFIM, Crush) (Official Lyric Video)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Bebe Rexha, YEJI & RYUJIN | Break My Heart Myself": {
+  "id": "yMw53FT-ugI",
+  "title": "Bebe Rexha - Break My Heart Myself (feat. YEJI & RYUJIN of ITZY) [Official Lyric Video]",
+  "channel": "Bebe Rexha",
+  "flags": [],
+  "source": "override"
+ },
+ "WENGIE & MINNIE | EMPIRE": {
+  "id": "-kVhMnKuk_A",
+  "title": "WENGIE ft. MINNIE of (G)I-DLE 'EMPIRE' (OFFICIAL MV)",
+  "channel": "Wengie Music",
+  "flags": [],
+  "source": "override"
+ },
+ "Anne-Marie & MINNIE | Expectations": {
+  "id": "lVHByaO7-tA",
+  "title": "Anne-Marie, 민니 ((여자)아이들) - Expectations [Lyric Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Charlie Puth & Jung Kook | Left And Right": {
+  "id": "a7GITgqwDVg",
+  "title": "Charlie Puth - Left And Right (feat. Jung Kook of BTS) [Official Video]",
+  "channel": "Charlie Puth",
+  "flags": [],
+  "source": "override"
+ },
+ "Balming Tiger & RM | SEXY NUKIM": {
+  "id": "E-S75YDYY7I",
+  "title": "Balming Tiger - 섹시느낌 SEXY NUKIM (feat. RM of BTS) Official M/V",
+  "channel": "Balming Tiger",
+  "flags": [],
+  "source": "override"
+ },
+ "MILLI & Jackson Wang | Mind Games": {
+  "id": "VDHRMhCYEfM",
+  "title": "88rising & MILLI - Mind Games (feat. Jackson Wang) [Official Music Video]",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "88rising & Jackson Wang | Fire to the Fuse": {
+  "id": "okkAdMLVXkY",
+  "title": "Fire to the Fuse (Ft. Jackson Wang) | Official Empyrean Music Theme - League of Legends x 88rising",
+  "channel": "League of Legends",
+  "flags": [],
+  "source": "override"
+ },
+ "BOY STORY & Jackson Wang | Too Busy": {
+  "id": "tEVRVHsjE80",
+  "title": "BOY STORY \"Too Busy (Feat. Jackson Wang(王嘉尔))\" M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "HEARTSTEEL & BAEKHYUN | PARANOIA": {
+  "id": "MDErQ1KTzaI",
+  "title": "HEARTSTEEL - PARANOIA ft. BAEKHYUN, tobi lou, ØZI, and Cal Scruby (Official Music Video)",
+  "channel": "League of Legends",
+  "flags": [],
+  "source": "override"
+ },
+ "HEARTSTEEL & BAEKHYUN | Live My Life": {
+  "id": "gMkuV5hh7-s",
+  "title": "HEARTSTEEL - Live My Life ft. Anderson .Paak, BAEKHYUN, Connor Price, Nic D (Official Music Video)",
+  "channel": "League of Legends",
+  "flags": [],
+  "source": "override"
+ },
+ "Colde & BAEKHYUN | When Dawn Comes Again": {
+  "id": "FIW8bAjcmVk",
+  "title": "[MV] Colde(콜드) _ When Dawn Comes Again(또 새벽이 오면) (Feat. BAEKHYUN(백현))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Dynamicduo & CHEN | You": {
+  "id": "5MTiAh2EouI",
+  "title": "[SUB] 다이나믹 듀오(Dynamicduo), 첸(CHEN) - '혼자' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Onestar & CHEN | May We Bye": {
+  "id": "RycTW2hJ87E",
+  "title": "Special Clip(스페셜클립): Onestar(임한별) _ May We Bye(오월의 어느 봄날) (Feat. CHEN(첸))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Jaejung Parc & KYUHYUN | Two Man": {
+  "id": "GfJQak5tMRY",
+  "title": "[MV] Jaejung Parc(박재정) _ Two Man(두 남자) (Duet With Kyuhyun(규현))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Vince & G-DRAGON | CHA CHA CHA": {
+  "id": "deyjdbilMlw",
+  "title": "Vince - '차차차 (feat. G-DRAGON)' SPECIAL VIDEO with TARZZAN",
+  "channel": "THEBLACKLABEL",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST, Yerin Baek & WENDY | 55": {
+  "id": "qWwmpf8ACQI",
+  "title": "[MV] CODE KUNST(코드 쿤스트) _ 55 (Feat. Yerin Baek(백예린), WENDY(웬디))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "BE'O & ZICO | Complex": {
+  "id": "__Ys6bXwRpM",
+  "title": "BE'O (비오) - '자격지심 (Feat. ZICO)' MV",
+  "channel": "BPM Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "MEENOI & ZICO | 어떨것같애": {
+  "id": "Ks0u03rP3sA",
+  "title": "MEENOI (미노이) - '어떨것같애 (Feat. ZICO)' Official Music Video [ENG/CHN]",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "sogumm, dress & ZICO | My Taste": {
+  "id": "jKRYUrXTTjQ",
+  "title": "sogumm (소금), dress (드레스) - '내 입맛 (Feat. ZICO)' Official Music Video (ENG/CHN)",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "ELO & ZICO | OSAKA": {
+  "id": "c5j_wdQjzzE",
+  "title": "ELO (엘로) - OSAKA (Feat. ZICO) Official Music Video (ENG/CHN/JPN)",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "SAM KIM & ZICO | It's You": {
+  "id": "3Uyl_ifBiLE",
+  "title": "[MV] Sam Kim(샘김) _ It's You (Feat.ZICO)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Rothy & CHANYEOL | OCEAN VIEW": {
+  "id": "5wiW60inhgw",
+  "title": "[MV] Rothy(로시) _ OCEAN VIEW (Feat.CHANYEOL(찬열))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE SUNHEE & CHANYEOL | Anbu": {
+  "id": "Q-Tr9pU0YAw",
+  "title": "[MV] LEE SUNHEE(이선희) _ Anbu(안부) (feat.CHANYEOL(찬열))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "DPR IAN, DPR LIVE & CL | No Blueberries": {
+  "id": "E-8pyVBvCPQ",
+  "title": "DPR IAN - No Blueberries (ft. DPR LIVE, CL) OFFICIAL M/V",
+  "channel": "Dream Perfect Regime",
+  "flags": [],
+  "source": "override"
+ },
+ "Peakboy & WHEE IN | Diet": {
+  "id": "bAEVPX_fWUs",
+  "title": "[MV] Peakboy(픽보이) _ Diet (Feat. Whee In of MAMAMOO(휘인 of 마마무))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Lim Jeong Hee & HyunA | Golden Lady": {
+  "id": "-6of17G0qhY",
+  "title": "Lim Jeong Hee (임정희) - Golden Lady (Feat.HyunA) (Official Music Video)",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "Bumkey & MOON BYUL | The Lady": {
+  "id": "VuE6hMeNf38",
+  "title": "[MV] Bumkey(범키) _ The Lady (Feat. Moon Byul(문별) of MAMAMOO(마마무))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SOLAR | Always, be with you": {
+  "id": "4KVhDkiB9jQ",
+  "title": "[MV] Solar(솔라)(MAMAMOO(마마무)) _ Always, be with you(나는 그대고 그대는 나였다) (홍천기 OST Part.2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "BLASÉ, Jay Park, Coogie & oygli | BLASÉOUL": {
+  "id": "5k8X_Fh2WUM",
+  "title": "[MV] BLASÉ(블라세) _ BLASÉOUL(G6) (Ft. Jay Park(박재범), Coogie(쿠기), oygli)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "BUMKEY & Jay Park | T.I.E (Take It Easy)": {
+  "id": "F1NOCLS7VQQ",
+  "title": "[MV] BUMKEY(범키) _ T.I.E (Take It Easy) (feat. Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Simon Dominic & Jay Park | WON & ONLY": {
+  "id": "9vUmV7bSwpE",
+  "title": "[MV] Simon Dominic _ WON(￦) & ONLY (Feat. Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "pH-1 & Jay Park | Donut": {
+  "id": "I7NkMiW1zu4",
+  "title": "pH-1 - Donut (feat. Jay Park) Official Music Video",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "GroovyRoom, GEMINI, DAWN, Jay Park & Vince | IG": {
+  "id": "4K4ce3Gy21E",
+  "title": "GroovyRoom - 'IG (Feat. GEMINI, DAWN, 박재범, Vince)' Official MV",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "JMIN & Jay Park | Dedication": {
+  "id": "yDxVbi9GpSA",
+  "title": "JMIN – Dedication (feat. Jay Park) (Official Video)",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Woodie Gochild, Jay Park & Dok2 | Let's Get It": {
+  "id": "8zUzaJnb9yg",
+  "title": "Woodie Gochild - 레츠기릿(Let's Get It) (Feat.Jay Park, Dok2) Official Music Video",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Sik-K, HAON, pH-1, Woodie Gochild & Jay Park | GIDDY UP": {
+  "id": "Iym1lN-Kno0",
+  "title": "[MV] GIDDY UP (Prod. GroovyRoom) - 식케이(Sik-K), 김하온(HAON), pH-1, Woodie Gochild, 박재범(Jay Park)",
+  "channel": "df 디에프",
+  "flags": [],
+  "source": "override"
+ },
+ "Sik-K, Golden, pH-1 & Jay Park | Gotta Go": {
+  "id": "TdrImFuBD-s",
+  "title": "Gotta Go (Official Video) - Sik-K, Golden, pH-1, Jay Park",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "YUNGIN & Jay Park | Stand Out": {
+  "id": "mU6B_D1iI60",
+  "title": "YUNGIN (영인), Jay Park - Stand Out [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "JAMIE & Jay Park | Apollo 11": {
+  "id": "ng3Jm7YS1PI",
+  "title": "JAMIE (제이미) - Apollo 11 feat. Jay Park Official Music Video",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Geegooin & Jay Park | Mudslinging": {
+  "id": "OM69g9qCty4",
+  "title": "지구인(Geegooin) - '진흙탕 (Feat. 박재범)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Coogie & Jay Park | Justin Bieber": {
+  "id": "fr7FuTJhsNk",
+  "title": "[MV] Coogie(쿠기 (Coogie)) _ Justin Bieber (Feat. Jay Park)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SURL & Jay Park | Don't Say No": {
+  "id": "cI-3lW_-YCY",
+  "title": "[MV] SURL (설) _ Don't Say No (Feat. Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "dress, sogumm & Jay Park | I wonder": {
+  "id": "N3vLxnEID-Y",
+  "title": "[MV] dress, sogumm _ I wonder(궁금해) (Feat. Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Los, Jay Park & G.Soul | Bad": {
+  "id": "Rqgwxg7F9Xo",
+  "title": "[MV] Los(로스) _ Bad(Feat.Jay Park, G.Soul)(나쁜놈(Feat.박재범, G.Soul))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Dayday, GRAY & Jay Park | Call Me": {
+  "id": "9eAzJJTKS30",
+  "title": "[MV] Dayday(데이데이) _ Call Me(나를 불러) (Feat. GRAY, Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "GARY & Jay Park | JOA": {
+  "id": "fc_KAC1Z0Ew",
+  "title": "[MV] GARY(개리) _ JOA(엉덩이) (Feat. Jay Park(박재범))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Sous Chefs & Jay Park | New Wave Attitude": {
+  "id": "l-AMurO7Vro",
+  "title": "[MV] Sous Chefs _ New Wave Attitude (feat. KIM HYO EUN(김효은), nafla, Jay Park)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Higher Brothers & Jay Park | Franklin": {
+  "id": "ctKii2-u_T8",
+  "title": "Higher Brothers ft. Jay Park - Franklin (Official Music Video)",
+  "channel": "88rising",
+  "flags": [],
+  "source": "override"
+ },
+ "TED PARK & Jay Park | Hands In The Air": {
+  "id": "5zQIxT9PCSY",
+  "title": "TED PARK - Hands In The Air (Feat. Jay Park) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Jarv Dee & Jay Park | Playing": {
+  "id": "mbABKUfIeVE",
+  "title": "Jarv Dee - Playing (Feat. Gifted Gab, Jay Park) (Prod. Cha Cha Malone) Official Music Video",
+  "channel": "H1GHR MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST, Gaeko & MINO | Jumper": {
+  "id": "2C3A2GrfOeM",
+  "title": "코드 쿤스트 (CODE KUNST) - 'Jumper (Feat. 개코 (Gaeko), MINO)' Official MV",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Padi, SOLE & MINO | LEMON": {
+  "id": "OCTSzRyMu3U",
+  "title": "[SUB] 페디(Padi) - 'LEMON (Feat. SOLE, MINO)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Ja Mezz, Dok2 & MINO | alchemy": {
+  "id": "4WeIL8FXQtI",
+  "title": "[MV] Ja Mezz(자메즈) _ alchemy(錬金術) (Feat. Dok2, MINO)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SEUNGRI & MINO | WHERE R U FROM": {
+  "id": "m2MtOeuCgh8",
+  "title": "SEUNGRI - ‘WHERE R U FROM (Feat. MINO)’ M/V",
+  "channel": "BIGBANG",
+  "flags": [],
+  "source": "override"
+ },
+ "Rad Museum, DEAN & LeeHi | Off-Line": {
+  "id": "tGYvIELGlbA",
+  "title": "Rad Museum - Off-Line (feat. DEAN, 이하이) (Official Video)",
+  "channel": "you.will.knovv",
+  "flags": [],
+  "source": "override"
+ },
+ "Rad Museum, Kid Milli & DEAN | S/S": {
+  "id": "rykpXebSNJw",
+  "title": "Rad Museum, Kid Milli - S/S (feat. DEAN) (Official Video)",
+  "channel": "you.will.knovv",
+  "flags": [],
+  "source": "override"
+ },
+ "SURAN & DEAN | 1+1=0": {
+  "id": "YA6G74gk6R8",
+  "title": "[MV] SURAN(수란) _ 1+1=0 (Feat. DEAN)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "JUNGGIGO, Zion.T, Crush & DEAN | 247": {
+  "id": "k4LjhA7lPM0",
+  "title": "[MV] JUNGGIGO(정기고) _ 247(일주일) (Feat. Zion.T, Crush, DEAN)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "offonoff & DEAN | gold": {
+  "id": "cgeijHtv0ic",
+  "title": "[MV] offonoff - gold (Feat. DEAN)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "Tabber & DEAN | Chi-Ka": {
+  "id": "w0sOLQXCGjE",
+  "title": "Tabber - Chi-Ka (feat. DEAN) (Official Video)",
+  "channel": "you.will.knovv",
+  "flags": [],
+  "source": "override"
+ },
+ "SAM KIM & Crush | No Sense": {
+  "id": "hK8mMncDXOc",
+  "title": "샘김(SAMKIM) - 'No눈치 No Sense (feat. Crush)' OFFICIAL MV",
+  "channel": "안테나 Antenna",
+  "flags": [],
+  "source": "override"
+ },
+ "SAM KIM & Crush | Make Up": {
+  "id": "r1iFxWW_WjY",
+  "title": "[MV] SAM KIM(샘김) _ Make Up (Feat. Crush)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "GARY & Crush | Shower Later": {
+  "id": "tgfuaDS-S2c",
+  "title": "[MV] Gary(개리)(LeeSSang) _ Shower Later(조금 이따 샤워해) (Feat. Crush(크러쉬))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "YDG, Dynamic Duo & Crush | JAJAJA": {
+  "id": "IyJg7DJvGXU",
+  "title": "[MV] YDG(양동근) _ JAJAJA(자자자) (Feat. Dynamic Duo(다이나믹듀오), Crush(크러쉬))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Planet Shiver & Crush | Rainbow": {
+  "id": "BtYXQKGt3Ho",
+  "title": "[MV] Planet Shiver(플래닛쉬버) _ Rainbow (feat. Crush)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Rhythm Power & Crush | Dongseong-Ro": {
+  "id": "4EEDrM9sODc",
+  "title": "리듬파워(Rhythm Power) - '동성로 (Feat. Crush)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Rhythm Power & Crush | Stupid Love": {
+  "id": "3K9jUSKyTG0",
+  "title": "리듬파워(Rhythm Power) - 'Stupid Love (Feat. Crush)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Choiza, Primary & Crush | 몸만와": {
+  "id": "tP_4IvgNbU4",
+  "title": "최자(Choiza), 프라이머리(Primary) - '몸만와 (Feat. Crush)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Supreme Team & Crush | 그대로 있어도 돼": {
+  "id": "3gyP8De1Jac",
+  "title": "슈프림팀(Supreme Team) - '그대로 있어도 돼 (Feat. Crush)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "CIFIKA & Crush | now or never": {
+  "id": "NjV-PuHjVNs",
+  "title": "[MV] 씨피카(CIFIKA) - 지금이 아니면(ft. Crush, Woo), now or never / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "punchnello & Crush | CORONA": {
+  "id": "Cs9VB2CzDiE",
+  "title": "[MV] PUNCHNELLO - CORONA (Feat. CRUSH)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "punchnello, Crush & PENOMECO | Blue Hawaii": {
+  "id": "TkazWUjYfdE",
+  "title": "펀치넬로 (punchnello) - Blue Hawaii (Feat. Crush, PENOMECO) (Prod. by 0channel) Official Music Video",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Coogie & Crush | Right Now": {
+  "id": "m9dRjna7Nuo",
+  "title": "쿠기 (Coogie) - 'Right Now (Feat. Crush)' Official MV",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Simon Dominic, Loopy & Crush | make her dance": {
+  "id": "wwZforKTr-E",
+  "title": "사이먼 도미닉 (Simon Dominic) - 'make her dance (Feat. Loopy & Crush)' Official Music Video (ENG/CHN)",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Hoody & Crush | Sunshine": {
+  "id": "BNYEafliTCs",
+  "title": "Hoody (후디) - Sunshine (Feat. Crush) Official Music Video (ENG)",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "PENOMECO & Crush | No.5": {
+  "id": "8lf_Gu9MpxI",
+  "title": "[MV] PENOMECO(페노메코) _ No.5 (Feat. Crush)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "1THE9 & Crush | Domino": {
+  "id": "3Slb4wuUf5g",
+  "title": "[MV] 1THE9(원더나인) _ Domino (Feat. Crush) (Prod. Crush, Gxxd)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SOMDEF & Crush | Slip N Slide": {
+  "id": "7TgeVZT8JUY",
+  "title": "[MV] SOMDEF(썸데프) _ Slip N Slide (Feat. Crush) (미끌미끌)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Crush | Trip": {
+  "id": "BJ0mNLNskkY",
+  "title": "[MV] Crush - Trip (Come travel with me, Mom? X Crush) | Come travel with me, Mom? 엄마, 단둘이 여행갈래? OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "MILLIC & Crush | 백화": {
+  "id": "uoJKP32X_ns",
+  "title": "MILLIC - 백화 (feat. Crush) (Official Visualizer)",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "Lee Mujin & Heize | When it snows": {
+  "id": "YGsBe3H7QGs",
+  "title": "[MV] Lee Mujin(이무진) _ When it snows(눈이 오잖아)(Feat.Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "GAEKO & Heize | Cold": {
+  "id": "7ol1Wk_uJUg",
+  "title": "[SUB] 개코(Gaeko) - '바빠서 (Feat. 헤이즈)' M/V",
+  "channel": "Amoeba Culture (아메바컬쳐)",
+  "flags": [],
+  "source": "override"
+ },
+ "Jooyoung & Heize | Love Distance": {
+  "id": "oZytIlDuQbY",
+  "title": "[MV] Jooyoung(주영) _ Love Distance(요를 붙이는 사이) (Feat. Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "EDEN & Heize | Heaven": {
+  "id": "ZuFwZW1hdq8",
+  "title": "[MV] EDEN(이든) _ Heaven (Feat.Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "DAVII & Heize | Navigation": {
+  "id": "F1OUiF4km2M",
+  "title": "[MV] DAVII(다비) _ Navigation (Feat. Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "YU SEUNGWOO & Heize | Only U": {
+  "id": "WR6_QsbliUw",
+  "title": "[MV] YU SEUNGWOO(유승우) _ Only U(너만이) (Feat. Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LEE MOON SAE & Heize | Blur": {
+  "id": "7PLAZu027g8",
+  "title": "[MV] LEE MOON SAE(이문세) _ Blur(희미해서) (feat. Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "DAYBREAK & Heize | Doesn't make sense": {
+  "id": "9ESXudlIQD8",
+  "title": "[MV] DAYBREAK(데이브레이크) _ Doesn't make sense(말이 안 되잖아) (Feat. Heize(헤이즈))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Yankie, TABLO, Zion.T & Loco | SOLD OUT": {
+  "id": "9O_jZz0m1uU",
+  "title": "[MV] Yankie(얀키) _ SOLD OUT (Feat. Tablo(타블로), Zion.T(자이언티), Loco(로꼬))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "PRIMARY, Yankie & Jessi | Just Like U": {
+  "id": "kP7L9VEt9eI",
+  "title": "[MV] PRIMARY(프라이머리) _ Just Like U (Feat. Yankie(얀키), Jessi(제시))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "2BiC & Ailee | LOVE AGAIN": {
+  "id": "sfHXH4l_RVs",
+  "title": "2BiC(투빅) _ LOVE AGAIN (feat.Ailee) MV",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Geeks & Ailee | Wash Away": {
+  "id": "OTRGehVo_JM",
+  "title": "[MV] Geeks(긱스) _ Wash Away (Feat. Ailee(에일리))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "CLON & Ailee | BAMDEELALILA": {
+  "id": "07L_1ajbOas",
+  "title": "[M/V] CLON(클론) - BAMDEELALILA (밤디라리라) (feat. Ailee)",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "Lee Hyun Do & Ailee | Stay With Me": {
+  "id": "bH355ARyosM",
+  "title": "이현도 (D.O) - 곁에만 있어줘 (Stay With Me) (Feat. Ailee) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Park Won & Paul Kim | Over the window": {
+  "id": "RsV9Ly1jPhs",
+  "title": "[MV] Park Won(박원) _ Over the window(저기 창밖을 봐 눈이 오잖아) (feat. Paul Kim(폴킴))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "MINSEO & Paul Kim | 2cm": {
+  "id": "9Ps44WnACWU",
+  "title": "[MV] MINSEO(민서) _ 2cm (Feat. Paul Kim(폴킴))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Peakboy & Paul Kim | How To Love": {
+  "id": "TC7ymn2WL78",
+  "title": "픽보이 (Peakboy) - How To Love (Feat. 폴킴) [Official Video]",
+  "channel": "뉴런뮤직 neuron music",
+  "flags": [],
+  "source": "override"
+ },
+ "1sagain & Paul Kim | Would You": {
+  "id": "w0BW3cX8Bi8",
+  "title": "원써겐 (1sagain) - Would You (Feat. 폴킴) [Music Video]",
+  "channel": "뉴런뮤직 neuron music",
+  "flags": [],
+  "source": "override"
+ },
+ "Molly.D & Paul Kim | Nap": {
+  "id": "pkeHWzjUP3E",
+  "title": "몰리디 (Molly.D) - 낮잠 (Feat.폴킴) [Music Video]",
+  "channel": "뉴런뮤직 neuron music",
+  "flags": [],
+  "source": "override"
+ },
+ "Stella Jang & Paul Kim | Miracle": {
+  "id": "UOF-DmAFCCw",
+  "title": "[MV] Stella Jang(스텔라장) _ Miracle(보통날의 기적) (Feat. Paul Kim(폴킴))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Eluphant & Punch | Winter Rain": {
+  "id": "j6HPKvlMSDc",
+  "title": "[MV] Eluphant(이루펀트) _ Winter Rain(비오네) (Feat. Punch(펀치))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "JUKJAE & Yerin Baek | Lights": {
+  "id": "ItLA-ROO2x8",
+  "title": "[MV] JUKJAE(적재) _ Lights(빛) (Feat. Yerin Baek(백예린))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST & Yerin Baek | KnoCK": {
+  "id": "4u8gE1ngcuo",
+  "title": "[MV] CODE KUNST(코드 쿤스트) _ KnoCK (Feat. Yerin Baek(백예린))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "The BLANK Shop & Yerin Baek | We are all Muse": {
+  "id": "7uh_TBl40iQ",
+  "title": "[MV] The BLANK Shop _ We are all Muse (Feat. Yerin Baek(백예린))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "punchnello & Yerin Baek | doodle": {
+  "id": "BwhK8YwKrZk",
+  "title": "펀치넬로 (punchnello) - '낙서 (Feat. 백예린) (Prod. by WOOGIE)' Official MV (ENG/CHN)",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Double K, Seo In Guk & Dok2 | OMG": {
+  "id": "MaTfUmA3jX4",
+  "title": "[MV] Double K(더블 케이) _ OMG (feat. Seo In Guk(서인국), Dok2)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "P-Type & GUMMY | Lazyyy": {
+  "id": "bZ94kFQwSOU",
+  "title": "[MV] P-Type(피타입) _ Lazyyy(게으르으게) (Feat. GUMMY(거미))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "VIBE & GUMMY | 1 year, 365 days": {
+  "id": "uY-gG5Rc1mo",
+  "title": "[MV] Vibe(바이브) _ 1 year, 365 days(1년 365일) (Feat.Gummy(거미))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Fly To The Sky & GUMMY | 사랑해요 우리": {
+  "id": "y7n8yVK8X8Y",
+  "title": "[MV] Fly To The Sky(플라이 투 더 스카이) _ 사랑해요 우리 (With Gummy(거미))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "PRIMARY, Sam Kim, WOODZ & pH-1 | Bless You": {
+  "id": "EyK8ijnHVss",
+  "title": "[Special Clip] Primary - Bless You (feat. Sam Kim, WOODZ, pH-1)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "GEMINI, CAMO & WOODZ | MIA": {
+  "id": "qe_SMDDkSpU",
+  "title": "GEMINI (제미나이) - MIA (Feat. CAMO, WOODZ (조승연)) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "BLASÉ & Lee Young Ji | Drop It": {
+  "id": "2x0Eg_kXMY8",
+  "title": "블라세 (BLASÉ) - Drop It (Feat. 이영지) (Official Video)",
+  "channel": "AT AREA",
+  "flags": [],
+  "source": "override"
+ },
+ "Drunken Tiger, Yoonmirae & Bizzy | The Cure": {
+  "id": "EH-GnEf3cj4",
+  "title": "[MV] Drunken Tiger(드렁큰 타이거) With Yoonmirae(윤미래)&Bizzy _ The Cure(살자) (for smiling grand daddy)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "JIN LONGGUO & Yoonmirae | CLOVER": {
+  "id": "hDLeV8Ik7i4",
+  "title": "[M/V] JIN LONGGUO(김용국) - CLOVER (feat. Yoonmirae(윤미래))",
+  "channel": "SUPER SOUND Bugs!",
+  "flags": [],
+  "source": "override"
+ },
+ "GAEKO & Kim Na Young | Heart Break": {
+  "id": "Yumrlqweo-c",
+  "title": "[MV] Gaeko(개코), Kim Na Young(김나영) - Heart Break (The King: Eternal Monarch 더 킹: 영원의 군주 OST Part 9)",
+  "channel": "VEM",
+  "flags": [],
+  "source": "override"
+ },
+ "Crucial Star & Kim Na Young | Fall": {
+  "id": "zwTrowkzXFo",
+  "title": "[MV] Crucial Star(크루셜스타) _ Fall(가을엔) (Feat. Kim Na Young(김나영))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "KWON EUI BIN & Kim Na Young | BLUE": {
+  "id": "PqERZZ3v9VU",
+  "title": "[MV] KWON EUI BIN(권의빈) _ BLUE(푸를청(靑) 봄춘(春)) (Feat. KIM NA YOUNG(김나영))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "FTISLAND & Kim Na Young | Love Sick": {
+  "id": "aSyXgv_v3no",
+  "title": "[MV] FTISLAND _ Love Sick(사랑앓이) (With Kim Na Young(김나영))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "IMLAY & XIAOJUN | STARDUST": {
+  "id": "GKvTVAgqDVA",
+  "title": "IMLAY 'STARDUST (Feat. XIAOJUN of WayV)' MV",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "HAHA & Young K | Sunny Day": {
+  "id": "rpaXFLGeuUY",
+  "title": "[MV] HAHA(하하) _ Sunny Day (Feat. Young K (DAY6))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Big Ocean & Young K | SLOW": {
+  "id": "uqN9-jHuw_E",
+  "title": "빅오션(Big Ocean)  ‘SLOW(Feat.  Young K (DAY6))’ Official MV",
+  "channel": "BIG OCEAN",
+  "flags": [],
+  "source": "override"
+ },
+ "paulkyte & Young K | Even if I'm dying": {
+  "id": "fct9sDdzPpU",
+  "title": "paulkyte (폴카이트) - Even if I’m dying (feat. Young K (DAY6)) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "CHEEZE & Young K | 그렇게 됐어": {
+  "id": "nsGUXXnx1j8",
+  "title": "[MV] CHEEZE (치즈) - 그렇게 됐어 (feat. Young K (DAY6)) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "Baek A Yeon & Young K | Shouldn't Have": {
+  "id": "x815A21RIto",
+  "title": "Baek A Yeon(백아연) “Shouldn’t Have…(이럴거면 그러지말지) (Feat. Young K)” M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "The BLANK Shop & WONPIL | Love song": {
+  "id": "Il-0Pqg92gk",
+  "title": "[MV] The BLANK Shop _ Love song(사랑노래) (Feat. WONPIL(원필)(DAY6))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Kim Feel & TABLO | LOVE YOU!": {
+  "id": "GG8-FF88Kq0",
+  "title": "[MV] 김필 (Kim Feel) - LOVE YOU! (Feat. Tablo) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST, G.Soul & TABLO | FIRE WATER": {
+  "id": "VwKfPS0YMlY",
+  "title": "CODE KUNST - FIRE WATER (FEAT. G.Soul, TABLO) M/V",
+  "channel": "YG ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST, TABLO & Colde | rain bird": {
+  "id": "BU6wOvGkFH4",
+  "title": "[MV] CODE KUNST(코드 쿤스트) _ rain bird(비네) (Feat. Tablo & Colde)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Clazziquai & TABLO | Love Mode": {
+  "id": "Vy0KfXCNyUw",
+  "title": "[MV] Clazziquai(클래지콰이) _ Love Mode (feat. Tablo(타블로))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "lunCHbox & SOMIN | Bella Noche": {
+  "id": "IXNq6FmxPH8",
+  "title": "[MV] lunCHbox(런치박스) _ Bella Noche(스르륵 겨울) (FEAT. SOMIN(소민) OF KARD)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Kik5o & SOMIN | X": {
+  "id": "DT8kL59Er7I",
+  "title": "키코 (Kik5o) 'X (feat. SOMIN of KARD)' MV",
+  "channel": "키코(Kik5o)",
+  "flags": [],
+  "source": "override"
+ },
+ "APOKI & SOMIN | Nu Boo": {
+  "id": "QrYFF5W-Qak",
+  "title": "APOKI (아뽀키) - ‘Nu Boo (feat. SOMIN of KARD)’ Official MV",
+  "channel": "APOKI",
+  "flags": [],
+  "source": "override"
+ },
+ "AleXa & BM | Xtra": {
+  "id": "c9pgKj9OF18",
+  "title": "AleXa (알렉사) – \"Xtra\" Official MV (with BM of KARD)",
+  "channel": "AleXa • ZB Label",
+  "flags": [],
+  "source": "override"
+ },
+ "ZSUN & BM | I'm On My Wave": {
+  "id": "jv6x5yt9EME",
+  "title": "ZSUN - I'm On My Wave (feat. BM of KARD) [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
+  "flags": [],
+  "source": "override"
+ },
+ "HANHAE & JEONG EUN JI | EYESCREAM": {
+  "id": "qMKkyB3ajuw",
+  "title": "[MV] HANHAE(한해) _ EYESCREAM(여름, 아이스크림) (feat.Jeong Eun Ji(정은지))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "WOO TAE WOON, IONE & YOON BOMI | Vaccine": {
+  "id": "X6czSbumNGI",
+  "title": "[MV] WOO TAE WOON(우태운),IONE(아이원) _ Vaccine(백신) (Feat. YOON BOMI(윤보미)(Apink))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Song Yu Vin & HUTA | You are the only one": {
+  "id": "WmisNsvs1tU",
+  "title": "송유빈 Song Yu Vin - 뼛속까지 너야 You are the only one (feat. 허타 HUTA of BTOB) Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "CherryB & HUTA | Hello": {
+  "id": "WE_A_LnOSxA",
+  "title": "[MV] CherryB(체리비) _ Hello (Feat. HUTA(이민혁))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Choi Nakta & PARK KYUNG | WSID": {
+  "id": "-kCTIkaVDgI",
+  "title": "[MV] Choi Nakta(최낙타) - WSID(어떡해) (feat. Park Kyung(박경))",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "Kanto & KIM SUNG KYU | What You Want": {
+  "id": "UtIvmKLKEFA",
+  "title": "[MV] Kanto(칸토) _ What You Want(말만해) (Feat. Kim Sung Kyu)(김성규)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Dynamic Duo & HYOLYN | Hot Wings": {
+  "id": "2lwNO6YTADA",
+  "title": "[MV] Dynamic Duo(다이나믹듀오) _ Hot Wings (날개뼈) (Feat. HyoLyn(효린) of Sistar(씨스타))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Mad Clown & HYOLYN | Without You": {
+  "id": "WpmYwDhxZoU",
+  "title": "[MV] Mad Clown(매드클라운) _ Without You(견딜만해) (Feat. Hyolyn(효린))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "NakJoon & LUNA | Still": {
+  "id": "fcBh_tm8V-w",
+  "title": "NakJoon (Bernard Park) \"Still (Feat. LUNA)\" M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "BIG Naughty, B.I & BANG YEDAM | INFJ": {
+  "id": "2temfTF6FAA",
+  "title": "[MV] 빅나티 - INFJ (Feat. 비아이, 방예담) | BIG Naughty, B.I, BANG YEDAM",
+  "channel": "df 디에프",
+  "flags": [],
+  "source": "override"
+ },
+ "Flo Rida, HEESEUNG, JAKE & Paul Russell | Confessions": {
+  "id": "geTrqv2wsnA",
+  "title": "Flo Rida - Confessions (feat. HEESEUNG & JAKE of ENHYPEN x Paul Russell) [Visualizer]",
+  "channel": "Flo Rida",
+  "flags": [],
+  "source": "override"
+ },
+ "BANGTAN PINK & BAEKHO | G.T.A (Good Time Ahead)": {
+  "id": "hlTe6JaFtPI",
+  "title": "[MV] BANGTAN PINK(방탄핑크) _ G.T.A (Good Time Ahead) (내일, 내게 갈게) (feat. BAEKHO(백호))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Omoinotake & JEONGHAN | Better Half": {
+  "id": "tyv7R_RrX88",
+  "title": "Omoinotake | Better Half (feat. JEONGHAN of SEVENTEEN) -Japanese ver.-【Studio Recording Video】",
+  "channel": "Omoinotake",
+  "flags": [],
+  "source": "override"
+ },
+ "Baek Si-on & WOOZI | Blooming": {
+  "id": "8KokAkRwYAA",
+  "title": "[MV] 백시온 - 개화 (feat. WOOZI) / Official Music Video",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "HANHAE, Moon Se-yoon & CHUU | Airplane": {
+  "id": "XdAaJoarrS8",
+  "title": "한해, 문세윤 '비행기 (feat. 츄 (CHUU))' Official MV",
+  "channel": "BRANDNEW MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "blah & Yves | Falling for You": {
+  "id": "IG7xOkB75X8",
+  "title": "blah ‘Falling for You (feat.Yves)’ Official MV",
+  "channel": "PAIX PER MIL",
+  "flags": [],
+  "source": "override"
+ },
+ "JOOHEON, HYUNGWON & I.M | Interstellar": {
+  "id": "3Rt1PG2Vp08",
+  "title": "[MV] JooHeon(주헌), HyungWon(형원), I.M _ Interstellar(인터스텔라) (Feat.Yella Diamond) (NO.MERCY Part.4)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "8eight & Jessica | I love you": {
+  "id": "_i99DG6AiLQ",
+  "title": "8eight \"I love you (feat.Jessica)\" MV",
+  "channel": "HYBE LABELS",
+  "flags": [],
+  "source": "override"
+ },
+ "NOA & JEON WOONG | LET GO": {
+  "id": "XzloJV2XR08",
+  "title": "NOA - LET GO feat. JEON WOONG (AB6IX)【Official Music Video】",
+  "channel": "NOA",
+  "flags": [],
+  "source": "override"
+ },
+ "YAOCHEN & KUN | OUTTA MY WAY": {
+  "id": "2HzYY8HuZWY",
+  "title": "YAOCHEN(야오천) - \"OUTTA MY WAY （Feat. KUN of  WayV）\" M/V",
+  "channel": "JYP Entertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "IMLAY & YANGYANG | Asteroid": {
+  "id": "r2dAhHvbhI4",
+  "title": "IMLAY 'Asteroid (Feat. YANGYANG of WayV)' MV",
+  "channel": "SMTOWN",
+  "flags": [],
+  "source": "override"
+ },
+ "F.HERO & BamBam | Do You": {
+  "id": "Ra6NiSd3OgU",
+  "title": "F.HERO Ft. BamBam From GOT7 (Prod. By KILO KEYS) - Do You [Official MV]",
+  "channel": "Whattheduck",
+  "flags": [],
+  "source": "override"
+ },
+ "Lee Hyun Ji & ONEW | Banila LOVE part2": {
+  "id": "4NVpqJMlk4E",
+  "title": "[MV] Lee Hyun Ji(이현지) _ Banila LOVE part2(바닐라 LOVE part2) (feat. Onew(온유))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "KIM KYUNG ROK & P.O | It's not big deal": {
+  "id": "MxHPLstG8W8",
+  "title": "[MV] KIM KYUNG ROK(김경록) (V.O.S) _ It's not big deal(별일 아니야) (Feat. P.O(피오) of Block B(블락비))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Cho PD & TAEIL | Family man": {
+  "id": "4DU8h_aM5qM",
+  "title": "Cho PD(조PD) _ Family man (featuring Taeil of Block B) (2009) MV",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "MAX & JAY | LOVE INSANE": {
+  "id": "LXyDbMdkYyg",
+  "title": "MAX - LOVE INSANE (Feat. JAY of ENHYPEN) [OFFICIAL MUSIC VIDEO]",
+  "channel": "MAX",
+  "flags": [],
+  "source": "override"
+ },
+ "SUHO & KIM TAE WOO | I'm Not Kidding": {
+  "id": "Sgou18Rw2KY",
+  "title": "[MV] SUHO(수호) _ I'm Not Kidding(장난 아니야) (feat.Kim Tae Woo(김태우) / Narr. Lee Da Hae(이다해))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Pengsoo, Yoon Sang, KIM TAE WOO & Park Jinju | Christmas Returns": {
+  "id": "Q-TywNH_RdA",
+  "title": "동물음악대 Pengsoo, Yoon Sang, Kim Tae Woo, Park Jinju - 크리스마스 리턴즈 Christmas Returns Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "BIG Naughty & LEE CHANHYUK | MUSIC": {
+  "id": "Yqlqv_xktxI",
+  "title": "[MV] BIG Naughty(서동현)  _ MUSIC (Feat. LEE CHANHYUK(이찬혁))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Colde & LEE CHANHYUK | Heartbreak Club": {
+  "id": "FtNWNUsCJoI",
+  "title": "[MV] Colde 콜드 - 이별클럽 Heartbreak Club (Feat. LEE CHANHYUK)",
+  "channel": "WAVY 웨이비",
+  "flags": [],
+  "source": "override"
+ },
+ "10CM & LEE SUHYUN | Sleepless in Seoul": {
+  "id": "NjRY-727IiQ",
+  "title": "[MV] 10CM _ Sleepless in Seoul(서울의 잠 못 이루는 밤) (Feat. LEE SUHYUN(이수현))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "An Jinkyoung & LEE GIKWANG | Love Is Pathetic": {
+  "id": "gmugqnlGvKE",
+  "title": "[MV] An Jinkyoung(안진경) _ Love Is Pathetic(사랑이 딱해) (feat. Lee Gikwang(이기광 Of 비스트))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "MEGANLEE & YONG JUNHYUNG | 8dayz": {
+  "id": "lC4kLPBZdGU",
+  "title": "[MV] MEGANLEE(메건리) _ 8dayz (Feat.YONG JUNHYUNG(용준형) of BEAST)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LYn & YONG JUNHYUNG | Breakable Heart": {
+  "id": "bsT5pAQ2-lk",
+  "title": "[MV] LYn(린) _ Breakable Heart(유리심장) (Feat. Yong Junhyung(용준형) of BEAST)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LC9 & GAIN | MaMa Beat": {
+  "id": "HrV_BcWxJRU",
+  "title": "[MV] LC9 _ MaMa Beat(feat. Gain)(가인)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "PHANTOM & GAIN | Seoul Lonely": {
+  "id": "Pz05q_GeCnc",
+  "title": "[MV] PHANTOM(팬텀) _ Seoul Lonely(오늘따라) (Feat. GAIN(가인))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "HOBBY & GAIN | DOLLAR": {
+  "id": "zBXING_hfUI",
+  "title": "[MV] HOBBY(하비) _ DOLLAR(달라) (Feat. Gain(가인))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LUNAFLY & MIRYO | Special guy": {
+  "id": "RWMx26y8tzw",
+  "title": "[MV] LUNAFLY(루나플라이) _ Special guy(특별한 남자) (Feat. Miryo of Brown Eyed Girls)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Han Young & MIRYO | DIET": {
+  "id": "l2GZ_ZyHOLQ",
+  "title": "Han Young _ DIET (FEAT. Miryo) _ MV",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "JuRa, MIRYO, Sanggon Lee & No.11 | Climax": {
+  "id": "yJLKp923e6Q",
+  "title": "주라, 미료of브아걸, 이상곤of노을, 11호 JuRa, Miryo, Sanggon Lee, No.11 - Climax Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "BGH to & EUNJUNG | Cotton Candy": {
+  "id": "LfJcB0pi_NQ",
+  "title": "[MV] BGH to _ Cotton Candy(솜사탕) (Feat. Eunjung(은정) Of T-ara)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "부끄뚱 & RAVI | 은근히 낯가려요": {
+  "id": "DtTejicVcv0",
+  "title": "부끄뚱 - '은근히 낯가려요(feat. RAVI)' MV",
+  "channel": "GROOVL1N",
+  "flags": [],
+  "source": "override"
+ },
+ "Son Min Su & RAVI | ParaPara Queen": {
+  "id": "HRtoWqkF054",
+  "title": "[MV] Son Min Su(Lee Eun Ji)(손민수(이은지)) _ ParaPara Queen(파라파라 퀸) (feat. RAVI(라비))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Samuel & JUNG ILHOON | ONE": {
+  "id": "tvAk65H4JCI",
+  "title": "[MV] Samuel(사무엘) _ ONE (Feat. JUNG ILHOON(정일훈) of BTOB)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "G.NA & JUNG ILHOON | Oops!": {
+  "id": "JYejUTyKky4",
+  "title": "[MV] G.NA(지나) _ Oops! (Feat. Jung Ilhoon(정일훈) Of BTOB)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "PRIMARY, CHOA & IRON | Don't Be Shy": {
+  "id": "G9zL-A78oRg",
+  "title": "[MV] PRIMARY(프라이머리) _ Don't Be Shy(아끼지마) (Feat. ChoA(초아) (AOA) , IRON(아이언))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "LONG:D & KIM DOYEON | All night": {
+  "id": "T9fKvVGBBy4",
+  "title": "[MV] LONG:D(롱디) _ All night (Feat. Kim Doyeon of Weki Meki)(All night (Feat. 김도연 of 위키미키))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "YOUNHA, HA:TFELT & CHEETAH | Get It?": {
+  "id": "aeo_nWsu5cs",
+  "title": "[MV] YOUNHA(윤하) _ Get It?(알아듣겠지) (Feat. HA:TFELT, CHEETAH(치타))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Odetari & HONGJOONG | SMB": {
+  "id": "wlPCQFYWRFo",
+  "title": "Odetari - SMB (w/ Hongjoong of ATEEZ) [Official Visualizer]",
+  "channel": "Odetari",
+  "flags": [],
+  "source": "override"
+ },
+ "LIM CHANG JUNG, LE & Dr. Lee | Shall We Dance With Dr. Lim": {
+  "id": "JTCJSz8RobU",
+  "title": "[MV] LIM CHANG JUNG(임창정) _ Shall We Dance With Dr. Lim(임박사와 함께 춤을) (Feat. LE of EXID, Dr. Lee(이박사))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "WheeSung & LE | Hold Over": {
+  "id": "R_dcmPBd12M",
+  "title": "휘성 WheeSung - 제껴 Hold Over (feat. LE of EXID) Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "PLUMA & LE | RACKS": {
+  "id": "ezZ70g9-QKw",
+  "title": "[MV] PLUMA(플루마) _ RACKS (Feat. LE of EXID) (Prod. HOLLY)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "CODE KUNST, OH HYUK & DOK2 | PARACHUTE": {
+  "id": "ty8fr7vmedg",
+  "title": "[MV] CODE KUNST - PARACHUTE (Feat. OH HYUK & DOK2)",
+  "channel": "SEOUL MUSIC / 서울뮤직",
+  "flags": [],
+  "source": "override"
+ },
+ "ELUPHANT & SOYOU | SimSim": {
+  "id": "HC0fw3iHsVU",
+  "title": "[MV] ELUPHANT(이루펀트) _ SimSim(심심할때만) (Feat. SoYou(소유) of SISTAR(씨스타))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "PRIMARY & SOYOU | Right?": {
+  "id": "4Y0Bd3T3RY4",
+  "title": "[MV] Primary(프라이머리) _ Right? (Feat. Soyou)(Right? (Feat. 소유))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Yoon Jong Shin & KEN | Over Sleep": {
+  "id": "U3L4KlWIgQQ",
+  "title": "[MV] 2016 월간 윤종신 5월호 - 늦잠 (With 켄 Of 빅스)",
+  "channel": "월간 윤종신",
+  "flags": [],
+  "source": "override"
+ },
+ "Crucial Star & SOJIN | Three Things I Want to Give You": {
+  "id": "jeNocard_PM",
+  "title": "[MV] Crucial Star(크루셜스타) _ Three Things I Want to Give You (Feat. SOJIN Of GIRL'S DAY)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "2LSON, Jo Hyun Ah & Giriboy | The End": {
+  "id": "DZzop32L700",
+  "title": "[MV] 2LSON _ The End(끝) (Feat. Jo Hyun Ah(조현아), Giriboy(기리보이))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "OVAN & BOBBY | Church OPPA": {
+  "id": "oHyzyV1qOVY",
+  "title": "[MV] OVAN(오반) _ Church OPPA(교회오빠) (Feat.BOBBY)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "JUNNY & BOBBY | RUSH": {
+  "id": "HzI16gcXT8s",
+  "title": "[MV] JUNNY _ RUSH (ft. BOBBY)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "MASTA WU, Dok2 & BOBBY | COME HERE": {
+  "id": "yiK9Hnxlgrk",
+  "title": "MASTA WU – 이리와봐(COME HERE) (feat. Dok2, BOBBY) M/V",
+  "channel": "YG ENTERTAINMENT",
+  "flags": [],
+  "source": "override"
+ },
+ "PRIMARY & SOLJI | Diet": {
+  "id": "axd9o9mcQnU",
+  "title": "[MV] Primary(프라이머리) _ Diet (Feat. SOLJI (EXID))(다이어트 (Feat. 솔지 (EXID)))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "GEMINI, DAWN & BLASÉ | Attention": {
+  "id": "icsqnURQoxU",
+  "title": "GEMINI (제미나이) - Attention (Feat. DAWN, BLASÉ) MV",
+  "channel": "STONE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "DeVita & DAWN | Ride For Me": {
+  "id": "nhFrXULFKaQ",
+  "title": "DeVita (드비타) - 'Ride For Me (Feat. DAWN)' Official Music Video [KOR/CHN]",
+  "channel": "AOMGOFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "Alien HoHwiHyo & 10CM | Bet": {
+  "id": "IIKLT3Hd6e0",
+  "title": "[MV] Alien HoHwiHyo(에이리언 호휘효) (Lee Jinho(이진호) & HWIMIN(휘민) & DAWN(던)) _ Bet(판) (Feat. 10CM)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Mavis, KIM NAM JOO & OTWO | MARTINI": {
+  "id": "zdy6FEbOSSM",
+  "title": "瑪菲司 Mavis feat. KIM NAM JOO (APINK) & OTWO【MARTINI】- Official Music Video",
+  "channel": "HALO MAVIS國際連線",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Sweet Juice": {
+  "id": "WFqGKa6p1V8",
+  "title": "퍼플키스(PURPLE KISS) 'Sweet Juice' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Ponzona": {
+  "id": "8Lyf6PipuIg",
+  "title": "퍼플키스(PURPLE KISS) 'Ponzona' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Zombie": {
+  "id": "-UroBRG1rY8",
+  "title": "퍼플키스(PURPLE KISS) 'Zombie' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | ON MY BIKE": {
+  "id": "_NxTvO6DBKQ",
+  "title": "퍼플키스(PURPLE KISS) 'ON MY BIKE' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | memeM": {
+  "id": "R3BdincaJe4",
+  "title": "퍼플키스(PURPLE KISS) 'memeM (맴맴)' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Pretty Psycho": {
+  "id": "wUuruvYbp14",
+  "title": "퍼플키스(PURPLE KISS) 'Pretty Psycho' Performance Video",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Nerdy": {
+  "id": "jM_1dLjqtlo",
+  "title": "퍼플키스(PURPLE KISS) 'Nerdy' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Can We Talk Again": {
+  "id": "JSHL-YTxRZQ",
+  "title": "퍼플키스(PURPLE KISS) 'Can We Talk Again' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | BBB": {
+  "id": "A80hs-BtgwY",
+  "title": "퍼플키스(PURPLE KISS) 'BBB' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | DOREMI": {
+  "id": "3QChCsJMElc",
+  "title": "퍼플키스(PURPLE KISS) 'DOREMI' MV",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | My Heart Skip a Beat": {
+  "id": "BV9yAHvHfrc",
+  "title": "퍼플키스(PURPLE KISS) 'My Heart Skip a Beat' Performance Video",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "PURPLE KISS | Cast pearls before swine": {
+  "id": "pje9RbHP_sA",
+  "title": "퍼플키스(PURPLE KISS) '돼지 목에 진주 목걸이(Cast pearls before swine)' Performance Video",
+  "channel": "PURPLE KISS",
+  "flags": [],
+  "source": "override"
+ },
+ "SORN | Nobody": {
+  "id": "WNswlgZ45Iw",
+  "title": "SORN - Nobody (Official Dance Video)",
+  "channel": "SORN",
+  "flags": [],
+  "source": "override"
+ },
+ "Bizzy & BIBI | Ooh Ah": {
+  "id": "sY0Wf21wejQ",
+  "title": "비지 (Bizzy) - 우아 Ooh Ah  (Feat. BIBI) Official M/V",
+  "channel": "GENIE MUSIC",
+  "flags": [],
+  "source": "override"
+ },
+ "Owell Mood & BIBI | Picky Baby": {
+  "id": "Vx7xcCeVAfQ",
+  "title": "[MV] Owell Mood(오웰무드) - Picky Baby (feat. BIBI) (Official Music Video)",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
+  "flags": [],
+  "source": "override"
+ },
+ "10CM & BIBI | Follow Your Steps": {
+  "id": "p5yQEDrL5Sc",
+  "title": "[MV] 10CM _ Follow Your Steps(춤) (Feat. BIBI(비비)) (Lyric Video)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Paul Kim | Would you like a cup of coffee?": {
+  "id": "M7FtwJXfnMg",
+  "title": "[MV] Paul Kim(폴킴) _ Would you like a cup of coffee?(커피 한 잔 할래요)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Park Sae Byul, Like,Likes & Young K | SKY HIGH": {
+  "id": "u6IfrMcrt0I",
+  "title": "[MV] Park Sae Byul(박새별), Like,Likes _ SKY HIGH (Feat. Young K (영현))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Jungseul & SHINDONG | Tabom": {
+  "id": "H9o8XVmFGMg",
+  "title": "[MV] Jungseul(정슬) _ Tabom (feat. Shindong)(따봉 (feat. 신동))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Lee Young-hyun, Lee Ye-jun, YUJU, CHUU, Shin Ye-young & Lee Ye-ji | I Love You Even If": {
+  "id": "L9k5IF5Qf2k",
+  "title": "[Official MV] 이영현, 이예준, 유주(YUJU), 츄(CHUU), 신예영, 이예지 '미워도 사랑하니까' | SBS 더 리슨: 우리가 머문 계절",
+  "channel": "스튜디오:D",
+  "flags": [],
+  "source": "override"
+ },
+ "MC MONG & PARK BOM | Chanel": {
+  "id": "FyL4PB1Bi2Q",
+  "title": "[MV] MC MONG(MC몽) _ Chanel (feat. Park Bom)(샤넬 (Feat. 박봄))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "Hwang Woo Lim, Kang Hyeyeon & Maria | Why Do You Call Me": {
+  "id": "JkAr1pm0pF0",
+  "title": "[MV] Hwang Woo Lim(황우림) _ Why Do You Call Me(왜 불러) (With Kang Hyeyeon(강혜연),Maria Leise(마리아))",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "DINDIN & YUJU | Melting": {
+  "id": "6WE2z7IIhb4",
+  "title": "[SPECIAL CLIP] DINDIN, YUJU(딘딘, 유주) - Melting(사랑인 걸까) (ENG SUB.) | 💍Maybe Meant to Be 어쩌다보니 천생연분 OST",
+  "channel": "MUSIC&NEW 뮤직앤뉴",
   "flags": [],
   "source": "override"
  }

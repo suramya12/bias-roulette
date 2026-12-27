@@ -1,0 +1,117 @@
+// Who sings what: a wheel holds only songs its idol is on. The facts stand in data/roster.json (members, time, released, singers).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { actOf, idolSongs, singsOn, songKey } from '../src/catalog.js';
+
+const roster = JSON.parse(await readFile(new URL('../data/roster.json', import.meta.url), 'utf8'));
+const byName = new Map(roster.idols.map((i) => [i.name, i]));
+const isGroupWheel = (r, idol) => { const g = r.groups.find((x) => x.id === idol.group); return g.label !== 'Solo' && (idol.name === g.act || idol.name === g.label); };
+
+/** Songs of sub-units and projects on the wheels of people who are not in them. */
+function strangers(r) {
+  const sets = new Map(Object.values(r.sets).map((s) => [s.artist, s]));
+  const wrong = [];
+  for (const idol of r.idols) {
+    const own = r.groups.filter((g) => g.id === idol.group || idol.also?.includes(g.id)).map((g) => g.act); // a set may stand beside the whole group of the same name
+    for (const { artist, title } of idolSongs(r, idol)) {
+      const set = sets.get(artist);
+      if (!set || own.includes(artist) || set.members.includes(idol.name) || set.singers?.[title]?.includes(idol.name) || (set.of === idol.group && isGroupWheel(r, idol))) continue;
+      wrong.push(`${idol.name}: ${artist} | ${title}`);
+    }
+  }
+  return wrong;
+}
+
+test('every sub-unit and project names its members, and they are idols of the roster', () => {
+  for (const [id, set] of Object.entries(roster.sets)) {
+    assert.ok(Array.isArray(set.members), `set "${id}" has a member list`);
+    for (const name of set.members) assert.ok(byName.has(name), `set "${id}": "${name}" is on the roster`);
+    if (set.of) assert.ok(roster.groups.some((g) => g.id === set.of), `set "${id}": group "${set.of}" exists`);
+  }
+});
+
+test('a sub-unit\'s songs stand only on the wheels of its members', () => {
+  assert.deepEqual(strangers(roster), []);
+});
+
+test('that check notices a stranger, by the set and by a solo entry', () => {
+  const small = (extra) => ({
+    groups: [{ id: 'g', act: 'G', label: 'G', songs: ['A'] }],
+    sets: { duo: { artist: 'Duo', of: 'g', members: ['One'], songs: ['D'] } },
+    idols: [{ name: 'One', group: 'g', also: ['duo'] }, { name: 'G', group: 'g', also: ['duo'] }, { name: 'Two', group: 'g', ...extra }],
+  });
+  assert.deepEqual(strangers(small({})), []);
+  assert.deepEqual(strangers(small({ also: ['duo'] })), ['Two: Duo | D']);
+  assert.deepEqual(strangers(small({ solo: [{ artist: 'Duo', songs: ['D'] }] })), ['Two: Duo | D']);
+});
+
+test('an idol who came later or left has only the songs of their own time', () => {
+  for (const idol of roster.idols) {
+    for (const [id, spans] of Object.entries(idol.time || {})) {
+      const act = actOf(roster, id);
+      assert.ok(act, `${idol.name}: act "${id}" exists`);
+      assert.ok(id === idol.group || idol.also?.includes(id), `${idol.name} was in "${id}"`);
+      for (const [from, until] of spans) {
+        for (const day of [from, until]) assert.ok(day === null || /^\d{4}-\d\d-\d\d$/.test(day), `${idol.name} in ${id}: ${day}`);
+        assert.ok(!from || !until || from < until, `${idol.name} in ${id}: from before until`);
+      }
+      // singsOn throws where a date is missing or too vague, so a new song of such an act needs its day here
+      for (const title of act.songs) assert.doesNotThrow(() => singsOn(roster, idol, id, title));
+    }
+  }
+});
+
+test('the singers of a song are on the roster and the song exists', () => {
+  for (const act of [...roster.groups, ...Object.values(roster.sets)]) {
+    for (const [title, names] of Object.entries(act.singers || {})) {
+      assert.ok(act.songs.includes(title), `${act.act || act.artist} | ${title} exists`);
+      for (const name of names) assert.ok(byName.has(name), `${act.act || act.artist} | ${title}: "${name}" is on the roster`);
+    }
+  }
+});
+
+test('time and singers decide song by song', () => {
+  const r = {
+    groups: [{ id: 'g', act: 'G', label: 'G', songs: ['Old', 'New', 'Pair'], released: { Old: '2015', New: '2019-06-02' }, singers: { Pair: ['Left'] } }],
+    sets: {},
+    idols: [{ name: 'Left', group: 'g', time: { g: [[null, '2019-06-01']] } }, { name: 'Joined', group: 'g', time: { g: [['2019-06-01', null]] } }, { name: 'Always', group: 'g' }, { name: 'G', group: 'g' }],
+  };
+  const keys = (i) => idolSongs(r, r.idols[i]).map((s) => s.key);
+  assert.deepEqual(keys(0), [songKey('G', 'Old'), songKey('G', 'Pair')]);
+  assert.deepEqual(keys(1), [songKey('G', 'New')]);
+  assert.deepEqual(keys(2), [songKey('G', 'Old'), songKey('G', 'New')]);
+  assert.deepEqual(keys(3).length, 3);
+  r.groups[0].released.New = '2019';
+  assert.throws(() => idolSongs(r, r.idols[0]), /line-up change/);
+  delete r.groups[0].released.New;
+  assert.throws(() => idolSongs(r, r.idols[0]), /no release date/);
+});
+
+test('the wheels that were wrong stay right', () => {
+  const has = (name, artist) => idolSongs(roster, byName.get(name)).filter((s) => s.artist === artist).map((s) => s.title);
+  assert.ok(!has('Junsu', 'TVXQ!').includes('Catch Me') && has('Junsu', 'TVXQ!').includes('MIROTIC'));
+  assert.ok(has('Yunho', 'TVXQ!').includes('Catch Me'));
+  assert.equal(has('Heechul', 'SUPER JUNIOR-K.R.Y.').length, 0);
+  assert.ok(has('Yesung', 'SUPER JUNIOR-K.R.Y.').length > 0);
+});
+
+test('no song plays a dance practice or a choreography video', async () => {
+  const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
+  const drill = /choreograph|안무|dance practice/i;
+  assert.deepEqual(Object.entries(videos).filter(([, v]) => drill.test(v.title)).map(([k]) => k), []);
+});
+
+test('a song of an outside artist is on the wheel of the idol it names', async () => {
+  const ids = JSON.parse(await readFile(new URL('../data/video-ids.json', import.meta.url), 'utf8'));
+  const plays = (name) => idolSongs(roster, byName.get(name)).map((s) => ids[s.key]);
+  assert.ok(plays('Yunjin').includes('cfA_ZNkvwsU'), 'MAX, STUPID IN LOVE');
+  assert.ok(plays('Jungkook').includes('a7GITgqwDVg'), 'Charlie Puth, Left And Right');
+  assert.ok(plays('PURPLE KISS').includes('WFqGKa6p1V8'), 'Sweet Juice');
+  // one video is one card: no video stands under two song names on one wheel
+  for (const idol of roster.idols) {
+    const all = plays(idol.name).filter(Boolean);
+    const twice = all.filter((id, i) => all.indexOf(id) !== i);
+    assert.deepEqual(twice, [], idol.name);
+  }
+});
