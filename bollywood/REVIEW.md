@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 15535 / 15535; resolved 15402; flagged 4; dropped 133.
+Processed 15537 / 15537; resolved 15404; flagged 4; dropped 133.
 Artists: stars 370; voices 0; dropped 1.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -15407,6 +15407,8 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kamariya Hila Rahi Hai | Single: kayOHvB-vX8 | Jjust Music | Kamariya Hila Rahi Hai \| Pawan Singh \| Lauren G \| Payal Dev \| Mudassar Khan \| Mohsin S \| Jjust Music
 - Dekhega Raja Trailer | Mastizaade: lL5bJHRj2yM | T-Series | Dekhega Raja Trailer FULL VIDEO SONG \| Mastizaade \| Sunny Leone, Tusshar Kapoor, Vir Das \| T-Series
 - Gal Karke \(Asees Kaur\) | Single: TvbrANCt5ss | Desi Music Factory | GAL KARKE - Asees Kaur \| Siddharth Nigam \| Anushka Sen \| Babbu\| Anshul Garg \| Punjabi Song
+- Bhool Bhulaiyaa Title Track | Bhool Bhulaiyaa: B9\_nql5xBFo | T-Series | Bhool Bhulaiyaa Title Track \(Full Video\) \| Akshay Kumar, Vidya Balan \| Pritam \| Neeraj Shridhar
+- Oh Ho Ho Ho | Hindi Medium: yN21C972fsE | T-Series | Oh Ho Ho Ho \(Remix\) Lyrical Video \| Hindi Medium \| Irrfan Khan ,Saba Qamar \| Sukhbir, Ikka
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
