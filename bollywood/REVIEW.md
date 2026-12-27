@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 14082 / 14082; resolved 13891; flagged 4; dropped 191.
+Processed 14159 / 14159; resolved 13971; flagged 4; dropped 188.
 Artists: stars 225; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -502,6 +502,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Aazma | Luck: aN7MUjGU3pY | T-Series | "Aazma- Luck Is The Key \[Full Song\]" \| Luck \| Imran Khan, Sanjay Dutt, Shruti Hassan
 - Tutti Bole Wedding Di | Welcome Back: hh-M92-r8QM | T-Series | Tutti Bole Wedding Di VIDEO Song - Meet Bros & Shipra Goyal \| Welcome Back \| T-Series
 - Butta Bomma | Ala Vaikunthapurramuloo: rOirJKJoE0o | Aditya Music | Butta Bomma Video Song 8K \| Ala Vaikunthapurramuloo \| Allu Arjun, Pooja Hegde \| Thaman S \| Trivikram
+- Arabic Kuthu | Beast: KUN5Uf9mObQ | Sun TV | Arabic Kuthu - Video Song \| Beast \| Thalapathy Vijay \| Pooja Hegde \| Sun Pictures \| Nelson \| Anirudh
 - Tu Hai | Mohenjo Daro: UiN3AY7bdBg | T-Series | "TU HAI" Video Song \| MOHENJO DARO \| A.R. RAHMAN,SANAH MOIDUTTY \| Hrithik Roshan & Pooja Hegde
 - Sarsariya | Mohenjo Daro: ljBK-wMUhzU | T-Series | "SARSARIYA" Video Song \| MOHENJO DARO \| A.R. RAHMAN \| Hrithik Roshan Pooja Hegde \| T- Series
 - Ek Chumma | Housefull 4: csHiDQXIggE | T-Series | Ek Chumma Video \| Housefull 4 \| Akshay K, Riteish D, Bobby D, Kriti S, Pooja, Kriti K \| Sohail Sen
@@ -754,6 +755,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Character Dheela | Ready: ruEQPQX90fI | T-Series | Character Dheela \(Full Song\) \| Ready I Salman Khan I Zarine Khan \| Pritam \| Neeraj Shridhar
 - Surili Akhiyon Wale | Veer: 6F7x624e-Jg | Sony Music India | Surili Akhiyon Wale - Full Video Song \| Sajid-Wajid \| Veer
 - Tumhe Apna Banane Ka | Hate Story 3: hm\_0G1GCGE4 | T-Series | Tumhe Apna Banane Ka 8K Full Song \| Hate Story 3 \| Zareen Khan, Sharman Joshi \| Armaan M, Neeti M
+- My World Is Flying | Hello Guru Prema Kosame: 3VJcLFta2MY | Aditya Music | My World Is Flying Full Video Song \(4K\) \|\| Hello Guru Prema Kosame Video Songs \|\| Ram, Anupama
 - Ticket Eh Konakunda | Tillu Square: BfpW9rwPwIE | Aditya Music | Ticket Eh Konakunda Full Video Song \| Tillu Square \| Siddu, Anupama \| Mallik Ram \| Ram Miriyala
 - Radhikaa | Tillu Square: XjCkLAYg2Pk | Aditya Music | Radhika Full Video Song \| Tillu Square \| Siddu Jonnalagadda , Anupama \| Mallik Ram \| Ram Miriyala
 - Tumhi Ho Bandhu | Cocktail: o1RducJbUdc | Sony Music India | Tumhi Ho Bandhu - Full Video Song \| Cocktail \| Saif Ai Khan, Deepika Padukone & Diana Penty \| Pritam
@@ -910,6 +912,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Saagar Jaisi Aankhon Wali | Saagar: 3SuWLqcZ-Oc | Universal Music India | Saagar Jaisi Aankhon Wali \(Video\) \| Kishore Kumar, R. D. Burman \| Chehra Hai Ya Chand Khila Hai
 - Jaane Do Naa | Saagar: 68TWJJNV4kc | UMusicIndiaVEVO | Jaane Do Naa \(From "Saagar"\) Rishi Kapoor, Dimple Kapadia \| Asha Bhosle \| Shailendra Singh
 - Tera Naam Liya | Ram Lakhan: WWGibhzNyR8 | Tips Official | Tera Naam Liya \| Ram Lakhan \| Jackie Shroff, Dimple Kapadia \| Manhar, Anuradha \| 80's Romantic Song
+- Dil Hoom Hoom Kare | Rudaali: F10aeM9V1Ho | SonyMusicIndiaVEVO | Dil Hoom Hoom Kare-Female Version Video - Rudaali\|Dimple Kapadia\|Lata Mangeshkar\|Gulzar
 - Hum Dono Do Premi | Ajnabee: s0K8mfWFfY8 | Saregama Music | Hum Dono Do Premi with lyrics \| हम दोनों दो प्रेमी \| Ajnabee \| Rajesh Khanna \| Zeenat Aman
 - Eena Meena Teeka | Theri: W-RAUYomJho | Think Music India | Theri Songs \| Eena Meena Teeka Official Video Song \| Vijay, Nainika \| Atlee \| G.V.Prakash Kumar
 - Guruvaram March Okati | Dookudu: ofbDYSRToiU | Mango Music | Guruvaram March Okati Song \| Dookudu Telugu Movie \| Mahesh Babu \| Samantha \| Thaman S \| 4K Videos
@@ -7465,7 +7468,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Sapne Saloney | Khelein Hum Jee Jaan Sey: cp6M5V7sDh8 | T-Series Bollywood Classics | Sapne Saloney - Song \| Khelein Hum Jee Jaan Sey \| Javed Akhtar \| Abhishek Bachchan, Deepika Padukone
 - Albela Albela | Honeymoon Travels Pvt. Ltd.: bbgynxR8d4w | T-Series Bollywood Classics | Albela Albela - Video Song \| Honeymoon Travels Pvt. Ltd. \| Kay Kay Menon, Dia Mirza, Abhay Deol
 - Yeh Kya Jadoo | Pyaar Diwana Hota Hai: 01qlm7ynwOo | Universal Music India | Ye Kya Jadu \(Video\) Govinda and Rani Mukerji \| Udit Narayan \| Pyaar Diwana Hota Hai
-- O Mania | Antham: BWNcw1M7C8k | Lahari Music | Antham Songs - O Mania - Antham \| Telugu Old Songs \| Nagarjuna, Urmila Matondkar \| R. D. Burman
+- O Maina | Antham: BWNcw1M7C8k | Lahari Music | Antham Songs - O Mania - Antham \| Telugu Old Songs \| Nagarjuna, Urmila Matondkar \| R. D. Burman
 - Cycle | Inji Iduppazhagi: qQh\_y1vT7jU | Lahari Music | Cycle \|\| Inji Iduppazhagi \|\| Arya, Anushka Shetty, Sonal Chauhan \|\| M.M. Keeravaani
 - Din Hai Na Ye Raat | Bhoot: OZ\_4\_MgC87c | T-Series Bollywood Classics | Din Hai Na Ye Raat - Video Song \| Bhoot \| Usha Uthup, Pervez Qadir \| Ajay Devgn, Urmila Matondkar
 - Aim Kaim | Plan: 6j8aRW5PeLQ | T-Series Bollywood Classics | Aim Kaim - Video Song \| Anand Raj Anand, Abhijeet, Shaan \| Plan \| Sanjay Dutt, Priyanka Chopra
@@ -13896,6 +13899,83 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Guchi Guchi Nuvvu Chudakala | Pandavulu Pandavulu Tummeda: TGifMSghVDQ | Junglee Music Telugu | Guchi Guchi Nuvvu Chudakala - 8K Video Song \| Pandavalu Pandavalu Thummeda \| Vishnu Manchu \| Hansika
 - Yera Brotheru | Majaa: BTfKPE5x2Lk | Mango Music | Majaa Movie Video Songs \| Ey Ra Brotheru Full Video Song \| Vikram \| Pasupathy \| Asin \| Mango Music
 - Yevariki Yevari | Majaa: 7c9G\_X1nYB8 | Mango Music | Majaa Movie Video Songs \| Yevariki Yevari Full Video Song \| Vikram \| Pasupathy \| Asin \| Mango Music
+- Vellake | Seeta Ramula Kalyanam Lankalo: JB-\_PbxdjaQ | Aditya Music | Vellake Full Video Song \| Seetaramula Kalyanam Movie \| Nithiin, Hansika Motwani \| Anup Rubens
+- Nakkallo | Seeta Ramula Kalyanam Lankalo: 9pZvQ6gS5N8 | Aditya Music | Nakkallo Full Video Song \| Seetaramula Kalyanam \| Nithin, Hansika Motwani \| Anup Rubens
+- Adhirindhi | Seeta Ramula Kalyanam Lankalo: C-Og01MQjpg | Aditya Music | Adhirindhi Full Video Song \| Seetaramula Kalyanam \| Nithin, Hansika Motwani \| Anup Rubens
+- Koncham | Seeta Ramula Kalyanam Lankalo: 80iMwjzO5fo | Aditya Music | Konchem Full Video Song \| Seetaramula Kalyanam \| Nithin, Hansika Motwani \| Anup Rubens
+- Basic Ga | Seeta Ramula Kalyanam Lankalo: JywIjZEPGdo | Aditya Music | Basic Ga Full Video Song \| Seetaramula Kalyanam \| Nithin, Hansika Motwani \| Anup Rubens
+- Nenjodu Cherthu | Single: APJxwxZuA0E | Sony Music Malayalam | Nenjodu Cherthu Music Video \| Yuvvh  \| Nivin Pauly \| Nazriya Nazim \| Malayalam Pop Music
+- Mukthi | Single: pk36l0F1IUA | Muzik247 | MUKTHI Music Video Ft Wamiqa Gabbi \| KS Harisankar \| Abishekh Amanath \| Jithin Lal \| Pragathi Band
+- Veluthunna | Boss: 1mVeb\_K\_7Uw | Mango Music | Boss I Love You Songs \| Velutunna Velutunna Full Telugu Song \| Nagarjuna \| Nayanthara \| Sunitha
+- Modala Maleyanthe | Myna: -JoUq\_y4AxE | Anand Audio | Modala Maleyanthe Video Song \| Mynaa \| Chetan Kumar \| Nithya Menen \| Sonu Nigam \| Shreya Ghoshal
+- Mynaa Mynaa | Myna: B7W3zS1\_LUg | Anand Audio | Mynaa Mynaa Video Song \| Mynaa \| Chetan Kumar \| Nithya Menen \| Sonu Nigam \| Jessie Gift
+- Vizhiyae Vizhiyae | Idhu Kathirvelan Kadhal: 9cmT1sCdeKE | SonyMusicSouthVEVO | Ithu Kathirvelan Kadhal - Vizhiyae Vizhiyae Video \| Udhayanidhi Stalin, Nayanthara \| Harris Jayaraj
+- Pallaakku Devadhaiya | Idhu Kathirvelan Kadhal: jTFu-AymaYo | SonyMusicSouthVEVO | Pallaakku Devadhaiya Video \| Udhayanidhi Stalin, Nayanthara \| Harris Jayaraj
+- Maelae Maelae | Idhu Kathirvelan Kadhal: zeQWkhFeDng | SonyMusicSouthVEVO | Maelae Maelae Video \| Udhayanidhi Stalin, Nayanthara \| Harris Jayaraj
+- Suthudhe Suthudhe | Paiyaa: 2kUS8O8zE0s | SonyMusicSouthVEVO | Paiya - Suthudhe Suthudhe Tamil Lyric \| Yuvanshankar Raja \| Karthi, Tamannaah
+- Raathe Marindaa | That Is Mahalakshmi: ZeWovJSju-w | Zee Music South | Raathe Marindaa - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Sashaa Tirupati
+- Katha Modalavake | That Is Mahalakshmi: H-0rwXnFsmA | Zee Music South | Katha Modalavake - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Shreya G, Sathya P
+- London Dhaaka Dol | That Is Mahalakshmi: A84hROuele4 | Zee Music South | London Dhaaka Dol - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Geetha Madhuri
+- Sagame Chusaanaa | That Is Mahalakshmi: 1m-GhrzTew4 | Zee Music South | Sagame Chusaanaa - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Nikhita G,Sameera B
+- Yes You Can | That Is Mahalakshmi: HRchAECEOao | Zee Music South | Yes You Can - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Sunitha Sarathy
+- Sugar Honey | That Is Mahalakshmi: \_R79zi4k\_0M | Zee Music South | Sugar Honey - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Benny Dayal
+- Kallara Chusthunna | That Is Mahalakshmi: VCO9oElcG6s | Zee Music South | Kallara Chusthunna - Full Video \| That is Mahalakshmi \| Tamannaah \| Amit Trivedi \| Anurag Kulkarni
+- Kannina Bhashe | Gilli: ztjfhUd4yAM | Anand Audio | Kannina Bhashe Video Song \| Gille \|  Karthik \| Gururaj Jaggesh \| Rakul Preet Singh
+- Kanasu Kano | Gilli: -HSrMfPiNwg | Anand Audio | Kanasu Kano Video Song \| Gille \| Madhumitha \| Gururaj Jaggesh \| Rakul Preet Singh
+- Nenedu Nenedu | Gilli: 70bU6T4cjCY | Anand Audio | Nenedu Nenedu Video Song \| Gille \| Rajesh Krishnan \|\| Gururaj Jaggesh \|\| Rakul Preet Singh
+- Vayasu Bandide | Gilli: ujozF4gU2L0 | Anand Audio | Vayasu Bandide Video Song \| Gille \| Haricharan \| Shalini \| Gururaj Jaggesh \| Rakul Preet \|
+- Cargaalamey | Sweet Kaaram Coffee: gOsMvrcalgI | Think Music India | Cargaalamey - Video Song \| Sweet Kaaram Coffee \| Lakshmi \| Madhoo \| Santhy \| Govind Vasantha
+- Theeravanam | Sweet Kaaram Coffee: uAtvFUjhavg | Think Music India | Theeravanam - Video Song \| Sweet Kaaram Coffee \| Lakshmi \| Madhoo \| Santhy \| Govind Vasantha
+- Minmini | Sweet Kaaram Coffee: zyJUaZQ74BU | Think Music India | Minmini - Video Song \| Sweet Kaaram Coffee \| Lakshmi \| Madhoo \| Santhy \| Govind Vasantha
+- Psycho Raja | Bagheera: 1Pmhi8L-u8s | Think Music India | Bagheera \| Psycho Raja Lyric Video \| Prabhu Deva \| Amyra Dastur \| Adhik Ravichandran \| Ganesan S
+- Jagatthe Nammadu | Power: aaY-AlV8STk | Lahari Music | Jagatthe Nammadu II  Power II Puneeth Rajkumar and Trisha Krishnan
+- Vidrohama | NTR: Kathanayakudu: MFRNG5lmwvw | Lahari Music | Vidrohama Video Song \| NTR Biopic \| Nandamuri Balakrishna, Vidya Balan \| MM Keeravaani
+- Nanati Bathuku | NTR: Kathanayakudu: BTRN8Q5t7g0 | Lahari Music | Nanati Bathuku Video Song \| NTR Biopic \| Nandamuri Balakrishna, Vidya Balan \| MM Keeravaani
+- Masthani Masthani | Kick 2: qkMbWC3gKAo | Junglee Music Telugu | Masthani Masthani Song With Lyrics II Ravi Teja, Rakul Preet Singh, SS Thaman
+- Kick \(Title Track\) | Kick 2: IpN1mZQvv90 | Junglee Music Telugu | Kick Tittle Song With Lyrics \| Ravi Teja \| Rakul Preet Singh \| SS Thaman
+- En Peru Enna Kelu | Kaatteri: xsnyByvavl0 | Think Music India | Katteri \| En Peru Enna Kelu Song Lyric Video \| Vaibhav, Varalaxmi, Sonam Bajwa \| Deekay \| Prasad S.N
+- Alli Mudicha | Ramanaa: 8\_Cah60c2VU | Star Music India | Alli Mudicha Video Song \| Ramanaa Tamil Movie \| Vijayakanth \| Simran \| AR Murugadoss \| Ilayaraja
+- Kala Kala Kalai | E: OCPEdzagSMk | Star Music India | E Tamil Movie Songs HD \| Kala Kala Kalai Song \| Jeeva \| Nayantara \| Srikanth Deva \| RB Choudary
+- Evan Avan | Neram: vY2X9GEm\_\_4 | Think Music India | Evan Avan Avan Video Song \| Nivin Pauly, Nazriya Nazim \| Alphonse Putharen \| Rajesh Murugesan
+- MCA \(Title Track\) | Middle Class Abbayi: yhvt2jS-qh8 | Mango Music | MCA Title Full Video Song 4K \| MCA Telugu Movie Songs \| Nani \| Sai Pallavi \| DSP \| Mango Music
+- Cheera Kattindhi Singaram | Devatha: zRt9eXpv3PM | Saregama Telugu | Cheera Kathindi Singaram Lyrical \| Devatha \| Shoban Babu \| Sridevi \| Jayaprada
+- Njan Ariyum | Edavappathy: \_L9\_PVrwYUs | Sony Music Malayalam | Njan Ariyum Video Song HD \| Film Edavapathi \| Manisha Koirala
+- Nenjukulla | Quotation Gang: eE-Eol5NMyQ | Divo Music | Nenjukulla - Video Song \| QG \|Jackie Shroff, Sunny Leone. Priyamani, Sara Arjun \| Drums Shivamani
+- Katuka Kannula | Oke Raktham: vwdT8gFxHMg | Mango Music | Oke Raktham Telugu Movie Video Songs \| Katuka Kannula Telugu Video Song \| Krishnam Raju \| Jaya Prada
+- Good Night | Oke Raktham: 8LqhZ85Svq4 | Mango Music | Good Night Song \| Oke Raktham Telugu Movie Video Songs \| Krishnam Raju \| Jaya Prada
+- Hai Hai Nayaka | Azad: x9IOCox0r7A | Aditya Music | Hay Hay Nayaka Athamma Kodaka Song \| Azaad \| Nagarjuna, Soundarya, Shilpa Shetty \| Mani Sharma
+- Chemma Chekka | Azad: v1ycws0m8z8 | Aditya Music | Chemma Chekka Chemma Chekka Full Song \| Aazaad \| Nagarjuna, Soundarya \| Mani Sharma \| S.P. Balu
+- Kala Anuko | Azad: TVnuneGqB5A | Aditya Music | Kala Anuko Kalad Anuko Full Song \| Azaad Movie \| Nagarjuna, Soundarya \| Mani Sharma \| Hariharan
+- So So Sonare | Azad: OLfw79tkteU | Aditya Music | So So So Are Sonare Song \| Azaad \| Nagarjuna, Soundarya, Shilpa Shetty \| Mani Sharma \| Udit Narayan
+- Sudigaalilo | Azad: Fm4GaMv9kIg | Aditya Music | Soudigalilo Thadi Uhalu Song \| Azaad \| Nagarjuna, Soundarya, Shilpa Shetty \| Mani Sharma
+- Koyila Koyila | Azad: Q4gaiUSR14U | Aditya Music | Koyila Koyila Koyila Song \|  Azaad \| Nagarjuna, Soundarya, Shilpa Shetty \| Mani Sharma
+- Vaarthai Illamal | Sudhandhiram: CU8oxt8Q8Mc | SonyMusicSouthVEVO | Sudhantiram - Vaarthai Illamal Tamil Song \| Arjun, Rambha
+- Adada Nadandhu Varaa | 123: Wl\_77dYZcQ0 | Sony Music South | Adada Nadandhu Varaa - Lyric Video \| 123 Tamil Movie \| Prabhu Deva \| Jyothika \| Deva
+- Kaasethan Kadavul | Chithiram Pesuthadi 2: rUmortu32VM | Divo Music | CP2 - Kaasethan Kadavul \(Lyric Video\) \| Saajan Madhav \| Ajmel, Viddharth, Ashok, Radhika Apte
+- Pathos Song | Chithiram Pesuthadi 2: GB6tgw04Gd0 | Divo Music | Chithiram Pesudhadi 2 - Pathos Song \| Ajmel, Radhika Apte, Viddharth \| Rajan Madhav \| Saajan Madhav
+- Padhte Jao Bachcha | Music School: ukldidu9fNQ | Aditya Music | Padhte jao baccha Lyrical \(Hindi\) \| Music School \| Sharman Joshi, Shriya Saran \| Ilaiyaraaja
+- Hichkaule | Music School: 1Ka5u2lnF1U | Aditya Music | Hichkaule Lyrical Song \(Hindi\) \| Music School \| Sharman ,Shriya \| Paparao Biyyala \| Ilaiyaraaja
+- Teri Nigaahon Ne | Music School: oZGtKc67350 | Aditya Music | Teri Nigaahon Ne Video Song\(Hindi\)\|Music School\|Sharman , Shriya\|JavedAli, ShreyaGhoshal\|Ilaiyaraaja
+- Christmas Ki Raath | Music School: xvejvjyZG7Q | Aditya Music | Christmas Ki Raath Video Song \(Hindi\) \| Music School \| Sharman Joshi, Shriya Saran  \| Ilaiyaraaja
+- IIT to MIT | Music School: n9m8Epc15Oc | Aditya Music | IIT to MIT “my son will go” Full Video Song \| Music School \|Sharman Joshi, Shriya Saran \|Ilaiyaraaja
+- Only Way to the Top | Music School: KfJwTDHn0oA | Aditya Music | Only Way to The Top Full Video Song \| Music School \| Sharman Joshi, Shriya Saran \| Ilaiyaraaja
+- Mynava Pudi | Ghosty: PNpxuRAaqfM | Think Music India | Mynava Pudi Video Song \| Ghosty \| Kajal Aggarwal, Yogi Babu \| Sam CS \| Kalyaan \| Seed Pictures
+- Rushivanamlona | Shaakuntalam: sEKOV6z305s | Tips Telugu | Rushivanamlona -  Full Video \| Shaakuntalam \| Samantha, Dev Mohan \| Chinmayi, Sid Sriram
+- Rock On\!\! \(Title Track\) | Rock On\!\!: EOyyVT31cCM | T-Series | Rock On Title Video Song \| Arjun Rampal, Farhan Akhtar, Prachi Desai, Purab Kohli, Koel Puri
+- Junooniyat \(Title Track\) | Junooniyat: 4wF6rFp4sqg | T-Series | JUNOONIYAT Title Full Video Song \| Junooniyat \| Pulkit Samrat, Yami Gautam \| Meet Bros Anjjan Falak
+- Sun Sajni | Satyaprem Ki Katha: AxA2xYbMCVo | T-Series | Sun Sajni: SatyaPrem Ki Katha \| Kartik, Kiara \| Meet Bros, Parampara, Piyush, Kumaar, Sajid N,Sameer
+- Desi Beat | Bodyguard: lFjwkZS2GCo | T-Series | Desibeat 'Bodyguard' Full HD video song Ft. Salman khan, Kareena kapoor
+- That Is Mahalakshmi | 100% Love: KAgmZfk8bGQ | Aditya Music | That Is Mahalakshmi Full Video Song \| 100% Love \| Naga Chaitanya, Tamannaah \| Devi Sri Prasad
+- Baby Shower | Yashoda: E0hLdiXNoAk | Aditya Music | Baby Shower \(Telugu\) Full Video Song \| Yashoda Songs \| Samantha \| Manisharma \| Hari - Harish
+- Maaveerane | Pallichattambi: hlwN7Iy53bU | Sony Music South | Maaveerane - The World of Pallichattambi Video Song \| Tovino, Kayadu \| Dijo JoseAntony, Jakes Bejoy
+- Ek Ladki Ek Ladka | Barood: VttuKoVf7Qw | Ishtar Music | Ek Ladki & Ek Ladka \| Akshay Kumar & Raveena Tandon \| Kumar Sanu & Alka Yagnik \| Barood \|90's  Songs
+- Ragasiyamai | Dumm Dumm Dumm: Gc7df3a9e7U | Saregama Tamil | Ragasiyamai Lyrical Song \| Dumm Dumm Dumm \| Madhavan \| Jyothika
+- Tumhe Apna Banane Ki | Vicky Vidya Ka Woh Wala Video: 2i1LU6cUm5s | T-Series | Tumhe Apna Banane Ki \(Full Video\) 90s Revisited: Mallika,Vijay,Kumar \| Vicky Vidya Ka Woh Wala Video
+- Kahin Deep Jale Kahin Dil | Bees Saal Baad: DE5dojEeVRU | Shemaroo Filmi Gaane | कहीं दीप जले कहीं दिल \| Kahin Deep Jale Kahin \| Biswajeet,Waheeda Rehman \| Lata Mangeshkar Hit Songs
+- Bhulekha | Single: auT8iZ9Uc2Y | Speed Records | Bhulekha \(Lyrical\) \| Jordan Sandhu \| Sonia Mann \| Bunty Bains \| New Punjabi Song 2021\| Speed Records
+- Nazar Bachakar Chale Gaye Woh | Dil Tera Deewana: YBAlGB-YNzs | Bollywood Classics | Najar Bachkar Chale Gaye Woh \| Mohammed Rafi \| Shammi Kapoor, Mala Sinha \| Dil Tera Deewana \(1962\)
+- Mere Dil Pe Tune | Lootere: wt3aukmVGXA | Shemaroo Filmi Gaane | Mere Dil Pe Tune - Lyrical \| Lootere \| Sunny Deol, Juhi Chawla \| Lata Mangeshkar \| Romantic Songs
+- Chand Kagaz Ka | Param Sundari: HW3k8JR7nVw | UMusicIndiaVEVO | Chand Kagaz Ka \(Film Version\) Param Sundari \| Sidharth & Janhvi \| Sachin-Jigar, Vishal M, Amitabh B
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -13953,7 +14033,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kadhal Vandhale | Singam: No candidate passed channel, identity, duration and embed checks.
 - Stole My Heart | Singam: No candidate passed channel, identity, duration and embed checks.
 - Google Google | Thuppakki: No candidate passed channel, identity, duration and embed checks.
-- Arabic Kuthu | Beast: No candidate passed channel, identity, duration and embed checks.
 - Em Sandeham Ledu | Oohalu Gusagusalade: No candidate passed channel, identity, duration and embed checks.
 - Kaala Rey | Gangs of Wasseypur - Part 2: No candidate passed channel, identity, duration and embed checks.
 - Suku Suku | Monica, O My Darling: No candidate passed channel, identity, duration and embed checks.
@@ -14008,7 +14087,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Aluva Puzhayude | Premam: No candidate passed channel, identity, duration and embed checks.
 - Yellipoke Shyamala | A Aa: No candidate passed channel, identity, duration and embed checks.
 - Mellaga Tellarindoi | Sathamanam Bhavati: No candidate passed channel, identity, duration and embed checks.
-- My World Is Flying | Hello Guru Prema Kosame: Removed by hand after review.
 - Dil Toh Bachcha Hai Ji | Ishqiya: No candidate passed channel, identity, duration and embed checks.
 - Tilasmi Bahein | Heeramandi: No candidate passed channel, identity, duration and embed checks.
 - Ayyayo | Aadukalam: No candidate passed channel, identity, duration and embed checks.
@@ -14048,7 +14126,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Bawra Mann | Hazaaron Khwaishein Aisi: No candidate passed channel, identity, duration and embed checks.
 - Hum Tum Ek Kamre Mein Band Ho | Bobby: No candidate passed channel, identity, duration and embed checks.
 - Jhoot Bole Kauwa Kaate | Bobby: No candidate passed channel, identity, duration and embed checks.
-- Dil Hoom Hoom Kare | Rudaali: No candidate passed channel, identity, duration and embed checks.
 - Laila Main Laila | Qurbani: No candidate passed channel, identity, duration and embed checks.
 - Aaradugula Bullettu | Attarintiki Daredi: No candidate passed channel, identity, duration and embed checks.
 - Jimikki Ponnu | Varisu: No candidate passed channel, identity, duration and embed checks.
