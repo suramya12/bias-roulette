@@ -12,7 +12,7 @@
 .cup-stage { padding-top: var(--lead); }
 .cup-stage.has-video { padding-top: var(--vlead); }
 .cup-head { display: flex; align-items: center; height: var(--headline); }
-/* The round gives way in a narrow window: the count, "Undo" and "Cups" are always there. */
+/* The round gives way in a narrow window: the count, "Undo", which wheel it is from, and "Cups" are always there. */
 .cup-head h2 { font-size: clamp(15px, var(--w) * .05, 20px); letter-spacing: -.01em; white-space: nowrap; }
 .large .cup-head h2 { font-size: clamp(17px, (var(--w) - 180px) / 6, var(--top, 40px)); letter-spacing: -.035em; }
 @media (min-width: 700px) { .up .large { --top: 56px; } }
@@ -72,6 +72,8 @@
   .beside .cup-foot .credit > span { display: block; white-space: nowrap; }
   .beside .cup-foot .credit > .cup-from { display: flex; white-space: pre; }
   .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* --names: as many lines as are free (view.js) */
+  .beside .cup-foot.tall .credit > .cup-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--names); overflow: hidden; white-space: normal; }
 }
 
 /* beside a large picture there is room */
@@ -180,7 +182,6 @@
 .cup-path span { color: var(--mid); }
 .cup-path b { color: var(--ink); overflow-wrap: anywhere; }
 .cup-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.cup-cards .card strong { overflow-wrap: anywhere; }
 .cup-whose { display: block; margin-bottom: 4px; color: var(--mid); font-size: 15px; }
 .cup-score { margin-bottom: 16px; }
 .cup-score b { display: block; font-size: 56px; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }

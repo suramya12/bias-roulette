@@ -50,6 +50,34 @@ export default [{
     assert.deepEqual([cup.kind, cup.cup.entrants.toSorted()], ['artist', names.map(codeOf).toSorted()]);
   },
 }, {
+  name: 'late: a cup that comes when the visitor is on Spin already leaves the page alone', seconds: 8, skip,
+  async run(page) {
+    const { evaluate, until, click } = page, stored = `localStorage.getItem('${key}.cup')`, shown = '[location.hash, document.querySelector("#roulette").checkVisibility(), document.querySelector("#hubLabel").textContent]';
+    await open(page, 'kpop/#cup', {}, {}, '!!document.querySelector(".cup-more")?.checkVisibility()');
+    await click('.cup-more');
+    await press(page, 'Idols', '.cup-sheet');
+    await evaluate('window.__slow = "songs|photos|artists"; 0');
+    await press(page, 'Draw 16 idols', '.cup-sheet');
+    // At once, and when it says already that it is getting the cup.
+    for (const loading of [false, true]) {
+      if (loading) {
+        await click('#tab-cup');
+        await click('.cup-more');
+        await press(page, 'Idols', '.cup-sheet');
+        await evaluate('window.__slow = "songs|photos|artists"; 0');
+        await press(page, 'Draw 16 idols', '.cup-sheet');
+        await until(`${hub} === 'Loading'`);
+      }
+      const before = await evaluate(stored);
+      await click('#tab-roulette');
+      assert.deepEqual(await evaluate(shown), ['#roulette', true, 'Spin']);
+      await evaluate('__release()');
+      await page.later(800, 'true');
+      assert.deepEqual(await evaluate(shown), ['#roulette', true, 'Spin']);
+      assert.equal(await evaluate(stored), before, 'and the cup that was on screen is still the one');
+    }
+  },
+}, {
   name: 'late: "unfinished only" waits for the songs that say who is finished, and tells no number before', seconds: 15, skip,
   async run(page) {
     const { evaluate, until, click } = page, [left, ...done] = deep.slice(0, 3), cards = { a: done.map((a) => a.name), s: done.flatMap((a) => a.songs) };

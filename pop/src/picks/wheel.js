@@ -7,6 +7,8 @@
 // A name that is not in the catalogue now stays stored and is not shown: it comes back with the artist.
 // Other tabs write the same key, so what is stored is read again before every change.
 
+import { ownStorage } from '../../../src/storage.js';
+
 export const VERSION = 1;
 // characters in a name, and names: more is not from this page
 const LONGEST = 200, MOST = 5000;
@@ -50,7 +52,7 @@ export const nameOf = ({ on, left }, noun) => (on === 'mine' ? 'My wheel' : `All
  * known(id): a song that is here already. allSongs(): fetches the others.
  * onChange(fn): after a change here or in another tab.
  */
-export function createWheel({ key, artists, cards, known: songOf, allSongs, storage = globalThis.localStorage }) {
+export function createWheel({ key, artists, cards, known: songOf, allSongs, storage = ownStorage() }) {
   const known = new Map(artists.map((artist) => [artist.name, artist])), listeners = [];
   // later: what is stored is from a later version of the game and is left alone
   let state = normalizeWheel(null), later = false;

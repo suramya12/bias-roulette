@@ -14,9 +14,10 @@ const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
 const POINTER = 8;                              // px: how far a pointer stands out of its ring
 const TITLE = 6.3, WORD = 3.8;                  // em: "Bias Roulette", and "Roulette" when it stands on two lines
 const NAMES = [2.75, 5.35, 3.15, 4.85];         // em: how wide the four names are, in the order of the page
-const COUNT = 6;                                // em: "12,345 songs"
+const COUNT = 6.6;                              // em: "12,345 songs", and most words of a title
 const LOWEST = 320;                             // px: names side by side need this much height for what stands under them
 const UNDER = 40;                               // px: two small lines under the last line of the words, up to the first ring
+const LINES = 3;                                // under a name, when the names stand side by side
 const STACKED = 88, FLAT = 47;                  // px: an upright ring with its number under the name, and beside it
 
 /**
@@ -76,7 +77,7 @@ function place() {
   // How wide the header may be: up there the first ring has already gone back a little.
   const rise = H / 2 - (short ? 48 : 60), far = centre - first, head = centre - Math.sqrt(Math.max(0, far * far - rise * rise)) - (short ? 24 : 64) - 8;
   if (side) write({ title: `${title >= 56 ? Math.min(title, 120) : Math.min(room / WORD, short ? 40 : 72)}px`, text: `${short ? 17 : W >= 1920 ? 28 : 20}px` });
-  write({ head: `${head}px`, 'home-w': `${room}px`, 'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, small: `${small}px`, page: `${H}px` });
+  write({ head: `${head}px`, 'home-w': `${room}px`, 'band-size': `${across?.size ?? name()}px`, lead: `${across?.lead}px`, small: `${small}px`, page: `${H}px`, arc: `${2 * Math.sqrt(28 * (centre - last))}px` /* how wide a flat ring is 14 px under its top */ });
   let rim = first;
   bands.forEach((band, k) => {
     const R = centre - rim, cx = side ? centre : W / 2, cy = side ? H / 2 : centre, r = R - tick / 2, count = counts[band.dataset.side], round = 2 * Math.PI * r;
@@ -95,39 +96,55 @@ function place() {
       circle.setAttribute('stroke-dasharray', circle === all ? `${width} ${step - width}` : `${`${width} ${step - width} `.repeat(won)}0 ${round}`);
     }
   });
-  // A long title stands closer. Half of "Demon Slayer: Kimetsu" says less than the song alone, so such a name is left out.
-  const over = (node) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 2;
-  const lines = [...document.querySelectorAll('.song, .by')];
-  for (const line of lines) line.classList.remove('long', 'sr-only');
-  // On the one line there is, the singer comes after the song, when both are whole.
-  for (const band of bands) {
-    const small = band.querySelector('small');
-    band.classList.toggle('joined', one && !!small.querySelector('.by')?.textContent);
-    if (small.scrollWidth > small.clientWidth) band.classList.remove('joined');
-  }
-  const long = lines.filter(over);
-  for (const line of long) line.classList.add(line.classList.contains('by') ? 'sr-only' : 'long');
+  for (const band of bands) if (band.last) remember(band, side ? LINES * 1.3 * small + 2 : Infinity, one);
   placeToday();
 }
 
+/** What stands under a name. last: [song, singer], or null for how much there is. */
+function write(band, last) {
+  const [one = '', two = ''] = last ?? JSON.parse(band.dataset.stats ?? '[]'), first = el('span', last ? 'song' : 'count', one);
+  if (last) first.prepend(el('span', 'when', 'Last time: '));
+  band.querySelector('small').replaceChildren(first, el('span', 'comma', two && ', '), el('span', last ? 'by' : 'count', two));
+}
+/**
+ * "Last time" is told as far as it is whole there: nothing is cut or set narrower, and beside each other the words end before the
+ * ticks of the ring come back to them. First the singer goes, then "Last time", then it is the singer alone. A screen reader
+ * has all of it. most: px, how high it may be. one: on one line.
+ */
+function remember(band, most, one) {
+  write(band, band.last);
+  const small = band.querySelector('small'), [song, comma, by] = small.children, when = song.firstChild, all = [small, song, by];
+  for (const left of [[], [by], [by, when], ...(by.textContent ? [[song]] : [])]) {
+    for (const node of [song, by, when]) node.classList.toggle('sr-only', left.includes(node));
+    band.classList.toggle('joined', one && !!by.textContent && !left.includes(by));
+    band.classList.toggle('alone', left.includes(song));
+    comma.hidden = left.length > 0;
+    if (small.offsetHeight <= most && !all.some((node) => !left.includes(node) && node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== 'inline')) return;
+  }
+  band.classList.remove('joined', 'alone');
+  write(band, null);
+}
+
 // ---------- the cup of the day ----------
-/** The name of the champion stands closer when it is long, and the days in a row are shown where there is room for a line. */
+/** The name of the champion has a line of its own when it is long, and stands closer when that is not enough, and the days in a row are shown where there is room for a line. */
 function placeToday() {
   const link = $('#today a'), row = $('#today small');
   if (!link) return;
   $('#today').classList.remove('under', 'reach');
   link.classList.remove('long');
   row?.classList.add('sr-only'); // the champion comes first
-  if (link.scrollWidth > link.clientWidth) link.classList.add('long');
-  const side = root.classList.contains('side'), low = (side ? root.clientHeight : bands[0].querySelector('i').getBoundingClientRect().top) - 4;
+  const side = root.classList.contains('side');
+  // Upright, the line under it belongs to the days in a row.
+  if (!side && row && link.scrollWidth > link.clientWidth) link.classList.add('long');
+  const low = (side ? root.clientHeight : bands[0].querySelector('i').getBoundingClientRect().top) - 4;
   // There may be little room to the right of "Surprise me", and enough below.
   if (link.scrollWidth > link.clientWidth) {
     $('#today').classList.add('under');
-    const whose = $('#today .whose');
     link.classList.remove('long');
-    const over = whose.scrollWidth > whose.clientWidth;
-    link.classList.toggle('long', over);
-    if (over) $('#today').classList.toggle('reach', whose.scrollWidth > whose.clientWidth);
+    const whose = $('#today .whose');
+    const over = () => whose.scrollWidth > whose.clientWidth;
+    $('#today').classList.toggle('reach', over());
+    link.classList.toggle('long', over());
     if (whose.getBoundingClientRect().bottom > low) { $('#today').classList.remove('under', 'reach'); link.classList.add('long'); }
   }
   if (!row) return;
@@ -159,11 +176,10 @@ $('#today').addEventListener('pointerdown', showToday);
 /** Under each name: what you got there last, or how much there is. Your collection is the one of the side you were on last. */
 function resume() {
   for (const band of bands) {
-    const last = read(`${band.dataset.storage}.last`), played = typeof last?.song === 'string' && typeof last.artist === 'string';
-    const [one = '', two = ''] = played ? [last.song, last.artist] : JSON.parse(band.dataset.stats ?? '[]');
-    const first = el('span', played ? 'song' : 'count', one);
-    if (played) first.prepend(el('span', 'when', 'Last time: '));
-    band.querySelector('small').replaceChildren(first, el('span', 'comma', two && ', '), el('span', played ? 'by' : 'count', two));
+    const last = read(`${band.dataset.storage}.last`);
+    band.last = typeof last?.song === 'string' && typeof last.artist === 'string' ? [last.song, last.artist] : null;
+    band.classList.remove('joined', 'alone');
+    write(band, band.last);
   }
   let last = null;
   try { last = localStorage.getItem('bias-roulette.lastSide'); } catch { /* the first side, then */ }

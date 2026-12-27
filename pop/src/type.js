@@ -74,8 +74,22 @@ export function fitName(text, { w, h, top = 200 }) {
   fitted.set(key, best);
   return best;
 }
-/** The font has arrived: measure again. */
-export const forgetSizes = () => fitted.clear();
+
+/**
+ * The letters of a name that stands in for a picture (.pic.word), for the smallest card: 100 x 125 px, 88 x 109 px of it for
+ * the text. -> { size, whole }. size: px, below 14 when one word is so long that only a larger card has it in one piece.
+ * whole: all of it fits, though such a word may be broken.
+ */
+export function fitCard(text) {
+  const width = 87, high = 109, lead = 0.95;
+  const measureAt = (size) => { const pen = penWith(`700 condensed ${size}px ${FAMILY}`); return (t) => pen.measureText(t).width - t.length * size * TIGHT_LONG; };
+  for (const size of [20, 17, 15, 14]) {
+    const lines = linesOf(text, width, measureAt(size), WHOLE);
+    if (lines && lines.length * size * lead <= high) return { size, whole: true };
+  }
+  const measure = measureAt(14), lines = linesOf(text, width, measure).reduce((sum, line) => sum + Math.ceil(measure(line) / width), 0);
+  return { size: Math.min(14, 14 * width / Math.max(...text.split(' ').map(measure))), whole: lines * 14 * lead <= high };
+}
 
 // ---------- a poster of song titles ----------
 export const POSTER = { weight: 700, tight: 0.03, lead: 0.9 };

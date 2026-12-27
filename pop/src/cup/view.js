@@ -23,6 +23,8 @@ const LEAVE = 130, ENTER = 180;
 const SAID = 1000;
 // how long nothing is said while a cup comes
 const SLOW = 400;
+// px: a line of the credit of a photo, 14px at 1.3 (look.css)
+const CREDIT = 18.2;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 180;
 
@@ -134,9 +136,14 @@ export function createView(section, context) {
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area, wordsBeside(who));
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
     for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under, snug: !!film.snug })) stage.classList.toggle(name, on);
-    sides.forEach(({ title, by, box: frame }, i) => {
-      writeLines(title, titleIn(who[i], box.text, box.top));
-      by.classList.toggle('long', byIn(who[i], box.text).long);
+    sides.forEach(({ title, by, foot, box: frame }, i) => {
+      const name = titleIn(who[i], box.text, box.top), makers = byIn(who[i], box.text);
+      writeLines(title, name);
+      by.classList.toggle('long', makers.long);
+      // Whose photo it is gets every line that is free between "Play" and the licence.
+      const free = box.h - Math.max(44, name.lines.length * name.size * 1.06 + makers.lines * line) - 44, names = Math.min(5, Math.floor(free / CREDIT) - 1);
+      foot.classList.toggle('tall', names > 1);
+      foot.style.setProperty('--names', Math.max(1, names));
       const of = `${who[i].code}${box.w}${box.h}${!!who[i].photo}`;
       if (frame.dataset.of !== of) fill(frame, who[i], box);
       frame.dataset.of = of;
@@ -222,12 +229,12 @@ export function createView(section, context) {
   /** The next pair, as far as it is known. */
   const matchAfter = (cup) => [0, 1].flatMap((side) => match(choose(cup, side))?.pair.map((slot) => entrants[slot]) ?? []);
 
-  /** In the corner: what to do, until something was done; then the way back. */
+  /** In the corner: what to do, or which wheel this is from, until something was done; then the way back. */
   function turnCorner() {
-    const next = game().cup.picks.length ? undoButton : store.waiting() ? lastButton : null;
+    const source = sourceOf(game()), next = game().cup.picks.length ? undoButton : store.waiting() && !source ? lastButton : null;
     if (next && corner.firstChild === next) return;
     if (next === lastButton) lastButton.setAttribute('aria-label', `Last cup. ${placeOf(store.waiting().cup)}`);
-    corner.replaceChildren(next ?? el('span', 'cup-ask', 'Choose one'));
+    corner.replaceChildren(next ?? (source ? el('span', 'cup-source', source) : el('span', 'cup-ask', 'Choose one')));
   }
 
   /** The next two come in from their sides, and the last rounds announce themselves. */
@@ -349,17 +356,31 @@ export function createView(section, context) {
   // ---------- another cup ----------
   function openSheet() {
     wheel.cancel();
-    sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
+    sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting(), source: peek ? null : sourceOf(game()) });
   }
-  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : {}) });
-  function start(kind, size, from = 'all') {
-    const next = draw(kind, deck.fits(kind, size, from), from);
-    whenKnown(next, () => { store.open(next); begin('New cup. '); });
+  // chosen: the visitor wanted the best known ones although a wheel is on. The next cup is one of them too.
+  const draw = (kind, size, from, chosen) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : chosen ? { from } : {}) });
+  function start(kind, size, from = 'all', chosen = false) {
+    const next = draw(kind, deck.fits(kind, size, from), from, chosen);
+    whenKnown(next, () => { store.open(next); begin(from === 'mine' ? `New cup, ${sourceOf(next).toLowerCase()}. ` : 'New cup. '); });
+  }
+  /** The wheel a cup was drawn from, in words. */
+  const sourceOf = ({ from }) => ({ mine: 'From my wheel', spin: 'Unfinished only' })[from];
+  /** Nobody said what the next cup is of, and Spin has a wheel on: then it is of that. With too few on it, it is one of the best known, and that is said. */
+  function likeSpin(kind, size, then) {
+    const best = `Top ${deck.count(kind)}`;
+    whenHere({ here: () => false, ask: () => deck.gather(), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => then('all'))] }, () => {
+      const n = deck.count(kind, 'mine'), many = deck.plural(kind);
+      if (deck.fits(kind, size, 'mine')) { then('mine'); return; }
+      showToast(`Your wheel has ${n || 'no'} ${n === 1 ? many.slice(0, -1) : many}, and a cup needs 8. This one is from the ${best}.`);
+      then('all');
+    });
   }
   /** Another one like the cup on screen. One from a wheel is drawn from the same wheel as it is now, which may have changed. */
   function again() {
     const { kind, cup, from } = game(), size = cup.entrants.length, best = `Top ${deck.count(kind)}`;
-    if (!from) { start(kind, size); return; }
+    if (!from && deck.mine.on) { likeSpin(kind, size, (source) => start(kind, size, source)); return; }
+    if (!from || from === 'all') { start(kind, size, 'all', !!from); return; }
     if (from === 'mine' && !deck.marked) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
     whenHere({ here: () => false, ask: () => deck.gather(from), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => start(kind, size))] }, () => {
       if (deck.fits(kind, size, 'mine') === size) {
@@ -494,7 +515,9 @@ export function createView(section, context) {
     if (!game()) {
       const size = deck.fits('song', 16);
       if (!size) { openEmpty(); return; }
-      store.open(draw('song', size));
+      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); resume(null); };
+      if (deck.mine.on) likeSpin('song', size, first); else first('all');
+      return;
     }
     whenKnown(game(), () => {
       // with the name of the champion, which may be a song that left the Top 100 since

@@ -23,6 +23,7 @@
   "src/share-card.js",
   "src/share-picture.js",
   "src/sound.js",
+  "src/storage.js",
   "src/strikes.js",
   "src/toast.js",
   "src/validation.js",

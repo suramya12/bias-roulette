@@ -105,6 +105,26 @@ export default [{
     assert.equal(await page.later(600, `${shown} && ${pair} === ${json(mine)}`), true, 'and the other one does not come after all');
   },
 }, {
+  name: 'late: the Collection does not go on saying that the songs did not load', seconds: 10, skip,
+  async run(page) {
+    const { evaluate, until, click } = page, side = SIDES[0], mine = data.kpop.songs.slice(-3).map((song) => song.id);
+    const cards = 'document.querySelectorAll("#colWon li").length', note = 'document.querySelector("#colNote")', lost = `${note}?.checkVisibility() && /^The songs did not load/.test(${note}.textContent)`;
+    await go(page, '', home);
+    await store(page, { [`${side.storage}.collection.v1`]: json({ a: [data.kpop.artists[0].name], s: mine }) });
+    for (const [how, leave, comeBack] of [
+      ['from another mode', () => click('#tab-roulette'), () => click('#tab-collection')],
+      ['from another list', () => click('[data-show=a]'), () => click('[data-show=s]')],
+      ['with the word itself', () => {}, () => click('[data-show=s]')],
+    ]) {
+      await parts(page, { broken: REST });
+      await go(page, 'kpop/#collection=songs', lost);
+      await leave();
+      await evaluate('window.__broken = ""; 0');
+      await comeBack();
+      await until(`${cards} === 3 && !${note}.checkVisibility()`, 4000).catch((error) => { throw new Error(`${how}: ${error.message}`); });
+    }
+  },
+}, {
   name: 'late: the ranking of songs from the Top 100 is there at once, and any other says what it waits for', seconds: 12, skip,
   async run(page) {
     const { evaluate, until, click } = page, side = SIDES[1], best = data.pop.songs.filter((song) => song.o <= 100).slice(0, 24), more = [...best.slice(0, 20), ...data.pop.songs.filter((song) => song.o > 100).slice(0, 4)];
@@ -155,7 +175,7 @@ export default [{
     const press = async () => {
       await until('document.querySelector("#colItem")?.hidden === false');
       await evaluate(`[...document.querySelectorAll('#colRest .name-btn')].find((node) => node.textContent.startsWith(${json(song.t.split(' (')[0])})).click()`);
-      await until(`!document.querySelector('#roulette').hidden && document.querySelector('.take').checkVisibility()`);
+      await until(`!document.querySelector('#roulette').hidden && /^Choose /.test(${hub})`);
       assert.equal(await evaluate('document.querySelector("#tuner").getAttribute("aria-valuetext")'), owner.name);
       assert.match(await evaluate('document.querySelector(".hint").textContent'), /is one of (their|its) \d+ songs\.$|is (their|its) one song\.$/);
     };
@@ -163,7 +183,7 @@ export default [{
     await parts(page, { slow: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();
-    await click('.take');
+    await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     assert.ok(owner.songs.includes(await evaluate('__yt[0].videoId')), 'one of theirs');
     // Never.
@@ -171,7 +191,7 @@ export default [{
     await parts(page, { broken: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();
-    await click('.take');
+    await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     // Nothing comes: the set does not open, says why, and the list of sets is there.
     await parts(page, { broken: REST });

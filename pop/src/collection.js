@@ -76,6 +76,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
   $('.col-face').prepend(dial.node);
   $('#colSet').prepend(setDial.node);
   $('.col-show').prepend(picture.node);
+  desk.on.place = () => picture.refit(); // the phone was turned, or the window has another size
   const plural = `${noun[0].toUpperCase()}${noun.slice(1)}s`;
   $('[data-show=a]').textContent = plural;
   /** To Spin, with the dial on this name. In the address, so that Back comes here again. */
@@ -431,6 +432,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     turn++;
     show = list;
     search.value = '';
+    askAgain();
     render();
   }
   /** The address says which list is there now, not the one the visitor came for: Back leads to what they chose last. */
@@ -444,9 +446,11 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
     try { await (await import('../../src/passport-picture.js')).savePassport(); } catch { showToast('The picture could not be made. Check the connection, then try again.'); } finally { node.removeAttribute('aria-disabled'); }
   });
 
+  /** The songs may have come in the meantime, for another part of the page, and the connection may be back. */
+  function askAgain() { if (failed) { failed = false; drawn = null; } }
   function refresh() {
     readRanking();
-    failed = false; // the songs may have come in the meantime, for another part of the page
+    askAgain();
     if (opened === null) render(); else if (won !== wonNow()) open(opened, true);
   }
   /** A page from the address. The list stands there until it comes, and when it does not. */
@@ -468,14 +472,14 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
       // From another mode the page is there as it was, with what was won meanwhile.
       if (!payload && opened !== null && back) { history.replaceState(null, '', `#collection=${encodeURIComponent(opened)}`); refresh(); return; }
       if (payload && payload === opened) { refresh(); return; }
-      const list = { songs: 's', sets: 't', ranking: 'r' }[payload];
+      const list = payload && Object.keys(LISTS).find((id) => LISTS[id] === `=${payload}`);
       if (payload && !list) { openLink(payload); return; }
       if (list) turn++; // a page that is still on its way is not wanted any more
       if (list === 'r' && !ranking) {
         // The first time it takes a moment. Without enough choices there is none, and the artists are there.
         worked.then(() => { if (ranking && show === was && !search.value && opened === null && !section.closest('[hidden]')) choose('r'); });
       }
-      if (opened !== null) close(); else if (list && list !== show && (list !== 'r' || ranking)) choose(list); else render();
+      if (opened !== null) close(); else if (list && list !== show && (list !== 'r' || ranking)) choose(list); else { askAgain(); render(); }
     },
     stop() { turn++; leaving = null; left = opened !== null; player.pause(); },
   };

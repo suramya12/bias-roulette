@@ -44,7 +44,7 @@ function drawBracket(cup, entrants) {
   return node;
 }
 
-/** onStart(kind, size, from), onBack(): go on with the cup that waits. */
+/** onStart(kind, size, from, chosen: over the wheel of Spin), onBack(): go on with the cup that waits. */
 export function createSheet({ deck, onStart, onBack }) {
   const title = el('h2'), body = el('div');
   title.id = 'cupSheetTitle';
@@ -68,7 +68,7 @@ export function createSheet({ deck, onStart, onBack }) {
     group.setAttribute('aria-label', label);
     return group;
   }
-  const fresh = el('section'), start = button('text-btn cup-start', '', () => { if (start.getAttribute('aria-disabled') === 'true') return; close(); onStart(kind, size, from); });
+  const fresh = el('section'), start = button('text-btn cup-start', '', () => { if (start.getAttribute('aria-disabled') === 'true') return; close(); onStart(kind, size, from, chosen && deck.mine.on); });
   function drawFresh() {
     const at = [...fresh.querySelectorAll('button')].indexOf(document.activeElement);
     const n = deck.count(kind, from), short = (most) => (most > n ? `A cup of ${most} needs ${most} ${deck.plural(kind)}. ${from === 'mine' ? `Your wheel has ${n || 'none'}` : `There are ${n}`}.` : null);
@@ -109,10 +109,11 @@ export function createSheet({ deck, onStart, onBack }) {
 
   return {
     node,
-    open({ game, entrants, waiting }) {
+    /** source: the wheel this cup is from, in words. */
+    open({ game, entrants, waiting, source }) {
       kind = game.kind;
       size = game.cup.entrants.length;
-      title.textContent = `Cup of ${size} ${deck.plural(kind)}`;
+      title.textContent = `Cup of ${size} ${deck.plural(kind)}${source ? `, ${source.toLowerCase()}` : ''}`;
       // Until something else is chosen here, a cup is drawn from what the dial of Spin has.
       const { any, on } = deck.mine, wanted = any && (chosen ? from === 'mine' : on);
       from = 'all';

@@ -161,7 +161,7 @@ export default [...SIZES.map((at) => ({
     const name = (await text('#colMissing .name-btn:nth-of-type(3)')).trim();
     await evaluate('document.querySelector("#colMissing .name-btn:nth-of-type(3)").click()');
     await until(`!document.querySelector('#roulette').hidden && ${pointer}?.includes(${JSON.stringify(name)})`);
-    assert.ok([`Choose ${name}`, 'Choose this one'].includes(await text('.take')), await text('.take')); // a long name does not fit there
+    assert.ok([`Choose ${name}`, 'Choose this one'].includes(await evaluate(label)), await evaluate(label)); // a long name does not fit there
     assert.equal(await evaluate('location.hash'), '#roulette');
     assert.equal(await evaluate(`localStorage.getItem('${side.storage}.collection.v1')`), null);
     // A song: the dial stands on the artist, and the line names the song.
@@ -258,7 +258,7 @@ export default [...SIZES.map((at) => ({
     await until(asked, 2000);
     await click('#roulette dialog .yes');
     await until(`${pointer} === ${JSON.stringify(name)}`);
-    assert.deepEqual(await evaluate(`[document.querySelector('.finalists').hidden, document.querySelector('.take').hidden, document.activeElement.id]`), [true, false, 'hub']);
+    assert.deepEqual(await evaluate(`[document.querySelector('.finalists').hidden, /^Choose /.test(${label}), document.activeElement.id]`), [true, true, 'hub']);
     // A video stays too, the same one, until the visitor says so.
     await evaluate(`document.querySelector('#settings [value=one]').click()`);
     await click('#hub');

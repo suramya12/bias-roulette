@@ -118,7 +118,7 @@ const checks = {
     const ids = await Promise.all([one, two, three].map(id));
     await page.until(`caches.keys().then((names) => names.some((name) => name.endsWith('${ids[1]}')))`);
     // Asked of the browser, not with a request: one every 50 ms would keep the old worker busy, and the new one waits until it is idle.
-    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting }) => !installing && !waiting)`, TAKEOVER);
+    await page.until(`navigator.serviceWorker.getRegistration().then(({ installing, waiting, active }) => !installing && !waiting && active.state === 'activated')`, TAKEOVER); // activated: it has deleted what it deletes
     assert.ok(await page.eval(`fetch('../sw.js').then((r) => r.text()).then((text) => text.includes('${ids[1]}'))`), 'the new worker is on the site');
     assert.deepEqual(await ACTIVE(page), ids.slice(0, 2), 'the build before is kept for open tabs');
     assert.equal(await other.eval(`fetch(${JSON.stringify(old)}).then((r) => r.status)`), 200, 'an open tab still gets its old files');
@@ -299,8 +299,8 @@ const checks = {
 
       await outdated(async (page) => {
         await page.eval(`location.hash = 'roulette=' + encodeURIComponent(${JSON.stringify(`a.${gone.name}`)})`);
-        await page.until(`!document.querySelector('#roulette .take').hidden`);
-        await page.eval(`document.querySelector('#roulette .take').click()`);
+        await page.until(`/^Choose /.test(${LABEL})`);
+        await page.eval(`document.querySelector('#hub').click()`);
         await page.until(`${LABEL} === 'Reload'`);
         assert.equal(await page.eval(`document.querySelector('#roulette .over').textContent`), 'The songs have changed since you opened this page.');
         await reloaded(page, `${HUB}.click()`);
@@ -595,9 +595,9 @@ const checks = {
     await page.go(`${site.url}${side}/?set#collection=${encodeURIComponent(`t.${set.id}`)}`);
     await page.until('document.querySelector("#colItem")?.hidden === false');
     await page.eval(`[...document.querySelectorAll('#colRest .name-btn')].find((node) => node.textContent.startsWith(${JSON.stringify(song.t.split(' (')[0])})).click()`);
-    await page.until(`!document.querySelector('#roulette').hidden && document.querySelector('.take').checkVisibility()`);
+    await page.until(`!document.querySelector('#roulette').hidden && /^Choose /.test(document.querySelector('#hubLabel').textContent)`);
     assert.equal(await page.eval('document.querySelector("#tuner").getAttribute("aria-valuetext")'), ownerOf(song, artists).name);
-    await page.eval('document.querySelector(".take").click()');
+    await page.eval('document.querySelector("#hub").click()');
     await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
     await page.eval('window.saved = null; document.querySelector(".mode:not([hidden]) .share").click()');
     await page.until('window.saved');
