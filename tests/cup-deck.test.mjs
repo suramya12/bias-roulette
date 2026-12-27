@@ -4,7 +4,7 @@ import test from 'node:test';
 // The same file draws, and asks for these two as soon as it is loaded. Nothing is drawn here.
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.document = { createElement: () => ({ getContext: () => ({}) }) };
-const { createDeck } = await import('../pop/src/cup/parts.js');
+const { createDeck, short } = await import('../pop/src/cup/parts.js');
 
 // What a cup is drawn from, when not every song is in memory: only the best known ones are there at the start.
 const artists = Array.from({ length: 40 }, (_, i) => ({ name: `Artist ${i}`, power: 40 - i, kind: 'group' }));
@@ -133,4 +133,12 @@ test('an artist who left since the page was opened is not on the wheel, and has 
   await deck.gather();
   assert.deepEqual([deck.count('artist', 'mine'), deck.count('song', 'mine')], [9, 54]);
   assert.ok(deck.draw('artist', 8, 'mine').every((code) => !deck.entrant('artist', code).gone));
+});
+
+test('a whole cast is its first name and a number, a band with commas stays whole', () => {
+  assert.equal(short('Crosby, Stills, Nash & Young'), 'Crosby, Stills, Nash & Young');
+  assert.equal(short('Sakurajima Mai, Koga Tomoe, Futaba Rio, Toyohama Nodoka, Azusagawa Kaede & Makinohara Shouko'), 'Sakurajima Mai and 5 more');
+  assert.equal(short('Mahiru Shiina & Chitose Shirakawa (Manaka Iwami, Haruka Shiraishi)'), 'Mahiru Shiina & Chitose Shirakawa');
+  assert.equal(short('Cure Miracle, Cure Magical & Cure Felice (Rie Takahashi, Yui Horie, Saori Hayami)'), 'Cure Miracle, Cure Magical & Cure Felice');
+  assert.equal(short(undefined), undefined);
 });

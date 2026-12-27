@@ -65,7 +65,7 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
     if (kind === 'song') {
       const model = (config.songModel ?? songModel)(item, {});
       // Where it comes from and who sings it: not a film that has the name of its song, and not all five singers.
-      const from = item.show ?? item.film ?? '', { singers = [] } = item, singer = singers.length > 2 ? `${singers[0]} and ${singers.length - 1} more` : item.by?.replaceAll(' \u00B7 ', ', ');
+      const from = item.show ?? item.film ?? '', { singers = [] } = item, singer = singers.length > 2 ? `${singers[0]} and ${singers.length - 1} more` : short(item.by?.replaceAll(' \u00B7 ', ', '));
       const by = [bare(from) === bare(model.title) ? '' : from, singer].filter(Boolean).join(', ');
       return { code, kind, id: model.id, title: model.title, name: bare(model.title), by, video: item.id, song: item, model, still: videoThumbnail(item.id, 'mqdefault') };
     }
@@ -175,6 +175,12 @@ export const spoken = (who) => (who.kind === 'song' && who.song?.by ? `${who.tit
 
 // ---------- text that is measured before it is on the page ----------
 const pen = document.createElement('canvas').getContext('2d');
+/** A whole cast does not fit beside a title: without who speaks the roles, and then the first one "and 5 more". */
+export function short(by, most = 60) {
+  if (!by || by.length <= most) return by;
+  const cast = by.replace(/ \([^()]*\)$/, ''), names = cast.split(/, | & /);
+  return cast.length > most && names.length > 2 ? `${names[0]} and ${names.length - 1} more` : cast;
+}
 /** How many lines this text takes. Infinity: one of its words is wider than a line. */
 export function linesIn(text, w, font) {
   pen.font = `${font} ${FAMILY}`;
