@@ -49,9 +49,13 @@ export default SIDES.map((side) => ({
     await until('!document.querySelector("#colItem").hidden');
     assert.match(await text('#colItem .by'), /^(\d+ of \d+ songs?|None of (their|its) \d+ songs? yet)$/);
     await key('Escape');
+    await until('document.querySelector("#colItem").hidden');
     // A whole showdown with Space and Enter only: choose it in Settings, then the hub until the video is there.
+    // The address changes a moment after the press, and closes an open sheet: nobody opens Settings within that moment.
     await evaluate('document.querySelector("#tab-roulette").focus()'); await key('Enter');
+    await until('!document.querySelector("#roulette").hidden');
     await evaluate('document.querySelector("#settingsOpen").focus()'); await key('Enter');
+    await until('document.querySelector("#settings").open');
     await evaluate('document.querySelector("#settings [value=quick]").focus()'); await key(' ');
     assert.equal(await evaluate('localStorage.getItem("bias-roulette.spin")'), 'quick');
     await key('Escape');

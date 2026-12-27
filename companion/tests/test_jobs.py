@@ -225,8 +225,10 @@ def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until,
     monkeypatch.setattr(jobs_module, "PACE", 600)  # its turn comes when this test says so, however busy the computer is
     monkeypatch.setattr(jobs_module, "BURST", 1)
     queue = make_queue(2)
-    first, second = queue.add(song("slow")), queue.add(song("quick"))
-    until(lambda: queue.get(second["id"]).get("stage") == "pacing" and queue.get(first["id"])["downloaded"])
+    first = queue.add(song("slow"))
+    until(lambda: queue.get(first["id"])["downloaded"])  # it has had its turn: of two songs added at once, either may ask first
+    second = queue.add(song("quick"))
+    until(lambda: queue.get(second["id"]).get("stage") == "pacing")
     with queue.changed:
         queue._hold({"code": "limit", "message": "YouTube is limiting this connection."})
     until(lambda: status(queue, second) == "queued")

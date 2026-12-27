@@ -20,7 +20,9 @@ export default [{
       await click('#settingsOpen');
       await evaluate(`{ const input = document.querySelector('#settings input[type=file]'), given = new DataTransfer(); given.items.add(new File([${JSON.stringify(file)}], 'backup.json', { type: 'application/json' })); input.files = given.files; input.dispatchEvent(new Event('change')); }`);
       await until(`${said} !== ''`);
-      const text = await evaluate(said);
+      // Read and measured at once: the page loads again after a few seconds, and a slow computer is no faster than that.
+      const [text, whole] = await evaluate(`((node) => { const r = node.getBoundingClientRect(); return [node.textContent, r.width > 0 && r.right <= innerWidth]; })(document.querySelector('#settings .said'))`);
+      assert.ok(whole, `${mark}: the sentence is whole in the window`);
       await evaluate('window.before = true; 0');
       await page.shot(`backup-${mark}`);
       return text;
@@ -33,7 +35,6 @@ export default [{
     assert.equal(new Set([...readCups(here), ...readCups(there)].map(({ cup }) => cup.entrants.join())).size, 2 * KEEP);
     await evaluate(`localStorage.setItem('encore.cup', ${JSON.stringify(here)}); 0`);
     assert.equal(await restore(there, 'too-many'), `There was no new card in this file. Only ${KEEP} cups are kept for each kind of music: the newest from here and from the file stayed, ${KEEP} older ones were left out.`);
-    assert.ok(await evaluate(`(() => { const r = document.querySelector('#settings .said').getBoundingClientRect(); return r.width > 0 && r.right <= innerWidth; })()`));
     const kept = readCups(await evaluate('localStorage.getItem("encore.cup")')).map(({ cup }) => cup.entrants.join());
     for (const all of [here, there]) assert.equal(readCups(all).slice(0, KEEP / 2).filter(({ cup }) => kept.includes(cup.entrants.join())).length, KEEP / 2);
     await until(`!window.before && ${ready}`); // the page loads again, after the sentence could be read
