@@ -16,7 +16,7 @@ function strangers(r) {
     const own = r.groups.filter((g) => g.id === idol.group || idol.also?.includes(g.id)).map((g) => g.act); // a set may stand beside the whole group of the same name
     for (const { artist, title } of idolSongs(r, idol)) {
       const set = sets.get(artist);
-      if (!set || own.includes(artist) || set.members.includes(idol.name) || (set.of === idol.group && isGroupWheel(r, idol))) continue;
+      if (!set || own.includes(artist) || set.members.includes(idol.name) || set.singers?.[title]?.includes(idol.name) || (set.of === idol.group && isGroupWheel(r, idol))) continue;
       wrong.push(`${idol.name}: ${artist} | ${title}`);
     }
   }
@@ -100,4 +100,18 @@ test('no song plays a dance practice or a choreography video', async () => {
   const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
   const drill = /choreograph|안무|dance practice/i;
   assert.deepEqual(Object.entries(videos).filter(([, v]) => drill.test(v.title)).map(([k]) => k), []);
+});
+
+test('a song of an outside artist is on the wheel of the idol it names', async () => {
+  const ids = JSON.parse(await readFile(new URL('../data/video-ids.json', import.meta.url), 'utf8'));
+  const plays = (name) => idolSongs(roster, byName.get(name)).map((s) => ids[s.key]);
+  assert.ok(plays('Yunjin').includes('cfA_ZNkvwsU'), 'MAX, STUPID IN LOVE');
+  assert.ok(plays('Jungkook').includes('a7GITgqwDVg'), 'Charlie Puth, Left And Right');
+  assert.ok(plays('PURPLE KISS').includes('WFqGKa6p1V8'), 'Sweet Juice');
+  // one video is one card: no video stands under two song names on one wheel
+  for (const idol of roster.idols) {
+    const all = plays(idol.name).filter(Boolean);
+    const twice = all.filter((id, i) => all.indexOf(id) !== i);
+    assert.deepEqual(twice, [], idol.name);
+  }
 });
