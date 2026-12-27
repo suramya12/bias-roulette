@@ -468,7 +468,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
       // From another mode the page is there as it was, with what was won meanwhile.
       if (!payload && opened !== null && back) { history.replaceState(null, '', `#collection=${encodeURIComponent(opened)}`); refresh(); return; }
       if (payload && payload === opened) { refresh(); return; }
-      const list = { songs: 's', sets: 't', ranking: 'r' }[payload];
+      const list = payload && Object.keys(LISTS).find((id) => LISTS[id] === `=${payload}`);
       if (payload && !list) { openLink(payload); return; }
       if (list) turn++; // a page that is still on its way is not wanted any more
       if (list === 'r' && !ranking) {
