@@ -105,6 +105,7 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['1jjDs69WWUQ', 'iCKp0SmF9T8', 'Mujhse Shaadi Karogi', 'Mujhse Shaadi Karogi'], ['8XtXLVylOoU', 'bKZTnnFU9HA', 'Kuch Kuch Hota Hai', 'Kuch Kuch Hota Hai'], ['kzTWRX9Dhrg', 'rkOakcMqJ-8', 'Chalte Chalte', 'Chalte Chalte'],
     ['lpQC8LCLhUw', 'QzWlpg23GEg', 'Pyar Do Pyar Lo', 'Janbaaz'], ['TvngY4unjn4', 'jTg15DrXhB0', 'Desi Kalakaar', 'Single'], ['Eyx0Hvi1_Ng', 'fz9IDb2FV-0', 'Padi Padi Leche', 'Padi Padi Leche Manasu'],
     ['ysoXp9IcSDs', '3CkNmS8X9qw', 'Chura Liya Hai Tumne Jo Dil Ko', 'Yaadon Ki Baaraat'], ['Xd29mNwjUQQ', '7lfFZs50JHM', 'Kinna Sona', 'Marjaavaan'], ['YnzN4DM0gAA', 'tlkWnGOm34k', 'Aila Re Aila', 'Khatta Meetha'],
+    ['WkKWQ6aP9gw', '291X-45t83A', 'Oh Priya Priya', 'Ishq'],
     ['6436X3QNXLE', 'dvZjQLAjdFM', 'Balleilakka', 'Sivaji: The Boss'], ['qqRlgJ31VaU', 'iS_vWPIm0hw', 'Hamma Hamma', 'Bombay'], ['Ve2a1zWbf88', 'hJBHSmyqv0Y', 'Humraah', 'Malang'],
   ]) {
     assert.deepEqual([byId.get(now)?.t, byId.get(now)?.film], [song, film], now);
@@ -112,6 +113,10 @@ test('a card plays the song it names, and an older card counts for it', async ()
   }
   for (const [id, song, film, year] of [
     ['ypSSrlyi5RQ', 'Ishq Di Galli Vich', 'No Entry', 2005], ['EsXG4YET4zs', 'Husnn Hai Suhaana', 'Coolie No. 1', 2020], ['svZPpCAxTQM', 'Husn Hai Suhana', 'Coolie No. 1', 1995], ['mhOkHwCH73g', 'Baarish', 'Single', 2020],
+    // Swapped, another film of the name, or a title that was the name of the film.
+    ['TTGQX0CXlL0', 'Mr. Perfect', 'Arya 2', 2009], ['NdqUv3hp3bY', 'Magadheera', 'Oke Okkadu', 1999], ['3DAjjzIuk-k', 'Saturday Night', 'Pandavulu Pandavulu Tummeda', 2014], ['4cffm7ZnkXs', 'Dulhe Raja', 'Hum Kisise Kum Nahin', 2002],
+    ['1XwYoWDvDLA', 'Baadshah O Baadshah', 'Baadshah', 1999], ['w-Wd4vAbkio', 'Nuvvante Nakistamani', 'Santhosham', 2002], ['cJBCfSJkTXw', 'Masoom Chehra', 'Talaash: The Hunt Begins...', 2003], ['LROwbw1VA74', 'Chandni Roop Ki', 'Dus', 1997],
+    ['PiqQAGTcrA0', 'Kasam Se Kasam Se', 'Jaanwar', 1999], ['hEViow4w1QE', 'Woh Kaun Thi', 'X: Past Is Present', 2015], ['IR9i8V86rtA', 'Tamasha', 'Single', 2020],
     ['qFhc3g8BZys', 'Mere Humsafar', 'Keemat', 1998], ['RFfwhrk0TFU', 'Chori Chori Chupke Chupke', 'Chori Chori Chupke Chupke', 2001], ['YLUGwmQK9Yk', 'Chand Aaya Hai', 'Dil Hi Dil Mein', 2000], ['zHHVPFPGHOA', 'Lo Sahib Phir Bhool Gayi Main', 'Maati Maangey Khoon', 1984],
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
