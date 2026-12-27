@@ -146,7 +146,7 @@ jobs:
           - { os: ubuntu-latest, python: "3.11" } # the oldest version companion/pyproject.toml allows
           - { os: ubuntu-latest, python: "3.12" }
           - { os: windows-latest, python: "3.12" }
-          - { os: macos-latest, python: "3.12" }
+          - { os: macos-26-intel, python: "3.12" } # the Macs of macos-latest are not always free, and the companion does not mind the chip
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20 # 4 to 6 expected
     defaults:
