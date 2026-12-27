@@ -80,6 +80,13 @@ export function problems({ songs }, acts, { channels, retired = [], bands = {}, 
     else if (videos && !videos[s.id][3]) out.push(...doubts(s, videos[s.id]).map((d) => `${name}: ${d}. Take another video, or say in data/videos.json why it stays`));
   }
   for (const [one, theirs] of Object.entries(bands)) out.push(...twice(songs, [one, ...theirs]));
+  if (videos) {
+    // Whoever leads the song has it on the wheel, unless the wheel holds the song already in another version.
+    const holds = new Set(songs.flatMap((s) => [s.by, ...(s.with || [])].map((a) => `${a}|${key(s.t)}`)));
+    for (const s of songs) for (const a of unnamed(s, videos[s.id]?.[0], acts, bands)) {
+      if (!videos[s.id][3] && !holds.has(`${a}|${key(s.t)}`)) out.push(`${s.by} - ${s.t} (${s.id}): YouTube's title names ${a} as a lead artist too. Add them to "with", or say in data/videos.json why not`);
+    }
+  }
   for (const r of retired) {
     const name = `data/retired.json: ${r.by} - ${r.t} (${r.id})`;
     if (!/^[\w-]{11}$/.test(r.id || '') || !r.t || !r.by || !r.why) out.push(`${name}: needs id, t, by and why`);
@@ -115,11 +122,13 @@ export function newVideos(retired) {
 const flat = (s) => fold(s).replace(/[^a-z0-9\u0080-\uffff]+/g, '');
 const ALIASES = { pink: 'P!nk', cassie: 'Cassie Ventura', cherylcole: 'Cheryl', zaynmalik: 'ZAYN', laliesposito: 'Lali', lolaindigo: 'Lola Índigo' };
 const GUEST = /\s*[([]?\b(?:ft|feat|featuring)\b\.?.*$/i;
-const JOIN = /\s*[,&+/]\s*|\s+(?:x|and|y|e|vs\.?|con|with)\s+/i;
+const JOIN = /\s*[,&+/❌✖✺•×]\uFE0F?\s*|\s+(?:x|and|y|e|vs\.?|con|with)\s+/iu;
+const WITH = /[([](?:duet )?with ([^)\]]+)[)\]]/i;
 
 /**
  * The acts a YouTube title names as lead artists: "Lady Gaga, Bruno Mars - Die With A Smile" names two,
- * "Song - A, B" as well; whoever stands behind "ft." is a guest and is left out. `acts` is the set of known act names.
+ * "Song - A, B", "A | B - Song" and "A - Song (with B)" as well; whoever stands behind "ft." is a guest and is left out.
+ * `acts` is the set of known act names.
  */
 export function leadActs(title, acts) {
   const byKey = new Map([...acts].map((a) => [flat(a), a]));
@@ -137,9 +146,19 @@ export function leadActs(title, acts) {
     }
     return [...new Set(out)];
   };
-  const pieces = title.replace(/\s*[([](?!\s*(?:ft|feat|featuring)\b)[^)\]]*[)\]]/gi, ' ').split(/\s+[-–—|:]\s*|\s*[|]\s*|:\s+|\s+["“]/).map((p) => p.trim());
+  const names = title.replace(/(?![❌✖✺•×])[\p{Extended_Pictographic}\uFE0F]/gu, ' ');
+  const pieces = names.replace(/\s*[([](?!\s*(?:ft|feat|featuring)\b)[^)\]]*[)\]]/gi, ' ').split(/\s+[-–—|:]\s*|\s*[|]\s*|:\s+|\s+["“]/).map((p) => p.trim());
   if (pieces.length < 2) return [];
-  return find(pieces[0]).length ? find(pieces[0]) : pieces.slice(1).map(find).find((l) => l.length) || [];
+  const at = pieces.findIndex((p) => find(p).length), out = at < 0 ? [] : find(pieces[at]);
+  for (const p of pieces.slice(at + 1)) { if (!out.length || !byKey.has(flat(p))) break; out.push(byKey.get(flat(p))); }
+  return [...new Set([...out, ...(out.length ? find(names.match(WITH)?.[1] || '') : [])])];
+}
+
+/** The lead acts YouTube's title names and the line does not. A band and its members stand for each other, and an act the song is named after ("Nirvana") does not sing it. */
+export function unnamed(song, title, acts, bands = {}) {
+  const own = [song.by, ...(song.with || [])], known = new Set(own.flatMap((a) => [a, ...(bands[a] || [])]));
+  for (const [one, theirs] of Object.entries(bands)) if (theirs.some((b) => own.includes(b))) known.add(one);
+  return leadActs(title || '', acts).filter((a) => !known.has(a) && flat(a) !== flat(song.t.replace(/\s*[([].*$/, '')));
 }
 
 /** Titles that name a still or looping picture; "Official Visual" and "Vizualizer" are not music videos. */

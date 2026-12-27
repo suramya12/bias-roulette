@@ -26,6 +26,17 @@ test('a person and their band do not have the same song twice on one wheel', () 
   assert.deepEqual(check([two[0], song('b', 'ABBA', 'Love Kills')], { bands }), [], 'another act may have a song of that name');
 });
 
+test('a lead artist whom the title of the video names is on the line', () => {
+  const bands = { 'Freddie Mercury': ['Queen'], Queen: [], ABBA: [] };
+  const says = (title, line, more = []) => check([song('a', 'Queen', 'One', line), ...more], { bands, videos: { a__________: [title, 200, '@QueenVEVO'], b__________: ['x', 200, '@QueenVEVO'] } }).join();
+  assert.match(says('Queen x ABBA - One (Official Video)'), /names ABBA as a lead artist too/);
+  assert.equal(says('Queen x ABBA - One (Official Video)', { with: ['ABBA'] }), '');
+  assert.equal(says('Queen - One ft. ABBA'), '', 'a guest is not a lead');
+  assert.equal(says('Queen, Freddie Mercury - One'), '', 'a band has the songs of its singer on the wheel already');
+  assert.equal(says('Queen - ABBA (Official Video)', { t: 'Abba (Acoustic)' }), '', 'a song with the name of an act');
+  assert.equal(says('Queen x ABBA - One (Remix)', {}, [song('b', 'ABBA', 'One')]), '', 'the wheel has the song');
+});
+
 test('a video that is not the song is refused by what YouTube says of it', () => {
   const says = (title, seconds, more = {}, why) => check([song('a', 'Queen', 'One', more)], { videos: { a__________: [title, seconds, '@QueenVEVO', ...(why ? [why] : [])] } }).join();
   for (const [title, seconds] of [

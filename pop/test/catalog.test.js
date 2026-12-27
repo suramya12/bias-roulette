@@ -77,6 +77,10 @@ test('every lead act a video title names is found, guests are not', () => {
   assert.deepEqual(lead('Wisin & Yandel, Romeo Santos - Aullando'), ['Wisin & Yandel', 'Romeo Santos']);
   assert.deepEqual(lead('Dos Días - Natanael Cano, Peso Pluma (Video Oficial)'), ['Natanael Cano', 'Peso Pluma']);
   assert.deepEqual(lead('Pink, Nate Ruess - Just Give Me a Reason'), ['P!nk']);
+  assert.deepEqual(lead('BLESSD ❌ MALUMA | OE BEBÉ 💜 (VIDEO OFICIAL)'), ['Blessd', 'Maluma']);
+  assert.deepEqual(lead('Anuel AA - Enrique Iglesias | FÚTBOL Y RUMBA'), ['Anuel AA', 'Enrique Iglesias']);
+  assert.deepEqual(lead('Kylie Minogue - My Oh My (with Bebe Rexha & Tove Lo) (Official Video)'), ['Kylie Minogue', 'Bebe Rexha']);
+  assert.deepEqual(lead('Michael Jackson - Hold My Hand (Duet with Akon) (Official Video)'), ['Michael Jackson', 'Akon']);
   assert.deepEqual(lead('Queen Naija - Medicine (Official Video)'), []);
   assert.deepEqual(lead('Sia'), []);
 });

@@ -66,7 +66,7 @@ Add one line to `data/catalog.json`:
 {"id":"YouTubeId11","t":"Song title","by":"Artist","with":["Second lead artist"],"y":2026,"up":"2026-01-31","kind":"mv","ch":"Channel name","v":123456}
 ```
 
-`id`, `t`, `by` and `ch` are required. `ch` is the channel's name as `https://www.youtube.com/oembed?url=…` gives it (`author_name`, its address is in `author_url`); a new one needs a line in `data/channels.json` first. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then add what YouTube says of the video to `data/videos.json`: its title, its length in seconds (`null` when you do not know it) and the address of the channel (the end of `author_url`):
+`id`, `t`, `by` and `ch` are required. `ch` is the channel's name as `https://www.youtube.com/oembed?url=…` gives it (`author_name`, its address is in `author_url`); a new one needs a line in `data/channels.json` first. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. When the title on YouTube names one that the line does not, `scripts/chart.mjs` refuses it, unless the wheel of that artist has the song already. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then add what YouTube says of the video to `data/videos.json`: its title, its length in seconds (`null` when you do not know it) and the address of the channel (the end of `author_url`):
 
 ```json
 "YouTubeId11":["Artist - Song title (Official Video)",215,"@ArtistVEVO"]
