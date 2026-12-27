@@ -27,6 +27,8 @@ const SLOW = 400;
 const CREDIT = 18.2;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 180;
+// ms: nor may a press that was meant for "New cup" or "Start" let the dial choose, when the cup came a moment later
+const BEGUN = 500;
 
 export function createView(section, context) {
   const { config, sound, win, createPlayer, early } = context, desk = context.desk(section);
@@ -49,7 +51,7 @@ export function createView(section, context) {
   const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner, more), rail.node, video, pair);
   const opening = el('div', 'cup-opening');
   stage.hidden = opening.hidden = true;
-  const wheel = createWheel(desk, { onPress: () => cannotChoose() });
+  const wheel = createWheel(desk, { onPress: ({ timeStamp }) => { if (timeStamp >= dialAt) cannotChoose(); } });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
   const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
   section.replaceChildren(live, opening, stage, result.node, sheet.node);
@@ -67,7 +69,8 @@ export function createView(section, context) {
   let peek = false;
   // the timer that ends the answer on screen
   let busy = null;
-  let openAt = 0;
+  // from when on a tap, and the hub, count
+  let openAt = 0, dialAt = 0;
   // inside: the side whose video is in the player
   let player = null, inside = -1;
   const game = () => store.current();
@@ -87,7 +90,7 @@ export function createView(section, context) {
     const wait = (what) => { drawn = ''; open(what); };
     const slow = setTimeout(() => { if (mine === asked) wait({ large: coming, small: true, hub: 'Loading' }); }, screen ? SLOW : 0);
     ask().then(go(then), go(() => {
-      wait({ large: lost, small: true, text: 'Check the connection, then try again.', hub: 'Try again', other: other(), act: () => whenHere({ here, ask, coming, lost, other }, then) });
+      wait({ large: lost, small: true, text: 'Check the connection, then try again.', hub: 'Try again', retry: true, other: other(), act: () => whenHere({ here, ask, coming, lost, other }, then) });
     }));
   }
   /** Go on once everybody in this cup is known: at once most of the time. */
@@ -407,6 +410,7 @@ export function createView(section, context) {
   function play(words) {
     peek = false;
     render({ enter: true, focus: true });
+    dialAt = performance.now() + BEGUN;
     announce(words);
   }
 
@@ -433,7 +437,7 @@ export function createView(section, context) {
   // ---------- the opening: something to say before the first match ----------
   let said = null;
   /** over: above the large words. text: below them. small: a sentence, not a number. hub, act: the one main thing. other: buttons for the rest. */
-  function open({ over = '', large, text = '', small = false, hub, act = null, other = [] }) {
+  function open({ over = '', large, text = '', small = false, hub, act = null, retry = false, other = [] }) {
     dropPlayer();
     result.clear();
     wheel.cancel();
@@ -443,7 +447,7 @@ export function createView(section, context) {
     opening.replaceChildren(...(over ? [el('p', 'cup-over', over)] : []), name, ...(text ? [el('p', 'cup-text', text)] : []), ...(other.length ? [el('div', 'pairs', ...other)] : []));
     layOpening();
     if (entrants.length) wheel.engrave(entrants.map((who) => who.name));
-    desk.hub(hub, act, { off: !act });
+    desk.hub(hub, act, { off: !act, retry });
     say([over, large, text].filter(Boolean).join('. '));
   }
   function layOpening() {
@@ -515,10 +519,15 @@ export function createView(section, context) {
     if (!game()) {
       const size = deck.fits('song', 16);
       if (!size) { openEmpty(); return; }
-      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); resume(null); };
+      // A link that does not work is still to be told: whoever got it from a friend would take this cup for theirs.
+      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); arrive({ link }); };
       if (deck.mine.on) likeSpin('song', size, first); else first('all');
       return;
     }
+    arrive({ link, ofToday, payload });
+  }
+  /** The cup in the store comes on screen, or first what there is to say about the link that led here. */
+  function arrive({ link, ofToday = false, payload = null }) {
     whenKnown(game(), () => {
       // with the name of the champion, which may be a song that left the Top 100 since
       if (ofToday) noteDay();

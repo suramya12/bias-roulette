@@ -24,6 +24,7 @@ class Element {
 test('Top 100: keep playing skips stale timers, resumes after three failures, waits for a hidden tab, and stops on mode exit', async () => {
   const section = new Element(), listeners = {}, replaced = [], stored = {};
   const get = (selector) => section.querySelector(selector), autoInput = get('#chartAuto');
+  Object.assign(get('#tResult').style, { setProperty() {}, removeProperty() {} });
   const doc = globalThis.document = {
     hidden: false, activeElement: null, createElement: () => new Element(), querySelector: () => null, querySelectorAll: () => [],
     addEventListener: (name, fn) => (listeners[name] ??= []).push(fn),

@@ -18,7 +18,7 @@ const FITS = `(() => {
     && [[one.left, one.top], [one.right, one.top]].every(([a, b]) => Math.hypot(a - x, b - y) <= r));
 })()`;
 
-export default SIDES.map(({ id, storage }) => ({
+const hubs = SIDES.map(({ id, storage }) => ({
   name: `aimed: the hub goes to the name somebody came for, ${id}`,
   seconds: 12,
   async run({ evaluate, until, navigate, click, key, size }) {
@@ -59,3 +59,39 @@ export default SIDES.map(({ id, storage }) => ({
     await until(`${label} === 'Spin again'`);
   },
 }));
+
+export default [...hubs, {
+  name: 'aimed: the picks of friends take the place of the name somebody came for',
+  seconds: 10,
+  async run({ evaluate, until, navigate, click, size }) {
+    const press = (words) => evaluate(`[...document.querySelectorAll('dialog[open] button')].find((one) => one.checkVisibility() && one.textContent.trim() === ${json(words)}).click()`);
+    const name = 'document.querySelector("#roulette .name").textContent';
+    for (const at of [[390, 844], [1440, 900]]) {
+      await size(at);
+      await navigate('');
+      await navigate('kpop/#roulette=a.IU');
+      await until(`${label} === 'Choose IU'`);
+      await click('#settingsOpen');
+      await until('document.querySelector("#settingsBody button")?.checkVisibility()');
+      await press('My wheel and Decide together');
+      await until('document.querySelector(".wheel-sheet")?.open');
+      await press('Decide together');
+      await until('document.querySelector(".together-sheet")?.open');
+      for (const [i, words] of ['Jungkook', 'LOVE DIVE'].entries()) {
+        await evaluate(`(() => { const field = document.querySelector('.together-sheet .pick-search'); field.value = ${json(words)}; field.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+        await until(`document.querySelector('.together-sheet .pick-found .row')?.textContent.includes(${json(words)})`);
+        await evaluate(`document.querySelector('.together-sheet .pick-found .row').click()`);
+        await until(`document.querySelectorAll('.picked li').length === ${i + 1}`);
+      }
+      await press('Everybody has picked');
+      await until(`!document.querySelector('dialog[open]') && document.querySelectorAll('.finalists.votes li').length === 2`);
+      // The window changes too: the name is written again then. An exception in the page fails this part.
+      for (const [w, h] of [at, [at[0], at[1] - 60], [at[1], at[0]], at]) {
+        await size([w, h]);
+        assert.deepEqual(await evaluate(`[${label}, ${name}]`), ['Spin', '2 picks'], `${w} x ${h}`);
+      }
+      await click('#hub');
+      await until(`__yt.length === 1 && ${label} === 'Spin again'`);
+    }
+  },
+}];

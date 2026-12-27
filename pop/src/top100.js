@@ -5,7 +5,7 @@ import * as G from './game.js';
 import { button, byline, el, inSight, songModel } from './cards.js';
 import { bare, split } from './type.js';
 import { placeOf, topFor } from './run-along.js';
-import { shortBy } from './watch.js';
+import { giveRoom, sameAsBefore, shortBy, shrink } from './watch.js';
 import { decoded } from './deck.js';
 import { createTabGate } from './player.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
@@ -187,20 +187,32 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
     strip.replaceChildren(...items.map(([what, n]) => el('div', '', el('dt', '', what), el('dd', '', n))));
   }
   /**
-   * The number, the credit and "Next" in sight, with the first row of the list below them or not. As in Spin (watch.js): a long
-   * list of singers is counted, then the lines stand closer, then the title is small, then a show is left
-   * out, and on the lowest phones the numbers, which stand in the row of the song as well where there is room.
+   * The number, the credit and "Next" in sight, with the first row of the list below them or not. As in Spin (watch.js): the
+   * lines stand closer, then a long list of singers is counted, then the type gets smaller, then a show is left out, and on
+   * the lowest phones the numbers, which stand in the row of the song as well where there is room.
    */
   function fit() {
     if (result.hidden || !current) return;
     const model = modelOf(current), long = byline(model), short = shortBy(current, model), counted = current.singers ? short : long;
-    for (const [step, credit] of [long, counted, counted, counted, short, short].entries()) {
+    const from = (node, side = 'bottom') => node.getBoundingClientRect()[side] - result.getBoundingClientRect().top - section.clientHeight;
+    const after = result.querySelector('.after'), over = () => from(after);
+    result.style.marginBottom = '';
+    for (const [step, credit] of [long, counted, counted, counted, counted, counted, short, short].entries()) {
+      if (sameAsBefore(step - 1)) continue;
       result.querySelector('.by').textContent = `No. ${current.o}, ${credit}`;
-      result.classList.toggle('near', step > 1);
-      result.classList.toggle('close', step > 2);
-      $('#tStats').hidden = step > 4 || !$('#tStats').children.length;
-      if (result.querySelector('.after').getBoundingClientRect().bottom - result.getBoundingClientRect().top <= section.clientHeight) break;
+      shrink(result, step - 1);
+      $('#tStats').hidden = step > 6 || !$('#tStats').children.length;
+      if (giveRoom(result, over, step > 0)) break;
     }
+    // "Top 10, Top 50, Top 100" are words of 15px in a button of 44, and a line under one of them. The edge does not go through
+    // them: they come up whole when the space above can be closer still, else they begin below it. Beside the dial, where the
+    // video can give a little, they come up whenever that is enough: the chart goes on there, and nothing else says so.
+    const tab = $('#r10'), begin = () => from(tab, 'top') + 10, below = begin() >= 0;
+    if (from(tab) - 8 <= 0 || (below && !desk.area?.side)) return;
+    const { cssText } = result.style;
+    if (giveRoom(result, () => Math.max(over(), from(tab)))) return;
+    result.style.cssText = cssText;
+    if (!below) result.style.marginBottom = `${Math.ceil(-begin())}px`;
   }
   desk.on.place = fit;
   function play(song, isNew = false) {
