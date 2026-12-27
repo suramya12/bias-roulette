@@ -22,6 +22,8 @@ NEVER = {"sw.js"}
 # to look whether \\host\share\file exists is already to contact that host.
 PLAIN = re.compile(r"[\w-][\w.-]*(/[\w-][\w.-]*)*")
 PROGRESS = "src/progress.js"
+# The game says it on the page of a song without a singer. In the name of a file it is no part of the name.
+ROLE = re.compile(r" \((?:music|on screen)\)$")
 SIDES = {"kpop": "K-Pop", "pop": "Pop", "anime": "Anime", "bollywood": "Bollywood"}
 INJECT = (
     b'  <link rel="stylesheet" href="/_companion/companion.css">\n'
@@ -91,7 +93,7 @@ class Site:
                 songs.setdefault(song["id"], {
                     "video_id": song["id"], "side": side, "genre": genre, "title": song["t"],
                     # Films do not always name their singers. Without any name the file would get the one of the upload's channel.
-                    "artist": ", ".join(song.get("singers") or []) or song.get("by") or song.get("composer") or ", ".join(song.get("stars") or []),
+                    "artist": ", ".join(song.get("singers") or []) or ROLE.sub("", song.get("by") or "") or song.get("composer") or ", ".join(song.get("stars") or []),
                     "album": song.get("film") or song.get("show") or "",
                     "year": str(song.get("year") or ""),
                 })

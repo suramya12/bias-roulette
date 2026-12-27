@@ -125,7 +125,8 @@ export function createFormat() {
 
 // ---------- one song, as a row ----------
 const day = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-const form = (job) => (job.kind === 'audio' ? job.quality.toUpperCase() : `Video ${job.quality}p`);
+/** What was asked for, in the words of the list above: a song that has no 4K comes in the best it has. */
+const form = (job) => (job.kind === 'audio' ? job.quality.toUpperCase() : FORMATS.find(([value]) => value === `video:${job.quality}`)?.[1] ?? `Video, up to ${job.quality}p`);
 
 function describe(job, hold) {
   if (job.status === 'done') return job.missing ? 'The file was moved, renamed or deleted' : `Saved · ${form(job)} · ${size(job.bytes)} · ${day.format(job.finished_at * 1000)}`;

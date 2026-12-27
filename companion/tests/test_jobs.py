@@ -215,19 +215,20 @@ def test_failures_that_are_not_in_a_row_do_not_stop_the_queue(make_queue, until)
     assert not queue.hold and [status(queue, job) for job in jobs[:-1]] == ["failed"] * 5
 
 
-def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until, monkeypatch, slack):
-    pace = 5 * slack
-    monkeypatch.setattr(jobs_module, "PACE", pace)  # longer than a busy computer needs to start the first song's worker
+def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until, monkeypatch):
+    monkeypatch.setattr(jobs_module, "PACE", 600)  # its turn comes when this test says so, however busy the computer is
     monkeypatch.setattr(jobs_module, "BURST", 1)
     queue = make_queue(2)
     first, second = queue.add(song("slow")), queue.add(song("quick"))
     until(lambda: queue.get(second["id"]).get("stage") == "pacing" and queue.get(first["id"])["downloaded"])
-    its_turn = time.monotonic() + pace
     with queue.changed:
         queue._hold({"code": "limit", "message": "YouTube is limiting this connection."})
     until(lambda: status(queue, second) == "queued")
     until(lambda: status(queue, first) == "done")  # what is being downloaded already ends as usual
-    time.sleep(max(0, its_turn + 0.2 - time.monotonic()))  # the turn it waited for has passed
+    with queue.changed:
+        queue.paced = time.monotonic()  # the turn it waited for is here
+        queue.changed.notify_all()
+    time.sleep(0.5)
     assert not [name for _, _, name in diary(queue) if name == "quick"], "YouTube is left alone"
     queue.go_on()
     until(lambda: status(queue, second) == "done")

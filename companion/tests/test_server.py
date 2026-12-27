@@ -213,10 +213,12 @@ def test_every_song_has_a_name_beside_its_title(tmp_path):
     (tmp_path / "site-files.json").write_text("[]")
     (tmp_path / "pop/data/data.json").write_text(json.dumps({"songs": [{"id": "pop", "t": "Song", "by": "Artist"}]}))
     (tmp_path / "bollywood/data/data.json").write_text(json.dumps({"songs": [
-        {"id": "sung", **film, "singers": ["A", "B"], "composer": "C", "stars": ["D"]}, {"id": "composed", **film, "singers": [], "composer": "C", "stars": ["D"]},
-        {"id": "played", **film, "singers": [], "composer": "", "stars": ["D", "E"]}]}))
-    assert {song["video_id"]: song["artist"] for song in Site(tmp_path).songs.values()} == {"pop": "Artist", "sung": "A, B", "composed": "C", "played": "D, E"}
+        {"id": "sung", **film, "singers": ["A", "B"], "composer": "C", "stars": ["D"]}, {"id": "composed", **film, "singers": [], "composer": "C", "stars": ["D"], "by": "C (music)"},
+        {"id": "played", **film, "singers": [], "composer": "", "stars": ["D", "E"]},
+        {"id": "on screen", **film, "singers": [], "composer": "", "stars": ["D"], "by": "D (on screen)"}]}))
+    assert {song["video_id"]: song["artist"] for song in Site(tmp_path).songs.values()} == {"pop": "Artist", "sung": "A, B", "composed": "C", "played": "D, E", "on screen": "D"}
     songs = Site(find_site()).songs.values()
+    assert [song["artist"] for song in songs if song["artist"].endswith(("(music)", "(on screen)"))] == [], "that is no part of a name"
     assert [song["video_id"] for song in songs if not song["artist"]] == [], "these would be tagged with the channel of the upload"
 
 
