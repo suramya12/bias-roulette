@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 14720 / 14720; resolved 14585; flagged 4; dropped 135.
-Artists: stars 225; voices 0; dropped 0.
+Processed 14829 / 14829; resolved 14694; flagged 4; dropped 135.
+Artists: stars 225; voices 0; dropped 1.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -14590,6 +14590,115 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Quiero | Rakht: nqyjry7bY9s | T-Series | Quiero \[Full Song\] Rakht
 - Aaja Milke | Chamku: Lrv2bqiM-w8 | T-Series | Aaja Milke \[Full Song\] - Chamku
 - Aaj Mein Boond Hoon | De Taali: 8fxmi976\_P4 | T-Series | Aaj Main Boond Hoon \[Full Song\] De Taali
+- Diamond | Single: ggJMQHltiQc | Jass Records | Diamond \| Official Music Video \| Gurnam Bhullar \| Roopi Gill \| Songs 2018 \| Jass Records
+- Pani Di Gal | Single: v6eMKfr8qEY | Ishtar Punjabi | PANI DI GAL: Maninder Buttar feat. Jasmin Bhasin \| Asees Kaur \| MixSingh \| JUGNI
+- Laare | Single: mPhboJR0Llc | Ishtar Punjabi | LAARE : Maninder Buttar \| Sargun Mehta \| B Praak \| Jaani \| Arvindr Khaira \| Punjbai Romantic Song
+- Teeje Week | Single: n92qIk6nU84 | Ishtar Punjabi | Teeje Week \(Full Song\) Jordan Sandhu \| Bunty Bains \| Sonia Mann \| The Boss \| Punjabi Songs
+- Wang Da Naap | Muklawa: nzhKAEYRHww | Ishtar Punjabi | Wang Da Naap – Ammy Virk ft. Sonam Bajwa \| Official Punjabi Romantic Song from Muklawa \(2019\)
+- Chocolate | Single: HARdHQb1Li4 | Desi Music Factory | Chocolate - @TonyKakkar  ft. Riyaz Aly & Avneet Kaur \| Satti Dhillon \| Anshul Garg
+- Koi Vi Nahi | Single: ZtFjx3-gRkY | Speed Records | Koi Vi Nahi \(Full Video\) \| Shirley Setia \| Gurnazar \| Rajat Nagpal Latest Songs 2018 \| Speed Records
+- Uncha Lamba Kad | Welcome: WZ\_U\_nDi-Zs | Times Music | Ucha Lamba Kad: Welcome \| Akshay Kumar \| Katrina Kaif \| Bollywood Song \| Dance Song \| Movie Song
+- Dhoom Machale Dhoom | Dhoom 3: GUBa1wRxQko | YRF | Dhoom Machale Dhoom \| DHOOM:3 \| Katrina Kaif \| Aditi Singh Sharma \| Pritam \| Sameer Anjaan
+- Raanjhana | Single: UPEU5HT9fzA | Zee Music Company | Raanjhana - Priyank Sharmaaa & Hina Khan \| Asad Khan ft. Arijit Singh\| Raqueeb \| Zee Music Originals
+- Qismat 2 Title Track | Qismat 2: dQUteg2uyPA | Tips Punjabi | Qismat 2 Title Track \(Full Video\) \| Ammy Virk \| Sargun Mehta \| B Praak \| Jaani \| Tips Punjabi
+- Kamla | Single: RmNh33i7Zso | Jass Records | Kamla \(Official Video\) : Rajvir Jawanda ft Sara Gurpal \| G Guri \| Punjabi Songs 2020
+- Soniya Soniya | Ratchagan: vFV3xOgospo | API Tamil Songs | AR Rahman Hit Songs \| Soniya Soniya Video Song \| Ratchagan Tamil Movie \| Nagarjuna \| Sushmita Sen
+- Mitran Da Junction | Sardaar Ji 2: Y93uXRGGEN8 | Speed Records | Mitran Da Junction \| Sardaarji 2 \| Diljit Dosanjh, Sonam Bajwa, Monica Gill \| Releasing on 24th June
+- Kannalanae | Bombay: tGXnuFu2LHU | API Tamil Songs | Bombay Movie Songs \| Kannalanae Song \| Aravindswamy \| Manisha Koirala \| Nassar \| A.R.Rahman
+- Kiliye | ARM: B2UBMTA57JI | Think Music India | Kiliye \(Malayalam\) \|ARM \| Tovino Thomas \|Krithi Shetty \|Jithin Laal \|Dhibu Ninan Thomas\|Magic Frames
+- Udhaar Chalda | Afsar: lIH-ABLiX\_c | Ishtar Punjabi | Udhaar Chalda \| Gurnam Bhullar & Nimrat Khaira ft. Himanshi Khurana \| AFSAR \| Tarsem Jassar
+- Bata Doon Kya Lana | Patthar Ke Sanam: k\_SSwAv7dlw | Goldmines Gaane Sune Ansune | Bata Du Kya Lana Tum Laut Ke \| Lata Mangeshkar \| Patthar Ke Sanam 1967 Songs \|  Waheeda Rehman
+- Ninnele | Radhe Shyam: YWL-iH2jLno | T-Series Telugu | Full Video: Ninnele Song \| Radhe Shyam \| Prabhas,Pooja Hegde \| Justin Prabhakaran \| Krishna K
+- Pattampoochi | Vishwanath and Sons: C1LN4cWjMl0 | Aditya Music Tamil | Pattampoochi Full Video Song \| Vishwanath and Sons \| Suriya, Mamitha Baiju \| G.V. Prakash \| Venky
+- Multan | Nadhoo Khan: LRIVptgUfV4 | Ishtar Punjabi | MULTAN \(Official Video\) Mannat Noor \| Nadhoo Khan \| Harish Verma \| Wamiqa Gabbi
+- Chandiranai Thottathu Yaar | Ratchagan: l-E9zUeNoKM | API Tamil Songs | Ratchagan Tamil Movie Songs \| Chandiranai Thottathu Yaar Song \| Nagarjuna \| Sushmita Sen \| AR Rahman
+- Maahi Ve | Highway: xHLnZMjJ8bY | T-Series | A.R Rahman Maahi Ve Song Highway \| Alia Bhatt, Randeep Hooda \| Imtiaz Ali
+- Aluva Puzha | Premam: fiAlruU48HI | Anwar Rasheed Entertainment Official | Premam Aluva Puzha Song, ft. Nivin Pauly, Anupama Parameswaran \| Vineeth Sreenivasan
+- Kabhi Hanste Hai Kabhi Rote Hai | Champion: oxO22SdjRDc | Red Chillies Entertainment | Kabhi Hanste Hai Kabhi Rote Hai \| Full Song \| Kavita Krishnamurthy \| Sunny Deol, Manisha Koirala
+- Ashq Na Ho | Holiday: hWJxJhsVWio | Zee Music Company | Ashq Na Ho - Arijit Singh \| Akshay Kumar, Sonakshi Sinha \| Holiday \| Full Video
+- Pehli Baar | Dil Dhadakne Do: VkJlv0m6els | T-Series | 'Pehli Baar' VIDEO Song \| Dil Dhadakne Do \| Ranveer Singh, Anushka Sharma \| T-Series
+- Mera Rang | Single: IN5-ElYy9T4 | Ishtar Punjabi | MANINDER BUTTAR : Mera Rang \(Official Video\) Nargis Fakhri \|  Dr Zeus \| Ishtar Punjabi
+- Neenirade | Googly: g5O5ufz8w34 | DBeatsMusicWorld | Googly - Neenirade Full Song Video \| Yash \| Kriti Kharbanda
+- Bloodline | Single: lRp4dPbcBCA | Jass Records | Bloodline \| \(Full HD\) \| Sippy Gill Ft. Himanshi Khurana & Gurlej Akhtar \| Laddi Gill \| Jass Records
+- Gorgeous | Single: yGlUEuoo2Ig | Jass Records | Gorgeous \(Official Video\) Ranjit Bawa \| Isha Malviya \| Black Virus \| Kaptaan \| New Punjabi Song 2025
+- Morey Saiyaan Ji | Single: D1ynZlSisZ4 | Ishtar Punjabi | Morey Saiyaan Ji : Maninder Buttar \| Jasmin Bhasin \| Jaani \| BPraak \| Adil S
+- Vaathil Melle | Neram: r3fhuJJRcYc | Think Music India | Vaathil Melle - Video Song \| Neram \(Malayalam\) \| Nivin Pauly \| Nazriya Nazim \| Alphonse Puthren
+- Ee Raathale | Radhe Shyam: BxFMF2LaKu0 | T-Series Telugu | Ee Raathale \[8K\] Video Song \| Radhe Shyam \| Prabhas Pooja Hegde \| Justin Prabhakaran \| Krishna K
+- Preet | Khoobsurat: BJXl0kO0YC0 | T-Series | OFFICIAL: 'Preet' FULL VIDEO Song \| Khoobsurat \| Jasleen Royal, Sonam Kapoor
+- Hum Aapke Hain Koun | Hum Aapke Hain Koun..\!: QyJoeduGpJI | Rajshri | Hum Aapke Hain Koun - Title Song - Salman Khan & Madhuri Dixit - Classic Romantic Song
+- Masoom Dil Hai Mera | Heeramandi: XMcQVtZ3R-s | Bhansali Music | Masoom Dil Hai Mera \| Video Song \| Sanjay Leela Bhansali \| Richa Chadha \| Heeramandi \|Bhansali Music
+- Aashiq Mud Na Jaawe | Single: G3gn3f3Pn3Q | Ishtar Punjabi | AKHIL : Aashiq Mud Na Jaawe \(Full Video\) Ft. Adah Sharma \| BOB \| Punjabi Song
+- Yea Dushyantha | Aasal: 8DYW9uBZzLs | API Tamil Songs | Aasal Tamil Movie \| Yea Dushyantha Song \| Ajith Kumar \| Sameera Reddy \| Bhavana \| Bharathwaj
+- Dupatta Mera | The Fame Game: eToHipi\_utc | Netflix India | Dupatta Mera: Official Music Video \| Madhuri Dixit \| The Fame Game \| Netflix India
+- Humsafar Ke Liye | Jaal: The Trap: k10MsuKzMRo | Universal Music India | Hamsafar Ke Liye \(Music Video\) Sunny Deol, Reema Sen \| Alka Yagnik \| Jaal: The Trap
+- Chinna Chinna | Premam: 9cY2eKtRzpM | Anwar Rasheed Entertainment Official | Chinna Chinna  \| Premam Video Song  \| Nivin Pauly \| Sai Pallavi
+- Tenu Yaad Karaan | Single: lpy1KxvxHrA | Ishtar Punjabi | TENU YAAD KARAAN : Gurnazar Ft. Jasmin Bhasin \| Asees Kaur \| Punjabi songs 2021 \| Punjabi Songs
+- Lucky Lucky | Ratchagan: 1v0IuJlDab0 | API Tamil Songs | Ratchagan Tamil Movie Songs \| Lucky Lucky Video Song \| Nagarjuna \| Sushmita Sen \| SPB \| AR Rahman
+- Compliment | Single: WfYppXTj6oQ | Jass Records | Compliment \(Official Video\) Gurnam Bhullar \| Kaptaan \| Black Virus \| Mahira Sharma \| Jass Records
+- Uyire Uyire | Santosh Subramaniam: HwmjnAS9BeU | Sun Music | Uyire Uyire - Video Song \| Santhosh Subramaniyam \| Jayam Ravi \| Genelia D'Souza \| Sun Music
+- Nagumomu Thaarale | Radhe Shyam: DCRqeCH21Qo | T-Series Telugu | Nagumomu Thaarale Video Song \| Radhe Shyam \| Prabhas,Pooja Hegde \| Justin Prabhakaran \| Krishna K
+- Razamand | Sardaar Ji 2: 5cNE2ZKnT60 | Speed Records | Razamand \| Sardaarji 2 \| Diljit Dosanjh, Sonam Bajwa, Monica Gill \| Releasing on 24th June
+- Gabhru Nu Tarsengi | Single: wVwGFB7E\_4g | Ishtar Punjabi | Gabhru Nu Tarsengi : Jordan Sandhu \| Himanshi Khurana \| Sonu Kakkar \| Bunty Bains \| Kaake Da Viyah
+- Shokeen | Single: \_CceWynLfac | Ishtar Punjabi | Shokeen \(Full Song\) Rajvir Jawanda -Shehnaaz  Gill
+- Love Rap | Krantiveer: zuVEZzkMeIQ | Shemaroo Filmi Gaane | Love Rap - Maine Dekha Jab \| Krantiveer \(1994\) Song \| Nana Patekar \| Mamta Kulkarni \| Atul Agnihotri
+- Tu Chahida | Single: oRwVT3gMuxM | Jass Records | Tu Chahida \| \(Full Video\) \| Sara Gurpal \(Bigg Boss 14\) \| Armaan Bedil \| Punjabi Songs 2020
+- O Yaara | Kaash: t-JQ6obvyf0 | Shemaroo Filmi Gaane | O Yaara \(HD\) \| Kaash \(1987\) \| Jackie Shroff \| Dimple Kapadia
+- Ittefaq | Single: af3q7rJttLk | Play DMF | ITTEFAQ - OAFF \| Savera \| Siddhant Chaturvedi \| Wamiqa Gabbi \| Anshul Garg
+- Sanchari | Radhe Shyam: OfhRUsaFOso | T-Series Telugu | Sanchari Video Song\| Radhe Shyam \| Prabhas,Pooja Hegde \| Justin Prabhakaran \| Krishna K
+- Ayyo Ayyo | Indra: \_chLI\_1znkY | Vyjayanthi Network | Ayyo Ayyo Full Video Song \| Indra \| Chiranjeevi \| Sonali Bendre \| B Gopal \| Vyjayanthi Movies
+- Waliyan | Single: fNhGuiKa8Jw | Ishtar Punjabi | Waliyan \(Official Video\) Shivjot \| Sara Gurpal
+- Hum Dono | Single: o1rv1I61JRc | Zee Music Company | Hum Dono - Aparshakti Khurana & Jasmin Bhasin \| Arko \| Zee Music Originals
+- Aasai Aasai | Dhool: ErWAMkF6EIs | API Tamil Songs | Aasai Aasai - 4K Video \| Dhool Movie Songs \| Chiyaan Vikram \| Jyothika \| Reema Sen \| Vidyasagar
+- Uff Yeh Noor | Noor: y6iB9mFWWoA | T-Series | Uff Yeh Noor Video Song  \| Sonakshi Sinha \| Amaal Mallik, Armaan Malik \| T-Series
+- Beech Beech Mein | Jab Harry Met Sejal: BrUWS0RLKjA | SonyMusicIndiaVEVO | Beech Beech Mein Full Video - Jab Harry Met Sejal \| Shah Rukh Khan, Anushka Sharma \| Arijit Singh
+- Dabbang | Single: fmAYc7BfA-g | Ishtar Punjabi | Dabbang \(Full Video\) Jimmy Kaler Ft. Gurlez Akhtar \| Mistabaaz \| Sonia Mann
+- Eppadi Irundha Ennai | Santosh Subramaniam: vhBxS7-7Y8g | Sun Music | Yeppadi Irruntha - Video Song \| Santhosh Subramaniyam \| Jayam Ravi \| Genelia D'Souza \| Sun Music
+- Aida Hi Sohni | Single: jI8\_2ykKIM8 | Ishtar Punjabi | Aida Hi Sohni \(Full Song\) \| Rohanpreet Singh ft. Mahira Sharma
+- Star Putt | Gidarh Singhi: yGrGdJR9SRc | T-Series Apna Punjab | Star Putt \(Full Song\) Jordan Sandhu \| Gidarh Singhi \| Rubina Bajwa \| Latest Punjabi Song 2019
+- Tum Mere Ho | Single: Tq5\_cyPO2oE | Saregama Music | Tum Mere Ho - Title Track \| Gurmeet Choudhary, Isha Malviya, Mohammad Faiz, Krish, Vivek V, Rashmi V
+- Ahista | Single: wvmRswRlbfU | Universal Music India | Pankaj Udhas - Ahista \(Official Video\) \| Sameera Reddy \| Stolen Moments \| Love Song
+- Hey Rom Rom Mein Basne Wale Ram | Neel Kamal: Vh2eHuYlOH0 | Shemaroo Filmi Gaane | Hey Rom Rom Mein Basnewaale Ram - Waheeda Rehman - Manoj Kumar- Neel Kamal - Bhajan
+- Gungunati Rehti Hoon | Single: RLjffW5nV\_I | Zee Music Company | Gungunati Rehti Hoon \| Palak Muchchal & Yasser Desai \| Jeet Gannguli, RashmiVirag \| Nikita Dutta
+- Baith Ja Khadi Ho Ja | Amir Garib: V69V9Ieb\_Gw | Shemaroo Filmi Gaane | Baith Jaa Khadi Hoja \(HD\) - Amir Garib Songs - Dev Anand - Hema Malini
+- Vaama Duraiyamma | Madrasapattinam: BgquRVu1i-w | SonyMusicSouthVEVO | Madharasapattinam - Vaamma Duraiyamma Video \| Aarya, Amy Jackson
+- Lyraanaa | Game Changer: x1z98ECh4TM | Saregama Tamil | Lyraanaa \| Game Changer \| Ram Charan \| Kiara Advani \| Shreya Ghoshal \| Karthik \| Thaman S \| Shankar
+- Banjaare | Almost Pyaar with DJ Mohabbat: 718RNGASpQg | Zee Music Company | Banjaare - Almost Pyaar with DJ Mohabbat \| Alaya F & Karan M \| Nikhita Gandhi, Amit Trivedi, Shellee
+- Carry On Jatta 2 | Carry on Jatta 2: 6l21a-M6jqo | Ishtar Punjabi | Carry On Jatta 2 \(Title Track\) Gippy Grewal, Sonam Bajwa \|
+- America Endralum | Santosh Subramaniam: \_6r6qsmJM0k | Sun Music | America Endralum - Video Song \| Santhosh Subramaniyam \| Jayam Ravi \| Genelia D'Souza \| Sun Music
+- Phool Gendwa Na Maaro | Heeramandi: fZtt-LRLRcU | Bhansali Music | Phool Gendwa Na Maaro \| Video \| Sanjay Leela Bhansali \| Aditi Rao Hydari, Fardeen Khan \| Heeramandi
+- Nenje Nenje | Ratchagan: ugbdnewtQJM | API Tamil Songs | AR Rahman Hit Songs \| Nenje Nenje Video Song \| Ratchagan Tamil Movie \| Nagarjuna \| Sushmita Sen
+- Chann | Single: tMxQH63\_LAI | Ishtar Punjabi | Punjabi song 2017 \| Chann \( Full Song\) \| Akhilesh Nagar \| Shehnaaz Gill \| Punjabi Songs 2017
+- Eno Eno Aagide | Googly: gQr8rzlwOY0 | DBeatsMusicWorld | Googly - Eno Eno Aagide Full Song Video \| Yash, Kriti Kharbanda
+- Woh Pyar Mera | Single: WGteXsoXE\_I | Tips Official | Woh Pyar Mera - Full Video Song \| Alisha Chinoy \| Amrita Rao's Debut Hit \| Indipop
+- Kashmiri Apple | Single: 8I1MiZuzj0U | Ishtar Punjabi | Kashmiri Apple \(Official Video\) \| Asees Kaur \| Paras Chhabra \| Mahira Sharma \| \#ValentineSpecial
+- Alaikka Laikka | Thuppakki: yM-n38pndAY | Gemini Audio | Thuppakki Movie Songs \| Alaikka Laikka \| Vijay  Kajal Aggarwal \| Harris Jayaraj
+- Muklawa | Muklawa: hN\_eT5jDJQg | Ishtar Punjabi | MUKLAWA \(Title Track\) \| Happy Raikoti & Harpi Gill \| Ammy Virk \| Sonam Bajwa
+- It's My Time | Single: DLn9ByA89Wc | Jass Records | It's My Time \| \(Official Music Video\) \| Sukhy Maan \| Himanshi Khurana \| Songs 2020 \| Jass Records
+- Nazariya Ki Maari | Heeramandi: KT7zgMivAMo | Bhansali Music | Nazariya Ki Maari \| Video \| Sanjay Leela Bhansali \| Sanjeeda Sheikh, Aditi Rao Hydari \| Heeramandi
+- Mast Kalandar | Heyy Babyy: dbz6gTHZY9U | T-Series Bollywood Classics | Mast Kalandar -Video Song \| Heyy Babyy \| Shah Rukh Khan, Akshay Kumar, Vidya Balan, Riteish Deshmukh
+- Gaganaala | Operation Valentine: 2Z7RbJ8hbic | Saregama Telugu | Gaganaala \| Operation Valentine \| Varun Tej \| Manushi Chhillar \| Armaan Malik \| Mickey J Meyer
+- Paalmazhai | Vishwanath and Sons: 2t1AQVxRfDg | Aditya Music Tamil | Paalmazhai Full Video Song \| Vishwanath & Sons \| Suriya, Mamitha Baiju \| GV Prakash \| Venky Atluri
+- Mohabbat Se Kranti | Almost Pyaar with DJ Mohabbat: SoQZYFfcKSM | Zee Music Company | Mohabbat Se Kranti - Almost Pyaar with DJ Mohabbat \| Vicky Kaushal, Alaya F, Karan \| Amit T, Shellee
+- Zindagi Tujhse Kya Karen Shikvey | Single: QDQh9sDYv4c | Zee Music Company | Zindagi Tujhse Kya Karen Shikvey - Official Music Video \| Ayesha Takia, Vipin S & Vikas S
+- Kanava Illai Kaatra | Ratchagan: A82S4oCm9rU | API Tamil Songs | Kanava Illai Kaatra - 4K Video \| Ratchagan Video Songs \| Nagarjuna \| A.R Rahman \| Sushmita Sen \| API
+- Rangule | Rang De: rdEubptFQ4M | Aditya Music | \#Rangule Lyrical \| Rang De Songs \| Nithiin, Keerthy Suresh \|Venky Atluri \| SuryadevaraNagaVamsi\| DSP
+- Mausam Ka Jaadu | Hum Aapke Hain Koun..\!: dh3Gr-MOdoo | Bollywood Classics | Mausam Ka Jaadu \| Lyrical Song \| Hum Aapke Hain Koun \| Salman Khan \| Madhuri Dixit \| Rajshri Hits
+- Yeh Ishq Hai Kya | Gopi Kishan: p1-Ek\_gAFoo | Tips Official | Yeh Ishq Hai Kya - Lyrical \| Gopi Kishan \| Sunil Shetty, Karisma Kapoor \| Kumar Sanu, Alka Yagnik
+- Lavender Neramae | Kadhalikka Neramillai: 6fza2fgJU8o | T-Series Tamil | Lavender Neramae Lyrical - Kadhalikka Neramillai\| Jayam Ravi \| Nithya Menen\| AR Rahman \| Kiruthiga
+- Tumse Milna | Tere Naam: 526hvVlBP1U | T-Series Bollywood Classics | Tumse Milna Lyrical Video \| Tere Naam \| Himesh Reshammiya \| Salman Khan, Bhoomika Chawla
+- Maine Apna Dil De Diya | Bandish: u8GyCRe2Qec | Tips Official | Maine Apna Dil De Diya - Lyrical \| Bandish \| Jackie, Juhi \| Kumar Sanu, Alka Yagnik \| 90's Hits
+- Happy Birthday | ABCD 2: bV2GklFBaT8 | Zee Music Company | Aww Tera Happy Bday\|ABCD 2 \|Varun Dhawan Shraddha Kapoor \|Sachin - Jigar \|D.Soldierz \| Birthday song
+- Gora Mukhda Hai | Itihaas: kkKj30cO2gg | T-Series | Gora Mukhda Hai- Hach Go Mach Go \[Full Song\] Itihaas
+- Once You Fall In Love | Bichhoo: O3NT2vHTYlo | T-Series | Once You Fall In Love Full Song \| Bichhoo
+- Dil Di Nazar | Maine Pyaar Kyun Kiya?: UuLNftlHk8k | T-Series | Dil Di Nazar \(Full Song\) Film - Maine Pyaar Kyun Kiya
+- Yeh Dil To Mila Hai | Dil Ne Phir Yaad Kiya: xab6Hi5XwkQ | T-Series | Yeh Dil To Mila Hai \[Full Song\] Dil Ne Jise Apna Kaha
+- Bahut Jatate Ho Chah Humse | Aadmi Khilona Hai: P7P2zqzEYRY | Goldmines Gaane Sune Ansune | Bahut Jatate Ho Chah Humse With Lyrics \| Alka Yagnik, Mohammed Aziz \| Aadmi Khilona Hai 1993 Songs
+- Pehli Baar Hua Hai | Baap Numbri Beta Dus Numbri: SfAjsRG9o1E | Tips Official | Pehli Baar Hua Hai - Lyrical \| Baap Numbri Beta Dus Numbri \| Mohammed Aziz, Anuradha Paudwal \| 90s
+- Vennilave Vennilave | Minsara Kanavu: 3TVvRETczto | API Tamil Songs | Vennilave Vennilave Song \| Minsara Kanavu Tamil Movie Songs \| Prabhu Deva \| Kajol \| AR Rahman
+- Baarish Mein Tum | Single: 1UZbI-GZ-Bg | T-Series | Neha Kakkar,Rohanpreet: Baarish Mein Tum \| Gauahar K,Zaid D \| Showkidd,Harsh,Samay \|Adil \| Bhushan K
+- O Pilla Shubhanalla | Sardaar Gabbar Singh: YPX5O\_7j38M | Sony Music South | O’Pilla Shubhanalla \(Telugu\) \| Video Song \| Sardaar Gabbar Singh \| Pawan Kalyan \| Devi Sri Prasad
+- Hum To Tujhse Mohabbat Karte Hai | Barood: vi-DQTpoMSk | Ishtar Music | Hum Toh Tujhse Mohabbat Karte Hai-Lyrical \|Akshay K & Raveena T \|Kumar Sanu & Alka\| 90's Hindi Songs
+- Anbae Peranbae | NGK: N\_iW0VC3IdI | SonyMusicSouthVEVO | NGK - Anbae Peranbae Video \| Suriya \| Yuvan Shankar Raja \| Selvaraghavan
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -14735,5 +14844,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Deewaniyat | Ek Deewane Ki Deewaniyat: No candidate passed channel, identity, duration and embed checks.
 
 ## Dropped artists (fewer than 3 resolved songs)
+- Sabeeha (stars): 1
 
 ## Unknown channels
