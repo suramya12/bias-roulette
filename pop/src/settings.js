@@ -115,7 +115,11 @@ export function buildSettings(host, { config, settings, photos }) {
   });
 
   host.append(
-    group('Each round', ...rounds), group('Playing', sound.row, keep.row, same.row),
+    group('Each round', ...rounds),
+    // An address, so that it works from every mode: Spin opens the sheet (roulette.js, resume). The tabs leave no step for Back either.
+    el('section', '', el('h3', '', 'On the wheel'), el('p', '', `Spin only the ${noun}s you choose, or let friends pick and the dial decide.`),
+      el('p', '', button('text-btn', 'My wheel and Decide together', () => { host.closest('dialog').close(); location.replace('#roulette=wheel'); }))),
+    group('Playing', sound.row, keep.row, same.row),
     el('section', '', el('h3', '', 'My collection'), ...(ownStorage()
       ? [el('p', '', 'Your cards, cups and settings are kept in this browser. A file takes them to another one.'), el('p', 'pairs', save, restore), file, said]
       : [el('p', '', 'This browser keeps nothing for this site. Your cards and cups are gone when you leave this page.')])),

@@ -56,6 +56,7 @@ export const rouletteMode = {
   stop() { game.stop(); },
   /**
    * From the Collection: '#roulette=a.IU' turns the dial to a name, 's.<song id>' to the artist of a song, 'spin.IU' picks one of their songs.
+   * From Settings: 'wheel' opens the sheet that says who is on the dial.
    * What is under way or plays here is dropped only after a yes.
    */
   resume(payload) { game.resume(payload); },
@@ -744,6 +745,8 @@ function createRoulette(section, context) {
       if (!payload) return;
       // once for each press: a refresh or the back button stays quiet
       history.replaceState(history.state, '', '#roulette');
+      // from Settings. While picks of friends are on the dial, the way to change them
+      if (payload === 'wheel') { if (group) gather(); else openSheet(); return; }
       const [, what, name] = /^(a|s|spin)\.(.*)$/s.exec(decoded(payload)) ?? [], wanted = what === 's' ? await find(name) : null;
       if (away()) return;
       const next = wanted ? ownerOf(wanted, wheel.all) : wheel.all.find((a) => a.name === name);
