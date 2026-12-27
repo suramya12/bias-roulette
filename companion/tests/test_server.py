@@ -206,6 +206,20 @@ def test_reads_the_real_game():
     assert site.read("/scripts/serve.mjs") is None and site.read("/companion/pyproject.toml") is None
 
 
+def test_every_song_has_a_name_beside_its_title(tmp_path):
+    for side in ("bollywood", "pop"):
+        (tmp_path / side / "data").mkdir(parents=True)
+    film = {"t": "Song", "film": "Film", "year": 2005}
+    (tmp_path / "site-files.json").write_text("[]")
+    (tmp_path / "pop/data/data.json").write_text(json.dumps({"songs": [{"id": "pop", "t": "Song", "by": "Artist"}]}))
+    (tmp_path / "bollywood/data/data.json").write_text(json.dumps({"songs": [
+        {"id": "sung", **film, "singers": ["A", "B"], "composer": "C", "stars": ["D"]}, {"id": "composed", **film, "singers": [], "composer": "C", "stars": ["D"]},
+        {"id": "played", **film, "singers": [], "composer": "", "stars": ["D", "E"]}]}))
+    assert {song["video_id"]: song["artist"] for song in Site(tmp_path).songs.values()} == {"pop": "Artist", "sung": "A, B", "composed": "C", "played": "D, E"}
+    songs = Site(find_site()).songs.values()
+    assert [song["video_id"] for song in songs if not song["artist"]] == [], "these would be tagged with the channel of the upload"
+
+
 def make_site(root, **scripts):
     """A small game with these published scripts."""
     (root / "src").mkdir(parents=True)

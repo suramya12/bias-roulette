@@ -87,10 +87,10 @@ class Site:
             if not file.is_file():
                 continue
             for song in json.loads(file.read_text(encoding="utf-8"))["songs"]:
-                singers = song.get("singers") or []
                 songs.setdefault(song["id"], {
                     "video_id": song["id"], "side": side, "genre": genre, "title": song["t"],
-                    "artist": ", ".join(singers) if singers else song.get("by") or "",
+                    # Films do not always name their singers. Without any name the file would get the one of the upload's channel.
+                    "artist": ", ".join(song.get("singers") or []) or song.get("by") or song.get("composer") or ", ".join(song.get("stars") or []),
                     "album": song.get("film") or song.get("show") or "",
                     "year": str(song.get("year") or ""),
                 })
