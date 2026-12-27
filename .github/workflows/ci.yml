@@ -47,7 +47,7 @@ jobs:
       matrix:
         share: [1, 2]
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # 5 to 7 expected
+    timeout-minutes: 30 # 5 to 7 expected
     env:
       TZ: Asia/Kolkata
     steps:
@@ -57,7 +57,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Korean and Japanese letters, from a mirror that is slow at times
+        run: |
+          echo 'Acquire { Retries "5"; http::Timeout "15"; };' | sudo tee /etc/apt/apt.conf.d/99-try-again
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm ci --ignore-scripts
       - run: google-chrome --version
       - name: Everything on the built site, which is what gets published
@@ -77,7 +80,7 @@ jobs:
   cup:
     name: The Cup, and the pages from npm start, in Chrome
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # 4 to 5 expected
+    timeout-minutes: 30 # 4 to 5 expected
     env:
       TZ: Asia/Kolkata
     steps:
@@ -87,7 +90,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Korean and Japanese letters, from a mirror that is slow at times
+        run: |
+          echo 'Acquire { Retries "5"; http::Timeout "15"; };' | sudo tee /etc/apt/apt.conf.d/99-try-again
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm ci --ignore-scripts
       - name: The five pages from npm start
         run: npm run test:browser -- --only start
@@ -109,7 +115,7 @@ jobs:
   offline:
     name: The offline copy and its updates in Chrome
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # 5 to 7 expected
+    timeout-minutes: 30 # 5 to 7 expected
     env:
       TZ: Asia/Kolkata
     steps:
@@ -119,7 +125,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Korean and Japanese letters, from a mirror that is slow at times
+        run: |
+          echo 'Acquire { Retries "5"; http::Timeout "15"; };' | sudo tee /etc/apt/apt.conf.d/99-try-again
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm run test:offline
 
   companion:
@@ -154,7 +163,7 @@ jobs:
   companion-browser:
     name: The companion in Chrome
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # 3 to 5 expected
+    timeout-minutes: 30 # 3 to 5 expected
     env:
       TZ: Asia/Kolkata
     steps:
@@ -167,7 +176,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Korean and Japanese letters, from a mirror that is slow at times
+        run: |
+          echo 'Acquire { Retries "5"; http::Timeout "15"; };' | sudo tee /etc/apt/apt.conf.d/99-try-again
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: npm ci --ignore-scripts
       - run: python -m pip install -e ./companion
       - run: node companion/tests/browser.mjs
