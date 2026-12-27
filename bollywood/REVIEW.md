@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 15283 / 15283; resolved 15150; flagged 4; dropped 133.
-Artists: stars 324; voices 0; dropped 1.
+Processed 15289 / 15289; resolved 15156; flagged 4; dropped 133.
+Artists: stars 325; voices 0; dropped 1.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -15155,6 +15155,12 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Saahore Baahubali | Baahubali 2: The Conclusion: vlkNcHDFnGA | Lahari Music | Saahore Baahubali Full Video Song \[Telugu\] \| Baahubali 2 - The Conclusion \| Prabhas, Ramya Krishna
 - Nee Kavithaigala | Maragadha Naanayam: gV7dwGnWspE | Think Music India | Nee Kavithaigala Video \| Maragatha Naanayam\| Aadhi,Nikki Galrani \| Pradeep Kumar\| Dhibu Ninan Thomas
 - Dilbar \(Arabic Version\) | Single: \_108FB3SLuk | T-Series | Dilbar Arabic Version \| Fnaire Feat. Nora Fatehi
+- Mareez-E-Ishq | Zid: Ph9WRhlPacY | Sony Music India | Mareez - E - Ishq \| ZiD \| Mannara Chopra \| Karanvir \| Arijit \| Sharib – Toshi
+- Saanson Ko | Zid: jbKv8n7Kg6I | Sony Music India | Saanson Ko Full Video - ZiD \| Mannara, Karanvir \| Arijit Singh \| Sharib Toshi
+- Tu Zaroori | Zid: AkXAUqfCdmA | SonyMusicIndiaVEVO | Tu Zaroori Full Video - ZiD\|Mannara, Karanvir\|Sunidhi Chauhan, Sharib Sabri\|Sharib Toshi
+- Saanware | Single: wa--U0DVyRU | Play DMF | Saanware - Akhil Sachdeva \| Abhishek Kumar \| Mannara Chopra \| Anshul Garg
+- Tera Kasoor | Single: uwmqO8j2KGw | T-Series | TERA KASOOR \(Official Video Song\) Vishal Mishra \| Payal Dev,Kunaal Vermaa \| Faisu,Mannara\| Bhushan K
+- Sukoon | Single: T1cw2wA0MVc | Zee Music Company | Sukoon - Official Music Video \| Ashmit Patel, Mannara Chopra, Mohsin Khan \| Kartikeya Tiwari
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
