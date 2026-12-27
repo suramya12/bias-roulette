@@ -80,7 +80,9 @@ export function page(sides, day) {
 
 <!-- Written by scripts/songs-left-out.mjs. Do not edit it by hand. -->
 
-The game plays official music videos. A song without one cannot be in it. These lists name the songs that were looked for up to ${date} and are not here, so that nobody has to look for them again.
+The game plays official music videos. A song without one cannot be in it. These lists name the songs that were looked for up to ${date} and are not here.
+
+**"Not found" is not "there is none".** Most of these songs were compared by a script with the lists of the official channels and with searches, and nobody looked for each one by hand. Some have a video that was missed, or are in the game under another spelling or as a remix.
 
 | Side | No official video found | Video not checked yet | List |
 |---|---:|---:|---|

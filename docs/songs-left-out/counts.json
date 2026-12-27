@@ -1,12 +1,12 @@
 {
  "kpop": {
-  "none": 8018,
+  "none": 7814,
   "open": 0,
-  "albumTracks": 17768
+  "albumTracks": 17687
  },
  "pop": {
-  "none": 20336,
-  "open": 992,
+  "none": 20300,
+  "open": 1002,
   "albumTracks": 0
  },
  "anime": {
