@@ -92,8 +92,8 @@ export function measure() {
 /** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
 export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
-  // chase: the index the dial runs along to. between: something else was pressed since the hub was
-  let current = null, area = null, pressed = -Infinity, between = false, chase = null;
+  // chase: the index the dial runs along to. said: what the hub said when it was pressed. between: something else was pressed since
+  let current = null, area = null, pressed = -Infinity, said = '', between = false, chase = null;
   const quiet = () => reduced.matches || document.hidden;
 
   const dial = new Dial(canvas, {
@@ -185,8 +185,11 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     // when it was pressed: a slow computer may get here much later
     const now = event.timeStamp;
     // The second half of a double click. It is not for what the first half brought, which may be another mode or another cup.
-    if (now - pressed < DOUBLE && (current.moving || current.busy || !between)) return;
+    // Where the hub says the same as before it is another press: without motion a showdown is that quick.
+    const says = `${current.id} ${current.state.label}`;
+    if (now - pressed < DOUBLE && (current.moving || current.busy || (says !== said && !between))) return;
     pressed = now;
+    said = says;
     between = false;
     sound.unlock();
     current.state.press?.(event);
@@ -213,9 +216,9 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     current.turn(by, { still: true });
   });
 
-  function createDesk() {
+  function createDesk(id) {
     const desk = {
-      on: {}, byHand: false,
+      id, on: {}, byHand: false,
       busy: false,
       state: { band: null, at: 0, level: 'idle', label: '', press: null, off: false, dark: false },
       get area() { return area; },
@@ -290,7 +293,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     clear() { dial.arrive(); },
     /** The desk of a mode: the same one every time. */
     desk({ id }) {
-      if (!desks.has(id)) desks.set(id, createDesk());
+      if (!desks.has(id)) desks.set(id, createDesk(id));
       return desks.get(id);
     },
     /** This mode is on screen now. The one before it has been told to stop. */
