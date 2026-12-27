@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T05:46:40.746Z
+Generated: 2026-12-27T05:48:32.792Z
 
 ## Flagged
 
@@ -169,6 +169,7 @@ Generated: 2026-12-27T05:46:40.746Z
 | FictionJunction feat. LiSA — from the edge | nD8ZhCU4wWg: fan age/views gate unknown or unmet |
 | MISIA — Orphans no Namida | B0SlTh\_A20I: fan age/views gate unknown or unmet |
 | Asami Seto, Nao Toyama, Atsumi Tanezaki, Maaya Uchida, Yurika Kubo, Inori Minase — Fukashigi no Carte | z\_2xglQi1lU: unrecognised video kind |
+| Creepy Nuts — Yofukashi no Uta | mv used for a theme |
 | NICO Touches the Walls — Tenchi Gaeshi | u6WrPNzJWp4: Topic channel |
 | sumika — Fiction | GdO2lBCYPxY: fan age/views gate unknown or unmet; XKjcKJJKGhA: fan age/views gate unknown or unmet; sEZfJ3uWm9w: fan age/views gate unknown or unmet |
 | Hanae — Kamisama Hajimemashita | PrheFAL4J3o: fan age/views gate unknown or unmet |
@@ -762,7 +763,7 @@ Generated: 2026-12-27T05:46:40.746Z
 | FictionJunction feat. LiSA — from the edge | [iBea4xQn6kI](https://www.youtube.com/watch?v=iBea4xQn6kI) | Alive009 | tv | 91 |
 | MISIA — Orphans no Namida | [YbTsghxSGgU](https://www.youtube.com/watch?v=YbTsghxSGgU) | Crunchyroll | tv | 90 |
 | Asami Seto, Nao Toyama, Atsumi Tanezaki, Maaya Uchida, Yurika Kubo, Inori Minase — Fukashigi no Carte | [e2YUqKtGEM4](https://www.youtube.com/watch?v=e2YUqKtGEM4) | Lizardon /リザードン | tv | 65 |
-| Creepy Nuts — Yofukashi no Uta | [AwXRPWmgLbU](https://www.youtube.com/watch?v=AwXRPWmgLbU) | 【フジテレビ】アニメ公式チャンネル | creditless | 96 |
+| Creepy Nuts — Yofukashi no Uta | [F6\_zbnfxoBA](https://www.youtube.com/watch?v=F6_zbnfxoBA) | Creepy Nuts | mv | 246 |
 | Sayuri — Hana no Tou | [WIKKyrGGaDk](https://www.youtube.com/watch?v=WIKKyrGGaDk) | アニプレックス チャンネル | tv | 90 |
 | NICO Touches the Walls — Tenchi Gaeshi | [YM8BSv-b3xw](https://www.youtube.com/watch?v=YM8BSv-b3xw) | astraea \<3 | tv | 91 |
 | GRANRODEO — Can Do | [Gou49bzZrvo](https://www.youtube.com/watch?v=Gou49bzZrvo) | Lantis Global Channel | mv | 279 |

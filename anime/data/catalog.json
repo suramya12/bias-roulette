@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T05:46:40.746Z",
+  "generated": "2026-12-27T05:48:32.792Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -19694,17 +19694,20 @@
       "show": "Call of the Night",
       "use": "ED",
       "year": 2022,
+      "picked": [
+        "F6_zbnfxoBA"
+      ],
       "videos": [
         {
-          "id": "AwXRPWmgLbU",
-          "kind": "creditless",
-          "channel": "【フジテレビ】アニメ公式チャンネル",
-          "channelId": "UCO8okJvgXmbmyJTkUMWvURg",
-          "title": "TVアニメ『よふかしのうた』ノンクレジットOP 【Creepy Nuts「堕天」】| 毎週木曜日24時55分からフジテレビ\"ノイタミナ\"ほかにて放送中！",
+          "id": "F6_zbnfxoBA",
+          "kind": "mv",
+          "channel": "Creepy Nuts",
+          "channelId": "UCEc1YzMOSKKtJD7H-q71HgQ",
+          "title": "【MV】Creepy Nuts - よふかしのうた",
           "source": "official",
-          "seconds": 96,
-          "views": 30677250,
-          "published": "2022-07-07",
+          "seconds": 246,
+          "views": 49929320,
+          "published": "2019-05-28",
           "hd": true,
           "quality": {
             "hd": true,
@@ -19712,84 +19715,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:24.496Z"
+            "checked": "2026-12-27T05:48:31.620Z"
           },
-          "checked": "2026-11-20T10:25:24.496Z"
-        },
-        {
-          "id": "PvyaVqfylu4",
-          "kind": "creditless",
-          "channel": "【フジテレビ】アニメ公式チャンネル",
-          "channelId": "UCO8okJvgXmbmyJTkUMWvURg",
-          "title": "TVアニメ『よふかしのうた』ノンクレジットED【Creepy Nuts「よふかしのうた」】| 毎週木曜日24時55分からフジテレビ\"ノイタミナ\"ほかにて放送中！",
-          "source": "official",
-          "seconds": 96,
-          "views": 12347121,
-          "published": "2022-07-21",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:27.305Z"
-          },
-          "checked": "2026-11-20T10:25:27.305Z"
-        },
-        {
-          "id": "pFvJaDwnwXk",
-          "kind": "creditless",
-          "channel": "【フジテレビ】アニメ公式チャンネル",
-          "channelId": "UCO8okJvgXmbmyJTkUMWvURg",
-          "title": "TVアニメ『よふかしのうた Season2』第12夜「Call of the Night」ノンクレジット・エンディング映像　♪Creepy Nuts「よふかしのうた」",
-          "source": "official",
-          "seconds": 90,
-          "views": 392803,
-          "published": "2025-09-19",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:29.559Z"
-          },
-          "checked": "2026-11-20T10:25:29.559Z"
-        },
-        {
-          "id": "2ijNQs7QB-4",
-          "kind": "creditless",
-          "channel": "AceFusionFlare",
-          "channelId": "UC0lR3a2JDwMwF0wvlIOkZ1w",
-          "title": "♠Yofukashi no Uta ED1〖Yofukashi no Uta〗|1080p Creditless |♠",
-          "source": "fan",
-          "seconds": 90,
-          "views": 2427,
-          "published": "2023-10-20",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:32.043Z"
-          },
-          "checked": "2026-11-20T10:25:32.043Z"
+          "checked": "2026-12-27T05:48:31.620Z"
         }
       ],
       "video": {
-        "id": "AwXRPWmgLbU",
-        "kind": "creditless",
-        "channel": "【フジテレビ】アニメ公式チャンネル",
-        "channelId": "UCO8okJvgXmbmyJTkUMWvURg",
-        "title": "TVアニメ『よふかしのうた』ノンクレジットOP 【Creepy Nuts「堕天」】| 毎週木曜日24時55分からフジテレビ\"ノイタミナ\"ほかにて放送中！",
+        "id": "F6_zbnfxoBA",
+        "kind": "mv",
+        "channel": "Creepy Nuts",
+        "channelId": "UCEc1YzMOSKKtJD7H-q71HgQ",
+        "title": "【MV】Creepy Nuts - よふかしのうた",
         "source": "official",
-        "seconds": 96,
-        "views": 30677250,
-        "published": "2022-07-07",
+        "seconds": 246,
+        "views": 49929320,
+        "published": "2019-05-28",
         "hd": true,
         "quality": {
           "hd": true,
@@ -19797,11 +19737,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:25:24.496Z"
+          "checked": "2026-12-27T05:48:31.620Z"
         },
-        "checked": "2026-11-20T10:25:24.496Z"
+        "checked": "2026-12-27T05:48:31.620Z"
       },
-      "flag": null
+      "flag": "mv used for a theme"
     },
     {
       "id": "sayuri|hana-no-tou",
