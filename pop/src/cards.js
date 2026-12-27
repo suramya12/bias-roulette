@@ -1,6 +1,6 @@
 // A card: the picture and the name of an artist or a song. Collection, chart and cup show the same data the same way.
 import { CREDIT_HOSTS, IMAGE_HOSTS, safeUrl, videoThumbnail } from '../../src/validation.js';
-import { bare } from './type.js';
+import { bare, fitCard } from './type.js';
 
 export { reduced } from './dial.js';
 
@@ -41,7 +41,12 @@ const smaller = (url) => url.replace(/\/(?:500|960)px-/, '/330px-');
 /** Give a card its picture, or a better one that arrived later. Without one the title stands in its place. */
 export function setCardImage(card, model) {
   const box = card.querySelector('.pic'), src = safeUrl(model.img, IMAGE_HOSTS);
-  const word = () => { box.className = 'pic word'; box.replaceChildren(bare(model.title)); };
+  const word = () => {
+    const name = bare(model.title), { size, whole } = fitCard(name), text = el('span', whole ? '' : 'cut', name);
+    text.style.fontSize = `clamp(14px, ${(size / 0.88).toFixed(2)}cqw, 20px)`; // of the 88px inside the smallest card: a larger one has larger letters
+    box.className = 'pic word';
+    box.replaceChildren(text);
+  };
   if (!src || (model.yt && model.kind === 'artist')) { word(); return; } // a still says nothing about a person
   const img = el('img');
   img.alt = '';
@@ -55,9 +60,10 @@ export function setCardImage(card, model) {
   box.replaceChildren(img);
 }
 
-/** A card. Its name is text, so the picture needs no description. */
+/** A card. Its name is text, so the picture needs no description, and the name in its place is not read a second time. */
 export function makeCard(model) {
   const card = el('span', 'card', el('span', 'pic'), el('strong', '', model.title), model.by && model.kind === 'song' ? el('small', '', model.by) : null);
+  card.firstChild.setAttribute('aria-hidden', 'true');
   card.dataset.kind = model.kind;
   card.dataset.id = model.id;
   setCardImage(card, model);

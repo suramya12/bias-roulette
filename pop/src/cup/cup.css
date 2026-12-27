@@ -180,7 +180,6 @@
 .cup-path span { color: var(--mid); }
 .cup-path b { color: var(--ink); overflow-wrap: anywhere; }
 .cup-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.cup-cards .card strong { overflow-wrap: anywhere; }
 .cup-whose { display: block; margin-bottom: 4px; color: var(--mid); font-size: 15px; }
 .cup-score { margin-bottom: 16px; }
 .cup-score b { display: block; font-size: 56px; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
