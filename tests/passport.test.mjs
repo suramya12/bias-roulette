@@ -105,6 +105,24 @@ test('what an earlier version kept is still there after a new card and a set', (
   assert.deepEqual([now.streak, now.day, now.tour, now.completedSets, now.dust], [old.streak, old.day, old.tour, ['x', 'y'], 75 + 150]);
 });
 
+test('a set song counts when the player owns the id it had before its video was replaced', () => {
+  globalThis.localStorage = makeStorage();
+  const sets = [
+    { id: 'moved', side: 'anime', name: 'Moved', blurb: 'b', items: [{ side: 'anime', id: 'new1', was: ['old1', 'older1'] }, { side: 'anime', id: 'a2' }] },
+    { id: 'other', side: 'anime', name: 'Other', blurb: 'b', items: [{ side: 'anime', id: 'new3', was: ['old3'] }, { side: 'anime', id: 'a2' }] },
+  ];
+
+  report('anime', { owned: 2, total: 10, ids: ['older1', 'a2'] });
+  const before = Object.fromEntries(setProgress(sets).map((s) => [s.id, s]));
+  assert.deepEqual([before.moved.ownedCount, before.moved.complete], [2, true]);
+  assert.deepEqual([before.other.ownedCount, before.other.complete], [1, false]);
+  assert.deepEqual(checkSets(sets).completed.map((s) => s.id), ['moved']);
+
+  // An old id belongs to one side only.
+  report('pop', { owned: 1, total: 10, ids: ['old3'] });
+  assert.deepEqual(checkSets(sets).completed, []);
+});
+
 test('recent covers track newly reported video ids in reverse chronological order and cap at 6', () => {
   globalThis.localStorage = makeStorage();
 

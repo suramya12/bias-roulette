@@ -2,6 +2,7 @@
 import { renew } from '../pop/src/saved-cards.js';
 
 renew('anime.collection.v1', {
+  '-7h--XTyj8A': 'b1E7qpFWpEM',
   '-QysRC8JyvU': 'B_vvv1oPnKY',
   '-XlSNDOhuI0': 'eglYGbybkrY',
   '0HwnlgjICx4': 'XqD0oCHLIF8',
@@ -22,6 +23,7 @@ renew('anime.collection.v1', {
   '93YiJx4Sj7k': 'vVGa8I0Atcg',
   'AhmC-q5ccLA': 'oYwL-FzFDKQ',
   'ArsAONVATwU': 'n0QNaym0jDI',
+  'AwXRPWmgLbU': 'F6_zbnfxoBA',
   'BxZD-AlOYL0': '9lnh--ZOPyo',
   'CyZmUI5oFPo': 'DZvDz6YdnP4',
   'DDNHHQlzxwc': '67K6oXHyf_Q',
@@ -56,6 +58,7 @@ renew('anime.collection.v1', {
   'fzmQkXQ7Y7Q': 'hoxUfOTE5II',
   'gHgWG5taBEs': 'n5TG3Fxzft0',
   'gQZQhFi0QrM': '7kJ24UaDtmQ',
+  'j5itLHDMJsE': 'Ve_a9CXjlQc',
   'kDfqdmrRRSA': 'YX74EyoEVKc',
   'kxWtU7Zhkuw': 'pgCNibhSYsY',
   'lnVDIA0QIvY': 'D7MMMNTQ7H0',
@@ -70,6 +73,7 @@ renew('anime.collection.v1', {
   'rwqpA0v9H54': 'mO20a-BFIbA',
   'tj7WB1JWMiE': 'tLQLa6lM3Us',
   'tt9NKj7pzw4': '6kgJBzCXr4Y',
+  'tySEyirXY3o': 'ZUTDe90QrsU',
   'uU5SoIjlk3s': 'tIhL2KHVdgE',
   'v1lBZ3urwBU': 'xNkmz_sF-tE',
   'vEecO8aqlsY': 'vrOcqetSVEs',

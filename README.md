@@ -17,7 +17,7 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 |---|---|---|
 | [K-pop](https://suramya12.github.io/bias-roulette/kpop/) | Idols, with the songs of their groups and their own | <!-- kpop -->624 idols, 9,253 songs<!-- --> |
 | [Pop & Latin](https://suramya12.github.io/bias-roulette/pop/) | Artists, most of whom sing in English or Spanish | <!-- pop -->280 artists, 16,677 songs<!-- --> |
-| [Anime](https://suramya12.github.io/bias-roulette/anime/) | Series and films, with their openings, endings and insert songs, and animated music videos | <!-- anime -->972 titles, 3,028 songs<!-- --> |
+| [Anime](https://suramya12.github.io/bias-roulette/anime/) | Series and films, with their openings, endings and insert songs, and animated music videos | <!-- anime -->983 titles, 3,296 songs<!-- --> |
 | [Bollywood](https://suramya12.github.io/bias-roulette/bollywood/) | Film stars, with the songs filmed on them | <!-- bollywood -->225 stars, 13,975 songs<!-- --> |
 
 ## What there is to do

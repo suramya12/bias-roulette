@@ -117,11 +117,11 @@ export function report(side, { owned, total, ids } = {}) {
   writeState(state);
 }
 
-/** The sets with what is won of them, nearly finished ones first and finished ones last. */
+/** The sets with what is won of them, nearly finished ones first and finished ones last. `was` holds the videos a song had before. */
 export function setProgress(sets) {
   const { ids, completedSets } = readState(), have = new Set(SIDES.flatMap((side) => ids[side].map((id) => `${side}:${id}`)));
   return (Array.isArray(sets) ? sets : []).map((set) => {
-    const items = (set.items ?? []).map((item) => ({ ...item, owned: have.has(`${item.side}:${item.id}`) }));
+    const items = (set.items ?? []).map((item) => ({ ...item, owned: [item.id, ...(item.was ?? [])].some((id) => have.has(`${item.side}:${id}`)) }));
     const ownedCount = items.filter((item) => item.owned).length, totalCount = items.length, all = totalCount > 0 && ownedCount === totalCount;
     return { ...set, items, ownedCount, totalCount, all, complete: all || completedSets.includes(set.id), ratio: ownedCount / (totalCount || 1) };
   }).sort((a, b) => a.complete - b.complete || b.ratio - a.ratio || b.ownedCount - a.ownedCount);
