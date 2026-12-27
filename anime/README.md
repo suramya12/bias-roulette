@@ -15,7 +15,7 @@ Append one line per song to a seed list. Nothing else needs editing.
 
 If you already know the official video, put its id at the end of the line and nothing is searched: `… | OP | 2026 | aka 飛ぶ時 | yt ARj1adoUoEU` (up to four ids, separated by `;`). Such a copy must be on a channel listed in `data/channels.json` and must play on other sites; it may be below 720p, because old official videos often are.
 
-`aka` names make search work for what people actually call a song (FLOW's "GO!!!" is "Fighting Dreamers" to most fans).
+`aka` names make search work for what people actually call a song (FLOW's "GO!!!" is "Fighting Dreamers" to most fans). The search in the Collection finds them too: "Zankoku na Tenshi no Thesis" comes up for "Cruel Angel".
 
 A new group of extras (say game music videos) = one line in `data/kinds.json` plus its own seed file. Its on/off switch will appear on the page by itself.
 
@@ -35,7 +35,15 @@ Each song keeps up to **4 copies**, best first: official creditless, official TV
 
 A fan upload also needs **1M+ views or 3+ years online**. "Official" means the channel is listed in `data/channels.json` → `trusted` (reviewed by hand); `blocked` channels (cover bands, re-uploaders) are never used.
 
-Results: `data/catalog.json` (what the page reads) and `REVIEW.md` (problems first). The first copy of a song never changes while it still plays, because saved cards are stored by its video id. Manual picks go in `data/overrides.json` (`"Artist | Song": "VIDEO_ID"`, or `null` to drop a song); scripts never write it.
+53 songs still play a fan upload, all from version 1.2.0, because no official video of that recording was found that plays on other sites. To replace one, put the official id behind `yt` in its seed line: official copies push the fan uploads out.
+
+Results: `data/catalog.json` (what the page reads) and `REVIEW.md` (problems first). The first copy of a song does not change by itself while it still plays, because saved cards are stored by its video id. When you change it on purpose, see [Cards](#cards). Manual picks go in `data/overrides.json` (`"Artist | Song": "VIDEO_ID"`, or `null` to drop a song); scripts never write it. An official lyric video needs its id in both places, in the seed line after `yt` and in `overrides.json`, because the junk filter refuses the word.
+
+## Cards
+
+A card is saved under the video id of its song. When a song gets another video, `npm run data:anime-engine` compares with the `data/data.json` it replaces, writes the old id into `data/retired.json`, and gives the song a field `was` with all ids it had. The page turns the old card into the new one, so nobody loses a card. If the script says `No song any more for the card …`, that song has left the wheel or got another name. If that was a mistake, fetch the last `data/data.json` and `data/retired.json` back from git before the next run. To do both to one song, rename it and change its video in two runs, first the name, then the video.
+
+`test/cards.test.mjs` checks that every card of version 1.2.0 still has its song.
 
 ## Keep it healthy
 

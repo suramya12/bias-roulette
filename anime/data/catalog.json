@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T02:18:59.009Z",
+  "generated": "2026-12-27T04:29:14.470Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -534,17 +534,20 @@
       "show": "Fullmetal Alchemist: Brotherhood",
       "use": "OP",
       "year": 2009,
+      "picked": [
+        "S2IOrt-n2fc"
+      ],
       "videos": [
         {
-          "id": "zWqiVM4ma-k",
-          "kind": "creditless",
-          "channel": "CyberCodeFX",
-          "channelId": "UCZD1ypcRzv1xBTfVelwu1Bw",
-          "title": "Fullmetal Alchemist: Brotherhood | Opening 1 - Again | 4K | Creditless | HD",
-          "source": "fan",
-          "seconds": 97,
-          "views": 608,
-          "published": "2021-12-05",
+          "id": "S2IOrt-n2fc",
+          "kind": "mv",
+          "channel": "YUI OFFICIAL YouTube CHANNEL",
+          "channelId": "UC9lr5wgAr16IwpYWhpySCgQ",
+          "title": "『again』 - YUI",
+          "source": "official",
+          "seconds": 297,
+          "views": 4906332,
+          "published": "2026-06-30",
           "hd": true,
           "quality": {
             "hd": true,
@@ -552,21 +555,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:09:58.523Z"
+            "checked": "2026-12-27T04:25:11.115Z"
           },
-          "checked": "2026-11-20T10:09:58.523Z"
+          "checked": "2026-12-27T04:25:11.115Z"
         }
       ],
       "video": {
-        "id": "zWqiVM4ma-k",
-        "kind": "creditless",
-        "channel": "CyberCodeFX",
-        "channelId": "UCZD1ypcRzv1xBTfVelwu1Bw",
-        "title": "Fullmetal Alchemist: Brotherhood | Opening 1 - Again | 4K | Creditless | HD",
-        "source": "fan",
-        "seconds": 97,
-        "views": 608,
-        "published": "2021-12-05",
+        "id": "S2IOrt-n2fc",
+        "kind": "mv",
+        "channel": "YUI OFFICIAL YouTube CHANNEL",
+        "channelId": "UC9lr5wgAr16IwpYWhpySCgQ",
+        "title": "『again』 - YUI",
+        "source": "official",
+        "seconds": 297,
+        "views": 4906332,
+        "published": "2026-06-30",
         "hd": true,
         "quality": {
           "hd": true,
@@ -574,11 +577,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:09:58.523Z"
+          "checked": "2026-12-27T04:25:11.115Z"
         },
-        "checked": "2026-11-20T10:09:58.523Z"
+        "checked": "2026-12-27T04:25:11.115Z"
       },
-      "flag": "cMi-QhJthGM: fan age/views gate unknown or unmet; a-Jr5JW-EMQ: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "claris|connect",
@@ -764,17 +767,20 @@
       "show": "Death Parade",
       "use": "OP",
       "year": 2015,
+      "picked": [
+        "9wh8FgsEtNQ"
+      ],
       "videos": [
         {
-          "id": "5DQ5X8qKOHI",
-          "kind": "creditless",
-          "channel": "イコラノPaburosu パブロス",
-          "channelId": "UCM_PAUdPNXfTCVMhCKXHKAQ",
-          "title": "Death Parade - Opening 1 - Flyers (Creditless)",
-          "source": "fan",
-          "seconds": 82,
-          "views": 133218,
-          "published": "2015-11-12",
+          "id": "9wh8FgsEtNQ",
+          "kind": "mv",
+          "channel": "BRADIO",
+          "channelId": "UChIyJLIhYC7HoVZ6VQZENMA",
+          "title": "BRADIO-Flyers【TVアニメ「デス・パレード」OP曲】(OFFICIAL VIDEO)",
+          "source": "official",
+          "seconds": 215,
+          "views": 39448277,
+          "published": "2015-02-15",
           "hd": true,
           "quality": {
             "hd": true,
@@ -782,42 +788,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:10:10.995Z"
+            "checked": "2026-12-27T02:45:47.162Z"
           },
-          "checked": "2026-11-20T10:10:10.995Z"
-        },
-        {
-          "id": "UjjTMNDZi-A",
-          "kind": "tv",
-          "channel": "AD Anime",
-          "channelId": "UClzpOHnj_TalUguxtCJ-G_w",
-          "title": "Death Parade OP / Opening デス・パレード\"Flyers\" by BRADIO [HD 720p]",
-          "source": "fan",
-          "seconds": 78,
-          "views": 27960727,
-          "published": "2015-01-09",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:10:13.238Z"
-          },
-          "checked": "2026-11-20T10:10:13.238Z"
+          "checked": "2026-12-27T02:45:47.162Z"
         }
       ],
       "video": {
-        "id": "5DQ5X8qKOHI",
-        "kind": "creditless",
-        "channel": "イコラノPaburosu パブロス",
-        "channelId": "UCM_PAUdPNXfTCVMhCKXHKAQ",
-        "title": "Death Parade - Opening 1 - Flyers (Creditless)",
-        "source": "fan",
-        "seconds": 82,
-        "views": 133218,
-        "published": "2015-11-12",
+        "id": "9wh8FgsEtNQ",
+        "kind": "mv",
+        "channel": "BRADIO",
+        "channelId": "UChIyJLIhYC7HoVZ6VQZENMA",
+        "title": "BRADIO-Flyers【TVアニメ「デス・パレード」OP曲】(OFFICIAL VIDEO)",
+        "source": "official",
+        "seconds": 215,
+        "views": 39448277,
+        "published": "2015-02-15",
         "hd": true,
         "quality": {
           "hd": true,
@@ -825,11 +810,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:10:10.995Z"
+          "checked": "2026-12-27T02:45:47.162Z"
         },
-        "checked": "2026-11-20T10:10:10.995Z"
+        "checked": "2026-12-27T02:45:47.162Z"
       },
-      "flag": "yqDAUWo6fCA: fan age/views gate unknown or unmet; RmyeBnIKQ38: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "mob-choir|99",
@@ -2074,7 +2059,7 @@
           "channel": "Discotek Media",
           "channelId": "UCWcTTRbmxbVM9HF8eKsDSBg",
           "title": "Mazinger Z: TV Series Collection 2 - Opening",
-          "source": "fan",
+          "source": "official",
           "seconds": 60,
           "views": 19793,
           "published": "2023-10-26",
@@ -2096,7 +2081,7 @@
         "channel": "Discotek Media",
         "channelId": "UCWcTTRbmxbVM9HF8eKsDSBg",
         "title": "Mazinger Z: TV Series Collection 2 - Opening",
-        "source": "fan",
+        "source": "official",
         "seconds": 60,
         "views": 19793,
         "published": "2023-10-26",
@@ -2579,51 +2564,54 @@
       "show": "Fist of the North Star",
       "use": "OP",
       "year": 1984,
+      "picked": [
+        "xp6rspO4uYY"
+      ],
       "videos": [
         {
-          "id": "2s8lcJfGPMU",
+          "id": "xp6rspO4uYY",
           "kind": "tv",
-          "channel": "Jay CAr Em",
-          "channelId": "UCaDv333CjO9Y4VWdCzlWncg",
-          "title": "HOKUTO NO KEN OP 1080P FULL HD ai wo torimodose remastered & new upscale by me!",
-          "source": "fan",
-          "seconds": 140,
-          "views": 338565,
-          "published": "2013-09-24",
-          "hd": true,
+          "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+          "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+          "title": "【公式】アニメ『北斗の拳』OP映像：クリスタルキング「愛をとりもどせ!!」/Fist of the North Star",
+          "source": "official",
+          "seconds": 92,
+          "views": 614704,
+          "published": "2021-11-15",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1440,
-            "height": 1080,
-            "label": "1080p",
+            "hd": false,
+            "width": 654,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:11:53.743Z"
+            "checked": "2026-12-27T04:25:11.417Z"
           },
-          "checked": "2026-11-20T10:11:53.743Z"
+          "checked": "2026-12-27T04:25:11.417Z"
         }
       ],
       "video": {
-        "id": "2s8lcJfGPMU",
+        "id": "xp6rspO4uYY",
         "kind": "tv",
-        "channel": "Jay CAr Em",
-        "channelId": "UCaDv333CjO9Y4VWdCzlWncg",
-        "title": "HOKUTO NO KEN OP 1080P FULL HD ai wo torimodose remastered & new upscale by me!",
-        "source": "fan",
-        "seconds": 140,
-        "views": 338565,
-        "published": "2013-09-24",
-        "hd": true,
+        "channel": "TAB Channel / タブ【Toei Animation Beyond】",
+        "channelId": "UC1VxKg10sWByj1SzCaZR45A",
+        "title": "【公式】アニメ『北斗の拳』OP映像：クリスタルキング「愛をとりもどせ!!」/Fist of the North Star",
+        "source": "official",
+        "seconds": 92,
+        "views": 614704,
+        "published": "2021-11-15",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1440,
-          "height": 1080,
-          "label": "1080p",
+          "hd": false,
+          "width": 654,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:11:53.743Z"
+          "checked": "2026-12-27T04:25:11.417Z"
         },
-        "checked": "2026-11-20T10:11:53.743Z"
+        "checked": "2026-12-27T04:25:11.417Z"
       },
-      "flag": "xp6rspO4uYY: SD source; b2Crw3MxYZc: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "hiroko-moriguchi|mizu-no-hoshi-e-ai-wo-komete",
@@ -2919,72 +2907,54 @@
       "show": "One Piece",
       "use": "ED",
       "year": 1999,
+      "picked": [
+        "N8XorsUsoL4"
+      ],
       "videos": [
         {
-          "id": "dVySC2UOEgY",
+          "id": "N8XorsUsoL4",
           "kind": "tv",
-          "channel": "Fujitora",
-          "channelId": "UCz95_Vhd1a89cmvOR1Fo5wA",
-          "title": "One Piece Ending 1 -「 Memories 」[VOSTFR]",
-          "source": "fan",
+          "channel": "ONE PIECE Official - ENG",
+          "channelId": "UCwz6BWiifRgjPIVE8QdNEHA",
+          "title": "Ending Theme | memories | Maki Otsuki",
+          "source": "official",
           "seconds": 70,
-          "views": 895375,
-          "published": "2018-06-17",
+          "views": 310076,
+          "published": "2024-09-08",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:06.029Z"
+            "checked": "2026-12-27T04:25:13.894Z"
           },
-          "checked": "2026-11-20T10:12:06.029Z"
-        },
-        {
-          "id": "0DYZ28LzYw4",
-          "kind": "tv",
-          "channel": "One Piece Heaven",
-          "channelId": "UCvSoyoC9yMIs1enDKyARa8g",
-          "title": "One Piece  Ending #01 - Memories by Maki Otsuki",
-          "source": "fan",
-          "seconds": 69,
-          "views": 35,
-          "published": "2018-07-17",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:08.497Z"
-          },
-          "checked": "2026-11-20T10:12:08.497Z"
+          "checked": "2026-12-27T04:25:13.894Z"
         }
       ],
       "video": {
-        "id": "dVySC2UOEgY",
+        "id": "N8XorsUsoL4",
         "kind": "tv",
-        "channel": "Fujitora",
-        "channelId": "UCz95_Vhd1a89cmvOR1Fo5wA",
-        "title": "One Piece Ending 1 -「 Memories 」[VOSTFR]",
-        "source": "fan",
+        "channel": "ONE PIECE Official - ENG",
+        "channelId": "UCwz6BWiifRgjPIVE8QdNEHA",
+        "title": "Ending Theme | memories | Maki Otsuki",
+        "source": "official",
         "seconds": 70,
-        "views": 895375,
-        "published": "2018-06-17",
+        "views": 310076,
+        "published": "2024-09-08",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:12:06.029Z"
+          "checked": "2026-12-27T04:25:13.894Z"
         },
-        "checked": "2026-11-20T10:12:06.029Z"
+        "checked": "2026-12-27T04:25:13.894Z"
       },
-      "flag": "N90B-bMWHR4: fan age/views gate unknown or unmet; XeeR8nG3gac: SD source; N8XorsUsoL4: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "hiroshi-kitadani|we-are",
@@ -3818,70 +3788,52 @@
       "show": "Fullmetal Alchemist",
       "use": "ED",
       "year": 2004,
+      "picked": [
+        "Ql0clwvCQ1c"
+      ],
       "videos": [
         {
-          "id": "rIiDuLK0Z1Y",
-          "kind": "creditless",
-          "channel": "Off Topic Brother",
-          "channelId": "UCnjyX5vUpC4u32BV2nUnqlQ",
-          "title": "Fullmetal Alchemist Ending   04 i Will Creditless, 1080p hd",
-          "source": "fan",
-          "seconds": 90,
-          "views": 462,
-          "published": "2018-04-19",
-          "hd": true,
+          "id": "Ql0clwvCQ1c",
+          "kind": "mv",
+          "channel": "Sony Music (Japan)",
+          "channelId": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+          "title": "Sowelu「I Will」Music Video",
+          "source": "official",
+          "seconds": 254,
+          "views": 46256,
+          "published": "2026-10-01",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1440,
-            "height": 1080,
-            "label": "1080p",
+            "hd": false,
+            "width": 648,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:46.516Z"
+            "checked": "2026-12-27T04:25:16.409Z"
           },
-          "checked": "2026-11-20T10:12:46.516Z"
-        },
-        {
-          "id": "Dz5GKtoEoqA",
-          "kind": "tv",
-          "channel": "анимемузыка",
-          "channelId": "UCHepS8efzwBDBEfRgeRqjAw",
-          "title": "Fullmetal Alchemist Ending (I Will)",
-          "source": "fan",
-          "seconds": 100,
-          "views": 417562,
-          "published": "2016-10-18",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 960,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:48.790Z"
-          },
-          "checked": "2026-11-20T10:12:48.790Z"
+          "checked": "2026-12-27T04:25:16.409Z"
         }
       ],
       "video": {
-        "id": "rIiDuLK0Z1Y",
-        "kind": "creditless",
-        "channel": "Off Topic Brother",
-        "channelId": "UCnjyX5vUpC4u32BV2nUnqlQ",
-        "title": "Fullmetal Alchemist Ending   04 i Will Creditless, 1080p hd",
-        "source": "fan",
-        "seconds": 90,
-        "views": 462,
-        "published": "2018-04-19",
-        "hd": true,
+        "id": "Ql0clwvCQ1c",
+        "kind": "mv",
+        "channel": "Sony Music (Japan)",
+        "channelId": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+        "title": "Sowelu「I Will」Music Video",
+        "source": "official",
+        "seconds": 254,
+        "views": 46256,
+        "published": "2026-10-01",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1440,
-          "height": 1080,
-          "label": "1080p",
+          "hd": false,
+          "width": 648,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:12:46.516Z"
+          "checked": "2026-12-27T04:25:16.409Z"
         },
-        "checked": "2026-11-20T10:12:46.516Z"
+        "checked": "2026-12-27T04:25:16.409Z"
       },
       "flag": null
     },
@@ -3896,72 +3848,54 @@
       "show": "Fullmetal Alchemist",
       "use": "OP",
       "year": 2004,
+      "picked": [
+        "ZmeudwRMrsU"
+      ],
       "videos": [
         {
-          "id": "oPg1J79sgkQ",
-          "kind": "tv",
-          "channel": "CofeMax & Elijah",
-          "channelId": "UCSpSogbvHypJ3K2M6RY8fBA",
-          "title": "Fullmetal Alchemist Opening 4 [Rewrite] - [1080p|60fps]",
-          "source": "fan",
-          "seconds": 99,
-          "views": 1888176,
-          "published": "2016-11-22",
-          "hd": true,
+          "id": "ZmeudwRMrsU",
+          "kind": "mv",
+          "channel": "akgVEVO",
+          "channelId": "UC52_sWDVAOwq5TaaA44kp-A",
+          "title": "ASIAN KUNG-FU GENERATION - Rewrite",
+          "source": "official",
+          "seconds": 227,
+          "views": 45784995,
+          "published": "2012-10-04",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p60",
+            "hd": false,
+            "width": 852,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:51.409Z"
+            "checked": "2026-12-27T04:25:18.922Z"
           },
-          "checked": "2026-11-20T10:12:51.409Z"
-        },
-        {
-          "id": "MkqiRhyGxk8",
-          "kind": "tv",
-          "channel": "Yhamin Polo",
-          "channelId": "UCMbWcQ5mr90ZYUEHO_0tzQQ",
-          "title": "Full Metal Alchemist OP 4 - Rewrite / con introduccion de Edward",
-          "source": "fan",
-          "seconds": 119,
-          "views": 7137,
-          "published": "2019-10-15",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:12:53.772Z"
-          },
-          "checked": "2026-11-20T10:12:53.772Z"
+          "checked": "2026-12-27T04:25:18.922Z"
         }
       ],
       "video": {
-        "id": "oPg1J79sgkQ",
-        "kind": "tv",
-        "channel": "CofeMax & Elijah",
-        "channelId": "UCSpSogbvHypJ3K2M6RY8fBA",
-        "title": "Fullmetal Alchemist Opening 4 [Rewrite] - [1080p|60fps]",
-        "source": "fan",
-        "seconds": 99,
-        "views": 1888176,
-        "published": "2016-11-22",
-        "hd": true,
+        "id": "ZmeudwRMrsU",
+        "kind": "mv",
+        "channel": "akgVEVO",
+        "channelId": "UC52_sWDVAOwq5TaaA44kp-A",
+        "title": "ASIAN KUNG-FU GENERATION - Rewrite",
+        "source": "official",
+        "seconds": 227,
+        "views": 45784995,
+        "published": "2012-10-04",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1920,
-          "height": 1080,
-          "label": "1080p60",
+          "hd": false,
+          "width": 852,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:12:51.409Z"
+          "checked": "2026-12-27T04:25:18.922Z"
         },
-        "checked": "2026-11-20T10:12:51.409Z"
+        "checked": "2026-12-27T04:25:18.922Z"
       },
-      "flag": "VcsSgDulm0I: fan age/views gate unknown or unmet; T2VfMKpmdnI: SD source"
+      "flag": null
     },
     {
       "id": "porno-graffitti|melissa",
@@ -4113,51 +4047,54 @@
       "show": "Kimi ni Todoke",
       "use": "ED",
       "year": 2009,
+      "picked": [
+        "s9GkWPpPx_k"
+      ],
       "videos": [
         {
-          "id": "S8o0xMLJFgQ",
-          "kind": "tv",
-          "channel": "sofiee",
-          "channelId": "UChDYCk0svX6euK2oW1ZRB9w",
-          "title": "Kimi Ni Todoke: Ending 1 (Kataomoi - Chara)",
-          "source": "fan",
-          "seconds": 69,
-          "views": 590,
-          "published": "2020-12-03",
-          "hd": true,
+          "id": "s9GkWPpPx_k",
+          "kind": "mv",
+          "channel": "CharaVEVO",
+          "channelId": "UCxyDE8mXvpLx-Tf9h1GC_yg",
+          "title": "Chara - 片想い",
+          "source": "official",
+          "seconds": 205,
+          "views": 1442037,
+          "published": "2010-11-05",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:13:06.754Z"
+            "checked": "2026-12-27T04:25:21.419Z"
           },
-          "checked": "2026-11-20T10:13:06.754Z"
+          "checked": "2026-12-27T04:25:21.419Z"
         }
       ],
       "video": {
-        "id": "S8o0xMLJFgQ",
-        "kind": "tv",
-        "channel": "sofiee",
-        "channelId": "UChDYCk0svX6euK2oW1ZRB9w",
-        "title": "Kimi Ni Todoke: Ending 1 (Kataomoi - Chara)",
-        "source": "fan",
-        "seconds": 69,
-        "views": 590,
-        "published": "2020-12-03",
-        "hd": true,
+        "id": "s9GkWPpPx_k",
+        "kind": "mv",
+        "channel": "CharaVEVO",
+        "channelId": "UCxyDE8mXvpLx-Tf9h1GC_yg",
+        "title": "Chara - 片想い",
+        "source": "official",
+        "seconds": 205,
+        "views": 1442037,
+        "published": "2010-11-05",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:13:06.754Z"
+          "checked": "2026-12-27T04:25:21.419Z"
         },
-        "checked": "2026-11-20T10:13:06.754Z"
+        "checked": "2026-12-27T04:25:21.419Z"
       },
-      "flag": "OZNSNX9jzbM: fan age/views gate unknown or unmet; SzfziRai8F4: SD source; Vurr59c29Wo: SD source; -yOB0sD00-0: SD source"
+      "flag": null
     },
     {
       "id": "tomofumi-tanizawa|kimi-ni-todoke",
@@ -4171,51 +4108,54 @@
       "show": "Kimi ni Todoke",
       "use": "OP",
       "year": 2009,
+      "picked": [
+        "K0slqS4Qiac"
+      ],
       "videos": [
         {
-          "id": "oDx_KACChSs",
-          "kind": "creditless",
-          "channel": "Prez",
-          "channelId": "UC4_T8vNF3ORQJWlpZGnZu1g",
-          "title": "[4K | 60FPS] Kimi ni Todoke Opening Creditless",
-          "source": "fan",
-          "seconds": 91,
-          "views": 69861,
-          "published": "2022-07-14",
+          "id": "K0slqS4Qiac",
+          "kind": "mv",
+          "channel": "VAP OFFICIAL MUSIC CHANNEL",
+          "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+          "title": "Tomofumi Tanizawa - Kimi ni Todoke [OFFICIAL MUSIC VIDEO]（Anime「Kimi ni Todoke」Opening song）",
+          "source": "official",
+          "seconds": 251,
+          "views": 2832771,
+          "published": "2010-02-23",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:13:08.888Z"
+            "checked": "2026-12-27T04:25:23.916Z"
           },
-          "checked": "2026-11-20T10:13:08.888Z"
+          "checked": "2026-12-27T04:25:23.916Z"
         }
       ],
       "video": {
-        "id": "oDx_KACChSs",
-        "kind": "creditless",
-        "channel": "Prez",
-        "channelId": "UC4_T8vNF3ORQJWlpZGnZu1g",
-        "title": "[4K | 60FPS] Kimi ni Todoke Opening Creditless",
-        "source": "fan",
-        "seconds": 91,
-        "views": 69861,
-        "published": "2022-07-14",
+        "id": "K0slqS4Qiac",
+        "kind": "mv",
+        "channel": "VAP OFFICIAL MUSIC CHANNEL",
+        "channelId": "UCIDd5lVNKs7N0V3dvm1wj2w",
+        "title": "Tomofumi Tanizawa - Kimi ni Todoke [OFFICIAL MUSIC VIDEO]（Anime「Kimi ni Todoke」Opening song）",
+        "source": "official",
+        "seconds": 251,
+        "views": 2832771,
+        "published": "2010-02-23",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:13:08.888Z"
+          "checked": "2026-12-27T04:25:23.916Z"
         },
-        "checked": "2026-11-20T10:13:08.888Z"
+        "checked": "2026-12-27T04:25:23.916Z"
       },
-      "flag": "OZNSNX9jzbM: fan age/views gate unknown or unmet; xKsip3TzJ64: fan age/views gate unknown or unmet; qU1MhsaHrc0: fan age/views gate unknown or unmet; mnIAvx2uL5E: fan age/views gate unknown or unmet; PTzUTMLNqyM: fan age/views gate unknown or unmet; eeDouWRdsvY: fan age/views gate unknown or unmet; sjJzR6ghQ2c: SD source"
+      "flag": null
     },
     {
       "id": "abingdon-boys-school|howling",
@@ -6543,49 +6483,52 @@
       "show": "Ranking of Kings",
       "use": "OP",
       "year": 2021,
+      "picked": [
+        "n0QNaym0jDI"
+      ],
       "videos": [
         {
-          "id": "ArsAONVATwU",
-          "kind": "tv",
-          "channel": "Ani-One Asia",
-          "channelId": "UC0wNSTMWIL3qaorLx0jie6A",
-          "title": "《國王排名》OP「BOY」- King Gnu【Ani-One】",
-          "source": "fan",
-          "seconds": 95,
-          "views": 235851,
-          "published": "2022-01-28",
+          "id": "n0QNaym0jDI",
+          "kind": "mv",
+          "channel": "King Gnu official YouTube channel",
+          "channelId": "UCkB8HnJSDSJ2hkLQFUc-YrQ",
+          "title": "King Gnu - BOY",
+          "source": "official",
+          "seconds": 244,
+          "views": 54127791,
+          "published": "2021-10-14",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
+            "width": 3840,
+            "height": 2160,
+            "label": "2160p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:14:49.140Z"
+            "checked": "2026-12-27T04:25:26.428Z"
           },
-          "checked": "2026-11-20T10:14:49.140Z"
+          "checked": "2026-12-27T04:25:26.428Z"
         }
       ],
       "video": {
-        "id": "ArsAONVATwU",
-        "kind": "tv",
-        "channel": "Ani-One Asia",
-        "channelId": "UC0wNSTMWIL3qaorLx0jie6A",
-        "title": "《國王排名》OP「BOY」- King Gnu【Ani-One】",
-        "source": "fan",
-        "seconds": 95,
-        "views": 235851,
-        "published": "2022-01-28",
+        "id": "n0QNaym0jDI",
+        "kind": "mv",
+        "channel": "King Gnu official YouTube channel",
+        "channelId": "UCkB8HnJSDSJ2hkLQFUc-YrQ",
+        "title": "King Gnu - BOY",
+        "source": "official",
+        "seconds": 244,
+        "views": 54127791,
+        "published": "2021-10-14",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1920,
-          "height": 1080,
-          "label": "1080p",
+          "width": 3840,
+          "height": 2160,
+          "label": "2160p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:14:49.140Z"
+          "checked": "2026-12-27T04:25:26.428Z"
         },
-        "checked": "2026-11-20T10:14:49.140Z"
+        "checked": "2026-12-27T04:25:26.428Z"
       },
       "flag": null
     },
@@ -6700,17 +6643,20 @@
       "show": "Ranking of Kings",
       "use": "ED",
       "year": 2021,
+      "picked": [
+        "Odv-zbpy-Y8"
+      ],
       "videos": [
         {
-          "id": "Z_TutOTMt1M",
-          "kind": "tv",
-          "channel": "Crunchyroll Dubs",
-          "channelId": "UCVi2lI40LetxLBKn-rtWC3A",
-          "title": "Ranking of Kings - Ending Theme - OZ.",
-          "source": "fan",
-          "seconds": 110,
-          "views": 88848,
-          "published": "2021-12-07",
+          "id": "Odv-zbpy-Y8",
+          "kind": "mv",
+          "channel": "yama",
+          "channelId": "UCsN1knelrulUCWXxq3G6mGg",
+          "title": "yama『Oz.』MV",
+          "source": "official",
+          "seconds": 200,
+          "views": 25914044,
+          "published": "2021-10-22",
           "hd": true,
           "quality": {
             "hd": true,
@@ -6718,63 +6664,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:14:59.285Z"
+            "checked": "2026-12-27T04:25:29.009Z"
           },
-          "checked": "2026-11-20T10:14:59.285Z"
-        },
-        {
-          "id": "6GbpwQL7vR0",
-          "kind": "tv",
-          "channel": "Ani-One Asia",
-          "channelId": "UC0wNSTMWIL3qaorLx0jie6A",
-          "title": "《國王排名》ED「Oz.」- yama【Ani-One】",
-          "source": "fan",
-          "seconds": 95,
-          "views": 63177,
-          "published": "2022-01-28",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:15:03.945Z"
-          },
-          "checked": "2026-11-20T10:15:03.945Z"
-        },
-        {
-          "id": "-NBRlJGXX-M",
-          "kind": "tv",
-          "channel": "Seijin Gumi 聖人",
-          "channelId": "UCWYU1fPHOLwi730jg2TwNXw",
-          "title": "『Oz.』 - yama - Ranking of Kings Ending",
-          "source": "fan",
-          "seconds": 102,
-          "views": 95,
-          "published": "2023-01-04",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:15:06.835Z"
-          },
-          "checked": "2026-11-20T10:15:06.835Z"
+          "checked": "2026-12-27T04:25:29.009Z"
         }
       ],
       "video": {
-        "id": "Z_TutOTMt1M",
-        "kind": "tv",
-        "channel": "Crunchyroll Dubs",
-        "channelId": "UCVi2lI40LetxLBKn-rtWC3A",
-        "title": "Ranking of Kings - Ending Theme - OZ.",
-        "source": "fan",
-        "seconds": 110,
-        "views": 88848,
-        "published": "2021-12-07",
+        "id": "Odv-zbpy-Y8",
+        "kind": "mv",
+        "channel": "yama",
+        "channelId": "UCsN1knelrulUCWXxq3G6mGg",
+        "title": "yama『Oz.』MV",
+        "source": "official",
+        "seconds": 200,
+        "views": 25914044,
+        "published": "2021-10-22",
         "hd": true,
         "quality": {
           "hd": true,
@@ -6782,9 +6686,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:14:59.285Z"
+          "checked": "2026-12-27T04:25:29.009Z"
         },
-        "checked": "2026-11-20T10:14:59.285Z"
+        "checked": "2026-12-27T04:25:29.009Z"
       },
       "flag": null
     },
@@ -8003,49 +7907,52 @@
       "show": "Liz and the Blue Bird",
       "use": "ED",
       "year": 2018,
+      "picked": [
+        "f8D9-sa2piI"
+      ],
       "videos": [
         {
-          "id": "PvLMUIgOTS4",
-          "kind": "tv",
-          "channel": "Polariz",
-          "channelId": "UCZN0tKKZ-sTdIgBpE-Aam6Q",
-          "title": "Songbirds -Homecomings- Ost.Hibike! Euphonium Movie: Liz and the Blue Bird Ending [Thai sub]",
-          "source": "fan",
-          "seconds": 131,
-          "views": 2733,
-          "published": "2019-03-19",
+          "id": "f8D9-sa2piI",
+          "kind": "mv",
+          "channel": "SECONDROYALTV",
+          "channelId": "UCR_aUq15iHtbFHaqhJ_WWZA",
+          "title": "Homecomings - Songbirds（Official Music Video）",
+          "source": "official",
+          "seconds": 340,
+          "views": 848734,
+          "published": "2018-04-25",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:17.902Z"
+            "checked": "2026-12-27T04:25:31.442Z"
           },
-          "checked": "2026-11-20T10:16:17.902Z"
+          "checked": "2026-12-27T04:25:31.442Z"
         }
       ],
       "video": {
-        "id": "PvLMUIgOTS4",
-        "kind": "tv",
-        "channel": "Polariz",
-        "channelId": "UCZN0tKKZ-sTdIgBpE-Aam6Q",
-        "title": "Songbirds -Homecomings- Ost.Hibike! Euphonium Movie: Liz and the Blue Bird Ending [Thai sub]",
-        "source": "fan",
-        "seconds": 131,
-        "views": 2733,
-        "published": "2019-03-19",
+        "id": "f8D9-sa2piI",
+        "kind": "mv",
+        "channel": "SECONDROYALTV",
+        "channelId": "UCR_aUq15iHtbFHaqhJ_WWZA",
+        "title": "Homecomings - Songbirds（Official Music Video）",
+        "source": "official",
+        "seconds": 340,
+        "views": 848734,
+        "published": "2018-04-25",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:16:17.902Z"
+          "checked": "2026-12-27T04:25:31.442Z"
         },
-        "checked": "2026-11-20T10:16:17.902Z"
+        "checked": "2026-12-27T04:25:31.442Z"
       },
       "flag": null
     },
@@ -8310,38 +8217,20 @@
       "show": "Love Live! Sunshine!!",
       "use": "OP",
       "year": 2016,
+      "picked": [
+        "mO20a-BFIbA"
+      ],
       "videos": [
         {
-          "id": "rwqpA0v9H54",
-          "kind": "tv",
-          "channel": "AqoursIn4K",
-          "channelId": "UCR-JP4ToqMhRm19CmwZ_6ig",
-          "title": "4K Love Live! Sunshine!! - S1 Opening / Aozora Jumping Heart",
-          "source": "fan",
-          "seconds": 94,
-          "views": 1020,
-          "published": "2022-03-24",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:22.511Z"
-          },
-          "checked": "2026-11-20T10:16:22.511Z"
-        },
-        {
-          "id": "E3Gl4h7SxmQ",
-          "kind": "tv",
-          "channel": "natsuki",
-          "channelId": "UCGRoxAmdUPGu5bzj6G10Brw",
-          "title": "ラブライブ！サンシャイン！！ (Love Live! Sunshine!!) - OP - 青空Jumping Heart (Aozora Jumping Heart) [HD]",
-          "source": "fan",
-          "seconds": 90,
-          "views": 279042,
-          "published": "2016-07-02",
+          "id": "mO20a-BFIbA",
+          "kind": "mv",
+          "channel": "(Love Live! series)ラブライブ！シリーズ公式チャンネル",
+          "channelId": "UCTkyJbRhal4voLZxmdRSssQ",
+          "title": "【スクスタ】Aqours『青空Jumping Heart』MV",
+          "source": "official",
+          "seconds": 122,
+          "views": 399181,
+          "published": "2020-08-14",
           "hd": true,
           "quality": {
             "hd": true,
@@ -8349,54 +8238,33 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:25.165Z"
+            "checked": "2026-12-27T04:25:34.085Z"
           },
-          "checked": "2026-11-20T10:16:25.165Z"
-        },
-        {
-          "id": "V0QVDaxZeqU",
-          "kind": "tv",
-          "channel": "dookie",
-          "channelId": "UCo0J2vRATRPkqJ79FPBnAMw",
-          "title": "青空Jumping Heart (Aozora Jumping Heart) - Love Live! Sunshine!! Opening [TV Size]",
-          "source": "fan",
-          "seconds": 93,
-          "views": 856,
-          "published": "2020-07-10",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:27.858Z"
-          },
-          "checked": "2026-11-20T10:16:27.858Z"
+          "checked": "2026-12-27T04:25:34.085Z"
         }
       ],
       "video": {
-        "id": "rwqpA0v9H54",
-        "kind": "tv",
-        "channel": "AqoursIn4K",
-        "channelId": "UCR-JP4ToqMhRm19CmwZ_6ig",
-        "title": "4K Love Live! Sunshine!! - S1 Opening / Aozora Jumping Heart",
-        "source": "fan",
-        "seconds": 94,
-        "views": 1020,
-        "published": "2022-03-24",
+        "id": "mO20a-BFIbA",
+        "kind": "mv",
+        "channel": "(Love Live! series)ラブライブ！シリーズ公式チャンネル",
+        "channelId": "UCTkyJbRhal4voLZxmdRSssQ",
+        "title": "【スクスタ】Aqours『青空Jumping Heart』MV",
+        "source": "official",
+        "seconds": 122,
+        "views": 399181,
+        "published": "2020-08-14",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:16:22.511Z"
+          "checked": "2026-12-27T04:25:34.085Z"
         },
-        "checked": "2026-11-20T10:16:22.511Z"
+        "checked": "2026-12-27T04:25:34.085Z"
       },
-      "flag": "KXfnAEDhXnM: SD source"
+      "flag": null
     },
     {
       "id": "765pro-allstars|ready",
@@ -8864,17 +8732,20 @@
       "show": "Uta no Prince-sama",
       "use": "ED",
       "year": 2011,
+      "picked": [
+        "mwq9LRdXi3w"
+      ],
       "videos": [
         {
-          "id": "FL8ZOOCFJXg",
-          "kind": "tv",
-          "channel": "Ronita",
-          "channelId": "UCrDUiHkt1vJzxKqZLLdo_OA",
-          "title": "Uta No Prince Sama! Maji LOVE 1000% - Ending + Download Link",
-          "source": "fan",
-          "seconds": 103,
-          "views": 9702,
-          "published": "2011-07-27",
+          "id": "mwq9LRdXi3w",
+          "kind": "mv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "「マジLOVE1000%」ノンテロップバージョン",
+          "source": "official",
+          "seconds": 140,
+          "views": 4040962,
+          "published": "2021-12-21",
           "hd": true,
           "quality": {
             "hd": true,
@@ -8882,21 +8753,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:50.422Z"
+            "checked": "2026-12-27T04:25:36.510Z"
           },
-          "checked": "2026-11-20T10:16:50.422Z"
+          "checked": "2026-12-27T04:25:36.510Z"
         }
       ],
       "video": {
-        "id": "FL8ZOOCFJXg",
-        "kind": "tv",
-        "channel": "Ronita",
-        "channelId": "UCrDUiHkt1vJzxKqZLLdo_OA",
-        "title": "Uta No Prince Sama! Maji LOVE 1000% - Ending + Download Link",
-        "source": "fan",
-        "seconds": 103,
-        "views": 9702,
-        "published": "2011-07-27",
+        "id": "mwq9LRdXi3w",
+        "kind": "mv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "「マジLOVE1000%」ノンテロップバージョン",
+        "source": "official",
+        "seconds": 140,
+        "views": 4040962,
+        "published": "2021-12-21",
         "hd": true,
         "quality": {
           "hd": true,
@@ -8904,9 +8775,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:16:50.422Z"
+          "checked": "2026-12-27T04:25:36.510Z"
         },
-        "checked": "2026-11-20T10:16:50.422Z"
+        "checked": "2026-12-27T04:25:36.510Z"
       },
       "flag": null
     },
@@ -8922,49 +8793,52 @@
       "show": "Fireworks, Should We See It from the Side or the Bottom?",
       "use": "ED",
       "year": 2017,
+      "picked": [
+        "-tKVN2mAKRI"
+      ],
       "videos": [
         {
-          "id": "lrvxNEz27Jg",
-          "kind": "tv",
-          "channel": "Cinema Cat",
-          "channelId": "UCXGUBDiKiGX_loyu130Oibw",
-          "title": "Uchiage Hanabi | Anime Movie | Ending Scene",
-          "source": "fan",
-          "seconds": 76,
-          "views": 1629,
-          "published": "2018-12-22",
+          "id": "-tKVN2mAKRI",
+          "kind": "mv",
+          "channel": "daoko_jp",
+          "channelId": "UCIzc1_X3OAFquArF3EOVeWw",
+          "title": "DAOKO × 米津玄師『打上花火』MUSIC VIDEO",
+          "source": "official",
+          "seconds": 293,
+          "views": 755161704,
+          "published": "2017-08-09",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:16:52.636Z"
+            "checked": "2026-12-27T02:45:47.798Z"
           },
-          "checked": "2026-11-20T10:16:52.636Z"
+          "checked": "2026-12-27T02:45:47.798Z"
         }
       ],
       "video": {
-        "id": "lrvxNEz27Jg",
-        "kind": "tv",
-        "channel": "Cinema Cat",
-        "channelId": "UCXGUBDiKiGX_loyu130Oibw",
-        "title": "Uchiage Hanabi | Anime Movie | Ending Scene",
-        "source": "fan",
-        "seconds": 76,
-        "views": 1629,
-        "published": "2018-12-22",
+        "id": "-tKVN2mAKRI",
+        "kind": "mv",
+        "channel": "daoko_jp",
+        "channelId": "UCIzc1_X3OAFquArF3EOVeWw",
+        "title": "DAOKO × 米津玄師『打上花火』MUSIC VIDEO",
+        "source": "official",
+        "seconds": 293,
+        "views": 755161704,
+        "published": "2017-08-09",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:16:52.636Z"
+          "checked": "2026-12-27T02:45:47.798Z"
         },
-        "checked": "2026-11-20T10:16:52.636Z"
+        "checked": "2026-12-27T02:45:47.798Z"
       },
       "flag": null
     },
@@ -9225,17 +9099,20 @@
       "show": "Detective Conan",
       "use": "ED",
       "year": 2000,
+      "picked": [
+        "DZvDz6YdnP4"
+      ],
       "videos": [
         {
-          "id": "CyZmUI5oFPo",
-          "kind": "tv",
-          "channel": "Anymost",
-          "channelId": "UCB3WKYI3yAo4PRSvu-vy4Eg",
-          "title": "Detective Conan ED 9 - Secret of my heart",
-          "source": "fan",
-          "seconds": 84,
-          "views": 66164,
-          "published": "2021-04-08",
+          "id": "DZvDz6YdnP4",
+          "kind": "creditless",
+          "channel": "【アニメ】名探偵コナン公式",
+          "channelId": "UCvPA5InlbO2NCV8uFNMVBew",
+          "title": "『名探偵コナン』ノンクレジットED　倉木麻衣/Secret of my heart　【倉木麻衣×『名探偵コナン』主題歌30曲記念】",
+          "source": "official",
+          "seconds": 85,
+          "views": 812446,
+          "published": "2026-09-27",
           "hd": true,
           "quality": {
             "hd": true,
@@ -9243,21 +9120,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:02.774Z"
+            "checked": "2026-12-27T02:45:49.939Z"
           },
-          "checked": "2026-11-20T10:17:02.774Z"
+          "checked": "2026-12-27T02:45:49.939Z"
         }
       ],
       "video": {
-        "id": "CyZmUI5oFPo",
-        "kind": "tv",
-        "channel": "Anymost",
-        "channelId": "UCB3WKYI3yAo4PRSvu-vy4Eg",
-        "title": "Detective Conan ED 9 - Secret of my heart",
-        "source": "fan",
-        "seconds": 84,
-        "views": 66164,
-        "published": "2021-04-08",
+        "id": "DZvDz6YdnP4",
+        "kind": "creditless",
+        "channel": "【アニメ】名探偵コナン公式",
+        "channelId": "UCvPA5InlbO2NCV8uFNMVBew",
+        "title": "『名探偵コナン』ノンクレジットED　倉木麻衣/Secret of my heart　【倉木麻衣×『名探偵コナン』主題歌30曲記念】",
+        "source": "official",
+        "seconds": 85,
+        "views": 812446,
+        "published": "2026-09-27",
         "hd": true,
         "quality": {
           "hd": true,
@@ -9265,11 +9142,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:02.774Z"
+          "checked": "2026-12-27T02:45:49.939Z"
         },
-        "checked": "2026-11-20T10:17:02.774Z"
+        "checked": "2026-12-27T02:45:49.939Z"
       },
-      "flag": "DZvDz6YdnP4: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "kohmi-hirose|groovy",
@@ -9646,114 +9523,54 @@
       "show": "FLCL",
       "use": "ED",
       "year": 2000,
+      "picked": [
+        "K4_Qzx-E2LQ"
+      ],
       "videos": [
         {
-          "id": "1jD6_NjzZpI",
-          "kind": "creditless",
-          "channel": "main rouge",
-          "channelId": "UC9ul5SAz_IoiBZ3-s8TskzQ",
-          "title": "FLCL (フリクリ) Creditless Ending [HD] // Ride on shooting star - [the pillows]",
-          "source": "fan",
-          "seconds": 144,
-          "views": 12849,
-          "published": "2020-05-31",
-          "hd": true,
+          "id": "K4_Qzx-E2LQ",
+          "kind": "mv",
+          "channel": "KING RECORDS",
+          "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+          "title": "Ride on shooting star／the pillows",
+          "source": "official",
+          "seconds": 149,
+          "views": 5597757,
+          "published": "2011-01-20",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1440,
-            "height": 1080,
-            "label": "1080p",
+            "hd": false,
+            "width": 640,
+            "height": 352,
+            "label": "360p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:27.876Z"
+            "checked": "2026-12-27T04:25:38.981Z"
           },
-          "checked": "2026-11-20T10:17:27.876Z"
-        },
-        {
-          "id": "ffJbd8bX4Zc",
-          "kind": "tv",
-          "channel": "RunnyEye",
-          "channelId": "UCN43zrHzzHrbl4RrDMb9h-Q",
-          "title": "FLCL (NC - ED - 4K) \"Ride on Shooting Star\"",
-          "source": "fan",
-          "seconds": 142,
-          "views": 531,
-          "published": "2023-05-30",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:30.311Z"
-          },
-          "checked": "2026-11-20T10:17:30.311Z"
-        },
-        {
-          "id": "GshcF6fbvTY",
-          "kind": "tv",
-          "channel": "我 mia ೃ",
-          "channelId": "UC0QMTr42iHD9NmexxbhGqqQ",
-          "title": "[FLCL ENDING] The Pillows - Ride On Shooting Star 彡 traducción al español",
-          "source": "fan",
-          "seconds": 138,
-          "views": 101026,
-          "published": "2020-05-12",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1440,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:32.838Z"
-          },
-          "checked": "2026-11-20T10:17:32.838Z"
-        },
-        {
-          "id": "tdjNcgdnRyk",
-          "kind": "tv",
-          "channel": "Sharikobe",
-          "channelId": "UCtUARGmxlD9d8SF2ktGcFyg",
-          "title": "FLCL ED - Ride on Shooting Star by The Pillows",
-          "source": "fan",
-          "seconds": 141,
-          "views": 391296,
-          "published": "2017-06-04",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 960,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:35.454Z"
-          },
-          "checked": "2026-11-20T10:17:35.454Z"
+          "checked": "2026-12-27T04:25:38.981Z"
         }
       ],
       "video": {
-        "id": "1jD6_NjzZpI",
-        "kind": "creditless",
-        "channel": "main rouge",
-        "channelId": "UC9ul5SAz_IoiBZ3-s8TskzQ",
-        "title": "FLCL (フリクリ) Creditless Ending [HD] // Ride on shooting star - [the pillows]",
-        "source": "fan",
-        "seconds": 144,
-        "views": 12849,
-        "published": "2020-05-31",
-        "hd": true,
+        "id": "K4_Qzx-E2LQ",
+        "kind": "mv",
+        "channel": "KING RECORDS",
+        "channelId": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+        "title": "Ride on shooting star／the pillows",
+        "source": "official",
+        "seconds": 149,
+        "views": 5597757,
+        "published": "2011-01-20",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1440,
-          "height": 1080,
-          "label": "1080p",
+          "hd": false,
+          "width": 640,
+          "height": 352,
+          "label": "360p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:27.876Z"
+          "checked": "2026-12-27T04:25:38.981Z"
         },
-        "checked": "2026-11-20T10:17:27.876Z"
+        "checked": "2026-12-27T04:25:38.981Z"
       },
-      "flag": "Gz4HGUONyGQ: SD source; igvTVu2D1iw: SD source"
+      "flag": null
     },
     {
       "id": "the-pillows|little-busters",
@@ -9851,51 +9668,54 @@
       "show": "Fafner in the Azure",
       "use": "OP",
       "year": 2004,
+      "picked": [
+        "TSJLrHRuZVc"
+      ],
       "videos": [
         {
-          "id": "XTfLTwL2chI",
-          "kind": "tv",
-          "channel": "Toma",
-          "channelId": "UCgbeMWRRYSsTlo2I3b8Bjog",
-          "title": "Shangri-la Fafner in The Azure Dead Aggressor OP (HD)",
-          "source": "fan",
-          "seconds": 89,
-          "views": 378673,
-          "published": "2022-02-02",
+          "id": "TSJLrHRuZVc",
+          "kind": "mv",
+          "channel": "angela Official Channel",
+          "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+          "title": "angela「Shangri-La」Music Clip",
+          "source": "official",
+          "seconds": 277,
+          "views": 3632286,
+          "published": "2019-09-29",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 960,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:40.367Z"
+            "checked": "2026-12-27T04:25:41.529Z"
           },
-          "checked": "2026-11-20T10:17:40.367Z"
+          "checked": "2026-12-27T04:25:41.529Z"
         }
       ],
       "video": {
-        "id": "XTfLTwL2chI",
-        "kind": "tv",
-        "channel": "Toma",
-        "channelId": "UCgbeMWRRYSsTlo2I3b8Bjog",
-        "title": "Shangri-la Fafner in The Azure Dead Aggressor OP (HD)",
-        "source": "fan",
-        "seconds": 89,
-        "views": 378673,
-        "published": "2022-02-02",
+        "id": "TSJLrHRuZVc",
+        "kind": "mv",
+        "channel": "angela Official Channel",
+        "channelId": "UCziN0SyXTx509xX3-s1gK4A",
+        "title": "angela「Shangri-La」Music Clip",
+        "source": "official",
+        "seconds": 277,
+        "views": 3632286,
+        "published": "2019-09-29",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 960,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:40.367Z"
+          "checked": "2026-12-27T04:25:41.529Z"
         },
-        "checked": "2026-11-20T10:17:40.367Z"
+        "checked": "2026-12-27T04:25:41.529Z"
       },
-      "flag": "MSDygYZWP2E: fan age/views gate unknown or unmet; ENS4gq1ElZQ: fan age/views gate unknown or unmet; EXil8hmTM-Y: SD source"
+      "flag": null
     },
     {
       "id": "angela|asu-e-no-brilliant-road",
@@ -10026,51 +9846,54 @@
       "show": "Kannazuki no Miko",
       "use": "OP",
       "year": 2004,
+      "picked": [
+        "L-wxvPNxusc"
+      ],
       "videos": [
         {
-          "id": "6Hln_3v6E0k",
+          "id": "L-wxvPNxusc",
           "kind": "tv",
-          "channel": "Shooting Star Max",
-          "channelId": "UCSvWFLtpKjfXaWZv05NqWig",
-          "title": "Re-Sublimity [Kannazuki no Miko OP] - FullHD 1080p",
-          "source": "fan",
-          "seconds": 93,
-          "views": 159756,
-          "published": "2011-06-17",
-          "hd": true,
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ「神無月の巫女」OP映像（Re-sublimity／KOTOKO）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 90,
+          "views": 1192957,
+          "published": "2022-11-23",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:50.387Z"
+            "checked": "2026-12-27T02:45:52.449Z"
           },
-          "checked": "2026-11-20T10:17:50.387Z"
+          "checked": "2026-12-27T02:45:52.449Z"
         }
       ],
       "video": {
-        "id": "6Hln_3v6E0k",
+        "id": "L-wxvPNxusc",
         "kind": "tv",
-        "channel": "Shooting Star Max",
-        "channelId": "UCSvWFLtpKjfXaWZv05NqWig",
-        "title": "Re-Sublimity [Kannazuki no Miko OP] - FullHD 1080p",
-        "source": "fan",
-        "seconds": 93,
-        "views": 159756,
-        "published": "2011-06-17",
-        "hd": true,
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ「神無月の巫女」OP映像（Re-sublimity／KOTOKO）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 90,
+        "views": 1192957,
+        "published": "2022-11-23",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1920,
-          "height": 1080,
-          "label": "1080p",
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:50.387Z"
+          "checked": "2026-12-27T02:45:52.449Z"
         },
-        "checked": "2026-11-20T10:17:50.387Z"
+        "checked": "2026-12-27T02:45:52.449Z"
       },
-      "flag": "UEWRujtQsZ8: SD source; 7WpG7a1ikGo: SD source"
+      "flag": null
     },
     {
       "id": "kotoko|being",
@@ -10144,51 +9967,54 @@
       "show": "Bleach",
       "use": "OP",
       "year": 2006,
+      "picked": [
+        "km1CEwOaXsg"
+      ],
       "videos": [
         {
-          "id": "UkdbbMMjpT8",
+          "id": "km1CEwOaXsg",
           "kind": "tv",
-          "channel": "AkaMugiwara",
-          "channelId": "UCFWL7SOj2x9_B2rcZ0fGbrA",
-          "title": "Bleach Opening 3 [HD - Ichirin No Hana]",
-          "source": "fan",
-          "seconds": 92,
-          "views": 3570602,
-          "published": "2013-10-15",
+          "channel": "『BLEACH』アニメ公式チャンネル",
+          "channelId": "UCwR6z7fsMpHPjypxQxMYAjw",
+          "title": "【期間限定】TVアニメ『BLEACH』OP映像｜「一輪の花」HIGH and MIGHTY COLOR",
+          "source": "official",
+          "seconds": 96,
+          "views": 837379,
+          "published": "2026-03-02",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:52.901Z"
+            "checked": "2026-12-27T02:45:54.987Z"
           },
-          "checked": "2026-11-20T10:17:52.901Z"
+          "checked": "2026-12-27T02:45:54.987Z"
         }
       ],
       "video": {
-        "id": "UkdbbMMjpT8",
+        "id": "km1CEwOaXsg",
         "kind": "tv",
-        "channel": "AkaMugiwara",
-        "channelId": "UCFWL7SOj2x9_B2rcZ0fGbrA",
-        "title": "Bleach Opening 3 [HD - Ichirin No Hana]",
-        "source": "fan",
-        "seconds": 92,
-        "views": 3570602,
-        "published": "2013-10-15",
+        "channel": "『BLEACH』アニメ公式チャンネル",
+        "channelId": "UCwR6z7fsMpHPjypxQxMYAjw",
+        "title": "【期間限定】TVアニメ『BLEACH』OP映像｜「一輪の花」HIGH and MIGHTY COLOR",
+        "source": "official",
+        "seconds": 96,
+        "views": 837379,
+        "published": "2026-03-02",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:52.901Z"
+          "checked": "2026-12-27T02:45:54.987Z"
         },
-        "checked": "2026-11-20T10:17:52.901Z"
+        "checked": "2026-12-27T02:45:54.987Z"
       },
-      "flag": "25b4GC1QjUE: SD source; km1CEwOaXsg: fan age/views gate unknown or unmet; E8C1Us39abo: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "orange-range|asterisk",
@@ -10257,17 +10083,20 @@
       "show": "Bleach",
       "use": "ED",
       "year": 2004,
+      "picked": [
+        "LIZOJwuG12U"
+      ],
       "videos": [
         {
-          "id": "1OxPvSbp7XA",
+          "id": "LIZOJwuG12U",
           "kind": "tv",
-          "channel": "R\\OSE",
-          "channelId": "UCLpNX_biWj0dz1BIhAVR0wg",
-          "title": "Bleach - Ending 1 (\"Life is Like a Boat\" - Rie Fu)",
-          "source": "fan",
-          "seconds": 61,
-          "views": 27736,
-          "published": "2023-02-04",
+          "channel": "『BLEACH』アニメ公式チャンネル",
+          "channelId": "UCwR6z7fsMpHPjypxQxMYAjw",
+          "title": "【期間限定】TVアニメ『BLEACH』ED映像｜「Life is Like a Boat」Rie fu",
+          "source": "official",
+          "seconds": 64,
+          "views": 345909,
+          "published": "2026-01-27",
           "hd": true,
           "quality": {
             "hd": true,
@@ -10275,21 +10104,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:17:57.921Z"
+            "checked": "2026-12-27T02:45:57.516Z"
           },
-          "checked": "2026-11-20T10:17:57.921Z"
+          "checked": "2026-12-27T02:45:57.516Z"
         }
       ],
       "video": {
-        "id": "1OxPvSbp7XA",
+        "id": "LIZOJwuG12U",
         "kind": "tv",
-        "channel": "R\\OSE",
-        "channelId": "UCLpNX_biWj0dz1BIhAVR0wg",
-        "title": "Bleach - Ending 1 (\"Life is Like a Boat\" - Rie Fu)",
-        "source": "fan",
-        "seconds": 61,
-        "views": 27736,
-        "published": "2023-02-04",
+        "channel": "『BLEACH』アニメ公式チャンネル",
+        "channelId": "UCwR6z7fsMpHPjypxQxMYAjw",
+        "title": "【期間限定】TVアニメ『BLEACH』ED映像｜「Life is Like a Boat」Rie fu",
+        "source": "official",
+        "seconds": 64,
+        "views": 345909,
+        "published": "2026-01-27",
         "hd": true,
         "quality": {
           "hd": true,
@@ -10297,11 +10126,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:17:57.921Z"
+          "checked": "2026-12-27T02:45:57.516Z"
         },
-        "checked": "2026-11-20T10:17:57.921Z"
+        "checked": "2026-12-27T02:45:57.516Z"
       },
-      "flag": "LIZOJwuG12U: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "ikimono-gakari|blue-bird",
@@ -10483,51 +10312,54 @@
       "show": "Chobits",
       "use": "ED",
       "year": 2002,
+      "picked": [
+        "-1giebmusN8"
+      ],
       "videos": [
         {
-          "id": "MIyJmoe82dU",
-          "kind": "creditless",
-          "channel": "Sera Mun Doremi",
-          "channelId": "UC39hWhySSQjfeSrnSzVFaQA",
-          "title": "Chobits Ending 2 HD 720p Creditless [Ningyo Hime]",
-          "source": "fan",
-          "seconds": 92,
-          "views": 42782,
-          "published": "2016-01-13",
+          "id": "-1giebmusN8",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ「ちょびっツ」後期ED映像（ニンギョヒメ／田中理恵）【NBC Anime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 90,
+          "views": 38154,
+          "published": "2022-12-25",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:18:05.436Z"
+            "checked": "2026-12-27T04:25:43.985Z"
           },
-          "checked": "2026-11-20T10:18:05.436Z"
+          "checked": "2026-12-27T04:25:43.985Z"
         }
       ],
       "video": {
-        "id": "MIyJmoe82dU",
-        "kind": "creditless",
-        "channel": "Sera Mun Doremi",
-        "channelId": "UC39hWhySSQjfeSrnSzVFaQA",
-        "title": "Chobits Ending 2 HD 720p Creditless [Ningyo Hime]",
-        "source": "fan",
-        "seconds": 92,
-        "views": 42782,
-        "published": "2016-01-13",
+        "id": "-1giebmusN8",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ「ちょびっツ」後期ED映像（ニンギョヒメ／田中理恵）【NBC Anime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 90,
+        "views": 38154,
+        "published": "2022-12-25",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:18:05.436Z"
+          "checked": "2026-12-27T04:25:43.985Z"
         },
-        "checked": "2026-11-20T10:18:05.436Z"
+        "checked": "2026-12-27T04:25:43.985Z"
       },
-      "flag": "_zRtIiiT65U: SD source; fRdxcs4MpVI: SD source; 2E46FilizX0: SD source"
+      "flag": null
     },
     {
       "id": "round-table-feat-nino|let-me-be-with-you",
@@ -10820,49 +10652,52 @@
       "show": "Gintama",
       "use": "OP",
       "year": 2008,
+      "picked": [
+        "n5TG3Fxzft0"
+      ],
       "videos": [
         {
-          "id": "gHgWG5taBEs",
-          "kind": "tv",
-          "channel": "Nicolasblood",
-          "channelId": "UC1nbQw3UDhbOiSA-EoNiUgg",
-          "title": "Gintama - Opening 5 | Donten",
-          "source": "fan",
-          "seconds": 85,
-          "views": 58,
-          "published": "2022-08-27",
-          "hd": true,
+          "id": "n5TG3Fxzft0",
+          "kind": "mv",
+          "channel": "DOES Official YouTube Channel",
+          "channelId": "UCjSsSGzjT8DGXyxAjNmHvVA",
+          "title": "DOES　『「曇天」（テレビ東京系アニメ「銀魂」オープニングテーマ）』",
+          "source": "official",
+          "seconds": 208,
+          "views": 36155435,
+          "published": "2014-08-06",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "hd": false,
+            "width": 852,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:18:20.686Z"
+            "checked": "2026-12-27T04:25:46.709Z"
           },
-          "checked": "2026-11-20T10:18:20.686Z"
+          "checked": "2026-12-27T04:25:46.709Z"
         }
       ],
       "video": {
-        "id": "gHgWG5taBEs",
-        "kind": "tv",
-        "channel": "Nicolasblood",
-        "channelId": "UC1nbQw3UDhbOiSA-EoNiUgg",
-        "title": "Gintama - Opening 5 | Donten",
-        "source": "fan",
-        "seconds": 85,
-        "views": 58,
-        "published": "2022-08-27",
-        "hd": true,
+        "id": "n5TG3Fxzft0",
+        "kind": "mv",
+        "channel": "DOES Official YouTube Channel",
+        "channelId": "UCjSsSGzjT8DGXyxAjNmHvVA",
+        "title": "DOES　『「曇天」（テレビ東京系アニメ「銀魂」オープニングテーマ）』",
+        "source": "official",
+        "seconds": 208,
+        "views": 36155435,
+        "published": "2014-08-06",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "hd": false,
+          "width": 852,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:18:20.686Z"
+          "checked": "2026-12-27T04:25:46.709Z"
         },
-        "checked": "2026-11-20T10:18:20.686Z"
+        "checked": "2026-12-27T04:25:46.709Z"
       },
       "flag": null
     },
@@ -10879,49 +10714,52 @@
       "show": "Gintama",
       "use": "ED",
       "year": 2011,
+      "picked": [
+        "KpM6xNAgRoI"
+      ],
       "videos": [
         {
-          "id": "2FNnbxQKgTg",
-          "kind": "tv",
-          "channel": "Zenon Excellion",
-          "channelId": "UCpXuAd_1GwT8ZYIQsyNo2yw",
-          "title": "[Gintama Ending 17] SPYAIR - Samurai Heart (Some Like it Hot)",
-          "source": "fan",
-          "seconds": 90,
-          "views": 44492,
-          "published": "2017-02-19",
-          "hd": true,
+          "id": "KpM6xNAgRoI",
+          "kind": "mv",
+          "channel": "SPYAIR Official YouTube Channel",
+          "channelId": "UCvkOJJ9uFi9hto95bD3XO7Q",
+          "title": "SPYAIR『サムライハート(Some Like It Hot!!)』",
+          "source": "official",
+          "seconds": 215,
+          "views": 46378877,
+          "published": "2012-06-07",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:18:22.903Z"
+            "checked": "2026-12-27T04:25:49.495Z"
           },
-          "checked": "2026-11-20T10:18:22.903Z"
+          "checked": "2026-12-27T04:25:49.495Z"
         }
       ],
       "video": {
-        "id": "2FNnbxQKgTg",
-        "kind": "tv",
-        "channel": "Zenon Excellion",
-        "channelId": "UCpXuAd_1GwT8ZYIQsyNo2yw",
-        "title": "[Gintama Ending 17] SPYAIR - Samurai Heart (Some Like it Hot)",
-        "source": "fan",
-        "seconds": 90,
-        "views": 44492,
-        "published": "2017-02-19",
-        "hd": true,
+        "id": "KpM6xNAgRoI",
+        "kind": "mv",
+        "channel": "SPYAIR Official YouTube Channel",
+        "channelId": "UCvkOJJ9uFi9hto95bD3XO7Q",
+        "title": "SPYAIR『サムライハート(Some Like It Hot!!)』",
+        "source": "official",
+        "seconds": 215,
+        "views": 46378877,
+        "published": "2012-06-07",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:18:22.903Z"
+          "checked": "2026-12-27T04:25:49.495Z"
         },
-        "checked": "2026-11-20T10:18:22.903Z"
+        "checked": "2026-12-27T04:25:49.495Z"
       },
       "flag": null
     },
@@ -11481,17 +11319,20 @@
       "show": "Air",
       "use": "OP",
       "year": 2005,
+      "picked": [
+        "vrOcqetSVEs"
+      ],
       "videos": [
         {
-          "id": "vEecO8aqlsY",
-          "kind": "tv",
-          "channel": "Wolfgand L. L. Huarhua",
-          "channelId": "UCHHeGvzGNt1CYQ2P5Ij5QCw",
-          "title": "Air TV - Opening - Tori no Uta - 720p HD",
-          "source": "fan",
-          "seconds": 104,
-          "views": 20511,
-          "published": "2010-09-26",
+          "id": "vrOcqetSVEs",
+          "kind": "mv",
+          "channel": "ビジュアルアーツ【公式】",
+          "channelId": "UCp1Pg6NVz7c3uVfpphEn6Og",
+          "title": "Key『AIR』オープニングムービー｜Lia「鳥の詩」",
+          "source": "official",
+          "seconds": 197,
+          "views": 1468256,
+          "published": "2016-08-01",
           "hd": true,
           "quality": {
             "hd": true,
@@ -11499,21 +11340,21 @@
             "height": 720,
             "label": "720p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:18:58.204Z"
+            "checked": "2026-12-27T02:46:00.015Z"
           },
-          "checked": "2026-11-20T10:18:58.204Z"
+          "checked": "2026-12-27T02:46:00.015Z"
         }
       ],
       "video": {
-        "id": "vEecO8aqlsY",
-        "kind": "tv",
-        "channel": "Wolfgand L. L. Huarhua",
-        "channelId": "UCHHeGvzGNt1CYQ2P5Ij5QCw",
-        "title": "Air TV - Opening - Tori no Uta - 720p HD",
-        "source": "fan",
-        "seconds": 104,
-        "views": 20511,
-        "published": "2010-09-26",
+        "id": "vrOcqetSVEs",
+        "kind": "mv",
+        "channel": "ビジュアルアーツ【公式】",
+        "channelId": "UCp1Pg6NVz7c3uVfpphEn6Og",
+        "title": "Key『AIR』オープニングムービー｜Lia「鳥の詩」",
+        "source": "official",
+        "seconds": 197,
+        "views": 1468256,
+        "published": "2016-08-01",
         "hd": true,
         "quality": {
           "hd": true,
@@ -11521,11 +11362,11 @@
           "height": 720,
           "label": "720p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:18:58.204Z"
+          "checked": "2026-12-27T02:46:00.015Z"
         },
-        "checked": "2026-11-20T10:18:58.204Z"
+        "checked": "2026-12-27T02:46:00.015Z"
       },
-      "flag": "AMI72VPAZcs: SD source; OsSTgOuJtr8: SD source; CNMTBmVISj4: SD source; XWBHgkiLZSE: fan age/views gate unknown or unmet; Wkcwl54YWeU: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "lia|my-soul-your-beats",
@@ -12060,17 +11901,20 @@
       "show": "Ghost in the Shell: Stand Alone Complex",
       "use": "OP",
       "year": 2002,
+      "picked": [
+        "xNkmz_sF-tE"
+      ],
       "videos": [
         {
-          "id": "v1lBZ3urwBU",
-          "kind": "tv",
-          "channel": "Palmik",
-          "channelId": "UCbmKWN2P6IX1G0YiEPDUa6g",
-          "title": "Ghost in the Shell Stand Alone Complex - Opening  - Inner Universe - Full HD",
-          "source": "fan",
-          "seconds": 92,
-          "views": 194684,
-          "published": "2010-02-23",
+          "id": "xNkmz_sF-tE",
+          "kind": "creditless",
+          "channel": "Ghost in the Shell Official Channel",
+          "channelId": "UCuj1np4DuSFIVfMnDrT7Qxw",
+          "title": "『攻殻機動隊 STAND ALONE COMPLEX』 OPノンクレジット映像｜“inner universe”",
+          "source": "official",
+          "seconds": 90,
+          "views": 684230,
+          "published": "2025-02-04",
           "hd": true,
           "quality": {
             "hd": true,
@@ -12078,21 +11922,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:19:05.429Z"
+            "checked": "2026-12-27T04:25:51.536Z"
           },
-          "checked": "2026-11-20T10:19:05.429Z"
+          "checked": "2026-12-27T04:25:51.536Z"
         }
       ],
       "video": {
-        "id": "v1lBZ3urwBU",
-        "kind": "tv",
-        "channel": "Palmik",
-        "channelId": "UCbmKWN2P6IX1G0YiEPDUa6g",
-        "title": "Ghost in the Shell Stand Alone Complex - Opening  - Inner Universe - Full HD",
-        "source": "fan",
-        "seconds": 92,
-        "views": 194684,
-        "published": "2010-02-23",
+        "id": "xNkmz_sF-tE",
+        "kind": "creditless",
+        "channel": "Ghost in the Shell Official Channel",
+        "channelId": "UCuj1np4DuSFIVfMnDrT7Qxw",
+        "title": "『攻殻機動隊 STAND ALONE COMPLEX』 OPノンクレジット映像｜“inner universe”",
+        "source": "official",
+        "seconds": 90,
+        "views": 684230,
+        "published": "2025-02-04",
         "hd": true,
         "quality": {
           "hd": true,
@@ -12100,11 +11944,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:19:05.429Z"
+          "checked": "2026-12-27T04:25:51.536Z"
         },
-        "checked": "2026-11-20T10:19:05.429Z"
+        "checked": "2026-12-27T04:25:51.536Z"
       },
-      "flag": "xNkmz_sF-tE: fan age/views gate unknown or unmet; NwJiwV3v3WQ: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "kenji-kawai|making-of-cyborg",
@@ -12502,17 +12346,20 @@
       "show": "Puella Magi Madoka Magica",
       "use": "ED",
       "year": 2011,
+      "picked": [
+        "XF-Rf3hBvFY"
+      ],
       "videos": [
         {
-          "id": "rNOTnm2M1a0",
-          "kind": "creditless",
-          "channel": "lesbian demon",
-          "channelId": "UCA7vr75KTeTRAT4PZguRoFw",
-          "title": "Puella Magi Madoka Magica : ED - Creditless (Magia)",
-          "source": "fan",
-          "seconds": 93,
-          "views": 180881,
-          "published": "2021-06-30",
+          "id": "XF-Rf3hBvFY",
+          "kind": "mv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "エンディングムービー‐「Magia」Kalafina｜魔法少女まどか☆マギカ「始まりの物語／永遠の物語」TV Edition",
+          "source": "official",
+          "seconds": 90,
+          "views": 1619442,
+          "published": "2025-10-19",
           "hd": true,
           "quality": {
             "hd": true,
@@ -12520,42 +12367,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:19:30.724Z"
+            "checked": "2026-12-27T02:46:02.511Z"
           },
-          "checked": "2026-11-20T10:19:30.724Z"
-        },
-        {
-          "id": "sj3fy3J5EHI",
-          "kind": "tv",
-          "channel": "Xaldin-III",
-          "channelId": "UC5d4IG2aGyN_7Bg_j3sieEA",
-          "title": "Magia - Puella Magi Madoka Magica Ending 2",
-          "source": "fan",
-          "seconds": 87,
-          "views": 1754412,
-          "published": "2019-02-07",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:19:33.134Z"
-          },
-          "checked": "2026-11-20T10:19:33.134Z"
+          "checked": "2026-12-27T02:46:02.511Z"
         }
       ],
       "video": {
-        "id": "rNOTnm2M1a0",
-        "kind": "creditless",
-        "channel": "lesbian demon",
-        "channelId": "UCA7vr75KTeTRAT4PZguRoFw",
-        "title": "Puella Magi Madoka Magica : ED - Creditless (Magia)",
-        "source": "fan",
-        "seconds": 93,
-        "views": 180881,
-        "published": "2021-06-30",
+        "id": "XF-Rf3hBvFY",
+        "kind": "mv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "エンディングムービー‐「Magia」Kalafina｜魔法少女まどか☆マギカ「始まりの物語／永遠の物語」TV Edition",
+        "source": "official",
+        "seconds": 90,
+        "views": 1619442,
+        "published": "2025-10-19",
         "hd": true,
         "quality": {
           "hd": true,
@@ -12563,9 +12389,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:19:30.724Z"
+          "checked": "2026-12-27T02:46:02.511Z"
         },
-        "checked": "2026-11-20T10:19:30.724Z"
+        "checked": "2026-12-27T02:46:02.511Z"
       },
       "flag": null
     },
@@ -12581,17 +12407,20 @@
       "show": "Puella Magi Madoka Magica the Movie: Rebellion",
       "use": "ED",
       "year": 2013,
+      "picked": [
+        "XkSjf0ah-O4"
+      ],
       "videos": [
         {
-          "id": "RrbMBmiBbQc",
-          "kind": "creditless",
-          "channel": "HomuAkemi",
-          "channelId": "UCTgbC1yI6P3OrJW8ppbRrgA",
-          "title": "Puella Magi Madoka Magica: Rebellion ED - Kalafina - Kimi no Gin no Niwa ⎪ Creditless",
-          "source": "fan",
-          "seconds": 303,
-          "views": 14491,
-          "published": "2023-03-02",
+          "id": "XkSjf0ah-O4",
+          "kind": "mv",
+          "channel": "KalafinaVEVO",
+          "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+          "title": "Kalafina - Kimino Ginno Niwa",
+          "source": "official",
+          "seconds": 306,
+          "views": 1356861,
+          "published": "2016-01-23",
           "hd": true,
           "quality": {
             "hd": true,
@@ -12599,42 +12428,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:19:35.621Z"
+            "checked": "2026-12-27T04:25:54.072Z"
           },
-          "checked": "2026-11-20T10:19:35.621Z"
-        },
-        {
-          "id": "5-dhwW8p2i4",
-          "kind": "creditless",
-          "channel": "lesbian demon",
-          "channelId": "UCA7vr75KTeTRAT4PZguRoFw",
-          "title": "Puella Magi Madoka Magica the Movie 3: the Rebellion Story - ED (Kimi no Gin no Niwa) - Creditless",
-          "source": "fan",
-          "seconds": 303,
-          "views": 11624,
-          "published": "2022-02-27",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:19:38.142Z"
-          },
-          "checked": "2026-11-20T10:19:38.142Z"
+          "checked": "2026-12-27T04:25:54.072Z"
         }
       ],
       "video": {
-        "id": "RrbMBmiBbQc",
-        "kind": "creditless",
-        "channel": "HomuAkemi",
-        "channelId": "UCTgbC1yI6P3OrJW8ppbRrgA",
-        "title": "Puella Magi Madoka Magica: Rebellion ED - Kalafina - Kimi no Gin no Niwa ⎪ Creditless",
-        "source": "fan",
-        "seconds": 303,
-        "views": 14491,
-        "published": "2023-03-02",
+        "id": "XkSjf0ah-O4",
+        "kind": "mv",
+        "channel": "KalafinaVEVO",
+        "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+        "title": "Kalafina - Kimino Ginno Niwa",
+        "source": "official",
+        "seconds": 306,
+        "views": 1356861,
+        "published": "2016-01-23",
         "hd": true,
         "quality": {
           "hd": true,
@@ -12642,9 +12450,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:19:35.621Z"
+          "checked": "2026-12-27T04:25:54.072Z"
         },
-        "checked": "2026-11-20T10:19:35.621Z"
+        "checked": "2026-12-27T04:25:54.072Z"
       },
       "flag": null
     },
@@ -13043,17 +12851,20 @@
       "show": "Fate/Zero",
       "use": "OP",
       "year": 2011,
+      "picked": [
+        "OcNSFV5Io0Q"
+      ],
       "videos": [
         {
-          "id": "aK2-jBqwEWU",
-          "kind": "tv",
-          "channel": "My Anime Time.",
-          "channelId": "UC5W1Qck_4C2S4ApN9c4vgVg",
-          "title": "Fate Zero Opening 1 『 Oath Sign 』by LiSA",
-          "source": "fan",
-          "seconds": 91,
-          "views": 905841,
-          "published": "2021-02-12",
+          "id": "OcNSFV5Io0Q",
+          "kind": "mv",
+          "channel": "LiSA Official YouTube",
+          "channelId": "UCqEfdEvLG5oQWNYlDQrGlKw",
+          "title": "LiSA『oath sign』-MUSiC CLiP-（TVアニメ「Fate/Zero」オープニングテーマ）",
+          "source": "official",
+          "seconds": 250,
+          "views": 2819064,
+          "published": "2023-12-28",
           "hd": true,
           "quality": {
             "hd": true,
@@ -13061,42 +12872,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:01.403Z"
+            "checked": "2026-12-27T02:46:05.023Z"
           },
-          "checked": "2026-11-20T10:20:01.403Z"
-        },
-        {
-          "id": "7bBtrUt6AM8",
-          "kind": "tv",
-          "channel": "พ่อหนุ่ม Gunpla",
-          "channelId": "UC6--mlD70HA8x5mNqi3efmg",
-          "title": "Fate Zero : OP 1 - Oath Sign [ V.2/Thai ] [ BD ]",
-          "source": "fan",
-          "seconds": 127,
-          "views": 29782,
-          "published": "2018-05-24",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:03.319Z"
-          },
-          "checked": "2026-11-20T10:20:03.319Z"
+          "checked": "2026-12-27T02:46:05.023Z"
         }
       ],
       "video": {
-        "id": "aK2-jBqwEWU",
-        "kind": "tv",
-        "channel": "My Anime Time.",
-        "channelId": "UC5W1Qck_4C2S4ApN9c4vgVg",
-        "title": "Fate Zero Opening 1 『 Oath Sign 』by LiSA",
-        "source": "fan",
-        "seconds": 91,
-        "views": 905841,
-        "published": "2021-02-12",
+        "id": "OcNSFV5Io0Q",
+        "kind": "mv",
+        "channel": "LiSA Official YouTube",
+        "channelId": "UCqEfdEvLG5oQWNYlDQrGlKw",
+        "title": "LiSA『oath sign』-MUSiC CLiP-（TVアニメ「Fate/Zero」オープニングテーマ）",
+        "source": "official",
+        "seconds": 250,
+        "views": 2819064,
+        "published": "2023-12-28",
         "hd": true,
         "quality": {
           "hd": true,
@@ -13104,11 +12894,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:01.403Z"
+          "checked": "2026-12-27T02:46:05.023Z"
         },
-        "checked": "2026-11-20T10:20:01.403Z"
+        "checked": "2026-12-27T02:46:05.023Z"
       },
-      "flag": "x8RW2eMmf2o: SD source"
+      "flag": null
     },
     {
       "id": "kalafina|to-the-beginning",
@@ -13177,38 +12967,20 @@
       "show": "Fate/stay night: Unlimited Blade Works",
       "use": "OP",
       "year": 2015,
+      "picked": [
+        "VQ2D8rZljwU"
+      ],
       "videos": [
         {
-          "id": "4qXzCm9sRxE",
-          "kind": "creditless",
-          "channel": "Nephastion",
-          "channelId": "UCsYV_pYWKt3o8DPqT7gZsgQ",
-          "title": "[Creditless] Fate/stay night UBW OP [Brave Shine] [4K HDR] [60FPS] [Dolby 5.1]",
-          "source": "fan",
-          "seconds": 112,
-          "views": 214774,
-          "published": "2023-10-31",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:05.873Z"
-          },
-          "checked": "2026-11-20T10:20:05.873Z"
-        },
-        {
-          "id": "plmXVrCKwnE",
-          "kind": "creditless",
-          "channel": "Renzler7",
-          "channelId": "UCuO5AQURBZrRH9AxFp7VVLg",
-          "title": "Fate Stay/Night (UBW) OP 2 - Brave Shine (Creditless)",
-          "source": "fan",
-          "seconds": 90,
-          "views": 230681,
-          "published": "2020-05-17",
+          "id": "VQ2D8rZljwU",
+          "kind": "mv",
+          "channel": "Aimer Official YouTube Channel",
+          "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+          "title": "Aimer 『Brave Shine』MUSIC VIDEO（FULL ver.）",
+          "source": "official",
+          "seconds": 233,
+          "views": 10225936,
+          "published": "2020-04-08",
           "hd": true,
           "quality": {
             "hd": true,
@@ -13216,54 +12988,33 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:08.443Z"
+            "checked": "2026-12-27T04:25:56.514Z"
           },
-          "checked": "2026-11-20T10:20:08.443Z"
-        },
-        {
-          "id": "L20tgh1FXL4",
-          "kind": "tv",
-          "channel": "AniClipsCollection",
-          "channelId": "UCCCFdfIWVMZt2Gb6kjrj4QA",
-          "title": "Fate/stay night: Unlimited Blade Works Opening 2 - Brave Shine",
-          "source": "fan",
-          "seconds": 121,
-          "views": 20654,
-          "published": "2023-05-18",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:11.150Z"
-          },
-          "checked": "2026-11-20T10:20:11.150Z"
+          "checked": "2026-12-27T04:25:56.514Z"
         }
       ],
       "video": {
-        "id": "4qXzCm9sRxE",
-        "kind": "creditless",
-        "channel": "Nephastion",
-        "channelId": "UCsYV_pYWKt3o8DPqT7gZsgQ",
-        "title": "[Creditless] Fate/stay night UBW OP [Brave Shine] [4K HDR] [60FPS] [Dolby 5.1]",
-        "source": "fan",
-        "seconds": 112,
-        "views": 214774,
-        "published": "2023-10-31",
+        "id": "VQ2D8rZljwU",
+        "kind": "mv",
+        "channel": "Aimer Official YouTube Channel",
+        "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+        "title": "Aimer 『Brave Shine』MUSIC VIDEO（FULL ver.）",
+        "source": "official",
+        "seconds": 233,
+        "views": 10225936,
+        "published": "2020-04-08",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:05.873Z"
+          "checked": "2026-12-27T04:25:56.514Z"
         },
-        "checked": "2026-11-20T10:20:05.873Z"
+        "checked": "2026-12-27T04:25:56.514Z"
       },
-      "flag": "7ljyMYgMBYY: fan age/views gate unknown or unmet; Q-q7MPccmvo: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "aimer|last-stardust",
@@ -13290,72 +13041,54 @@
       "show": "Higurashi: When They Cry",
       "use": "OP",
       "year": 2006,
+      "picked": [
+        "V9nV4SHbcBA"
+      ],
       "videos": [
         {
-          "id": "bv7SCbO8V6A",
-          "kind": "creditless",
-          "channel": "Anime Upscaling",
-          "channelId": "UCVj7-7LPaBrQ7ozIkNeGx2g",
-          "title": "Higurashi no Naku Koro Ni OP 1 4K Creditless",
-          "source": "fan",
-          "seconds": 93,
-          "views": 1203,
-          "published": "2022-10-04",
-          "hd": true,
+          "id": "V9nV4SHbcBA",
+          "kind": "tv",
+          "channel": "NBCUniversal Anime/Music",
+          "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+          "title": "TVアニメ「ひぐらしのなく頃に」 OP映像 (島みやえい子／ひぐらしのなく頃に）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+          "source": "official",
+          "seconds": 90,
+          "views": 1143697,
+          "published": "2022-05-11",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 3834,
-            "height": 2160,
-            "label": "2160p",
+            "hd": false,
+            "width": 854,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:13.408Z"
+            "checked": "2026-12-27T04:25:59.034Z"
           },
-          "checked": "2026-11-20T10:20:13.408Z"
-        },
-        {
-          "id": "oeajHZSU40o",
-          "kind": "creditless",
-          "channel": "SiK",
-          "channelId": "UC5fCECBnM7yh6C952k6rC2w",
-          "title": "Higurashi no naku koro ni ~ Opening HD 【 Creditless 】",
-          "source": "fan",
-          "seconds": 91,
-          "views": 373668,
-          "published": "2011-11-06",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:15.932Z"
-          },
-          "checked": "2026-11-20T10:20:15.932Z"
+          "checked": "2026-12-27T04:25:59.034Z"
         }
       ],
       "video": {
-        "id": "bv7SCbO8V6A",
-        "kind": "creditless",
-        "channel": "Anime Upscaling",
-        "channelId": "UCVj7-7LPaBrQ7ozIkNeGx2g",
-        "title": "Higurashi no Naku Koro Ni OP 1 4K Creditless",
-        "source": "fan",
-        "seconds": 93,
-        "views": 1203,
-        "published": "2022-10-04",
-        "hd": true,
+        "id": "V9nV4SHbcBA",
+        "kind": "tv",
+        "channel": "NBCUniversal Anime/Music",
+        "channelId": "UCeOMz8AiNhsDhEovu5_3ujQ",
+        "title": "TVアニメ「ひぐらしのなく頃に」 OP映像 (島みやえい子／ひぐらしのなく頃に）【NBCユニバーサルAnime✕Music30周年記念OP/ED毎日投稿企画】",
+        "source": "official",
+        "seconds": 90,
+        "views": 1143697,
+        "published": "2022-05-11",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 3834,
-          "height": 2160,
-          "label": "2160p",
+          "hd": false,
+          "width": 854,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:13.408Z"
+          "checked": "2026-12-27T04:25:59.034Z"
         },
-        "checked": "2026-11-20T10:20:13.408Z"
+        "checked": "2026-12-27T04:25:59.034Z"
       },
-      "flag": "XgWkIrFQQE0: SD source; idovoRQuKx0: SD source; 5I4MhR3pM4w: fan age/views gate unknown or unmet; zQoK1bS8VfU: fan age/views gate unknown or unmet; s7zSPpf9hXo: fan age/views gate unknown or unmet; 9GZgzc3_-eA: SD source"
+      "flag": null
     },
     {
       "id": "buck-tick|kuchizuke",
@@ -13586,38 +13319,20 @@
       "show": "Psycho-Pass",
       "use": "ED",
       "year": 2012,
+      "picked": [
+        "qiX5DI--8bg"
+      ],
       "videos": [
         {
-          "id": "Rlm6KLiagtQ",
-          "kind": "tv",
-          "channel": "MyFavorite Op&Ed",
-          "channelId": "UC0dtfydVYsngCXI_10HtVew",
-          "title": "Psycho-Pass Ending (tv) (Namae no nai Kaibutsu - EGOIST)",
-          "source": "fan",
-          "seconds": 92,
-          "views": 129,
-          "published": "2022-06-08",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:25.774Z"
-          },
-          "checked": "2026-11-20T10:20:25.774Z"
-        },
-        {
-          "id": "rmZY4iSavhs",
-          "kind": "tv",
-          "channel": "Krone",
-          "channelId": "UCTCy5KQUxjV6k7_Ob-jwJgA",
-          "title": "Psycho-Pass ED - [EP1 VER] Namae no Nai Kaibutsu",
-          "source": "fan",
-          "seconds": 100,
-          "views": 133381,
-          "published": "2012-12-14",
+          "id": "qiX5DI--8bg",
+          "kind": "mv",
+          "channel": "EGOIST Official YouTube Channel",
+          "channelId": "UCchlf66z1NueAv8xY117Lmw",
+          "title": "EGOIST『名前のない怪物』Music Video（テレビアニメ「PSYCHO-PASS」前期エンディングテーマ）",
+          "source": "official",
+          "seconds": 359,
+          "views": 15664325,
+          "published": "2021-12-05",
           "hd": true,
           "quality": {
             "hd": true,
@@ -13625,31 +13340,31 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:28.377Z"
+            "checked": "2026-12-27T04:26:01.520Z"
           },
-          "checked": "2026-11-20T10:20:28.377Z"
+          "checked": "2026-12-27T04:26:01.520Z"
         }
       ],
       "video": {
-        "id": "Rlm6KLiagtQ",
-        "kind": "tv",
-        "channel": "MyFavorite Op&Ed",
-        "channelId": "UC0dtfydVYsngCXI_10HtVew",
-        "title": "Psycho-Pass Ending (tv) (Namae no nai Kaibutsu - EGOIST)",
-        "source": "fan",
-        "seconds": 92,
-        "views": 129,
-        "published": "2022-06-08",
+        "id": "qiX5DI--8bg",
+        "kind": "mv",
+        "channel": "EGOIST Official YouTube Channel",
+        "channelId": "UCchlf66z1NueAv8xY117Lmw",
+        "title": "EGOIST『名前のない怪物』Music Video（テレビアニメ「PSYCHO-PASS」前期エンディングテーマ）",
+        "source": "official",
+        "seconds": 359,
+        "views": 15664325,
+        "published": "2021-12-05",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:25.774Z"
+          "checked": "2026-12-27T04:26:01.520Z"
         },
-        "checked": "2026-11-20T10:20:25.774Z"
+        "checked": "2026-12-27T04:26:01.520Z"
       },
       "flag": null
     },
@@ -13720,49 +13435,52 @@
       "show": "Black Butler",
       "use": "ED",
       "year": 2009,
+      "picked": [
+        "6kgJBzCXr4Y"
+      ],
       "videos": [
         {
-          "id": "tt9NKj7pzw4",
-          "kind": "tv",
-          "channel": "Jasmine Jones",
-          "channelId": "UCWag0Czanq9Cj5yS7YDYyug",
-          "title": "Black Butler Ending 2: Lacrimosa",
-          "source": "fan",
-          "seconds": 87,
-          "views": 20822,
-          "published": "2014-03-19",
+          "id": "6kgJBzCXr4Y",
+          "kind": "mv",
+          "channel": "KalafinaVEVO",
+          "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+          "title": "Kalafina - Lacrimosa",
+          "source": "official",
+          "seconds": 260,
+          "views": 5155097,
+          "published": "2016-01-23",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1440,
+            "width": 1916,
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:31.153Z"
+            "checked": "2026-12-27T04:26:04.025Z"
           },
-          "checked": "2026-11-20T10:20:31.153Z"
+          "checked": "2026-12-27T04:26:04.025Z"
         }
       ],
       "video": {
-        "id": "tt9NKj7pzw4",
-        "kind": "tv",
-        "channel": "Jasmine Jones",
-        "channelId": "UCWag0Czanq9Cj5yS7YDYyug",
-        "title": "Black Butler Ending 2: Lacrimosa",
-        "source": "fan",
-        "seconds": 87,
-        "views": 20822,
-        "published": "2014-03-19",
+        "id": "6kgJBzCXr4Y",
+        "kind": "mv",
+        "channel": "KalafinaVEVO",
+        "channelId": "UCpBla8vR-kUCwx8QYZLMwaw",
+        "title": "Kalafina - Lacrimosa",
+        "source": "official",
+        "seconds": 260,
+        "views": 5155097,
+        "published": "2016-01-23",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1440,
+          "width": 1916,
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:31.153Z"
+          "checked": "2026-12-27T04:26:04.025Z"
         },
-        "checked": "2026-11-20T10:20:31.153Z"
+        "checked": "2026-12-27T04:26:04.025Z"
       },
       "flag": null
     },
@@ -13970,51 +13688,54 @@
       "show": "Sword Art Online II",
       "use": "OP",
       "year": 2014,
+      "picked": [
+        "hoxUfOTE5II"
+      ],
       "videos": [
         {
-          "id": "fzmQkXQ7Y7Q",
-          "kind": "tv",
-          "channel": "Andrew Ghoshal",
-          "channelId": "UCWnqmBNWstWb2Q7GdWJOdtA",
-          "title": "Sword Art Online 2 - *IGNITE* Opening Full HD",
-          "source": "fan",
-          "seconds": 90,
-          "views": 2251,
-          "published": "2015-10-01",
+          "id": "hoxUfOTE5II",
+          "kind": "mv",
+          "channel": "藍井エイル Official YouTube Channel",
+          "channelId": "UCZ7B1oCEDT_d4c9XTtChX7w",
+          "title": "藍井エイル「IGNITE」Music Video（TVアニメ「ソードアート・オンラインII」ファントム・バレット編OPテーマ）",
+          "source": "official",
+          "seconds": 248,
+          "views": 13334332,
+          "published": "2021-10-18",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:20:41.132Z"
+            "checked": "2026-12-27T04:26:06.541Z"
           },
-          "checked": "2026-11-20T10:20:41.132Z"
+          "checked": "2026-12-27T04:26:06.541Z"
         }
       ],
       "video": {
-        "id": "fzmQkXQ7Y7Q",
-        "kind": "tv",
-        "channel": "Andrew Ghoshal",
-        "channelId": "UCWnqmBNWstWb2Q7GdWJOdtA",
-        "title": "Sword Art Online 2 - *IGNITE* Opening Full HD",
-        "source": "fan",
-        "seconds": 90,
-        "views": 2251,
-        "published": "2015-10-01",
+        "id": "hoxUfOTE5II",
+        "kind": "mv",
+        "channel": "藍井エイル Official YouTube Channel",
+        "channelId": "UCZ7B1oCEDT_d4c9XTtChX7w",
+        "title": "藍井エイル「IGNITE」Music Video（TVアニメ「ソードアート・オンラインII」ファントム・バレット編OPテーマ）",
+        "source": "official",
+        "seconds": 248,
+        "views": 13334332,
+        "published": "2021-10-18",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:20:41.132Z"
+          "checked": "2026-12-27T04:26:06.541Z"
         },
-        "checked": "2026-11-20T10:20:41.132Z"
+        "checked": "2026-12-27T04:26:06.541Z"
       },
-      "flag": "hvSq_Q-3mos: fan age/views gate unknown or unmet; e3mpIcD5oUo: SD source"
+      "flag": null
     },
     {
       "id": "konomi-suzuki|this-game",
@@ -14468,38 +14189,20 @@
       "show": "Haikyu!!",
       "use": "OP",
       "year": 2014,
+      "picked": [
+        "2QpeSCXP2t0"
+      ],
       "videos": [
         {
-          "id": "SF7r61u_cQg",
-          "kind": "tv",
-          "channel": "Shin Chan TV Anime",
-          "channelId": "UCW3se9VO88zmS1-gQio6a0w",
-          "title": "Haikyuu (Season 1) Opening 1 -Imagination-",
-          "source": "fan",
-          "seconds": 92,
-          "views": 9422,
-          "published": "2020-12-24",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1906,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:10.997Z"
-          },
-          "checked": "2026-11-20T10:21:10.997Z"
-        },
-        {
-          "id": "8Zi4xAnJcLQ",
-          "kind": "tv",
-          "channel": "astraea <3",
-          "channelId": "UCBoU7FcV1S49-DXtCvsNILA",
-          "title": "Haikyuu!! OP 1 - Imagination",
-          "source": "fan",
-          "seconds": 90,
-          "views": 511,
-          "published": "2020-05-30",
+          "id": "2QpeSCXP2t0",
+          "kind": "mv",
+          "channel": "SPYAIRVEVO",
+          "channelId": "UCGG1Cw__KDcOC5XS8sP_Elw",
+          "title": "SPYAIR - Imagination",
+          "source": "official",
+          "seconds": 180,
+          "views": 6877620,
+          "published": "2017-05-19",
           "hd": true,
           "quality": {
             "hd": true,
@@ -14507,54 +14210,33 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:13.567Z"
+            "checked": "2026-12-27T04:26:09.043Z"
           },
-          "checked": "2026-11-20T10:21:13.567Z"
-        },
-        {
-          "id": "t9gKKFh-5QU",
-          "kind": "tv",
-          "channel": "peace4u edits & amv",
-          "channelId": "UCcGL05tNq6c-9dCktva_miQ",
-          "title": "Haikyuu Opening #1- Imagination by SPYAIR",
-          "source": "fan",
-          "seconds": 91,
-          "views": 75045,
-          "published": "2020-05-08",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:16.048Z"
-          },
-          "checked": "2026-11-20T10:21:16.048Z"
+          "checked": "2026-12-27T04:26:09.043Z"
         }
       ],
       "video": {
-        "id": "SF7r61u_cQg",
-        "kind": "tv",
-        "channel": "Shin Chan TV Anime",
-        "channelId": "UCW3se9VO88zmS1-gQio6a0w",
-        "title": "Haikyuu (Season 1) Opening 1 -Imagination-",
-        "source": "fan",
-        "seconds": 92,
-        "views": 9422,
-        "published": "2020-12-24",
+        "id": "2QpeSCXP2t0",
+        "kind": "mv",
+        "channel": "SPYAIRVEVO",
+        "channelId": "UCGG1Cw__KDcOC5XS8sP_Elw",
+        "title": "SPYAIR - Imagination",
+        "source": "official",
+        "seconds": 180,
+        "views": 6877620,
+        "published": "2017-05-19",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1906,
+          "width": 1920,
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:10.997Z"
+          "checked": "2026-12-27T04:26:09.043Z"
         },
-        "checked": "2026-11-20T10:21:10.997Z"
+        "checked": "2026-12-27T04:26:09.043Z"
       },
-      "flag": "YeKP2klzOm4: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "burnout-syndromes|fly-high",
@@ -14565,17 +14247,20 @@
       "show": "Haikyu!! Second Season",
       "use": "OP",
       "year": 2016,
+      "picked": [
+        "YX74EyoEVKc"
+      ],
       "videos": [
         {
-          "id": "kDfqdmrRRSA",
-          "kind": "tv",
-          "channel": "Darwin Jimenez",
-          "channelId": "UCA8zAksyglWFNY_sRKPopKQ",
-          "title": "Haikyuu!! ll Season 2 ll Opening 4 \" Fly High\"  [ 1080 HD ]",
-          "source": "fan",
-          "seconds": 89,
-          "views": 801916,
-          "published": "2016-01-22",
+          "id": "YX74EyoEVKc",
+          "kind": "mv",
+          "channel": "BURNOUT SYNDROMES Official YouTube Channel",
+          "channelId": "UCXos4VWtLz_TNjLZy6F8mdw",
+          "title": "BURNOUT SYNDROMES 『FLY HIGH!!』 Music Video（FULL）",
+          "source": "official",
+          "seconds": 244,
+          "views": 674039,
+          "published": "2026-05-27",
           "hd": true,
           "quality": {
             "hd": true,
@@ -14583,21 +14268,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:18.507Z"
+            "checked": "2026-12-27T04:26:11.546Z"
           },
-          "checked": "2026-11-20T10:21:18.507Z"
+          "checked": "2026-12-27T04:26:11.546Z"
         }
       ],
       "video": {
-        "id": "kDfqdmrRRSA",
-        "kind": "tv",
-        "channel": "Darwin Jimenez",
-        "channelId": "UCA8zAksyglWFNY_sRKPopKQ",
-        "title": "Haikyuu!! ll Season 2 ll Opening 4 \" Fly High\"  [ 1080 HD ]",
-        "source": "fan",
-        "seconds": 89,
-        "views": 801916,
-        "published": "2016-01-22",
+        "id": "YX74EyoEVKc",
+        "kind": "mv",
+        "channel": "BURNOUT SYNDROMES Official YouTube Channel",
+        "channelId": "UCXos4VWtLz_TNjLZy6F8mdw",
+        "title": "BURNOUT SYNDROMES 『FLY HIGH!!』 Music Video（FULL）",
+        "source": "official",
+        "seconds": 244,
+        "views": 674039,
+        "published": "2026-05-27",
         "hd": true,
         "quality": {
           "hd": true,
@@ -14605,11 +14290,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:18.507Z"
+          "checked": "2026-12-27T04:26:11.546Z"
         },
-        "checked": "2026-11-20T10:21:18.507Z"
+        "checked": "2026-12-27T04:26:11.546Z"
       },
-      "flag": "HM-kb0O2B6A: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "burnout-syndromes|hikariare",
@@ -14819,17 +14504,20 @@
       "show": "Durarara!!x2 Ketsu",
       "use": "OP",
       "year": 2016,
+      "picked": [
+        "9cTNQXNiNUM"
+      ],
       "videos": [
         {
-          "id": "2_D_64u3guE",
-          "kind": "tv",
-          "channel": "pellekofficial",
-          "channelId": "UCtXuWXsd7TYXwX2ZNLXfojg",
-          "title": "DURARARA!!x2 KETSU OPENING - Steppin' Out (デュラララ!!×２ 結 Op)",
-          "source": "fan",
-          "seconds": 94,
-          "views": 261497,
-          "published": "2016-01-17",
+          "id": "9cTNQXNiNUM",
+          "kind": "mv",
+          "channel": "FLOW Official YouTube Channel",
+          "channelId": "UCLakaKEelmUdqQISLjwIRmg",
+          "title": "FLOW 「Steppin' out」MUSIC VIDEO",
+          "source": "official",
+          "seconds": 270,
+          "views": 469719,
+          "published": "2022-10-12",
           "hd": true,
           "quality": {
             "hd": true,
@@ -14837,21 +14525,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:26.024Z"
+            "checked": "2026-12-27T02:46:07.514Z"
           },
-          "checked": "2026-11-20T10:21:26.024Z"
+          "checked": "2026-12-27T02:46:07.514Z"
         }
       ],
       "video": {
-        "id": "2_D_64u3guE",
-        "kind": "tv",
-        "channel": "pellekofficial",
-        "channelId": "UCtXuWXsd7TYXwX2ZNLXfojg",
-        "title": "DURARARA!!x2 KETSU OPENING - Steppin' Out (デュラララ!!×２ 結 Op)",
-        "source": "fan",
-        "seconds": 94,
-        "views": 261497,
-        "published": "2016-01-17",
+        "id": "9cTNQXNiNUM",
+        "kind": "mv",
+        "channel": "FLOW Official YouTube Channel",
+        "channelId": "UCLakaKEelmUdqQISLjwIRmg",
+        "title": "FLOW 「Steppin' out」MUSIC VIDEO",
+        "source": "official",
+        "seconds": 270,
+        "views": 469719,
+        "published": "2022-10-12",
         "hd": true,
         "quality": {
           "hd": true,
@@ -14859,11 +14547,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:26.024Z"
+          "checked": "2026-12-27T02:46:07.514Z"
         },
-        "checked": "2026-11-20T10:21:26.024Z"
+        "checked": "2026-12-27T02:46:07.514Z"
       },
-      "flag": "VquGtEYZ-sc: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "masatoshi-ono|departure",
@@ -15117,17 +14805,20 @@
       "show": "Your Lie in April",
       "use": "OP",
       "year": 2014,
+      "picked": [
+        "IeJTNN8_jLI"
+      ],
       "videos": [
         {
-          "id": "fWRPihlt2ho",
-          "kind": "tv",
-          "channel": "AniClipsCollection",
-          "channelId": "UCCCFdfIWVMZt2Gb6kjrj4QA",
-          "title": "Your Lie in April OP/Opening Theme - Hikaru Nara",
-          "source": "fan",
-          "seconds": 122,
-          "views": 6957007,
-          "published": "2023-05-22",
+          "id": "IeJTNN8_jLI",
+          "kind": "mv",
+          "channel": "Goose house",
+          "channelId": "UCFDL0NuxUBAvvu1PnIwW2ww",
+          "title": "【MV】光るなら Short ver. ／Goose house",
+          "source": "official",
+          "seconds": 93,
+          "views": 14886630,
+          "published": "2014-11-15",
           "hd": true,
           "quality": {
             "hd": true,
@@ -15135,21 +14826,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:28.607Z"
+            "checked": "2026-12-27T04:26:14.055Z"
           },
-          "checked": "2026-11-20T10:21:28.607Z"
+          "checked": "2026-12-27T04:26:14.055Z"
         }
       ],
       "video": {
-        "id": "fWRPihlt2ho",
-        "kind": "tv",
-        "channel": "AniClipsCollection",
-        "channelId": "UCCCFdfIWVMZt2Gb6kjrj4QA",
-        "title": "Your Lie in April OP/Opening Theme - Hikaru Nara",
-        "source": "fan",
-        "seconds": 122,
-        "views": 6957007,
-        "published": "2023-05-22",
+        "id": "IeJTNN8_jLI",
+        "kind": "mv",
+        "channel": "Goose house",
+        "channelId": "UCFDL0NuxUBAvvu1PnIwW2ww",
+        "title": "【MV】光るなら Short ver. ／Goose house",
+        "source": "official",
+        "seconds": 93,
+        "views": 14886630,
+        "published": "2014-11-15",
         "hd": true,
         "quality": {
           "hd": true,
@@ -15157,9 +14848,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:28.607Z"
+          "checked": "2026-12-27T04:26:14.055Z"
         },
-        "checked": "2026-11-20T10:21:28.607Z"
+        "checked": "2026-12-27T04:26:14.055Z"
       },
       "flag": null
     },
@@ -15231,17 +14922,20 @@
       "show": "Kids on the Slope",
       "use": "OP",
       "year": 2012,
+      "picked": [
+        "LsIPMcM3bHg"
+      ],
       "videos": [
         {
-          "id": "w3BNCEgQpTk",
-          "kind": "creditless",
-          "channel": "Anisong",
-          "channelId": "UCa6OewzzxGEyZl6-zGQd3rw",
-          "title": "Kids on the Slope - Opening - Sakamichi no Melody | Creditless |",
-          "source": "fan",
-          "seconds": 100,
-          "views": 30,
-          "published": "2023-04-16",
+          "id": "LsIPMcM3bHg",
+          "kind": "mv",
+          "channel": "MAPPA CHANNEL",
+          "channelId": "UCjfAEJZdfbIjVHdo5yODfyQ",
+          "title": "TVアニメ『坂道のアポロン』オープニングムービー │「坂道のメロディ」YUKI",
+          "source": "official",
+          "seconds": 90,
+          "views": 309369,
+          "published": "2023-06-01",
           "hd": true,
           "quality": {
             "hd": true,
@@ -15249,21 +14943,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:33.630Z"
+            "checked": "2026-12-27T04:26:16.560Z"
           },
-          "checked": "2026-11-20T10:21:33.630Z"
+          "checked": "2026-12-27T04:26:16.560Z"
         }
       ],
       "video": {
-        "id": "w3BNCEgQpTk",
-        "kind": "creditless",
-        "channel": "Anisong",
-        "channelId": "UCa6OewzzxGEyZl6-zGQd3rw",
-        "title": "Kids on the Slope - Opening - Sakamichi no Melody | Creditless |",
-        "source": "fan",
-        "seconds": 100,
-        "views": 30,
-        "published": "2023-04-16",
+        "id": "LsIPMcM3bHg",
+        "kind": "mv",
+        "channel": "MAPPA CHANNEL",
+        "channelId": "UCjfAEJZdfbIjVHdo5yODfyQ",
+        "title": "TVアニメ『坂道のアポロン』オープニングムービー │「坂道のメロディ」YUKI",
+        "source": "official",
+        "seconds": 90,
+        "views": 309369,
+        "published": "2023-06-01",
         "hd": true,
         "quality": {
           "hd": true,
@@ -15271,9 +14965,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:33.630Z"
+          "checked": "2026-12-27T04:26:16.560Z"
         },
-        "checked": "2026-11-20T10:21:33.630Z"
+        "checked": "2026-12-27T04:26:16.560Z"
       },
       "flag": null
     },
@@ -15288,17 +14982,20 @@
       "show": "Kids on the Slope",
       "use": "ED",
       "year": 2012,
+      "picked": [
+        "SIvY2Bw8k0Y"
+      ],
       "videos": [
         {
-          "id": "vincIC3C13A",
-          "kind": "creditless",
-          "channel": "Anisong",
-          "channelId": "UCa6OewzzxGEyZl6-zGQd3rw",
-          "title": "Kids on the Slope - Ending - Altair | Creditless |",
-          "source": "fan",
-          "seconds": 101,
-          "views": 72,
-          "published": "2023-04-17",
+          "id": "SIvY2Bw8k0Y",
+          "kind": "mv",
+          "channel": "hatamotohiroVEVO",
+          "channelId": "UCjdW-GWlxmXV41dPARvK6YQ",
+          "title": "秦 基博 - 「アルタイル」秦 基博 meets 坂道のアポロン Music Video",
+          "source": "official",
+          "seconds": 361,
+          "views": 419792,
+          "published": "2020-03-07",
           "hd": true,
           "quality": {
             "hd": true,
@@ -15306,21 +15003,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:21:35.998Z"
+            "checked": "2026-12-27T04:26:19.098Z"
           },
-          "checked": "2026-11-20T10:21:35.998Z"
+          "checked": "2026-12-27T04:26:19.098Z"
         }
       ],
       "video": {
-        "id": "vincIC3C13A",
-        "kind": "creditless",
-        "channel": "Anisong",
-        "channelId": "UCa6OewzzxGEyZl6-zGQd3rw",
-        "title": "Kids on the Slope - Ending - Altair | Creditless |",
-        "source": "fan",
-        "seconds": 101,
-        "views": 72,
-        "published": "2023-04-17",
+        "id": "SIvY2Bw8k0Y",
+        "kind": "mv",
+        "channel": "hatamotohiroVEVO",
+        "channelId": "UCjdW-GWlxmXV41dPARvK6YQ",
+        "title": "秦 基博 - 「アルタイル」秦 基博 meets 坂道のアポロン Music Video",
+        "source": "official",
+        "seconds": 361,
+        "views": 419792,
+        "published": "2020-03-07",
         "hd": true,
         "quality": {
           "hd": true,
@@ -15328,9 +15025,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:21:35.998Z"
+          "checked": "2026-12-27T04:26:19.098Z"
         },
-        "checked": "2026-11-20T10:21:35.998Z"
+        "checked": "2026-12-27T04:26:19.098Z"
       },
       "flag": null
     },
@@ -16610,17 +16307,20 @@
       "show": "Death Note",
       "use": "OP",
       "year": 2006,
+      "picked": [
+        "D7MMMNTQ7H0"
+      ],
       "videos": [
         {
-          "id": "lnVDIA0QIvY",
-          "kind": "creditless",
-          "channel": "Tech Gnome 66",
-          "channelId": "UC-lAY-ONAfz7APxr-QD5GzQ",
-          "title": "Death Note - Creditless - Opening 1 - THE WORLD by Nightmare - HD HQ NC OP 1",
-          "source": "fan",
-          "seconds": 81,
-          "views": 6580,
-          "published": "2022-02-14",
+          "id": "D7MMMNTQ7H0",
+          "kind": "mv",
+          "channel": "NIGHTMARE",
+          "channelId": "UCTh6JcxYorVzlx4pPQsPp3A",
+          "title": "ナイトメア NIGHTMARE - the WORLD [OFFICIAL MUSIC VIDEO]",
+          "source": "official",
+          "seconds": 241,
+          "views": 26732043,
+          "published": "2011-10-27",
           "hd": true,
           "quality": {
             "hd": true,
@@ -16628,21 +16328,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:33.602Z"
+            "checked": "2026-12-27T04:26:21.603Z"
           },
-          "checked": "2026-11-20T10:22:33.602Z"
+          "checked": "2026-12-27T04:26:21.603Z"
         }
       ],
       "video": {
-        "id": "lnVDIA0QIvY",
-        "kind": "creditless",
-        "channel": "Tech Gnome 66",
-        "channelId": "UC-lAY-ONAfz7APxr-QD5GzQ",
-        "title": "Death Note - Creditless - Opening 1 - THE WORLD by Nightmare - HD HQ NC OP 1",
-        "source": "fan",
-        "seconds": 81,
-        "views": 6580,
-        "published": "2022-02-14",
+        "id": "D7MMMNTQ7H0",
+        "kind": "mv",
+        "channel": "NIGHTMARE",
+        "channelId": "UCTh6JcxYorVzlx4pPQsPp3A",
+        "title": "ナイトメア NIGHTMARE - the WORLD [OFFICIAL MUSIC VIDEO]",
+        "source": "official",
+        "seconds": 241,
+        "views": 26732043,
+        "published": "2011-10-27",
         "hd": true,
         "quality": {
           "hd": true,
@@ -16650,9 +16350,9 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:22:33.602Z"
+          "checked": "2026-12-27T04:26:21.603Z"
         },
-        "checked": "2026-11-20T10:22:33.602Z"
+        "checked": "2026-12-27T04:26:21.603Z"
       },
       "flag": null
     },
@@ -16845,49 +16545,52 @@
       "show": "Death Note",
       "use": "ED",
       "year": 2007,
+      "picked": [
+        "B_vvv1oPnKY"
+      ],
       "videos": [
         {
-          "id": "-QysRC8JyvU",
-          "kind": "tv",
-          "channel": "Станислав Михайленко",
-          "channelId": "UCXxvjT12SnupFYnjN7-5N6w",
-          "title": "2 Ending Death Note Maximum The Hormone-Zetsubou Billy",
-          "source": "fan",
-          "seconds": 70,
-          "views": 2000,
-          "published": "2018-09-02",
+          "id": "B_vvv1oPnKY",
+          "kind": "mv",
+          "channel": "マキシマム ザ ホルモン公式",
+          "channelId": "UCbb9FsCRA83-6vdgXn2KSyA",
+          "title": "マキシマム ザ ホルモン 『絶望ビリー』Music Video 【アニメ DEATH NOTE 第2期エンディングテーマ】",
+          "source": "official",
+          "seconds": 548,
+          "views": 4160401,
+          "published": "2025-10-27",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:46.357Z"
+            "checked": "2026-12-27T04:26:24.097Z"
           },
-          "checked": "2026-11-20T10:22:46.357Z"
+          "checked": "2026-12-27T04:26:24.097Z"
         }
       ],
       "video": {
-        "id": "-QysRC8JyvU",
-        "kind": "tv",
-        "channel": "Станислав Михайленко",
-        "channelId": "UCXxvjT12SnupFYnjN7-5N6w",
-        "title": "2 Ending Death Note Maximum The Hormone-Zetsubou Billy",
-        "source": "fan",
-        "seconds": 70,
-        "views": 2000,
-        "published": "2018-09-02",
+        "id": "B_vvv1oPnKY",
+        "kind": "mv",
+        "channel": "マキシマム ザ ホルモン公式",
+        "channelId": "UCbb9FsCRA83-6vdgXn2KSyA",
+        "title": "マキシマム ザ ホルモン 『絶望ビリー』Music Video 【アニメ DEATH NOTE 第2期エンディングテーマ】",
+        "source": "official",
+        "seconds": 548,
+        "views": 4160401,
+        "published": "2025-10-27",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:22:46.357Z"
+          "checked": "2026-12-27T04:26:24.097Z"
         },
-        "checked": "2026-11-20T10:22:46.357Z"
+        "checked": "2026-12-27T04:26:24.097Z"
       },
       "flag": null
     },
@@ -17019,49 +16722,52 @@
       "show": "Initial D",
       "use": "OP",
       "year": 1998,
+      "picked": [
+        "67K6oXHyf_Q"
+      ],
       "videos": [
         {
-          "id": "DDNHHQlzxwc",
-          "kind": "tv",
-          "channel": "PMG Holding",
-          "channelId": "UCRsZyDyjFVXxJ5ak7n62Vow",
-          "title": "Initial D First Stage OP 1 - Around The World  [Türkçe Altyazı]",
-          "source": "fan",
-          "seconds": 111,
-          "views": 1115,
-          "published": "2022-09-06",
-          "hd": true,
+          "id": "67K6oXHyf_Q",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "m.o.v.e / around the world",
+          "source": "official",
+          "seconds": 318,
+          "views": 12129347,
+          "published": "2009-06-27",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 2200,
-            "height": 1440,
-            "label": "1440p60",
+            "hd": false,
+            "width": 654,
+            "height": 480,
+            "label": "480p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:48.978Z"
+            "checked": "2026-12-27T04:26:26.608Z"
           },
-          "checked": "2026-11-20T10:22:48.978Z"
+          "checked": "2026-12-27T04:26:26.608Z"
         }
       ],
       "video": {
-        "id": "DDNHHQlzxwc",
-        "kind": "tv",
-        "channel": "PMG Holding",
-        "channelId": "UCRsZyDyjFVXxJ5ak7n62Vow",
-        "title": "Initial D First Stage OP 1 - Around The World  [Türkçe Altyazı]",
-        "source": "fan",
-        "seconds": 111,
-        "views": 1115,
-        "published": "2022-09-06",
-        "hd": true,
+        "id": "67K6oXHyf_Q",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "m.o.v.e / around the world",
+        "source": "official",
+        "seconds": 318,
+        "views": 12129347,
+        "published": "2009-06-27",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 2200,
-          "height": 1440,
-          "label": "1440p60",
+          "hd": false,
+          "width": 654,
+          "height": 480,
+          "label": "480p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:22:48.978Z"
+          "checked": "2026-12-27T04:26:26.608Z"
         },
-        "checked": "2026-11-20T10:22:48.978Z"
+        "checked": "2026-12-27T04:26:26.608Z"
       },
       "flag": null
     },
@@ -17441,91 +17147,52 @@
       "show": "Kill la Kill",
       "use": "OP",
       "year": 2014,
+      "picked": [
+        "K42ED-7PWAo"
+      ],
       "videos": [
         {
-          "id": "w2PwmVITSHg",
-          "kind": "creditless",
-          "channel": "The Hitachiin twins",
-          "channelId": "UCxDh2E6dEbam6ejhc8eURbA",
-          "title": "Kill la Kill OP 2「Ambiguous」Creditless HD",
-          "source": "fan",
-          "seconds": 93,
-          "views": 24732,
-          "published": "2015-04-05",
+          "id": "K42ED-7PWAo",
+          "kind": "mv",
+          "channel": "GARNiDELiAVEVO",
+          "channelId": "UCODkGvSCCPw19ibnqP1qn4w",
+          "title": "GARNiDELiA - Ambiguous",
+          "source": "official",
+          "seconds": 270,
+          "views": 11992737,
+          "published": "2015-01-21",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:53.852Z"
+            "checked": "2026-12-27T04:26:29.327Z"
           },
-          "checked": "2026-11-20T10:22:53.852Z"
-        },
-        {
-          "id": "2x2d5NAUkaI",
-          "kind": "creditless",
-          "channel": "Shoyochi",
-          "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-          "title": "Kill La Kill - Opening 2 - Ambiguous [Creditless]",
-          "source": "fan",
-          "seconds": 90,
-          "views": 913,
-          "published": "2021-01-25",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:56.235Z"
-          },
-          "checked": "2026-11-20T10:22:56.235Z"
-        },
-        {
-          "id": "qi7_h9wfYiY",
-          "kind": "tv",
-          "channel": "Jacky",
-          "channelId": "UCuzLgDDb9nyRReWDEs0vG0A",
-          "title": "Ambiguous - GARNiDELiA [TV Size] [Kill la Kill OP 2]",
-          "source": "fan",
-          "seconds": 89,
-          "views": 243,
-          "published": "2014-06-07",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:22:58.927Z"
-          },
-          "checked": "2026-11-20T10:22:58.927Z"
+          "checked": "2026-12-27T04:26:29.327Z"
         }
       ],
       "video": {
-        "id": "w2PwmVITSHg",
-        "kind": "creditless",
-        "channel": "The Hitachiin twins",
-        "channelId": "UCxDh2E6dEbam6ejhc8eURbA",
-        "title": "Kill la Kill OP 2「Ambiguous」Creditless HD",
-        "source": "fan",
-        "seconds": 93,
-        "views": 24732,
-        "published": "2015-04-05",
+        "id": "K42ED-7PWAo",
+        "kind": "mv",
+        "channel": "GARNiDELiAVEVO",
+        "channelId": "UCODkGvSCCPw19ibnqP1qn4w",
+        "title": "GARNiDELiA - Ambiguous",
+        "source": "official",
+        "seconds": 270,
+        "views": 11992737,
+        "published": "2015-01-21",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:22:53.852Z"
+          "checked": "2026-12-27T04:26:29.327Z"
         },
-        "checked": "2026-11-20T10:22:53.852Z"
+        "checked": "2026-12-27T04:26:29.327Z"
       },
       "flag": null
     },
@@ -17682,72 +17349,54 @@
       "show": "Kabaneri of the Iron Fortress",
       "use": "OP",
       "year": 2016,
+      "picked": [
+        "BpAZbM6FYkE"
+      ],
       "videos": [
         {
-          "id": "ohuMXMuo4pU",
-          "kind": "tv",
-          "channel": "kuchikirukia",
-          "channelId": "UCApxBKnTble6YCOsnZh0UcA",
-          "title": "Kabaneri of the Iron Fortress Opening (4k)",
-          "source": "fan",
-          "seconds": 90,
-          "views": 79011,
-          "published": "2019-12-30",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:09.097Z"
-          },
-          "checked": "2026-11-20T10:23:09.097Z"
-        },
-        {
-          "id": "zz7UL68evA0",
-          "kind": "tv",
-          "channel": "Raven",
-          "channelId": "UCW-ikqlQVpL_G_uzDfvhJdg",
-          "title": "Kabaneri of the Iron Fortress OP",
-          "source": "fan",
-          "seconds": 89,
-          "views": 13944,
-          "published": "2016-04-18",
+          "id": "BpAZbM6FYkE",
+          "kind": "mv",
+          "channel": "EGOIST Official YouTube Channel",
+          "channelId": "UCchlf66z1NueAv8xY117Lmw",
+          "title": "EGOIST『KABANERI OF THE IRON FORTRESS』Original Movie（テレビアニメ『甲鉄城のカバネリ』オープニングテーマ）",
+          "source": "official",
+          "seconds": 294,
+          "views": 7394269,
+          "published": "2021-12-15",
           "hd": true,
           "quality": {
             "hd": true,
             "width": 1920,
             "height": 1080,
-            "label": "1080p60",
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:11.493Z"
+            "checked": "2026-12-27T04:26:31.662Z"
           },
-          "checked": "2026-11-20T10:23:11.493Z"
+          "checked": "2026-12-27T04:26:31.662Z"
         }
       ],
       "video": {
-        "id": "ohuMXMuo4pU",
-        "kind": "tv",
-        "channel": "kuchikirukia",
-        "channelId": "UCApxBKnTble6YCOsnZh0UcA",
-        "title": "Kabaneri of the Iron Fortress Opening (4k)",
-        "source": "fan",
-        "seconds": 90,
-        "views": 79011,
-        "published": "2019-12-30",
+        "id": "BpAZbM6FYkE",
+        "kind": "mv",
+        "channel": "EGOIST Official YouTube Channel",
+        "channelId": "UCchlf66z1NueAv8xY117Lmw",
+        "title": "EGOIST『KABANERI OF THE IRON FORTRESS』Original Movie（テレビアニメ『甲鉄城のカバネリ』オープニングテーマ）",
+        "source": "official",
+        "seconds": 294,
+        "views": 7394269,
+        "published": "2021-12-15",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:23:09.097Z"
+          "checked": "2026-12-27T04:26:31.662Z"
         },
-        "checked": "2026-11-20T10:23:09.097Z"
+        "checked": "2026-12-27T04:26:31.662Z"
       },
-      "flag": "co7edYIEjys: fan age/views gate unknown or unmet; ya41F_95vGo: SD source"
+      "flag": null
     },
     {
       "id": "aimer-with-chelly|ninelie",
@@ -17758,49 +17407,52 @@
       "show": "Kabaneri of the Iron Fortress",
       "use": "ED",
       "year": 2016,
+      "picked": [
+        "j9ypaPVzrbE"
+      ],
       "videos": [
         {
-          "id": "X21WORLKLrE",
-          "kind": "tv",
-          "channel": "Dark Hikari",
-          "channelId": "UCNNOwvIbyfbU1xn_qtOJiJQ",
-          "title": "Koutetsujou no Kabaneri - ED TV Size [ ninelie ]",
-          "source": "fan",
-          "seconds": 90,
-          "views": 423599,
-          "published": "2016-04-14",
+          "id": "j9ypaPVzrbE",
+          "kind": "mv",
+          "channel": "Aimer Official YouTube Channel",
+          "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+          "title": "Aimer with chelly（EGOIST） 『ninelie』MUSIC VIDEO（FULL ver.）",
+          "source": "official",
+          "seconds": 267,
+          "views": 12289185,
+          "published": "2020-04-08",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:13.968Z"
+            "checked": "2026-12-27T04:26:34.109Z"
           },
-          "checked": "2026-11-20T10:23:13.968Z"
+          "checked": "2026-12-27T04:26:34.109Z"
         }
       ],
       "video": {
-        "id": "X21WORLKLrE",
-        "kind": "tv",
-        "channel": "Dark Hikari",
-        "channelId": "UCNNOwvIbyfbU1xn_qtOJiJQ",
-        "title": "Koutetsujou no Kabaneri - ED TV Size [ ninelie ]",
-        "source": "fan",
-        "seconds": 90,
-        "views": 423599,
-        "published": "2016-04-14",
+        "id": "j9ypaPVzrbE",
+        "kind": "mv",
+        "channel": "Aimer Official YouTube Channel",
+        "channelId": "UCR1zT1s524Hbc85bdvno_8w",
+        "title": "Aimer with chelly（EGOIST） 『ninelie』MUSIC VIDEO（FULL ver.）",
+        "source": "official",
+        "seconds": 267,
+        "views": 12289185,
+        "published": "2020-04-08",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:23:13.968Z"
+          "checked": "2026-12-27T04:26:34.109Z"
         },
-        "checked": "2026-11-20T10:23:13.968Z"
+        "checked": "2026-12-27T04:26:34.109Z"
       },
       "flag": null
     },
@@ -18218,51 +17870,54 @@
       "show": "Nana",
       "use": "OP",
       "year": 2006,
+      "picked": [
+        "SYtLk2GwLLs"
+      ],
       "videos": [
         {
-          "id": "UaY1TdFvYa8",
-          "kind": "tv",
-          "channel": "Sinaro",
-          "channelId": "UCKoZg72uNKP5xsn6bDlIpdw",
-          "title": "Nana OP 1 | Rose | (VOSTFR)",
-          "source": "fan",
-          "seconds": 96,
-          "views": 5040,
-          "published": "2018-03-25",
+          "id": "SYtLk2GwLLs",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "ANNA inspi' NANA(BLACK STONES) / rose",
+          "source": "official",
+          "seconds": 237,
+          "views": 11467402,
+          "published": "2010-08-20",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1920,
+            "width": 1440,
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:36.519Z"
+            "checked": "2026-12-27T04:26:36.627Z"
           },
-          "checked": "2026-11-20T10:23:36.519Z"
+          "checked": "2026-12-27T04:26:36.627Z"
         }
       ],
       "video": {
-        "id": "UaY1TdFvYa8",
-        "kind": "tv",
-        "channel": "Sinaro",
-        "channelId": "UCKoZg72uNKP5xsn6bDlIpdw",
-        "title": "Nana OP 1 | Rose | (VOSTFR)",
-        "source": "fan",
-        "seconds": 96,
-        "views": 5040,
-        "published": "2018-03-25",
+        "id": "SYtLk2GwLLs",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "ANNA inspi' NANA(BLACK STONES) / rose",
+        "source": "official",
+        "seconds": 237,
+        "views": 11467402,
+        "published": "2010-08-20",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1920,
+          "width": 1440,
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:23:36.519Z"
+          "checked": "2026-12-27T04:26:36.627Z"
         },
-        "checked": "2026-11-20T10:23:36.519Z"
+        "checked": "2026-12-27T04:26:36.627Z"
       },
-      "flag": "J2zgQclvw6A: fan age/views gate unknown or unmet; lky1f7exoK0: fan age/views gate unknown or unmet; BUyBEmpsAww: SD source; -MDpOEL1nZs: SD source; NjZNI2Jn1Qo: SD source"
+      "flag": null
     },
     {
       "id": "ritsuko-okazaki|for-fruits-basket",
@@ -18364,17 +18019,20 @@
       "show": "Toradora!",
       "use": "OP",
       "year": 2008,
+      "picked": [
+        "F0_tR6kZVI4"
+      ],
       "videos": [
         {
-          "id": "ZW2WDW7yumw",
-          "kind": "creditless",
-          "channel": "Better Japanese Translations",
-          "channelId": "UC6vEK0v5hv_-tadcHo2J2ig",
-          "title": "Toradora! [Pre-Parade] - Creditless Opening [01] - [BD] 1080p FLAC",
-          "source": "fan",
-          "seconds": 93,
-          "views": 709,
-          "published": "2018-08-05",
+          "id": "F0_tR6kZVI4",
+          "kind": "tv",
+          "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+          "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+          "title": "【OP】とらドラ！/「プレパレード」",
+          "source": "official",
+          "seconds": 95,
+          "views": 3615751,
+          "published": "2020-12-16",
           "hd": true,
           "quality": {
             "hd": true,
@@ -18382,84 +18040,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:44.000Z"
+            "checked": "2026-12-27T04:26:39.158Z"
           },
-          "checked": "2026-11-20T10:23:44.000Z"
-        },
-        {
-          "id": "JDadlVhYR50",
-          "kind": "creditless",
-          "channel": "Rakyrlz",
-          "channelId": "UC6L43-PAAxKL5gjLCLsj7Qg",
-          "title": "Pre-Parade - Toradora! OP 1 {Creditless}",
-          "source": "fan",
-          "seconds": 90,
-          "views": 5079,
-          "published": "2009-10-31",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:46.529Z"
-          },
-          "checked": "2026-11-20T10:23:46.529Z"
-        },
-        {
-          "id": "DqeRXMmn544",
-          "kind": "tv",
-          "channel": "What Even Is This",
-          "channelId": "UCDETTMPtZLVWZXA4tCHPjkw",
-          "title": "Toradora! - Opening 1: Pre-Parade (PURE PARE-DO) [HD] {Eng. Subbed}",
-          "source": "fan",
-          "seconds": 90,
-          "views": 10826,
-          "published": "2015-05-26",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:49.004Z"
-          },
-          "checked": "2026-11-20T10:23:49.004Z"
-        },
-        {
-          "id": "jkWpIq1JZ8Q",
-          "kind": "tv",
-          "channel": "E D I T",
-          "channelId": "UCqRQ26-VYdhR3c0MaWRxizQ",
-          "title": "Toradora! Opening theme-01(Pre Parade by Rie Kugimiya,Yui Horie and Eri Kitamura)",
-          "source": "fan",
-          "seconds": 89,
-          "views": 3,
-          "published": "2020-11-21",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:23:51.687Z"
-          },
-          "checked": "2026-11-20T10:23:51.687Z"
+          "checked": "2026-12-27T04:26:39.158Z"
         }
       ],
       "video": {
-        "id": "ZW2WDW7yumw",
-        "kind": "creditless",
-        "channel": "Better Japanese Translations",
-        "channelId": "UC6vEK0v5hv_-tadcHo2J2ig",
-        "title": "Toradora! [Pre-Parade] - Creditless Opening [01] - [BD] 1080p FLAC",
-        "source": "fan",
-        "seconds": 93,
-        "views": 709,
-        "published": "2018-08-05",
+        "id": "F0_tR6kZVI4",
+        "kind": "tv",
+        "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "channelId": "UCR61XV4ROXhkcfLO31hTGuw",
+        "title": "【OP】とらドラ！/「プレパレード」",
+        "source": "official",
+        "seconds": 95,
+        "views": 3615751,
+        "published": "2020-12-16",
         "hd": true,
         "quality": {
           "hd": true,
@@ -18467,11 +18062,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:23:44.000Z"
+          "checked": "2026-12-27T04:26:39.158Z"
         },
-        "checked": "2026-11-20T10:23:44.000Z"
+        "checked": "2026-12-27T04:26:39.158Z"
       },
-      "flag": "GGyIpBRTmNg: SD source; ZnBVmmgaYAI: SD source"
+      "flag": null
     },
     {
       "id": "sakura-high-school-light-music-club|cagayake-girls",
@@ -18733,70 +18328,52 @@
       "show": "Inuyasha",
       "use": "ED",
       "year": 2001,
+      "picked": [
+        "qIoDWTF0qSo"
+      ],
       "videos": [
         {
-          "id": "LUMvLOC4gkg",
-          "kind": "creditless",
-          "channel": "Shoyochi",
-          "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-          "title": "InuYasha - Ending 2 - Fukai Mori [Creditless]",
-          "source": "fan",
-          "seconds": 97,
-          "views": 530361,
-          "published": "2021-01-28",
-          "hd": true,
+          "id": "qIoDWTF0qSo",
+          "kind": "mv",
+          "channel": "avex",
+          "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+          "title": "Do As Infinity / 深い森（Fukai Mori）",
+          "source": "official",
+          "seconds": 256,
+          "views": 46664348,
+          "published": "2008-12-26",
+          "hd": false,
           "quality": {
-            "hd": true,
-            "width": 960,
-            "height": 720,
-            "label": "720p",
+            "hd": false,
+            "width": 640,
+            "height": 360,
+            "label": "360p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:24:11.579Z"
+            "checked": "2026-12-27T04:26:41.650Z"
           },
-          "checked": "2026-11-20T10:24:11.579Z"
-        },
-        {
-          "id": "-PuQbvQj26I",
-          "kind": "tv",
-          "channel": "ECL",
-          "channelId": "UCkxFfyDj7hdbXayf6C3zpdw",
-          "title": "Inuyasha - Fukai Mori (Ending 2 Latino HD)",
-          "source": "fan",
-          "seconds": 97,
-          "views": 28825,
-          "published": "2011-05-15",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:24:14.132Z"
-          },
-          "checked": "2026-11-20T10:24:14.132Z"
+          "checked": "2026-12-27T04:26:41.650Z"
         }
       ],
       "video": {
-        "id": "LUMvLOC4gkg",
-        "kind": "creditless",
-        "channel": "Shoyochi",
-        "channelId": "UCTZkQC7tBZZG2Mi_8bCUnVQ",
-        "title": "InuYasha - Ending 2 - Fukai Mori [Creditless]",
-        "source": "fan",
-        "seconds": 97,
-        "views": 530361,
-        "published": "2021-01-28",
-        "hd": true,
+        "id": "qIoDWTF0qSo",
+        "kind": "mv",
+        "channel": "avex",
+        "channelId": "UC1oPBUWifc0QOOY8DEKhLuQ",
+        "title": "Do As Infinity / 深い森（Fukai Mori）",
+        "source": "official",
+        "seconds": 256,
+        "views": 46664348,
+        "published": "2008-12-26",
+        "hd": false,
         "quality": {
-          "hd": true,
-          "width": 960,
-          "height": 720,
-          "label": "720p",
+          "hd": false,
+          "width": 640,
+          "height": 360,
+          "label": "360p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:24:11.579Z"
+          "checked": "2026-12-27T04:26:41.650Z"
         },
-        "checked": "2026-11-20T10:24:11.579Z"
+        "checked": "2026-12-27T04:26:41.650Z"
       },
       "flag": null
     },
@@ -19242,17 +18819,20 @@
       "show": "Hunter x Hunter (2011)",
       "use": "ED",
       "year": 2012,
+      "picked": [
+        "tK-d2LJlaaQ"
+      ],
       "videos": [
         {
-          "id": "5snpK8At5AM",
-          "kind": "creditless",
-          "channel": "Jaerlert",
-          "channelId": "UC2sH5U5VBDfNkPTXbtWU0Wg",
-          "title": "《Hunting for your Dream》GENEI RYODAN + (2011) ENDING 2 Creditless #HxH #ハンターハンター #GeneiRyodan",
-          "source": "fan",
-          "seconds": 88,
-          "views": 91100,
-          "published": "2020-07-31",
+          "id": "tK-d2LJlaaQ",
+          "kind": "tv",
+          "channel": "Crunchyroll",
+          "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+          "title": "Hunter X Hunter Ending 2 \"Hunting For Your Dream\" by Galneryus",
+          "source": "official",
+          "seconds": 80,
+          "views": 8499710,
+          "published": "2019-05-02",
           "hd": true,
           "quality": {
             "hd": true,
@@ -19260,21 +18840,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:24:39.214Z"
+            "checked": "2026-12-27T04:26:44.315Z"
           },
-          "checked": "2026-11-20T10:24:39.214Z"
+          "checked": "2026-12-27T04:26:44.315Z"
         }
       ],
       "video": {
-        "id": "5snpK8At5AM",
-        "kind": "creditless",
-        "channel": "Jaerlert",
-        "channelId": "UC2sH5U5VBDfNkPTXbtWU0Wg",
-        "title": "《Hunting for your Dream》GENEI RYODAN + (2011) ENDING 2 Creditless #HxH #ハンターハンター #GeneiRyodan",
-        "source": "fan",
-        "seconds": 88,
-        "views": 91100,
-        "published": "2020-07-31",
+        "id": "tK-d2LJlaaQ",
+        "kind": "tv",
+        "channel": "Crunchyroll",
+        "channelId": "UC6pGDc4bFGD1_36IKv3FnYg",
+        "title": "Hunter X Hunter Ending 2 \"Hunting For Your Dream\" by Galneryus",
+        "source": "official",
+        "seconds": 80,
+        "views": 8499710,
+        "published": "2019-05-02",
         "hd": true,
         "quality": {
           "hd": true,
@@ -19282,11 +18862,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:24:39.214Z"
+          "checked": "2026-12-27T04:26:44.315Z"
         },
-        "checked": "2026-11-20T10:24:39.214Z"
+        "checked": "2026-12-27T04:26:44.315Z"
       },
-      "flag": "9xNHHMgb-m4: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "vaundy|chainsaw-blood",
@@ -19805,70 +19385,52 @@
       "show": "JoJo's Bizarre Adventure: Golden Wind",
       "use": "ED",
       "year": 2018,
+      "picked": [
+        "oYwL-FzFDKQ"
+      ],
       "videos": [
         {
-          "id": "AhmC-q5ccLA",
-          "kind": "tv",
-          "channel": "KosdiD",
-          "channelId": "UCVo_JqtEQPpmECdkuSvxjIg",
-          "title": "JoJo's Bizarre Adventure ED 6 -  Freek'n You Jodeci",
-          "source": "fan",
-          "seconds": 88,
-          "views": 1877090,
-          "published": "2018-10-12",
+          "id": "oYwL-FzFDKQ",
+          "kind": "mv",
+          "channel": "JodeciVEVO",
+          "channelId": "UCuVaJFxCEbbF4LqKtmx08UQ",
+          "title": "Jodeci - Freak'N You",
+          "source": "official",
+          "seconds": 274,
+          "views": 132562117,
+          "published": "2009-10-06",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:09.231Z"
+            "checked": "2026-12-27T04:26:46.666Z"
           },
-          "checked": "2026-11-20T10:25:09.231Z"
-        },
-        {
-          "id": "_W5WgAcSl1U",
-          "kind": "tv",
-          "channel": "FilthyRamenKing",
-          "channelId": "UCJUR6woU-r6h3dOZzE4nN7A",
-          "title": "I remade the JoJo Golden Wind ending using stock images - \"Freek'N You\"",
-          "source": "fan",
-          "seconds": 60,
-          "views": 42830,
-          "published": "2018-12-14",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:12.008Z"
-          },
-          "checked": "2026-11-20T10:25:12.008Z"
+          "checked": "2026-12-27T04:26:46.666Z"
         }
       ],
       "video": {
-        "id": "AhmC-q5ccLA",
-        "kind": "tv",
-        "channel": "KosdiD",
-        "channelId": "UCVo_JqtEQPpmECdkuSvxjIg",
-        "title": "JoJo's Bizarre Adventure ED 6 -  Freek'n You Jodeci",
-        "source": "fan",
-        "seconds": 88,
-        "views": 1877090,
-        "published": "2018-10-12",
+        "id": "oYwL-FzFDKQ",
+        "kind": "mv",
+        "channel": "JodeciVEVO",
+        "channelId": "UCuVaJFxCEbbF4LqKtmx08UQ",
+        "title": "Jodeci - Freak'N You",
+        "source": "official",
+        "seconds": 274,
+        "views": 132562117,
+        "published": "2009-10-06",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:25:09.231Z"
+          "checked": "2026-12-27T04:26:46.666Z"
         },
-        "checked": "2026-11-20T10:25:09.231Z"
+        "checked": "2026-12-27T04:26:46.666Z"
       },
       "flag": null
     },
@@ -20444,49 +20006,52 @@
       "show": "Yuri!!! on Ice",
       "use": "OP",
       "year": 2016,
+      "picked": [
+        "6bGivPNjbrw"
+      ],
       "videos": [
         {
-          "id": "5u3RGhznctE",
-          "kind": "tv",
-          "channel": "Peyamori",
-          "channelId": "UCh8PuovPEvHd-bPi03kfMHA",
-          "title": "Yuri!!! on Ice Opening ''History Maker'' DEAN FUJIOKA",
-          "source": "fan",
+          "id": "6bGivPNjbrw",
+          "kind": "mv",
+          "channel": "MAPPA CHANNEL",
+          "channelId": "UCjfAEJZdfbIjVHdo5yODfyQ",
+          "title": "TVアニメ『ユーリ!!! on ICE』オープニングムービー │「History Maker」DEAN FUJIOKA",
+          "source": "official",
           "seconds": 90,
-          "views": 17981026,
-          "published": "2016-10-09",
+          "views": 1231626,
+          "published": "2023-06-28",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:42.072Z"
+            "checked": "2026-12-27T04:26:49.159Z"
           },
-          "checked": "2026-11-20T10:25:42.072Z"
+          "checked": "2026-12-27T04:26:49.159Z"
         }
       ],
       "video": {
-        "id": "5u3RGhznctE",
-        "kind": "tv",
-        "channel": "Peyamori",
-        "channelId": "UCh8PuovPEvHd-bPi03kfMHA",
-        "title": "Yuri!!! on Ice Opening ''History Maker'' DEAN FUJIOKA",
-        "source": "fan",
+        "id": "6bGivPNjbrw",
+        "kind": "mv",
+        "channel": "MAPPA CHANNEL",
+        "channelId": "UCjfAEJZdfbIjVHdo5yODfyQ",
+        "title": "TVアニメ『ユーリ!!! on ICE』オープニングムービー │「History Maker」DEAN FUJIOKA",
+        "source": "official",
         "seconds": 90,
-        "views": 17981026,
-        "published": "2016-10-09",
+        "views": 1231626,
+        "published": "2023-06-28",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1280,
-          "height": 720,
-          "label": "720p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:25:42.072Z"
+          "checked": "2026-12-27T04:26:49.159Z"
         },
-        "checked": "2026-11-20T10:25:42.072Z"
+        "checked": "2026-12-27T04:26:49.159Z"
       },
       "flag": null
     },
@@ -20562,17 +20127,20 @@
       "show": "Horimiya",
       "use": "OP",
       "year": 2021,
+      "picked": [
+        "kQYLHjgUh_g"
+      ],
       "videos": [
         {
-          "id": "12-Am8NVTfg",
-          "kind": "tv",
-          "channel": "Ongaku Music",
-          "channelId": "UCodO5ObJyoQ4knbJuW87dnQ",
-          "title": "Horimiya OP/Opening -「Iro Kousui」by Yoh Kamiyama",
-          "source": "fan",
-          "seconds": 90,
-          "views": 339,
-          "published": "2021-02-27",
+          "id": "kQYLHjgUh_g",
+          "kind": "mv",
+          "channel": "神山羊 / Yoh Kamiyama",
+          "channelId": "UCw1U9K3S8WVWp7REGaHIW0A",
+          "title": "神山羊 - 色香水【Music Video】/ Yoh Kamiyama - Irokousui",
+          "source": "official",
+          "seconds": 265,
+          "views": 9800986,
+          "published": "2021-02-07",
           "hd": true,
           "quality": {
             "hd": true,
@@ -20580,21 +20148,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:25:44.497Z"
+            "checked": "2026-12-27T04:26:51.654Z"
           },
-          "checked": "2026-11-20T10:25:44.497Z"
+          "checked": "2026-12-27T04:26:51.654Z"
         }
       ],
       "video": {
-        "id": "12-Am8NVTfg",
-        "kind": "tv",
-        "channel": "Ongaku Music",
-        "channelId": "UCodO5ObJyoQ4knbJuW87dnQ",
-        "title": "Horimiya OP/Opening -「Iro Kousui」by Yoh Kamiyama",
-        "source": "fan",
-        "seconds": 90,
-        "views": 339,
-        "published": "2021-02-27",
+        "id": "kQYLHjgUh_g",
+        "kind": "mv",
+        "channel": "神山羊 / Yoh Kamiyama",
+        "channelId": "UCw1U9K3S8WVWp7REGaHIW0A",
+        "title": "神山羊 - 色香水【Music Video】/ Yoh Kamiyama - Irokousui",
+        "source": "official",
+        "seconds": 265,
+        "views": 9800986,
+        "published": "2021-02-07",
         "hd": true,
         "quality": {
           "hd": true,
@@ -20602,11 +20170,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:25:44.497Z"
+          "checked": "2026-12-27T04:26:51.654Z"
         },
-        "checked": "2026-11-20T10:25:44.497Z"
+        "checked": "2026-12-27T04:26:51.654Z"
       },
-      "flag": "-yox3tK8w2U: fan age/views gate unknown or unmet; jOseEEKrLlo: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "sumika|fiction",
@@ -21169,72 +20737,54 @@
       "show": "Mobile Suit Gundam: The Witch from Mercury",
       "use": "OP",
       "year": 2022,
+      "picked": [
+        "3eytpBOkOFA"
+      ],
       "videos": [
         {
-          "id": "2GHdVY47INw",
-          "kind": "tv",
-          "channel": "Hakko_08",
-          "channelId": "UCnl3hAVbRwxNvLdG41wy28A",
-          "title": "Mobile Suit Gundam: The Witch from Mercury Opening (TV Size)-[The Blessing (祝福/Shukufuku)] - YOASOBI",
-          "source": "fan",
-          "seconds": 89,
-          "views": 340587,
-          "published": "2022-09-16",
+          "id": "3eytpBOkOFA",
+          "kind": "mv",
+          "channel": "YOASOBI",
+          "channelId": "UCvpredjG93ifbCP1Y77JyFA",
+          "title": "YOASOBI「祝福」Official Music Video (『機動戦士ガンダム 水星の魔女』オープニングテーマ)",
+          "source": "official",
+          "seconds": 198,
+          "views": 191387116,
+          "published": "2022-10-02",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1080,
-            "height": 1668,
+            "width": 1920,
+            "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:14.676Z"
+            "checked": "2026-12-27T04:26:54.161Z"
           },
-          "checked": "2026-11-20T10:26:14.676Z"
-        },
-        {
-          "id": "7aEcmnGye2c",
-          "kind": "tv",
-          "channel": "Jhon Eduard Lozano Reyes",
-          "channelId": "UCcjXyGOGfetehmg10yZX7ig",
-          "title": "YOASOBI \"The Blessing\" Anime Size - Mobile Suit Gundam: the Witch from Mercury OP Theme",
-          "source": "fan",
-          "seconds": 89,
-          "views": 24960,
-          "published": "2022-09-16",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1280,
-            "height": 720,
-            "label": "720p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:17.183Z"
-          },
-          "checked": "2026-11-20T10:26:17.183Z"
+          "checked": "2026-12-27T04:26:54.161Z"
         }
       ],
       "video": {
-        "id": "2GHdVY47INw",
-        "kind": "tv",
-        "channel": "Hakko_08",
-        "channelId": "UCnl3hAVbRwxNvLdG41wy28A",
-        "title": "Mobile Suit Gundam: The Witch from Mercury Opening (TV Size)-[The Blessing (祝福/Shukufuku)] - YOASOBI",
-        "source": "fan",
-        "seconds": 89,
-        "views": 340587,
-        "published": "2022-09-16",
+        "id": "3eytpBOkOFA",
+        "kind": "mv",
+        "channel": "YOASOBI",
+        "channelId": "UCvpredjG93ifbCP1Y77JyFA",
+        "title": "YOASOBI「祝福」Official Music Video (『機動戦士ガンダム 水星の魔女』オープニングテーマ)",
+        "source": "official",
+        "seconds": 198,
+        "views": 191387116,
+        "published": "2022-10-02",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1080,
-          "height": 1668,
+          "width": 1920,
+          "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:26:14.676Z"
+          "checked": "2026-12-27T04:26:54.161Z"
         },
-        "checked": "2026-11-20T10:26:14.676Z"
+        "checked": "2026-12-27T04:26:54.161Z"
       },
-      "flag": "7QrZUhiTK8s: Topic channel; Vj4pnb2By6c: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "mika-nakashima|kiss-of-death-produced-by-hyde",
@@ -21309,38 +20859,20 @@
       "show": "86 Eighty-Six",
       "use": "OP",
       "year": 2021,
+      "picked": [
+        "7YnI1h8HNZo"
+      ],
       "videos": [
         {
-          "id": "HWDNbgoYgvU",
-          "kind": "tv",
-          "channel": "ESMERALDA PREMIUM",
-          "channelId": "UCdVXkQvdpkT2qBshf2uWG6A",
-          "title": "『4K』 Kyoukaisen(amazarashi) - 86 EIGHTY SIX S2 OP",
-          "source": "fan",
-          "seconds": 111,
-          "views": 37887,
-          "published": "2021-10-02",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p60",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:22.035Z"
-          },
-          "checked": "2026-11-20T10:26:22.035Z"
-        },
-        {
-          "id": "0U6JUTWas8c",
-          "kind": "tv",
-          "channel": "Crunchyroll FR",
-          "channelId": "UCf2L21tpe1P-Y4QjOXkCIvQ",
-          "title": "86 EIGHTY-SIX - Opening 2 | Kyoukaisen",
-          "source": "fan",
+          "id": "7YnI1h8HNZo",
+          "kind": "mv",
+          "channel": "アニプレックス チャンネル",
+          "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+          "title": "TVアニメ「８６―エイティシックス―」第2クールオープニング映像／amazarashi「境界線」",
+          "source": "official",
           "seconds": 90,
-          "views": 339288,
-          "published": "2021-11-02",
+          "views": 10484712,
+          "published": "2021-10-02",
           "hd": true,
           "quality": {
             "hd": true,
@@ -21348,33 +20880,33 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:26:24.517Z"
+            "checked": "2026-12-27T04:26:56.674Z"
           },
-          "checked": "2026-11-20T10:26:24.517Z"
+          "checked": "2026-12-27T04:26:56.674Z"
         }
       ],
       "video": {
-        "id": "HWDNbgoYgvU",
-        "kind": "tv",
-        "channel": "ESMERALDA PREMIUM",
-        "channelId": "UCdVXkQvdpkT2qBshf2uWG6A",
-        "title": "『4K』 Kyoukaisen(amazarashi) - 86 EIGHTY SIX S2 OP",
-        "source": "fan",
-        "seconds": 111,
-        "views": 37887,
+        "id": "7YnI1h8HNZo",
+        "kind": "mv",
+        "channel": "アニプレックス チャンネル",
+        "channelId": "UC14QT5j2nQI8lKBCGtrrBQA",
+        "title": "TVアニメ「８６―エイティシックス―」第2クールオープニング映像／amazarashi「境界線」",
+        "source": "official",
+        "seconds": 90,
+        "views": 10484712,
         "published": "2021-10-02",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p60",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:26:22.035Z"
+          "checked": "2026-12-27T04:26:56.674Z"
         },
-        "checked": "2026-11-20T10:26:22.035Z"
+        "checked": "2026-12-27T04:26:56.674Z"
       },
-      "flag": "pFFWpvgBIEs: fan age/views gate unknown or unmet; R3h79QoiQNs: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "joe-hisaishi|one-summer-s-day",
@@ -25925,28 +25457,10 @@
       "show": "Oshi no Ko",
       "use": "OP",
       "year": 2026,
+      "picked": [
+        "QgIQbeRzkkc"
+      ],
       "videos": [
-        {
-          "id": "RDI1OgHl3BQ",
-          "kind": "creditless",
-          "channel": "AniverseFX",
-          "channelId": "UC_cIkQJ1GKuhQChPxDWdGDQ",
-          "title": "「Creditless」Oshi no Ko SEASON 3 OPENING -『TEST ME』by CHANMINA | 4K UHD",
-          "source": "fan",
-          "seconds": 121,
-          "views": 1475173,
-          "published": "2026-01-25",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p",
-            "source": "watch-page-formats",
-            "checked": "2026-12-12T22:13:53.247Z"
-          },
-          "checked": "2026-12-12T22:13:53.247Z"
-        },
         {
           "id": "QgIQbeRzkkc",
           "kind": "creditless",
@@ -25970,27 +25484,27 @@
         }
       ],
       "video": {
-        "id": "RDI1OgHl3BQ",
+        "id": "QgIQbeRzkkc",
         "kind": "creditless",
-        "channel": "AniverseFX",
-        "channelId": "UC_cIkQJ1GKuhQChPxDWdGDQ",
-        "title": "「Creditless」Oshi no Ko SEASON 3 OPENING -『TEST ME』by CHANMINA | 4K UHD",
-        "source": "fan",
-        "seconds": 121,
-        "views": 1475173,
-        "published": "2026-01-25",
+        "channel": "TVアニメ【推しの子】公式チャンネル",
+        "channelId": "UCe99rWETP-MludmmCqUuBRw",
+        "title": "【推しの子】第3期ノンクレジットオープニング｜ちゃんみな「TEST ME」",
+        "source": "official",
+        "seconds": 90,
+        "views": 22111634,
+        "published": "2026-01-21",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
           "checked": "2026-12-12T22:13:53.247Z"
         },
         "checked": "2026-12-12T22:13:53.247Z"
       },
-      "flag": "xZVxqgOOgdQ: fan age/views gate unknown or unmet; qXVWHhE-SCc: fan age/views gate unknown or unmet; WRF3EyNGvgk: fan age/views gate unknown or unmet; DfW4AQj44CU: fan age/views gate unknown or unmet; vCBKKRdV28Q: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "natori|serenade",
@@ -26951,7 +26465,7 @@
           "channel": "「Re:ゼロから始める異世界生活」チャンネル【公式】",
           "channelId": "UCVOWJlgCx6iPVffyhRhy3nQ",
           "title": "【リゼロ】4th seasonノンクレジットオープニング映像│「Recollect」鈴木このみ feat. Ashnikko",
-          "source": "fan",
+          "source": "official",
           "seconds": 90,
           "views": 11934025,
           "published": "2026-03-28",
@@ -26973,7 +26487,7 @@
         "channel": "「Re:ゼロから始める異世界生活」チャンネル【公式】",
         "channelId": "UCVOWJlgCx6iPVffyhRhy3nQ",
         "title": "【リゼロ】4th seasonノンクレジットオープニング映像│「Recollect」鈴木このみ feat. Ashnikko",
-        "source": "fan",
+        "source": "official",
         "seconds": 90,
         "views": 11934025,
         "published": "2026-03-28",
@@ -27006,7 +26520,7 @@
           "channel": "「Re:ゼロから始める異世界生活」チャンネル【公式】",
           "channelId": "UCVOWJlgCx6iPVffyhRhy3nQ",
           "title": "【リゼロ】4th seasonノンクレジットエンディング映像│「Ender Ember」MYTH & ROID feat. TK（凛として時雨）",
-          "source": "fan",
+          "source": "official",
           "seconds": 90,
           "views": 2194166,
           "published": "2026-04-22",
@@ -27028,7 +26542,7 @@
         "channel": "「Re:ゼロから始める異世界生活」チャンネル【公式】",
         "channelId": "UCVOWJlgCx6iPVffyhRhy3nQ",
         "title": "【リゼロ】4th seasonノンクレジットエンディング映像│「Ender Ember」MYTH & ROID feat. TK（凛として時雨）",
-        "source": "fan",
+        "source": "official",
         "seconds": 90,
         "views": 2194166,
         "published": "2026-04-22",
@@ -28832,7 +28346,7 @@
           "channel": "テレ東アニメ",
           "channelId": "UC0OXPEQRKArB_EVyFMwDbAQ",
           "title": "TVアニメ「ブラッククローバー」2nd Seasonノンクレジットオープニング｜WANIMA「消えない理由」",
-          "source": "fan",
+          "source": "official",
           "seconds": 90,
           "views": 4873330,
           "published": "2026-10-03",
@@ -28854,7 +28368,7 @@
         "channel": "テレ東アニメ",
         "channelId": "UC0OXPEQRKArB_EVyFMwDbAQ",
         "title": "TVアニメ「ブラッククローバー」2nd Seasonノンクレジットオープニング｜WANIMA「消えない理由」",
-        "source": "fan",
+        "source": "official",
         "seconds": 90,
         "views": 4873330,
         "published": "2026-10-03",
