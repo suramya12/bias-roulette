@@ -160,16 +160,18 @@ function songTitleOf(title, names) {
     .filter((p) => !nameKeys.has(key(p)) && !/^(official )?(music )?video$|^official mv$/i.test(p));
   return cleanTitle(parts[0] || rest.trim() || title);
 }
-const accepted = new Set(channels.map((c) => c.name));
+const accepted = new Set(channels.map((c) => c.at));
 const latest = await readJSON('data/latest.json').catch(() => ({}));
 let added = 0;
 for (const r of ALL) {
   const l = latest[r.name];
   if (!l?.id || byId.has(l.id) || left.has(l.id)) continue;
-  if (!accepted.has(l.channel)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" is not in data/channels.json`); continue; }
+  const said = await getText(`https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${l.id}`, { json: true }).catch(() => null);
+  const at = said && decodeURIComponent(JSON.parse(said).author_url).replace(/^https?:\/\/www\.youtube\.com\//, '');
+  if (!accepted.has(at)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" at ${at} is not in data/channels.json`); continue; }
   const song = { id: l.id, t: songTitleOf(l.title, [r.name]), by: r.name, y: Number(l.published?.slice(0, 4)), up: l.published, kind: 'mv', ch: l.channel, v: l.views };
   if ([r.name, ...r.bands].some((by) => has.has(songKey({ by, t: song.t })))) { console.warn(`latest MV ${l.id} "${song.t}" (${r.name}) skipped: the catalog has the song`); continue; }
-  videos[l.id] = [l.title, l.seconds || null, l.at || null];
+  videos[l.id] = [l.title, null, at];
   catalog.songs.push(song); byId.set(l.id, song); has.add(songKey(song)); added++;
   console.log(`latest MV added: ${r.name} | ${song.t} | ${l.published} | ${l.id}`);
 }

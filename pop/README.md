@@ -54,7 +54,7 @@ Downloaded pages are cached in `.cache/` (gitignored). Add `--fresh` to either s
 - Acts with no kworb Spotify page at all (Esmée Denters, Diana Vickers, The Asteroids Galaxy Tour) show `—` for streams and their score is views / 2.
 - `data/catalog.json`: the song list, one line per song. This is the file to edit. Visitors' saved cards are stored by video id, so **a line leaves this list, or gets another video, only together with a line in `data/retired.json`**.
 - `data/retired.json`: videos that left the list, `{"id","t","by","now","why"}`. `now` is the video that took its place: who owns the old card then has the new one, and the old id stays saved. Without `now` the card stays saved and is not shown. `scripts/chart.mjs` writes `src/new-videos.js` from it for the page, and keeps these videos from coming back.
-- `data/channels.json`: the channels a video may come from, each with who it belongs to (`is`) and what says so (`from`). `scripts/chart.mjs` refuses a song whose channel is not in it.
+- `data/channels.json`: the channels a video may come from, each with its address (`at`), who it belongs to (`is`) and what says so (`from`): a link from MusicBrainz or Wikidata, YouTube's check mark, or "by hand" and what was read. "No source links it" marks the weakest ones, where only the page of a video speaks for the channel. `scripts/chart.mjs` refuses a song whose channel has another address: two channels can have the same name, and one of them is a fan's.
 - `scripts/chart.mjs`: reads the song list, takes Spotify totals per artist (`/spotify/artist/<id>_songs.html`) and YouTube views (`/youtube/artist/<slug>.html` and the all-time top videos list) from kworb.net, and writes `data/data.json`. Every song of the list is in the result and on its artist's wheel; there is no limit per artist.
 - `scripts/portraits.mjs`: picks a Wikimedia Commons photo for each artist. Writes `data/portraits.json`.
 
@@ -66,7 +66,7 @@ Add one line to `data/catalog.json`:
 {"id":"YouTubeId11","t":"Song title","by":"Artist","with":["Second lead artist"],"y":2026,"up":"2026-01-31","kind":"mv","ch":"Channel name","v":123456}
 ```
 
-`id`, `t`, `by` and `ch` are required. `ch` is the channel's name as `https://www.youtube.com/oembed?url=…` gives it (`author_name`); a new one needs a line in `data/channels.json` first. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then add what YouTube says of the video to `data/videos.json`: its title, its length in seconds (`null` when you do not know it) and the address of the channel (the end of `author_url`):
+`id`, `t`, `by` and `ch` are required. `ch` is the channel's name as `https://www.youtube.com/oembed?url=…` gives it (`author_name`, its address is in `author_url`); a new one needs a line in `data/channels.json` first. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then add what YouTube says of the video to `data/videos.json`: its title, its length in seconds (`null` when you do not know it) and the address of the channel (the end of `author_url`):
 
 ```json
 "YouTubeId11":["Artist - Song title (Official Video)",215,"@ArtistVEVO"]

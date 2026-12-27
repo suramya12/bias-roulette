@@ -3,7 +3,8 @@
 // Visitors' saved cards are stored by video id. So a line leaves this list, or gets another video, only together with a
 // line in data/retired.json: { id, t, by, y, now: the video that took its place, why }. Who owns the old card then has the new
 // one (src/new-videos.js, written by chart.mjs). Without a `now` the card stays saved and is not shown.
-// data/channels.json lists the channels a video may come from, each with who it belongs to and what says so.
+// data/channels.json lists the channels a video may come from, each with its address (`at`), who it belongs to and what says so.
+// A name proves nothing: fans call a channel "Billie Eilish" too. The address decides.
 // data/videos.json holds what YouTube says of each video, so that a wrong one can be seen without watching it:
 //   id: [YouTube's title, seconds or null when unknown, address of the channel, why it stays although the checks below doubt it]
 import { readFile, writeFile } from 'node:fs/promises';
@@ -60,7 +61,7 @@ export function doubts(song, [title, seconds] = []) {
  * `channels` the accepted channels (without them only the lines themselves are read), `retired` the videos that left, `videos` what YouTube says of each, `bands` the bands of each person: { name: [bands] }.
  */
 export function problems({ songs }, acts, { channels, retired = [], bands = {}, videos } = {}) {
-  const out = [], ids = new Map(), known = channels && new Set(channels.map((c) => c.name)), gone = new Map(retired.map((r) => [r.id, r]));
+  const out = [], ids = new Map(), known = channels && new Set(channels.map((c) => c.name)), addresses = channels && new Set(channels.map((c) => c.at)), gone = new Map(retired.map((r) => [r.id, r]));
   for (const s of songs) {
     const name = `${s.by} - ${s.t} (${s.id})`;
     if (!/^[\w-]{11}$/.test(s.id || '')) out.push(`${name}: not a video id`);
@@ -69,6 +70,7 @@ export function problems({ songs }, acts, { channels, retired = [], bands = {}, 
     if (gone.has(s.id)) out.push(`${name}: is in data/retired.json (${gone.get(s.id).why})`);
     if (known && !s.ch) out.push(`${name}: no channel`);
     else if (known && !known.has(s.ch)) out.push(`${name}: the channel "${s.ch}" is not in data/channels.json. Add it there when it belongs to the artist, a label or a distributor`);
+    else if (known && videos?.[s.id]?.[0] && !addresses.has(videos[s.id][2])) out.push(`${name}: the channel at ${videos[s.id][2] || 'an unknown address'} is called "${s.ch}" too, but its address is not in data/channels.json`);
     if (!s.t?.trim() || s.t !== s.t.trim() || /\s[-–|]$|[\u200b\u200c\u200e\u200f\u2060\ufeff]/.test(s.t)) out.push(`${name}: no clean title`);
     if (/\b(?:official (?:music |lyric )?video|video oficial|visuali[sz]er|lyric video)\b/i.test(s.t)) out.push(`${name}: the title still says what kind of video it is`);
     for (const a of [s.by, ...(s.with || [])]) if (!acts.has(a)) out.push(`${name}: unknown act ${a}`);

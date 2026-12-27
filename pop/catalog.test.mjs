@@ -6,13 +6,17 @@ import { format, formatLines, formatVideos, newVideos, problems, readCatalog, re
 import { ALL, BANDS } from './scripts/roster.mjs';
 
 const song = (id, by, t, more = {}) => ({ id: id.padEnd(11, '_'), t, by, ch: 'QueenVEVO', ...more });
-const acts = new Set(['Queen', 'Freddie Mercury', 'ABBA']), channels = [{ name: 'QueenVEVO', is: 'vevo' }];
+const acts = new Set(['Queen', 'Freddie Mercury', 'ABBA']), channels = [{ name: 'QueenVEVO', at: '@QueenVEVO', is: 'Queen' }];
 const check = (songs, more = {}) => problems({ songs }, acts, { channels, ...more });
 
 test('a video has to come from an accepted channel', () => {
   assert.deepEqual(check([song('a', 'Queen', 'One')]), []);
   assert.match(check([song('a', 'Queen', 'One', { ch: 'Queen FAN TV' })]).join(), /channel "Queen FAN TV" is not in data\/channels\.json/);
   assert.match(check([song('a', 'Queen', 'One', { ch: undefined })]).join(), /no channel/);
+  const from = (at) => check([song('a', 'Queen', 'One')], { videos: { a__________: ['Queen - One', 200, at] } }).join();
+  assert.equal(from('@QueenVEVO'), '');
+  assert.match(from('@queenvevo1537'), /at @queenvevo1537 is called "QueenVEVO" too, but its address is not/, 'the name alone proves nothing');
+  assert.match(from(null), /an unknown address/);
 });
 
 test('a person and their band do not have the same song twice on one wheel', () => {
@@ -23,7 +27,7 @@ test('a person and their band do not have the same song twice on one wheel', () 
 });
 
 test('a video that is not the song is refused by what YouTube says of it', () => {
-  const says = (title, seconds, more = {}, why) => check([song('a', 'Queen', 'One', more)], { videos: { a__________: [title, seconds, null, ...(why ? [why] : [])] } }).join();
+  const says = (title, seconds, more = {}, why) => check([song('a', 'Queen', 'One', more)], { videos: { a__________: [title, seconds, '@QueenVEVO', ...(why ? [why] : [])] } }).join();
   for (const [title, seconds] of [
     ['Nicky Jam - Hasta El Amanecer (Video Premier) | Invitación', 200], ['Carrie Underwood Talks About "Forever Changed"', 200], ['Jennifer Lopez - J Lo Speaks: Let It Be Me', 138],
     ['Aventura - Todavía Me Amas: Lo Mejor de Aventura (Álbum Completo)', 300], ['OTAKU HOT GIRL (Japan BTS)', 160], ['ROSALÍA - Los Ángeles (EPK)', 257],
@@ -52,8 +56,10 @@ test('the song list, the channels and the retired videos fit together', async ()
   const catalog = await readCatalog(), known = await readChannels(), retired = await readRetired(), videos = await readVideos();
   const names = new Set([...ALL.map((r) => r.name), ...Object.keys(BANDS)]);
   assert.deepEqual(problems(catalog, names, { channels: known, retired, videos, bands: Object.fromEntries(ALL.map((r) => [r.name, r.bands])) }), []);
-  assert.ok(known.every((c) => c.name && c.is && c.from), 'every channel says whose it is and what says so');
-  assert.equal(new Set(known.map((c) => c.name)).size, known.length);
+  assert.ok(known.every((c) => c.name && c.at && c.is && c.from), 'every channel says whose it is and what says so');
+  assert.equal(new Set(known.map((c) => c.at)).size, known.length);
+  const used = new Set(Object.values(videos).map((v) => v[2]));
+  assert.deepEqual(known.filter((c) => !used.has(c.at)).map((c) => c.at), [], 'no channel without a video');
   const read = (file) => readFile(new URL(file, import.meta.url), 'utf8');
   assert.equal(await read('data/catalog.json'), format(catalog));
   assert.equal(await read('data/channels.json'), formatLines(known));
