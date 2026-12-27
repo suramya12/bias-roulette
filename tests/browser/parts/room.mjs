@@ -14,7 +14,7 @@ const open = async ({ navigate, until }, address) => {
 /** What of the lines under the video is out of the box, for the song on screen. */
 const outside = `(() => {
   const section = document.querySelector('#roulette'), box = section.getBoundingClientRect();
-  return [...document.querySelectorAll('.watch :is(h2, .by, .new, .another, .share, .mark, .which)')].filter((node) => node.checkVisibility())
+  return [...document.querySelectorAll('.watch :is(.whose, h2, .by, .new, .another, .share, .mark, .which)')].filter((node) => node.checkVisibility())
     .filter((node) => { const r = node.getBoundingClientRect(); return r.bottom > Math.min(box.bottom, innerHeight) + 1 || r.right > box.right + 1 || node.scrollWidth > node.clientWidth + 1; })
     .map((node) => node.textContent);
 })()`;
@@ -43,7 +43,7 @@ const under = SIDES.map(({ id: side, noun }) => ({
           const song = songs.get(id);
           if (!song) continue;
           const model = { title: song.t, ...(song.film ? { by: song.film + ' · ' + song.year, detail: song.singers.join(' · ') } : { by: song.by, detail: song.show && song.show + ' · ' + song.use }) };
-          writeWatch(section, { song, model, isNew: true, another: artist.name.length > 16 ? 'Another of their songs' : 'Another ' + artist.name + ' song' });
+          writeWatch(section, { song, model, isNew: true, star: artist.name.replace(/\\s+\\([^()]+\\)$/, ''), another: artist.name.length > 16 ? 'Another of their songs' : 'Another ' + artist.name + ' song' });
           fitWatch(section);
           const out = ${outside};
           if (out.length) wrong.push(song.t + ': ' + out.join(' | '));

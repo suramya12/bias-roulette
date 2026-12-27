@@ -457,7 +457,7 @@ function createRoulette(section, context) {
     phase = 'watch';
     screen(true);
     const another = noun === 'title' ? 'Another song from it' : singer.length > 16 ? 'Another of their songs' : `Another ${artist?.name} song`;
-    writeWatch(section, { song, model, isNew, another: group ? 'Change picks' : list > 1 ? another : null });
+    writeWatch(section, { song, model, isNew, star: artist && !given ? bare(artist.name) : '', picked: group?.by, another: group ? 'Change picks' : list > 1 ? another : null });
     mark(artist);
     showWhich();
     desk.hub('Spin again', press, { dark: true });
@@ -644,7 +644,8 @@ function createRoulette(section, context) {
     const won = band.of(group.at), { pick } = won;
     [...$('.finalists').children].forEach((li, i) => li.classList.toggle('lead', slices[i] === won));
     $('.finalists').classList.add('decided');
-    if (slices.length > 1) over.textContent = `Picked by ${namedBy(won, picks).replace(/^Person/, 'person')}`;
+    group.by = namedBy(won, picks).replace(/^Person/, 'person');
+    if (slices.length > 1) over.textContent = `Picked by ${group.by}`;
     setName(pick.title);
     say(`${pick.title}, picked by ${namedBy(won, picks)}`);
     hide($('.group-aside'));
