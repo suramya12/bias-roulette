@@ -96,6 +96,23 @@ test('the wheels that were wrong stay right', () => {
   assert.ok(has('Yesung', 'SUPER JUNIOR-K.R.Y.').length > 0);
 });
 
+test('a member who was away has not the songs made without them', () => {
+  const has = (name, artist) => new Set(idolSongs(roster, byName.get(name)).filter((s) => s.artist === artist).map((s) => s.title));
+  const away = [ // name, act, songs without them, songs with them
+    ['Lay', 'EXO', ['Ko Ko Bop', 'Power', 'Obsession', 'Tempo', 'Cream Soda'], ['Growl', 'Monster', "Don't Fight The Feeling", 'Crown']],
+    ['Xiumin', 'EXO', ['Obsession', 'Crown'], ['Tempo', 'Cream Soda']], ['Suho', 'EXO', ["Don't Fight The Feeling"], ['Obsession', 'Cream Soda']],
+    ['Kangin', 'SUPER JUNIOR', ['Bonamana', 'No Other', 'Mr. Simple', 'A-CHA', 'Black Suit'], ['Sorry, Sorry', 'Sexy, Free & Single', 'Mamacita', 'Devil']],
+    ['Yesung', 'SUPER JUNIOR', ['Mamacita', 'Evanesce', 'THIS IS LOVE'], ['Mr. Simple', 'Devil', 'Black Suit']],
+    ['Heechul', 'SUPER JUNIOR', ['Sexy, Free & Single'], ['Mr. Simple', 'Mamacita']], ['Kyuhyun', 'SUPER JUNIOR', ['Black Suit', 'Lo Siento'], ['Devil', 'SUPER Clap']],
+    ['HaSeul', 'LOONA', ['So What', 'Why Not?'], ['Butterfly', 'PTT (Paint The Town)']], ['Shownu', 'MONSTA X', ['Rush Hour', 'LOVE'], ['GAMBLER', 'N the Front']],
+    ['Solji', 'EXID', ['Night Rather Than Day'], ['DDD']], ['Rami', 'BABYMONSTER', ['WE GO UP'], ['SHEESH']], ['Lia', 'ITZY', ['UNTOUCHABLE'], ['CAKE', 'GOLD']],
+  ];
+  for (const [name, artist, no, yes] of away) {
+    const songs = has(name, artist);
+    assert.deepEqual([no.filter((t) => songs.has(t)), yes.filter((t) => !songs.has(t))], [[], []], `${name}: ${artist}`);
+  }
+});
+
 test('a song by a part of a group is only on the wheels of those who sing it', () => {
   const on = (act, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.key === songKey(act, title))).map((i) => i.name).sort();
   assert.deepEqual(on('BTS', 'Euphoria'), ['BTS', 'Jungkook'].filter((n) => byName.has(n)));
