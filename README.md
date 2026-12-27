@@ -26,6 +26,7 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 
 - *My wheel* has only the artists you put on it. *Unfinished only* leaves out those of whom you have every song.
 - *Decide together* is for 2 to 12 people around one phone. Each names a song or an artist, and the dial decides.
+- To find these, spin once. Then press the button under the video that says *All idols*, *All artists*, *All titles* or *All stars*, depending on the side.
 - In Settings a spin can become a showdown between finalists, and *Keep spinning* goes on by itself when a video ends.
 
 **Cup.** Two songs at a time, and you choose the one that stays. Send the finished cup to a friend: they play the same one and see where you agree. *Today's cup* has eight songs, the same for everybody, and a new one comes every day.
@@ -46,7 +47,7 @@ Home, Spin, Cup, Top 100 and Collection on a phone. Drawn dials stand in for the
 
 ## Keep it on your phone
 
-The site can be installed: *Add to Home Screen* or *Install* in the browser's menu. A side you have opened once also starts without a connection. Only the videos need one.
+The site can be installed: *Add to Home Screen* or *Install* in the browser's menu. A side where a video has played once also works without a connection. Only videos and photos need one.
 
 Your collection is saved in your browser and nowhere else. To take it to another device, use *Save to a file* in Settings here, and *Restore from a file* there.
 

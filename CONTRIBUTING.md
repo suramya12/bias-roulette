@@ -151,16 +151,18 @@ npm start
 
 ## Add an artist
 
-An artist, a show or a star belongs here with at least one official video of 50 million views, or 20 million if it came out since January 2025.
+An artist, a show or a star belongs here with at least one official video of 50 million views, or 20 million if it came out since January 2025. A Bollywood star needs at least 3 songs with a video.
 
 | Side | Where |
 |---|---|
 | K-pop | A line in `idols` of `data/roster.json`: `{"name":"Winter","group":"ae"}`. `group` is the `id` of a line in `groups`; add one there first if the group is new, with its name, colour and songs |
 | Pop & Latin | A line in `ROSTER` of `pop/scripts/roster.mjs`: name, title of the English Wikipedia article, options (`{ latin: 1 }`, `{ bands: ['No Doubt'] }`) |
 | Anime | Nothing extra. The show in a song's line is the name on the dial |
-| Bollywood | Nothing extra. The star in a song's line is the name on the dial |
+| Bollywood | A line in `bollywood/data/seeds.csv` for each of their songs, at least 3. The star in these lines is the name on the dial |
 
-Then go on as for a song. **Never rename an artist**: people have the card under the old name.
+Then go on as for a song. A Bollywood star with fewer than 3 songs is left off the dial, and `check:data` does not mention it: `bollywood/REVIEW.md` lists such stars under "Dropped artists".
+
+**Never rename an artist**: people have the card under the old name.
 
 ## Add a photo
 

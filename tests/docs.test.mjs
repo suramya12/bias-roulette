@@ -7,6 +7,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DECKS } from '../pop/src/deck.js';
+import { nameOf } from '../pop/src/picks/wheel.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cloned = existsSync(path.join(root, '.git'));
@@ -143,6 +145,24 @@ test('the numbers of songs in the README are those of the home page', () => {
   for (const [side, { stats }] of Object.entries(JSON.parse(read('data/landing.json')))) {
     assert.equal(text.match(new RegExp(`<!-- ${side} -->(.*?)<!-- -->`))?.[1], stats.join(', '), `${side}: run npm run landing`);
   }
+});
+
+// The songs of a side come after its first video (rest() in pop/src/app.js), so a side that was only opened cannot spin without a connection. The offline
+// check plays both cases (scripts/pwa/browser-check.mjs). Photos are on Wikimedia, videos on YouTube: neither is in the copy.
+test('what is said about playing without a connection holds', () => {
+  for (const [file, text] of [['README.md', read('README.md')], ['CHANGELOG.md', newest(read('CHANGELOG.md')).text]]) {
+    const line = text.split('\n').find((one) => /can be installed/.test(one)) ?? '';
+    assert.match(line, /A side where a video has played once/, file);
+    assert.doesNotMatch(line, /\bopened\b/, file);
+    assert.match(line, /photos/i, `${file}: photos need a connection too`);
+  }
+});
+
+// The way to both is a button that a new visitor does not have before the first spin (tests/browser/parts/picks.mjs).
+test('the README says where My wheel and Decide together are, in the words on the button', () => {
+  const line = read('README.md').split('\n').find((one) => /spin once/.test(one)) ?? '';
+  for (const { noun } of Object.values(DECKS)) assert.ok(line.includes(`*${nameOf({ on: 'all', left: false }, noun)}*`), `the button for a side of ${noun}s`);
+  assert.match(newest(read('CHANGELOG.md')).text.split('\n').find((one) => /\*\*My wheel\.\*\*/.test(one)) ?? '', /first spin/, 'CHANGELOG.md');
 });
 
 // "npm run x -- --option" hands the option to the last program of the line only: "a && b" would leave a without it, and say nothing.

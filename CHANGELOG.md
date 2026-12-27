@@ -8,8 +8,8 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - **One dial for everything.** It carries every artist of a side and stands at the edge of the window, with one round button that does what comes next. One press picks an artist, then one of their songs, and the video plays. Press again and the dial stops within a second. Throw it by hand, or turn it to a name and choose that one.
 - **Cup.** 8, 16 or 32 songs or artists, two at a time, and you choose the one that stays. A finished cup has a link: a friend plays the same one and sees where you agree. A cup you leave waits for you.
 - **Today's cup.** Eight songs, the same for everybody, from another side each day. The home page names your champion and counts the days in a row. The text to send gives nothing away.
-- **My wheel.** Put the artists you like on a wheel of your own, or leave out those of whom you have every song. A cup can be drawn from it too.
-- **Decide together.** 2 to 12 people around one phone name a song or an artist each, and the dial decides. What several people name has the larger share.
+- **My wheel.** Put the artists you like on a wheel of your own, or leave out those of whom you have every song. A cup can be drawn from it too. After your first spin, the button under the video leads to it: *All idols*, *All artists*, *All titles* or *All stars*.
+- **Decide together.** Behind the same button: 2 to 12 people around one phone name a song or an artist each, and the dial decides. What several people name has the larger share.
 - **Ranking.** The songs you chose in cups, in your order. It appears in the Collection after 20 choices in two cups.
 - **Showdowns are an option now.** A spin goes straight to one artist and one song. In Settings you can have the finalists back: up to three and the first to two hits, or up to five and the first to three.
 - **Pictures to send** of a spin, a cup and your collection, all in one style.
@@ -23,7 +23,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - Gone: the pull machine, stage pictures, particles, confetti and foil cards.
 
 ### On your device
-- The site can be installed as an app. A side you have opened once starts, spins and shows your collection without a connection; the videos need one, and a line at the top says so.
+- The site can be installed as an app. A side where a video has played once starts, spins and shows your collection without a connection. Videos and photos need one, and a line at the top says when there is none.
 - A first visit loads at most 260 KB up to the video of a spin, the photo of the artist included and YouTube's own files not. That holds with 10,000 songs on a side too. Until the first video plays, an artist whose photo has no light size is shown by their song titles.
 - When songs do not come, Spin, the Cup and the Collection say so in one line, with one way to try again.
 - *Save to a file* in Settings holds your cards, cups, ranking, wheel and days in a row, and brings them to another browser. Of more than 40 cups of a side the newest are kept.
