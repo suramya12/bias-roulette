@@ -48,7 +48,7 @@ const files = new Map(), missing = [];
 for (const [i, name] of names.entries()) {
   const summary = await json(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent((article[name] ?? name).replace(/ /g, '_'))}?redirect=true`);
   const source = summary?.originalimage?.source?.split('?')[0];
-  if (summary?.type !== 'standard' || !fold(summary.title ?? '').includes(fold((article[name] ?? name).replace(/ \(.*/, ''))) || !/\b(?:actor|actress|singer|musician|composer)\b/i.test(summary.description ?? '') || /\b(?:band|group|duo|album|song|record label)\b/i.test(summary.description ?? '') || !source?.includes('/wikipedia/commons/')) missing.push(`${name}: no matching Commons lead portrait`);
+  if (summary?.type !== 'standard' || !fold(summary.title ?? '').includes(fold((article[name] ?? name).replace(/ \(.*/, ''))) || !/\b(?:actor|actress|singer|musician|composer|dancer)\b/i.test(summary.description ?? '') || /\b(?:band|group|duo|album|song|record label)\b/i.test(summary.description ?? '') || !source?.includes('/wikipedia/commons/')) missing.push(`${name}: no matching Commons lead portrait`);
   else {
     const file = decodeURIComponent(source.includes('/thumb/') ? source.split('/').slice(-2, -1)[0] : source.split('/').pop());
     if (/\.(?:jpe?g|png)$/i.test(file) && !/signature|logo|wax|memorial/i.test(file)) files.set(name, file); else missing.push(`${name}: lead image unsuitable`);
