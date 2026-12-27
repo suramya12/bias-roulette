@@ -94,6 +94,9 @@ test('the wheels that were wrong stay right', () => {
   assert.ok(has('Yunho', 'TVXQ!').includes('Catch Me'));
   assert.equal(has('Heechul', 'SUPER JUNIOR-K.R.Y.').length, 0);
   assert.ok(has('Yesung', 'SUPER JUNIOR-K.R.Y.').length > 0);
+  const away = has('Yanan', 'PENTAGON'); // two breaks, then gone for good in February 2022
+  assert.deepEqual(['Naughty boy', 'Dr. BeBe', 'Basquiat', 'Shh'].filter((x) => away.includes(x)), []);
+  assert.deepEqual(['Shine', 'Humph!', 'Daisy', "Feelin' Like"].filter((x) => !away.includes(x)), []);
 });
 
 test('no song plays a dance practice or a choreography video', async () => {
