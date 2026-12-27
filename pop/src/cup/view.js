@@ -23,6 +23,8 @@ const LEAVE = 130, ENTER = 180;
 const SAID = 1000;
 // how long nothing is said while a cup comes
 const SLOW = 400;
+// px: a line of the credit of a photo, 14px at 1.3 (look.css)
+const CREDIT = 18.2;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 180;
 
@@ -134,9 +136,14 @@ export function createView(section, context) {
     const box = matchLayout(area, { people, large, credit: who.some((one) => one.photo) ? 48 : 0, measure }), film = videoLayout(area, wordsBeside(who));
     setSizes(stage, { pw: box.w, ph: box.h, lead: box.lead, gap: box.gap, by: small, line, headline: headOf(area, large).line, vw: film.w, vh: film.h, vlead: film.lead });
     for (const [name, on] of Object.entries({ rows: box.rows, beside: box.beside, large, roomy: !!area.wide && !area.side, narrow: area.w < 350, under: !!film.under, snug: !!film.snug })) stage.classList.toggle(name, on);
-    sides.forEach(({ title, by, box: frame }, i) => {
-      writeLines(title, titleIn(who[i], box.text, box.top));
-      by.classList.toggle('long', byIn(who[i], box.text).long);
+    sides.forEach(({ title, by, foot, box: frame }, i) => {
+      const name = titleIn(who[i], box.text, box.top), makers = byIn(who[i], box.text);
+      writeLines(title, name);
+      by.classList.toggle('long', makers.long);
+      // Whose photo it is gets every line that is free between "Play" and the licence.
+      const free = box.h - Math.max(44, name.lines.length * name.size * 1.06 + makers.lines * line) - 44, names = Math.min(5, Math.floor(free / CREDIT) - 1);
+      foot.classList.toggle('tall', names > 1);
+      foot.style.setProperty('--names', Math.max(1, names));
       const of = `${who[i].code}${box.w}${box.h}${!!who[i].photo}`;
       if (frame.dataset.of !== of) fill(frame, who[i], box);
       frame.dataset.of = of;

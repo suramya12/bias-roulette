@@ -72,6 +72,8 @@
   .beside .cup-foot .credit > span { display: block; white-space: nowrap; }
   .beside .cup-foot .credit > .cup-from { display: flex; white-space: pre; }
   .beside .cup-foot .cup-from a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* --names: as many lines as are free (view.js) */
+  .beside .cup-foot.tall .credit > .cup-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--names); overflow: hidden; white-space: normal; }
 }
 
 /* beside a large picture there is room */
