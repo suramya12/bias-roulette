@@ -45,7 +45,7 @@ export default [{
     for (const at of SIZES) {
       await size(at);
       await navigate(`?none=${at[0]}`);
-      await until(`location.search === '?none=${at[0]}' && document.querySelector('.band b')?.checkVisibility({ visibilityProperty: true })`);
+      await until(`location.search === '?none=${at[0]}' && document.readyState === 'complete' && document.querySelector('.band b')?.checkVisibility({ visibilityProperty: true })`);
       const names = await evaluate(`[...document.querySelectorAll('h1, .home-text p, .band')].map((node) => { node.scrollIntoView({ block: 'nearest' }); const { left, right, top, bottom, height } = node.getBoundingClientRect(), over = document.elementFromPoint(left + 20, (top + bottom) / 2); return { text: node.textContent.trim(), left, right, top: top + document.querySelector('.bands').scrollTop, bottom: bottom + document.querySelector('.bands').scrollTop, height, link: node.localName !== 'a' || node.contains(over) }; })`);
       assert.deepEqual(names.slice(2).map(({ text }) => text), ['K-pop', 'Pop & Latin', 'Anime', 'Bollywood']);
       names.slice(1).forEach(({ text, top }, k) => assert.ok(top >= names[k].bottom - 1, `${at}: "${text}" is under "${names[k].text}": ${JSON.stringify(names)}`));
