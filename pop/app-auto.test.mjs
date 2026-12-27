@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 class Element {
   constructor() {
-    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false; this.style = {}; this.classes = new Set();
+    this.children = []; this.listeners = {}; this.dataset = {}; this.hidden = false; this.style = {}; this.clientHeight = 0; this.classes = new Set();
     this.classList = { add: (c) => this.classes.add(c), remove: (c) => this.classes.delete(c), toggle: (c, on) => (on ? this.classes.add(c) : this.classes.delete(c)) };
   }
   addEventListener(name, fn) { this.listeners[name] = fn; }
