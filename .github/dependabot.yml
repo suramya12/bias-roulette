@@ -1,0 +1,17 @@
+# Once a month, one pull request with newer versions of the actions and one with those of the test tools. The checks run on it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      test-tools:
+        patterns: ["*"]

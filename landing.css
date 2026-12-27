@@ -2,6 +2,12 @@
 html, body { height: 100%; overflow: hidden; }
 body::before { content: none; } /* the dial of the other pages */
 
+/* This page is seen before its font is there. Until then: plain letters of nearly the same width, so that no line breaks elsewhere
+   and the rings stay where they are. Without this a computer with wide letters needs two lines for the sentence under the title. */
+@font-face { font-family: "Till then"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); unicode-range: U+20-7E; ascent-override: 97%; descent-override: 25%; }
+@font-face { font-family: "Till then"; src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); font-weight: 600 700; unicode-range: U+20-7E; size-adjust: 97%; ascent-override: 100%; descent-override: 26%; }
+body { font-family: "Instrument Sans", "Till then", system-ui, sans-serif; }
+
 /* Until landing.js has put everything in its place (.side or .up) nothing is seen that would jump; upright the words stand where
    they will be. Should the script not come, the four names are a plain list after a while: they are links and lead on. */
 :root { --title: 40px; --text: 17px; --band-size: 28px; --small: 15px; }

@@ -183,3 +183,16 @@ jobs:
           path: companion-screenshots
           if-no-files-found: ignore
           retention-days: 7
+
+  # One result for the rule of the main branch: the rule stays right when a job is added or gets another name.
+  all:
+    name: All checks
+    if: always()
+    needs: [unit, browser, cup, offline, companion, companion-browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless every job passed
+        run: for result in $RESULTS; do test "$result" = success || exit 1; done
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

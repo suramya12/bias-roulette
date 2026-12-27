@@ -43,15 +43,18 @@ if ('serviceWorker' in navigator && !navigator.connection?.saveData) {
   // Once every song of a side is there, the page says so (pop/src/app.js), and the worker keeps those too.
   let whole = false;
   addEventListener('catalogue', () => { whole = true; keep(); });
-  // Asks the worker to keep the page this visitor is on. It answers for the first time once it has taken over the page.
+  let copy;
+  // Asks the worker to keep the page this visitor is on. A page that was opened in the moment the worker began has none that
+  // answers for it (controller). The worker hears it all the same, and takes the page over then.
   const keep = () => {
-    navigator.serviceWorker.controller?.postMessage('keep this page');
-    if (whole) navigator.serviceWorker.controller?.postMessage('keep the rest');
+    const worker = navigator.serviceWorker.controller ?? copy?.active;
+    worker?.postMessage('keep this page');
+    if (whole) worker?.postMessage('keep the rest');
   };
   const start = () => {
     navigator.serviceWorker.addEventListener('controllerchange', keep);
     return navigator.serviceWorker.register(new URL('sw.js', site), { updateViaCache: 'none' })
-      .then(keep).catch(() => {}); // blocked storage, private windows: the site works without a copy
+      .then((registration) => { copy = registration; keep(); }).catch(() => {}); // blocked storage, private windows: the site works without a copy
   };
   const whenQuiet = () => ('requestIdleCallback' in globalThis ? requestIdleCallback(start, { timeout: 5000 }) : setTimeout(start, 2000));
   if (document.readyState === 'complete') whenQuiet(); else addEventListener('load', whenQuiet, { once: true });

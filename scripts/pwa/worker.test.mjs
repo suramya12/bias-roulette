@@ -17,7 +17,7 @@ const style = [...files.keys()].find((file) => /^landing\.[0-9a-f]{10}\.css$/.te
 function start({ caches, network, saveData = false }) {
   const listeners = {};
   vm.runInNewContext(files.get('sw.js'), {
-    self: { location: new URL('sw.js', HOST), navigator: { connection: { saveData } }, skipWaiting() {}, addEventListener: (type, listen) => { listeners[type] = listen; } },
+    self: { location: new URL('sw.js', HOST), navigator: { connection: { saveData } }, skipWaiting() {}, clients: { claim: async () => {} }, addEventListener: (type, listen) => { listeners[type] = listen; } },
     caches, URL, Response, crypto, setTimeout: (done) => setTimeout(done, 20),
     Request: class { constructor(request, init) { Object.assign(this, request, init); } },
     fetch: async (request) => network(request),

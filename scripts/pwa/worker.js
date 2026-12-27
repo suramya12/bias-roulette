@@ -114,6 +114,7 @@ const copying = new Map(); // two tabs may ask for the same page
 self.addEventListener('message', (event) => {
   const address = pathOf(event.source.url), rest = event.data === 'keep the rest', key = rest ? restOf(address) : address;
   if (!(address in PAGES)) return;
+  event.waitUntil(self.clients.claim().catch(() => {})); // a page that was just opening when this worker began was missed then
   if (!copying.has(key)) {
     copying.set(key, (async () => (rest ? copyRest : copyPage)(await caches.open(CACHE), address, await openAll()))()
       .catch(() => {}) // the next visit tries again

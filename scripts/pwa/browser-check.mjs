@@ -106,6 +106,16 @@ async function shown(page, url) {
 }
 
 const checks = {
+  async 'a page that was opened in the moment the worker began is copied too'({ site, visitor }) {
+    const page = await visitor.tab();
+    await page.go(site.url);
+    await page.until(COPIED);
+    // The same state without the race: the worker is at work, and this page was opened past it.
+    await page.cdp('Network.setBypassServiceWorker', { bypass: true });
+    await page.go(`${site.url}pop/#roulette`);
+    await page.cdp('Network.setBypassServiceWorker', { bypass: false });
+    await page.until(COPIED);
+  },
   async 'a new build shows at the next visit, and an open tab goes on'({ site, visitor }) {
     const page = await visitor.tab(), other = await visitor.tab();
     await page.go(site.url);

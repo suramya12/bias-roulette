@@ -38,6 +38,12 @@ test('publishing waits for the checks', () => {
   assert.match(release, /draft:\n    needs: \[checks, build\]/);
 });
 
+test('the rule of the main branch asks for one result, and that one waits for every job', () => {
+  const ci = workflows.find(([file]) => file === 'ci.yml')[1], jobs = [...ci.slice(ci.indexOf('\njobs:')).matchAll(/^  ([\w-]+):$/gm)].map((match) => match[1]);
+  const [, waits] = ci.match(/^  all:\n    name: All checks\n    if: always\(\)\n    needs: \[(.+)\]$/m);
+  assert.deepEqual([...waits.split(', '), 'all'], jobs);
+});
+
 test('every check of the repository runs before anything is published', () => {
   const ci = workflows.find(([file]) => file === 'ci.yml')[1];
   assert.ok(scripts['test:offline'], 'the browser check goes around the offline worker, so the worker needs its own');
