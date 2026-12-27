@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
-import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readCredits, tooEarly, wrongCard } from './names.mjs';
+import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, tooEarly, wrongCard } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
@@ -24,6 +24,8 @@ const sungBy = readCredits(await optional('data/credits.csv'), aliases.singer, u
 // Videos somebody checked by hand or by script: they win over a search. See readPicks.
 // They have no year, so a film with two spellings is looked up in the row of the song.
 const filmToday = new Map(seeds.map((r, i) => [`${foldText(r.song)}|${foldText(r.film)}`, rows[i].film]));
+// Cards that look wrong to the rules below and are right by a source.
+const confirmed = readConfirmed(await optional('data/confirmed.csv'));
 const picks = readPicks((await optional('data/picks.csv')).map(p => ({ ...p, film: filmToday.get(`${foldText(p.song)}|${foldText(p.film)}`) ?? p.film })));
 const fold = foldText;
 const phonetic = s => fold(s).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ei/g, 'e').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').split(' ').map(w => w.length > 3 ? w.replace(/n$/, '') : w).join(' ');
@@ -187,16 +189,17 @@ await emit();
 function refuseWrong() {
   const wheel = new Set(names), from = otherFilm(unique(rows.map(r => r.film)), aliases.film), wrong = [];
   for (const { song, title, line } of output) {
+    if (confirmed.has(song.id)) continue;
     // A song that is kept has the title of its video in REVIEW.md.
     const card = { song: song.t, film: song.film, year: song.year, stars: song.stars, singers: song.singers, title: title ?? line?.replaceAll('\\', '').split(`: ${song.id} | `)[1] ?? '' };
     const why = wrongCard(card) || (from(card) && `its video is from ${from(card)}`);
     if (why) wrong.push(`${song.id} ${song.t} | ${song.film}: ${why}`);
   }
-  for (const [id, star] of tooEarly(output.map(o => o.song))) if (wheel.has(star)) {
+  for (const [id, star] of tooEarly(output.map(o => o.song))) if (wheel.has(star) && !confirmed.has(id)) {
     const { song } = output.find(o => o.song.id === id);
     wrong.push(`${id} ${song.t} | ${song.film}: ${star} has no other film before ${song.year + 16}`);
   }
-  if (wrong.length) throw new Error(`Cards that cannot be right; correct seeds.csv and picks.csv, or name the film's other name in aliases.csv:\n${wrong.join('\n')}`);
+  if (wrong.length) throw new Error(`Cards that cannot be right; correct seeds.csv and picks.csv, name the film's other name in aliases.csv, or give the source that the card is right in confirmed.csv:\n${wrong.join('\n')}`);
 }
 async function emit() {
   const songs = output.map(o => o.song).sort((a, b) => b.v - a.v || a.t.localeCompare(b.t)); songs.forEach((s, i) => { s.o = i + 1; });

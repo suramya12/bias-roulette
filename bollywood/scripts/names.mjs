@@ -6,6 +6,7 @@
 //   wrongCard(card)       why a card cannot be right, or ''
 //   otherFilm(films)(card)  the other film its video is from, or ''
 //   tooEarly(songs)       cards from long before the star's other films
+//   readConfirmed(rows)  data/confirmed.csv -> the videos whose card looks wrong to these rules and is right
 //   newVideos(songs)      new-videos.js: the song an older video stands for now
 // data/aliases.csv: kind (star, singer or film), name (as the person writes it today), also (another spelling), film (only there, for a film its year;
 // empty: everywhere). Two people a list runs together are "One, Two" there. A bare "Anushka" is somebody else in another film, so it needs the film.
@@ -140,6 +141,17 @@ export function tooEarly(songs) {
     if (list.length >= 3 && list[1][0] - list[0][0] > 15) out.push([list[0][1], star]);
   }
   return out;
+}
+
+/** data/confirmed.csv (video, song, film, looks, source): a card that wrongCard, otherFilm or tooEarly would stop, and the source that says it is right. */
+export function readConfirmed(rows) {
+  const ids = new Set();
+  for (const { video, looks, source } of rows) {
+    if (!/^[\w-]{11}$/.test(video) || !looks || !source) throw new Error(`confirmed.csv: incomplete row for ${video}`);
+    if (ids.has(video)) throw new Error(`confirmed.csv: ${video} twice`);
+    ids.add(video);
+  }
+  return ids;
 }
 
 /** new-videos.js: every video in the `backups` of a song that is no other song's, with the song it is a card of now. */

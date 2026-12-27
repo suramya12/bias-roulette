@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readCredits, renamePhotos, tooEarly, wrongCard } from '../bollywood/scripts/names.mjs';
+import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readConfirmed, readCredits, renamePhotos, tooEarly, wrongCard } from '../bollywood/scripts/names.mjs';
 import { createSavedCards } from '../pop/src/saved-cards.js';
 import { exportAll, importAll } from '../src/progress.js';
 import { RENAMED } from '../src/validation.js';
@@ -121,6 +121,14 @@ test('a card plays the song it names, and an older card counts for it', async ()
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
 
+test('a song that was filmed once and sung in two languages is one card, and so is a song with two videos', () => {
+  const backups = new Map(data.songs.map((s) => [s.id, s.backups ?? []])), today = newVideos(data.songs);
+  for (const [second, card] of [['tGXnuFu2LHU', '4w4FHupEIo8'], ['vlkNcHDFnGA', 'k-atPa3QUis'], ['jtdnl7bGJhE', 'HfMTwkVQohM'], ['mf60ZIcQk0k', 'BcA53r7e_UI'], ['6UoUE99XAto', '9LHVKp-PgfI'], ['fP62gsrEr7E', 'rhnWwvtGLyQ'], ['bV2GklFBaT8', 'i2ceSzs2y4Q'], ['hWJxJhsVWio', 'yLI2k4Ffc8M']]) {
+    assert.ok(!backups.has(second) && backups.get(card)?.includes(second), `${second} is a backup of ${card}`);
+    assert.ok(today.includes(`  '${second}': '${card}',\n`), `the card of ${second} counts for ${card}`);
+  }
+});
+
 test('a card shows the plain name of the film', () => {
   for (const [name, plain] of [['Agent Vinod (1977 film)', 'Agent Vinod'], ['Kasam (2001)', 'Kasam'], ['Dus (soundtrack)', 'Dus'], ['Lion (2015 Indian film)', 'Lion'], ['Single (Neeru Bajwa)', 'Single'], ['Single', 'Single'],
     ['Raaz: The Mystery Continues', 'Raaz: The Mystery Continues'], ['1942: A Love Story', '1942: A Love Story'], ['Love (Her)', 'Love (Her)']]) assert.equal(plainFilm(name), plain);
@@ -156,11 +164,15 @@ test('a card that cannot be right is known: its title, its recording, its film a
 
   // All cards there are. The data step says the same before it writes anything.
   const titles = new Map(parseCSV(await readFile(file('bollywood/data/picks.csv'), 'utf8')).map((p) => [p.video, p.title])), wheel = new Set(data.artists.map((a) => a.name));
+  // Only a card in confirmed.csv may look wrong, and none is there without need.
+  const confirmed = readConfirmed(parseCSV(await readFile(file('bollywood/data/confirmed.csv'), 'utf8'))), looksWrong = new Set(tooEarly(data.songs).filter(([, star]) => wheel.has(star)).map(([id]) => id));
   for (const s of data.songs) {
     const card = { song: s.t, film: s.film, year: s.year, stars: s.stars, singers: s.singers, title: titles.get(s.id) ?? '' };
-    assert.equal(wrongCard(card) || from(card), '', `${s.id} ${s.t} | ${s.film}`);
+    const why = wrongCard(card) || from(card);
+    if (why) looksWrong.add(s.id);
+    if (!confirmed.has(s.id)) assert.equal(why, '', `${s.id} ${s.t} | ${s.film}`);
   }
-  assert.deepEqual(tooEarly(data.songs).filter(([, star]) => wheel.has(star)), []);
+  assert.deepEqual([...looksWrong].sort(), [...confirmed].sort());
 });
 
 test('the data step refuses the cards that cannot be right, all at once, and writes nothing', async (t) => {
@@ -184,6 +196,18 @@ test('the data step refuses the cards that cannot be right, all at once, and wri
   await step();
   const films = async () => JSON.parse(await readFile(join(root, 'data/data.json'), 'utf8')).songs.map((s) => [s.id, s.film]);
   assert.deepEqual(await films(), [['videoid0000', 'First Film'], ['videoid0001', 'Second Film'], ['videoid0002', 'Single']]);
+  // A card that looks wrong and is right by a source is no reason to stop; the others still are.
+  await write([...good, ['Dekho Trailer', 'First Film', 2020, 'Dekho Trailer | First Film'], ['Eta', 'Old Film', 1957, 'Eta | Old Film']]);
+  const confirm = (...ids) => writeFile(join(root, 'data/confirmed.csv'), `video,song,film,looks,source\n${ids.map((id) => `${id},A,B,odd,title of the video\n`).join('')}`);
+  await confirm('videoid0003');
+  await assert.rejects(step(), (e) => /videoid0004 .*A Star has no other film/.test(e.stderr) && !/videoid0003/.test(e.stderr));
+  await confirm('videoid0003', 'videoid0004');
+  await step();
+  assert.equal((await films()).length, 5);
+  assert.throws(() => readConfirmed([{ video: 'videoid0003', looks: 'odd', source: '' }]), /incomplete/);
+  assert.throws(() => readConfirmed([1, 2].map(() => ({ video: 'videoid0003', looks: 'odd', source: 's' }))), /twice/);
+  await rm(join(root, 'data/confirmed.csv'));
+  await write(good);
   // Kept without a row in picks.csv, too: the plain name on the card is the name in the list.
   await rm(join(root, 'data/picks.csv'));
   await step();
@@ -292,6 +316,18 @@ test('songs that a remark about dubs and versions had kept out are on the wheels
     const s = byId.get(id);
     assert.deepEqual([s?.t, s?.singers], [song, [by]], id);
     assert.ok(s.stars.includes(star) && data.artists.some((a) => a.name === star && a.songs.includes(id)), `${id}: ${star}`);
+  }
+});
+
+test('the songs everybody knows are on the wheel of who is in the video', () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  for (const [id, song, star] of [
+    ['Q7F6ZlEoIUI', 'Haanikaarak Bapu', 'Zaira Wasim'], ['kuhKHiJx8NM', 'Gilehriyaan', 'Sanya Malhotra'], ['HfMTwkVQohM', 'Jimikki Ponnu', 'Rashmika Mandanna'],
+    ['k73w-k9_e7g', 'Thenmozhi', 'Nithya Menen'], ['aP7qPDeoIv0', 'Simtaangaran', 'Keerthy Suresh'], ['i1BqRYMFS08', 'Appadi Podu', 'Trisha Krishnan'],
+    ['ggJMQHltiQc', 'Diamond', 'Roopi Gill'], ['NwdQx2P_ytk', 'Bijlee Bijlee', 'Palak Tiwari'],
+  ]) {
+    assert.equal(byId.get(id)?.t, song, id);
+    assert.ok(data.artists.some((a) => a.name === star && a.songs.includes(id)), `${song}: ${star}`);
   }
 });
 
