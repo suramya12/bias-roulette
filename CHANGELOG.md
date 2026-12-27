@@ -15,7 +15,8 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - **Pictures to send** of a spin, a cup and your collection, all in one style.
 
 ### Music
-- **Many more songs, on every side.** Each artist was looked through from the first release to 26 December 2026, and new artists, shows and stars came with it. The home page has the numbers. [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names what has no official video, or none that was checked yet.
+- **Many more songs, on every side.** Each artist was looked through from the first release to 26 December 2026, and new artists, shows and stars came with it. The home page has the numbers. [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names what is not here, and why.
+- **Cards play the song they name.** Where 1.2.0 had a cover, a dance video or another song of the film, the card plays the official video now. The card you have counts for it.
 
 ### Look
 - New on every page, light and dark as your device has it. There are four places, always in the same order: Spin, Cup, Top 100, Collection.
