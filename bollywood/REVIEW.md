@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 14132 / 14132; resolved 13945; flagged 4; dropped 187.
+Processed 14186 / 14186; resolved 13999; flagged 4; dropped 187.
 Artists: stars 225; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -13950,6 +13950,60 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tholi Tholiga | Janaki Ram: QNLWMcQuBWk | Saregama Telugu | Tholi Tholiga - Lyrical \| Janaki Ram \| Vijay Naveen Krishna, Keerthy Suresh \| Achu Rajamani
 - Okkasari Ninne Ninne Chudalani | Janaki Ram: LI8Of7F9PxY | Saregama Telugu | Okkasari Ninne Ninne Chudalani - Lyrical \| Janakiram \| Vijay NK, Keerthy Suresh \| Achu Rajamani
 - Myna Myna | Janaki Ram: eiXEME0ltdY | Saregama Telugu | Myna Myna - Music Video \| Janaki Ram \| Naveen Vijay Krishna, Keerthy Suresh, Chandini\| Achu Rajamani
+- Edo Edo | Shyam Singha Roy: wljleZlniKE | Saregama Telugu | Edo Edo Lyrical \| Shyam Singha Roy \(Telugu\) \| Nani, Krithi Shetty, Sai Pallavi \| Mickey J Meyer
+- Tara | Shyam Singha Roy: n4zjueDXYsE | Saregama Telugu | Tara - Video Song \| Shyam Singha Roy \(Telugu\) \| Nani, Krithi Shetty \| Mickey J Meyer
+- Ishq Diya Doraan | Ikk Kudi: SXt4HQi8TH4 | Speed Records | Ishq Diya Doraan \| B Praak \| Mix Singh \| Shehnaaz Gill \| Ikk Kudi \| New Punjabi Song 2025
+- Akkada Vunnavadu | Spyder: AXx5g0v5aA4 | Zee Music South | Akkada Vunnavadu\(Telugu\)-Full Video \|Spyder \|Mahesh Babu, Rakul Preet \|AR Murugadoss \|Harris Jayaraj
+- Shero Shero | Jackpot: LccE1P3CyTM | Sony Music South | Jackpot - Shero Shero Video \(Tamil\) \| Jyotika, Revathi \| Suriya \| Vishal Chandrashekhar \| Kalyaan
+- Therikkudha | Jackpot: jOnll1cVGS8 | SonyMusicSouthVEVO | Jackpot - Therikkudha Lyric \(Tamil\) \| Jyotika, Revathi \| Suriya \| Arunraja Kamaraj
+- Na Jilla Kedi | Jackpot: q8WNSlI4rcY | Sony Music South | Jackpot - Na Jilla Kedi Video \(Tamil\) \| Jyotika, Revathi \| Suriya \| Vishal Chandrashekhar \| Kalyaan
+- Ishq Slow Slow | Jack and Dil: 9C\_ut6tJ0g4 | Zee Music Company | Ishq Slow Slow \| Jack & Dil \| Ramji Gulati \| Sonal Chauhan & Amit Sadh
+- Chillu Ranthal | Kali: KlT1ifkTsG8 | Sony Music Malayalam | Chillu Ranthal - Video Song \| Kali \(Malayalam\) \| Dulquer Salmaan \| Sai Pallavi \| Gopi Sundar
+- Yeh Mera Jeevan | Babu: 0CUcO1VBde4 | Shemaroo Filmi Gaane | Yeh Mera Jeevan \(Female\) \| Babu \(1985\) \| Rajesh Khanna \| Rati Agnihotri
+- Saanvale Salone Aaye Din Bahaar Ke | Ek Hi Raasta: WjsL0ocfMiU | Shemaroo Filmi Gaane | Saanvale Salone Aaye Din Bahaar Ke \(Part 1\) \| Ek Hi Raasta \(1956\) \| Meena Kumari \| Sunil Dutt
+- A Square B Square | 100% Love: JO27bhkQXHU | Aditya Music | A Square B Square \(Male\) Full Video Song \| 100% Love \| Naga Chaitanya, Tamannaah \| Devi Sri Prasad
+- O Chandamama | Satyabhama: SEkwpzbLTgI | Aditya Music | O Chandamama \(Female\) Video Song \| Satyabhama \| Kajal Aggarwal \| Suman Chikkala \| Sricharan Pakala
+- Sannate Mein | Baaz: A Bird in Danger: joV7u5\_8LDo | Shemaroo Filmi Gaane | Sannate Mein \(Male\) \| Baaz: A Bird in Danger \(2003\) \| Suniel Shetty, Karishma Kapoor
+- Mahakali | Chingaari: LZA\_EJ4D-50 | Tips Official | Mahakali \( Female \) \| Chingaari \| Sushmita Sen \| Sunidhi Chauhan \| Hindi Song
+- Dil Jo Na Keh Saka | Bheegi Raat: J-V9xBCWQFg | Shemaroo Filmi Gaane | Dil Jo Na Keh Saka \(Male\) \| Bheegi Raat \(1965\) \| Pradeep Kumar,Meena Kumari \| Mohammed Rafi Sad Song
+- Yeh Mard Bade Dilsard | Miss Mary: zTdRkNzhuM0 | Shemaroo Filmi Gaane | Yeh Mard Bade Dilsard  \(Male\) \(HD\) - Miss Mary \(1957\) - Meena Kumari - Gemini Ganesan - Jamuna
+- Saansein Teri Chalti Rahe | Dil: qox-Iumfq1M | T-Series Bollywood Classics | Saansein Teri Chalti Rahe \(Sad\) Lyrical Video Song \| Dil \| Sadhana Sargam \| Amir Khan, Madhuri Dixit
+- Mushkil Hai Bahoot Mushkil | Dhoop Chhaon: 6FoYrp89IfE | Shemaroo Filmi Gaane | Mushkil Hai Bahoot Mushkil \(Part 1\) - Dhoop Chhaon Songs - Hema Malini - Sanjeev Kumar - Asha Bhosle
+- Yedhaki Oka Gaayam | Kushi: 7INjHfDGsPc | Saregama Telugu | Yedhaki Oka Gaayam - Video Song \| Kushi \| Vijay Deverakonda, Samantha \| Hesham Abdul Wahab
+- Manamohaka | Toxic: 0NAJX4DrXv0 | Zee Music South | Manamohaka - Toxic \(Kannada\) \| Rocking Star Yash,Tara Sutaria \| Tanishk,Arslan,Faheem \|  Siddharth B
+- Coka 2.0 | Liger: T3bfdIlNLek | SonyMusicIndiaVEVO | Coka 2.0 - Official Lyric Video\|Liger\|Vijay, Ananya\|Jaani, Lijo George, DJ Chetas
+- Kaar Irul | Adanga Maru: l1Ntxca8Wy0 | SonyMusicSouthVEVO | Adanga Maru - Kaar Irul Lyric \(Tamil\) \| Jayam Ravi, Raashi Khanna \| Sam CS
+- Jab Kabhi | Jhankaar Beats: mOcA8qtIjQA | SonyMusicIndiaVEVO | Jab Kabhi Best Video - Jhankaar Beats\|Rahul Bose\|Juhi\|KK\|Mahalaxmi Iyer\|Vishal & Shekhar
+- Dheeme Dheeme | Single: 9mWdw-09dso | Desi Music Factory | Dheeme Dheeme - @TonyKakkar \| Neha Sharma \| Official Music Video
+- Yaad Piya Ki Aane Lagi | Single: eN6AYHAT8UM | T-Series | Yaad Piya Ki Aane Lagi \| Divya Khosla Kumar \|Neha K,Tanishk B,Jaani, Faisu, Radhika&Vinay \|Bhushan K
+- Kamli | Single: Kppy-nNTJjc | SagaHits | Kamli \(Official Song\) - Mankirt Aulakh Ft. Roopi Gill \| Sukh Sanghera \| Latest Punjabi Songs 2018
+- Yaari | Single \(Shehnaaz Gill\): haYm5k6h5yc | Geet MP3 | Yaari : Guri \(Official Video\) Sehnaz Gill \| Deep Jandu \| Arvindr Khaira \| Punjabi Songs \| Geet MP3
+- Tu Hai | Single: 7E3xekt0QFc | Indie Music Label | Tu Hai \| Official Music Video \| Darshan Raval \| Neha Sharma \| Prakriti Giri \| Naushad Khan
+- Allah Khair Kare | Single \(Himanshi Khurana\): qQGKOBeK\_t0 | Speed Records | Allah Khair Kare \(Official Video\)\| Saajz Ft Himanshi Khurana \| Sandeep Sharma \| New Punjabi Song2020
+- Habibi | Single \(Himanshi Khurana\): wqupuarNnI0 | Speed Records | Habibi \(Official Video\)\| Saajz ft Himanshi Khurana \| Latest Punjabi Song 2021\| New Punjabi Song 2021
+- Waqt | Single: qUCv1r2SBMc | T-Series Apna Punjab | Waqt Song \| Marshall Sehgal Ft. Himanshi Khurrana, Rony Singh \| Punjabi Songs 2018
+- Raabta | Single: Jx310JG\_lK4 | T-Series | Raabta \(Official Music Video\): Jubin Nautiyal, Adah Sharma \|Chirantan Bhatt \|Junaid Wasi \| Bhushan K
+- Jaan | Single: dTlZHFlUHgU | Geet MP3 | Jaan : Karaj Randhawa Ft. Himanshi Khurana \(Official Song\) Punjabi Songs \| GK \| Geet MP3
+- Zara Zara | Single: KjqG8VjJARo | Zee Music Company | Zara Zara \| Stebin Ben & Amyra Dastur \| Piyush Shankar \| Abhendra K Upadhyay \| Zee Music Originals
+- Tere Bina | Single \(Jannat Zubair\): 1Px-XXhblaI | Zee Music Company | Tere Bina - Official Music Video \| Bismil \| Jannat Zubair Rahmani
+- Bad Boy | Single: zL3gHGX6Iu0 | Humble Music | Bad Boy - Official Video \| Vicky \| Sonia Mann  \| Humble Music \| Punjabi Song
+- Dil Tera | Single: 8SnY1YaXKJ4 | Saregama Punjabi | Dil Tera \(Official Video\) Sara Gurpal Feat. Shivjot \| The Boss
+- Challa | Single: QfMln-tnRKI | YRF | Challa \| Dilraj Grewal \| Himanshi Khurana \| Punjabi Song \| Punjabi Romantic Song
+- Dil Ka Telephone | Sunflower 2: Fc8yzi3-nNY | Zee Music Company | Dil Ka Telephone ft Adah Sharma & Sunil Grover \| Sunflower 2 \| Meet Bros, Jonita Gandhi, Nakash Aziz
+- Rabba Ve | Majhail: D0KWSF699Zg | Geet MP3 | Rabba Ve \(Full Song\) Jyoti Nooran - Dev Kharoud - Roopi Gill - New Punajbi Songs - Geet MP3
+- Jannat | Kulche Chole: p\_aDTdy74Rs | SagaHits | Jannat - RV Singh \| Jannat Zubair \| Dilraj Grewal \| MR WOW \| New Punjabi Song 2022 \| Saga Music
+- Channa | Single: owYAp-H3w0U | Speed Records | Channa \(Lyrical\) \| Rohanpreet Singh Ft Jannat Zubair \| Mr Rubal \| Latest Punjabi Songs 2022
+- Beparvah | Single: do7tmr9hdb4 | Speed Records | Beparvah \(Lyrical\) -  Afsana Khan Ft Himanshi Khurana \| Yuvraj Hans \| Latest Punjabi Songs 2023
+- Kanhaiya Re | Single: 52oV73hkKBA | Zee Music Company | Kanhaiya Re \| Bhagyashree \| Alka Yagnik \| Arko \| Rashmi Virag \| Devotional Song
+- Mann Kailash | Single: 7zUePw6qOQM | Zee Music Company | Mann Kailash \| Bhagyashree \| Alka Yagnik \| Arko \| Rashmi Virag \| Mahashivratri Special Song
+- Diya Jalao Ram Naam Ka | Single: Oi20VJxjcFc | Zee Music Company | Diya Jalao Ram Naam Ka \| Bhagyashree \| Alka Yagnik \| Arko \| Rashmi Virag \| Devotional Song
+- Paani Paani | Cabaret: g4ZpYnQnmg4 | T-Series | PAANI PAANI Video Song \| CABARET \| Richa Chadha, Gulshan Devaiah \| Sunidhi Chauhan \| T-Series
+- Pardesiya | Daag: The Fire: Alxug76QP3k | T-Series Bollywood Classics | Pardesiya \[Full HD Song\] \| Daag \| Chanderchur Singh, Mahima Choudhry
+- Main Yaar Manana Ni \(Dance Mix\) | Single: WzGc-ha\_f4E | YRF | Main Yaar Manana Ni Song \| Dance Mix Version \| Vaani Kapoor \| Yashita Sharma, Hitesh Modak \| Daag
+- Saroor | Jhalle: LRTN3ejKdAI | Speed Records | Saroor \(Full Video\) \| Ammy Virk \| Sargun Mehta \| Binnu Dhillon \| Latest Punjabi Songs 2020
+- Afsana Banake Bhool | Dil Diya Hai: pRMLg0bdXJ8 | T-Series Bollywood Classics | Afsana Banake Bhool - Video Song \| Himesh Reshammiya, Tulsi Kumar \| Emraan Hashmi, Geeta Basra
+- Padmavyuham | Ichata Vahanamulu Niluparadu: 5JGzIVLcVIg | Aditya Music | \#IVNR​-Padmavyuham Lyrical \| Sushanth A, Meenakshii  Chaudhary \| Praveen Lakkaraju \| Kaala Bhairava
+- Nee Valle Nee Valle | Ichata Vahanamulu Niluparadu: SBqWpC0t77k | Aditya Music | \#IVNR​​-NeeValleNeeValle Lyrical \| SushanthA, MeenakshiChaudhary \| Praveen Lakkaraju \| Sanjith Hegde
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol

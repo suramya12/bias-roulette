@@ -190,3 +190,15 @@ test('a singer has one spelling', () => {
   for (const [one, name] of [['Amaal Malik', 'Amaal Mallik'], ['Sadhna Sargam', 'Sadhana Sargam'], ['K.S. Chitra', 'K. S. Chithra'], ['S.P. Balu', 'S. P. Balasubrahmanyam'], ['Rahul Dev Burman', 'R. D. Burman'], ['Mohd. Aziz', 'Mohammed Aziz'],
     ['Kamal Khan', 'Kamal Khan'], ['Kamaal Khan', 'Kamaal Khan']]) assert.equal(singer(one), name);
 });
+
+test('songs that a remark about dubs and versions had kept out are on the wheels', () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  for (const [id, song, star, by] of [
+    ['KlT1ifkTsG8', 'Chillu Ranthal', 'Sai Pallavi', 'Job Kurian'], ['Jx310JG_lK4', 'Raabta', 'Adah Sharma', 'Jubin Nautiyal'], ['52oV73hkKBA', 'Kanhaiya Re', 'Bhagyashree', 'Alka Yagnik'],
+    ['7zUePw6qOQM', 'Mann Kailash', 'Bhagyashree', 'Alka Yagnik'], ['Oi20VJxjcFc', 'Diya Jalao Ram Naam Ka', 'Bhagyashree', 'Alka Yagnik'], ['9mWdw-09dso', 'Dheeme Dheeme', 'Neha Sharma', 'Tony Kakkar'],
+  ]) {
+    const s = byId.get(id);
+    assert.deepEqual([s?.t, s?.singers], [song, [by]], id);
+    assert.ok(s.stars.includes(star) && data.artists.some((a) => a.name === star && a.songs.includes(id)), `${id}: ${star}`);
+  }
+});
