@@ -515,10 +515,15 @@ export function createView(section, context) {
     if (!game()) {
       const size = deck.fits('song', 16);
       if (!size) { openEmpty(); return; }
-      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); resume(null); };
+      // A link that does not work is still to be told: whoever got it from a friend would take this cup for theirs.
+      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); arrive({ link }); };
       if (deck.mine.on) likeSpin('song', size, first); else first('all');
       return;
     }
+    arrive({ link, ofToday, payload });
+  }
+  /** The cup in the store comes on screen, or first what there is to say about the link that led here. */
+  function arrive({ link, ofToday = false, payload = null }) {
     whenKnown(game(), () => {
       // with the name of the champion, which may be a song that left the Top 100 since
       if (ofToday) noteDay();
