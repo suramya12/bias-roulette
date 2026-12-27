@@ -185,7 +185,7 @@ npm run photos
 npm run check:data
 ```
 
-`photos` asks Wikimedia how much each new photo weighs, because a visitor should not wait for a heavy one before the first video.
+`photos` asks Wikimedia how much each new photo weighs, because a visitor should not wait for a heavy one before the first video. `npm run photos:lighter` looks for a lighter one of the same artist on Wikidata and the other Wikipedias. Look at each photo it finds; in `data/lighter-photos.json` you can choose another one, or `null` to keep the old one. Then run `npm run data:kpop` and `npm run photos` again.
 
 ## Add a set
 
