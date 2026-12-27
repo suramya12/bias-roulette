@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
-import { cleanNames, newVideos, parseCSV, readAliases, readCredits } from './names.mjs';
+import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readCredits, tooEarly, wrongCard } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
@@ -108,6 +108,8 @@ const previous = REFRESH ? null : await readFile(join(root, 'data/data.json'), '
 const review = REFRESH ? '' : await readFile(join(root, 'REVIEW.md'), 'utf8').catch(() => '');
 const section = name => (review.split(/^## /m).find(part => part.startsWith(name)) ?? '').split('\n').slice(1).filter(l => l.startsWith('- '));
 const keptSongs = new Map((previous?.songs ?? []).map(song => [`${fold(song.t)}|${fold(aliases.film(song.film, String(song.year)))}`, song]));
+// The lists tell two films of one name apart, the card shows the plain name: a song that is kept is there under that one.
+const shown = seed => `${fold(seed.song)}|${fold(plainFilm(seed.film))}`;
 const keptLines = new Map(section('Resolved').map(l => [(l.match(/: ([\w\\-]{11,}) \| /)?.[1] ?? '').replaceAll('\\', ''), l]));
 const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), oldResolved = section('Resolved');
 const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
@@ -121,13 +123,13 @@ function credits(group, video) {
 }
 function entry(key, group, video) {
   const seed = group[0];
-  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), ...credits(group, video.id), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
+  return { key, group, song: { id: video.id, t: seed.song, film: plainFilm(seed.film), year: Number(seed.year), ...credits(group, video.id), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
 }
 // Two passes: everything kept or still dropped is settled first, so a run that stops early never writes a short data.json.
 const todo = [];
 for (const [key, group] of groups) {
   const seed = group[0];
-  const kept = keptSongs.get(key), prior = oldDropped.find(l => l.startsWith(prefix(seed)));
+  const kept = keptSongs.get(key) ?? keptSongs.get(shown(seed)), prior = oldDropped.find(l => l.startsWith(prefix(seed)));
   // --retry-dropped never brings back a song that was taken out by hand.
   const wasDropped = prior && (!RETRY || /Removed by hand after review\.$/.test(prior)) ? prior : null;
   // A checked video goes before what is there, so that a correction in the two lists reaches the data.
@@ -139,7 +141,7 @@ for (const [key, group] of groups) {
   if (kept) {
     used.add(kept.id);
     const { by, ...same } = kept; // the credits are those of the seed list as it is now
-    output.push({ key, group, song: { ...same, t: seed.song, film: seed.film, ...credits(group, kept.id) }, line: keptLines.get(kept.id) });
+    output.push({ key, group, song: { ...same, t: seed.song, film: plainFilm(seed.film), ...credits(group, kept.id) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
   }
@@ -148,6 +150,7 @@ for (const [key, group] of groups) {
   if (!RETRY && oldResolved.some(l => l.startsWith(prefix(seed)))) { dropped.push({ seed, reason: 'Removed by hand after review.' }); continue; }
   todo.push([key, group]);
 }
+refuseWrong();
 console.log(`${output.length} kept, ${dropped.length} still dropped, ${todo.length} to search`);
 for (const [index, [key, group]] of todo.entries()) {
   const seed = group[0];
@@ -178,7 +181,23 @@ for (const [index, [key, group]] of todo.entries()) {
   console.log(`${index + 1}/${todo.length}: ${seed.song} | ${seed.film}: ${found.length ? found[0].id : 'dropped'}`);
   await emit();
 }
+refuseWrong();
 await emit();
+/** Stops at cards that cannot be right, all of them at once, before anything is written. A new song of a search is looked at with the rest at the end. */
+function refuseWrong() {
+  const wheel = new Set(names), from = otherFilm(unique(rows.map(r => r.film)), aliases.film), wrong = [];
+  for (const { song, title, line } of output) {
+    // A song that is kept has the title of its video in REVIEW.md.
+    const card = { song: song.t, film: song.film, year: song.year, stars: song.stars, singers: song.singers, title: title ?? line?.replaceAll('\\', '').split(`: ${song.id} | `)[1] ?? '' };
+    const why = wrongCard(card) || (from(card) && `its video is from ${from(card)}`);
+    if (why) wrong.push(`${song.id} ${song.t} | ${song.film}: ${why}`);
+  }
+  for (const [id, star] of tooEarly(output.map(o => o.song))) if (wheel.has(star)) {
+    const { song } = output.find(o => o.song.id === id);
+    wrong.push(`${id} ${song.t} | ${song.film}: ${star} has no other film before ${song.year + 16}`);
+  }
+  if (wrong.length) throw new Error(`Cards that cannot be right; correct seeds.csv and picks.csv, or name the film's other name in aliases.csv:\n${wrong.join('\n')}`);
+}
 async function emit() {
   const songs = output.map(o => o.song).sort((a, b) => b.v - a.v || a.t.localeCompare(b.t)); songs.forEach((s, i) => { s.o = i + 1; });
   const artistMap = new Map();

@@ -2,6 +2,10 @@
 //   cleanNames(text)      singers or composers as a film's track list or a video's title gives them -> the names in them
 //   readCredits(rows)     data/credits.csv -> who sings on a video
 //   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name), film(name, year) }: the one name a person or a film has here
+//   plainFilm(name)      the film's name without the remark that tells two of one name apart
+//   wrongCard(card)       why a card cannot be right, or ''
+//   otherFilm(films)(card)  the other film its video is from, or ''
+//   tooEarly(songs)       cards from long before the star's other films
 //   newVideos(songs)      new-videos.js: the song an older video stands for now
 // data/aliases.csv: kind (star, singer or film), name (as the person writes it today), also (another spelling), film (only there, for a film its year;
 // empty: everywhere). Two people a list runs together are "One, Two" there. A bare "Anushka" is somebody else in another film, so it needs the film.
@@ -82,6 +86,60 @@ export function readAliases(rows) {
   }
   const find = (map) => (name, film = '') => map.get(`${key(name)}|${key(film)}`) ?? map.get(`${key(name)}|`) ?? name;
   return { star: find(maps.star), singer: find(maps.singer), film: find(maps.film) };
+}
+
+/** "Agent Vinod (1977 film)" and "Single (Neeru Bajwa)" are names in a list; the card says the film, or that there is none. */
+export const plainFilm = (film) => film.replace(/^Single \(.*\)$/, 'Single').replace(/\s+\((?:(?:\d{4}|[\p{L}-]+)\s+)*(?:film|soundtrack|album)\)$|\s+\(\d{4}\)$/iu, '');
+
+// What a video's title adds to the song and what is no song at all. "Lyrical" or "Live" can be a word of the song.
+const LEFTOVER = /with\s*lyrics\b|\b(?:teasers?|trailers?|jukebox|full (?:video|song)|video song|lyrical video|official (?:video|audio))\b|^(?:singers?|lyrics?|songs?|audio|video)$/i;
+// Another recording than the one in the film.
+const OTHER = /\b(recreat(?:ed|ion)|covers?|tribute (?:by|song|version)|concept song|behind the scenes?|making of|teasers?|trailers?|a ?capp?ella|dance cover|success meet)\b/i;
+
+/**
+ * -> why the card of a song cannot be right, or '': the clear cases only, so that a list can be refused for them.
+ * song, film, stars and singers as the card has them, title: the title of its video.
+ */
+export function wrongCard({ song, film, title = '', stars = [], singers = [] }) {
+  const other = title.match(OTHER)?.[0], says = ` ${key(song)} ${key(film)} `;
+  if (LEFTOVER.test(song)) return 'the title of a video, not of a song';
+  if ([...stars, ...singers].some((name) => key(name) === key(song))) return 'a name, not a song';
+  // A single is nobody's film: there a new recording of an old song is the song.
+  if (other && film !== 'Single' && !says.includes(` ${key(other).split(' ')[0]} `)) return `another recording: ${other}`;
+  return '';
+}
+
+// One name in the spellings of several labels: "Pyaar Tune" and "Pyar Tune", "Fool & Final" and "Fool N Final".
+const loose = (text) => key(text.replace(/&/g, ' n ')).replace(/\band\b/g, 'n').replace(/ /g, '').replace(/w/g, 'v').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/h/g, '').replace(/(.)\1+/g, '$1');
+// The parts of a video's title, as they are and without "Movie", "Full Video" and the like.
+const partsOf = (title) => title.split(/[|:()"“”[\]–]+|\s-\s/).flatMap((part) => [part.trim(), part.replace(/\b(?:movie|film|full|video|telugu|tamil|hindi|title track|4k|8k|hd|(?:19|20)\d\d)\b/gi, ' ').trim()]).filter(Boolean);
+
+/**
+ * films: all films of the lists. aliasOf(name, year): another name of the film of the card, as data/aliases.csv has it.
+ * -> (card) => the film the title of its video names in a part of its own, while it does not name the one of the card, or ''.
+ * A name of one word can be a person, so it does not count.
+ */
+export function otherFilm(films, aliasOf = (name) => name) {
+  const known = new Set(films.filter((name) => /\S\s+\S/.test(name)).map(loose));
+  return ({ song, film, year = '', title = '' }) => {
+    const own = loose(film.replace(/[:(].*/, '')), parts = partsOf(title);
+    if (film === 'Single' || loose(title).includes(own) || parts.some((part) => loose(part).includes(own))) return '';
+    return parts.find((part) => /\S\s+\S/.test(part) && known.has(loose(part)) && !loose(song).includes(loose(part)) && loose(aliasOf(part, String(year))) !== loose(film)) ?? '';
+  };
+}
+
+/**
+ * Cards of a star that stand alone, more than 15 years before all the others: the film is another one of that name, or the star is
+ * in a single that has the name of an old film. songs: { id, year, stars } -> [[id, star]]
+ */
+export function tooEarly(songs) {
+  const years = new Map(), out = [];
+  for (const { id, year, stars } of songs) for (const star of stars) years.set(star, [...(years.get(star) ?? []), [Number(year), id]]);
+  for (const [star, list] of years) {
+    list.sort(([a], [b]) => a - b);
+    if (list.length >= 3 && list[1][0] - list[0][0] > 15) out.push([list[0][1], star]);
+  }
+  return out;
 }
 
 /** new-videos.js: every video in the `backups` of a song that is no other song's, with the song it is a card of now. */
