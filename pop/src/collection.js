@@ -76,6 +76,7 @@ function createCollection(section, { side, config, deck, top, counts, songsOf, a
   $('.col-face').prepend(dial.node);
   $('#colSet').prepend(setDial.node);
   $('.col-show').prepend(picture.node);
+  desk.on.place = () => picture.refit(); // the phone was turned, or the window has another size
   const plural = `${noun[0].toUpperCase()}${noun.slice(1)}s`;
   $('[data-show=a]').textContent = plural;
   /** To Spin, with the dial on this name. In the address, so that Back comes here again. */
