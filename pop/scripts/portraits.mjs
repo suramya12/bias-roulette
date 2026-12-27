@@ -7,6 +7,7 @@
 // - Artists with no usable photo get a frame from an MV they lead; no two artists share a picture.
 import { getJSON, fold, readJSON, writeJSON } from './lib.mjs';
 import { ALL } from './roster.mjs';
+import { photoAuthor } from '../../scripts/photo-author.mjs';
 
 const kept = process.argv.includes('--missing') ? await readJSON('data/portraits.json') : {};
 const ROSTER = ALL.filter((r) => !kept[r.name]);
@@ -16,6 +17,9 @@ const FILE = {
   'Justin Bieber': 'Justin Bieber in 2015.jpg',
   'Travis Scott': 'TravisScott-byPhilipRomano (cropped).jpg',
 };
+
+// Files whose author field on Commons describes the picture. The name stands on the page of the photo it was cut from.
+const AUTHOR = { 'File:Sia (cropped 2).jpg': 'Charlie Llewellin' };
 
 const W = 'https://en.wikipedia.org';
 const strip = (h = '') => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -34,7 +38,7 @@ async function fileInfo(files) {
     for (const p of Object.values(j?.query?.pages || {})) {
       if (p.imagerepository !== 'shared' || !p.imageinfo) continue;
       const i = p.imageinfo[0], m = i.extmetadata || {};
-      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: strip(m.Artist?.value) || 'Unknown', license: strip(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
+      const info = { img: (i.thumburl || i.url).split('?')[0], file: p.title, page: i.descriptionurl, author: photoAuthor(AUTHOR[p.title] ?? strip(m.Artist?.value)), license: strip(m.LicenseShortName?.value) || 'see file page', w: i.width, h: i.height };
       out.set(norm(p.title), info);
       if (alias.has(p.title)) out.set(norm(alias.get(p.title)), info);
     }

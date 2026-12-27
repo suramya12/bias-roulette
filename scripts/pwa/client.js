@@ -22,7 +22,7 @@ function show(on) {
     }).observe(note);
   }
   note.hidden = !on;
-  note.textContent = on ? 'No connection. The game works, videos do not.' : '';
+  note.textContent = on ? 'No connection. Videos need one.' : '';
 }
 
 /** Is the site itself reachable? navigator.onLine only knows about the network cable. */

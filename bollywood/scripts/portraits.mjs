@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
+import { photoAuthor } from '../../scripts/photo-author.mjs';
 import { imageAnswers, keepPrevious } from './portrait-check.mjs';
 import { parseCSV, readAliases, renamePhotos } from './names.mjs';
 
@@ -65,7 +66,7 @@ for (let i = 0; i < unique.length; i += 15) {
   for (const p of Object.values(data?.query?.pages ?? {})) {
     const image = p.imageinfo?.[0], meta = image?.extmetadata ?? {};
     if (p.imagerepository !== 'shared' || !image || image.width < 200 || image.height < 200 || image.width > image.height * 2.2) continue;
-    info.set(p.title.replace(/^File:/, '').replace(/_/g, ' '), { img: (image.thumburl || image.url).split('?')[0], file: p.title, page: image.descriptionurl, author: strip(meta.Artist?.value) || 'Unknown', license: strip(meta.LicenseShortName?.value) || 'see file page' });
+    info.set(p.title.replace(/^File:/, '').replace(/_/g, ' '), { img: (image.thumburl || image.url).split('?')[0], file: p.title, page: image.descriptionurl, author: photoAuthor(strip(meta.Artist?.value)), license: strip(meta.LicenseShortName?.value) || 'see file page' });
   }
 }
 const out = {}, used = new Set();

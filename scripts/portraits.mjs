@@ -12,6 +12,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { safeFetch } from './safe-fetch.mjs';
+import { photoAuthor } from './photo-author.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, '.cache', 'wiki');
@@ -86,6 +87,9 @@ async function getJson(url, key) {
 }
 
 const strip = (html) => String(html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+/** An article without a photo often shows a logo or a signature. Oh Hyuk's shows his whole band. */
+export const isPhoto = (file) => !/\.svg$|\b(?:signature|autograph|wordmark)\b/i.test(file.replace(/_/g, ' ')) && file.replace(/_/g, ' ') !== '180110 혁오밴드.jpg';
 
 // Which of the articles found is this entry's own? An entry that is a whole group takes the group's
 // article and never one member's; a person takes the person's article and never a list or the group's.
@@ -162,7 +166,7 @@ async function article(idol, group) {
 async function find(idol, group) {
   const { pages, p } = await article(idol, group);
   if (!p) return { why: `no article matched (${pages.map((x) => x.title).join(', ') || 'no results'})` };
-  if (!p.pageimage) return { page: p.fullurl, why: 'article has no image' };
+  if (!p.pageimage || !isPhoto(p.pageimage)) return { page: p.fullurl, why: 'article has no photo' };
   const info = await getJson(COMMONS + new URLSearchParams({ ...FILE, titles: `File:${p.pageimage}` }), `f_${p.pageimage}`);
   const ii = Object.values(info.query?.pages || {})[0]?.imageinfo?.[0];
   if (!ii) return { page: p.fullurl, why: 'image is not on Commons' };
@@ -171,7 +175,7 @@ async function find(idol, group) {
     src: ii.thumburl || ii.url,
     page: p.fullurl,
     file: ii.descriptionurl,
-    author: strip(meta.Artist?.value) || 'Unknown',
+    author: photoAuthor(strip(meta.Artist?.value)),
     license: strip(meta.LicenseShortName?.value) || 'see file page',
     article: p.title,
   };

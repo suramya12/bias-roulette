@@ -115,7 +115,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/SANA_2026_August.png/500px-SANA_2026_August.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Sana_(singer)",
   "file": "https://commons.wikimedia.org/wiki/File:SANA_2026_August.png",
-  "author": "Unknown authorUnknown author",
+  "author": "Unknown author",
   "license": "CC BY 4.0",
   "article": "Sana (singer)"
  },
@@ -1083,7 +1083,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Taeyang_-_MADE_THE_MOVIE_Premiere_%28cropped%29.jpg/500px-Taeyang_-_MADE_THE_MOVIE_Premiere_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Taeyang",
   "file": "https://commons.wikimedia.org/wiki/File:Taeyang_-_MADE_THE_MOVIE_Premiere_(cropped).jpg",
-  "author": "File:Taeyang - MADE THE MOVIE Premiere.jpg: GOM derivative work: Alexataylor07 (talk)",
+  "author": "GOM, edited by Alexataylor07",
   "license": "CC BY 4.0",
   "article": "Taeyang"
  },
@@ -1179,7 +1179,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/KISS_OF_LIFE_at_Music_Bank_%284K%29_20240705_02.png/500px-KISS_OF_LIFE_at_Music_Bank_%284K%29_20240705_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Kiss_of_Life_(group)",
   "file": "https://commons.wikimedia.org/wiki/File:KISS_OF_LIFE_at_Music_Bank_(4K)_20240705_02.png",
-  "author": "https://www.youtube.com/@_TV10",
+  "author": "@_TV10 on YouTube",
   "license": "CC BY 3.0",
   "article": "Kiss of Life (group)"
  },
@@ -1347,7 +1347,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/KickFlip_at_SBS_Radio.jpg/500px-KickFlip_at_SBS_Radio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/KickFlip",
   "file": "https://commons.wikimedia.org/wiki/File:KickFlip_at_SBS_Radio.jpg",
-  "author": "https://www.youtube.com/@SBS_Radio",
+  "author": "@SBS_Radio on YouTube",
   "license": "CC BY 3.0",
   "article": "KickFlip"
  },
@@ -1374,14 +1374,6 @@
   "author": "K-POPIT",
   "license": "CC BY 4.0",
   "article": "Cortis"
- },
- "X1": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/X1_Logo.svg/500px-X1_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "page": "https://en.wikipedia.org/wiki/X1_(band)",
-  "file": "https://commons.wikimedia.org/wiki/File:X1_Logo.svg",
-  "author": "CJ E&amp;M",
-  "license": "Public domain",
-  "article": "X1 (band)"
  },
  "XG": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/XG_going_to_MusicBank_240531.jpg/500px-XG_going_to_MusicBank_240531.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1835,7 +1827,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/20160131_%EB%A1%A4%EB%A7%81%ED%99%80_21%EC%A3%BC%EB%85%84_%EA%B8%B0%EB%85%90_%EA%B3%B5%EC%97%B0.jpg/500px-20160131_%EB%A1%A4%EB%A7%81%ED%99%80_21%EC%A3%BC%EB%85%84_%EA%B8%B0%EB%85%90_%EA%B3%B5%EC%97%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Wonpil",
   "file": "https://commons.wikimedia.org/wiki/File:20160131_%EB%A1%A4%EB%A7%81%ED%99%80_21%EC%A3%BC%EB%85%84_%EA%B8%B0%EB%85%90_%EA%B3%B5%EC%97%B0.jpg",
-  "author": "http://gamzatti55.tistory.com",
+  "author": "gamzatti55.tistory.com",
   "license": "CC BY 4.0",
   "article": "Wonpil"
  },
@@ -1931,7 +1923,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/170602_Astro_07.jpg/500px-170602_Astro_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Jinjin",
   "file": "https://commons.wikimedia.org/wiki/File:170602_Astro_07.jpg",
-  "author": "http://intheholic.tistory.com/",
+  "author": "intheholic.tistory.com",
   "license": "CC BY 4.0",
   "article": "Jinjin"
  },
@@ -1939,7 +1931,7 @@
   "src": "https://upload.wikimedia.org/wikipedia/commons/6/64/Park_Min-hyuk.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Rocky_(singer)",
   "file": "https://commons.wikimedia.org/wiki/File:Park_Min-hyuk.png",
-  "author": "Crop/edit: User:SR5 Original: dispatchsns",
+  "author": "dispatchsns, edited by SR5",
   "license": "CC BY 3.0",
   "article": "Rocky (singer)"
  },
@@ -2051,7 +2043,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/180317_%EC%A0%9C%EC%95%84_05_%28cropped%29.jpg/500px-180317_%EC%A0%9C%EC%95%84_05_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/JeA",
   "file": "https://commons.wikimedia.org/wiki/File:180317_%EC%A0%9C%EC%95%84_05_(cropped).jpg",
-  "author": "http://kayrick.tistory.com/",
+  "author": "kayrick.tistory.com",
   "license": "CC BY 4.0",
   "article": "JeA"
  },
@@ -2331,7 +2323,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Hyeju.png/500px-Hyeju.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Hyeju",
   "file": "https://commons.wikimedia.org/wiki/File:Hyeju.png",
-  "author": "https://www.youtube.com/@_TV10",
+  "author": "@_TV10 on YouTube",
   "license": "CC BY 3.0",
   "article": "Hyeju"
  },
@@ -2387,7 +2379,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hyunjin_Loossemble_Airport_Departure_20230913.png/500px-Hyunjin_Loossemble_Airport_Departure_20230913.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Hyunjin_(Loona_singer)",
   "file": "https://commons.wikimedia.org/wiki/File:Hyunjin_Loossemble_Airport_Departure_20230913.png",
-  "author": "https://www.youtube.com/@_TV10",
+  "author": "@_TV10 on YouTube",
   "license": "CC BY 3.0",
   "article": "Hyunjin (Loona singer)"
  },
@@ -2395,7 +2387,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/171104_%EC%A3%BC%ED%97%8C_02.jpg/500px-171104_%EC%A3%BC%ED%97%8C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Joohoney",
   "file": "https://commons.wikimedia.org/wiki/File:171104_%EC%A3%BC%ED%97%8C_02.jpg",
-  "author": "http://tojooheon.tistory.com/",
+  "author": "tojooheon.tistory.com",
   "license": "CC BY 4.0",
   "article": "Joohoney"
  },
@@ -2695,14 +2687,6 @@
   "license": "CC BY 4.0",
   "article": "Lee Chang-sub"
  },
- "Peniel": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Peniel_Shin%27s_Signature.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "page": "https://en.wikipedia.org/wiki/Peniel_Shin",
-  "file": "https://commons.wikimedia.org/wiki/File:Peniel_Shin%27s_Signature.png",
-  "author": "玥璃夢",
-  "license": "CC BY-SA 4.0",
-  "article": "Peniel Shin"
- },
  "Bang Chan": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bang_Chan_of_Stray_Kids%2C_February_23%2C_2026_%281%29.png/500px-Bang_Chan_of_Stray_Kids%2C_February_23%2C_2026_%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Bang_Chan",
@@ -2779,7 +2763,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Onew_Percent_Showcase_2025_2.jpg/500px-Onew_Percent_Showcase_2025_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Onew",
   "file": "https://commons.wikimedia.org/wiki/File:Onew_Percent_Showcase_2025_2.jpg",
-  "author": "티비텐 https://www.youtube.com/@_TV10",
+  "author": "티비텐 @_TV10 on YouTube",
   "license": "CC BY 3.0",
   "article": "Onew"
  },
@@ -2819,7 +2803,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kang_Taehyun_at_a_Dior_event%2C_April_18%2C_2025.png/500px-Kang_Taehyun_at_a_Dior_event%2C_April_18%2C_2025.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Taehyun_(singer)",
   "file": "https://commons.wikimedia.org/wiki/File:Kang_Taehyun_at_a_Dior_event,_April_18,_2025.png",
-  "author": "https://www.youtube.com/@_TV10",
+  "author": "@_TV10 on YouTube",
   "license": "CC BY 3.0",
   "article": "Taehyun (singer)"
  },
@@ -3083,7 +3067,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/180524_%EB%AF%B8%EB%A3%8C_02.jpg/500px-180524_%EB%AF%B8%EB%A3%8C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Miryo",
   "file": "https://commons.wikimedia.org/wiki/File:180524_%EB%AF%B8%EB%A3%8C_02.jpg",
-  "author": "http://kayrick.tistory.com/",
+  "author": "kayrick.tistory.com",
   "license": "CC BY 4.0",
   "article": "Miryo"
  },
@@ -3294,14 +3278,6 @@
   "author": "acrofan.com",
   "license": "CC BY-SA 3.0",
   "article": "Zhou Mi"
- },
- "Luhan": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/2/20/Luhan%27s_signature.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "page": "https://en.wikipedia.org/wiki/Lu_Han",
-  "file": "https://commons.wikimedia.org/wiki/File:Luhan%27s_signature.png",
-  "author": "Luhan",
-  "license": "Public domain",
-  "article": "Lu Han"
  },
  "Jeon Jiyoon": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jeon_Ji-yoon_-_2014_Gaon_Chart_K-pop_Awards_red_carpet.jpg/500px-Jeon_Ji-yoon_-_2014_Gaon_Chart_K-pop_Awards_red_carpet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3559,14 +3535,6 @@
   "license": "CC BY 3.0",
   "article": "Bae Jin-young"
  },
- "Oh Hyuk": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/180110_%ED%98%81%EC%98%A4%EB%B0%B4%EB%93%9C.jpg/500px-180110_%ED%98%81%EC%98%A4%EB%B0%B4%EB%93%9C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "page": "https://en.wikipedia.org/wiki/Oh_Hyuk",
-  "file": "https://commons.wikimedia.org/wiki/File:180110_%ED%98%81%EC%98%A4%EB%B0%B4%EB%93%9C.jpg",
-  "author": "뉴스인스타",
-  "license": "CC BY 3.0",
-  "article": "Oh Hyuk"
- },
  "Lee Seoyeon": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Lee_Seo-yeon_240204.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "page": "https://en.wikipedia.org/wiki/Y:SY",
@@ -3795,7 +3763,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/20160405_%EB%AF%B8%EB%8B%88%ED%8C%AC%EB%AF%B8%ED%8C%85.jpg/500px-20160405_%EB%AF%B8%EB%8B%88%ED%8C%AC%EB%AF%B8%ED%8C%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Dowoon",
   "file": "https://commons.wikimedia.org/wiki/File:20160405_%EB%AF%B8%EB%8B%88%ED%8C%AC%EB%AF%B8%ED%8C%85.jpg",
-  "author": "http://gamzatti55.tistory.com",
+  "author": "gamzatti55.tistory.com",
   "license": "CC BY 4.0",
   "article": "Dowoon"
  },
@@ -3843,7 +3811,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/20160123_%EB%86%80%EB%A7%A8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.jpg/500px-20160123_%EB%86%80%EB%A7%A8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://en.wikipedia.org/wiki/Sungjin",
   "file": "https://commons.wikimedia.org/wiki/File:20160123_%EB%86%80%EB%A7%A8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.jpg",
-  "author": "http://gamzatti55.tistory.com",
+  "author": "gamzatti55.tistory.com",
   "license": "CC BY 4.0",
   "article": "Sungjin"
  },

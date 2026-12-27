@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pick, split } from '../scripts/portraits.mjs';
+import { isPhoto, pick, split } from '../scripts/portraits.mjs';
 
 const page = (title, extract, more = {}) => ({ title, extract, ...more });
 
@@ -44,4 +44,9 @@ test('one answer for many titles is cut up by title, through spelling changes an
   assert.equal(brave.query.pages[9].title, 'Brave Girls');
   assert.equal(nobody.query.pages[-1].missing, '');
   assert.equal(lost, undefined);
+});
+
+test('a logo or a signature is no photo', () => {
+  for (const file of ['X1_Logo.svg', "Peniel_Shin's_Signature.png", "Luhan's signature.png"]) assert.equal(isPhoto(file), false, file);
+  for (const file of ['PSY_EMTV_logo_27_(8198008711).jpg', 'Hyuk_at_WFMF_concert_in_September_2016_02.jpg']) assert.equal(isPhoto(file), true, file);
 });

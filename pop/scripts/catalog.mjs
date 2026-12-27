@@ -75,11 +75,12 @@ function twice(songs, names) {
 export const formatLines = (rows) => `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`;
 
 /** src/new-videos.js: the video a card stands for now, for every retired one that has a successor in the catalog. */
+const SAVED_CARDS = './saved-cards.js'; // beside the file that is written, in pop/src
 export function newVideos(retired) {
   const now = new Map(retired.filter((r) => r.now).map((r) => [r.id, r.now]));
   const last = (id, n = now.size) => { if (!now.has(id)) return id; if (!n) throw new Error(`data/retired.json: ${id} goes in a circle`); return last(now.get(id), n - 1); };
   const pairs = [...now.keys()].sort().map((id) => `  '${id}': '${last(id)}',`);
-  return `// Written by scripts/chart.mjs from data/retired.json: the video that took the place of an older one.\nimport { renew } from './saved-cards.js';\n\nrenew('encore.collection.v1', {\n${pairs.join('\n')}\n});\n`;
+  return `// Written by scripts/chart.mjs from data/retired.json: the video that took the place of an older one.\nimport { renew } from '${SAVED_CARDS}';\n\nrenew('encore.collection.v1', {\n${pairs.join('\n')}\n});\n`;
 }
 
 const flat = (s) => fold(s).replace(/[^a-z0-9\u0080-\uffff]+/g, '');
