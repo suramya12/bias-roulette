@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cleanNames, newVideos, parseCSV, readAliases, readCredits, renamePhotos } from '../bollywood/scripts/names.mjs';
+import { cleanNames, newVideos, otherFilm, parseCSV, plainFilm, readAliases, readCredits, renamePhotos, tooEarly, wrongCard } from '../bollywood/scripts/names.mjs';
 import { createSavedCards } from '../pop/src/saved-cards.js';
 import { exportAll, importAll } from '../src/progress.js';
 import { RENAMED } from '../src/validation.js';
@@ -119,6 +119,74 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['PiqQAGTcrA0', 'Kasam Se Kasam Se', 'Jaanwar', 1999], ['hEViow4w1QE', 'Woh Kaun Thi', 'X: Past Is Present', 2015], ['IR9i8V86rtA', 'Tamasha', 'Single', 2020],
     ['qFhc3g8BZys', 'Mere Humsafar', 'Keemat', 1998], ['RFfwhrk0TFU', 'Chori Chori Chupke Chupke', 'Chori Chori Chupke Chupke', 2001], ['YLUGwmQK9Yk', 'Chand Aaya Hai', 'Dil Hi Dil Mein', 2000], ['zHHVPFPGHOA', 'Lo Sahib Phir Bhool Gayi Main', 'Maati Maangey Khoon', 1984],
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
+});
+
+test('a card shows the plain name of the film', () => {
+  for (const [name, plain] of [['Agent Vinod (1977 film)', 'Agent Vinod'], ['Kasam (2001)', 'Kasam'], ['Dus (soundtrack)', 'Dus'], ['Lion (2015 Indian film)', 'Lion'], ['Single (Neeru Bajwa)', 'Single'], ['Single', 'Single'],
+    ['Raaz: The Mystery Continues', 'Raaz: The Mystery Continues'], ['1942: A Love Story', '1942: A Love Story'], ['Love (Her)', 'Love (Her)']]) assert.equal(plainFilm(name), plain);
+  for (const s of data.songs) assert.equal(plainFilm(s.film), s.film, s.id);
+});
+
+test('a card that cannot be right is known: its title, its recording, its film and its year', async () => {
+  // Each of these was in the game.
+  for (const card of [
+    { song: 'Tu Mujhe Suna WithLyrics', film: 'Chandni' }, { song: 'Teasers', film: 'The Villain' }, { song: 'Singers', film: 'Dil Dhadakne Do' }, { song: 'Urmila Matondkar', film: 'Pyaar Tune Kya Kiya', stars: ['Urmila Matondkar'] },
+    { song: 'Chura Liya Hai Tumne Jo Dil Ko', film: 'Yaadon Ki Baaraat', title: 'Chura Liya Hai Tumne Jo Dil Ko | Kunal Bojewar | Yaadon Ki Baaraat | Recreation' }, { song: 'Pehli Baar Mile Hain', film: 'Saajan', title: 'Pehli Baar Mile Hai - Recreated | Rahul Jain | Saajan' },
+    { song: 'Humraah', film: 'Malang', title: 'Malang | Humraah (Behind the Scene) | Aditya, Disha' }, { song: 'Right Here Right Now', film: 'Bluffmaster!', title: 'Right Here Right Now | Acapella Version | Nikhita Gandhi' },
+    { song: 'Priyathama Priyathama', film: 'Majili', title: 'Priyathama Priyathama Concept Song By Santhosh Goud' },
+  ]) assert.notEqual(wrongCard(card), '', card.song);
+  for (const card of [
+    { song: 'Lets Dance', film: 'Ee Bandhana', title: 'Lets Dance Video Song | Ee Bandhana' }, { song: 'Yaara Seeli Seeli', film: 'Lekin...', title: 'A Tribute to #Lata Ji | Yaara Seeli Seeli | Lekin (1991)' }, { song: 'Tribute', film: 'Sumo', title: 'Sumo – Tribute Song | Mirchi Shiva' },
+    { song: 'Ek Ladki Bheegi Bhaagi Si', film: 'Single', title: 'Ek Ladki Bheegi Bhaagi Si | Urvashi Rautela |Recreation|Official Video' }, { song: 'Discover', film: 'Undercover', title: 'Discover | Undercover' }, { song: 'Shaan Se', film: 'Shaan', stars: ['Shaan'] },
+  ]) assert.equal(wrongCard(card), '', card.song);
+
+  const { film } = readAliases(aliasRows), from = otherFilm([...new Set(data.songs.map((s) => s.film)), 'Bhaag Johnny', 'Thank You', 'Uyire Uyire', 'Nani'], film);
+  assert.equal(from({ song: 'Kinna Sona', film: 'Marjaavaan', title: 'Kinna Sona FULL VIDEO Song - Bhaag Johnny | Kunal Khemu' }), 'Bhaag Johnny');
+  assert.equal(from({ song: 'Pyar Do Pyar Lo', film: 'Janbaaz', title: '"Thank you" "Pyaar Do Pyar Lo" Video Song | Feat. Akshay Kumar' }), 'Thank you');
+  assert.equal(from({ song: 'Oh Priya Priya', film: 'Ishq', title: 'Oh Priya Priya - Uyire Uyire |  Video Song | Anup Rubens' }), 'Uyire Uyire');
+  for (const card of [
+    { song: 'Hoyna Hoyna', film: "Nani's Gang Leader", title: 'Hoyna Hoyna | Gangleader | Nani' }, { song: 'Thank You', film: 'Janbaaz', title: 'Thank You | Rekha' }, { song: 'Kinna Sona', film: 'Single', title: 'Kinna Sona - Bhaag Johnny' },
+    { song: 'Kinna Sona', film: 'Marjaavaan', title: 'Kinna Sona | Marjaavan | Bhaag Johnny' }, { song: 'Mera Chand Mujhe Aaya Hai Nazar', film: 'Yeh Hai Mumbai Meri Jaan', year: 1999, title: 'Mera Chand Mujhe Aaya Hai Nazar | Saif Ali Khan | Mr. Aashiq' },
+  ]) assert.equal(from(card), '', card.title);
+
+  const cards = (...years) => years.map((year, i) => ({ id: `v${i}`, year, stars: ['Star'] }));
+  assert.deepEqual(tooEarly(cards(2019, 1957, 2021)), [['v1', 'Star']]);
+  assert.deepEqual([tooEarly(cards(1975, 1990, 1991)), tooEarly(cards(1957, 1958, 2020)), tooEarly(cards(1957, 2020))], [[], [], []], '15 years, two films of the time, and too few cards to tell');
+
+  // All cards there are. The data step says the same before it writes anything.
+  const titles = new Map(parseCSV(await readFile(file('bollywood/data/picks.csv'), 'utf8')).map((p) => [p.video, p.title])), wheel = new Set(data.artists.map((a) => a.name));
+  for (const s of data.songs) {
+    const card = { song: s.t, film: s.film, year: s.year, stars: s.stars, singers: s.singers, title: titles.get(s.id) ?? '' };
+    assert.equal(wrongCard(card) || from(card), '', `${s.id} ${s.t} | ${s.film}`);
+  }
+  assert.deepEqual(tooEarly(data.songs).filter(([, star]) => wheel.has(star)), []);
+});
+
+test('the data step refuses the cards that cannot be right, all at once, and writes nothing', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'bolly-wrong-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'data'));
+  const write = async (songs) => {
+    await writeFile(join(root, 'data/seeds.csv'), `deck,name,song,film,year,singers,composer,picturised_on\n${songs.map(([song, film, year]) => `STARS,A Star,${song},${film},${year},One Singer,,A Star\n`).join('')}`);
+    await writeFile(join(root, 'data/picks.csv'), `song,film,video,views,channel,uploaded,checked,title,backups\n${songs.map(([song, film, , title], i) => `${song},${film},videoid000${i},${900 - i},Label,,2026-12-26,${title},\n`).join('')}`);
+  };
+  const step = () => promisify(execFile)(process.execPath, [file('bollywood/scripts/resolve.mjs')], { env: { ...process.env, BOLLY_ROOT: root, BOLLY_OUT: root } });
+  const good = [['Alpha', 'First Film (2020 film)', 2020, 'Alpha | First Film'], ['Beta', 'Second Film', 2021, 'Beta | Second Film'], ['Gamma', 'Single (A Star)', 2022, 'Gamma | A Star']];
+  await write([...good, ['Delta WithLyrics', 'First Film', 2020, 'Delta | First Film'], ['Epsilon', 'First Film', 2020, 'Epsilon | Second Film'], ['Zeta', 'Second Film', 2021, 'Zeta Recreated | Second Film'], ['Eta', 'Old Film', 1957, 'Eta | Old Film']]);
+  await assert.rejects(step(), (e) => {
+    for (const why of [/videoid0003 .*not of a song/, /videoid0004 .*from Second Film/, /videoid0005 .*another recording: Recreated/, /videoid0006 .*A Star has no other film/]) assert.match(e.stderr, why);
+    assert.doesNotMatch(e.stderr, /videoid000[012]/);
+    return true;
+  });
+  await assert.rejects(readFile(join(root, 'data/data.json')), /ENOENT/);
+  await write(good);
+  await step();
+  const films = async () => JSON.parse(await readFile(join(root, 'data/data.json'), 'utf8')).songs.map((s) => [s.id, s.film]);
+  assert.deepEqual(await films(), [['videoid0000', 'First Film'], ['videoid0001', 'Second Film'], ['videoid0002', 'Single']]);
+  // Kept without a row in picks.csv, too: the plain name on the card is the name in the list.
+  await rm(join(root, 'data/picks.csv'));
+  await step();
+  assert.deepEqual(await films(), [['videoid0000', 'First Film'], ['videoid0001', 'Second Film'], ['videoid0002', 'Single']]);
 });
 
 test('every singer and star in the data is a name, and nobody is there under two', () => {

@@ -1299,7 +1299,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Nai Jaana Meri Maae | Single: 93rfI1lg1q8 | Junglee Music | Nai Jaana Meri Maae \| Mannat Noor \| Dev Kharoud\| Neeru Bajwa\| Nav Bajwa\| Latest Punjabi Movie Songs
 - Pari Lagdi | Singh vs Kaur 2: M2y0Pq86ceE | Speed Records | Pari Lagdi \| Singh Vs Kaur 2 \| Gippy Grewal \| Shehnaaz Gill \| New Punjabi Song 2026
 - Kukdu Ku | Jawaak: EgC8CPEHheA | Speed Records | Kukdu Ku \| Nimrat Khaira \| Neeru Bajwa \| Jawaak \| Happy Raikoti \| Gurmoh \| Latest Punjabi Song 2026
-- Tha Tha Thaiya | Maa Inti Bangaaram: etxnV-uOeaY | Think Music India | Tha Tha Thaiya - Video Song \| Engal Thangam \| Samantha \| Punya Selva \| Santhosh Narayanan
+- Tha Tha Thaiya | Engal Thangam: etxnV-uOeaY | Think Music India | Tha Tha Thaiya - Video Song \| Engal Thangam \| Samantha \| Punya Selva \| Santhosh Narayanan
 - Duniya | Singh vs Kaur 2: dRS3ofzlPwA | Speed Records | Duniya \| Gippy Grewal \| Shehnaaz Gill \| Singh vs Kaur 2 \| New Punjabi Songs 2026 \| Speed Records
 - Awadhiya Ke Raja | Nayyi Navelli: jrWYuf7QCy0 | Zee Music Company | Shri Ram Aayenge \| Awadhiya Ke Raja \| Nayyi Navelli \| Yami Gautam \| Shreya Ghoshal, GV Prakash, Vayu
 - Othayila Naanu | Immortal: mwAWNwCl\_68 | Think Music India | Othayila Naanu - Video \| Immortal \| GV Prakash, Kayadu Lohar \| Sam CS \|Mariyappan Chinna \|Arunkumar
@@ -1330,7 +1330,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tumhi Ko | Chand Mera Dil: o7aDKQPew3Y | Sony Music India | Tumhi Ko \| Film Version \| Chand Mera Dil \| Lakshya, Ananya Panday \| Sachin-Jigar, Raghav, Suvarna
 - Thaniyana Neram | Irandu Vaanam: VY2XBHeuxBc | Saregama Tamil | Thaniyana Neram \| Irandu Vaanam \| Vishnu Vishal \| Mamitha Baiju \| Ramkumar \| Dhibu Ninan Thomas
 - Daavadol | Mr & Mrs Grey: Gcx5X05e8l4 | Zee Music Company | Daavadol - Mr & Mrs Grey \| Nithya Menen, Vivek Oberoi, Shreya S \| Haroon-Gavin \| Varun, Mitika
-- Chinna Siragil Oliyum Agayam | Maa Inti Bangaaram: DC\_avnq6rFw | Think Music India | Chinna Siragil Oliyum Agayam - Video Song \| Engal Thangam \| Samantha \| Punya \| Santhosh Narayanan
+- Chinna Siragil Oliyum Agayam | Engal Thangam: DC\_avnq6rFw | Think Music India | Chinna Siragil Oliyum Agayam - Video Song \| Engal Thangam \| Samantha \| Punya \| Santhosh Narayanan
 - Rama Rama | Euphoria: 2N11wAKoMoc | Aditya Music | Rama Rama Video Song \| Euphoria \| Bhumika Chawla, Sara Arjun, Vignesh \| Gunasekhar \| Kaala Bhairava
 - Eeru Vaka | Oke Okkadu: 8zLg1OMSOXQ | Aditya Music | Eeru Vaka Song \| Oke Okkadu Movie \| Arjun Sarja, Manisha Koirala \| A. R. Rahman \| Shankar
 - Gubbara Chaand Ka | The India Story: VFqOBN4Tee8 | T-Series | Gubbara Chaand Ka \(Full Video\)\| The India Story\| Kajal Aggarwal Kitchlu\| Shreya Ghoshal,Shaan,Adwita
@@ -1353,7 +1353,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Akhiyan | Single: mZfucROLgWY | Speed Records | Akhiyan \(8K Video\) \| Rahat Fateh Ali Khan \| Gippy Grewal \| Mandy Takhar \| Latest Punjabi Song 2026
 - Kyun | Welcome to the Jungle: W9wQmZ1K7HQ | Junglee Music | Kyun \(8K Video\) \| Welcome to the Jungle \| Talwiinder, NDS \| Akshay Kumar, Disha Patani
 - Mayil Veera | Sardar 2: QP9sEr9\_8SE | Sony Music South | Mayil Veera - Video Song \| Sardar 2 \| Karthi \| Malavika Mohanan \| Ofro
-- I Can Get Hungry | Maa Inti Bangaaram: LsRWTjrKQMk | Think Music India | I Can Get Hungry - Video \| Engal Thangam \| Samantha \|Santhosh Narayanan \|Raj Nidimoru \|Nandini Reddy
+- I Can Get Hungry | Engal Thangam: LsRWTjrKQMk | Think Music India | I Can Get Hungry - Video \| Engal Thangam \| Samantha \|Santhosh Narayanan \|Raj Nidimoru \|Nandini Reddy
 - MumBhai | Tu Yaa Main: EBmT8K-9wb4 | Zee Music Company | MumBhai - Tu Yaa Main \| Adarsh Gourav & Shanaya Kapoor \| Bejoy Nambiar \| Chaitanya Pandit & 2Sharc
 - Maayavi | Sathyavan Savithiri: s8bX1faFgp4 | T-Series Tamil | Full Video: Maayavi \| Sathyavan Savithiri \| Keerthy Suresh \| Mysskin \| Praveen \| Sam CS
 - Fly High | Euphoria: Azs2w-Vtm5A | Aditya Music | Fly High Video Song \| Euphoria \| Bhumika Chawla, Sara Arjun, Vignesh \| Gunasekhar \| Kaala Bhairava
@@ -1528,7 +1528,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Duur Na Karin | Khel Khel Mein: RaVhSLVg9Bw | T-Series | KHEL KHEL MEIN: DUUR NA KARIN \| Akshay Kumar,Vaani,Tanishk,Vishal,Zahrah,Taapse,Ammy,Aditya,Kumaar
 - Jeena Haraam | Crakk: NxfzbXTBE2Y | T-Series | CRAKK: Jeena Haraam \(Song\) \| Vidyut Jammwal, Nora Fatehi \| Tanishk Bagchi \| Vishal Mishra,Shilpa Rao
 - Vennilavu Saaral | Amaran: 2g9zQp0jruM | Saregama Tamil | Vennilavu Saaral - Video Song \| Amaran \| Sivakarthikeyan, Sai Pallavi \| GV Prakash \| Rajkumar
-- Tu | Single \(Neelam Kothari\): 4dkss90fdPc | T-Series | TU \(Official Music Video\): TALWIINDER \| JACKIE SHROFF \| NEELAM KOTHARI \| SANJOY \| BHUSHAN KUMAR
+- Tu | Single: 4dkss90fdPc | T-Series | TU \(Official Music Video\): TALWIINDER \| JACKIE SHROFF \| NEELAM KOTHARI \| SANJOY \| BHUSHAN KUMAR
 - Tiranga | Yodha: l71aOtTJ1gE | T-Series | YODHA: Tiranga \(Full Video\) Sidharth Malhotra, Raashii Khanna \| Tanishk Bagchi, B Praak \| Manoj M
 - Jaanam | Bad Newz: Ujb2c508yw0 | Saregama Music | Jaanam \| Bad Newz \| Vicky Kaushal \| Triptii Dimri \| Vishal Mishra
 - Pikley Pom | Baby John: N-nx9aMNnM8 | Zee Music Company | Pikley Pom \| Baby John \| Varun Dhawan, Wamiqa \| Vishal Mishra, Riya Seepana, Thaman S, Irshad Kamil
@@ -1806,7 +1806,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Ae Dil Zara | Auron Mein Kahan Dum Tha: ea5DH7ttQ1g | Zee Music Company | Ae Dil Zara - Auron Mein Kahan Dum Tha \| Ajay, Tabu, Shantanu, Saiee\| MM Kreem,Amala,Rishabh,Manoj M
 - Kehde Raha'n Te | Shayar: 8uNlF83UIKE | Speed Records | Kehde Raha'n Te - Official Video \| Satinder Sartaaj \| Neeru Bajwa \| Shayar \| Latest Punjabi Song
 - Ki Hoya | Jatt & Juliet 3: dvHiw-13a4s | Speed Records | Ki Hoya \| Diljit Dosanjh \| Neeru Bajwa \| B Praak \| Afsana Khan \| Jaani \| Latest Punjabi Songs 2024
-- Teri Yaadein | Single \(Jasmin Bhasin\): 7qt3XrpfYS8 | Zee Music Company | Teri Yaadein - Stebin Ben & Jasmin Bhasin \| Sunny Inder \| Kumaar \| Love Songs 2023
+- Teri Yaadein | Single: 7qt3XrpfYS8 | Zee Music Company | Teri Yaadein - Stebin Ben & Jasmin Bhasin \| Sunny Inder \| Kumaar \| Love Songs 2023
 - Dil Se Dil Tak | Bawaal: RdVK0\_LljRo | T-Series | Dil Se Dil Tak \(Video\) Bawaal \|Varun, Janhvi \|Akashdeep, Laqshay, Kausar, Suvarna \| Sajid N, Nitesh
 - Phir Dhan Te Nan | Kuttey: 5mx6RN2CV\_I | T-Series | Phir Dhan Te Nan Song: Kuttey\| Arjun, Tabu, Konkona, Radhika\| Vishal B, Gulzar, Sukhwinder, Vishal D
 - Imtehan | Shayar: DFkQNeIUwYU | Speed Records | Imtehan \| Satinder Sartaaj \| Neeru Bajwa \| Shayar \| Latest Punjabi Song 2024 \| New Punjabi Song 2024
@@ -2165,7 +2165,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Tu Jo Hai | Kadak Singh: Uoz9SJm-Rvw | Zee Music Company | Tu Jo Hai - Shreya Ghoshal \| Kadak Singh \| Pankaj Tripathi & Sanjana Sanghi \| Shantanu M, Tanveer G
 - Brush Vesko | Extra Ordinary Man: -WO5JmS3oiU | Aditya Music | Brush Vesko Full Video Song \| Extra - Ordinary Man \| Nithiin, Sreeleela \| Harris Jayaraj
 - Papa Why? | Tarla: Itob-YF5vdk | Zee Music Company | Papa Why ? \| Tarla \| Huma Qureshi & Sharib Hashmi \| Atanu Mishra, Rohan Vinayak, Shreyas Jain
-- Akhiyan | Single \(Neeru Bajwa\): B9Z4vdlhv8A | Speed Records | Akhiyan \(HD Video\) Diljit Dosanjh \| Neeru Bajwa \| Amber Vashisht\| Priyanka RJ\| New Punjabi Song 2023
+- Akhiyan | Single: B9Z4vdlhv8A | Speed Records | Akhiyan \(HD Video\) Diljit Dosanjh \| Neeru Bajwa \| Amber Vashisht\| Priyanka RJ\| New Punjabi Song 2023
 - Chandu Naacha | Jubilee: uPAjroz5ZeA | T-Series | Chandu Naacha \(Video\) Jubilee \| Prime Video \| Aditi RH, Aparshakti K \| Amit T, Swanand K, Kausar M
 - Lalla Lalli | Kathal: q3msQlovGGQ | Zee Music Company | Lalla Lalli - Kathal \| Sanya Malhotra & Anant V Joshi \| Sona Mohapatra & Amjad Bagadwa \| Ram Sampath
 - Mukti Do | Ponniyin Selvan: II: 8aEZzR8-wM4 | Tips Official | Mukti Do - Full Video \| PS2 Hindi \|@ARRahman \| Aishwarya Rai \| Pooja Tiwari, Dilshaad Shabbir Shaikh
@@ -12825,7 +12825,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Brakefail | Single: Ub13PPlvU7g | Speed Records | Brakefail \(Full Song\) \| Harnav Brar Feat Sukh-e \| Himanshi Khurana \| Latest Punjabi Song 2016
 - Govinda Aala Re | Rangrezz: 7bnp0KV880E | SonyMusicIndiaVEVO | Govinda Aala Re Best Video - Rangrezz\|Jackky Bhagnani\|Priya Anand\|Sajid Wajid
 - Nadiya Kinare Herai Aayee | Abhimaan: QpfolokBUik | Shemaroo Filmi Gaane | Nadiya Kinare Herai Aayee \(HD\) - Abhimaan Song - Jaya Bhaduri - Amitabh Bachchan - 70's Classic Hits
-- Vibe | Single \(Sara Gurpal\): RWXku5e6aZo | Play DMF | VIBE - Preetinder \| Sara Gurpal \| Anshul Garg \| Gurinder Bawa \| Latest Punjabi Songs 2022
+- Vibe | Single: RWXku5e6aZo | Play DMF | VIBE - Preetinder \| Sara Gurpal \| Anshul Garg \| Gurinder Bawa \| Latest Punjabi Songs 2022
 - Naino mein badra | Mera Saaya: u-g\_ocszYeE | Saregama Music | Naino mein badra with lyrics \| नैनों में बदरा गाने के बोल \| Mera Saaya \| Sunil dutt & Sadhna
 - Ishq Ne Tere Ishq Mein | Ahista Ahista: VulZRqeEEwg | T-Series Bollywood Classics | "Ishq Ne Tere Ishq Mein" Video Song \| K.K\| Jayesh Gandhi \| Aahista Aahista \|Abhay deol,Soha Ali Khan
 - Unakke Nizhalaanen | Scene: 7C6V0Eo6DrY | Sony Music South | Unakke Nizhalaanen - Video Song \| Scene \| Suriya \| Nazriya\| Naslen \| Sushin Shyam \| Jithu Madhavan
@@ -13910,15 +13910,15 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Dheeme Dheeme | Single: 9mWdw-09dso | Desi Music Factory | Dheeme Dheeme - @TonyKakkar \| Neha Sharma \| Official Music Video
 - Yaad Piya Ki Aane Lagi | Single: eN6AYHAT8UM | T-Series | Yaad Piya Ki Aane Lagi \| Divya Khosla Kumar \|Neha K,Tanishk B,Jaani, Faisu, Radhika&Vinay \|Bhushan K
 - Kamli | Single: Kppy-nNTJjc | SagaHits | Kamli \(Official Song\) - Mankirt Aulakh Ft. Roopi Gill \| Sukh Sanghera \| Latest Punjabi Songs 2018
-- Yaari | Single \(Shehnaaz Gill\): haYm5k6h5yc | Geet MP3 | Yaari : Guri \(Official Video\) Sehnaz Gill \| Deep Jandu \| Arvindr Khaira \| Punjabi Songs \| Geet MP3
+- Yaari | Single: haYm5k6h5yc | Geet MP3 | Yaari : Guri \(Official Video\) Sehnaz Gill \| Deep Jandu \| Arvindr Khaira \| Punjabi Songs \| Geet MP3
 - Tu Hai | Single: 7E3xekt0QFc | Indie Music Label | Tu Hai \| Official Music Video \| Darshan Raval \| Neha Sharma \| Prakriti Giri \| Naushad Khan
-- Allah Khair Kare | Single \(Himanshi Khurana\): qQGKOBeK\_t0 | Speed Records | Allah Khair Kare \(Official Video\)\| Saajz Ft Himanshi Khurana \| Sandeep Sharma \| New Punjabi Song2020
-- Habibi | Single \(Himanshi Khurana\): wqupuarNnI0 | Speed Records | Habibi \(Official Video\)\| Saajz ft Himanshi Khurana \| Latest Punjabi Song 2021\| New Punjabi Song 2021
+- Allah Khair Kare | Single: qQGKOBeK\_t0 | Speed Records | Allah Khair Kare \(Official Video\)\| Saajz Ft Himanshi Khurana \| Sandeep Sharma \| New Punjabi Song2020
+- Habibi | Single: wqupuarNnI0 | Speed Records | Habibi \(Official Video\)\| Saajz ft Himanshi Khurana \| Latest Punjabi Song 2021\| New Punjabi Song 2021
 - Waqt | Single: qUCv1r2SBMc | T-Series Apna Punjab | Waqt Song \| Marshall Sehgal Ft. Himanshi Khurrana, Rony Singh \| Punjabi Songs 2018
 - Raabta | Single: Jx310JG\_lK4 | T-Series | Raabta \(Official Music Video\): Jubin Nautiyal, Adah Sharma \|Chirantan Bhatt \|Junaid Wasi \| Bhushan K
 - Jaan | Single: dTlZHFlUHgU | Geet MP3 | Jaan : Karaj Randhawa Ft. Himanshi Khurana \(Official Song\) Punjabi Songs \| GK \| Geet MP3
 - Zara Zara | Single: KjqG8VjJARo | Zee Music Company | Zara Zara \| Stebin Ben & Amyra Dastur \| Piyush Shankar \| Abhendra K Upadhyay \| Zee Music Originals
-- Tere Bina | Single \(Jannat Zubair\): 1Px-XXhblaI | Zee Music Company | Tere Bina - Official Music Video \| Bismil \| Jannat Zubair Rahmani
+- Tere Bina | Single: 1Px-XXhblaI | Zee Music Company | Tere Bina - Official Music Video \| Bismil \| Jannat Zubair Rahmani
 - Bad Boy | Single: zL3gHGX6Iu0 | Humble Music | Bad Boy - Official Video \| Vicky \| Sonia Mann  \| Humble Music \| Punjabi Song
 - Dil Tera | Single: 8SnY1YaXKJ4 | Saregama Punjabi | Dil Tera \(Official Video\) Sara Gurpal Feat. Shivjot \| The Boss
 - Challa | Single: QfMln-tnRKI | YRF | Challa \| Dilraj Grewal \| Himanshi Khurana \| Punjabi Song \| Punjabi Romantic Song
