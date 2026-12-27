@@ -29,3 +29,10 @@ test('a song with enough views for a place has one, or the data says why not', (
     assert.ok(reason.get(v.id), `${k} would rank`);
   }
 });
+
+test('the K-pop Top 100 states its two rules: one place per song, and no songs led by an artist outside K-pop', async () => {
+  const entry = await readFile(new URL('../kpop/entry.js', import.meta.url), 'utf8');
+  const method = entry.match(/chartMethod: '([^']+)'/)[1];
+  assert.match(method, /Versions of a song share one place\./);
+  assert.match(method, /Songs led by an artist outside K-pop are not counted\./);
+});

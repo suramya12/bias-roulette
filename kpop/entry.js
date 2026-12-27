@@ -25,7 +25,7 @@ function migrateCollection(data, key) {
 start({
   side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop', deck: 'idols',
   deckNote: 'Spin for an idol, then for one of their songs.',
-  chartMethod: 'Score = (Spotify streams + official music video views) / 2.',
+  chartMethod: 'Ranked by the average of Spotify streams and official video views. Versions of a song share one place. Songs led by an artist outside K-pop are not counted.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.kpop.pool,
   prepare: (data) => migrateCollection(data, 'kpop.collection.v1'),
