@@ -2,7 +2,7 @@ import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
 import { renew } from '../pop/src/saved-cards.js';
 import { videoThumbnail } from '../src/validation.js';
-import { SONG_IDS } from './earlier.js';
+import { SONG_IDS, idsByKey } from './earlier.js';
 
 renew('kpop.collection.v1', SONG_IDS);
 
@@ -16,7 +16,7 @@ async function carryOver({ artists, allSongs }) {
   const songs = await allSongs(); // without them the page does not start: the first new card would end the way back to the old ones
   try {
     const names = new Set(artists.map((a) => a.name));
-    const bySong = new Map(songs.map((s) => [`${s.by} | ${s.t}`, s.id]));
+    const bySong = idsByKey(songs);
     const a = Object.keys(old.idol ?? {}).filter((name) => old.idol[name] > 0 && names.has(name));
     const s = Object.keys(old.song ?? {}).filter((k) => old.song[k] > 0 && bySong.has(k)).map((k) => bySong.get(k));
     if (a.length || s.length) localStorage.setItem(key, JSON.stringify({ a, s }));
@@ -25,7 +25,7 @@ async function carryOver({ artists, allSongs }) {
 
 start({
   side: 'kpop', label: 'K-pop', noun: 'idol', storage: 'kpop',
-  chartMethod: 'Ranked by the average of Spotify streams and official video views. Versions of a song share one place.',
+  chartMethod: 'Ranked by the average of Spotify streams and official video views. Versions of a song share one place. Songs led by an artist outside K-pop are not counted.',
   source: { name: 'kworb.net', href: 'https://kworb.net/' },
   pool: DECKS.kpop.pool,
   carryOver,

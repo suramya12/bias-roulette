@@ -1,6 +1,6 @@
 # Dropped songs
 
-58 songs are not in the game because no qualifying, embeddable music video was found.
+59 songs are not in the game because no qualifying, embeddable music video was found.
 To bring one back, add `"ARTIST | SONG": "youtube link"` to `data/overrides.json` and run `npm run resolve`.
 
 | Artist \| Song | Reason |
@@ -36,6 +36,7 @@ To bring one back, add `"ARTIST | SONG": "youtube link"` to `data/overrides.json
 | KARINA aespa \| UP | dropped by hand in overrides.json |
 | MIRYO \| How Come | dropped by hand in overrides.json |
 | NAM WOO HYUN \| Stranger | dropped by hand in overrides.json |
+| NCT DREAM \| Like We Just Met | dropped by hand in overrides.json |
 | NiziU \| LOOK AT ME | dropped by hand in overrides.json |
 | NU'EST \| Look\(A Starlight Night\) | dropped by hand in overrides.json |
 | NU'EST \| Shadow | dropped by hand in overrides.json |

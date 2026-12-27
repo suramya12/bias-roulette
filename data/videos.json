@@ -11951,13 +11951,6 @@
   "flags": [],
   "source": "override"
  },
- "KARINA aespa | The Cure": {
-  "id": "Gn7pr7RGPoM",
-  "title": "'The Cure' MV | KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA",
-  "channel": "SMTOWN",
-  "flags": [],
-  "source": "override"
- },
  "Girls' Generation | Chocolate Love": {
   "id": "A2NkGHkqDZk",
   "title": "Girls' Generation 소녀시대 'Chocolate Love' MV",
@@ -13852,13 +13845,6 @@
   "id": "oAwzFFEYm38",
   "title": "Girls' Generation-HRS 소녀시대-효리수 'Skibidi' Performance Video",
   "channel": "SMTOWN",
-  "flags": [],
-  "source": "override"
- },
- "HYO | It's You": {
-  "id": "EIQ5n6nC5tk",
-  "title": "[MV] Park Hyo Shin(박효신) _ It`s You (MARRY HIM IF YOU DARE(미래의 선택) OST)",
-  "channel": "1theK (원더케이)",
   "flags": [],
   "source": "override"
  },
@@ -25419,13 +25405,6 @@
   "flags": [],
   "source": "override"
  },
- "JINYOUNG GOT7 | Stay": {
-  "id": "1eedtH-wx48",
-  "title": "[MV] Yuju(유주)(여자친구) _ Stay(남아있어) (Prod. by Jinyoung(진영)) (Police University(경찰수업) OST Part.5)",
-  "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
  "JINYOUNG GOT7 | Letter": {
   "id": "N47XOdXFjks",
   "title": "[MV] Jinyoung(진영(GOT7)) _ Letter(편지)",
@@ -25471,13 +25450,6 @@
  "NCT DREAM | Graduation": {
   "id": "Sa_NeCgekzs",
   "title": "NCT DREAM 엔시티 드림 'Graduation' Special Video",
-  "channel": "NCT DREAM",
-  "flags": [],
-  "source": "override"
- },
- "NCT DREAM | Like We Just Met": {
-  "id": "vDlXZcUlWQo",
-  "title": "2023-05-12 'Like We Just Met' Lyrics meeting",
   "channel": "NCT DREAM",
   "flags": [],
   "source": "override"
@@ -64634,9 +64606,9 @@
   "source": "override"
  },
  "YUJU | Stay": {
-  "id": "9j2Fnd6VCCo",
-  "title": "[MV]유주 - 남아있어 (Prod. by 진영)(경찰수업 OST Part.5)| Yuju - Stay (Prod. by Jinyoung)(Police University OST)",
-  "channel": "FLEX M OFFICIAL",
+  "id": "1eedtH-wx48",
+  "title": "[MV] Yuju(유주)(여자친구) _ Stay(남아있어) (Prod. by Jinyoung(진영)) (Police University(경찰수업) OST Part.5)",
+  "channel": "1theK (원더케이)",
   "flags": [],
   "source": "override"
  },
@@ -65988,6 +65960,41 @@
   "id": "NH9E5rbd3dE",
   "title": "MVㅣKim Kyu Jong (김규종) - Autumn Night (가을밤)",
   "channel": "DanalEntertainment",
+  "flags": [],
+  "source": "override"
+ },
+ "LUCAS | Dip It Low": {
+  "id": "hCe-nIQBciU",
+  "title": "LUCAS 루카스 'Dip It Low' Performance Video",
+  "channel": "LUCAS",
+  "flags": [],
+  "source": "override"
+ },
+ "B.I | Wish you were here": {
+  "id": "QI_RwKrQQkM",
+  "title": "B.I [Wish you were here] Music Video",
+  "channel": "B.I JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "REI AMI | 2LOUD": {
+  "id": "W6Lz0PdG-rE",
+  "title": "REI AMI - 2LOUD - VISUALIZER",
+  "channel": "REIAMIVEVO",
+  "flags": [],
+  "source": "override"
+ },
+ "Park Hyo Shin | It's You": {
+  "id": "EIQ5n6nC5tk",
+  "title": "[MV] Park Hyo Shin(박효신) _ It`s You (MARRY HIM IF YOU DARE(미래의 선택) OST)",
+  "channel": "1theK (원더케이)",
+  "flags": [],
+  "source": "override"
+ },
+ "SMTOWN | The Cure": {
+  "id": "Gn7pr7RGPoM",
+  "title": "'The Cure' MV | KANGTA, BoA, U-KNOW, LEETEUK, TAEYEON, ONEW, SUHO, IRENE, TAEYONG, MARK, KUN, KARINA",
+  "channel": "SMTOWN",
   "flags": [],
   "source": "override"
  }

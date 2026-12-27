@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SONG_IDS } from '../kpop/earlier.js';
+import { SONG_IDS, SONG_KEYS, idsByKey } from '../kpop/earlier.js';
 import { createSavedCards, renew } from '../pop/src/saved-cards.js';
 
 const read = async (f) => JSON.parse(await readFile(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -23,4 +23,14 @@ test('a card of releases 1.1.0 and 1.1.1 with another video stands for the video
   globalThis.localStorage = { getItem: () => JSON.stringify({ a: [], s: ['Cf3daiQ4lBU'] }), setItem() {} };
   renew('kpop.collection.v1', SONG_IDS);
   assert.deepEqual(createSavedCards('kpop.collection.v1').cards().s, ['Cf3daiQ4lBU', 'M9G4guYg-i8'], 'the old id stays saved');
+});
+
+test('a card the first K-pop page saved as "artist | title" is still read, also when the song is written another way now', async () => {
+  const keys = await read('tests/fixtures/kpop-released-keys.json'); // every key of every release so far
+  const byKey = idsByKey(data.songs);
+  assert.deepEqual(keys.filter((k) => !playable.has(byKey.get(k))), []);
+  const today = new Set(data.songs.map((s) => `${s.by} | ${s.t}`));
+  assert.deepEqual(keys.filter((k) => !today.has(k)).sort(), Object.keys(SONG_KEYS).sort(), 'one alias for each name that has changed, and none besides');
+  assert.equal(byKey.get('BTS | DOPE'), byKey.get('BTS | Dope'));
+  assert.equal(idsByKey([]).size, 0, 'a song that is not in the data has no id');
 });

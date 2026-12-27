@@ -99,6 +99,60 @@ test('the wheels that were wrong stay right', () => {
   assert.deepEqual(['Shine', 'Humph!', 'Daisy', "Feelin' Like"].filter((x) => !away.includes(x)), []);
 });
 
+test('a member who was away has not the songs made without them', () => {
+  const has = (name, artist) => new Set(idolSongs(roster, byName.get(name)).filter((s) => s.artist === artist).map((s) => s.title));
+  const away = [ // name, act, songs without them, songs with them
+    ['Lay', 'EXO', ['Ko Ko Bop', 'Power', 'Obsession', 'Tempo', 'Cream Soda'], ['Growl', 'Monster', "Don't Fight The Feeling", 'Crown']],
+    ['Xiumin', 'EXO', ['Obsession', 'Crown'], ['Tempo', 'Cream Soda']], ['Suho', 'EXO', ["Don't Fight The Feeling"], ['Obsession', 'Cream Soda']],
+    ['Kangin', 'SUPER JUNIOR', ['Bonamana', 'No Other', 'Mr. Simple', 'A-CHA', 'Black Suit'], ['Sorry, Sorry', 'Sexy, Free & Single', 'Mamacita', 'Devil']],
+    ['Yesung', 'SUPER JUNIOR', ['Mamacita', 'Evanesce', 'THIS IS LOVE'], ['Mr. Simple', 'Devil', 'Black Suit']],
+    ['Heechul', 'SUPER JUNIOR', ['Sexy, Free & Single'], ['Mr. Simple', 'Mamacita']], ['Kyuhyun', 'SUPER JUNIOR', ['Black Suit', 'Lo Siento'], ['Devil', 'SUPER Clap']],
+    ['HaSeul', 'LOONA', ['So What', 'Why Not?'], ['Butterfly', 'PTT (Paint The Town)']], ['Shownu', 'MONSTA X', ['Rush Hour', 'LOVE'], ['GAMBLER', 'N the Front']],
+    ['Solji', 'EXID', ['Night Rather Than Day'], ['DDD']], ['Rami', 'BABYMONSTER', ['WE GO UP'], ['SHEESH']], ['Lia', 'ITZY', ['UNTOUCHABLE'], ['CAKE', 'GOLD']],
+  ];
+  for (const [name, artist, no, yes] of away) {
+    const songs = has(name, artist);
+    assert.deepEqual([no.filter((t) => songs.has(t)), yes.filter((t) => !songs.has(t))], [[], []], `${name}: ${artist}`);
+  }
+});
+
+test('a member has the songs of an earlier group too', () => {
+  const count = (name, artist) => idolSongs(roster, byName.get(name)).filter((s) => s.artist === artist).length;
+  const all = (id) => (roster.sets[id] || roster.groups.find((g) => g.id === id)).songs.length;
+  for (const name of roster.sets.wannaone.members) assert.equal(count(name, 'Wanna One'), all('wannaone'), name);
+  assert.ok(['Daehwi', 'Bae Jin Young'].every((n) => roster.sets.wannaone.members.includes(n)));
+  for (const name of ['UJi', 'Kang Hyeyeon']) assert.equal(count(name, 'BESTie'), all('bestie'), name);
+  assert.ok(count('TAEYANG', 'BIGBANG') > 30);
+  const winwin = idolSongs(roster, byName.get('Winwin')).filter((s) => s.artist === 'NCT 127').map((s) => s.title);
+  assert.ok(winwin.includes('Cherry Bomb') && winwin.includes('Regular') && !winwin.includes('Simon Says') && !winwin.includes('Superhuman'));
+});
+
+test('a song by a part of a group is only on the wheels of those who sing it', () => {
+  const on = (act, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.key === songKey(act, title))).map((i) => i.name).sort();
+  assert.deepEqual(on('BTS', 'Euphoria'), ['BTS', 'Jungkook'].filter((n) => byName.has(n)));
+  assert.deepEqual(on('WINNER', "I'M YOUNG"), ['Nam Taehyun', 'WINNER'].filter((n) => byName.has(n)));
+  const adult = on('TREASURE', 'THE WAY TO');
+  for (const rapper of ['Choi Hyunsuk', 'Yoshi', 'Haruto']) assert.ok(!adult.includes(rapper), rapper);
+  assert.ok(adult.includes('Junkyu') && adult.includes('Asahi'));
+  assert.deepEqual(on('THE BOYZ', 'Passion Fruit'), ['Sunwoo', 'THE BOYZ']);
+  assert.deepEqual(on('THE BOYZ', 'Rat In The Trap'), ['Jacob', 'Kevin', 'New', 'THE BOYZ']);
+  assert.deepEqual(on('THE BOYZ', 'Honey'), ['Sunwoo', 'THE BOYZ']);
+  assert.ok(!on('EXO', 'MAMA').includes('Xiumin'), "the video of MAMA is EXO-K's");
+});
+
+test('a guest or partner has the joint song on their own wheel, and a namesake has not', () => {
+  const on = (artist, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.artist === artist && s.title === title)).map((i) => i.name);
+  const guests = [['Davichi', 'We were in love', 'Jiyeon'], ['2NE1', 'LOLLIPOP', 'T.O.P'], ['Lee Young Ji', 'Small girl', 'D.O.'], ['Crush', 'Oasis', 'Zico'],
+    ['ZICO', 'Summer Hate', 'Rain'], ['Jay Park', 'Gimme A Minute', 'Chungha'], ['Rain', 'MAGNETIC', 'Jackson'], ['aespa', 'Beautiful Christmas', 'Irene'],
+    ['ITZY', 'Like Magic', 'Felix'], ['SOYOU', 'ALOHA', 'Bora'], ['WONWOO X MINGYU', 'Bittersweet', 'LEE HI'], ['TWS & 24kGoldn', 'YOU LIKE IT I LOVE IT', 'Youngjae (TWS)']];
+  for (const [artist, title, name] of guests) assert.ok(on(artist, title).includes(name), `${name}: ${artist} | ${title}`);
+  assert.deepEqual(on("Girls' Generation", 'Seoul').sort(), ['Jessica', 'Seohyun', 'Sunny', 'Taeyeon']);
+  assert.ok(!on('DOWOON', 'Out of the Blue').includes('Heejin')); // Song Heejin
+  assert.ok(!on('ILLIT', 'I Got Your Back').includes('Jisoo')); // of HANA
+  assert.deepEqual([on('SMTOWN', 'The Cure').length, on('KARINA aespa', 'The Cure').length], [12, 0]); // the title names twelve singers
+  assert.deepEqual([on('Park Hyo Shin', "It's You"), on('YUJU', 'Stay')], [['Park Hyo Shin'], ['Yuju']]); // stood on Hyoyeon and on Jinyoung
+});
+
 test('no song plays a dance practice or a choreography video', async () => {
   const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
   const drill = /choreograph|안무|dance practice/i;
