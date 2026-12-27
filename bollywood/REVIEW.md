@@ -907,7 +907,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Disco Balma | Single: tIzDKpHJ4Xs | Zee Music Company | Disco Balma - Mouni Roy \| Asees Kaur & Mellow D \| Sachin - Jigar \| IP Singh \| Zee Music Originals
 - Jodaa | Single: uzl8Fooi\_LE | Universal Music India | Jodaa \(Official Video\) Jatinder Shah, Afsana Khan \| Mouni Roy, Aly Goni \| Maninder Kailey
 - Baithe Baithe | Single: vf-XIsSWiGA | Zee Music Company | Baithe Baithe - Mouni Roy, Angad \| Meet Bros ft Stebin Ben, Danish, Aishwarya\| Zee Music Originals
-- Main Shayar To Nahin | Bobby: pDAI7vfjHGo | Saregama Music | Main Shayar To Nahi \| Original Recording \| Bobby \| Dimple \| Rishi Kapoor \| Laxmikant Pyarelal
+- Main Shayar To Nahin | Bobby: eGmLge\_8efw | Zee Music Classic | Main Shayar To Nahin \| Bobby \| Dimple Kapadia, Rishi Kapoor & Aruna Irani \| Shailendra Singh
 - Saagar Kinare | Saagar: gLS9iuAocRQ | Shemaroo Filmi Gaane | Saagar Kinare Dil Yeh \| Saagar\(1985\) \| Rishi Kapoor,Dimple Kapadia \| Kishore Kumar \| Lata Mangeshkar
 - Saagar Jaisi Aankhon Wali | Saagar: 3SuWLqcZ-Oc | Universal Music India | Saagar Jaisi Aankhon Wali \(Video\) \| Kishore Kumar, R. D. Burman \| Chehra Hai Ya Chand Khila Hai
 - Jaane Do Naa | Saagar: 68TWJJNV4kc | UMusicIndiaVEVO | Jaane Do Naa \(From "Saagar"\) Rishi Kapoor, Dimple Kapadia \| Asha Bhosle \| Shailendra Singh
@@ -5657,7 +5657,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Naaraaz Kyon Ho Humse | Jaane Jigar: kFT8s1ZDRlw | Shemaroo Romantic Songs | Naaraaz Kyon Ho Humse \| Mamta Kulkarni, Manek Bedi \| Jaane Jigar \(1998\) \| Abhijeet Bhattacharya Hits
 - Bekarari Ka Sawan Hai Ab Ke Baras | Deewana Tere Dil Ka: CSzh\_6Kjjxc | Shemaroo Filmi Gaane | Bekarari Ka Sawan Hai Ab Ke Baras Song \| Deewana Tere Dil Ka \(1997\) \| Govinda \| Poonam Dhillon
 - Bheegi Palak | Badi Bahen: aQVIkj5ft5Y | Shemaroo Filmi Gaane | Bheegi Palak \| Badi Bahen \(1993\) \| Meenakshi Seshadri \| Raj Babbar \| Romantic Song
-- Meri Kismat Mein Tu Nahi Shayad | Prem Rog: l5zbR2hBIAM | Saregama Music | Original LP Recordings - Meri Kismat Mein Tu Nahi Shayad \| Prem Rog \| Rishi Kapoor \| LP Classics
+- Meri Kismat Mein Tu Nahi Shayad | Prem Rog: xIJeLSLjz4k | Zee Music Classic | Meri Qismat Mein Tu Nahin Shayad Kyon Tera Intezaar \| Prem Rog \| Rishi Kapoor & Padmini Kolhapure
 - Janeman Tum Kamal Karte Ho | Trishul: fQZxKdqu1Xc | Shemaroo Filmi Gaane | Janeman Tum Kamal Karti Ho \[4K Song\] \| Trishul \(1978\) \| Hema Malini, Shashi Kapoor \| Romantic Songs
 - Sata Sata Ke Khush Hote Ho | Saajan Bina Suhagan: Gv1jU5ndqso | Shemaroo Filmi Gaane | Sata Sata Ke Khush Hote Ho \(HD\) \| Saajan Bina Suhagan \(1978\) \| Nutan \| Suman Kalyanpur
 - Raaj Mahal | Raaj Mahal: H2zaqPVQqOI | Goldmines Gaane Sune Ansune | Maine Pee Hai Janab । Lata Mangeshkar । Raaj Mahal 1982 Songs । Neetu Singh, Vinod Khanna
@@ -5851,7 +5851,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kamaal Mori Bindiya | Waqt Ki Deewar: YI2FM9pknwM | Shemaroo Filmi Gaane | Kamaal Meri Bindiya \| Waqt Ki Deewar \| Jeetendra \| Neetu Singh \| Filmi Gaane
 - Gayi Kaam Se Gayi Ye Ladki | Anjane Mein: 1ikql53vw\_I | Goldmines Gaane Sune Ansune | Gayi Kaam Se Gayi Yeh Ladki \| Kishore Kumar \| Anjane Mein 1978 Songs \| Rishi Kapoor, Neetu Singh
 - Ghar | Om: B8QqL\_bNUVA | Zee Music Company | Ghar - Lyrical \| Arko \| Aditya Roy Kapur & Sanjana Sanghi
-- Kitna Pyara Wada Hai | Caravan: Enqj3CJo1rU | Saregama Music | Original LP Recording \| Kitna Pyara Wada Hai \| Caravan \| Asha P\| Jeetendra \| Mohd Rafi \| Asha Bhosle
+- Kitna Pyara Wada Hai | Caravan: 3eVo5JT7IZs | Saregama Music | Kitna Pyara Wada Hai with lyrics \| कितना प्यार वादा गाने के बोल \| Caravan \| Asha Parekh, Jeetendra
 - Mujhe Yaad Karne Wale | Rishte Naate: 6unP2pv2JTA | Saregama Music | Mujhe Yaad Karne Wale \| Rishte Naate \| Lata Mangeshkar \| Raaj Kumar \| Nutan \| Full Video
 - Nake Ganaka | Muddula Priyudu: L9SqjRBPh18 | Aditya Music | Naakey Ganaka Song \| Muddula Priyudu \| Venkatesh, Ramya Krishnan, Rambha \| MM Keeravani \| SP Balu
 - Pyar Karnewale | Shaan: srnxTpRjr-E | Shemaroo Filmi Gaane | Pyar Karnewale \| Shaan \(1980\) \| Amitabh Bachchan, Parveen Babi \| Asha Bhosle \| R D Burman Songs
@@ -5888,7 +5888,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Mere Pehlu Mai Aa | Rustom-E-Hind: a5wzMJ-5rx8 | Shemaroo Filmi Gaane | Mere Pehlu Mai Aa - Rustam - E - Hind Songs - Dara Singh - Mumtaz - Mohd Rafi
 - Main Hoo Tera | Pathreela Raasta: \_o0yJ4WawqE | Shemaroo Filmi Gaane | Main Hoo Tera - Varsha Usgaonkar - Bollywood Songs - Pathreela Raasta - Kumar Sanu - Alka Yagnik
 - Maha Chalu Hai | Sau Din Saas Ke: 2uP\_Or4I6J0 | Shemaroo Filmi Gaane | Maha Chalu Hai - Ashok Kumar - Reena Roy - Sau Din Saas Ke - Bollywood Songs - Asha Bhosle
-- Likhe Jo Khat Tujhe | Kanyadaan: ZrABqTThoJM | Saregama Music | Likhe Jo Khat Tujhe \| Original LP Recording \| Mohammed Rafi \| Kanyadaan \| Asha Parekh \|Shashi Kapoor
+- Likhe Jo Khat Tujhe | Kanyadaan: E1xPY3OiuzI | Saregama Music | Likhe Jo Khat Tujhe with lyrics \| लिखे जो खत तुझे \| Kanyadaan\| Mohammed Rafi \| Asha P, Shashi Kapoor
 - Ho Jaye Phir Us Din Ka | Dhan Daulat: XSk1YmyeO6w | Shemaroo Filmi Gaane | Ho Jaye Phir Us Din Ka Jo Wada \| Rishi Kapoor, Neetu Singh \| Dhan Daulat \(1980\) \| Old Romantic Songs
 - Holi Khelein | Daata: ayG0XxSGXiM | Shemaroo Filmi Gaane | Holi Khelein - Padmini Kolhapure - Daata - Prem Chopra, Mithun & Shoma Anand - Holi Song
 - Mittua | Shaan: 3n-b4vAlKp4 | Universal Music India | Mittua \(Lyric Video\) \| Lata Mangeshkar, Asha Bhosle \| Amitabh, Shashi, Parveen, Bindiya \| Shaan
@@ -6113,7 +6113,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Chaho To Jaan Le Lo | CID 909: CGnZmqNuBsI | Goldmines Gaane Sune Ansune | Chaaho To Jaan Le Lo HD \| Feroz Khan, Mumtaz \| Asha Bhosle \| CID 909 1967 Song
 - Mai Laila Ka Majnu | Azaad: yD5nrAYypTE | Universal Music India | Mai Laila Ka Majnu \(Video\) Dharmendra, Hema Malini \| Kishore Kumar \| Azaad
 - Tum Sajna Ke Ghar | Swarg: Xd3KKMQdFmU | Ishtar Music | Tum Sajna Ke Ghar - Swarg \| Juhi Chawala, Govinda \| Romantic Hindi Song \| wedding Bollywood Classics
-- Sun Sun Sun Didi | Khubsoorat: erjhvqRv85g | Saregama Music | Original LP Recordings \| Sun Sun Sun Didi \| Khubsoorat \(1980\) \| Asha Bhosle \| Rekha \| LP Classics
+- Sun Sun Sun Didi | Khubsoorat: nH4AT21hC48 | Saregama Music | Sun Sun Sun Didi with lyrics \| सुन सुन सुन दीदी गाने के बोल \| Khoobsurat \| Rekha, Deena Pathak
 - Bheegi Bheegi | Julie: Nw-VrgUKztc | T-Series Bollywood Classics | Bheegi Bheegi - Video Song \| Julie \| Himesh Reshammiya \| Alka Yagnik \| Neha Dhupia, Priyanshu
 - Attrah Baras Ki | Hello Darling: xSdVWLCPEyE | T-Series | "Attrah Baras Ki" Hello Darling \[Full Song\] Celina Jaitley, Gulpanag, Isha Koppikar \| Pritam
 - Twinkle Twinkle | Himmatwala: TSOgK1Ic9Nw | Shemaroo Filmi Gaane | Twinkle Twinkle \(HD\) \| Himmatwala \(1998\) \| Mithun Chakraborty \| Ayesha Jhulka \| Popular Hindi Song
@@ -6144,7 +6144,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Itna Haseen Koi Kahin | Pakhandi: dPjPlO1-6Xs | Shemaroo Filmi Gaane | Itna Haseen Koi Kahin \(HD\) \| Pakhandee \(1983\) \| Shashi Kapoor \| Zeenat Aman \| Popular Romantic Song
 - Pihu Pihu Karat | Baiju Bawra: AkI5dYCZPpE | Shemaroo Filmi Gaane | Pihu Pihu Karat \| Baiju Bawara Songs \| Bharat Bhushan \| Meena Kumari \| Filmigaane
 - C.A.T. Cat Maane Billi | Dilli Ka Thug: cYwowBIQcxo | Shemaroo Filmi Gaane | C A T कैट माने बिल्ली \| Kishore Kumar \| Nutan \| Dilli Ka Thug - HD Video \| Classic Hit Song
-- Zindagi Ka Safar | Safar: kf9OMPtCumE | Saregama Music | Original LP Recording \| Zindagi Ka Safar \| Kishore Kumar \| Safar \| Rajesh Khanna \| Sharmila Tagore
+- Zindagi Ka Safar | Safar: vLpRfaRiDnk | Saregama Music | Zindagi Ka Safar with lyrics \| ज़िन्दगी का सफर गाने के बोल \| Safar \| Rajesh Khanna \| Sharmila Tagore
 - Hathkadhiyan Pahenungi | Insaaf Kaun Karega: ShFCC-rmk9s | T-Series Bollywood Classics | Hathkadhiyan Pahenungi Full Song \| Insaaf Kaun Karega \| Dharmendra, Rajnikant, Jayaprada
 - Teri Yaad Mein Neend Na Aayee | Apne Apne: eoVa680nPMk | Shemaroo Filmi Gaane | Teri Yaad Mein Neend Na Aayee \| Apne Apne \(1987\) \| Amit Kumar, Asha Bhosle \| Mandakini, Karan Shah
 - Sajna O Sajna | Rustom-E-Hind: qOgtxeeNhJ4 | Shemaroo Filmi Gaane | Sajna O Sajna - Rustam - E - Hind Songs - Dara Singh - Mumtaz - Kamal Barot
