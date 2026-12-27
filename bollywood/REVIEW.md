@@ -1768,7 +1768,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Na Marte Hum | Single: \_uv4aDxcUp4 | Universal Music India | Na Marte Hum \(Official Music Video\) - Asha Bhosle \| Dia Mirza, Ashish Chaudhary \| Aap Ki Asha
 - Nee Savasam | Ghaati: gJMuOjDFgXo | Aditya Music | Nee Savasam Full Video Song \| GHAATI \| Anushka Shetty, Vikram Prabhu \| Krish Jagarlamudi \| Sagar
 - Jud Gai Doriyaan | Durlabh Prasad Ki Dusri Shadi: Zsymwowdrug | Zee Music Company | Jud Gai Doriyaan - Durlabh Prasad Ki Dusri Shaadi \| Sanjay M, Mahima C \| Anurag S \| Romy & Harsha B
-- Lallayi Lallayi | Sankranthiki Vasthunam: YivZrj8ghHs | T-Series Tamil | Full Video: Lallayi Lallayi \| Sankranthiki Vasthunam \| Venkatesh,Meenakshi,Aishwarya \|Anil R \|Bheems
+- Lallayire | Sankranthiki Vasthunam: vhmRHJEErTE | T-Series Telugu | Full Video: Lallayire Song \| Sankranthiki Vasthunam \| Venkatesh \| Anil R \| Bheems Ceciroleo
 - Kaatuka Kannulavo | Kaantha: L7q301bH8Lc | Aditya Music | Kaatuka Kannulavo Video Song \| Kaantha \| Dulquer Salmaan, Bhagyashri Borse \| Rana \| Jhanu Chanthar
 - Kaalipoye Kaavyam | Kaantha: lE3hyMsa\_40 | Aditya Music | Kaalipoye Kaavyam Full Video \| Kaantha \| Dulquer Salmaan, Bhagyashri \| Rana \| Kaala Bhairava \| Jhanu
 - Legend of Ghaati | Ghaati: x0adYsR1dA0 | Aditya Music | GHAATI - LEGEND Of Ghaati Video Song \| Anushka Shetty, Vikram Prabhu \| Krish Jagarlamudi \| Sagar
