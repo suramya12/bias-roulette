@@ -27,7 +27,12 @@ test('a singer is a name: letters, no stray bracket, no remark', () => {
     ['Nitin Mukesh feat. Jubin Nautiyal', ['Nitin Mukesh', 'Jubin Nautiyal']], ['Diljit Dosanjh ft Tarunam', ['Diljit Dosanjh', 'Tarunam']],
     ['Meet Bros, Rap by Earl Edgar', ['Meet Bros', 'Earl Edgar']], ['Arijit Singh, Crescendo Vocals by: Divya Kumar', ['Arijit Singh', 'Divya Kumar']],
     ['Pritam except where mentioned', ['Pritam']], ['Rahul Nambiar, Sricharan.', ['Rahul Nambiar', 'Sricharan']], ['Kumar Sanu, 5:26', ['Kumar Sanu']],
+    // The raga, the crowd and what was said about a composer.
+    ['Bhimpalasi', []], ['Malkauns', []], ['Raga Pahadi', []], ['Aslam Sabri, Party', ['Aslam Sabri']], ['Karthik, Diya, Group', ['Karthik', 'Diya']], ['Kavita Krishnamurthy, Children', ['Kavita Krishnamurthy']], ['Nathan, Woodwinds', ['Nathan']],
+    ['Dilip Sen-Sameer Sen on T-Series', ['Dilip Sen-Sameer Sen']], ['G. V. Prakash Kumar, remixed, despite being featured in the film', ['G. V. Prakash Kumar']], ['Recreated by, Tushar Joshi', ['Tushar Joshi']],
+    ['Krsna Solo, except where noted', ['Krsna Solo']], ['Tanishk Bagchi Original Track by Anand–Milind', ['Tanishk Bagchi', 'Anand–Milind']],
     // Names that look odd and are right.
+    ['Kalyani Menon, Durga, Raga Boys, Kiran + Nivi', ['Kalyani Menon', 'Durga', 'Raga Boys', 'Kiran + Nivi']],
     ['Andrea Jeremiah, Withers, Bybit Rao', ['Andrea Jeremiah', 'Withers', 'Bybit Rao']], ['KK', ['KK']], ['Sam C. S., N. T. Rama Rao Jr.', ['Sam C. S.', 'N. T. Rama Rao Jr.']],
     ['Aditi "Dot" Saigal', ['Aditi "Dot" Saigal']], ["100RBH, 7Bantai'Z, W.i.S.H.", ['100RBH', "7Bantai'Z", 'W.i.S.H.']], ['Shankar–Ehsaan–Loy', ['Shankar–Ehsaan–Loy']],
     ['', []], [undefined, []],
@@ -36,9 +41,9 @@ test('a singer is a name: letters, no stray bracket, no remark', () => {
 
 test('a person has one name, and a bare first name only counts in the film it is said for', () => {
   const { star, singer } = readAliases([
-    { kind: 'star', name: 'Ramya Krishnan', also: 'Ramya Krishna', film: '' }, { kind: 'star', name: 'Anushka Shetty', also: 'Anushka', film: 'Vettaikaaran' }, { kind: 'singer', name: 'KK', also: 'K. K.', film: '' },
+    { kind: 'star', name: 'Ramya Krishnan', also: 'Ramya Krishna', film: '' }, { kind: 'star', name: 'Anushka Shetty', also: 'Anushka', film: 'Vettaikaaran' }, { kind: 'singer', name: 'KK', also: 'K. K.', film: '' }, { kind: 'singer', name: 'Kumar Sanu, Alka Yagnik', also: 'Kumar Sanu Alka Yagnik' },
   ]);
-  assert.deepEqual([star('ramya krishna'), star('Anushka', 'Vettaikaaran'), star('Anushka', 'Sultan'), star('Rekha'), singer('K.K.'), singer('K.K')], ['Ramya Krishnan', 'Anushka Shetty', 'Anushka', 'Rekha', 'KK', 'KK']);
+  assert.deepEqual([star('ramya krishna'), star('Anushka', 'Vettaikaaran'), star('Anushka', 'Sultan'), star('Rekha'), singer('K.K.'), singer('K.K'), singer('Kumar Sanu Alka Yagnik')], ['Ramya Krishnan', 'Anushka Shetty', 'Anushka', 'Rekha', 'KK', 'KK', 'Kumar Sanu, Alka Yagnik']);
   assert.throws(() => readAliases([{ kind: 'star', name: 'A', also: '' }]), /incomplete/);
   assert.throws(() => readAliases([{ kind: 'star', name: 'Bb', also: 'Aa' }, { kind: 'star', name: 'Cc', also: 'Aa' }]), /twice/);
   assert.throws(() => readAliases([{ kind: 'star', name: 'Bb', also: 'Aa' }, { kind: 'star', name: 'Cc', also: 'Bb' }]), /at once/);

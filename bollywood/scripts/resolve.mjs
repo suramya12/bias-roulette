@@ -16,7 +16,7 @@ const aliases = readAliases(await optional('data/aliases.csv'));
 const unique = list => [...new Set(list)];
 const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).map(r => ({
   ...r, name: aliases.star(r.name, r.film),
-  singers: unique(cleanNames(r.singers).map(n => aliases.singer(n))).join(', '), composer: unique(cleanNames(r.composer).map(n => aliases.singer(n))).join(', '),
+  singers: unique(cleanNames(r.singers).flatMap(n => aliases.singer(n).split(', '))).join(', '), composer: unique(cleanNames(r.composer).flatMap(n => aliases.singer(n).split(', '))).join(', '),
   picturised_on: unique(cleanNames(r.picturised_on).flatMap(n => aliases.star(n, r.film).split(', '))).join(', '),
 }));
 const sungBy = readCredits(await optional('data/credits.csv'), aliases.singer, unique(rows.filter(r => r.deck === 'STARS').map(r => r.name)));

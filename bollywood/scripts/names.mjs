@@ -3,7 +3,7 @@
 //   readCredits(rows)     data/credits.csv -> who sings on a video
 //   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name) }: the one name a person has here
 // data/aliases.csv: kind (star or singer), name (as the person writes it today), also (another spelling), film (only there;
-// empty: everywhere). A bare "Anushka" is somebody else in another film, so it needs the film.
+// empty: everywhere). Two people a list runs together are "One, Two" there. A bare "Anushka" is somebody else in another film, so it needs the film.
 
 export const parseCSV = text => {
   const rows = []; let row = [], field = '', quoted = false;
@@ -20,11 +20,13 @@ export const parseCSV = text => {
 
 const LETTERS = /\p{L}.*\p{L}/u;
 // What track lists put where a singer should be, and what they add to one.
-const REMARK = /^(?:(?:kids|male|female|children'?s?|backing|additional|extra|with|and|&)\s+)*(?:chorus|choir|humming|vocals?|voices?|instrumental|theme(?: music)?|music|dialogues?|rap|alaap|various(?: artists)?|unknown|others?|not (?:known|available)|n\/?a|tba|solo|remix|version|reprise|composition|traditional|score)\.?$/i;
+const REMARK = /^(?:(?:kids|male|female|children'?s?|backing|additional|extra|with|and|&)\s+)*(?:chorus|choir|humming|vocals?|voices?|instrumental|theme(?: music)?|music|dialogues?|rap|alaap|various(?: artists)?|unknown|others?|not (?:known|available)|n\/?a|tba|solo|remix|version|reprise|composition|traditional|score|group|party|children|woodwinds)\.?$|^(?:remixed|re-?created by|except\b.*|despite\b.*)$/i;
+// Older track lists have a column for the raga beside the one for the singer. Kalyani, Durga and Sindhu are also people.
+const RAGA = /^(?:raga? )?(?:bhimpalasi|malkauns|pahadi|bhairavi|yaman(?: kalyan)?|shivaranjani|darbari(?: kanada)?|khamaj|bageshri|charukeshi|kirwani|bhoopali|hamsadhwani|jhinjhoti)$/i;
 const LEAD = /^(?:(?:and|with|by|rap by|humming by|sung by|dialogues? by|composed by|music by|(?:additional |backing |extra |crescendo )?vocals? by|(?:[\w ]+ )?vocals?(?= *:)|singers?(?= *:)|music(?= *:)|(?:additional|backing|extra|crescendo) vocals?)(?:\s*:\s*|\s+))+/i;
-const TAIL = /\s+(?:except (?:where|as|when) .*|\(?uncredited\)?)$/i;
+const TAIL = /\s+(?:except (?:where|as|when) .*|on T-Series|\(?uncredited\)?)$/i;
 // Between two names. A dot after "feat" belongs to it.
-const BETWEEN = /\s*[,;|\n]\s*|\s\/\s|\s+(?:feat|ft|featuring)\b\.?\s*/i;
+const BETWEEN = /\s*[,;|\n]\s*|\s\/\s|\s+(?:feat|ft|featuring)\b\.?\s*|\s+original (?:track|song|composition) by\s+/i;
 
 function cleanName(raw) {
   let name = raw.replace(/[\u200b\u200e\u200f]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
@@ -35,7 +37,7 @@ function cleanName(raw) {
   name = name.replace(/[()[\]{}<>*#=|]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,:;'"&/–—-]+/, '').replace(/[\s,:;"&/–—-]+$/, '');
   // "Sricharan." ends a sentence, "Sam C. S." and "Jr." do not.
   name = name.replace(/(\p{Ll}{2})\.$/u, (all, end) => (/\b(?:jr|sr|bros|dr)\.$/i.test(name) ? all : end)).replace(/(\p{Ll}{2})\.(\p{Lu})\.$/u, '$1 $2.');
-  if (!LETTERS.test(name) || REMARK.test(name) || /\d:\d\d/.test(name)) return '';
+  if (!LETTERS.test(name) || REMARK.test(name) || RAGA.test(name) || /\d:\d\d/.test(name)) return '';
   return name;
 }
 
@@ -59,7 +61,7 @@ export function readCredits(rows, singer = (name) => name, wheel = []) {
   for (const { video, singers, source } of rows) {
     if (!/^[\w-]{11}$/.test(video) || !source) throw new Error(`credits.csv: incomplete row for ${video}`);
     if (known.has(video)) throw new Error(`credits.csv: ${video} twice`);
-    known.set(video, [...new Set(cleanNames(singers).map((name) => singer(name)))]);
+    known.set(video, [...new Set(cleanNames(singers).flatMap((name) => singer(name).split(', ')))]);
   }
   return (video, singers, stars = []) => known.get(video) ?? singers.filter((name) => !acts.has(key(name)) && !stars.some((star) => key(star) === key(name)));
 }
