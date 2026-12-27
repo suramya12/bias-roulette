@@ -47,9 +47,14 @@ It fails if a video is used for two songs, two cards share art, a soloist has ba
 
 Downloaded pages are cached in `.cache/` (gitignored). Add `--fresh` to either script to download everything again.
 
-- `scripts/roster.mjs`: the artist list, bands, the `BIAS` list, `EXCLUDE` and `EXTRA_VIDEOS`. `ROSTER` holds the biggest acts; `BIAS_EXTRA` adds the favourites that are not among them. All of them are on the wheel. An act outside kworb's top-3000 list needs its Spotify artist id pinned with `spid`.
+- `scripts/roster.mjs`: the artists, their bands and the lists that steer the scripts. An act outside kworb's top-3000 list needs its Spotify artist id pinned with `spid`.
+  - `ROSTER` and `BIAS_EXTRA` are one list in two parts: the scripts only read `ALL`, which is both. Every artist in it is on the wheel and gets songs, a rank and a photo in the same way. A new artist goes at the end of `ROSTER`.
+  - `BIAS` is the curated 100, in its own order. It decides who gets a `bias` position in `data.json`, nothing else. `BIAS_EXTRA` holds the names of it that `ROSTER` does not have.
+  - `BANDS`: their songs are also on the wheels of the members who have a card.
 - Acts with no kworb Spotify page at all (Esmée Denters, Diana Vickers, The Asteroids Galaxy Tour) show `—` for streams and their score is views / 2.
-- `data/catalog.json`: the song list, one line per song. This is the file to edit. **A line is never removed and its video id never changes**: visitors' saved cards are stored by video id.
+- `data/catalog.json`: the song list, one line per song. This is the file to edit. Visitors' saved cards are stored by video id, so **a line leaves this list, or gets another video, only together with a line in `data/retired.json`**.
+- `data/retired.json`: videos that left the list, `{"id","t","by","now","why"}`. `now` is the video that took its place: who owns the old card then has the new one, and the old id stays saved. Without `now` the card stays saved and is not shown. `scripts/chart.mjs` writes `src/new-videos.js` from it for the page, and keeps these videos from coming back.
+- `data/channels.json`: the channels a video may come from, each with who it belongs to (`is`) and what says so (`from`). `scripts/chart.mjs` refuses a song whose channel is not in it.
 - `scripts/chart.mjs`: reads the song list, takes Spotify totals per artist (`/spotify/artist/<id>_songs.html`) and YouTube views (`/youtube/artist/<slug>.html` and the all-time top videos list) from kworb.net, and writes `data/data.json`. Every song of the list is in the result and on its artist's wheel; there is no limit per artist.
 - `scripts/portraits.mjs`: picks a Wikimedia Commons photo for each artist. Writes `data/portraits.json`.
 
@@ -61,12 +66,12 @@ Add one line to `data/catalog.json`:
 {"id":"YouTubeId11","t":"Song title","by":"Artist","with":["Second lead artist"],"y":2026,"up":"2026-01-31","kind":"mv","ch":"Channel name","v":123456}
 ```
 
-`id`, `t` and `by` are required. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then run `node scripts/chart.mjs` and `node scripts/audit.mjs`.
+`id`, `t`, `by` and `ch` are required. `ch` is the channel's name as `https://www.youtube.com/oembed?url=…` gives it (`author_name`); a new one needs a line in `data/channels.json` first. `by` is the artist or band named first; `with` lists the other lead artists of the roster, so the song is on their wheels too. `kind` is `mv`, `performance`, `special`, `lyric` or `visualizer`. Then run `node scripts/chart.mjs` and `node scripts/audit.mjs`.
 
 ### What belongs in the list
 
-- **Official videos only**, from the channel of the artist, the label, the film or the distributor. The music video comes first, then an official performance video, then an official lyric video or visualizer. Audio uploads, teasers, live clips, dance practices, fan videos and reactions do not count.
-- **One line per song.** Remixes, acoustic versions and other languages of the same recording are not separate songs.
+- **Official videos only**, from the channel of the artist, the label, the film or the distributor. A check mark or "Official" in a channel's name proves nothing: read what the channel says about itself. The music video comes first, then an official performance video, then an official lyric video or visualizer. Audio uploads, teasers, dance practices, fan videos and reactions do not count. An official concert or television video counts only when the song has no other official video, as `performance`.
+- **One line per song.** The same song by a person and by their band would stand twice on one wheel, so it is listed once. Remixes, acoustic versions and other languages of the same recording are not separate songs.
 - **Lead credit only.** A song with this artist as a guest (`Other Artist - Song ft. This Artist`) belongs to the other artist.
 - Titles are written as the artist writes them, without "(Official Video)" and the like.
 

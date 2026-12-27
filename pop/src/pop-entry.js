@@ -1,3 +1,4 @@
+import './new-videos.js';
 import { start } from './app.js';
 import { DECKS } from './deck.js';
 import * as G from './game.js';

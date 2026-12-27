@@ -1,6 +1,9 @@
 // The song list of the Pop & Latin side (data/catalog.json): every song with an official video, one line each.
 //   { id, t: title, by: act, with: [other lead acts here], y: year, up: upload date, kind, ch: channel, v: views }
-// A line is never removed and its id never changes: visitors' saved cards are stored by video id.
+// Visitors' saved cards are stored by video id. So a line leaves this list, or gets another video, only together with a
+// line in data/retired.json: { id, t, by, y, now: the video that took its place, why }. Who owns the old card then has the new
+// one (src/new-videos.js, written by chart.mjs). Without a `now` the card stays saved and is not shown.
+// data/channels.json lists the channels a video may come from, each with who it belongs to and what says so.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT, fold, key } from './lib.mjs';
@@ -10,6 +13,11 @@ export const KINDS = ['mv', 'performance', 'special', 'lyric', 'visualizer'];
 
 /** Two songs are the same when act and title key agree. */
 export const songKey = (s) => `${s.by}|${key(s.t)}`;
+
+const RETIRED = join(ROOT, 'data/retired.json'), CHANNELS = join(ROOT, 'data/channels.json');
+const read = async (file) => JSON.parse(await readFile(file, 'utf8'));
+export const readRetired = () => read(RETIRED);
+export const readChannels = () => read(CHANNELS);
 
 /** One song per line, acts and years in order, so a change shows as one line in a diff. */
 export function format({ asOf, songs }) {
@@ -21,21 +29,57 @@ export function format({ asOf, songs }) {
 export const readCatalog = async (file = FILE) => JSON.parse(await readFile(file, 'utf8'));
 export const writeCatalog = async (catalog, file = FILE) => writeFile(file, format(catalog));
 
-/** What is wrong with a catalog; an empty list when it can be used. `acts` is the set of known act names. */
-export function problems({ songs }, acts) {
-  const out = [], ids = new Map();
+/**
+ * What is wrong with a catalog; an empty list when it can be used. `acts` is the set of known act names,
+ * `channels` the accepted channels (without them only the lines themselves are read), `retired` the videos that left, `bands` the bands of each person: { name: [bands] }.
+ */
+export function problems({ songs }, acts, { channels, retired = [], bands = {} } = {}) {
+  const out = [], ids = new Map(), known = channels && new Set(channels.map((c) => c.name)), gone = new Map(retired.map((r) => [r.id, r]));
   for (const s of songs) {
     const name = `${s.by} - ${s.t} (${s.id})`;
     if (!/^[\w-]{11}$/.test(s.id || '')) out.push(`${name}: not a video id`);
     if (ids.has(s.id)) out.push(`${name}: the video is listed twice, also as ${ids.get(s.id)}`);
     ids.set(s.id, name);
+    if (gone.has(s.id)) out.push(`${name}: is in data/retired.json (${gone.get(s.id).why})`);
+    if (known && !s.ch) out.push(`${name}: no channel`);
+    else if (known && !known.has(s.ch)) out.push(`${name}: the channel "${s.ch}" is not in data/channels.json. Add it there when it belongs to the artist, a label or a distributor`);
     if (!s.t?.trim() || s.t !== s.t.trim() || /\s[-–|]$|[\u200b\u200c\u200e\u200f\u2060\ufeff]/.test(s.t)) out.push(`${name}: no clean title`);
     if (/\b(?:official (?:music |lyric )?video|video oficial|visuali[sz]er|lyric video)\b/i.test(s.t)) out.push(`${name}: the title still says what kind of video it is`);
     for (const a of [s.by, ...(s.with || [])]) if (!acts.has(a)) out.push(`${name}: unknown act ${a}`);
     if (s.with?.includes(s.by)) out.push(`${name}: ${s.by} is named twice`);
     if (s.kind && !KINDS.includes(s.kind)) out.push(`${name}: unknown kind ${s.kind}`);
   }
+  for (const [one, theirs] of Object.entries(bands)) out.push(...twice(songs, [one, ...theirs]));
+  for (const r of retired) {
+    const name = `data/retired.json: ${r.by} - ${r.t} (${r.id})`;
+    if (!/^[\w-]{11}$/.test(r.id || '') || !r.t || !r.by || !r.why) out.push(`${name}: needs id, t, by and why`);
+    if (gone.get(r.id) !== r) out.push(`${name}: is listed twice`);
+    if (r.now && !ids.has(r.now)) out.push(`${name}: ${r.now} took its place and is not in the catalog`);
+  }
   return out;
+}
+
+/** A wheel holds the songs of a person and of their bands: the same song under two of these names would stand there twice. */
+function twice(songs, names) {
+  const seen = new Map(), out = [];
+  for (const s of songs) {
+    if (![s.by, ...(s.with || [])].some((a) => names.includes(a))) continue;
+    const k = key(s.t), first = seen.get(k);
+    if (first) out.push(`${s.by} - ${s.t} (${s.id}): on the wheel of ${names[0]} already, as ${first.by} - ${first.t} (${first.id})`);
+    else seen.set(k, s);
+  }
+  return out;
+}
+
+/** The list of accepted channels, by name, one per line. */
+export const formatLines = (rows) => `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`;
+
+/** src/new-videos.js: the video a card stands for now, for every retired one that has a successor in the catalog. */
+export function newVideos(retired) {
+  const now = new Map(retired.filter((r) => r.now).map((r) => [r.id, r.now]));
+  const last = (id, n = now.size) => { if (!now.has(id)) return id; if (!n) throw new Error(`data/retired.json: ${id} goes in a circle`); return last(now.get(id), n - 1); };
+  const pairs = [...now.keys()].sort().map((id) => `  '${id}': '${last(id)}',`);
+  return `// Written by scripts/chart.mjs from data/retired.json: the video that took the place of an older one.\nimport { renew } from './saved-cards.js';\n\nrenew('encore.collection.v1', {\n${pairs.join('\n')}\n});\n`;
 }
 
 const flat = (s) => fold(s).replace(/[^a-z0-9\u0080-\uffff]+/g, '');

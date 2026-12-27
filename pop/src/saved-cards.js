@@ -6,13 +6,18 @@ import { collect } from './game.js';
 const strings = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
 const join = (a, b) => [...new Set([...a, ...b])];
 
+/** key -> { old song id: the id that song has now }. A song keeps its card when its video is replaced. */
+const renewed = new Map();
+export const renew = (key, ids) => { renewed.set(key, new Map(Object.entries(ids))); };
+
 export function createSavedCards(key) {
   let cards = { a: [], s: [] };
   /** Take in what is stored now. A damaged value or blocked storage changes nothing. */
   function sync() {
     let stored = null;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch { /* keep what this page knows */ }
-    cards = { a: join(strings(stored?.a), cards.a), s: join(strings(stored?.s), cards.s) };
+    const s = join(strings(stored?.s), cards.s), now = renewed.get(key);
+    cards = { a: join(strings(stored?.a), cards.a), s: now ? join(s, s.flatMap((id) => now.get(id) ?? [])) : s };
     return cards;
   }
   sync();
