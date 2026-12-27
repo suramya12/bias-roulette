@@ -2698,7 +2698,6 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HYO | DESSERT | [HYO 효연 ‘DESSERT \(Feat. Loopy, SOYEON \(\(G\)I-DLE\)\)’ MV](https://youtu.be/4VmLuWDkHYQ) | SMTOWN | manual override |
 | HYO | Find Me | [\[MV\] Jun Hyo Seong\(전효성\) \_ Find Me\(나를 찾아줘\)](https://youtu.be/NvHD5B99rhQ) | 1theK \(원더케이\) | manual override |
 | HYO | Goodbye | [\[MV\] Park Hyo Shin\(박효신\) \_ Goodbye\(굿바이\)](https://youtu.be/Xp8Ep1W-azw) | 1theK \(원더케이\) | manual override |
-| HYO | It's You | [\[MV\] Park Hyo Shin\(박효신\) \_ It\`s You \(MARRY HIM IF YOU DARE\(미래의 선택\) OST\)](https://youtu.be/EIQ5n6nC5tk) | 1theK \(원더케이\) | manual override |
 | HYO | MOVEURBODY | [HYO 효연 'MOVEURBODY \(춤춰\)' Official Video](https://youtu.be/BPbgRY0JYUE) | SMTOWN | manual override |
 | HYO | Mystery | [\[STATION\] HYOYEON 효연 'Mystery' MV](https://youtu.be/nQxJFZk4APU) | SMTOWN | manual override |
 | HYO | Picture | [HYO 효연 'Picture' MV](https://youtu.be/nS6jENpzz3w) | SMTOWN | manual override |
@@ -3519,7 +3518,6 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | JINYOUNG GOT7 | EVERLOVE | [PARK JINYOUNG\(박진영\) - 'EVERLOVE' MV](https://youtu.be/rIiGnn_8A4k) | 박진영 PJY | manual override |
 | JINYOUNG GOT7 | Letter | [\[MV\] Jinyoung\(진영\(GOT7\)\) \_ Letter\(편지\)](https://youtu.be/N47XOdXFjks) | 1theK \(원더케이\) | manual override |
 | JINYOUNG GOT7 | My Youth | [GOT7 Jinyoung "My Youth" M/V](https://youtu.be/T2M6gcFh6Vs) | JYP Entertainment | manual override |
-| JINYOUNG GOT7 | Stay | [\[MV\] Yuju\(유주\)\(여자친구\) \_ Stay\(남아있어\) \(Prod. by Jinyoung\(진영\)\) \(Police University\(경찰수업\) OST Part.5\)](https://youtu.be/1eedtH-wx48) | 1theK \(원더케이\) | manual override |
 | JINYOUNG GOT7 | Will I Be Okay? | [\[Special Clip\] 박진영\(ParkJinYoung\) - 나는 괜찮을까요](https://youtu.be/JXxZrDlHDcc) | 박진영 PJY | manual override |
 | JISOO & ZAYN | Eyes Closed | [JISOO X ZAYN - EYES CLOSED \(OFFICIAL MV\)](https://youtu.be/EN1tMeXQii0) | JISOO and zayn ✔ |  |
 | JISOO | ADDICTED | [JISOO - ADDICTED \(Official MV\)](https://youtu.be/Pksr9T8m_aA) | JISOO | manual override |
@@ -5785,6 +5783,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Park Hyo Shin | Home | [Park Hyo Shin 박효신\_Home\_Official Music Video](https://youtu.be/rtYikSrxdvs) | Glove Entertainment | manual override |
 | Park Hyo Shin | Hunger For Love | [Park Hyo Shin \(박효신\) "Hunger For Love" Music Video \(사랑이 고프다\)](https://youtu.be/3I1I-ZLbKco) | Jellyfishenter | manual override |
 | Park Hyo Shin | I Love You | [Park Hyo Shin \(박효신\) "I Love You" Music Video \(널 사랑한다\)](https://youtu.be/mzoBBY6Gb_c) | Jellyfishenter | manual override |
+| Park Hyo Shin | It's You | [\[MV\] Park Hyo Shin\(박효신\) \_ It\`s You \(MARRY HIM IF YOU DARE\(미래의 선택\) OST\)](https://youtu.be/EIQ5n6nC5tk) | 1theK \(원더케이\) | manual override |
 | Park Hyo Shin | Lover | [Lyric Video\(리릭비디오\): Park Hyo Shin\(박효신\) \_ 戀人\(연인\)](https://youtu.be/eIgC9VmjY0c) | 1theK \(원더케이\) | manual override |
 | Park Hyo Shin | Memories Resemble Love | [\[Lyrics Video\] Hyo-Shin Park\(박효신\) - Memories Resemble Love\(추억은 사랑을 닮아\)](https://youtu.be/MvSvQ78oi1I) | SUPER SOUND Bugs\! | manual override |
 | Park Hyo Shin | Shine Your Light | [박효신 \(Park Hyo Shin\) - Shine Your Light Official M/V](https://youtu.be/lbE2fjmrHWI) | Jellyfishenter | manual override |
@@ -8432,6 +8431,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | YUJU | Real Love | [\[월수금화목토 OST Part 1\] 유주 \(YUJU\) - Real Love MV](https://youtu.be/GP9GevMf4Jo) | STONE MUSIC | manual override |
 | YUJU | REPLY | [유주 \(YUJU\) - REPLY \(Official Video\)](https://youtu.be/rr8OHwCDirY) | 유주 YUJU | manual override |
 | YUJU | Secret | [\[MV\] YUJU\(유주\) \_ Secret \(Feat. ISHXRK\) \(Alice\(앨리스\) OST Pt.1\)](https://youtu.be/W7ByxBNf2rU) | 1theK \(원더케이\) | manual override |
+| YUJU | Stay | [\[MV\] Yuju\(유주\)\(여자친구\) \_ Stay\(남아있어\) \(Prod. by Jinyoung\(진영\)\) \(Police University\(경찰수업\) OST Part.5\)](https://youtu.be/1eedtH-wx48) | 1theK \(원더케이\) | manual override |
 | YUJU | Tell me this is real | [유주 \(YUJU\) - Tell me this is real \(오싹한 동거 OST\) \[Music Video\]](https://youtu.be/2aDlDMD-bVY) | 워너뮤직코리아 \(Warner Music Korea\) | manual override |
 | YUJU | What If | [\[SPECIAL CLIP\] 유주 \(YUJU\) - What If :: 내향남녀 X 유주 \(YUJU\)](https://youtu.be/9jzki3UEbS0) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | YUJU | Without U | [유주\(YUJU\) - Without U M/V](https://youtu.be/viNH39eWi-E) | KONNECT Entertainment | manual override |

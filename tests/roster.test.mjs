@@ -109,6 +109,18 @@ test('a song by a part of a group is only on the wheels of those who sing it', (
   assert.ok(!on('EXO', 'MAMA').includes('Xiumin'), "the video of MAMA is EXO-K's");
 });
 
+test('a guest or partner has the joint song on their own wheel, and a namesake has not', () => {
+  const on = (artist, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.artist === artist && s.title === title)).map((i) => i.name);
+  const guests = [['Davichi', 'We were in love', 'Jiyeon'], ['2NE1', 'LOLLIPOP', 'T.O.P'], ['Lee Young Ji', 'Small girl', 'D.O.'], ['Crush', 'Oasis', 'Zico'],
+    ['ZICO', 'Summer Hate', 'Rain'], ['Jay Park', 'Gimme A Minute', 'Chungha'], ['Rain', 'MAGNETIC', 'Jackson'], ['aespa', 'Beautiful Christmas', 'Irene'],
+    ['ITZY', 'Like Magic', 'Felix'], ['SOYOU', 'ALOHA', 'Bora'], ['WONWOO X MINGYU', 'Bittersweet', 'LEE HI'], ['TWS & 24kGoldn', 'YOU LIKE IT I LOVE IT', 'Youngjae (TWS)']];
+  for (const [artist, title, name] of guests) assert.ok(on(artist, title).includes(name), `${name}: ${artist} | ${title}`);
+  assert.deepEqual(on("Girls' Generation", 'Seoul').sort(), ['Jessica', 'Seohyun', 'Sunny', 'Taeyeon']);
+  assert.ok(!on('DOWOON', 'Out of the Blue').includes('Heejin')); // Song Heejin
+  assert.ok(!on('ILLIT', 'I Got Your Back').includes('Jisoo')); // of HANA
+  assert.deepEqual([on('Park Hyo Shin', "It's You"), on('YUJU', 'Stay')], [['Park Hyo Shin'], ['Yuju']]); // stood on Hyoyeon and on Jinyoung
+});
+
 test('no song plays a dance practice or a choreography video', async () => {
   const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
   const drill = /choreograph|안무|dance practice/i;
