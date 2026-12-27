@@ -29,17 +29,55 @@ export function size(bytes) {
 export const songs = (count) => `${count.toLocaleString()} ${count === 1 ? 'song' : 'songs'}`;
 
 // ---------- the connection ----------
+/** The link printed at launch left it here (server.py). Read each time: that link may be opened in another tab meanwhile. */
+function proof() {
+  try { return { 'X-Bias-Session': localStorage.getItem('bias-roulette.companion.session') ?? '' }; } catch { return {}; }
+}
 async function answer(request) {
   let response;
   try { response = await request; } catch { throw new Error('The companion is not running. Start it again, then open the link it prints.'); }
   const value = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(value.error || 'This page has lost its access. Open the link that the companion printed.');
+  if (!response.ok) throw new Error(value.error || 'The companion did not understand that. Reload this page.');
   return value;
 }
-export const ask = (path) => answer(fetch(API + path));
+export const ask = (path) => answer(fetch(API + path, { headers: proof() }));
 export const post = (path, body = {}) => answer(fetch(API + path, {
-  method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1' }, body: JSON.stringify(body),
+  method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bias-Companion': '1', ...proof() }, body: JSON.stringify(body),
 }));
+/**
+ * News from the companion as it happens: a "message" or "progress" event for each piece, and "error" when there is none now,
+ * with `refused` when this page has no access. It asks again by itself. EventSource does the same, but cannot send the proof.
+ */
+export class News extends EventTarget {
+  #end = new AbortController();
+  constructor() { super(); this.#run(); }
+  close() { this.#end.abort(); }
+  async #run() {
+    const { signal } = this.#end;
+    for (;;) {
+      let refused = false;
+      try {
+        const response = await fetch(`${API}events`, { headers: proof(), signal });
+        refused = response.status === 401;
+        if (response.ok) await this.#read(response.body.pipeThrough(new TextDecoderStream()).getReader());
+      } catch { /* stopped, or not there: said below */ }
+      if (signal.aborted) return;
+      this.dispatchEvent(Object.assign(new Event('error'), { refused }));
+      await new Promise((done) => setTimeout(done, 3000));
+      if (signal.aborted) return;
+    }
+  }
+  async #read(reader) {
+    for (let rest = '', part = await reader.read(); !part.done; part = await reader.read()) {
+      const pieces = (rest + part.value).split('\n\n');
+      rest = pieces.pop();
+      for (const piece of pieces) {
+        const [, name = 'message', data] = /^(?:event: (.*)\n)?data: (.*)$/.exec(piece) ?? []; // anything else is a sign of life
+        if (data) this.dispatchEvent(new MessageEvent(name, { data }));
+      }
+    }
+  }
+}
 
 /** A line that says how the last click went. Screen readers hear it. */
 export function createSay() {
@@ -211,5 +249,6 @@ export function createBulk(getIds, label = songs, toQueue = null) {
     } finally { rest(button, false); }
   }));
   onFormat(() => render());
+  render(); // nothing to save yet: no empty button
   return { node, render, /** Another list of songs: the last answer is old. */ reset };
 }

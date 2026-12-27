@@ -2,7 +2,7 @@
 // The game says what plays with a "bias:video" event on the player's element. This file also listens
 // for "bias:songs", with { ids } of the songs of a finished cup, on the cup's result: until the game
 // sends that event no cup button appears. Everything else is here.
-import { ask, createBulk, createFormat, createRow, createSay, el, format, keepFocus, onFormat, OPEN, post, rest, rests, songs } from './parts.js';
+import { News, ask, createBulk, createFormat, createRow, createSay, el, format, keepFocus, onFormat, OPEN, post, rest, rests, songs } from './parts.js';
 import { collected, createPanel } from './panel.js';
 import { createStatus, describe } from './status.js';
 
@@ -101,7 +101,7 @@ function update(next) {
 }
 function listen() {
   events?.close();
-  events = new EventSource('/_companion/events');
+  events = new News();
   events.addEventListener('message', (event) => update(JSON.parse(event.data)));
   events.addEventListener('progress', (event) => {
     const { jobs } = JSON.parse(event.data);
@@ -110,7 +110,7 @@ function listen() {
     panel.progress(jobs);
     eachBar((bar) => bar.render());
   });
-  events.addEventListener('error', () => { status.update(state, true); panel.lost(); });
+  events.addEventListener('error', ({ refused }) => { status.update(state, refused ? 'No access' : 'Not running'); panel.lost(refused); });
 }
 
 function mount() {

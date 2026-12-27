@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from bias_companion import desktop, space
+from bias_companion.guard import Guard
 from bias_companion.server import Companion
 from bias_companion.sitefiles import NEVER, TYPES, Site, find_site
 
@@ -34,7 +35,7 @@ def server(tmp_path, make_queue):
 
 def ask(server, path, method="GET", body=None, address="127.0.0.1", **headers):
     port = server.guard.port
-    base = {"Host": f"localhost:{port}", "Cookie": f"{server.guard.cookie}={server.guard.session}"}
+    base = {"Host": f"localhost:{port}", "X-Bias-Session": server.guard.session}
     if method == "POST":
         base |= {"Origin": f"http://localhost:{port}", "Content-Type": "application/json", "X-Bias-Companion": "1"}
     base |= {name.replace("_", "-"): value for name, value in headers.items()}
@@ -47,25 +48,51 @@ def ask(server, path, method="GET", body=None, address="127.0.0.1", **headers):
 
 
 def test_the_launch_link_gives_a_session(server):
-    status, _, headers = ask(server, f"/?key={server.guard.key}", Cookie=None)
-    assert (status, headers["Location"]) == (303, "/")
-    assert "HttpOnly" in headers["Set-Cookie"] and "SameSite=Strict" in headers["Set-Cookie"]
-    assert ask(server, "/?key=wrong", Cookie=None)[0] == 401
-    assert ask(server, "/", Cookie=None)[0] == 401
-    status, page, headers = ask(server, "/")
-    assert status == 200 and b"/_companion/companion.js" in page
-    assert headers["Access-Control-Allow-Origin"] is None
+    status, page, headers = ask(server, f"/?key={server.guard.key}", X_Bias_Session=None)
+    assert status == 200 and server.guard.session.encode() in page
+    assert headers["Cache-Control"] == "no-store" and headers["Referrer-Policy"] == "no-referrer" and "frame-ancestors 'none'" in headers["Content-Security-Policy"]
+    status, page, _ = ask(server, "/?key=wrong", X_Bias_Session=None)
+    assert status == 401 and server.guard.session.encode() not in page
+    assert ask(server, "/_companion/state", X_Bias_Session=server.guard.key)[0] == 401
+    assert ask(server, f"/_companion/state?key={server.guard.key}&session={server.guard.session}", X_Bias_Session=None)[0] == 401
+
+
+def test_the_game_needs_no_proof_and_gives_none_away(server):
+    for path in ("/", "/pop/data/data.json", "/_companion/companion.js", "/_companion/companion.css"):
+        status, body, headers = ask(server, path, X_Bias_Session=None)
+        assert status == 200, path
+        assert server.guard.session.encode() not in body and server.guard.key.encode() not in body
+        assert headers["Access-Control-Allow-Origin"] is None and headers["Cross-Origin-Resource-Policy"] == "same-origin"
+    assert b"/_companion/companion.js" in ask(server, "/", X_Bias_Session=None)[1]
+
+
+@pytest.mark.parametrize("path, body", [
+    ("/_companion/state", None), ("/_companion/song?id=" + SONG, None), ("/_companion/history", None), ("/_companion/events", None), ("/_companion/none", None),
+    ("/_companion/jobs", {"ids": [SONG]}), ("/_companion/queue/pause", {}), ("/_companion/library/show", {}), ("/_companion/jobs/1/cancel", {}),
+])
+def test_every_call_needs_the_proof(server, path, body):
+    for proof in (None, "", "x", server.guard.session + "x", server.guard.session[:-1], "\xe4"):
+        status, answer, _ = ask(server, path, "GET" if body is None else "POST", body, X_Bias_Session=proof)
+        assert status == 401 and b"Open the link" in answer
+    assert not server.queue.list()
+
+
+def test_the_proof_is_new_at_every_start_and_never_printed(server, tmp_path, make_queue, capfd):
+    assert ask(server, "/_companion/state")[0] == 200 and ask(server, f"/?key={server.guard.key}")[0] == 200
+    assert server.guard.session not in "".join(capfd.readouterr()) and server.guard.session not in server.link
+    assert Guard(server.guard.port).session != server.guard.session
 
 
 @pytest.mark.parametrize("other", ['prefs={"theme":"dark"}', "a[b]=1", "name=John Doe", 'ph={"id":"1","$sesid":[1,2]}', "x:y=1", "=", "", 'q="open', "ä=ö"])
-def test_cookies_of_other_programs_on_localhost_do_no_harm(server, other):
-    ours = f"{server.guard.cookie}={server.guard.session}"
-    for cookie in (f"{other}; {ours}", f"{ours}; {other}", f"{other}; {ours}; {other}"):
-        assert ask(server, "/", Cookie=cookie.encode())[0] == 200
-    name = server.guard.cookie
-    for cookie in (other, f"{other}; {name}=", f"{other}; {name}={server.guard.session}x", f"{other}; x{name}={server.guard.session}",
-                   f"{other}; {name}_2={server.guard.session}", f"{other}; {server.guard.session}"):
-        assert ask(server, "/", Cookie=cookie.encode())[0] == 401
+def test_cookies_are_not_read_and_none_is_set(server, other):
+    # A browser sends a cookie of localhost to every port of it. An older version kept its proof in this one.
+    old = f"bias_companion_{server.guard.port}={server.guard.session}"
+    for cookie in (other, old, f"{other}; {old}", f"{old}; {other}"):
+        assert ask(server, "/_companion/state", Cookie=cookie.encode())[0] == 200
+        assert ask(server, "/_companion/state", Cookie=cookie.encode(), X_Bias_Session=None)[0] == 401
+        assert ask(server, "/_companion/jobs", "POST", {"ids": [SONG]}, Cookie=cookie.encode(), X_Bias_Session=None)[0] == 401
+    for path in (f"/?key={server.guard.key}", "/", "/_companion/state", "/_companion/none"):
+        assert ask(server, path)[2]["Set-Cookie"] is None
 
 
 def test_the_page_opens_as_localhost_where_youtube_plays(server):
@@ -105,7 +132,7 @@ def test_every_published_file_is_served():
 
 
 @pytest.mark.parametrize("change, status", [
-    ({"Host": "evil.example"}, 421), ({"Host": "127.0.0.1:1"}, 421), ({"Cookie": None}, 401), ({"Cookie": "x=y"}, 401),
+    ({"Host": "evil.example"}, 421), ({"Host": "127.0.0.1:1"}, 421), ({"X_Bias_Session": None}, 401), ({"X_Bias_Session": "x=y"}, 401),
     ({"Origin": None}, 403), ({"Origin": "null"}, 403), ({"Origin": "http://evil.example"}, 403), ({"Origin": "http://127.0.0.1:1"}, 403),
     ({"X_Bias_Companion": None}, 403), ({"Content_Type": "text/plain"}, 403),
 ])
@@ -160,7 +187,7 @@ def test_a_song_goes_from_click_to_file(server, until):
 
 def test_changes_are_pushed(server):
     connection = http.client.HTTPConnection("127.0.0.1", server.guard.port, timeout=10)
-    connection.request("GET", "/_companion/events", headers={"Host": server.guard.host, "Cookie": f"{server.guard.cookie}={server.guard.session}"})
+    connection.request("GET", "/_companion/events", headers={"Host": server.guard.host, "X-Bias-Session": server.guard.session})
     events = connection.getresponse()
     assert json.loads(events.readline().removeprefix(b"data: "))["jobs"] == []
     ask(server, "/_companion/jobs", "POST", {"ids": [SONG]})
