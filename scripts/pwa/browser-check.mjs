@@ -59,6 +59,11 @@ const alone = (page) => page.cdp('Network.setBlockedURLs', { urls: ['https://*']
 const photosOf = (page) => [...new Set(page.requests.filter((url) => /^https:\/\/\w+\.wikimedia\.org\//.test(url)))];
 const lightOf = ({ img, light }) => (light === null ? null : new URL(light ? photoAt(img, light) : img).href);
 const portraitsOf = async (folder, side) => JSON.parse(await readFile(path.join(folder, side, 'data/portraits.json'), 'utf8'));
+/** For each light photo of a side its address and its KB, from data/photo-weights.json: a build keeps the picture and not the name of its file. */
+const lightPhotos = async (folder, side) => {
+  const weights = JSON.parse(await readFile(path.join(root, 'data/photo-weights.json'), 'utf8')), files = new Map(Object.values(await portraitsOf(root, side)).map(({ img, file }) => [img, file]));
+  return new Map(Object.values(await portraitsOf(folder, side)).map((portrait) => [lightOf(portrait), weights[files.get(portrait.img)]?.[1] ?? PHOTO_LIMIT]));
+};
 const PLAYER = 'document.querySelector(".mode:not([hidden]) .player").textContent';
 const ACTIVE = (page) => page.eval(`(async () => { const names = (await caches.keys()).filter((n) => n.startsWith('bias-roulette ')); return names.map((n) => n.split(' ').at(-1)); })()`);
 /**
@@ -144,10 +149,10 @@ const checks = {
         await page.until(COPIED, 20_000);
         await wait(500);
         if (at) await spin(page);
-        const photos = photosOf(page), light = at ? Object.values(await portraitsOf(folder, at.slice(0, -1))).map(lightOf) : [];
-        assert.ok(photos.length <= 1 && photos.every((url) => light.includes(url)), `${at}: one photo at most, and a light one: ${photos}`);
-        // Which artist it is, is chance. The photo counts as much as the heaviest that may come: data/photo-weights.json has the real numbers.
-        const sum = () => own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024 + photos.length * PHOTO_LIMIT, size = sum(), name = `${at || 'home'}${folder === large ? ' with 10,000 songs' : ''}`;
+        const photos = photosOf(page), light = at ? await lightPhotos(folder, at.slice(0, -1)) : new Map();
+        assert.ok(photos.length <= 1 && photos.every((url) => light.has(url)), `${at}: one photo at most, and a light one: ${photos}`);
+        // Which artist it is, is chance: `npm run check:data` works out the one with the most.
+        const sum = () => own.log.reduce((all, [, , bytes]) => all + bytes, 0) / 1024 + photos.reduce((all, url) => all + light.get(url), 0), size = sum(), name = `${at || 'home'}${folder === large ? ' with 10,000 songs' : ''}`;
         assert.ok(size > 50 && size <= limit, `${name}: ${size.toFixed(0)} KB, limit ${limit}`);
         assert.ok(!own.log.some(([file]) => /data\/(?:songs|photos|data|portraits)\b/.test(file)), `${name}: every song and every photo wait until a video was there`);
         if (at) await page.until(WHOLE);
@@ -302,6 +307,7 @@ const checks = {
         await page.until(`/^Choose /.test(${LABEL})`);
         await page.eval(`document.querySelector('#hub').click()`);
         await page.until(`${LABEL} === 'Reload'`);
+        await wait(600); // to read why: a second press at once is the other half of a double press (stage.js)
         assert.equal(await page.eval(`document.querySelector('#roulette .over').textContent`), 'The songs have changed since you opened this page.');
         await reloaded(page, `${HUB}.click()`);
         assert.equal(await page.eval(LABEL), 'Spin', `${side}: a page that can spin`);
