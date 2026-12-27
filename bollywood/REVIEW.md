@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 15537 / 15537; resolved 15404; flagged 4; dropped 133.
-Artists: stars 370; voices 0; dropped 1.
+Processed 15536 / 15536; resolved 15403; flagged 4; dropped 133.
+Artists: stars 370; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -14695,7 +14695,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Dil Di Nazar | Maine Pyaar Kyun Kiya?: UuLNftlHk8k | T-Series | Dil Di Nazar \(Full Song\) Film - Maine Pyaar Kyun Kiya
 - Yeh Dil To Mila Hai | Dil Ne Phir Yaad Kiya: xab6Hi5XwkQ | T-Series | Yeh Dil To Mila Hai \[Full Song\] Dil Ne Jise Apna Kaha
 - Bahut Jatate Ho Chah Humse | Aadmi Khilona Hai: P7P2zqzEYRY | Goldmines Gaane Sune Ansune | Bahut Jatate Ho Chah Humse With Lyrics \| Alka Yagnik, Mohammed Aziz \| Aadmi Khilona Hai 1993 Songs
-- Pehli Baar Hua Hai | Baap Numbri Beta Dus Numbri: SfAjsRG9o1E | Tips Official | Pehli Baar Hua Hai - Lyrical \| Baap Numbri Beta Dus Numbri \| Mohammed Aziz, Anuradha Paudwal \| 90s
 - Vennilave Vennilave | Minsara Kanavu: 3TVvRETczto | API Tamil Songs | Vennilave Vennilave Song \| Minsara Kanavu Tamil Movie Songs \| Prabhu Deva \| Kajol \| AR Rahman
 - Baarish Mein Tum | Single: 1UZbI-GZ-Bg | T-Series | Neha Kakkar,Rohanpreet: Baarish Mein Tum \| Gauahar K,Zaid D \| Showkidd,Harsh,Samay \|Adil \| Bhushan K
 - O Pilla Shubhanalla | Sardaar Gabbar Singh: YPX5O\_7j38M | Sony Music South | O’Pilla Shubhanalla \(Telugu\) \| Video Song \| Sardaar Gabbar Singh \| Pawan Kalyan \| Devi Sri Prasad
@@ -15552,6 +15551,5 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Deewaniyat | Ek Deewane Ki Deewaniyat: No candidate passed channel, identity, duration and embed checks.
 
 ## Dropped artists (fewer than 3 resolved songs)
-- Sabeeha (stars): 1
 
 ## Unknown channels
