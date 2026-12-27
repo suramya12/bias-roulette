@@ -35,9 +35,9 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .band b { display: block; font-size: var(--band-size); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
 .band small { display: block; margin-top: 8px; color: var(--mid); font-size: var(--small); line-height: 1.3; }
 .band .song { color: var(--ink); font-weight: 500; }
-.band .song.long { font-stretch: 75%; }
 .band .when { color: var(--mid); font-weight: 400; }
-.up .band small :is(.song, .by) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.band.alone .by::before { content: "Last time: "; content: "Last time: " / ""; } /* a screen reader has it before the song */
+.up .band small :is(.song, .by) { display: block; overflow: hidden; white-space: nowrap; }
 .band small:has(.by) .comma { position: absolute; opacity: 0; } /* a new line says it */
 
 /* A hand near a dial: it turns a little, and its name takes the colour. */
@@ -61,7 +61,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 
 /* ---------- upright: the dials rise from below ---------- */
 .up .band i { left: 50%; top: -8px; width: 4px; height: 34px; margin-left: -2px; }
-.up .band-text { left: 50%; top: 40px; width: min(440px, 100vw - 80px); transform: translateX(-50%); text-align: center; }
+.up .band-text { left: 50%; top: 40px; width: min(440px, 100vw - 48px); transform: translateX(-50%); text-align: center; }
 .up .band:focus-visible b { margin: 0 auto; }
 .tight .band-text { top: 32px; }
 .tight .band small { margin-top: 4px; }
@@ -92,7 +92,7 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 @media (max-width: 839px) { .flat .home-text p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .flat #today small { position: static; margin-left: 12px; padding: calc((44px - 1.4em) / 2) 0; } /* nothing fits under the line, and there is room beside it */
 .flat .band i { top: -6px; height: 20px; }
-.flat .band-text { top: 16px; width: min(520px, 100vw - 80px); display: flex; justify-content: center; align-items: baseline; gap: 12px; }
+.flat .band-text { top: 16px; width: min(520px, 100vw - 80px, var(--arc)); display: flex; justify-content: center; align-items: baseline; gap: 12px; }
 .flat .band small { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 479px) { .flat .band small > .count ~ * { display: none; } } /* how many artists; how many songs is left out */
 .flat .band:focus-visible b { margin: 0; outline-offset: 2px; }
@@ -106,9 +106,6 @@ header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 2
 .side .band small :is(.count, .when) { display: block; }
 .side .band small .comma { position: absolute; opacity: 0; }
 .side .band small :is(.song, .by) { display: block; text-wrap: balance; }
-.side .band small .song:not(.long) { max-height: 6.6em; overflow: hidden; } /* five lines, "Last time:" is one of them */
-.side .band small .song.long { overflow-wrap: break-word; }
-.side .band small .by { max-height: 2.7em; overflow: hidden; }
 /* The title stands on the same line as the four names. */
 .side .home-text { left: calc(64px + var(--safe-left)); right: auto; top: 0; width: var(--home-w); height: 100%; display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(50% + var(--band-size) * .3 + var(--title) * .2) auto auto; }
 .side .home-text h1 { align-self: end; }
