@@ -1,6 +1,20 @@
 /* The home page. The shared look is in src/look.css; landing.js puts the four dials in place. */
 html, body { height: 100%; overflow: hidden; }
 body::before { content: none; } /* the dial of the other pages */
+
+/* Until landing.js has put everything in its place (.side or .up) nothing is seen that would jump; upright the words stand where
+   they will be. Should the script not come, the four names are a plain list after a while: they are links and lead on. */
+:root { --title: 40px; --text: 17px; --band-size: 28px; --small: 15px; }
+@media (min-width: 600px) { :root { --title: 56px; --text: 20px; } }
+html:not(.side, .up) .bands { padding: calc(170px + var(--safe-top)) 24px 24px; overflow: auto; animation: unplaced 0s 3s both; }
+html:not(.side, .up) .home-line { visibility: hidden; }
+html:not(.side, .up) :is(.band, .band-text) { position: static; background: none; }
+html:not(.side, .up) .band { padding: 16px 0; border-radius: 0; }
+html:not(.side, .up) .band :is(svg, i) { display: none; }
+@media (min-aspect-ratio: 1), (max-height: 599px) { html:not(.side, .up) :is(header, .home-text) { animation: unplaced 0s 3s both; } }
+@media (max-width: 599px) and (max-height: 759px), (min-width: 600px) and (max-height: 791px) { html:not(.side, .up) .home-text { top: calc(54px + var(--safe-top)); } }
+@keyframes unplaced { from { visibility: hidden; } to { visibility: visible; } }
+
 header { position: fixed; z-index: 3; top: calc(8px + var(--safe-top)); right: 24px; display: flex; gap: 24px; }
 .home-text { position: absolute; z-index: 2; left: 24px; right: 24px; top: calc(60px + var(--safe-top)); pointer-events: none; }
 .home-text > * { pointer-events: auto; }
