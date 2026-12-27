@@ -142,10 +142,13 @@ async function manualPick(seed, id, channels, loadPage, checked, health) {
     };
     const result = classify(candidate, seed, channels);
     const gate = copyGate(candidate, seed, channels, checked, { manual: true });
-    if (gate) return failed(`override rejected: ${gate}`);
-    const video = pickedVideo(candidate, result.kind, checked, channels);
+    // An id that the seed line names as well has been looked at, as in pickedCopies(): title words don't decide.
+    const looked = seed.picked?.includes(id) && copySource(candidate, channels) === 'official';
+    if (gate && !looked) return failed(`override rejected: ${gate}`);
+    const kind = result.kind === 'other' ? 'mv' : result.kind;
+    const video = pickedVideo(candidate, kind, checked, channels);
     return { videos: [video], video,
-      flag: seed.kind === 'theme' && result.kind === 'mv' ? 'mv used for a theme' : null, complete: true };
+      flag: seed.kind === 'theme' && kind === 'mv' ? 'mv used for a theme' : null, complete: true };
   } catch (error) {
     return failed(`override check failed: ${error.message}`, false);
   }

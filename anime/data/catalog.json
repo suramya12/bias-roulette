@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T01:53:51.663Z",
+  "generated": "2026-12-27T02:17:51.903Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -63315,6 +63315,64 @@
           "checked": "2026-12-26T12:40:01.371Z"
         },
         "checked": "2026-12-26T12:40:01.371Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "the-boo-radleys|lazarus",
+      "artist": "The Boo Radleys",
+      "title": "Lazarus",
+      "aliases": [],
+      "kind": "theme",
+      "show": "LAZARUS",
+      "use": "ED",
+      "year": 2025,
+      "picked": [
+        "6gZB1J7ejhA"
+      ],
+      "videos": [
+        {
+          "id": "6gZB1J7ejhA",
+          "kind": "mv",
+          "channel": "TheBooRadleysVEVO",
+          "channelId": "UCYalDD0GjCzOQ25fILGjGLQ",
+          "title": "The Boo Radleys - Lazarus (Official Video)",
+          "source": "official",
+          "seconds": 219,
+          "views": 328914,
+          "published": "2012-05-20",
+          "hd": false,
+          "quality": {
+            "hd": false,
+            "width": 640,
+            "height": 480,
+            "label": "480p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T02:07:07.244Z"
+          },
+          "checked": "2026-12-27T02:07:07.244Z"
+        }
+      ],
+      "video": {
+        "id": "6gZB1J7ejhA",
+        "kind": "mv",
+        "channel": "TheBooRadleysVEVO",
+        "channelId": "UCYalDD0GjCzOQ25fILGjGLQ",
+        "title": "The Boo Radleys - Lazarus (Official Video)",
+        "source": "official",
+        "seconds": 219,
+        "views": 328914,
+        "published": "2012-05-20",
+        "hd": false,
+        "quality": {
+          "hd": false,
+          "width": 640,
+          "height": 480,
+          "label": "480p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T02:07:07.244Z"
+        },
+        "checked": "2026-12-27T02:07:07.244Z"
       },
       "flag": null
     },
@@ -138857,19 +138915,19 @@
       "use": "IN",
       "year": 2026,
       "picked": [
-        "J5tRnYiHifE"
+        "T1AW8Gj1Xyg"
       ],
       "videos": [
         {
-          "id": "J5tRnYiHifE",
+          "id": "T1AW8Gj1Xyg",
           "kind": "mv",
           "channel": "『超かぐや姫 ! 』公式",
           "channelId": "UCNrdR2m8fxDBNbxJDBFPFNQ",
-          "title": "【Official MV】私は、わたしの事が好き。(Short ver.) – HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
+          "title": "【Lyric Movie】私は、わたしの事が好き。– HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
           "source": "official",
-          "seconds": 94,
-          "views": 3117983,
-          "published": "2025-12-12",
+          "seconds": 249,
+          "views": 6426018,
+          "published": "2026-02-11",
           "hd": true,
           "quality": {
             "hd": true,
@@ -138877,21 +138935,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-12-27T00:09:56.035Z"
+            "checked": "2026-12-27T02:17:51.647Z"
           },
-          "checked": "2026-12-27T00:09:56.035Z"
+          "checked": "2026-12-27T02:17:51.647Z"
         }
       ],
       "video": {
-        "id": "J5tRnYiHifE",
+        "id": "T1AW8Gj1Xyg",
         "kind": "mv",
         "channel": "『超かぐや姫 ! 』公式",
         "channelId": "UCNrdR2m8fxDBNbxJDBFPFNQ",
-        "title": "【Official MV】私は、わたしの事が好き。(Short ver.) – HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
+        "title": "【Lyric Movie】私は、わたしの事が好き。– HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
         "source": "official",
-        "seconds": 94,
-        "views": 3117983,
-        "published": "2025-12-12",
+        "seconds": 249,
+        "views": 6426018,
+        "published": "2026-02-11",
         "hd": true,
         "quality": {
           "hd": true,
@@ -138899,11 +138957,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-12-27T00:09:56.035Z"
+          "checked": "2026-12-27T02:17:51.647Z"
         },
-        "checked": "2026-12-27T00:09:56.035Z"
+        "checked": "2026-12-27T02:17:51.647Z"
       },
-      "flag": null
+      "flag": "mv used for a theme"
     },
     {
       "id": "kaguya-yuko-natsuyoshi|shunkan-symphony",
@@ -147405,53 +147463,53 @@
       "use": "ED",
       "year": 2014,
       "picked": [
-        "MPwTRLh_zLY"
+        "r3eLyAp5kcg"
       ],
       "videos": [
         {
-          "id": "MPwTRLh_zLY",
+          "id": "r3eLyAp5kcg",
           "kind": "mv",
           "channel": "澤野弘之 / SawanoHiroyuki[nZk]",
           "channelId": "UCbJM_Y06iuUOl3hVPqYcvng",
-          "title": "『A/Z』Music Video Short ver. by SawanoHiroyuki[nZk]:mizuki（TVアニメ「アルドノア・ゼロ」エンディングテーマ）",
+          "title": "SawanoHiroyuki[nZk]:mizuki 『A/Z』 Music Video",
           "source": "official",
-          "seconds": 185,
-          "views": 2188600,
-          "published": "2014-08-07",
-          "hd": false,
+          "seconds": 313,
+          "views": 899661,
+          "published": "2024-06-24",
+          "hd": true,
           "quality": {
-            "hd": false,
-            "width": 854,
-            "height": 480,
-            "label": "480p",
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-12-27T00:16:04.631Z"
+            "checked": "2026-12-27T02:07:08.024Z"
           },
-          "checked": "2026-12-27T00:16:04.631Z"
+          "checked": "2026-12-27T02:07:08.024Z"
         }
       ],
       "video": {
-        "id": "MPwTRLh_zLY",
+        "id": "r3eLyAp5kcg",
         "kind": "mv",
         "channel": "澤野弘之 / SawanoHiroyuki[nZk]",
         "channelId": "UCbJM_Y06iuUOl3hVPqYcvng",
-        "title": "『A/Z』Music Video Short ver. by SawanoHiroyuki[nZk]:mizuki（TVアニメ「アルドノア・ゼロ」エンディングテーマ）",
+        "title": "SawanoHiroyuki[nZk]:mizuki 『A/Z』 Music Video",
         "source": "official",
-        "seconds": 185,
-        "views": 2188600,
-        "published": "2014-08-07",
-        "hd": false,
+        "seconds": 313,
+        "views": 899661,
+        "published": "2024-06-24",
+        "hd": true,
         "quality": {
-          "hd": false,
-          "width": 854,
-          "height": 480,
-          "label": "480p",
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-12-27T00:16:04.631Z"
+          "checked": "2026-12-27T02:07:08.024Z"
         },
-        "checked": "2026-12-27T00:16:04.631Z"
+        "checked": "2026-12-27T02:07:08.024Z"
       },
-      "flag": null
+      "flag": "mv used for a theme"
     },
     {
       "id": "momosumomosu|tony-tony-tony-tony-chopper",
@@ -152018,28 +152076,10 @@
       "source": "KPop Demon Hunters",
       "use": "MV",
       "year": 2025,
+      "picked": [
+        "7kJ24UaDtmQ"
+      ],
       "videos": [
-        {
-          "id": "gQZQhFi0QrM",
-          "kind": "mv",
-          "channel": "Netflix Family",
-          "channelId": "UCpInjhuJ1WUekcFeXPPyGGg",
-          "title": "\"How It's Done\" 🎵 KPop Demon Hunters: Dance Practice | Netflix Family",
-          "source": "official",
-          "seconds": 121,
-          "views": 92883,
-          "published": "2026-11-13",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 3840,
-            "height": 2160,
-            "label": "2160p",
-            "source": "watch-page-formats",
-            "checked": "2026-11-20T10:27:17.389Z"
-          },
-          "checked": "2026-11-20T10:27:17.389Z"
-        },
         {
           "id": "7kJ24UaDtmQ",
           "kind": "mv",
@@ -152048,7 +152088,7 @@
           "title": "Huntrix Show Demons How It’s DONE | Song Clip | KPop Demon Hunters | Netflix Family",
           "source": "official",
           "seconds": 212,
-          "views": 144537096,
+          "views": 144658696,
           "published": "2025-06-21",
           "hd": true,
           "quality": {
@@ -152057,31 +152097,31 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-11-20T10:27:19.868Z"
+            "checked": "2026-12-27T02:07:10.122Z"
           },
-          "checked": "2026-11-20T10:27:19.868Z"
+          "checked": "2026-12-27T02:07:10.122Z"
         }
       ],
       "video": {
-        "id": "gQZQhFi0QrM",
+        "id": "7kJ24UaDtmQ",
         "kind": "mv",
         "channel": "Netflix Family",
         "channelId": "UCpInjhuJ1WUekcFeXPPyGGg",
-        "title": "\"How It's Done\" 🎵 KPop Demon Hunters: Dance Practice | Netflix Family",
+        "title": "Huntrix Show Demons How It’s DONE | Song Clip | KPop Demon Hunters | Netflix Family",
         "source": "official",
-        "seconds": 121,
-        "views": 92883,
-        "published": "2026-11-13",
+        "seconds": 212,
+        "views": 144658696,
+        "published": "2025-06-21",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 3840,
-          "height": 2160,
-          "label": "2160p",
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-11-20T10:27:17.389Z"
+          "checked": "2026-12-27T02:07:10.122Z"
         },
-        "checked": "2026-11-20T10:27:17.389Z"
+        "checked": "2026-12-27T02:07:10.122Z"
       },
       "flag": null
     },

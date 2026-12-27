@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T01:53:51.663Z
+Generated: 2026-12-27T02:17:51.903Z
 
 ## Flagged
 
@@ -284,6 +284,8 @@ Generated: 2026-12-27T01:53:51.663Z
 | Kroi — SPIN | XPzuwgTLNsA: fan age/views gate unknown or unmet; azHD7yPK\_GM: fan age/views gate unknown or unmet |
 | Nagi Yanagi — Yoru no Ao | set aside: no eligible HD copy |
 | Yamazaru — Kaze | set aside: no picked copy works; PZ5jBl3yJ0s: booted by health |
+| Kaguya \(Yuko Natsuyoshi\) — Watashi wa, Watashi no Koto ga Suki. | mv used for a theme |
+| SawanoHiroyuki\[nZk\]:mizuki — A/Z | mv used for a theme |
 | Linkin Park — Breaking the Habit | RwTwd5tAq1U: Topic channel; 1bQL\_-duId4: fan copy of an animated MV |
 | Porter Robinson & Madeon — Shelter | 9m2w1eHg84w: fan copy of an animated MV; Qt2pEKVnPOo: fan copy of an animated MV |
 | Gorillaz — Clint Eastwood | 4L3Yg8uNeFc: Topic channel; 5Z\_rT4zAVdE: fan copy of an animated MV; XcVd0tyl6JM: fan copy of an animated MV |
@@ -1522,6 +1524,7 @@ Generated: 2026-12-27T01:53:51.663Z
 | Ru Rurushi & Tier \(Shino Shimoji, Aya Suzaki\) — It's a beautiful story | [EMhgPcxCz9I](https://www.youtube.com/watch?v=EMhgPcxCz9I) | ぽにきゃん-Anime PONY CANYON | creditless | 90 |
 | Yui Hizuki — Sunny Steps | [40K8d9oveiY](https://www.youtube.com/watch?v=40K8d9oveiY) | ぽにきゃん-Anime PONY CANYON | creditless | 90 |
 | Kamasi Washington — VORTEX | [XBMrH1ZQs90](https://www.youtube.com/watch?v=XBMrH1ZQs90) | Adult Swim | tv | 105 |
+| The Boo Radleys — Lazarus | [6gZB1J7ejhA](https://www.youtube.com/watch?v=6gZB1J7ejhA) | TheBooRadleysVEVO | mv | 219 |
 | Philosophy no Dance — Mayocchau wa | [iVAVffggNlw](https://www.youtube.com/watch?v=iVAVffggNlw) | 集英社DeNAプロジェクツ 公式チャンネル | creditless | 90 |
 | Yuuri — Thunderbolt | [gnsGSDo0fTU](https://www.youtube.com/watch?v=gnsGSDo0fTU) | 【フジテレビ】アニメ公式チャンネル | creditless | 90 |
 | otoha — Shururerira | [GnEgPPerpFc](https://www.youtube.com/watch?v=GnEgPPerpFc) | 音羽-otoha- | mv | 201 |
@@ -2796,7 +2799,7 @@ Generated: 2026-12-27T01:53:51.663Z
 | mekakushe — You Want a Mellow | [qLQnI-rOwJk](https://www.youtube.com/watch?v=qLQnI-rOwJk) | mekakushe official | mv | 218 |
 | PEDRO — Lovely Baby | [fT\_X94iRT80](https://www.youtube.com/watch?v=fT_X94iRT80) | PEDRO | mv | 236 |
 | SawanoHiroyuki\[nZk\]:Laco — FAKEit | [a\_iU8YeH944](https://www.youtube.com/watch?v=a_iU8YeH944) | 澤野弘之 / SawanoHiroyuki\[nZk\] | mv | 174 |
-| Kaguya \(Yuko Natsuyoshi\) — Watashi wa, Watashi no Koto ga Suki. | [J5tRnYiHifE](https://www.youtube.com/watch?v=J5tRnYiHifE) | 『超かぐや姫 \! 』公式 | mv | 94 |
+| Kaguya \(Yuko Natsuyoshi\) — Watashi wa, Watashi no Koto ga Suki. | [T1AW8Gj1Xyg](https://www.youtube.com/watch?v=T1AW8Gj1Xyg) | 『超かぐや姫 \! 』公式 | mv | 249 |
 | Kaguya \(Yuko Natsuyoshi\) — Shunkan, Symphony. | [h9c0gegwcM0](https://www.youtube.com/watch?v=h9c0gegwcM0) | 『超かぐや姫 \! 』公式 | mv | 263 |
 | Shinji Kakuta & Juri Ihata — Kero\! to March | [px8sOSAKspQ](https://www.youtube.com/watch?v=px8sOSAKspQ) | 【公式】BN Picturesチャンネル | creditless | 90 |
 | ano & Soshina — Mata Kaettekita Kero\! to March | [x4s85sfhdiA](https://www.youtube.com/watch?v=x4s85sfhdiA) | 【公式】ケロロチャンネル | mv | 102 |
@@ -2938,7 +2941,7 @@ Generated: 2026-12-27T01:53:51.663Z
 | Franchouchou — Saga Jihen | [VRt\_i5FI9-o](https://www.youtube.com/watch?v=VRt_i5FI9-o) | 劇場版『ゾンビランドサガ ゆめぎんがパラダイス』公式 | mv | 125 |
 | Franchouchou — Taiga yo Tomo ni Naite Kure | [R1HSo6WFHtc](https://www.youtube.com/watch?v=R1HSo6WFHtc) | 劇場版『ゾンビランドサガ ゆめぎんがパラダイス』公式 | tv | 105 |
 | Franchouchou — Gekikou Survive | [e9Azkg9y-I4](https://www.youtube.com/watch?v=e9Azkg9y-I4) | 劇場版『ゾンビランドサガ ゆめぎんがパラダイス』公式 | mv | 149 |
-| SawanoHiroyuki\[nZk\]:mizuki — A/Z | [MPwTRLh\_zLY](https://www.youtube.com/watch?v=MPwTRLh_zLY) | 澤野弘之 / SawanoHiroyuki\[nZk\] | mv | 185 |
+| SawanoHiroyuki\[nZk\]:mizuki — A/Z | [r3eLyAp5kcg](https://www.youtube.com/watch?v=r3eLyAp5kcg) | 澤野弘之 / SawanoHiroyuki\[nZk\] | mv | 313 |
 | Momosumomosu — Tony Tony Tony Tony Chopper | [dMt5f8VWxaU](https://www.youtube.com/watch?v=dMt5f8VWxaU) | ONE PIECE公式YouTubeチャンネル | mv | 98 |
 | ryo \(supercell\) feat. Kaguya & Yachiyo Runami — World is Mine: CPK\! Remix | [g6yAXqs7GpQ](https://www.youtube.com/watch?v=g6yAXqs7GpQ) | 『超かぐや姫 \! 』公式 | mv | 226 |
 | Black onyX — OnyXXX | [4QqLbGohGio](https://www.youtube.com/watch?v=4QqLbGohGio) | 『超かぐや姫 \! 』公式 | mv | 109 |
@@ -3016,7 +3019,7 @@ Generated: 2026-12-27T01:53:51.663Z
 | SIAMÉS — The Wolf | [lX44CAz-JhU](https://www.youtube.com/watch?v=lX44CAz-JhU) | SIAMES | mv | 191 |
 | Eve — Dramaturgy | [jJzw1h5CR-I](https://www.youtube.com/watch?v=jJzw1h5CR-I) | Eve | mv | 246 |
 | HUNTR/X — Golden | [yebNIHKAC4A](https://www.youtube.com/watch?v=yebNIHKAC4A) | Sony Pictures Animation | mv | 199 |
-| HUNTR/X — How It's Done | [gQZQhFi0QrM](https://www.youtube.com/watch?v=gQZQhFi0QrM) | Netflix Family | mv | 121 |
+| HUNTR/X — How It's Done | [7kJ24UaDtmQ](https://www.youtube.com/watch?v=7kJ24UaDtmQ) | Netflix Family | mv | 212 |
 | Saja Boys — Soda Pop | [tWWlEOF-Ye4](https://www.youtube.com/watch?v=tWWlEOF-Ye4) | Netflix Family | mv | 192 |
 | Saja Boys — Your Idol | [cWppAbqm9I8](https://www.youtube.com/watch?v=cWppAbqm9I8) | Sony Pictures Animation | mv | 120 |
 | K/DA — MORE | [3VTkBuxU4yk](https://www.youtube.com/watch?v=3VTkBuxU4yk) | League of Legends | mv | 231 |

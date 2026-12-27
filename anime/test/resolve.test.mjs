@@ -167,6 +167,17 @@ test('picked videos are checked without a search: playable, reviewed channel, an
   assert.equal(none.video.id, fan.id, 'the fan upload stays while no official video works');
 });
 
+test('an official lyric video takes the place of another official video when the seed line and the override name it', async () => {
+  const page = title => `var ytInitialPlayerResponse = ${JSON.stringify({ playabilityStatus: { status: 'OK', playableInEmbed: true },
+    videoDetails: { title, author: 'Reviewed', channelId: 'reviewed', lengthSeconds: '249', viewCount: '1000' },
+    streamingData: { formats: [{ width: 1280, height: 720, qualityLabel: '720p' }] } })};`;
+  const run = line => resolveSeed(line, { channels, overrides: { [`${seed.artist} | ${seed.title}`]: id(5) }, checked, existing: [video(4)],
+    main: id(4), loadPage: async () => page('unravel Lyric Movie') });
+  const named = await run({ ...seed, picked: [id(5)] });
+  assert.deepEqual(named.videos.map(v => [v.id, v.kind]), [[id(5), 'mv']]);
+  assert.equal((await run(seed)).flag, 'override rejected: excluded title');
+});
+
 test('a newly reviewed channel never changes the video a saved card points to', async () => {
   const root = await mkdtemp(join(tmpdir(), 'anime-main-'));
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
