@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      site-only:
+        description: Leave out the companion, which is not part of the site
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -132,6 +137,7 @@ jobs:
       - run: npm run test:offline
 
   companion:
+    if: ${{ !inputs.site-only }}
     name: Companion (${{ matrix.os }}, Python ${{ matrix.python }})
     strategy:
       fail-fast: false
@@ -161,6 +167,7 @@ jobs:
       - run: python -m pytest
 
   companion-browser:
+    if: ${{ !inputs.site-only }}
     name: The companion in Chrome
     runs-on: ubuntu-latest
     timeout-minutes: 30 # 3 to 5 expected
@@ -205,6 +212,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Fail unless every job passed
-        run: for result in $RESULTS; do test "$result" = success || exit 1; done
+        run: |
+          for result in $RESULTS; do test "$result" = success || exit 1; done
+          for result in $COMPANION; do test "$result" = "$EXPECTED" || exit 1; done
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RESULTS: ${{ needs.unit.result }} ${{ needs.browser.result }} ${{ needs.cup.result }} ${{ needs.offline.result }}
+          COMPANION: ${{ needs.companion.result }} ${{ needs.companion-browser.result }}
+          EXPECTED: ${{ inputs.site-only && 'skipped' || 'success' }}

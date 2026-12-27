@@ -33,7 +33,7 @@ test('workflows start with read access, use no stored secret, and never run a st
 
 test('publishing waits for the checks', () => {
   const [pages, release] = ['pages.yml', 'release.yml'].map((name) => workflows.find(([file]) => file === name)[1]);
-  assert.match(pages, /deploy:\n    needs: \[checks, build\]\n    if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(pages, /deploy:\n    needs: \[checks, build\]\n(?:    #.*\n)?    if: \$\{\{ !cancelled\(\) && needs\.checks\.result == 'success' && needs\.build\.result == 'success' && github\.ref == 'refs\/heads\/main' \}\}\n/);
   assert.match(pages, /path: \.cache\/site/);
   assert.match(release, /draft:\n    needs: \[checks, build\]/);
 });
@@ -42,6 +42,11 @@ test('the rule of the main branch asks for one result, and that one waits for ev
   const ci = workflows.find(([file]) => file === 'ci.yml')[1], jobs = [...ci.slice(ci.indexOf('\njobs:')).matchAll(/^  ([\w-]+):$/gm)].map((match) => match[1]);
   const [, waits] = ci.match(/^  all:\n    name: All checks\n    if: always\(\)\n    needs: \[(.+)\]$/m);
   assert.deepEqual([...waits.split(', '), 'all'], jobs);
+  // It looks at each of them. Only the companion may be left out, and only for the site.
+  const asked = ci.slice(ci.indexOf('\n  all:'));
+  for (const job of waits.split(', ')) assert.ok(asked.includes(`needs.${job}.result`), job);
+  assert.deepEqual([...ci.matchAll(/^  ([\w-]+):\n    if: \$\{\{ !inputs\.site-only \}\}$/gm)].map((match) => match[1]), ['companion', 'companion-browser']);
+  assert.deepEqual(workflows.filter(([, text]) => /site-only: true/.test(text)).map(([file]) => file), ['pages.yml'], 'a release has the companion in it');
 });
 
 test('every check of the repository runs before anything is published', () => {
