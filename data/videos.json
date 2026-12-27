@@ -60992,5 +60992,33 @@
   "channel": "MUSIC&NEW 뮤직앤뉴",
   "flags": [],
   "source": "override"
+ },
+ "LUCAS | Dip It Low": {
+  "id": "hCe-nIQBciU",
+  "title": "LUCAS 루카스 'Dip It Low' Performance Video",
+  "channel": "LUCAS",
+  "flags": [],
+  "source": "override"
+ },
+ "ZEROBASEONE | SWEAT": {
+  "id": "6J2tyiQ_V6s",
+  "title": "ZEROBASEONE (제로베이스원) 'SWEAT' Special Summer Video",
+  "channel": "ZEROBASEONE",
+  "flags": [],
+  "source": "override"
+ },
+ "B.I | Wish you were here": {
+  "id": "QI_RwKrQQkM",
+  "title": "B.I [Wish you were here] Music Video",
+  "channel": "B.I JAPAN OFFICIAL",
+  "flags": [],
+  "source": "override"
+ },
+ "REI AMI | 2LOUD": {
+  "id": "W6Lz0PdG-rE",
+  "title": "REI AMI - 2LOUD - VISUALIZER",
+  "channel": "REIAMIVEVO",
+  "flags": [],
+  "source": "override"
  }
 }

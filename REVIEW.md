@@ -1,6 +1,6 @@
 # Video matches
 
-8538 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
+8542 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (8538)
+## All matches (8542)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -627,6 +627,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | B.I | Re-Birth | [B.I \(비아이\) ‘다음 생 \(Re-Birth\)’ LYRIC VIDEO \(Dear. ID\)](https://youtu.be/PCVtO_Go1ak) | 131online | manual override |
 | B.I | Tasty | [B.I \(비아이\) ‘Tasty’ Official MV](https://youtu.be/kwU-8HvrO5k) | 131online | manual override |
 | B.I | WATERFALL | [B.I \(비아이\) ‘WATERFALL’ Official MV \(Performance Ver.\)](https://youtu.be/KSODnk88Pwo) | 131online | manual override |
+| B.I | Wish you were here | [B.I \[Wish you were here\] Music Video](https://youtu.be/QI_RwKrQQkM) | B.I JAPAN OFFICIAL | manual override |
 | B.I, Bipolar Sunshine & Afgan | Lost At Sea \(Illa Illa 2\) | [B.I \(비아이\) X Bipolar Sunshine X Afgan ‘Lost At Sea \(Illa Illa 2\)’ LYRIC VIDEO](https://youtu.be/B-gaHt0ZfIQ) | 131online | manual override |
 | B.I, Destiny Rogers & Tyla Yaweh | Got It Like That | [B.I \(비아이\) X Destiny Rogers X Tyla Yaweh 'Got It Like That' M/V](https://youtu.be/_jIKtE6I8zQ) | 131online | manual override |
 | B.I, Sik-K & REDDY | TTM | [B.I x 식케이 \(Sik-K\) x REDDY - TTM Visualizer](https://youtu.be/r1GWTqO34ZQ) | 131online | manual override |
@@ -4771,6 +4772,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Loossemble | TTYL | [Loossemble \(루셈블\) - 'TTYL' MV](https://youtu.be/AdFtOCtmq-Q) | Loossemble | manual override |
 | Los, Jay Park & G.Soul | Bad | [\[MV\] Los\(로스\) \_ Bad\(Feat.Jay Park, G.Soul\)\(나쁜놈\(Feat.박재범, G.Soul\)\)](https://youtu.be/Rqgwxg7F9Xo) | 1theK \(원더케이\) | manual override |
 | LOUIS | All I Can Say Is | [\[Lyric Video\] LOUIS of LNGSHOT - All I Can Say Is \(오싹한 연애 OST Part 5\)｜리릭비디오｜Stone Music Playlist](https://youtu.be/irTy5CllsKI) | STONE MUSIC | manual override |
+| LUCAS | Dip It Low | [LUCAS 루카스 'Dip It Low' Performance Video](https://youtu.be/hCe-nIQBciU) | LUCAS | manual override |
 | LUCAS | Renegade | [LUCAS 루카스 'Renegade' MV \(Plan A\)](https://youtu.be/-SVJi2nDixU) | SMTOWN ✔ |  |
 | LUCY & LEE SUHYUN | LOVE ME LOVE YOU | [\[MV\] LUCY, 이수현 - LOVE ME LOVE YOU](https://youtu.be/G8cEAU-jYy0) | LUCY ISLAND | manual override |
 | LUCY | All Ages | [\[MV\] LUCY - 전체관람가 / ENG sub](https://youtu.be/mMr52FVf6qk) | LUCY ISLAND | manual override |
@@ -6167,6 +6169,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Red Velvet | Zimzalabim | [Red Velvet 레드벨벳 '짐살라빔 \(Zimzalabim\)' MV](https://youtu.be/YBnGBb1wg98) | SMTOWN ✔ |  |
 | Refund Sisters | DON'T TOUCH ME | [\[M/V\] REFUND SISTERS\(환불원정대\) - DON'T TOUCH ME](https://youtu.be/PXE2Ykf8fXQ) | SUPER SOUND Bugs\! | manual override |
 | REI | Hello \(君の明日へ\) | [\[MV\] REI\(레이\)\(IVE\) - Hello \(君の明日へ\)](https://youtu.be/KlagrD-WUww) | SUPER SOUND Bugs\! | manual override |
+| REI AMI | 2LOUD | [REI AMI - 2LOUD - VISUALIZER](https://youtu.be/W6Lz0PdG-rE) | REIAMIVEVO | manual override |
 | REI AMI | REI AMI | [REI AMI - REI AMI \(Official Video\)](https://youtu.be/o_bbmPNvhXU) | REIAMIVEVO | manual override |
 | REI AMI | RICKY BOBBY | [REI AMI - RICKY BOBBY \(Official Video\)](https://youtu.be/jAA4yRmlpJQ) | REIAMIVEVO | manual override |
 | REN | Ready to Move | [\[MV\] REN\(렌\) \_ Ready to Move](https://youtu.be/ieHXY3cvljU) | 1theK \(원더케이\) | manual override |
@@ -8505,6 +8508,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | ZEROBASEONE | ROSES | [ZEROBASEONE \(제로베이스원\) ‘ROSES’ MV](https://youtu.be/JUeZL0TyT3I) | ZEROBASEONE | manual override |
 | ZEROBASEONE | Running to Future | [ZEROBASEONE \(제로베이스원\) ‘Running to Future’ MV](https://youtu.be/v5_GoNFr5wc) | ZEROBASEONE | manual override |
 | ZEROBASEONE | SLAM DUNK | [ZEROBASEONE \(제로베이스원\) 'SLAM DUNK' MV](https://youtu.be/05P1XXRmOYI) | ZEROBASEONE | manual override |
+| ZEROBASEONE | SWEAT | [ZEROBASEONE \(제로베이스원\) 'SWEAT' Special Summer Video](https://youtu.be/6J2tyiQ_V6s) | ZEROBASEONE | manual override |
 | ZEROBASEONE | TOP 5 | [ZEROBASEONE \(제로베이스원\) 'TOP 5' MV](https://youtu.be/7QGRDC7ngpE) | ZEROBASEONE | manual override |
 | ZEROBASEONE | YURA YURA | [ZEROBASEONE \(제로베이스원\) 'ゆらゆら -運命の花-' MV](https://youtu.be/xx8qT6H8bkM) | ZEROBASEONE | manual override |
 | ZHANG HAO | Coming for you | [ZHANG HAO《Coming for you \(為你而來\) 》\(《驕陽似我》電視劇奔赴曲\)\| 官方動態歌詞版MV ｜騰訊音樂發行頻道](https://youtu.be/KlCMi-_7ghs) | 腾讯音乐发行 | manual override |
