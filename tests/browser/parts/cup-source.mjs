@@ -22,9 +22,9 @@ export default SIDES.map(({ id, storage }) => ({
     const mine = deep.slice(0, 10), theirs = new Set(mine.flatMap((one) => one.songs).map(codeOf)), best = new Set([...top].map(codeOf));
     const current = async () => readCups(await evaluate(`localStorage.getItem('${storage}.cup')`))[0];
     let visit = 0;
-    const open = async (names, on = 'mine', more = {}) => {
+    const open = async (names, on = 'mine', { won, ...more } = {}) => {
       await navigate('');
-      await evaluate(`localStorage.clear(); localStorage.setItem('${storage}.wheel.v1', ${json(json({ v: 1, names, on, left: false, ...more }))}); 0`);
+      await evaluate(`localStorage.clear(); localStorage.setItem('${storage}.wheel.v1', ${json(json({ v: 1, names, on, left: false, ...more }))}); localStorage.setItem('${storage}.collection.v1', ${json(json({ a: won ? [won.name] : [], s: won?.songs ?? [] }))}); 0`);
       await navigate(`${id}/?source${++visit}#cup`);
       await until(`location.search === '?source${visit}' && ${pair}`);
     };
@@ -64,6 +64,11 @@ export default SIDES.map(({ id, storage }) => ({
     const line = await evaluate('[...document.querySelectorAll(".cup-head > *")].filter((node) => node.getClientRects().length).map((node) => { const { left, right } = node.getBoundingClientRect(); return [left, right]; })');
     line.forEach(([left, right], i) => assert.ok(right <= 320 - 23 && (!i || left >= line[i - 1][1]), `${json(line)}: one after the other`));
     await size([390, 844]);
+
+    // Everything of the one on the wheel is won, and only unfinished ones are wanted: the sentence says that, as Spin does.
+    const [done] = small;
+    await open([done.name], 'mine', { left: true, won: done });
+    await until(`${toasts}.includes('You have won everything on your wheel. This cup is from the Top 100.')`);
 
     // Too few, or none: the best known ones, and a sentence.
     const [one] = deck.artists.filter((artist) => artist.songs.length === 1);

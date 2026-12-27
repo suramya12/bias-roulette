@@ -118,7 +118,8 @@ test('Top 100: keep playing skips stale timers, resumes after three failures, wa
     get('#chart').children[0].children[0]?.click();
     const walk = () => { get('#tNext').click(); return p.plays.at(-1).id; };
     while (walk() !== 'song3');
-    assert.equal(get('#tNext').textContent, 'Next: Song 1');
+    const words = (node) => (typeof node === 'string' ? node : node.textContent || node.children.map(words).join(''));
+    assert.equal(words(get('#tNext')), 'Next: Song 1');
     assert.equal(walk(), 'song1', 'round again');
     get('#r10').click();
     assert.equal(stored['test.range'], '10'); assert.equal(desk.band.count, 3);

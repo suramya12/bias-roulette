@@ -179,7 +179,7 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
   function nameNext() {
     const next = nextOf(current);
     $('#tNext').hidden = !next;
-    if (next) $('#tNext').textContent = `Next: ${bare(next.t)}`;
+    if (next) $('#tNext').replaceChildren('Next', el('span', '', `: ${bare(next.t)}`));
   }
   function renderStrip(song) {
     const items = [...numbers(song), ...(config.moreStats?.(song) ?? [])], strip = $('#tStats');
@@ -189,7 +189,8 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
   /**
    * The number, the credit and "Next" in sight, with the first row of the list below them or not. As in Spin (watch.js): the
    * lines stand closer, then a long list of singers is counted, then the type gets smaller, then a show is left out, and on
-   * the lowest phones the numbers, which stand in the row of the song as well where there is room.
+   * the lowest phones the numbers, which stand in the row of the song as well where there is room, then the title of the next
+   * song, and "New in your collection".
    */
   function fit() {
     if (result.hidden || !current) return;
@@ -197,10 +198,12 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
     const from = (node, side = 'bottom') => node.getBoundingClientRect()[side] - result.getBoundingClientRect().top - section.clientHeight;
     const after = result.querySelector('.after'), over = () => from(after);
     result.style.marginBottom = '';
-    for (const [step, credit] of [long, counted, counted, counted, counted, counted, short, short].entries()) {
+    for (const [step, credit] of [long, counted, counted, counted, counted, counted, short, short, short, short].entries()) {
       if (sameAsBefore(step - 1)) continue;
       result.querySelector('.by').textContent = `No. ${current.o}, ${credit}`;
       shrink(result, step - 1);
+      result.classList.toggle('low', step > 7);
+      result.classList.toggle('lowest', step > 8);
       $('#tStats').hidden = step > 6 || !$('#tStats').children.length;
       if (giveRoom(result, over, step > 0)) break;
     }

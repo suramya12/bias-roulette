@@ -142,8 +142,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .side:not(.short) .auto-paused .text-btn { display: inline-flex; margin-left: 8px; }
 /* On the lowest phones (watch.js) one short word is the way to the wheel. */
 .low .after { column-gap: 8px; }
-.low .mark, .low .which span, .lowest .new { display: none; }
+.low .mark, .low .which span, .low #tNext span, .lowest .new { display: none; }
 .low .which::before { content: "Wheel"; }
+.mode #tResult.lowest .watch-text { padding-top: 4px; }
 .short .low .which { text-decoration: underline 1.5px var(--rule); }
 .short .low .which svg { display: none; }
 .lowest :is(h2, .by) { font-stretch: 75%; }

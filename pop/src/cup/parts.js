@@ -90,6 +90,8 @@ export function createDeck({ config, deck, top, songsOf, allSongs, wheel, portra
     get mine() { return { any: artistsOf(sourceNow()).length > 0, on: chosen() }; },
     get wheelName() { return chosen() ? nameOf(wheel, config.noun) : 'My wheel'; },
     get marked() { return wheel.mine().length > 0; },
+    /** "Unfinished only", and nobody is left on the dial of Spin because everything is won. */
+    get allWon() { return !!wheel.left && !wheel.pool().length && (wheel.on !== 'mine' || wheel.mine().length > 0); },
     /** Where the wheel that was gathered last comes from. */
     get source() { return source; },
     async gather(from = sourceNow()) {

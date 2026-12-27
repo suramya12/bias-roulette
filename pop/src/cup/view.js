@@ -375,7 +375,7 @@ export function createView(section, context) {
     whenHere({ here: () => false, ask: () => deck.gather(), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => then('all'))] }, () => {
       const n = deck.count(kind, 'mine'), many = deck.plural(kind);
       if (deck.fits(kind, size, 'mine')) { then('mine'); return; }
-      showToast(`Your wheel has ${n || 'no'} ${n === 1 ? many.slice(0, -1) : many}, and a cup needs 8. This one is from the ${best}.`);
+      showToast(!n && deck.allWon ? `You have won everything on your wheel. This cup is from the ${best}.` : `Your wheel has ${n || 'no'} ${n === 1 ? many.slice(0, -1) : many}, and a cup needs 8. This one is from the ${best}.`);
       then('all');
     });
   }
