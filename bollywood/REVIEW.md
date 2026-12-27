@@ -1,7 +1,7 @@
 # Bollywood resolution review
 
-Processed 15239 / 15239; resolved 15106; flagged 4; dropped 133.
-Artists: stars 319; voices 0; dropped 1.
+Processed 15283 / 15283; resolved 15150; flagged 4; dropped 133.
+Artists: stars 324; voices 0; dropped 1.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
 ## Resolved
@@ -15111,6 +15111,50 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Mounangal | Maheshinte Prathikaaram: O9768O9ezRA | Muzik247 | Maheshinte Prathikaaram \| Mounangal \| Fahadh Faasil, Aparna Balamurali \| Bijibal \| Rafeeq Ahamed
 - Neeye Nenjil | Mindiyum Paranjum: OuDcHNA6ntI | Sony Music Malayalam | Mindiyum Paranjum - Neeye Nenjil Video \| Unni Mukundan, Aparna Balamurali, Sooraj S Kurup, Arun Bose
 - Melleyenne | Ini Utharam: i6qNyoCVMic | Think Music India | Melleyenne Video Song \| Ini Utharam \| Aparna Balamurali \| Hesham Abdul Wahab \| Sudheesh Ramachandran
+- Filhall | Single: hMy5za-m5Ew | DM - Desi Melodies | FILHALL \| Akshay Kumar Ft Nupur Sanon \| BPraak \| Jaani \| Arvindr Khaira \| Ammy Virk \| DESI MELODIES
+- Filhaal2 Mohabbat | Single: DUwlGduupRI | DM - Desi Melodies | Filhaal2 Mohabbat \| Akshay Kumar Ft Nupur Sanon \| Ammy Virk \| BPraak \| Jaani \| Arvindr Khaira
+- Ek Dum Ek Dum | Tiger Nageswara Rao: vG21D96u4Pc | Saregama Telugu | Ek Dum Ek Dum - Video Song \| Tiger Nageswara Rao \| Ravi Teja \| Nupur Sanon\| Vamsee\| GV Prakash Kumar
+- Jaha Tum Rahoge | Maheruh: Mi3GdCyzHCY | Zee Music Company | Jaha Tum Rahoge \| Maheruh \| Amit Dolawat & Drisha More \| Altamash Faridi \| Kalyan Bhardhan
+- Katra Katra | Maheruh: znJVCnaCUos | Zee Music Company | Katra Katra \| Maheruh \| Amit Dolawat & Drisha More \| Shahid Malya
+- Maheruh | Maheruh: gR-vWfgUW\_k | Zee Music Company | Maheruh - Title Track \| Maheruh \| Amit Dolawat & Drisha More \| Bhudhaditya Banerjee & Ishita Ghosh
+- Kaha Zhod Gaye | Maheruh: LPrH\_kGqFEQ | Zee Music Company | Kaha Zhod Gaye \| Maheruh \| Amit Dolawat & Drisha More \| Shezad Ali \| Kalyan Bhardhan
+- Shararat | Dhurandhar: YyepU5ztLf4 | Saregama Music | Shararat \| Dhurandhar \| Ranveer, Aditya Dhar, Shashwat Sachdev, Jasmine, Madhubanti, Ayesha, Krystle
+- I Need Ya | Single: oWG\_BLt7vfU | Sony Music India | Sukhe - I Need Ya \| Feat Krystle D'Souza \| Jaani \| B Praak \| Arvindr Khaira
+- Ek Bewafaa | Single: Dj9sRaTeTHI | Tips Official | Ek Bewafaa - Full Song \| Sameer Khan \| Siddharth Gupta \| Krystle D Souza \| Bharat Goel \| Kaushal K
+- Rang Dariya | Chehre: Jrrs2izNSL4 | Zee Music Company | Rang Dariya - Chehre \| Emraan Hashmi, Krystle D'Souza \| Gourov Dasgupta \| Farhan Memon
+- Na Nai Sunna | Single: l-iEaj18sAs | Sony Music India | Na Nai Sunna – Official Music Video \| Sachin Jigar \| R3HAB \| Krystle D’souza \| Bharti Singh
+- Saiyaan \(Jass Manak\) | Single: 7wNxB9qaxvo | Geet MP3 | JASS MANAK : SAIYAAN \(Full Song\) Sanjeeda Shaikh \| Satti Dhillon \| Sharry Nexus \| Geet MP3
+- Kalla Sohna Nai \(Akhil\) | Single: \_87sQk\_Ybsk | Desi Music Factory | Kalla Sohna Nai - AKHIL ft. Sanjeeda Sheikh \| Babbu \| MixSingh
+- Bas Ek Baar | Single: yaD8guPaf0k | Times Music | Bas Ek Baar \| Soham Naik \| Aamir Ali \| Sanjeeda Sheikh \| Anurag Saikia \| Latest Hindi Romantic Songs
+- Chaha Hai Tujhko Chahunga Hardam | Single: -gTxcvBXTac | Tips Official | Chaha Hai Tujhko Chahunga Hardam \| Pearl V Puri, Sanjeeda Shaikh \| Sanjeev Rathod \| Sanjeev-Darshan
+- Mummy Kasam | Nawabzaade: PXYFwItlo90 | T-Series | Mummy Kasam Video \| NAWABZAADE \| Raghav,Punit,Dharmesh,Sanjeeda,Gurinder,Payal \| Ikka \| Kunaal V
+- Ruka Hoon | Single: W6RzUBLTYw4 | Sony Music India | Ruka Hoon \| Jigar Saraiya \| Sachin - Jigar \| Sanjeeda Shaikh \| Official Music Video
+- Dil Todne Se Pehle | Single: \_EF-MXixCd4 | Geet MP3 | Dil Todne Se Pehle : Sunidhi Chauhan \(Official Video\) Jass Manak \| Sanjeeda Shaikh \| GK \| Geet MP3
+- Tum Aaoge | Single: FhHg3QVZils | Times Music | Tum Aaoge: Soham Naik \| Aamir Ali \| Sanjeeda \| Anurag Saikia \| Kunaal Vermaa \| Latest Hindi Songs
+- Ajnabee | Single: oHTSok\_Y-94 | Times Music | Ajnabee l Soham Naik \| Aamir Ali \| Sanjeeda Sheikh \| Anurag Saikia \| Latest Hindi Songs
+- Allah Ve | Main Te Bapu: RrL9SUJdX6M | Jjust Music | ALLAH VE \(Official Video\) - Main Te Bapu \| Prabh Gill \| Parmish Verma, Sanjeeda Shaikh
+- Pehli Mulaqat | Main Te Bapu: BDEwIwbHb64 | Jjust Music | PEHLI MULAQAT \(Official Video\) - Main Te Bapu \| Laddi Chahal \| Parmish Verma, Sanjeeda Shaikh
+- Lori | Main Te Bapu: LOyNlQj8wyM | Jjust Music | LORI \(Official Video\) - Main Te Bapu \| Bir Singh \| Parmish Verma, Sanjeeda Shaikh \| Jjust Music
+- Leja Re | Single: NNqLB7znMLU | T-Series | Leja Re \| Dhvani Bhanushali \| Tanishk Bagchi \| Rashmi Virag \|Radhika Rao\| Vinay Sapru \| Siddharth
+- Ishare Tere | Single: 8nGFWWJLHio | T-Series | ISHARE TERE Song \| Guru Randhawa, Dhvani Bhanushali \| DirectorGifty \| Bhushan Kumar
+- Baby Girl | Single: pLhNdJNwGC8 | T-Series | Baby Girl \| Guru Randhawa Dhvani Bhanushali \| Remo D'Souza \| Bhushan Kumar \| Vee
+- Nayan | Single: uKHlnmepnNA | T-Series | Nayan Video Song \| Dhvani B Jubin N \| Lijo G Dj Chetas Manoj M Manhar U \| Radhika Vinay \|  Bhushan K
+- Main Teri Hoon | Single: atnyX5yjLj0 | T-Series | Main Teri Hoon Song \| Dhvani Bhanushali \| Sachin - Jigar \| Radhika Rao & Vinay Sapru
+- Mehendi | Single: 4J0pg1LmhQg | Ishtar Music | Mehendi - Song\| Dhvani Bhanushali \| Gurfateh\| Vishal Dadlani\| Vinod B\| Lijo-Chetas\| Priya S\| Vibhu P
+- Mera Yaar | Single: dPLjo1PXD7s | Ishtar Music | Mera Yaar Official Music Video \| Dhvani Bhanushali & Ash King \| Latest Romantic Hindi Love Song
+- Radha | Single: RTEr\_HpBf3o | T-Series | Radha \(Official Video\) Dhvani Bhanushali \| Abhijit Vaghani \| Kunaal Vermaa \| Bhushan Kumar
+- Ishq De Shot | Kahan Shuru Kahan Khatam: wtkQZ5kBGR4 | Saregama Music | Ishq De Shot \(Kahan Shuru Kahan Khatam\) Dhvani Bhanushali, Aashim G, IP Singh, Akshay & IP \| Sept 20
+- Ek Ladki Bheegi Bhagi Si | Kahan Shuru Kahan Khatam: ozwH49d7nOA | Saregama Music | Ek Ladki Bheegi Bhagi Si\(Kahan Shuru Kahan Khatam\)Kishore Kumar, Dhvani, Akshay&IP, Shashwat, Aashim
+- Sehra | Kahan Shuru Kahan Khatam: 2A2Z-9ywo2A | Saregama Music | Sehra\| Kahan Shuru Kahan KhatamIVarun,Dhvani, White Noise Collectives,Kausar,Aashim
+- Vaaste | Single: BBAyRBTfsOU | T-Series | Vaaste Song: Dhvani Bhanushali, Tanishk Bagchi \| Nikhil D'Souza \| Bhushan Kumar \| Radhika R, Vinay S
+- Na Ja Tu | Single: 7k\_EW3skxzM | T-Series | Dhvani Bhanushali: "NA JA TU" Song \| Bhushan Kumar \| Tanishk Bagchi  \| New Song 2020
+- Candy | Single: M\_lcrDQn3XI | Ishtar Music | Candy \| Dhvani Bhanushali x Yuvan Shankar Raja \| Kunaal Vermaa \| Amith Krishnan \| Vinod Bhanushali
+- Dynamite | Single: cWR4zXNIOr4 | Ishtar Music | Dynamite - Full Song \| Dhvani Bhanushali \| Gourov D \| Kunwar J \| Collin D \| Vinod B \| Hitz Music
+- Rang Udaye | Kahan Shuru Kahan Khatam: WPe9BjZgTUk | Saregama Music | Rang Udaye \| Kahan Shuru Kahan Khatam \| Varun Jain \| Asees Kaur \| Dhvani Bhanushali \| Aashim Gulati
+- Kahan Shuru Kahan Khatam | Kahan Shuru Kahan Khatam: Aq2Yc30U6I8 | Saregama Music | Kahan Shuru Kahan Khatam -Full Song \| Dhvani \| Vismay \| Akshay&IP \| Aashim \| Laxman \| Saurabh\| Vinod
+- Saahore Baahubali | Baahubali 2: The Conclusion: vlkNcHDFnGA | Lahari Music | Saahore Baahubali Full Video Song \[Telugu\] \| Baahubali 2 - The Conclusion \| Prabhas, Ramya Krishna
+- Nee Kavithaigala | Maragadha Naanayam: gV7dwGnWspE | Think Music India | Nee Kavithaigala Video \| Maragatha Naanayam\| Aadhi,Nikki Galrani \| Pradeep Kumar\| Dhibu Ninan Thomas
+- Dilbar \(Arabic Version\) | Single: \_108FB3SLuk | T-Series | Dilbar Arabic Version \| Fnaire Feat. Nora Fatehi
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
