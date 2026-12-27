@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 14159 / 14159; resolved 13971; flagged 4; dropped 188.
+Processed 14163 / 14163; resolved 13975; flagged 4; dropped 188.
 Artists: stars 225; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -13976,6 +13976,10 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Nazar Bachakar Chale Gaye Woh | Dil Tera Deewana: YBAlGB-YNzs | Bollywood Classics | Najar Bachkar Chale Gaye Woh \| Mohammed Rafi \| Shammi Kapoor, Mala Sinha \| Dil Tera Deewana \(1962\)
 - Mere Dil Pe Tune | Lootere: wt3aukmVGXA | Shemaroo Filmi Gaane | Mere Dil Pe Tune - Lyrical \| Lootere \| Sunny Deol, Juhi Chawla \| Lata Mangeshkar \| Romantic Songs
 - Chand Kagaz Ka | Param Sundari: HW3k8JR7nVw | UMusicIndiaVEVO | Chand Kagaz Ka \(Film Version\) Param Sundari \| Sidharth & Janhvi \| Sachin-Jigar, Vishal M, Amitabh B
+- Nenu Pytesina First Roje | Janaki Ram: wPshD9F8las | Saregama Telugu | Nenu Pytesina First Roje - Lyrical \| Janaki Ram \|Vijay Naveen Krishna, Keerthy Suresh \|Achu Rajamani
+- Tholi Tholiga | Janaki Ram: QNLWMcQuBWk | Saregama Telugu | Tholi Tholiga - Lyrical \| Janaki Ram \| Vijay Naveen Krishna, Keerthy Suresh \| Achu Rajamani
+- Okkasari Ninne Ninne Chudalani | Janaki Ram: LI8Of7F9PxY | Saregama Telugu | Okkasari Ninne Ninne Chudalani - Lyrical \| Janakiram \| Vijay NK, Keerthy Suresh \| Achu Rajamani
+- Myna Myna | Janaki Ram: eiXEME0ltdY | Saregama Telugu | Myna Myna - Music Video \| Janaki Ram \| Naveen Vijay Krishna, Keerthy Suresh, Chandini\| Achu Rajamani
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
