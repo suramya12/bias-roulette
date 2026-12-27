@@ -17,6 +17,7 @@ class Element {
     this.parts ??= {}; return this.parts[selector] ||= new Element();
   }
   contains() { return false; }
+  getBoundingClientRect() { return { top: 0, bottom: 0 }; }
   closest(selector) { return selector === '[hidden]' && this.hidden ? this : null; }
 }
 
