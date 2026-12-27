@@ -223,6 +223,7 @@ function createRoulette(section, context) {
     (watching ? $('.watch') : readout).hidden = false;
   }
   function reset() {
+    aimed = false; // whatever comes next has a hub of its own
     hide(take);
     hide($('.finalists'));
     for (const node of section.querySelectorAll('.aside')) hide(node);
@@ -241,7 +242,6 @@ function createRoulette(section, context) {
   const of = noun === 'title' ? 'its' : 'their';
   function idle() {
     phase = 'idle';
-    aimed = false;
     stage = 'artist';
     duel = artist = song = null;
     screen(false);
