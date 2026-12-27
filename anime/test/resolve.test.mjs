@@ -160,6 +160,11 @@ test('picked videos are checked without a search: playable, reviewed channel, an
   assert.equal(booted.video, null);
   const saved = video(9, { kind: 'mv' });
   assert.equal((await run({ existing: [saved], main: saved.id })).video.id, saved.id);
+  const fan = video(8, { kind: 'mv', channelId: 'fan', source: 'fan' });
+  const replaced = await run({ existing: [fan], main: fan.id });
+  assert.deepEqual(replaced.videos.map(v => v.id), [id(3)], 'an official video takes the place of a fan upload');
+  const none = await run({ existing: [fan], main: fan.id, health: { [id(3)]: { booted: { at: checked, reason: 'gone' } } } });
+  assert.equal(none.video.id, fan.id, 'the fan upload stays while no official video works');
 });
 
 test('a newly reviewed channel never changes the video a saved card points to', async () => {

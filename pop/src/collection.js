@@ -19,7 +19,7 @@ export function createCollection({ context, cards }) {
   let tab = 'a', ownedOnly = false, opened = null; // opened: the id of the card on show, else null
 
   const idOf = (x) => (tab === 'a' ? x.name : x.id);
-  const haystack = (x) => fold(tab === 'a' ? x.name : [x.t, x.by, x.film].join(' '));
+  const haystack = (x) => fold(tab === 'a' ? x.name : [x.t, x.by, x.film, x.aka].join(' '));
   const byline = (song) => (song.by ? `${song.t} by ${song.by}` : song.t);
 
   function render() {

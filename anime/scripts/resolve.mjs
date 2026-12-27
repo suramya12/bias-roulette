@@ -170,7 +170,10 @@ async function pickedCopies(seed, { channels, loadPage, checked, health, existin
       copies.set(id, pickedVideo(video, kind === 'other' ? 'mv' : kind, checked, channels));
     } catch (error) { complete = false; problems.push(`${id}: ${error.message}`); }
   }
-  const videos = orderCopies([...copies.values()], main), video = videos[0] ?? null;
+  // An official video takes the place of the fan uploads, also of the one that cards are saved under:
+  // engine-data.mjs notes the old id in retired.json, so those cards stay.
+  const playable = [...copies.values()], official = playable.filter(v => v.source === 'official');
+  const videos = orderCopies(official.length ? official : playable, main), video = videos[0] ?? null;
   if (!video) problems.unshift('set aside: no picked copy works');
   return { videos, video, flag: problems.join('; ') || null, complete };
 }

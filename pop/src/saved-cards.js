@@ -8,17 +8,24 @@ const join = (a, b) => [...new Set([...a, ...b])];
 
 export function createSavedCards(key) {
   let cards = { a: [], s: [] };
+  let now = new Map(); // the id a card was saved under -> the id its song has today
   /** Take in what is stored now. A damaged value or blocked storage changes nothing. */
   function sync() {
     let stored = null;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch { /* keep what this page knows */ }
-    cards = { a: join(strings(stored?.a), cards.a), s: join(strings(stored?.s), cards.s) };
+    const songs = join(strings(stored?.s), cards.s);
+    cards = { a: join(strings(stored?.a), cards.a), s: join(songs, songs.map((id) => now.get(id)).filter(Boolean)) };
     return cards;
   }
   sync();
   return {
     cards: () => cards,
     sync,
+    /** songs: of data.json. One that got another video says in `was` which ids it had: whoever has a card of those has the song. */
+    follow(songs) {
+      now = new Map(songs.flatMap((song) => (song.was ?? []).map((id) => [id, song.id])));
+      return sync();
+    },
     /** kind: 'artist' (id is the name) or 'song'. True when the card is new. */
     add(kind, id) {
       const { col, isNew } = collect(sync(), kind, id);

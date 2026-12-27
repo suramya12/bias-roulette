@@ -80,6 +80,7 @@ function init(data) {
   // ---------- collected cards (localStorage) ----------
   const KEY = config.storage + '.collection.v1';
   const saved = createSavedCards(KEY);
+  saved.follow(data.songs);
   // A card whose song or artist left the catalogue stays saved, and is not counted:
   // it comes back when a later data update brings the song back.
   const inDeck = { artist: new Set(deck.artists.map((a) => a.name)), song: new Set(deck.songs.map((s) => s.id)) };
