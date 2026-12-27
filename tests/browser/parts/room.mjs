@@ -35,11 +35,13 @@ const under = SIDES.map(({ id: side, noun }) => ({
       await page.checkShown(name);
       assert.deepEqual(await evaluate(outside), [], `${name}: after a spin`);
       // Every song a spin can bring, with every line there is, written by the page's own code.
-      const wrong = await evaluate(`(async () => {
+      // In quarters: all of them in one go can take longer than one answer of the browser may.
+      const wrong = [];
+      for (const quarter of [0, 1, 2, 3]) wrong.push(...await evaluate(`(async () => {
         const [{ writeWatch, fitWatch }, data] = await Promise.all([import('/pop/src/watch.js'), fetch('data/data.json').then((r) => r.json())]);
         const section = document.querySelector('#roulette'), songs = new Map(data.songs.map((song) => [song.id, song])), wrong = [];
         document.querySelector('.watch .which span').textContent = 'All ${noun}s, unfinished'; // the longest it can say
-        for (const artist of data.artists) for (const id of artist.songs) {
+        for (const [k, artist] of data.artists.entries()) if (k % 4 === ${quarter}) for (const id of artist.songs) {
           const song = songs.get(id);
           if (!song) continue;
           const model = { title: song.t, ...(song.film ? { by: song.film + ' · ' + song.year, detail: song.singers.join(' · ') } : { by: song.by, detail: song.show && song.show + ' · ' + song.use }) };
@@ -49,7 +51,7 @@ const under = SIDES.map(({ id: side, noun }) => ({
           if (out.length) wrong.push(song.t + ': ' + out.join(' | '));
         }
         return wrong;
-      })()`);
+      })()`));
       assert.equal(await evaluate('document.querySelector(".watch .which").checkVisibility()'), true, `${name}: the way to the wheel`);
       assert.deepEqual(wrong.slice(0, 5), [], `${name}: ${wrong.length} songs with a line out of sight`);
       spins.push(await evaluate('document.querySelector(".player").getBoundingClientRect().toJSON().height'));
