@@ -12,7 +12,7 @@ STARS,Malaika Arora,Hello Hello,Pataakha,2018,Rekha Bhardwaj,Vishal Bhardwaj,Mal
 STARS,Katrina Kaif,Sheila Ki Jawani,Tees Maar Khan,2010,"Sunidhi Chauhan, Vishal Dadlani",Vishal-Shekhar,"Katrina Kaif, Akshay Kumar"
 STARS,Katrina Kaif,Chikni Chameli,Agneepath,2012,Shreya Ghoshal,Ajay-Atul,"Katrina Kaif, Hrithik Roshan, Sanjay Dutt"
 STARS,Katrina Kaif,Kala Chashma,Baar Baar Dekho,2016,"Amar Arshi, Badshah, Neha Kakkar",Prem-Hardeep,"Katrina Kaif, Sidharth Malhotra"
-STARS,Katrina Kaif,Kamli,Dhoom:3,2013,Sunidhi Chauhan,Pritam,"Katrina Kaif, Aamir Khan"
+STARS,Katrina Kaif,Kamli,Dhoom 3,2013,Sunidhi Chauhan,Pritam,"Katrina Kaif, Aamir Khan"
 STARS,Katrina Kaif,Swag Se Swagat,Tiger Zinda Hai,2017,"Vishal Dadlani, Neha Bhasin",Vishal-Shekhar,"Salman Khan, Katrina Kaif"
 STARS,Katrina Kaif,Mashallah,Ek Tha Tiger,2012,"Wajid, Shreya Ghoshal",Sajid-Wajid,"Salman Khan, Katrina Kaif"
 STARS,Katrina Kaif,Tera Hone Laga Hoon,Ajab Prem Ki Ghazab Kahani,2009,"Atif Aslam, Alisha Chinai",Pritam,"Ranbir Kapoor, Katrina Kaif"
@@ -102,7 +102,7 @@ STARS,Priyanka Chopra,Mujhse Shaadi Karogi,Mujhse Shaadi Karogi,2004,"Sonu Nigam
 STARS,Kareena Kapoor Khan,Fevicol Se,Dabangg 2,2012,"Wajid, Mamta Sharma",,"Kareena Kapoor Khan, Salman Khan"
 STARS,Kareena Kapoor Khan,Chammak Challo,Ra.One,2011,"Akon, Hamsika Iyer",Vishal-Shekhar,"Shah Rukh Khan, Kareena Kapoor Khan"
 STARS,Kareena Kapoor Khan,Mauja Hi Mauja,Jab We Met,2007,Mika Singh,Pritam,"Kareena Kapoor Khan, Shahid Kapoor"
-STARS,Kareena Kapoor Khan,Bole Chudiyan,Kabhi Khushi Kabhie Gham,2001,"Kavita Krishnamurthy, Alka Yagnik, Sonu Nigam, Udit Narayan, Amit Kumar",Jatin-Lalit,"Kareena Kapoor Khan, Hrithik Roshan, Shah Rukh Khan, Kajol, Amitabh Bachchan, Jaya Bachchan"
+STARS,Kareena Kapoor Khan,Bole Chudiyan,Kabhi Khushi Kabhie Gham...,2001,"Kavita Krishnamurthy, Alka Yagnik, Sonu Nigam, Udit Narayan, Amit Kumar",Jatin-Lalit,"Kareena Kapoor Khan, Hrithik Roshan, Shah Rukh Khan, Kajol, Amitabh Bachchan, Jaya Bachchan"
 STARS,Kareena Kapoor Khan,Yeh Ishq Hai,Jab We Met,2007,Shreya Ghoshal,Pritam,"Kareena Kapoor Khan, Shahid Kapoor"
 STARS,Kareena Kapoor Khan,Halkat Jawani,Heroine,2012,Sunidhi Chauhan,Salim-Sulaiman,Kareena Kapoor Khan
 STARS,Kareena Kapoor Khan,Tareefan,Veere Di Wedding,2018,Badshah,Qaran,"Kareena Kapoor Khan, Sonam Kapoor, Swara Bhasker, Shikha Talsania"
@@ -149,7 +149,7 @@ STARS,Urvashi Rautela,Tum Par Hum Hai Atke,Pagalpanti,2019,"Neha Kakkar, Mika Si
 STARS,Urvashi Rautela,Boond Boond,Hate Story IV,2018,"Jubin Nautiyal, Neeti Mohan",Arko,"Urvashi Rautela, Vivan Bhathena"
 STARS,Urvashi Rautela,Naam Hai Mera,Hate Story IV,2018,Neeti Mohan,Tanishk Bagchi,Urvashi Rautela
 STARS,Urvashi Rautela,Boss Party,Waltair Veerayya,2023,"Nakash Aziz, Devi Sri Prasad, Haripriya",Devi Sri Prasad,"Chiranjeevi, Urvashi Rautela"
-STARS,Mouni Roy,Gali Gali,K.G.F: Chapter 1,2018,Neha Kakkar,Tanishk Bagchi,"Mouni Roy, Yash"
+STARS,Mouni Roy,Gali Gali,KGF: Chapter 1,2018,Neha Kakkar,Tanishk Bagchi,"Mouni Roy, Yash"
 STARS,Mouni Roy,Nachna Aaonda Nahin,Tum Bin 2,2016,"Harrdy Sandhu, Neha Kakkar, Raftaar",Gourov-Roshin,"Mouni Roy, Neha Sharma, Aditya Seal, Aashim Gulati"
 STARS,Mouni Roy,Naino Ne Baandhi,Gold,2018,Yasser Desai,Arko,"Akshay Kumar, Mouni Roy"
 STARS,Mouni Roy,Monobina,Gold,2018,"Yasser Desai, Monali Thakur, Shashaa Tirupati, Farhad Bhiwandiwala",Tanishk Bagchi,"Akshay Kumar, Mouni Roy"
@@ -423,8 +423,8 @@ STARS,Dia Mirza,Dil Ko Tumse Pyaar Hua,Rehnaa Hai Terre Dil Mein,2001,Roop Kumar
 STARS,Dia Mirza,Kaise Main Kahoon Tujhse,Rehnaa Hai Terre Dil Mein,2001,Srinivas,Harris Jayaraj,"R. Madhavan, Dia Mirza"
 STARS,Dia Mirza,Bindiya Chamke Choodi Khanke,Tumko Na Bhool Paayenge,2002,"Sonu Nigam, Alka Yagnik",Daboo Malik,"Salman Khan, Dia Mirza"
 STARS,Dia Mirza,Yeh Bekhudi Deewangi,Tumko Na Bhool Paayenge,2002,Sonu Nigam,Sajid-Wajid,"Salman Khan, Dia Mirza"
-STARS,Dia Mirza,Bheed Mein Tanhai Mein,Tumsa Nahin Dekha,2004,"Udit Narayan, Shreya Ghoshal",Nadeem-Shravan,"Emraan Hashmi, Dia Mirza"
-STARS,Dia Mirza,Woh Humse Khafa Hain,Tumsa Nahin Dekha,2004,"Udit Narayan, Shreya Ghoshal",Nadeem-Shravan,"Emraan Hashmi, Dia Mirza"
+STARS,Dia Mirza,Bheed Mein Tanhai Mein,Tumsa Nahin Dekha: A Love Story,2004,"Udit Narayan, Shreya Ghoshal",Nadeem-Shravan,"Emraan Hashmi, Dia Mirza"
+STARS,Dia Mirza,Woh Humse Khafa Hain,Tumsa Nahin Dekha: A Love Story,2004,"Udit Narayan, Shreya Ghoshal",Nadeem-Shravan,"Emraan Hashmi, Dia Mirza"
 STARS,Dia Mirza,Chham Se,Dus,2005,"Sonu Nigam, Shaan, Babul Supriyo, Sunidhi Chauhan, Sapna Mukherjee",Vishal-Shekhar,"Sanjay Dutt, Suniel Shetty, Abhishek Bachchan, Zayed Khan, Shilpa Shetty, Dia Mirza"
 STARS,Dia Mirza,Naughty Naughty,Cash,2007,"Anushka Manchanda, Vishal Dadlani, Shekhar Ravjiani",Vishal-Shekhar,"Riteish Deshmukh, Zayed Khan, Esha Deol, Dia Mirza, Shamita Shetty"
 STARS,Evelyn Sharma,Sunny Sunny,Yaariyan,2014,"Yo Yo Honey Singh, Neha Kakkar",Yo Yo Honey Singh,"Himansh Kohli, Rakul Preet Singh, Evelyn Sharma, Nicole Faria"
@@ -633,7 +633,6 @@ STARS,Mallika Sherawat,Appy Budday,Kismat Love Paisa Dilli,2012,"Mika Singh, Sun
 STARS,Tamannaah Bhatia,Veerey Di Wedding,Entertainment,2014,Mika Singh,Sachin-Jigar,"Akshay Kumar, Tamannaah Bhatia"
 STARS,Tamannaah Bhatia,Piya Ke Bazaar Mein,Humshakals,2014,"Himesh Reshammiya, Palak Muchhal, Keerthi Sagathia",Himesh Reshammiya,"Saif Ali Khan, Tamannaah Bhatia, Bipasha Basu"
 STARS,Jacqueline Fernandez,Aapka Kya Hoga Janabe Ali,Housefull,2010,"Mika Singh, Sunidhi Chauhan, Sajid Khan",Sajid-Wajid,"Akshay Kumar, Jacqueline Fernandez, Riteish Deshmukh, Arjun Rampal"
-STARS,Jacqueline Fernandez,Yaar Na Miley,Kick,2014,"Yo Yo Honey Singh, Jasmine Sandlas",Yo Yo Honey Singh,"Salman Khan, Jacqueline Fernandez"
 STARS,Kareena Kapoor Khan,You Are My Soniya,Kabhi Khushi Kabhie Gham...,2001,"Sonu Nigam, Alka Yagnik",Sandesh Shandilya,"Hrithik Roshan, Kareena Kapoor Khan"
 STARS,Nushrratt Bharuccha,Subah Subah,Sonu Ke Titu Ki Sweety,2018,"Arijit Singh, Prakriti Kakar",Amaal Mallik,"Kartik Aaryan, Nushrratt Bharuccha, Sunny Singh"
 STARS,Nushrratt Bharuccha,Ik Mulaqaat,Dream Girl,2019,"Altamash Faridi, Palak Muchhal",,"Ayushmann Khurrana, Nushrratt Bharuccha"
@@ -658,8 +657,8 @@ STARS,Aishwarya Rai Bachchan,Aankhon Ki Gustakhiyan,Hum Dil De Chuke Sanam,1999,
 STARS,Aishwarya Rai Bachchan,Chand Chupa Badal Mein,Hum Dil De Chuke Sanam,1999,"Udit Narayan, Alka Yagnik",Ismail Darbar,"Salman Khan, Aishwarya Rai Bachchan"
 STARS,Aishwarya Rai Bachchan,Bairi Piya,Devdas,2002,"Udit Narayan, Shreya Ghoshal",Ismail Darbar,"Shah Rukh Khan, Aishwarya Rai Bachchan"
 STARS,Sushmita Sen,Gori Gori,Main Hoon Na,2004,"KK, Shreya Ghoshal, Sunidhi Chauhan, Anu Malik",Anu Malik,"Shah Rukh Khan, Sushmita Sen, Zayed Khan, Amrita Rao"
-STARS,Sushmita Sen,Ishq Sona Hai,Biwi No. 1,1999,"Shankar Mahadevan, Hema Sardesai",Anu Malik,"Salman Khan, Sushmita Sen"
-STARS,Sushmita Sen,Biwi No 1,Biwi No. 1,1999,"Abhijeet, Poornima",Anu Malik,"Salman Khan, Sushmita Sen"
+STARS,Sushmita Sen,Ishq Sona Hai,Biwi No.1,1999,"Shankar Mahadevan, Hema Sardesai",Anu Malik,"Salman Khan, Sushmita Sen"
+STARS,Sushmita Sen,Biwi No 1,Biwi No.1,1999,"Abhijeet, Poornima",Anu Malik,"Salman Khan, Sushmita Sen"
 STARS,Sushmita Sen,Jaadu Bhari Aankhon Wali Suno,Dastak,1996,Udit Narayan,Rajesh Roshan,"Mukul Dev, Sushmita Sen"
 STARS,Sushmita Sen,Hai Udd Gayi Re Neend,Kyo Kii... Main Jhuth Nahin Bolta,2001,"Sonu Nigam, Anuradha Sriram",Anand Raj Anand,"Govinda, Sushmita Sen"
 STARS,Sushmita Sen,Yeh Hawayein,Bas Itna Sa Khwaab Hai,2001,"Shaan, Alka Yagnik",Aadesh Shrivastava,"Abhishek Bachchan, Sushmita Sen"
@@ -719,8 +718,8 @@ STARS,Sai Pallavi,Vachinde,Fidaa,2017,"Madhu Priya, Ram Miriyala",Shakthikanth K
 STARS,Sai Pallavi,Evo Evo Kalale,Love Story,2021,"Jonita Gandhi, Nakul Abhyankar",Pawan Ch,"Naga Chaitanya, Sai Pallavi"
 STARS,Sai Pallavi,Saranga Dariya,Love Story,2021,Mangli,Pawan Ch,Sai Pallavi
 STARS,Sai Pallavi,Rockaankuthu,Premam,2015,"Anirudh Ravichander, Vijay Yesudas",Rajesh Murugesan,"Nivin Pauly, Sai Pallavi"
-STARS,Sai Pallavi,Yevandoi Nani Garu,MCA,2017,"Divya Kumar, Shravana Bhargavi",Devi Sri Prasad,"Nani, Sai Pallavi"
-STARS,Sai Pallavi,Family Party,MCA,2017,Jaspreet Jasz,Devi Sri Prasad,"Nani, Sai Pallavi, Bhumika Chawla"
+STARS,Sai Pallavi,Yevandoi Nani Garu,Middle Class Abbayi,2017,"Divya Kumar, Shravana Bhargavi",Devi Sri Prasad,"Nani, Sai Pallavi"
+STARS,Sai Pallavi,Family Party,Middle Class Abbayi,2017,Jaspreet Jasz,Devi Sri Prasad,"Nani, Sai Pallavi, Bhumika Chawla"
 STARS,Tamannaah Bhatia,Achacho,Aranmanai 4,2024,Kharesma Ravichandran,Hiphop Tamizha,"Tamannaah Bhatia, Raashii Khanna"
 STARS,Tamannaah Bhatia,Dillaku Dillaku,Racha,2012,"Tippu, Geetha Madhuri",Mani Sharma,"Ram Charan, Tamannaah Bhatia"
 STARS,Tamannaah Bhatia,Thanjavoor Jillakkari,Sura,2010,"Hemachandra, Saindhavi",,"Vijay, Tamannaah Bhatia"
@@ -804,8 +803,8 @@ STARS,Kajol,Mehndi Laga Ke Rakhna,Dilwale Dulhania Le Jayenge,1995,"Lata Mangesh
 STARS,Kajol,Kuch Kuch Hota Hai,Kuch Kuch Hota Hai,1998,"Udit Narayan, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Kajol, Rani Mukerji"
 STARS,Kajol,Ladki Badi Anjani Hai,Kuch Kuch Hota Hai,1998,"Kumar Sanu, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Kajol"
 STARS,Kajol,Saajanji Ghar Aaye,Kuch Kuch Hota Hai,1998,"Kumar Sanu, Alka Yagnik, Kavita Krishnamurthy",Jatin-Lalit,"Salman Khan, Kajol, Shah Rukh Khan"
-STARS,Kajol,Bole Chudiyan,Kabhi Khushi Kabhie Gham,2001,"Amit Kumar, Sonu Nigam, Alka Yagnik, Udit Narayan, Kavita Krishnamurthy",Jatin-Lalit,"Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Kapoor Khan"
-STARS,Kajol,Suraj Hua Maddham,Kabhi Khushi Kabhie Gham,2001,"Sonu Nigam, Alka Yagnik",Sandesh Shandilya,"Shah Rukh Khan, Kajol"
+STARS,Kajol,Bole Chudiyan,Kabhi Khushi Kabhie Gham...,2001,"Amit Kumar, Sonu Nigam, Alka Yagnik, Udit Narayan, Kavita Krishnamurthy",Jatin-Lalit,"Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Kapoor Khan"
+STARS,Kajol,Suraj Hua Maddham,Kabhi Khushi Kabhie Gham...,2001,"Sonu Nigam, Alka Yagnik",Sandesh Shandilya,"Shah Rukh Khan, Kajol"
 STARS,Rani Mukerji,Kuch Kuch Hota Hai,Kuch Kuch Hota Hai,1998,"Udit Narayan, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Rani Mukerji, Kajol"
 STARS,Rani Mukerji,Chori Chori Chupke Chupke,Chori Chori Chupke Chupke,2001,"Alka Yagnik, Babul Supriyo",Anu Malik,"Salman Khan, Rani Mukerji, Preity Zinta"
 STARS,Rani Mukerji,Hum Tum,Hum Tum,2004,"Alka Yagnik, Babul Supriyo",Jatin-Lalit,"Saif Ali Khan, Rani Mukerji"
@@ -950,7 +949,7 @@ STARS,Ileana D'Cruz,Dole Dole,Pokiri,2006,Suchitra,Mani Sharma,"Mahesh Babu, Ile
 STARS,Ileana D'Cruz,Gala Gala,Pokiri,2006,Nihal,Mani Sharma,"Mahesh Babu, Ileana D'Cruz"
 STARS,Ileana D'Cruz,Asku Laska,Nanban,2012,"Vijay Prakash, Chinmayi, SuVi",Harris Jayaraj,"Vijay, Ileana D'Cruz"
 STARS,Kajol,Mere Khwabon Mein,Dilwale Dulhania Le Jayenge,1995,Lata Mangeshkar,Jatin–Lalit,Kajol
-STARS,Kajol,Yeh Ladka Hai Allah,Kabhi Khushi Kabhie Gham,2001,"Udit Narayan, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Kajol"
+STARS,Kajol,Yeh Ladka Hai Allah,Kabhi Khushi Kabhie Gham...,2001,"Udit Narayan, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Kajol"
 STARS,Kajol,Gerua,Dilwale,2015,"Arijit Singh, Antara Mitra",Pritam,"Shah Rukh Khan, Kajol"
 STARS,Kajol,Chand Sifarish,Fanaa,2006,"Shaan, Kailash Kher",Jatin-Lalit,"Aamir Khan, Kajol"
 STARS,Kajol,Mere Haath Mein,Fanaa,2006,"Sonu Nigam, Sunidhi Chauhan, Aamir Khan, Kajol",Jatin-Lalit,"Aamir Khan, Kajol"
@@ -960,7 +959,7 @@ STARS,Rani Mukerji,Chupke Se,Saathiya,2002,"Sadhana Sargam, Murtuza Khan, Qadir 
 STARS,Rani Mukerji,Tauba Tumhare Yeh Ishaare,Chalte Chalte,2003,"Abhijeet, Alka Yagnik",Jatin-Lalit,"Shah Rukh Khan, Rani Mukerji"
 STARS,Rani Mukerji,Aga Bai,Aiyyaa,2012,"Shalmali Kholgade, Monali Thakur",Amit Trivedi,"Rani Mukerji, Prithviraj Sukumaran"
 STARS,Rani Mukerji,Kabhi Alvida Naa Kehna,Kabhi Alvida Naa Kehna,2006,"Sonu Nigam, Alka Yagnik",Shankar-Ehsaan-Loy,"Shah Rukh Khan, Rani Mukerji"
-STARS,Rani Mukerji,Shava Shava,Kabhi Khushi Kabhie Gham,2001,"Sudesh Bhosle, Alka Yagnik, Sunidhi Chauhan, Amitabh Bachchan, Aadesh Shrivastava, Udit Narayan",Aadesh Shrivastava,"Amitabh Bachchan, Shah Rukh Khan, Rani Mukerji, Jaya Bachchan"
+STARS,Rani Mukerji,Shava Shava,Kabhi Khushi Kabhie Gham...,2001,"Sudesh Bhosle, Alka Yagnik, Sunidhi Chauhan, Amitabh Bachchan, Aadesh Shrivastava, Udit Narayan",Aadesh Shrivastava,"Amitabh Bachchan, Shah Rukh Khan, Rani Mukerji, Jaya Bachchan"
 STARS,Preity Zinta,Koi Kahe Kehta Rahe,Dil Chahta Hai,2001,"Shankar Mahadevan, Shaan, KK",Shankar-Ehsaan-Loy,"Aamir Khan, Saif Ali Khan, Akshaye Khanna, Preity Zinta, Sonali Kulkarni"
 STARS,Preity Zinta,Where's The Party Tonight,Kabhi Alvida Naa Kehna,2006,"Joi Barua, Shankar Mahadevan, Shaan, Vasundhara Das",Shankar-Ehsaan-Loy,"John Abraham, Preity Zinta, Abhishek Bachchan, Kirron Kher"
 STARS,Preity Zinta,Bumbro,Mission Kashmir,2000,"Shankar Mahadevan, Jaspinder Narula, Sunidhi Chauhan",Shankar-Ehsaan-Loy,"Hrithik Roshan, Preity Zinta"
@@ -985,9 +984,9 @@ STARS,Karisma Kapoor,Aaye Ho Meri Zindagi Mein,Raja Hindustani,1996,Udit Narayan
 STARS,Karisma Kapoor,Sexy Sexy Mujhe Log Bole,Khuddar,1994,"Alisha Chinai, Anu Malik",Anu Malik,"Govinda, Karisma Kapoor"
 STARS,Karisma Kapoor,Yaara O Yaara,Jeet,1996,"Vinod Rathod, Alka Yagnik",Nadeem-Shravan,"Sunny Deol, Karisma Kapoor"
 STARS,Shilpa Shetty,Kitaben Bahut Si,Baazigar,1993,"Asha Bhosle, Vinod Rathod",Anu Malik,"Shah Rukh Khan, Shilpa Shetty"
-STARS,Shilpa Shetty,Hum Tumko Nigahon Mein,Garv,2004,"Udit Narayan, Shreya Ghoshal",Sajid-Wajid,"Salman Khan, Shilpa Shetty"
+STARS,Shilpa Shetty,Hum Tumko Nigahon Mein,Garv: Pride & Honour,2004,"Udit Narayan, Shreya Ghoshal",Sajid-Wajid,"Salman Khan, Shilpa Shetty"
 STARS,Sushmita Sen,Laga Laga Laga Re,Maine Pyaar Kyun Kiya?,2005,"Alka Yagnik, Kamaal Khan, Shaan",Himesh Reshammiya,"Salman Khan, Sushmita Sen, Katrina Kaif, Sohail Khan"
-STARS,Sushmita Sen,Chori Chori,Biwi No. 1,1999,"Abhijeet, Kavita Krishnamurthy",Anu Malik,"Salman Khan, Sushmita Sen"
+STARS,Sushmita Sen,Chori Chori,Biwi No.1,1999,"Abhijeet, Kavita Krishnamurthy",Anu Malik,"Salman Khan, Sushmita Sen"
 STARS,Sushmita Sen,Kuch Kasmein,Aankhein,2002,"Sonu Nigam, Alka Yagnik",Aadesh Shrivastava,"Arjun Rampal, Sushmita Sen"
 STARS,Raveena Tandon,Yeh Raat,Aks,2001,Anupama,Anu Malik,Raveena Tandon
 STARS,Raveena Tandon,Hum Bhi Hain Josh Mein,Ziddi,1997,"Hariharan, Alka Yagnik",Dilip Sen-Sameer Sen,"Sunny Deol, Raveena Tandon"
@@ -1648,7 +1647,6 @@ STARS,Wamiqa Gabbi,Prahaar (Title Track),Prahaar: The Untold Story of Ujjwal Nik
 STARS,Anupama Parameswaran,Oorudisi,Bhogi,2026,"Anupama, Bheems Ceciroleo",Bheems Ceciroleo,"Anupama Parameswaran, Sharwanand, Anupama Parameshwaran, Dimple Hayathi"
 STARS,Madhuri Dixit,Khol Pinjara,Maa Behen,2026,"Pooja Tiwari, Akashdeep Sengupta",Akashdeep Sengupta,"Madhuri Dixit, Triptii Dimri, Dharna Durga"
 STARS,Triptii Dimri,Khol Pinjara,Maa Behen,2026,"Pooja Tiwari, Akashdeep Sengupta",Akashdeep Sengupta,"Madhuri Dixit, Triptii Dimri, Dharna Durga"
-STARS,Sai Pallavi,Yemaindho Theliyadu Naaku,MCA,2017,Karthik,,Sai Pallavi
 STARS,Keerthy Suresh,Rise of Savithiri,Sathyavan Savithiri,2026,Venkat Prabhu,Sam C. S.,"Keerthy Suresh, Mysskin"
 STARS,Huma Qureshi,Bambai Bambai,Baby Do Die Do,2026,Arjun Iyer,Arjun Iyer,Huma Qureshi
 STARS,Nithya Menen,Saahiba,Mr & Mrs Grey,2026,Rohan Pradhan,,Nithya Menen
@@ -3944,7 +3942,7 @@ STARS,Priyanka Chopra,Teri Dulhan Sajaoongi,Barsaat,2005,Alka Yagnik,,"Priyanka 
 STARS,Bipasha Basu,Teri Dulhan Sajaoongi,Barsaat,2005,Alka Yagnik,,"Priyanka Chopra, Bipasha Basu, Bobby Deol"
 STARS,Sonakshi Sinha,Fevicol Se,Dabangg 2,2012,"Wajid, Mamta Sharma",,"Kareena Kapoor Khan, Sonakshi Sinha, Salman Khan"
 STARS,Madhuri Dixit,Taaron Ka Chamakta,Hum Tumhare Hain Sanam,2002,"Udit Narayan, Bali Brahmabhatt",Nadeem-Shravan,"Madhuri Dixit, Salman Khan"
-STARS,Katrina Kaif,Malang,Dhoom:3,2013,"Siddharth Mahadevan, Shilpa Rao",Pritam,"Katrina Kaif, Aamir Khan"
+STARS,Katrina Kaif,Malang,Dhoom 3,2013,"Siddharth Mahadevan, Shilpa Rao",Pritam,"Katrina Kaif, Aamir Khan"
 STARS,Priyanka Chopra,Rab Kare Tujhko Bhi,Mujhse Shaadi Karogi,2004,"Udit Narayan, Alka Yagnik",Sajid–Wajid,"Priyanka Chopra, Salman Khan"
 STARS,Ameesha Patel,Tere Ishq Mein Pagal Ho Gaya,Humko Tumse Pyaar Hai,2006,"Udit Narayan, Alka Yagnik, Sapna Awasthi",Anand Raaj Anand,"Ameesha Patel, Arjun Rampal"
 STARS,Bipasha Basu,O Soniya,Ishq Hai Tumse,2004,"Alka Yagnik, Udit Narayan",,"Bipasha Basu, Dino Morea"
@@ -4107,7 +4105,7 @@ STARS,Katrina Kaif,Meherbaan,Bang Bang!,2014,"Ash King, Shilpa Rao, Shekhar Ravj
 STARS,Kareena Kapoor Khan,Mujhse Dosti Karoge!,Mujhse Dosti Karoge!,2002,"Alka Yagnik, Asha Bhosle, Udit Narayan",,"Kareena Kapoor Khan, Rani Mukerji, Hrithik Roshan, Kareena Kapoor"
 STARS,Rani Mukerji,Mujhse Dosti Karoge!,Mujhse Dosti Karoge!,2002,"Alka Yagnik, Asha Bhosle, Udit Narayan",,"Kareena Kapoor Khan, Rani Mukerji, Hrithik Roshan, Kareena Kapoor"
 STARS,Sushmita Sen,Laga Laga Re,Maine Pyaar Kyun Kiya?,2005,"Alka Yagnik, Kamal Khan",,Sushmita Sen
-STARS,Kareena Kapoor Khan,Deewana Hai Dekho,Kabhi Khushi Kabhie Gham,2001,"Alka Yagnik, Sonu Nigam, Kareena Kapoor",Sandesh Shandilya,Kareena Kapoor Khan
+STARS,Kareena Kapoor Khan,Deewana Hai Dekho,Kabhi Khushi Kabhie Gham...,2001,"Alka Yagnik, Sonu Nigam, Kareena Kapoor",Sandesh Shandilya,Kareena Kapoor Khan
 STARS,Rani Mukerji,Ab To Forever,Ta Ra Rum Pum,2007,"K.K., Vishal Dadlani, Shreya Ghoshal",,"Rani Mukerji, Saif Ali Khan"
 STARS,Priyanka Chopra,Talatum Talatum,Aitraaz,2004,"Alka Yagnik, Jayesh Gandhi, Udit Narayan",Himesh Reshammiya,"Priyanka Chopra, Kareena Kapoor Khan, Akshay Kumar, Kareena Kapoor"
 STARS,Kareena Kapoor Khan,Talatum Talatum,Aitraaz,2004,"Alka Yagnik, Jayesh Gandhi, Udit Narayan",Himesh Reshammiya,"Priyanka Chopra, Kareena Kapoor Khan, Akshay Kumar, Kareena Kapoor"
@@ -4132,9 +4130,9 @@ STARS,Alia Bhatt,Locha-E-Ulfat,2 States,2014,Benny Dayal,,"Alia Bhatt, Arjun Kap
 STARS,Prachi Desai,"I, Me Aur Main","I, Me Aur Main",2013,"Neeraj Shreedhar, Anushka Manchanda",Sachin–Jigar,"Prachi Desai, Chitrangda Singh, John Abraham"
 STARS,Chitrangda Singh,"I, Me Aur Main","I, Me Aur Main",2013,"Neeraj Shreedhar, Anushka Manchanda",Sachin–Jigar,"Prachi Desai, Chitrangda Singh, John Abraham"
 STARS,Rani Mukerji,Ta Ra Rum Pum,Ta Ra Rum Pum,2007,"Shaan, Mahalakshmi Iyer, Sneha, Shravan",,"Rani Mukerji, Saif Ali Khan"
-STARS,Kajol,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
-STARS,Rani Mukerji,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
-STARS,Kareena Kapoor Khan,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
+STARS,Kajol,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham...,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
+STARS,Rani Mukerji,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham...,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
+STARS,Kareena Kapoor Khan,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham...,2001,Lata Mangeshkar,Jatin–Lalit,"Kajol, Rani Mukerji, Kareena Kapoor Khan, Amitabh Bachchan, Jaya Bachchan, Shah Rukh Khan, Hrithik Roshan"
 STARS,Jacqueline Fernandez,Sapna Jahan,Brothers,2015,"Sonu Nigam, Neeti Mohan",Ajay–Atul,"Jacqueline Fernandez, Akshay Kumar"
 STARS,Preity Zinta,Mannata Ve,Heroes,2008,"Sonu Nigam, Kavita Krishnamurthy",,"Preity Zinta, Salman Khan"
 STARS,Kangana Ranaut,Katto Gilehri,Miley Naa Miley Hum,2011,"Daler Mehndi, Mamta Sharma",Sajid–Wajid,"Kangana Ranaut, Chirag Paswan"
@@ -4357,7 +4355,7 @@ STARS,Katrina Kaif,Mere Brother Ki Dulhan,Mere Brother Ki Dulhan,2011,"KK, Krish
 STARS,Ameesha Patel,Life Ban Jayegi,Humraaz,2002,"Sonu Nigam, Jaspinder Narula",,"Ameesha Patel, Bobby Deol, Akshaye Khanna"
 STARS,Bipasha Basu,Naam,Creature 3D,2014,Tulsi Kumar,,Bipasha Basu
 STARS,Alia Bhatt,Shaam,Shaandaar,2015,,Amit Trivedi,"Alia Bhatt, Shahid Kapoor"
-STARS,Katrina Kaif,Tu Hi Junoon,Dhoom:3,2013,Mohit Chauhan,Pritam,"Katrina Kaif, Aamir Khan"
+STARS,Katrina Kaif,Tu Hi Junoon,Dhoom 3,2013,Mohit Chauhan,Pritam,"Katrina Kaif, Aamir Khan"
 STARS,Shilpa Shetty,Taaron Ko Mohabbat Amber Se,Shaadi Karke Phas Gaya Yaar,2006,"Alka Yagnik, Udit Narayan",Daboo Malik,"Shilpa Shetty, Salman Khan"
 STARS,Katrina Kaif,Khwab Dekhe,Race,2008,"Pritam, Neeraj Shridhar, Monali Thakur",,"Katrina Kaif, Saif Ali Khan"
 STARS,Ameesha Patel,Kaise Tumhe,Humko Tumse Pyaar Hai,2006,Alka Yagnik,Anand Raaj Anand,"Ameesha Patel, Bobby Deol"
@@ -4751,7 +4749,7 @@ STARS,Jacqueline Fernandez,Phir Mohabbat,Murder 2,2011,"Mohammed Irfan, Arijit S
 STARS,Priyanka Chopra,Gajanana,Bajirao Mastani,2015,Sukhwinder Singh,Shreyas Puranik,"Priyanka Chopra, Deepika Padukone, Ranveer Singh"
 STARS,Deepika Padukone,Gajanana,Bajirao Mastani,2015,Sukhwinder Singh,Shreyas Puranik,"Priyanka Chopra, Deepika Padukone, Ranveer Singh"
 STARS,Neeru Bajwa,Mel Karade Rabba (Title Track),Mel Karade Rabba,2010,,,"Neeru Bajwa, Jimmy Sheirgill, Gippy Grewal"
-STARS,Kangana Ranaut,Tu Jo Nahin,Woh Lamhe,2006,Glenn John,,Kangana Ranaut
+STARS,Kangana Ranaut,Tu Jo Nahin,Woh Lamhe...,2006,Glenn John,,Kangana Ranaut
 STARS,Sonakshi Sinha,Let's Celebrate,Tevar,2015,Imran Khan,Imran Khan,"Sonakshi Sinha, Arjun Kapoor"
 STARS,Sushmita Sen,Chilman Uthegi Nahin,Kisna: The Warrior Poet,2005,"Alka Yagnik, Hariharan, Ayesha Darbar, S. P. Sailaja, Kailash Kher, Rakesh Pandit",Ismail Darbar,Sushmita Sen
 STARS,Urmila Matondkar,Tandoori Nights,Karzzzz,2008,"Himesh Reshammiya, Sunidhi Chauhan",,"Urmila Matondkar, Himesh Reshammiya"
@@ -5017,7 +5015,7 @@ STARS,Kangana Ranaut,Aashiyaana,Fashion,2008,Salim Merchant,Salim–Sulaiman,"Pr
 STARS,Sonam Kapoor,Dilli-6,Delhi-6,2009,"Blaaze, Benny Dayal, Tanvi Shah, Viviane Chaix, Claire",A. R. Rahman,"Sonam Kapoor, Abhishek Bachchan"
 STARS,Kareena Kapoor Khan,Golmaal 3 (Title Track),Golmaal 3,2010,"K.K., Anushka Manchanda, Monali Thakur",,"Kareena Kapoor Khan, Ajay Devgn, Arshad Warsi, Kareena Kapoor, Shreyas Talpade"
 STARS,Shraddha Kapoor,Udja Re,Rock On 2,2016,Shraddha Kapoor,Shankar–Ehsaan–Loy,Shraddha Kapoor
-STARS,Kangana Ranaut,Gud Naal Ishq Mitha,I Love NY,2015,Tochi Raina,,"Kangana Ranaut, Sunny Deol"
+STARS,Kangana Ranaut,Gud Naal Ishq Mitha,I Love New Year,2015,Tochi Raina,,"Kangana Ranaut, Sunny Deol"
 STARS,Neha Dhupia,Bhula Diya,Dus Kahaniyaan,2007,Anand Raj Anand,Anand Raj Anand,"Neha Dhupia, Dia Mirza, Manoj Bajpayee, Sudhanshu Pandey, Diya Mirza, Neha Oberoi"
 STARS,Dia Mirza,Bhula Diya,Dus Kahaniyaan,2007,Anand Raj Anand,Anand Raj Anand,"Neha Dhupia, Dia Mirza, Manoj Bajpayee, Sudhanshu Pandey, Diya Mirza, Neha Oberoi"
 STARS,Alia Bhatt,Raitaa Phailgaya,Shaandaar,2015,"Amit Trivedi, Divya Kumar",Amit Trivedi,"Alia Bhatt, Shahid Kapoor"
@@ -5493,7 +5491,7 @@ STARS,Kangana Ranaut,Rangrez,Tanu Weds Manu,2011,Krsna Solo,"Krsna Solo, except 
 STARS,Amrita Rao,Jhooth Boliya,Jolly LLB,2013,Kamal Khan,,"Amrita Rao, Arshad Warsi, Boman Irani"
 STARS,Katrina Kaif,Badey Dilwala,Tees Maar Khan,2010,"Shreya Ghoshal, Sukhwinder Singh",Vishal–Shekhar,"Katrina Kaif, Akshay Kumar"
 STARS,Pooja Hegde,The Shimmer Of Sindhu,Mohenjo Daro,2016,"Keba Jeremiah, Kareem Kamalakar",A. R. Rahman,"Pooja Hegde, Hrithik Roshan"
-STARS,Kangana Ranaut,Aao Na,I Love NY,2015,"Sonu Nigam, Tulsi Kumar",Pritam,"Kangana Ranaut, Sunny Deol"
+STARS,Kangana Ranaut,Aao Na,I Love New Year,2015,"Sonu Nigam, Tulsi Kumar",Pritam,"Kangana Ranaut, Sunny Deol"
 STARS,Yami Gautam,Total Siyapaa (Title Track),Total Siyapaa,2014,Ali Zafar,,"Yami Gautam, Ali Zafar, Anupam Kher, Kirron Kher"
 STARS,Aishwarya Rai Bachchan,Khilli Re,Raavan,2010,Reena Bhardwaj,A. R. Rahman,"Aishwarya Rai Bachchan, Vikram"
 STARS,Shilpa Shetty,Tu Mere Type Ka Nahi Hai,Dishkiyaoon,2014,"Kunal Ganjawala, Bonnie Chakraborty, Gayatri Iyer",White Noise Productions,"Shilpa Shetty, Harman Baweja"
@@ -5643,7 +5641,7 @@ STARS,Ashwini Bhave,Payal Utaar Doongi,Mohabbat Ki Arzoo,1994,Ila Arun,,Ashwini 
 STARS,Sunny Leone,Gippa Gippa,Trimukha,2026,"Mukesh Gundelly, Sahithi Chaganti",Vinod Yajamanya,"Sunny Leone, Yogesh Kalle"
 STARS,Sanjana Sanghi,Mera Naam Kizzie,Dil Bechara,2020,"Aditya Narayan, Poorvi Koutish",A. R. Rahman,"Sanjana Sanghi, Sushant Singh Rajput"
 STARS,Reena Roy,Inteqaam Loonga Apni Bauji Se,Main Intequam Loonga,1982,,Laxmikant-Pyarelal,"Reena Roy, Dharmendra"
-STARS,Amrita Singh,Teri Na Na Na,CID,1990,"Kumar Sanu, Alka Yagnik",Kalyanji-Anandji,"Amrita Singh, Vinod Khanna"
+STARS,Amrita Singh,Teri Na Na Na,C.I.D.,1990,"Kumar Sanu, Alka Yagnik",Kalyanji-Anandji,"Amrita Singh, Vinod Khanna"
 STARS,Richa Chadha,Mohe Aaye Na Jag Se Laaj,Cabaret,2019,Neeti Mohan,Kaustav Narayan Niyogi,"Richa Chadha, Richa Chadda, Gulshan Devaiah"
 STARS,Anupama Parameswaran,Azhagana Raniye,Lockdown,2025,Ravi G,N.R. Raghunanthan,Anupama Parameswaran
 STARS,Shilpa Shirodkar,Tu Mere Dil Mein,Pehchaan,1993,Abhijeet,Anand Milind,Shilpa Shirodkar
@@ -5747,7 +5745,6 @@ STARS,Poonam Dhillon,Ek Baat Hai,Zamana,1985,"Kishore Kumar, Asha Bhosle",Usha K
 STARS,Twinkle Khanna,Utra Na Dil Mein Koi,Uff! Yeh Mohabbat,1997,Kumar Sanu,Nikhil-Vinay,Twinkle Khanna
 STARS,Richa Chadha,Tera Ishq Satave,Shakeela,2020,"Khushboo Grewal, Meet Bros",Meet Bros,"Richa Chadha, Richa Chadda"
 STARS,Priya Gill,Mitwa Re,Sham Ghansham,1998,"Kumar Sanu, Alka Yagnik",,Priya Gill
-STARS,Smita Patil,Janam Janam Ka Saath Hai,Bheegi Palkein,1982,Lata Mangeshkar,,"Smita Patil, Raj Babbar"
 STARS,Meenakshi Chaudhary,Basthi Pogaru,Ichata Vahanamulu Niluparadu,2021,"RollRida, Mohana Bhogaraju",Praveen Lakkaraju,"Meenakshi Chaudhary, Sushanth"
 STARS,Hina Khan,Tere Sath,Wishlist,2020,,,Hina Khan
 STARS,Asha Parekh,Tukde Hai Mere Dil Ke,Mere Sanam,1965,Mohammed Rafi,O. P. Nayyar,Asha Parekh
@@ -6370,7 +6367,7 @@ STARS,Shalini Pandey,Emitemito,Arjun Reddy,2017,Alphons Joseph,,"Shalini Pandey,
 STARS,Smita Patil,Jab Tak Maine Samjha,Bheegi Palkein,1982,Kishore Kumar,,"Smita Patil, Raj Babbar"
 STARS,Madhoo,Dil Tujhe Main Dunga,Zulm-O-Sitam,1998,Udit Narayan,Aadesh Shrivastava,"Madhoo, Arjun"
 STARS,Neha Dhupia,Namami Shamishan,Maximum,2012,Bandini Sharma,Daniel B George,"Neha Dhupia, Sonu Sood"
-STARS,Hema Malini,Maar Doongi Chakkoo,Sapno Ka Saudagar,1968,Sharda,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
+STARS,Hema Malini,Maar Doongi Chakkoo,Sapnon Ka Saudagar,1968,Sharda,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
 STARS,Hema Malini,Aa Ja Dikhaoon Tujhe Jannat,Lal Patthar,1971,Asha Bhosle,Shankar–Jaikishan,"Hema Malini, Raaj Kumar"
 STARS,Ayesha Jhulka,Kitni Sardi Pad Gayi,Dil Ki Baazi,1993,"Udit Narayan, Alka Yagnik",Raamlaxman,"Ayesha Jhulka, Akshay Kumar"
 STARS,Padmini Kolhapure,Aaya Shabab Aaya,Hum Hain Lajawab,1984,Lata Mangeshkar,,Padmini Kolhapure
@@ -6504,7 +6501,6 @@ STARS,Helen,Kali Kali Sari,Upaasna,1971,"Mahendra Kapoor, Mukri, }",Kalyanji Ana
 STARS,Mumtaz,Kali Kali Sari,Upaasna,1971,"Mahendra Kapoor, Mukri, }",Kalyanji Anandji,"Helen, Mumtaz"
 STARS,Tania,Jannat,Single,2023,"B Praak, Ammy Virk",,Tania
 STARS,Poonam Dhillon,Galyat Sakhali Sonyachi,Zamana,1985,,Usha Khanna,"Poonam Dhillon, Rishi Kapoor"
-STARS,Tina Munim,Kya Yahi Pyar Hai,Rocky,1981,"Kishore Kumar, Lata Mangeshkar",Rahul Dev Burman,"Tina Munim, Sanjay Dutt"
 STARS,Sargun Mehta,Qismat (Title Track),Qismat,2018,"Ammy Virk, B Praak",,"Sargun Mehta, Ammy Virk"
 STARS,Ramya Krishnan,Ellide Baalina Janapada,Sneha,2000,K. J. Yesudas,V. Ravichandran,Ramya Krishnan
 STARS,Neetu Singh,Tere Dil Se Teri Mehfil Se,Raaj Mahal,1982,"Hemlata, Asha Bhosle",Kalyanji Anandji,"Neetu Singh, Vinod Khanna"
@@ -6617,7 +6613,7 @@ STARS,Zeenat Aman,Maarein Ge Ya Mar Jaayenge,Pukar,1983,"Asha Bhosle, R. D. Burm
 STARS,Asha Parekh,Bahiya Dharke Lipta,Rakhi Aur Hathkadi,1972,Asha Bhosle,,Asha Parekh
 STARS,Parveen Babi,Aapne Farz Nibhaya Hai,Chalta Purza,1977,,R. D. Burman,"Parveen Babi, Rajesh Khanna"
 STARS,Hema Malini,Zalzala,Ram Tera Desh,1984,,,Hema Malini
-STARS,Reena Roy,Kya Baat Hai Kya Baat Hai,Laxmi,1982,,,Reena Roy
+STARS,Reena Roy,Kya Baat Hai Kya Baat Hai,Lakshmi,1982,,,Reena Roy
 STARS,Mandakini,Jaan Ki Yeh Baazi,Aakhri Baazi,1989,Amit Kumar,Anu Malik,Mandakini
 STARS,Sridevi,Disco 84,Inquilaab,1984,Kishore Kumar,Laxmikant–Pyarelal,"Sridevi, Amitabh Bachchan"
 STARS,Helen,Gumnaam Hai Koi Badnaam Hai Koi,Gumnaam,1965,Lata Mangeshkar,Shankar–Jaikishan,"Helen, Manoj Kumar, Nanda, Pran"
@@ -6890,7 +6886,7 @@ STARS,Parveen Babi,Ek Se Badhkar Ek,Jawaani Jaaneman,2020,,,Parveen Babi
 STARS,Ashwini Bhave,Kuch Is Tarah,Bhairavi,1996,"Udit Narayan, Kavita Krishnamurthy, Bhairavi",Laxmikant-Pyarelal,Ashwini Bhave
 STARS,Dimple Kapadia,Dharkan Pal Pal Badhti Jaye,Arjun,1985,Asha Bhosle,R. D. Burman,"Dimple Kapadia, Sunny Deol"
 STARS,Poonam Dhillon,Chup Chap Chuppa Chuppi,Baseraa,1981,Asha Bhosle,R. D. Burman,Poonam Dhillon
-STARS,Hema Malini,Main Tere Paas Hoon,Do Dishayen,1982,"Asha Bhosle, Anwar",Laxmikant–Pyarelal,"Hema Malini, Dharmendra"
+STARS,Hema Malini,Main Tere Paas Hoon,Do Disayen,1982,"Asha Bhosle, Anwar",Laxmikant–Pyarelal,"Hema Malini, Dharmendra"
 STARS,Jaya Prada,Keni,Keni,2018,Sithara Krishnakumar,M. Jayachandran,Jaya Prada
 STARS,Amrita Singh,Hangarena Tangarena,Shukriyaa,1988,,,Amrita Singh
 STARS,Koena Mitra,Nasha,Ek Khiladi Ek Haseena,2005,Sukhwinder Singh,Pritam Chakraborty,"Koena Mitra, Fardeen Khan"
@@ -6926,7 +6922,7 @@ STARS,Amrita Singh,Jeene Walon,Akayla,1991,Sudesh Bhosle,Laxmikant–Pyarelal,Am
 STARS,Kalki Koechlin,Got My Eyes On You,Waiting,2015,Mikey McCleary,Mikey McCleary,"Kalki Koechlin, Naseeruddin Shah"
 STARS,Helen,"Koi Aaya, Aane Bhi De",Kaala Sona,1975,"Asha Bhosle, }",R. D. Burman,"Helen, Parveen Babi"
 STARS,Parveen Babi,"Koi Aaya, Aane Bhi De",Kaala Sona,1975,"Asha Bhosle, }",R. D. Burman,"Helen, Parveen Babi"
-STARS,Ramya Krishnan,Vai Raja Vai,Panchathanthiram,2002,Kamal Haasan,,Ramya Krishnan
+STARS,Ramya Krishnan,Vai Raja Vai,Panchathantiram,2002,Kamal Haasan,,Ramya Krishnan
 STARS,Ramya Krishnan,Ennodu Kaadhal,Panchathantiram,2002,"Harini, Mano",Deva,Ramya Krishnan
 STARS,Amrita Singh,Mere Krishna Murari Aa,Agnee,1988,Anup Jalota,Laxmikant–Pyarelal,Amrita Singh
 STARS,Prachi Desai,Policegiri,Policegiri,2013,"Aman Trikha, Rajdeep Chatterjee, Yashraj Kapil, Keshav",,"Prachi Desai, Sanjay Dutt"
@@ -6995,7 +6991,7 @@ STARS,Asha Parekh,Ina Mina Dika,Aasha,1957,Kishore Kumar,C. Ramchandra,"Asha Par
 STARS,Meena Kumari,Suhaana Hai Yeh Mausam Salona Hai,Footpath,1953,Asha Bhosle,,"Meena Kumari, Dilip Kumar"
 STARS,Meena Kumari,Aao Sakhi Mangal,Veer Ghatotkach,1949,"Saroj, Shanti Sharma",Shrinath Tripathi,"Meena Kumari, Shahu Modak"
 STARS,Hema Malini,Sai Baba Bolo,Shirdi Ke Sai Baba,1977,Mohd. Rafi,Pandurang Dixit,"Hema Malini, Sudhir Dalvi"
-STARS,Ramya Krishnan,Manmatha Leelai,Panchathanthiram,2002,Kamal Haasan,,"Ramya Krishnan, Kamal Haasan"
+STARS,Ramya Krishnan,Manmatha Leelai,Panchathantiram,2002,Kamal Haasan,,"Ramya Krishnan, Kamal Haasan"
 STARS,Mumtaz,Nazar Meri Padhi,Rustom-E-Hind,1965,Asha Bhosle,,Mumtaz
 STARS,Neha Dhupia,Ekkees Toppon Ki Salaami,Ekkees Toppon Ki Salaami,2014,"Ram Sampath, Earl Edgar D",Ram Sampath,"Neha Dhupia, Anupam Kher, Divyendu Sharma"
 STARS,Isha Koppikar,Hamesha,Krishna Cottage,2004,Vishal Dadlani,Anu Malik,Isha Koppikar
@@ -7068,7 +7064,6 @@ STARS,Sridevi,Narikathai,Moondram Pirai,1982,"Kamal Haasan, Sridevi",Ilaiyaraaja
 STARS,Ramya Krishnan,Roja Vanna Roja,Vaanchinathan,2001,K. J. Yesudas,,"Ramya Krishnan, Vijayakanth, Prakash Raj"
 STARS,Dimple Kapadia,"O Yaara, Tu Pyaron Se Hai Pyara",Kaash,1987,"Kishore Kumar, Anupama",Rajesh Roshan,"Dimple Kapadia, Jackie Shroff"
 STARS,Sridevi,Sath Mere Aaogi,Justice Chaudhury,1983,"Kishore Kumar, Asha Bhosle",Bappi Lahiri,"Sridevi, Jeetendra"
-STARS,Asha Parekh,Tumhare Khwab Sajane Ko,Aakhri Mujra,1981,Lata Mangeshkar,,"Asha Parekh, Nadira"
 STARS,Zeenat Aman,Ambe Maiyya,Chor Ke Ghar Chor,1978,Chorus,Kalyanji-Anandji,"Zeenat Aman, Randhir Kapoor"
 STARS,Hema Malini,Pyar Hamen Kis Mod Pe,Satte Pe Satta,1982,"Kishore Kumar, Bhupinder Singh, Rahul Dev Burman, Sapan Chakraborty, Gulshan Bawra",R.D. Burman,"Hema Malini, Amitabh Bachchan"
 STARS,Madhoo,Tan Dole Mann Dole,Zulm-O-Sitam,1998,Udit Narayan,Aadesh Shrivastava,"Madhoo, Arjun"
@@ -7143,7 +7138,7 @@ STARS,Raashi Khanna,Choopulatho Deepala,Bengal Tiger,2015,Vijay Prakash,Bheems C
 STARS,Katrina Kaif,Talli Hua,Singh Is Kinng,2008,"Labh Janjua, Neeraj Shridhar",,"Katrina Kaif, Akshay Kumar"
 STARS,Anushka Shetty,Evandi Unna Pethan,Vaanam,2011,"Silambarasan, Yuvan Shankar Raja",Yuvan Shankar Raja,Anushka Shetty
 STARS,Sonam Bajwa,Sakhiye Saheliye,Godday Godday Chaa,2023,Jasmeen Akhtar,Rakesh Rekx,Sonam Bajwa
-STARS,Mouni Roy,Jee Len De,RAW,2019,Mohit Chauhan,,Mouni Roy
+STARS,Mouni Roy,Jee Len De,Romeo Akbar Walter,2019,Mohit Chauhan,,Mouni Roy
 STARS,Trisha Krishnan,Kumbida Pona Deivam,Thirupaachi,2005,"Shankar Mahadevan, Malathy Lakshman",Dhina,Trisha Krishnan
 STARS,Rakul Preet Singh,Veede Veede,Jaya Janaki Nayaka,2017,Kailash Kher,Devi Sri Prasad,"Rakul Preet Singh, Bellamkonda Sreenivas"
 STARS,Rakul Preet Singh,Nuvve Nuvve,Kick 2,2015,Jonita Gandhi,Koti,"Rakul Preet Singh, Ravi Teja"
@@ -7376,8 +7371,7 @@ STARS,Juhi Chawla,Suno Na,Jhankaar Beats,2003,Shaan,Vishal–Shekhar,"Juhi Chawl
 STARS,Nayanthara,Ore Oru Vaanam,Thirunaal,2016,"Shakthisree Gopalan, Mahalakshmi Iyer",Srikanth Deva,"Nayanthara, Jiiva"
 STARS,Tania,Kagaz,Mithde,2025,,,Tania
 STARS,Kareena Kapoor Khan,Yaadein Yaad Aati Hai,Yaadein,2001,Hariharan,Anu Malik,"Kareena Kapoor Khan, Jackie Shroff, Hrithik Roshan, Kareena Kapoor"
-STARS,Shilpa Shetty,Dum Mast Mast,Garv,2004,"Sukhwinder Singh, Sunidhi Chauhan",Sajid–Wajid,"Shilpa Shetty, Salman Khan"
-STARS,Mouni Roy,Jee Len De,Romeo Akbar Walter,2019,Mohit Chauhan,Raaj Aashoo,"Mouni Roy, John Abraham, Jackie Shroff"
+STARS,Shilpa Shetty,Dum Mast Mast,Garv: Pride & Honour,2004,"Sukhwinder Singh, Sunidhi Chauhan",Sajid–Wajid,"Shilpa Shetty, Salman Khan"
 STARS,Mamitha Baiju,Uyire Uyire,Vishwanath & Sons,2026,Aditi Bhavaraju,G. V. Prakash Kumar,"Mamitha Baiju, Suriya"
 STARS,Kajal Aggarwal,Sumangalai,Nene Raju Nene Mantri,2017,Sravani,Anup Rubens,"Kajal Aggarwal, Rana Daggubati"
 STARS,Tania,Chadhat Singh Da Potra,Mithde,2025,,,Tania
@@ -7415,7 +7409,7 @@ STARS,Anupama Parameswaran,Theerena,Bison Kaalamaadan,2025,Manuvardhan,Nivas K. 
 STARS,Rekha,Bas Meri Jaan Bas,Aanchal,1980,"Kishore Kumar, Lata Mangeshkar",R D Burman,"Rekha, Rajesh Khanna"
 STARS,Rekha,Mera Man Ghabraye,Sawan Bhadon,1970,Asha Bhosle,Sonik Omi,"Rekha, Navin Nischol"
 STARS,Rekha,Ek To Mera Mastana Shabaab,Gora Aur Kala,1972,Lata Mangeshkar,Laxmikant–Pyarelal,Rekha
-STARS,Hema Malini,Seekha Nahin Sabak Tune,Sapno Ka Saudagar,1968,Lata Mangeshkar,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
+STARS,Hema Malini,Seekha Nahin Sabak Tune,Sapnon Ka Saudagar,1968,Lata Mangeshkar,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
 STARS,Rekha,Ek Gora Ek Kala,Gora Aur Kala,1972,"Mohammed Rafi, Usha Mangeshkar",Laxmikant–Pyarelal,"Rekha, Rajendra Kumar"
 STARS,Rekha,Kitna Hai Khoobsoorat,Daasi,1981,Vikram,Ravindra Jain,Rekha
 STARS,Zeenat Aman,Aaina Wohi Rehta Hai,Shalimar,1978,Lata Mangeshkar,R. D. Burman,"Zeenat Aman, Dharmendra"
@@ -7501,7 +7495,7 @@ STARS,Tania,Bache Mithde Dardi,Mithde,2025,Happy Raikoti,,Tania
 STARS,Zeenat Aman,Dulhan Maike Chali,Manoranjan,1974,,Rahul Dev Burman,"Zeenat Aman, Sanjeev Kumar"
 STARS,Hema Malini,Karna Fakiri Phir Kya Dilgiri,Meera,1979,Vani Jairam,Pandit Ravi Shankar,"Hema Malini, Vinod Khanna"
 STARS,Dimple Kapadia,Chhoti Si Hai Baat,Kaash,1987,"Mohammed Aziz, Asha Bhosle",Rajesh Roshan,"Dimple Kapadia, Jackie Shroff"
-STARS,Hema Malini,Nadan Ki Dosti,Sapno Ka Saudagar,1968,Lata Mangeshkar,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
+STARS,Hema Malini,Nadan Ki Dosti,Sapnon Ka Saudagar,1968,Lata Mangeshkar,Shankar Jaikishan,"Hema Malini, Raj Kapoor"
 STARS,Radhika Madan,Yeh Kahani,Sarfira,2024,Saindhavi,G. V. Prakash Kumar,"Radhika Madan, Akshay Kumar"
 STARS,Sunny Leone,Enta Muddugunavro,Trimukha,2026,Chinmayee Sreepada,Vinod Yajamanya,"Sunny Leone, Yogesh Kalle"
 STARS,Rekha,Katori Pe Katora,Bahurani,1989,"Asha Bhosle, Kavita Krishnamurthy",R. D. Burman,"Rekha, Rakesh Roshan"
@@ -7526,7 +7520,7 @@ STARS,Yami Gautam,Kya Paaya,Haq,2025,Ali Brothers,,"Yami Gautam, Yami Gautam Dha
 STARS,Yami Gautam,Haq Hai Mera,Haq,2025,Vishal Mishra,,"Yami Gautam, Yami Gautam Dhar, Emraan Hashmi"
 STARS,Hema Malini,Ta Dhin Ta Dhin,Hum Tere Aashiq Hain,1979,Asha Bhosle,Ravindra Jain,Hema Malini
 STARS,Hema Malini,O Beqadar Bedardi,Desh Premee,1982,Lata Mangeshkar,Laxmikant-Pyarelal,"Hema Malini, Amitabh Bachchan"
-STARS,Hema Malini,Tum Pyar Se Dekho,Sapno Ka Saudagar,1968,"Mukesh, Sharda",Shankar Jaikishan,"Hema Malini, Raj Kapoor"
+STARS,Hema Malini,Tum Pyar Se Dekho,Sapnon Ka Saudagar,1968,"Mukesh, Sharda",Shankar Jaikishan,"Hema Malini, Raj Kapoor"
 STARS,Madhuri Dixit,Dil Ka Darwaja Khol De,Hifazat,1987,Asha Bhosle,R. D. Burman,"Madhuri Dixit, Anil Kapoor"
 STARS,Rekha,Ek Dard Utha,Sawan Bhadon,1970,"Asha Bhosle, Usha Khanna",Sonik Omi,"Rekha, Navin Nischol"
 STARS,Zeenat Aman,Lawangi Mirchi,Ashanti,1982,"Asha Bhosle, Lata Mangeshkar",R. D. Burman,"Zeenat Aman, Parveen Babi"
@@ -7736,8 +7730,8 @@ STARS,Bipasha Basu,Salaam Zindagi,Lamhaa,2010,"Mohammad Irfan Ali, Arun Daga, Sa
 STARS,Dia Mirza,Kamli Kamli,Deewaanapan,2001,"Sukhwinder Singh, Richa Sharma",Aadesh Shrivastava,"Dia Mirza, Arjun Rampal"
 STARS,Sridevi,Jumbaaye,Kshana Kshanam,1991,"Chitra, Mano",M. M. Keeravani,"Sridevi, Venkatesh"
 STARS,Hansika Motwani,Listen To My Heart,Uyire Uyire,2016,"Javed Ali, Jaya Prada",Aravind–Shankar,"Hansika Motwani, Siddhu"
-STARS,Malaika Arora,Thayya Thayya,Dil Se,1998,Sukhwinder Singh,A. R. Rahman,Malaika Arora
-STARS,Esha Gupta,Khayalon Mein,Raaz 3: The Third Dimension,2012,Shreya Ghoshal,Jeet Gannguli,"Esha Gupta, Emraan Hashmi"
+STARS,Malaika Arora,Thayya Thayya,Dil Se..,1998,Sukhwinder Singh,A. R. Rahman,Malaika Arora
+STARS,Esha Gupta,Khayalon Mein,Raaz 3,2012,Shreya Ghoshal,Jeet Gannguli,"Esha Gupta, Emraan Hashmi"
 STARS,Dimple Kapadia,Surmai Shaam Is Tarah Aaye,Lekin...,1991,Suresh Wadkar,,"Dimple Kapadia, Vinod Khanna"
 STARS,Nayanthara,Kaathaga,Idhu Namma Aalu,2016,Silambarasan,Kuralarasan,"Nayanthara, Silambarasan, Nayantara, Andrea Jeremiah"
 STARS,Anushka Shetty,Mandaara Mandaara,Bhaagamathie,2018,Shreya Ghoshal,S. Thaman,Anushka Shetty
@@ -7755,7 +7749,6 @@ STARS,Taapsee Pannu,Looop Lapeta,Looop Lapeta,2022,"Jay Anand, Sidhant Mago","Si
 STARS,Kriti Sanon,Okkariki Okkaram,Dohchay,2015,"Shalmali Kholgade, Nivas",Sunny M. R.,"Kriti Sanon, Naga Chaitanya"
 STARS,Kajol,Jab Tum Mere Saamne,Hote Hote Pyar Ho Gaya,1999,Kumar Sanu,,"Kajol, Jackie Shroff"
 STARS,Manisha Koirala,Dil Kahe Har Dum,Guddu,1995,Shah Rukh Khan,Naushad,"Manisha Koirala, Shah Rukh Khan"
-STARS,Kangana Ranaut,Gud Naal Ishaq Mitha,I Love New Year,2015,Tochi Raina,Anupam Amod,"Kangana Ranaut, Sunny Deol"
 STARS,Rekha,Sargoshiyo Ke Kya Silsile Hai,Sadiyaan,2010,"Shreya Ghoshal, Raja Hasan",,"Rekha, Hema Malini"
 STARS,Hema Malini,Sargoshiyo Ke Kya Silsile Hai,Sadiyaan,2010,"Shreya Ghoshal, Raja Hasan",,"Rekha, Hema Malini"
 STARS,Anushka Shetty,Jeeva Nadhi,Baahubali: The Beginning,2015,Geetha Madhuri,M. M. Keeravani,"Anushka Shetty, Tamannaah Bhatia, Prabhas, Rana Daggubati"
@@ -7798,7 +7791,7 @@ STARS,Anupama Parameswaran,Azhagazhaga,Lockdown,2025,M. M. Manasi,N.R. Raghunant
 STARS,Bipasha Basu,Teri Khatir,Aatma,2013,,Sangeet-Siddharth,"Bipasha Basu, Nawazuddin Siddiqui"
 STARS,Dia Mirza,Jaana Nahin Tha,Blackmail,2005,"Alka Yagnik, Sonu Nigam",Himesh Reshammiya,"Dia Mirza, Ajay Devgn"
 STARS,Raveena Tandon,O Haseena Kya Naam Doon,Ziddi,1997,"Kumar Sanu, K. S. Chithra",,"Raveena Tandon, Sunny Deol"
-STARS,Juhi Chawla,Jadu Mere Husn Ka,CID,1990,"Jolly Mukherjee, Alka Yagnik",Kalyanji-Anandji,Juhi Chawla
+STARS,Juhi Chawla,Jadu Mere Husn Ka,C.I.D.,1990,"Jolly Mukherjee, Alka Yagnik",Kalyanji-Anandji,Juhi Chawla
 STARS,Manisha Koirala,Le Le Mera Naam,Sangdil Sanam,1994,Suneeta Rao,Anand-Milind,"Manisha Koirala, Salman Khan"
 STARS,Rakul Preet Singh,Ee Vennala Bomma,Rough,2014,Pavan Charan,Mani Sharma,Rakul Preet Singh
 STARS,Hema Malini,Palna Jhule Nand Gopal,Single,2017,,,Hema Malini
@@ -8268,7 +8261,6 @@ STARS,Sushmita Sen,Hadh Ko Aadab Ko,Zindaggi Rocks,2006,Sunidhi Chauhan,Anu Mali
 STARS,Anushka Shetty,Taxi,Khaleja,2010,Ranjith,Mani Sharma,"Anushka Shetty, Mahesh Babu"
 STARS,Nayanthara,Gali Ningi Neeru,Sri Rama Rajyam,2011,S. P. Balasubrahmanyam,Ilaiyaraaja,"Nayanthara, Nandamuri Balakrishna"
 STARS,Genelia D'Souza,Appudu Appudu,Sye,2004,,M. M. Keeravani,"Genelia D'Souza, Nithiin, Genelia"
-STARS,Sai Pallavi,Kotthaga Kotthaga,MCA,2017,,,Sai Pallavi
 STARS,Samantha Ruth Prabhu,Vachchaadu,S/O Satyamurthy,2015,Javed Ali,Devi Sri Prasad,"Samantha Ruth Prabhu, Allu Arjun, Upendra, Samantha"
 STARS,Trisha Krishnan,Yuva,Jana Gana Mana,2022,Siddharth,Jakes Bejoy,Trisha Krishnan
 STARS,Ameesha Patel,Hawaaon Ne Yeh Kaha,Aap Mujhe Achche Lagne Lage,2002,Udit Narayan,Rajesh Roshan,"Ameesha Patel, Hrithik Roshan"
@@ -8291,7 +8283,7 @@ STARS,Hansika Motwani,Devuda Devuda,Power,2014,Adnan Sami,S. Thaman,Hansika Motw
 STARS,Priyanka Chopra,Gola Gola,Chamku,2008,"Abhijeet Bhattacharya, Vaishali Samant",Monty Sharma,"Priyanka Chopra, Bobby Deol, Irrfan Khan"
 STARS,Rashmika Mandanna,Emo Emo Emo,Devadas,2018,"Sid Sriram, Ramya Behara",Mani Sharma,"Rashmika Mandanna, Nagarjuna, Nani"
 STARS,Mamitha Baiju,Thaazham Poove,Kara,2026,Saindhavi,G. V. Prakash Kumar,"Mamitha Baiju, Dhanush"
-STARS,Sai Pallavi,MCA (Title Song),MCA,2017,Nakash Aziz,,Sai Pallavi
+STARS,Sai Pallavi,MCA (Title Song),Middle Class Abbayi,2017,Nakash Aziz,,Sai Pallavi
 STARS,Bipasha Basu,Yeh Kaisa Raaz Hai,Raaz,2002,KK,Nadeem-Shravan,"Bipasha Basu, Dino Morea"
 STARS,Genelia D'Souza,Gootlo Undi,Sye,2004,"Tippu, Malathi",M. M. Keeravani,"Genelia D'Souza, Nithiin, Genelia"
 STARS,Madhuri Dixit,Ankhiyaan,Gulaab Gang,2014,Kaushiki Chakrabarty,,"Madhuri Dixit, Juhi Chawla"
@@ -8583,7 +8575,7 @@ STARS,Rani Mukerji,Chupke Se Koi Aayega,Hello Brother,1999,"Udit Narayan, Alka Y
 STARS,Karisma Kapoor,Tum Toh Dhokhebaaz Ho,Saajan Chale Sasural,1996,"Kumar Sanu, Alka Yagnik",Nadeem-Shravan,"Karisma Kapoor, Tabu, Govinda"
 STARS,Tabu,Tum Toh Dhokhebaaz Ho,Saajan Chale Sasural,1996,"Kumar Sanu, Alka Yagnik",Nadeem-Shravan,"Karisma Kapoor, Tabu, Govinda"
 STARS,Madhuri Dixit,Main Sehra Bandh Ke Aaunga,Deewana Mujh Sa Nahin,1994,Udit Narayan,Anand–Milind,"Madhuri Dixit, Aamir Khan"
-STARS,Juhi Chawla,Mujhse Mohabbat Ka Izhar Karta,Hum Hain Rahi Pyaar Ke,1993,"Kumar Sanu, Alka Yagnik",,"Juhi Chawla, Aamir Khan"
+STARS,Juhi Chawla,Mujhse Mohabbat Ka Izhar Karta,Hum Hain Rahi Pyar Ke,1993,"Kumar Sanu, Alka Yagnik",,"Juhi Chawla, Aamir Khan"
 STARS,Kajol,Yeh Kaali Kaali Aankhein,Baazigar,1993,"Kumar Sanu, Anu Malik",,"Kajol, Shah Rukh Khan"
 STARS,Nidhhi Agerwal,Main Hoon,Munna Michael,2017,Siddharth Mahadevan,Tanishk Bagchi,"Nidhhi Agerwal, Tiger Shroff"
 STARS,Karisma Kapoor,Aaj Kal Ki Ladkiyan,Chal Mere Bhai,2000,"Sonu Nigam, Vinod Rathod, Poornima, Vaijanti",Anand–Milind,"Karisma Kapoor, Sanjay Dutt, Salman Khan, Karishma Kapoor"
@@ -8618,7 +8610,7 @@ STARS,Madhuri Dixit,Nazrein Mili Dil Dhadka,Raja,1995,"Udit Narayan, Alka Yagnik
 STARS,Sonali Bendre,Na Tere Bina,English Babu Desi Mem,1996,Kavita Krishnamurthy,NikhilVinay,"Sonali Bendre, Shah Rukh Khan"
 STARS,Shilpa Shetty,Dil Ke Sau Tukde,Auzaar,1997,"Kumar Sanu, Alka Yagnik",Anu Malik,"Shilpa Shetty, Salman Khan, Sanjay Kapoor"
 STARS,Aishwarya Rai Bachchan,Mere Khayalon Ki Malika,Josh,2000,Abhijeet Bhattacharya,,"Aishwarya Rai Bachchan, Chandrachur Singh, Aishwarya Rai"
-STARS,Mahima Chaudhry,Lucky Kabootar,Daag,1999,Sukhwinder Singh,Rajesh Roshan,Mahima Chaudhry
+STARS,Mahima Chaudhry,Lucky Kabootar,Daag: The Fire,1999,Sukhwinder Singh,Rajesh Roshan,Mahima Chaudhry
 STARS,Shilpa Shetty,Dil Ka Darwaja,Main Khiladi Tu Anari,1994,Alka Yagnik,Anu Malik,Shilpa Shetty
 STARS,Rani Mukerji,Oye Raaju Pyaar Na Kariyo,Hadh Kar Di Aapne,2000,Anand Raj Anand,,"Rani Mukerji, Govinda"
 STARS,Juhi Chawla,Aur Kya,Phir Bhi Dil Hai Hindustani,2000,"Abhijeet Bhattacharya, Alka Yagnik",Jatin–Lalit,"Juhi Chawla, Shah Rukh Khan"
@@ -8657,7 +8649,7 @@ STARS,Manisha Koirala,Banno Teri Ankhiyan Soorme,Dushmani: A Violent Love Story,
 STARS,Madhuri Dixit,Aaina Bataa Kaise,Mohabbat,1997,"Vinod Rathod, Sonu Nigam",,"Madhuri Dixit, Akshaye Khanna, Sanjay Kapoor"
 STARS,Raveena Tandon,Chaaha Toh Bahut Na Chahe Tujhe,Imtihaan,1994,"Kumar Sanu, Bela Sulakhe",Anu Malik,"Raveena Tandon, Saif Ali Khan"
 STARS,Rani Mukerji,Chandi Ki Daal Par,Hello Brother,1999,"Salman Khan, Alka Yagnik",Himesh Reshammiya,"Rani Mukerji, Salman Khan"
-STARS,Manisha Koirala,Ae Ajnabi,Dil Se,1998,"Udit Narayan, Mahalakshmi Iyer",A. R. Rahman,"Manisha Koirala, Shah Rukh Khan"
+STARS,Manisha Koirala,Ae Ajnabi,Dil Se..,1998,"Udit Narayan, Mahalakshmi Iyer",A. R. Rahman,"Manisha Koirala, Shah Rukh Khan"
 STARS,Karisma Kapoor,Dulhan Hum Le Jayenge,Dulhan Hum Le Jayenge,2000,"Kumar Sanu, Alka Yagnik, Sunita Rao",,"Karisma Kapoor, Salman Khan"
 STARS,Karisma Kapoor,O Mr. Raja,Dulhan Hum Le Jayenge,2000,"Alka Yagnik, Sonu Nigam",,"Karisma Kapoor, Salman Khan"
 STARS,Juhi Chawla,Nazar Jidhar Jidhar Jaaye,Saajan Ka Ghar,1994,"Kumar Sanu, Alka Yagnik",,"Juhi Chawla, Rishi Kapoor"
@@ -8746,7 +8738,6 @@ STARS,Juhi Chawla,Darwaza Khula Chhod,Naajayaz,1995,"Alka Yagnik, Ila Arun",Anu 
 STARS,Sushmita Sen,Man Tera Mera Man,Aaghaaz,2000,"Babul Supriyo, Alka Yagnik",Anu Malik,"Sushmita Sen, Sunil Shetty"
 STARS,Manisha Koirala,Ho Jaata Hai Kaise Pyar,Yalgaar,1992,"Kumar Sanu, Sapna Mukherjee",Channi Singh,Manisha Koirala
 STARS,Karisma Kapoor,Aaja Aaja Yaad Sataye,Raja Babu,1994,"Udit Narayan, Kavita Krishnamurthy",Anand–Milind,"Karisma Kapoor, Govinda"
-STARS,Mahima Chaudhry,Lucky Kabootar,Daag: The Fire,1999,Sukhwinder Singh,Rajesh Roshan,"Mahima Chaudhry, Sanjay Dutt"
 STARS,Tabu,O Jaane Jaan Main Haseen,Haqeeqat,1995,"Alka Yagnik, Kumar Sanu",Dilip Sen-Sameer Sen,"Tabu, Ajay Devgan"
 STARS,Sonali Bendre,Pyar Karna Hai,Major Saab,1998,Alka Yagnik,Anand Raaj Anand,"Sonali Bendre, Ajay Devgn"
 STARS,Juhi Chawla,Mujhe Le Chal Mandir,Lootere,1993,"Pankaj Udhas, Alka Yagnik",,"Juhi Chawla, Sunny Deol"
@@ -8758,7 +8749,7 @@ STARS,Kajol,Patthar Pe Likhi Koi,Taaqat,1995,"Kumar Sanu, Sadhana Sargam",Anand�
 STARS,Madhuri Dixit,Dil Tera Aashiq (Title Song),Dil Tera Aashiq,1993,"Kumar Sanu, Alka Yagnik",Nadeem-Shravan,"Madhuri Dixit, Salman Khan"
 STARS,Madhuri Dixit,Kuchh Der Pehle Kuchh,Pyar Ka Devta,1991,"Alka Yagnik, Mohammed Aziz",Laxmikant–Pyarelal,"Madhuri Dixit, Mithun Chakraborty"
 STARS,Raveena Tandon,Ho Mubarak Tujhe Humnawa Mil Gaya,Ghulam-E-Mustafa,1997,"Iqbal Sabri, Afzal Sabri",Rajesh Roshan,"Raveena Tandon, Nana Patekar"
-STARS,Juhi Chawla,Yunhi Kat Jaayega Safar,Hum Hain Rahi Pyaar Ke,1993,"Kumar Sanu, Alka Yagnik",,"Juhi Chawla, Aamir Khan"
+STARS,Juhi Chawla,Yunhi Kat Jaayega Safar,Hum Hain Rahi Pyar Ke,1993,"Kumar Sanu, Alka Yagnik",,"Juhi Chawla, Aamir Khan"
 STARS,Kareena Kapoor Khan,Saiyaan,Heroine,2012,Rahat Fateh Ali Khan,Salim–Sulaiman,"Kareena Kapoor Khan, Kareena Kapoor, Arjun Rampal"
 STARS,Juhi Chawla,O Lootere O Lootere,Lootere,1993,"Lata Mangeshkar, Manhar Udhas",,"Juhi Chawla, Sunny Deol"
 STARS,Madhuri Dixit,O Baby Dont Break My Heart,Mohabbat,1997,"Kavita Krishnamurthy, Abhijeet",,"Madhuri Dixit, Akshaye Khanna"
@@ -8767,7 +8758,7 @@ STARS,Madhuri Dixit,Kam Se Kam Itna,Dil Tera Aashiq,1993,"Alka Yagnik, Mukul Aga
 STARS,Karisma Kapoor,Jeth Ki Dopahri Mein,Coolie No. 1,1995,"Kumar Sanu, Poornima",,"Karisma Kapoor, Govinda"
 STARS,Karisma Kapoor,Tere Pyar Mein,Coolie No. 1,1995,"Udit Narayan, Alka Yagnik",,"Karisma Kapoor, Govinda"
 STARS,Urmila Matondkar,O Bhavre,Daud,1997,"K. J. Yesudas, Asha Bhosle",A. R. Rahman,"Urmila Matondkar, Sanjay Dutt"
-STARS,Juhi Chawla,Woh Meri Neend Mera Chain,Hum Hain Rahi Pyaar Ke,1993,Sadhana Sargam,,"Juhi Chawla, Aamir Khan"
+STARS,Juhi Chawla,Woh Meri Neend Mera Chain,Hum Hain Rahi Pyar Ke,1993,Sadhana Sargam,,"Juhi Chawla, Aamir Khan"
 STARS,Sonali Bendre,Kajal Kajal,Sapoot,1996,"Amit Kumar, Asha Bhosle",Anu Malik,Sonali Bendre
 STARS,Sonali Bendre,Jis Desh Mein,Jis Desh Mein Ganga Rehta Hain,2000,Abhijeet,Anand Raj Anand,"Sonali Bendre, Govinda"
 STARS,Juhi Chawla,Ala La La Long,Ram Jaane,1995,Udit Narayan,Anu Malik,"Juhi Chawla, Shah Rukh Khan"
@@ -8784,7 +8775,7 @@ STARS,Tabu,Jhumka Chandi Da,Ghaath,2000,"Udit Narayan, Sonu Nigam, Alka Yagnik, 
 STARS,Kajol,Jab Kisiki Taraf Dil,Pyaar To Hona Hi Tha,1998,Kumar Sanu,Jatin–Lalit,"Kajol, Ajay Devgn"
 STARS,Karisma Kapoor,Dheere Dheere Chalna,Dulhan Hum Le Jayenge,2000,"Alka Yagnik, Sonu Nigam",,"Karisma Kapoor, Salman Khan"
 STARS,Karisma Kapoor,What Is Mobile Number,Haseena Maan Jaayegi,1999,"Alka Yagnik, Sonu Nigam",Anu Malik,"Karisma Kapoor, Govinda"
-STARS,Juhi Chawla,Bambai Se Gayi Poona,Hum Hain Rahi Pyaar Ke,1993,Alka Yagnik,,"Juhi Chawla, Aamir Khan"
+STARS,Juhi Chawla,Bambai Se Gayi Poona,Hum Hain Rahi Pyar Ke,1993,Alka Yagnik,,"Juhi Chawla, Aamir Khan"
 STARS,Mahima Chaudhry,Tere Galon Ki Chandani,Pyaar Koi Khel Nahin,1999,"Alka Yagnik, Udit Narayan",Jatin–Lalit,"Mahima Chaudhry, Sunny Deol"
 STARS,Tabu,Dil Ne Dil Se Ikrar Kiya,Haqeeqat,1995,"Alka Yagnik, Hariharan",Dilip Sen-Sameer Sen,"Tabu, Ajay Devgan"
 STARS,Rani Mukerji,Kudi Kuwaari,Hadh Kar Di Aapne,2000,"Jaspinder Narula, Govinda",,"Rani Mukerji, Govinda"
@@ -8982,7 +8973,7 @@ STARS,Sonali Bendre,Prem Jaal,Jis Desh Mein Ganga Rehta Hain,2000,"Sukhwinder Si
 STARS,Manisha Koirala,Oonchi Oonchi Deewaron Mein,Achanak,1998,"Hariharan, Alka Yagnik",Dilip Sen-Sameer Sen,"Manisha Koirala, Govinda"
 STARS,Urmila Matondkar,Main Kunwara Aa Gaya,Kunwara,2000,Sonu Nigam,Aadesh Shrivastava,"Urmila Matondkar, Govinda"
 STARS,Sridevi,Sathi Mere Sun To Zara,Mr. Bechara,1996,"Kumar Sanu, Alka Yagnik, Zain Slm",,"Sridevi, Anil Kapoor"
-STARS,Rani Mukerji,Baba Ki Bitiya,Mehendi,1998,,,Rani Mukerji
+STARS,Rani Mukerji,Baba Ki Bitiya,Mehndi,1998,,,Rani Mukerji
 STARS,Shilpa Shetty,Hello Hello Bolke,Aakrosh,1998,"Abhijeet, Kavita Krishnamurthy",Anand Raj Anand,"Shilpa Shetty, Sunil Shetty"
 STARS,Sonali Bendre,Ek Baat Main Apne Dil,Diljale,1996,"Kumar Sanu, Alka Yagnik",Anu Malik,"Sonali Bendre, Ajay Devgn"
 STARS,Mrunal Thakur,Tharali Tharali,Sita Ramam,2022,Sunitha Upadrashta,Vishal Chandrasekhar,"Mrunal Thakur, Dulquer Salmaan"
@@ -9048,7 +9039,7 @@ STARS,Raveena Tandon,Bol Hari,Anari No.1,1999,"Dilip Sen, Amit Kumar, Pradeep Su
 STARS,Karisma Kapoor,Chiti Pahad Chade Marne Ke Vaste,Haseena Maan Jaayegi,1999,Govinda,,"Karisma Kapoor, Govinda"
 STARS,Mahima Chaudhry,Aap Ka Aana Dil Dhadkana,Kurukshetra,2000,"Kumar Sanu, Alka Yagnik",,"Mahima Chaudhry, Sanjay Dutt"
 STARS,Aishwarya Rai Bachchan,Yengae Enathu Kavithai,Kandukondain Kandukondain,2000,"K. S. Chitra, Unni Menon",A. R. Rahman,"Aishwarya Rai Bachchan, Aishwarya Rai"
-STARS,Rani Mukerji,Mohabbat Main Duniya,Mehendi,1998,,,Rani Mukerji
+STARS,Rani Mukerji,Mohabbat Main Duniya,Mehndi,1998,,,Rani Mukerji
 STARS,Urmila Matondkar,Aye Shivani,Khoobsurat,1999,"Sanjay Dutt, Shradha Pandit",Jatin–Lalit,"Urmila Matondkar, Sanjay Dutt"
 STARS,Aishwarya Rai Bachchan,Kariye Na,Taal,1999,"Sukhwinder Singh, Alka Yagnik",A. R. Rahman,"Aishwarya Rai Bachchan, Aishwarya Rai"
 STARS,Shilpa Shetty,Masti Ka Aalam Aaya Hai,Auzaar,1997,"Gurdaas Maan, Ila Arun, Sabri Brothers",Anu Malik,"Shilpa Shetty, Salman Khan"
@@ -9070,7 +9061,7 @@ STARS,Madhuri Dixit,Sajan Sajan Teri Dulhan,Aarzoo,1999,Alka Yagnik,,"Madhuri Di
 STARS,Sonali Bendre,Jiske Aane Se,Diljale,1996,Kumar Sanu,Anu Malik,"Sonali Bendre, Ajay Devgn, Parmeet Sethi"
 STARS,Kajol,Kahin Se Aayi Rani,Raju Chacha,2000,"Amit Kumar, Kavita Krishnamurthy, Patrick Bruel",Jatin–Lalit,"Kajol, Ajay Devgn"
 STARS,Samantha Ruth Prabhu,Anaganaganaga,Oh! Baby,2019,Sreerama Chandra,Mickey J. Meyer,Samantha Ruth Prabhu
-STARS,Manisha Koirala,Dil Se Re,Dil Se,1998,"A. R. Rahman, Anuradha Sriram, Anupama, Febi Mani",A. R. Rahman,Manisha Koirala
+STARS,Manisha Koirala,Dil Se Re,Dil Se..,1998,"A. R. Rahman, Anuradha Sriram, Anupama, Febi Mani",A. R. Rahman,Manisha Koirala
 STARS,Kajal Aggarwal,Bramman,Ghosty,2023,,Sam CS,"Kajal Aggarwal, Yogi Babu"
 STARS,Raveena Tandon,Jiyara Dhak Dhak Bole,Salaakhen,1998,"Abhijeet, Shweta Shetty",,"Raveena Tandon, Sunny Deol"
 STARS,Karisma Kapoor,Mere Watan,Fiza,2000,Zubeen Garg,Ranjit Barot,"Karisma Kapoor, Karishma Kapoor, Hrithik Roshan"
@@ -9116,7 +9107,7 @@ STARS,Manisha Koirala,Yeh Dil Sun Raha Hain,Khamoshi: The Musical,1996,Kavita Kr
 STARS,Raveena Tandon,Mera Dil Meri Jaan,Gair,1999,"Udit Narayan, Sadhana Sargam",Anand Milind,"Raveena Tandon, Ajay Devgn"
 STARS,Raveena Tandon,Laila Laila,Gair,1999,"Abhijeet Bhattacharya, Sapna Mukherjee",Anand Milind,"Raveena Tandon, Ajay Devgn, Amrish Puri"
 STARS,Rani Mukerji,Khuda Hafiz,Yuva,2004,"Sunitha Sarathy, Lucky Ali, Karthik",A. R. Rahman,Rani Mukerji
-STARS,Shilpa Shetty,Tere Hai Deewana Dil,Garv,2004,"Kumar Sanu, Anuradha Paudwal",Sajid–Wajid,"Shilpa Shetty, Salman Khan"
+STARS,Shilpa Shetty,Tere Hai Deewana Dil,Garv: Pride & Honour,2004,"Kumar Sanu, Anuradha Paudwal",Sajid–Wajid,"Shilpa Shetty, Salman Khan"
 STARS,Urmila Matondkar,Dholi O Dholi,Deewangee,2002,"Kavita Krishnamurthy, Babul Supriyo",Ismail Darbar,"Urmila Matondkar, Ajay Devgn"
 STARS,Preity Zinta,Khullam Khulla Pyaar Karen (Title Track),Khullam Khulla Pyaar Karen,2005,"Jolly Mukherjee, Sunidhi Chauhan",Anand–Milind,"Preity Zinta, Govinda"
 STARS,Sonali Bendre,Naam Kya Hai,Major Saab,1998,"Alka Yagnik, Udit Narayan",,"Sonali Bendre, Ajay Devgn"
@@ -9130,7 +9121,7 @@ STARS,Madhuri Dixit,Ab Tere Dil Mein To,Aarzoo,1999,"Kumar Sanu, Alka Yagnik",,"
 STARS,Aishwarya Rai Bachchan,Achchi Lagti Ho,Kuch Naa Kaho,2003,"Kavita Krishnamurthy, Udit Narayan",,"Aishwarya Rai Bachchan, Aishwarya Rai, Abhishek Bachchan"
 STARS,Kajol,Laddu Motichur Ka,Hote Hote Pyar Ho Gaya,1999,"Alka Yagnik, Poornima",,"Kajol, Ayesha Jhulka, Atul Agnihotri"
 STARS,Ayesha Jhulka,Laddu Motichur Ka,Hote Hote Pyar Ho Gaya,1999,"Alka Yagnik, Poornima",,"Kajol, Ayesha Jhulka, Atul Agnihotri"
-STARS,Rani Mukerji,Womens Day,Mehendi,1998,Kumar Sanu,,Rani Mukerji
+STARS,Rani Mukerji,Womens Day,Mehndi,1998,Kumar Sanu,,Rani Mukerji
 STARS,Shilpa Shetty,Tadke Tadke,Aakrosh,1998,"Udit Narayan, Abhijeet",Anand Raj Anand,"Shilpa Shetty, Sunil Shetty"
 STARS,Mahima Chaudhry,Yaad Piya Ki Aane Lagi,Pyaar Koi Khel Nahin,1999,Falguni Pathak,Jatin–Lalit,"Mahima Chaudhry, Sunny Deol"
 STARS,Bipasha Basu,Pyar Ka Khumar,Madhoshi,2004,Alka Yagnik,Roop Kumar Rathod,Bipasha Basu
@@ -9421,7 +9412,7 @@ STARS,Tabu,Jis Din Mera Byah Hovega,Toh Baat Pakki!,2010,Mika Singh,,"Tabu, Shar
 STARS,Urmila Matondkar,Haan Haan Yeh Pyar Hai,Dillagi,1999,Abhijeet,Jatin–Lalit,"Urmila Matondkar, Sunny Deol"
 STARS,Priyanka Chopra,Dhadkan Dhadkan,What's Your Raashee?,2009,"Sohail Sen, Tarannum Mallik",Sohail Sen,"Priyanka Chopra, Harman Baweja"
 STARS,Preity Zinta,Kubool Kar Le,Jaan-E-Mann,2006,"Udit Narayan, Rahul Vaidya, Amit Sana, Prajakta Shukre, Monali Thakur, Suzanne D'Mello",Anu Malik,"Preity Zinta, Salman Khan, Akshay Kumar"
-STARS,Urmila Matondkar,Latka Dikha Diya,Hindustani,1996,"Kamal Haasan, Swarnalatha",,Urmila Matondkar
+STARS,Urmila Matondkar,Latka Dikha Diya,Indian,1996,"Kamal Haasan, Swarnalatha",,Urmila Matondkar
 STARS,Manisha Koirala,Dil Hai Pyare,Guddu,1995,Shah Rukh Khan,Naushad,"Manisha Koirala, Shah Rukh Khan"
 STARS,Asin,Innisai Alapadaiye,Varalaru,2006,"Mahathi, Saindhavi, Naresh Iyer",A. R. Rahman,Asin
 STARS,Sonali Bendre,Chhat Mangni Pat Byah,Humse Badhkar Kaun,1998,"Abhijeet, Udit Narayan, Kavita Krishnamurthy",Viju Shah,"Sonali Bendre, Sunil Shetty, Saif Ali Khan"
@@ -9638,7 +9629,6 @@ STARS,Karisma Kapoor,Main Dekhu Tumhein,Suhaag,1994,"Udit Narayan, Alka Yagnik",
 STARS,Karisma Kapoor,"Nayi Suraahi, Taaza Paani",Nishchaiy,1992,Salman Khan,O. P. Nayyar,"Karisma Kapoor, Salman Khan"
 STARS,Dimple Kapadia,Idhar Dekho Udhar Dekho,Angaar,1992,S. P. Balasubrahmanyam,Laxmikant–Pyarelal,Dimple Kapadia
 STARS,Juhi Chawla,Yeh Gaya Woh Gaya,Deewana Mastana,1997,"Vinod Rathod, Alka Yagnik",Laxmikant–Pyarelal,"Juhi Chawla, Govinda, Anil Kapoor"
-STARS,Kareena Kapoor Khan,Maine Koyi Jadoo Nahin Kiya,Mujhe Kucch Kehna Hai,2001,"Preeti, Pinky, Babul Supriyo",Anu Malik,"Kareena Kapoor Khan, Tusshar Kapoor, Kareena Kapoor"
 STARS,Karisma Kapoor,Pyaara Sa Gaon,Zubeidaa,2001,Lata Mangeshkar,A. R. Rahman,"Karisma Kapoor, Manoj Bajpayee"
 STARS,Sonam Kapoor,Hey Kaala Bandar,Delhi-6,2009,"Karthik, Naresh Iyer, Srinivas, Bonnie Chakraborty, Ember",A. R. Rahman,"Sonam Kapoor, Abhishek Bachchan"
 STARS,Tabu,Kuku Kuru Kuku Kuru Sun Zara,Himmat,1996,"Kumar Sanu, Poornima",Anand–Milind,"Tabu, Sunny Deol"
@@ -9787,7 +9777,6 @@ STARS,Bipasha Basu,Aleba Aleba,Takkari Donga,2002,KK,Mani Sharma,"Bipasha Basu, 
 STARS,Trisha Krishnan,Chitti Aayire,Bujjigadu,2008,"Pradip Somasundaran, Sonu Kakkar",Sandeep Chowta,"Trisha Krishnan, Prabhas, Trisha"
 STARS,Urmila Matondkar,Badalon Se,Satya,1998,Bhupinder Singh,,Urmila Matondkar
 STARS,Vidya Balan,Bande Mein Tha Dum... Vande Mataram,Lage Raho Munna Bhai,2006,"Sonu Nigam, Shreya Ghoshal, Pranab Kumar Biswas",,"Vidya Balan, Sanjay Dutt, Arshad Warsi"
-STARS,Shilpa Shetty,Yeh Ladki Hai,Aakroosh,1998,Hariharan,,Shilpa Shetty
 STARS,Amrita Rao,Poorza Poorza,Life Partner,2009,"Sunidhi Chauhan, Kunal Ganjawala",,"Amrita Rao, Govinda"
 STARS,Karisma Kapoor,Dil Ka Panchi Bole Kuku,Andaz,1994,"Kumar Sanu, Alka Yagnik",,"Karisma Kapoor, Anil Kapoor, Karishma Kapoor"
 STARS,Shilpa Shetty,Hum Bhi Tanha Sanam,Insaaf,1997,"Akshay Kumar, Alka Yagnik",Anand–Milind,"Shilpa Shetty, Akshay Kumar"
@@ -9805,7 +9794,6 @@ STARS,Sridevi,Roop Ki Rani Choron Ka Raja (Title Track),Roop Ki Rani Choron Ka R
 STARS,Priyanka Chopra,Koi Aisa Alam,Karam,2005,"Sonu Nigam, Mahalakshmi Iyer",Vishal–Shekhar,"Priyanka Chopra, John Abraham"
 STARS,Karisma Kapoor,Lo Lo Jee Main Aagayee,Silsila Hai Pyar Ka,1999,Alka Yagnik,,"Karisma Kapoor, Karishma Kapoor"
 STARS,Urmila Matondkar,Meherbaan Meherbaan,Tehzeeb,2003,"Asha Bhosle, Sukhwinder Singh",A. R. Rahman,Urmila Matondkar
-STARS,Vidya Balan,Tu Hai Kahaan,Single,2024,Lucky Ali,,Vidya Balan
 STARS,Genelia D'Souza,Pe Pe Pepein,Chance Pe Dance,2010,"Neeraj Shridhar, Master Saleem, Hard Kaur",Pritam,"Genelia D'Souza, Shahid Kapoor"
 STARS,Dia Mirza,Banware Se Pooche Banwariya,Hum Tum Aur Ghost,2010,"Shaan, Sunidhi Chauhan, Maria Goretti, Loy Mendonsa, Raman Mahadevan, Anusha Mani",,"Dia Mirza, Arshad Warsi, Sandhya Mridul"
 STARS,Rekha,Mahue Ka Ghoont Ek Piya,Ab Insaf Hoga,1995,Vinod Rathod,Anand–Milind,"Rekha, Mithun Chakraborty"
@@ -10137,7 +10125,6 @@ STARS,Karisma Kapoor,Teri Aankhon Mein,Aashiq,2001,"Alka Yagnik, Udit Narayan",S
 STARS,Hema Malini,A B C D Chhodo,Raja Jani,1972,Lata Mangeshkar,Laxmikant–Pyarelal,"Hema Malini, Dharmendra"
 STARS,Hema Malini,Neela Peela Hara Gulabi,Aap Beati,1976,"Mahendra Kapoor, Manna Dey, Lata Mangeshkar, }",Laxmikant-Pyarelal,Hema Malini
 STARS,Hema Malini,Kal Na Mana Tu Parso Na Mana,Samraat,1982,Lata Mangeshkar,Laxmikant–Pyarelal,Hema Malini
-STARS,Sargun Mehta,Paagla,Single (Sargun Mehta),2021,"Ammy Virk, B Praak, Asees Kaur",,Sargun Mehta
 STARS,Tamannaah Bhatia,Jokae,KGF: Chapter 1,2018,Airaa Acharya,Ravi Basrur,"Tamannaah Bhatia, Yash"
 STARS,Asha Parekh,Pukarta Chala Hoon Main,Mere Sanam,1965,Mohammed Rafi,O. P. Nayyar,Asha Parekh
 STARS,Sridevi,Tere Mere Hothon Pe,Chandni,1989,,Shiv-Hari,"Sridevi, Rishi Kapoor"
@@ -10285,7 +10272,7 @@ STARS,Hema Malini,O Mere Raja,Johny Mera Naam,1970,"Kishore Kumar, Asha Bhosle",
 STARS,Sridevi,Haath Seeta Ka Ram Ko Diya,Ghar Sansar,1986,Anuradha Paudwal,Rajesh Roshan,"Sridevi, Jeetendra"
 STARS,Sridevi,Gori Tere Ang Ang Mein,Tohfa,1984,"Kishore Kumar, Asha Bhosle",Bappi Lahiri,"Sridevi, Jaya Prada, Jeetendra"
 STARS,Jaya Prada,Gori Tere Ang Ang Mein,Tohfa,1984,"Kishore Kumar, Asha Bhosle",Bappi Lahiri,"Sridevi, Jaya Prada, Jeetendra"
-STARS,Saira Banu,Are Husn Chala,Bluffmaster,1963,"Lata Mangeshkar, Mohammed Rafi",Kalyanji-Anandji,"Saira Banu, Shammi Kapoor"
+STARS,Saira Banu,Are Husn Chala,Bluffmaster!,1963,"Lata Mangeshkar, Mohammed Rafi",Kalyanji-Anandji,"Saira Banu, Shammi Kapoor"
 STARS,Mandy Takhar,Pyaar,Yes I Am Student,2021,"Barbee Mann, Tarnvir Singh Jagpal",The Kidd,"Mandy Takhar, Sidhu Moosewala"
 STARS,Sridevi,Pariyon Ki Hogi Wo Shehzadi,Aakhree Raasta,1986,Amitabh Bachchan,Laxmikant–Pyarelal,"Sridevi, Amitabh Bachchan"
 STARS,Hema Malini,Duniya Se Duniyanwalon Se,Baghavat,1982,"Mahendra Kapoor, Asha Bhosle",Laxmikant–Pyarelal,"Hema Malini, Dharmendra"
@@ -10320,7 +10307,6 @@ STARS,Rakul Preet Singh,Ciciliya Ciciliya,Spyder,2017,"Haricharan, Shakthisree G
 STARS,Sonali Bendre,Taj Mahal Ondru,Kannodu Kaanbathellam,1999,Hariharan,,Sonali Bendre
 STARS,Madhuri Dixit,Keh Do Ke Tum,Tezaab,1988,"Amit Kumar, Anuradha Paudwal",Laxmikant–Pyarelal,"Madhuri Dixit, Anil Kapoor"
 STARS,Zeenat Aman,Pyar Mein Dil Pe,Mahaan,1983,"Kishore Kumar, Asha Bhosle",R. D. Burman,"Zeenat Aman, Amitabh Bachchan"
-STARS,Raveena Tandon,Jeeta Hoon Jiske Liye,Dilwale,1994,"Kumar Sanu, Alka Yagnik",Nadeem-Shravan,"Raveena Tandon, Ajay Devgn"
 STARS,Tamannaah Bhatia,Madurai Micheal Theme,Anbanavan Asaradhavan Adangadhavan,2017,,Yuvan Shankar Raja,"Tamannaah Bhatia, Shriya Saran"
 STARS,Juhi Chawla,Jatan Chahe Jo Karle,Tum Mere Ho,1990,"Udit Narayan, Sadhana Sargam",Anand–Milind,"Juhi Chawla, Aamir Khan"
 STARS,Sridevi,Maine Dekhe Lakhon Mukhde,Chaand Kaa Tukdaa,1994,Salman Khan,,"Sridevi, Salman Khan"
@@ -10443,7 +10429,7 @@ STARS,Raveena Tandon,Phoolon Ke Iss Shehar Mein,Parampara,1993,"Lata Mangeshkar,
 STARS,Karisma Kapoor,Tumbak Tu Baba Tumbak Tu,Muqabla,1993,Alisha Chinai,Dilip Sen-Sameer Sen on T-Series,"Karisma Kapoor, Govinda"
 STARS,Raveena Tandon,Chaha Hai Tujhe Chahenge,Jeena Marna Tere Sang,1992,"Kumar Sanu, Anuradha Paudwal",Dilip Sen-Sameer Sen,"Raveena Tandon, Sanjay Dutt"
 STARS,Madhuri Dixit,Saat Soor Ki Taar Bangayi,Sangeet,1992,"Anuradha Paudwal, Suresh Wadkar",Anand Milind,"Madhuri Dixit, Jackie Shroff"
-STARS,Juhi Chawla,One Two Three,Shanthi Kranthi,1991,,,Juhi Chawla
+STARS,Juhi Chawla,One Two Three,Shanti Kranti,1991,,,Juhi Chawla
 STARS,Tamannaah Bhatia,Trend Song,Anbanavan Asaradhavan Adangadhavan,2017,Silambarasan,Yuvan Shankar Raja,"Tamannaah Bhatia, Shriya Saran"
 STARS,Jasmin Bhasin,Jitna Tujhe Chahte Hai Hum,Single,2022,Raj Barman,,Jasmin Bhasin
 STARS,Kriti Kharbanda,Kol Kol,Taish,2020,Jyotica Tangri,Raghav Sachar,"Kriti Kharbanda, Harshvardhan Rane, Sanjeeda Sheikh"
@@ -10525,7 +10511,7 @@ STARS,Mandy Takhar,Uddu Uddu,Chhalle Mundiyan,2022,"Ammy Virk, Simran Bhardwaj",
 STARS,Sridevi,Yaad Nahin Bhool Gaya,Lamhe,1991,"Lata Mangeshkar, Suresh Wadkar",Shiv-Hari,"Sridevi, Anil Kapoor"
 STARS,Karisma Kapoor,Hai Hukku Hai Hukku,Gopi Kishan,1994,"Kumar Sanu, Poornima",Anand–Milind,Karisma Kapoor
 STARS,Kajol,Mera Dil Tujh Pe Marta,Taaqat,1995,"Udit Narayan, Alka Yagnik, }",Anand–Milind,"Kajol, Vikas Bhalla"
-STARS,Juhi Chawla,Bujha Do Pyas Dil Ki,CID,1990,Alisha Chinai,Kalyanji-Anandji,Juhi Chawla
+STARS,Juhi Chawla,Bujha Do Pyas Dil Ki,C.I.D.,1990,Alisha Chinai,Kalyanji-Anandji,Juhi Chawla
 STARS,Juhi Chawla,Huttodyaake Saayodyaake,Shanti Kranti,1991,S. Janaki,Hamsalekha,Juhi Chawla
 STARS,Madhuri Dixit,Deva O Deva,Ilaaka,1989,"Asha Bhosle, Kishore Kumar",Nadeem-Shravan,"Madhuri Dixit, Mithun Chakraborty"
 STARS,Hema Malini,Tera Mera Juda Hona Mushkil Hai,Paraya Dhan,1971,"Kishore Kumar, Lata Mangeshkar",R. D. Burman,"Hema Malini, Rakesh Roshan"
@@ -10883,7 +10869,7 @@ STARS,Anushka Shetty,Bhu Bhu Bhujangam,Arundhati,2009,K. S. Chithra,Koti,Anushka
 STARS,Kajal Aggarwal,Diwali Deepanni,Dhada,2011,"Kalyan, Andrea Jeremiah",Devi Sri Prasad,"Kajal Aggarwal, Naga Chaitanya"
 STARS,Katrina Kaif,Mastam Mastam,Yuvvraaj,2008,"Sonu Nigam, Alka Yagnik, Benny Dayal, Naresh Iyer",A. R. Rahman,"Katrina Kaif, Salman Khan"
 STARS,Sonakshi Sinha,Hari Bol,OMG - Oh My God!,2012,Keerthi Sagathia,Sachin–Jigar,"Sonakshi Sinha, Akshay Kumar, Paresh Rawal"
-STARS,Kangana Ranaut,Judaai,I Love NY,2015,Falak Shabir,Falak Shabir,"Kangana Ranaut, Sunny Deol"
+STARS,Kangana Ranaut,Judaai,I Love New Year,2015,Falak Shabir,Falak Shabir,"Kangana Ranaut, Sunny Deol"
 STARS,Bipasha Basu,Jab Main Tumhare Saath,Jodi Breakers,2012,"Salim Merchant, Benny Dayal, Shilpa Rao",Salim–Sulaiman,"Bipasha Basu, R. Madhavan"
 STARS,Catherine Tresa,Veesiya Visiri,Aruvam,2019,Yuvan Shankar Raja,S. Thaman,"Catherine Tresa, Siddharth"
 STARS,Esha Deol,Rabba De De Jawaani,Pyare Mohan,2006,"Sunidhi Chauhan, Nikita Nigam",,"Esha Deol, Amrita Rao, Fardeen Khan, Vivek Oberoi"
@@ -10961,7 +10947,7 @@ STARS,Urmila Matondkar,Zindagi Hosh Mein,Bas Ek Pal,2006,"KK, Zubeen Garg",Vivek
 STARS,Kajol,U Me Aur Hum,U Me Aur Hum,2008,Shreya Ghoshal,,"Kajol, Ajay Devgn"
 STARS,Yami Gautam,Nakhralo,Dasvi,2022,"Mame Khan, Sachin–Jigar",Sachin–Jigar,"Yami Gautam, Abhishek Bachchan"
 STARS,Nayanthara,Maula Mera Maula,Annapoorani: The Goddess of Food,2023,Sandilya Pisapati,Thaman S,Nayanthara
-STARS,Kangana Ranaut,Halki Halki,I Love NY,2015,"Shaan, Tulsi Kumar",Pritam,"Kangana Ranaut, Sunny Deol"
+STARS,Kangana Ranaut,Halki Halki,I Love New Year,2015,"Shaan, Tulsi Kumar",Pritam,"Kangana Ranaut, Sunny Deol"
 STARS,Tamannaah Bhatia,Raangi Rangamma,Padikathavan,2009,Dhanush,Mani Sharma,"Tamannaah Bhatia, Dhanush"
 STARS,Kriti Kharbanda,Rabba Meray Haal Da Mehram Tu,Guest iin London,2017,"Sumeet Anand, Amit Mishra",,"Kriti Kharbanda, Kartik Aaryan"
 STARS,Amy Jackson,Din Mein Karengey Jagrata,Freaky Ali,2016,"Wajid, Divya Kumar, Swati Sharma",Sajid–Wajid,"Amy Jackson, Nawazuddin Siddiqui, Arbaaz Khan"
@@ -11102,7 +11088,7 @@ STARS,Neeru Bajwa,Kaun Hoon Main,Prince,2010,"Atif Aslam, Sachin Gupta",,"Neeru 
 STARS,Hansika Motwani,Poraatam Poraatam,My Name Is Shruthi,2023,Rahul Sipligunj,Mark. K. Robin,Hansika Motwani
 STARS,Taapsee Pannu,Tera Mera,Looop Lapeta,2022,Sharvi Yadav,"Rahul Pais, Nariman Khambata","Taapsee Pannu, Tahir Raj Bhasin"
 STARS,Taapsee Pannu,Ginger Soda,Annabelle Sethupathi,2021,"Anirudh Ravichander, Yashita Sharma",Krishna Kishor,"Taapsee Pannu, Vijay Sethupathi"
-STARS,Mallika Sherawat,Jugaad,Kismet Love Paisa Dilli,2012,"Sukhwinder Singh, Mamta Sharma",Amjad Nadeem,"Mallika Sherawat, Vivek Oberoi"
+STARS,Mallika Sherawat,Jugaad,Kismat Love Paisa Dilli,2012,"Sukhwinder Singh, Mamta Sharma",Amjad Nadeem,"Mallika Sherawat, Vivek Oberoi"
 STARS,Aishwarya Rai Bachchan,Meherbaan,Sarbjit,2016,"Sukhwinder Singh, Shail Hada, Munnawar Masoom",Shail-Pritesh,"Aishwarya Rai Bachchan, Randeep Hooda"
 STARS,Parineeti Chopra,Ziddi Hai Dil,Namaste England,2018,Mannan Shaah,Mannan Shaah,"Parineeti Chopra, Arjun Kapoor"
 STARS,Parineeti Chopra,Vande Mataram,Code Name: Tiranga,2022,Shankar Mahadevan,Vipin Patwa,"Parineeti Chopra, Harrdy Sandhu"
@@ -11140,7 +11126,7 @@ STARS,Anushka Sharma,Dhadaam Dhadaam,Bombay Velvet,2015,Neeti Mohan,Amit Trivedi
 STARS,Vidya Balan,Aane Chaar Aane,Lage Raho Munna Bhai,2006,Karunya,,"Vidya Balan, Sanjay Dutt, Arshad Warsi"
 STARS,Sanya Malhotra,Bas Mein Nahi,Love Hostel,2022,Clinton Cerejo,"Clinton Cerejo, Bianca Gomes","Sanya Malhotra, Vikrant Massey, Bobby Deol"
 STARS,Saira Banu,Dekha Maine Dekha,Victoria No. 203,1972,Kishore Kumar,Kalyanji–Anandji,Saira Banu
-STARS,Mallika Sherawat,Dhishkiyaon,Kismet Love Paisa Dilli,2012,"Sonu Nigam, Ritu Pathak",Amjad Nadeem,"Mallika Sherawat, Vivek Oberoi"
+STARS,Mallika Sherawat,Dhishkiyaon,Kismat Love Paisa Dilli,2012,"Sonu Nigam, Ritu Pathak",Amjad Nadeem,"Mallika Sherawat, Vivek Oberoi"
 STARS,Deepika Padukone,Mauka,Aarakshan,2011,"Mahalakshmi Iyer, Raman Mahadevan, Tarun Sagar, Gaurav Gupta, Rehan Khan",,"Deepika Padukone, Saif Ali Khan"
 STARS,Trisha Krishnan,Maayera Maayera,Sainikudu,2006,"S. P. Balasubrahmanyam, Unnikrishnan, Kavita Krishnamurthy",Harris Jayaraj,"Trisha Krishnan, Mahesh Babu, Trisha"
 STARS,Vidya Balan,Thehar,Jalsa,2022,Shilpa Rao,Gaurav Chatterji,"Vidya Balan, Shefali Shah"
@@ -11189,14 +11175,14 @@ STARS,Sunny Leone,Eggjactly,Jackpot,2013,,Shaarib–Toshi,"Sunny Leone, Naseerud
 STARS,Dimple Kapadia,Babbe Mast,What the Fish,2013,,Sandeep Chatterjee,Dimple Kapadia
 STARS,Keerthy Suresh,Oh Ammalaalo Ammalaalo,Dasara,2023,Anurag Kulkarni,Santhosh Narayanan,"Keerthy Suresh, Nani"
 STARS,Nushrratt Bharuccha,LSD (Title Track),Love Sex Aur Dhokha,2011,Kailash Kher,Sneha Khanwalkar,"Nushrratt Bharuccha, Nushrat Bharucha"
-STARS,Sonakshi Sinha,Tu Hi Khwahish,Once Upon a Time in Mumbai Dobaara!,2013,Akshay Kumar,,Sonakshi Sinha
+STARS,Sonakshi Sinha,Tu Hi Khwahish,Once Upon ay Time in Mumbai Dobaara!,2013,Akshay Kumar,,Sonakshi Sinha
 STARS,Saira Banu,Bade Miya Diwane,Shagird,1967,"Mohammed Rafi, Manna Dey",Laxmikant–Pyarelal,"Saira Banu, Joy Mukherjee"
 STARS,Jaya Prada,Nava Nava Lade Chinnadana,Rama Krishnulu,1978,"S. P. Balasubrahmanyam, P. Susheela",K. V. Mahadevan,Jaya Prada
 STARS,Sonam Bajwa,Pind,Punjab 1984,2014,Diljit Dosanjh,,Sonam Bajwa
 STARS,Trisha Krishnan,Bol,Ponniyin Selvan: I,2022,Shreya Ghoshal,A. R. Rahman,"Trisha Krishnan, Sobhita Dhulipala"
 STARS,Jyothika,Manjal Veyil,Vettaiyaadu Vilaiyaadu,2006,"Hariharan, Krish, Nakkhul",Harris Jayaraj,"Jyothika, Kamal Haasan"
 STARS,Kriti Kharbanda,Roshni Si,Taish,2020,"Ashwin Gopakumar, Preeti Pillai",Prashant Pillai,"Kriti Kharbanda, Harshvardhan Rane, Sanjeeda Sheikh"
-STARS,Kangana Ranaut,Aaja Meri Jaan,I Love NY,2015,Mauli Dave,DJ Phukan,"Kangana Ranaut, Sunny Deol"
+STARS,Kangana Ranaut,Aaja Meri Jaan,I Love New Year,2015,Mauli Dave,DJ Phukan,"Kangana Ranaut, Sunny Deol"
 STARS,Aditi Rao Hydari,Tu Mere Paas,Wazir,2016,Ankit Tiwari,Ankit Tiwari,"Aditi Rao Hydari, Amitabh Bachchan, Farhan Akhtar"
 STARS,Aditi Rao Hydari,Ting Rang,"London, Paris, New York",2012,Ali Zafar,,"Aditi Rao Hydari, Ali Zafar"
 STARS,Sridevi,Muafi Mushkil,Mom,2017,Darshana,A. R. Rahman,"Sridevi, Akshaye Khanna, Nawazuddin Siddiqui"
@@ -11954,7 +11940,7 @@ STARS,Warina Hussain,Rangtaari,Loveyatri,2018,"Dev Negi, Yo Yo Honey Singh",Tani
 STARS,Sanjana Sanghi,Taare Ginn,Dil Bechara,2020,"Mohit Chauhan, Shreya Ghoshal",A. R. Rahman,"Sanjana Sanghi, Sushant Singh Rajput"
 STARS,Richa Chadha,Salamat,Sarbjit,2016,"Arijit Singh, Tulsi Kumar",Amaal Mallik,"Richa Chadha, Randeep Hooda, Richa Chadda"
 STARS,Meena Kumari,Chalte Chalte Yun Hi Koi,Pakeezah,1972,Lata Mangeshkar,Ghulam Mohammad,Meena Kumari
-STARS,Anushka Shetty,Naan Adicha,Vettaikkaran,2009,"Shankar Mahadevan, Jason Sanjay",Vijay Antony,Anushka Shetty
+STARS,Anushka Shetty,Naan Adicha,Vettaikaaran,2009,"Shankar Mahadevan, Jason Sanjay",Vijay Antony,Anushka Shetty
 STARS,Meenakshi Chaudhary,Urike Urike,HIT: The Second Case,2022,Sid Sriram,,"Meenakshi Chaudhary, Adivi Sesh"
 STARS,Poonam Dhillon,Aaja Re O Mere Dilbar Aaja,Noorie,1979,"Lata Mangeshkar, Nitin Mukesh",,"Poonam Dhillon, Farooq Shaikh"
 STARS,Twinkle Khanna,Chal Pyar Karegi,Jab Pyaar Kisise Hota Hai,1998,"Alka Yagnik, Sonu Nigam",Jatin–Lalit,"Twinkle Khanna, Salman Khan"
@@ -12674,7 +12660,7 @@ STARS,Mamta Kulkarni,Yaariyan Yaariyan,Beqabu,1996,"Udit Narayan, Alka Yagnik",A
 STARS,Ayesha Jhulka,Dil Milne Ko Tarasta Hai,Ekka Raja Rani,1994,"Vinod Rathod, Alka Yagnik",Nadeem-Shravan,"Ayesha Jhulka, Vinod Khanna, Govinda"
 STARS,Nayanthara,Oh Maya,Iru Mugan,2016,"N. C. Karunya, Ramya NSK",Harris Jayaraj,"Nayanthara, Vikram"
 STARS,Twinkle Khanna,Dhadkan Mein Tum,Mela,2000,"Alka Yagnik, Kumar Sanu",Anu Malik,"Twinkle Khanna, Aamir Khan"
-STARS,Padmini Kolhapure,Puchho Na Yaar Kya Hua,Zamane Ko Dikhana Hai,1981,"Asha Bhosle, Mohammed Rafi",,Padmini Kolhapure
+STARS,Padmini Kolhapure,Puchho Na Yaar Kya Hua,Zamaane Ko Dikhana Hai,1981,"Asha Bhosle, Mohammed Rafi",,Padmini Kolhapure
 STARS,Poonam Dhillon,Ayee Ayee Ayee Teri Yaad Ayee,Romance,1983,Amit Kumar,Rahul Dev Burman,"Poonam Dhillon, Kumar Gaurav"
 STARS,Amy Jackson,Teasers,The Villain,2018,,Arjun Janya,Amy Jackson
 STARS,Jannat Zubair,Yeh Mann,Single,2020,Aakanksha Sharma,,Jannat Zubair
@@ -12729,7 +12715,6 @@ STARS,Amrita Singh,O Aayee Baisakhi,Agnee,1988,"Mohammed Aziz, Alka Yagnik, Sure
 STARS,Jannat Zubair,Gallan Te Laali,Kulche Chole,2022,,,Jannat Zubair
 STARS,Richa Chadha,Neel Samandar,Single,2019,"Benny Dayal, Prakriti Kakar, Meet Bros",,Richa Chadha
 STARS,Deepika Padukone,Engae Pogudho Vaanam,Kochadaiiyaan,2014,S. P. Balasubrahmanyam,A. R. Rahman,"Deepika Padukone, Rajinikanth"
-STARS,Neelam Kothari,Kitna Pyar Tumhe Karte,Ek Ladka Ek Ladki,1992,Salman Khan,Anand–Milind,"Neelam Kothari, Salman Khan"
 STARS,Madhoo,Maine Pyaar Tumhi Se Kiya Hai,Phool Aur Kaante,1991,"Kumar Sanu, Anuradha Paudwal",Nadeem-Shravan,"Madhoo, Ajay Devgan"
 STARS,Meenakshi Seshadri,Saawan Barasta Hai,Shandaar,1990,Mohammed Aziz,Bappi Lahiri,"Meenakshi Seshadri, Mithun Chakraborty, Meenakshi Sheshadri"
 STARS,Neelam Kothari,I Am Krishnan Iyer M. A.,Agneepath,1990,SP Balasubramanyam,Laxmikant Pyarelal,"Neelam Kothari, Mithun Chakraborty"
@@ -12951,7 +12936,6 @@ STARS,Poonam Dhillon,Janamdin Mubarak Ho,Saaya,1989,Asha Bhosle,Bappi Lahiri,"Po
 STARS,Rhea Chakraborty,Tuneega Tuneega (Title Track),Tuneega Tuneega,2012,MK Balaji,Karthik Raja,Rhea Chakraborty
 STARS,Sridevi,Gangamma,Kode Trachu,1984,,,Sridevi
 STARS,Malavika Mohanan,Mazhaye Thoomazhaye,Pattam Pole,2013,"Haricharan, Mridula Warrier",M. Jayachandran,Malavika Mohanan
-STARS,Jannat Zubair,Rooh,Kulche Chole,2022,,,Jannat Zubair
 STARS,Ramya Krishnan,Pranayama Nee Peremiti,Allari Priyudu,1993,Vennelakanti,M. M. Keeravani,Ramya Krishnan
 STARS,Geeta Basra,Woh Ajnabee,The Train,2007,"Mithoon, Shilpa Rao",,"Geeta Basra, Emraan Hashmi, Sayali Bhagat"
 STARS,Ayesha Takia,Loot Liya,Sunday,2008,"Sandeep Chowta, Shibani Kashyap, Daler Mehndi, Raghav Sachar",,"Ayesha Takia, Arshad Warsi, Irrfan Khan"
@@ -13008,7 +12992,7 @@ STARS,Shalini Pandey,La La La La,Iddari Lokam Okate,2019,Sameera Bharadwaj,Micke
 STARS,Nutan,Har Haseen Cheez Ka,Saudagar,1973,Amitabh Bachchan,Ravindra Jain,Nutan
 STARS,Sharmila Tagore,Teri Meri Yaari Badi Purani,Charitraheen,1974,Asha Bhosle,Rahul Dev Burman,"Sharmila Tagore, Sanjeev Kumar"
 STARS,Bhagyashree,Tanha Dil Ghabrata Hai,Tyagi,1992,"Sapna Mukherjee, Kumar Sanu",Bappi Lahiri,Bhagyashree
-STARS,Reena Roy,Meri Russ Gayee Jhanjarwali,Muqabala,1979,,Khan Mastana,Reena Roy
+STARS,Reena Roy,Meri Russ Gayee Jhanjarwali,Muqabla,1979,,Khan Mastana,Reena Roy
 STARS,Varsha Usgaonkar,Main Pyasi Nadiya Hoon,Hasti,1993,"Suresh Wadkar, Sadhana Sargam",,"Varsha Usgaonkar, Naseeruddin Shah"
 STARS,Taapsee Pannu,Kanchana Mala,Vandhaan Vendraan,2011,"Karthik, Naveen Madhav Priya Himesh",Thaman S,Taapsee Pannu
 STARS,Ramya Krishnan,Antaryami Alasiti,Annamayya,1997,"S. P. Balasubrahmanyam, S. P. Sailaja",M. M. Keeravani,Ramya Krishnan
@@ -13065,7 +13049,7 @@ STARS,Rambha,Silayil Ninnum,Chronic Bachelor,2003,Sujatha Mohan,Deepak Dev,Rambh
 STARS,Wamiqa Gabbi,Aaro Nenjil,Godha,2017,Gowry Lekshmi,Shaan Rahman,"Wamiqa Gabbi, Tovino Thomas, Wamiqa"
 STARS,Bhumika Chawla,Kadalil Kanmashi Pole,Buddy,2013,,,Bhumika Chawla
 STARS,Kajal Aggarwal,Yenaithu,Chakravyuha,2016,"Puneeth Rajkumar, Kajal Aggarwal",Thaman S,Kajal Aggarwal
-STARS,Jannat Zubair,Rooh,Kulche Chole 11th Nov,2022,,,Jannat Zubair
+STARS,Jannat Zubair,Rooh,Kulche Chole,2022,,,Jannat Zubair
 STARS,Ramya Krishnan,Tu Saawan Main Pyaas Piya,Parampara,1993,Lata Mangeshkar,Shiv-Hari,"Ramya Krishnan, Vinod Khanna, Ramya Krishna"
 STARS,Shilpa Shirodkar,Ooyee Ooyee Meri Amma,Bewafa Sanam,1995,Poornima,,"Shilpa Shirodkar, Krishan Kumar"
 STARS,Richa Chadha,Bas Itna Hain Kehna,Raakh,2016,Sonu Nigam,,Richa Chadha
@@ -13300,7 +13284,6 @@ STARS,Hansika Motwani,Nanba,100,2019,Sam C. S.,Sam C. S.,"Hansika Motwani, Athar
 STARS,Trisha Krishnan,Sathyadev IPS,Mayabazaar,2006,,K. M. Radha Krishnan,Trisha Krishnan
 STARS,Kriti Kharbanda,Yaarige Beku Ee Preethi,Dalapathi,2018,Sri Raksha Achar,Ilaiyaraaja,Kriti Kharbanda
 STARS,Madhuri Dixit,Sun Mere Sajan,Abodh,1984,Hemlata,Ravindra Jain,"Madhuri Dixit, Tapas Paul"
-STARS,Catherine Tresa,Meenaacchee,Bhala Thandhanana,2022,,,Catherine Tresa
 STARS,Rambha,Chellam Chellam,Champakulam Thachan,1992,,Raveendran,Rambha
 STARS,Samantha Ruth Prabhu,Mysterious Travel,10 Endrathukulla,2015,D. Imman,,"Samantha Ruth Prabhu, Vikram"
 STARS,Sridevi,Trisulam,Trisulam,1982,,K.V. Mahadevan,Sridevi
@@ -13580,7 +13563,7 @@ STARS,Isha Malviya,Ishqan De Lekhe (Title Track),Ishqan De Lekhe,2026,Gurnam Bhu
 STARS,Divya Khossla,Kabhi Yaadon Mein,Single,2017,"Arijit Singh, Palak Muchhal",,Divya Khossla
 STARS,Roopi Gill,Sohneya,Single,2025,"Sunidhi Chauhan, Happy Raikoti",,Roopi Gill
 STARS,Anu Aggarwal,Saanson Ki Jarurat Hai Jaise,Aashiqui,1990,Kumar Sanu,Nadeem–Shravan,Anu Aggarwal
-STARS,Jaya Bachchan,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham,2001,Lata Mangeshkar,Jatin–Lalit,Jaya Bachchan
+STARS,Jaya Bachchan,Kabhi Khushi Kabhie Gham,Kabhi Khushi Kabhie Gham...,2001,Lata Mangeshkar,Jatin–Lalit,Jaya Bachchan
 STARS,Anu Aggarwal,Ab Tere Bin Jee Lenge Hum,Aashiqui,1990,Kumar Sanu,Nadeem–Shravan,Anu Aggarwal
 STARS,Mahira Sharma,Rang Lageya,Single,2021,"Mohit Chauhan, Rochak Kohli",,Mahira Sharma
 STARS,Lisa Ray,Kitni Bechain Hoke,Kasoor,2001,"Alka Yagnik, Udit Narayan",Nadeem-Shravan,Lisa Ray
@@ -13667,7 +13650,7 @@ STARS,Meera Chopra,Rootha Kyun,1920 London,2016,"Mohit Chauhan, Payal Dev",Shaar
 STARS,Shriya Saran,Chhanno,Gali Gali Chor Hai,2012,Mamta Sharma,Anu Malik,Shriya Saran
 STARS,Zarina Wahab,Teri Maya Ka,Gopal Krishna,1979,,Ravindra Jain,Zarina Wahab
 STARS,Soha Ali Khan,Tu Bin Bataye,Rang De Basanti,2006,"Naresh Iyer, Madhushree",A. R. Rahman,Soha Ali Khan
-STARS,Mala Sinha,Meri Tamannaon Ki Taqdeer,Holi Aaee Re,1970,Lata Mangeshkar,,Mala Sinha
+STARS,Mala Sinha,Meri Tamannaon Ki Taqdeer,Holi Ayee Re,1970,Lata Mangeshkar,,Mala Sinha
 STARS,Sana Khan,Dil Ke Paas,Wajah Tum Ho,2016,"Arijit Singh, Tulsi Kumar, Neuman Pinto","Abhijit Vaghani, Kalyanji-Anandji","Sana Khan, Gurmeet Choudhary"
 STARS,Sadhana,Pooche Jo Koi Mujhse,Aap Aye Bahaar Ayee,1971,Mohammed Rafi,Laxmikant Pyarelal,Sadhana
 STARS,Rubina Bajwa,Peacock,Single,2022,Avvy Sra,,Rubina Bajwa
@@ -13863,7 +13846,7 @@ STARS,Anu Aggarwal,Jaan-E-Zigar Jaaneman,Aashiqui,1990,"Kumar Sanu, Anuradha Pau
 STARS,Udita Goswami,Ke Bin Tere Jeena Nahi,Aggar,2007,"Mithoon, Hamza Faruqui, Kshitij Tarey",Mithoon,Udita Goswami
 STARS,Raakhee,Sawan Ke Jhoole,Jurmana,1979,Lata Mangeshkar,Rahul Dev Burman,Raakhee
 STARS,Mala Sinha,Bol Meri Taqdeer Main Kya Hai,Hariyali Aur Rasta,1962,Lata Mangeshkar,,Mala Sinha
-STARS,Ileana D'Cruz,Hey Mr. DJ,Phata Poster Nikla Hero,2013,"Benny Dayal, Shalmali Kholgade, Shefali Alvares, Ishq Bector",,"Ileana D'Cruz, Shahid Kapoor"
+STARS,Ileana D'Cruz,Hey Mr. DJ,Phata Poster Nikhla Hero,2013,"Benny Dayal, Shalmali Kholgade, Shefali Alvares, Ishq Bector",,"Ileana D'Cruz, Shahid Kapoor"
 STARS,Jaya Bachchan,Mera Jeevan Kora Kagaz,Kora Kagaz,1974,Kishore Kumar,Kalyanji-Anandji,Jaya Bachchan
 STARS,Roopi Gill,Kamaal,Mithde,2025,"Guru Randhawa, Happy Raikoti",,Roopi Gill
 STARS,Adah Sharma,Kali Kali Zulfon Ke,Single,2023,"Abhishek Singh, Jubin Nautiyal",,Adah Sharma
@@ -14113,7 +14096,7 @@ STARS,Priya Anand,Indru Vandha,Kasethan Kadavulada,2023,Chinmayi,RS Rajprathap,P
 STARS,Sonam Bajwa,Maru Jatt Ton,Nikka Zaildar 4,2025,Ammy Virk,,Sonam Bajwa
 STARS,Amyra Dastur,Rabba,Furteela,2024,Prabh Gill,,Amyra Dastur
 STARS,Divya Khossla,Din Shagna Da,Yaariyan 2,2023,Jasleen Royal,Jasleen Royal,"Divya Khossla, Divya Khosla Kumar, Yash Dasgupta"
-STARS,Soha Ali Khan,Love You Unconditionally,Aahista Aahista,2006,,,Soha Ali Khan
+STARS,Soha Ali Khan,Love You Unconditionally,Ahista Ahista,2006,,,Soha Ali Khan
 STARS,Sadhana,Jo Pyar Tune Mujhko Diya Tha,Dulha Dulhan,1964,Mukesh,Kalyanji Anandji,Sadhana
 STARS,Jaya Bachchan,Haathon Mein Mehndi,Uphaar,1971,Lata Mangeshkar,Laxmikant Pyarelal,Jaya Bachchan
 STARS,Raakhee,Bhor Bhaye Panchhi Dhun,Aanchal,1980,Lata Mangeshkar,,"Raakhee, Rajesh Khanna, Amol Palekar"
@@ -14499,9 +14482,9 @@ STARS,Zarina Wahab,Bheega Bheega Mausam Hai,Dard-E-Dil,1983,Usha Mangeshkar,,Zar
 STARS,Zarina Wahab,Ek Nazar Dekhna Hai,Dard-E-Dil,1983,,,Zarina Wahab
 STARS,Waheeda Rehman,Saanj Dhali Dil Ki Lagi,Kala Bazar,1960,"Asha Bhosle, Manna Dey",S. D. Burman,Waheeda Rehman
 STARS,Rati Agnihotri,Jane Man Mein Koi Teacher Nahi,Dil Tujhko Diya,1987,Kishore Kumar,Rajesh Roshan,Rati Agnihotri
-STARS,Mala Sinha,Holi Aayee Re,Holi Aaee Re,1970,,,Mala Sinha
+STARS,Mala Sinha,Holi Aayee Re,Holi Ayee Re,1970,,,Mala Sinha
 STARS,Kirti Kulhari,Adhura Sa Hai,Single,2020,Altamash Faridi,,Kirti Kulhari
-STARS,Mala Sinha,Meri Lottery Lag Jaane Wali Hai,Holi Aaee Re,1970,,,Mala Sinha
+STARS,Mala Sinha,Meri Lottery Lag Jaane Wali Hai,Holi Ayee Re,1970,,,Mala Sinha
 STARS,Soundarya,Maknare Maknare,Aaro Pranam,1997,,Veeru K,Soundarya
 STARS,Divya Khossla,O Yaarum,Savi,2024,Shreya Ghoshal,Arkadeep Karmakar,Divya Khossla
 STARS,Reema Sen,Cheppave Prema,Manasantha Nuvve,2001,"R. P. Patnaik, Usha",R. P. Patnaik,Reema Sen
@@ -14516,7 +14499,7 @@ STARS,Soha Ali Khan,Tanha Tere Bagair,Ahista Ahista,2006,Sunidhi Chauhan,,Soha A
 STARS,Sadhana Singh,Maika Piya Bhulave,Sur Sangam,1985,"Lata Mangeshkar, Suresh Wadkar",Laxmikant Pyarelal,"Sadhana Singh, Sachin Pilgaonkar"
 STARS,Soundarya,Tell Me You Love Me,Aaro Pranam,1997,"K. S. Chithra, S. P. Balasubrahmanyam",Veeru K.,Soundarya
 STARS,Sonal Chauhan,Tingo Tingo,Dictator,2016,"Kousalya, Geetha Madhuri, Simha",S. Thaman,Sonal Chauhan
-STARS,Mala Sinha,Girna Nahi Hai,Holi Aaee Re,1970,,,Mala Sinha
+STARS,Mala Sinha,Girna Nahi Hai,Holi Ayee Re,1970,,,Mala Sinha
 STARS,Mala Sinha,Chham Chham Lo Suno,Ujala,1959,"Manna Dey, Lata Mangeshkar",Shankar Jaikishan,Mala Sinha
 STARS,Zarina Wahab,Ay jee Kaho Kya Haal Hai,Anpadh,1978,Kishore Kumar,Madan Mohan,Zarina Wahab
 STARS,Sadhana,Tumne Pukara Aur Hum Chale Aaye,Rajkumar,1964,"Mohammed Rafi, Rajkumar",Shankar–Jaikishan,Sadhana
@@ -14524,7 +14507,6 @@ STARS,Roopi Gill,Feel,Vadda Kalakaar,2018,Shahid Mallya,,Roopi Gill
 STARS,Sadhana,Is Rang Badalti Duniya Mein,Rajkumar,1964,Rajkumar,Shankar–Jaikishan,Sadhana
 STARS,Soundarya,Jham Jham Jhatka,Mayadari Mosagadu,1993,,,Soundarya
 STARS,Soundarya,Asalem Gurthukuradhu,Anthahpuram,1998,"Ilaiyaraaja, K. S. Chithra",Ilaiyaraaja,Soundarya
-STARS,Mala Sinha,Meri Tamannao Ki Taqdeer,Holi Ayee Re,1970,Lata Mangeshkar,Kalyanji Anandji,Mala Sinha
 STARS,Mala Sinha,Mere Dil Pe Chal Rahe Hain,Dillagi,1966,Lata Mangeshkar,Laxmikant Pyarelal,Mala Sinha
 STARS,Zarina Wahab,Sanam Ho Khuda Ho,Dard-E-Dil,1983,"Bhupinder Singh, Usha Mangeshkar",,Zarina Wahab
 STARS,Sameera Reddy,Tez Dhaar,Musafir,2004,Sanjay Dutt,Vishal–Shekhar,"Sameera Reddy, Sanjay Dutt, Anil Kapoor"
@@ -14641,7 +14623,7 @@ STARS,Urmila Matondkar,Aiyo Aiyo Rama,Jungle,2000,"Sonu Nigam, Sunidhi Chauhan",
 STARS,Rakhi Sawant,Jaan-E-Jaan,Krantipath,1999,Udit Narayan,,Rakhi Sawant
 STARS,Zarina Wahab,Aaye Na Aisa Waqt Kisi Pe,Mera Damad,1995,Kavita Krishnamurthy,,Zarina Wahab
 STARS,Zarina Wahab,Govinda Gopala,Dard-E-Dil,1983,Hemlata,,Zarina Wahab
-STARS,Ramya Krishnan,Hello Hello I Want An Interview,Dharam Kantha,1982,,,Ramya Krishnan
+STARS,Ramya Krishnan,Hello Hello I Want An Interview,Dharam Kanta,1982,,,Ramya Krishnan
 STARS,Jaya Bachchan,Dard Alif Hai,Alif,2017,,,Jaya Bachchan
 STARS,Shehnaaz Gill,Allah Hu,Single,2022,,,Shehnaaz Gill
 STARS,Raakhee,Ae Mere Hum Kadam,Hum Kadam,1980,,,Raakhee
@@ -14802,7 +14784,6 @@ STARS,Raakhee,Sharab Badnam Ho Gayi,Banarasi Babu,1973,Lata Mangeshkar,Kalyanji-
 STARS,Adah Sharma,Yeh Lamha Jee Le Re,Single,2026,,Rabbit Sack C,Adah Sharma
 STARS,Rati Agnihotri,Jab Bhi Koi Kangna Bole,Shaukeen,1982,Kishore Kumar,R. D. Burman,Rati Agnihotri
 STARS,Kareena Kapoor Khan,Aa Jee Le Ik Pal Mein,Kyon Ki,2005,"Udit Narayan, Alka Yagnik",,"Kareena Kapoor Khan, Salman Khan, Kareena Kapoor"
-STARS,Sonakshi Sinha,Tu Hi Khwahish,Once Upon ay Time in Mumbai Dobaara!,2013,Sunidhi Chauhan,Pritam,"Sonakshi Sinha, Akshay Kumar"
 STARS,Bhumika Chawla,Ammaye Sannaga,Kushi,2001,"Udit Narayan, Kavita Krishnamurthy",Mani Sharma,"Bhumika Chawla, Pawan Kalyan, Bhumika"
 STARS,Soundarya,Nee Bumper,Bhale Bullodu,1995,"S. P. Balasubrahmanyam, Chitra",Koti,"Soundarya, Jagapathi Babu"
 STARS,Shilpa Shetty,Pettamandhi Pettamandhi,Sahasa Veerudu Sagara Kanya,1996,"Mano, Chitra",M. M. Keeravani,"Shilpa Shetty, Venkatesh"
@@ -14885,7 +14866,6 @@ STARS,Shilpa Shetty,Abbabbo Abbabbo,Sahasa Veerudu Sagara Kanya,1996,"S. P. Bala
 STARS,Sai Pallavi,Kaname,Kanam,2018,Latha Srinivas,Sam C. S.,"Sai Pallavi, Naga Shaurya"
 STARS,Ramya Krishnan,Emoko,Annamayya,1997,S. P. Balasubrahmanyam,M. M. Keeravani,"Ramya Krishnan, Nagarjuna Akkineni, Ramya Krishna"
 STARS,Simran,Kanulakay Teliyani,Time,1999,Hariharan,Ilaiyaraaja,"Simran, Prabhu Deva"
-STARS,Urmila Matondkar,Latka Dikha Diya Humne,Indian,1996,Swarnalatha,A. R. Rahman,"Urmila Matondkar, Kamal Haasan"
 STARS,Ramya Krishnan,Kalaganti Kalaganti,Annamayya,1997,S. P. Balasubrahmanyam,M. M. Keeravani,"Ramya Krishnan, Nagarjuna Akkineni, Ramya Krishna"
 STARS,Jyothika,Lady Don't Treat Me,Little John,2001,"Srinivas, Sujatha",Pravin Mani,"Jyothika, Bentley Mitchum"
 STARS,Nayanthara,Andagadu Muttukunte,Boss,2006,"KK, Sunitha",Kalyani Malik,"Nayanthara, Nagarjuna Akkineni"
@@ -15074,3 +15054,4 @@ STARS,Keerthy Suresh,Nenu Pytesina First Roje,Janaki Ram,2022,Vaikom Vijayalaksh
 STARS,Keerthy Suresh,Tholi Tholiga,Janaki Ram,2022,,Achu Rajamani,"Naveen Vijay Krishna, Keerthy Suresh"
 STARS,Keerthy Suresh,Okkasari Ninne Ninne Chudalani,Janaki Ram,2022,,Achu Rajamani,"Naveen Vijay Krishna, Keerthy Suresh"
 STARS,Keerthy Suresh,Myna Myna,Janaki Ram,2022,,Achu Rajamani,"Naveen Vijay Krishna, Keerthy Suresh"
+STARS,Jacqueline Fernandez,Yaar Naa Miley,Kick,2014,"Yo Yo Honey Singh, Jasmine Sandlas",Yo Yo Honey Singh,"Salman Khan, Jacqueline Fernandez"

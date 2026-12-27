@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
-import { cleanNames, parseCSV, readAliases, readCredits } from './names.mjs';
+import { cleanNames, newVideos, parseCSV, readAliases, readCredits } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
@@ -14,14 +14,17 @@ const optional = file => readFile(join(root, file), 'utf8').then(parseCSV, e => 
 // Everybody has one name here: data/aliases.csv says which, and names.mjs takes out what is no name.
 const aliases = readAliases(await optional('data/aliases.csv'));
 const unique = list => [...new Set(list)];
-const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).map(r => ({
-  ...r, name: aliases.star(r.name, r.film),
+const seeds = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8'));
+const rows = seeds.map(r => ({
+  ...r, film: aliases.film(r.film, r.year), name: aliases.star(r.name, r.film),
   singers: unique(cleanNames(r.singers).flatMap(n => aliases.singer(n).split(', '))).join(', '), composer: unique(cleanNames(r.composer).flatMap(n => aliases.singer(n).split(', '))).join(', '),
   picturised_on: unique(cleanNames(r.picturised_on).flatMap(n => aliases.star(n, r.film).split(', '))).join(', '),
 }));
 const sungBy = readCredits(await optional('data/credits.csv'), aliases.singer, unique(rows.filter(r => r.deck === 'STARS').map(r => r.name)));
 // Videos somebody checked by hand or by script: they win over a search. See readPicks.
-const picks = readPicks(await optional('data/picks.csv'));
+// They have no year, so a film with two spellings is looked up in the row of the song.
+const filmToday = new Map(seeds.map((r, i) => [`${foldText(r.song)}|${foldText(r.film)}`, rows[i].film]));
+const picks = readPicks((await optional('data/picks.csv')).map(p => ({ ...p, film: filmToday.get(`${foldText(p.song)}|${foldText(p.film)}`) ?? p.film })));
 const fold = foldText;
 const phonetic = s => fold(s).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ei/g, 'e').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').split(' ').map(w => w.length > 3 ? w.replace(/n$/, '') : w).join(' ');
 const contains = (hay, needle) => !!needle && (` ${phonetic(hay)} `).includes(` ${phonetic(needle)} `);
@@ -104,7 +107,7 @@ const REFRESH = process.argv.includes('--refresh'), RETRY = process.argv.include
 const previous = REFRESH ? null : await readFile(join(root, 'data/data.json'), 'utf8').then(JSON.parse).catch(() => null);
 const review = REFRESH ? '' : await readFile(join(root, 'REVIEW.md'), 'utf8').catch(() => '');
 const section = name => (review.split(/^## /m).find(part => part.startsWith(name)) ?? '').split('\n').slice(1).filter(l => l.startsWith('- '));
-const keptSongs = new Map((previous?.songs ?? []).map(song => [`${fold(song.t)}|${fold(song.film)}`, song]));
+const keptSongs = new Map((previous?.songs ?? []).map(song => [`${fold(song.t)}|${fold(aliases.film(song.film, String(song.year)))}`, song]));
 const keptLines = new Map(section('Resolved').map(l => [(l.match(/: ([\w\\-]{11,}) \| /)?.[1] ?? '').replaceAll('\\', ''), l]));
 const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), oldResolved = section('Resolved');
 const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
@@ -136,7 +139,7 @@ for (const [key, group] of groups) {
   if (kept) {
     used.add(kept.id);
     const { by, ...same } = kept; // the credits are those of the seed list as it is now
-    output.push({ key, group, song: { ...same, ...credits(group, kept.id) }, line: keptLines.get(kept.id) });
+    output.push({ key, group, song: { ...same, t: seed.song, film: seed.film, ...credits(group, kept.id) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
   }
@@ -187,6 +190,7 @@ async function emit() {
   const byId = new Map(songs.map(s => [s.id, s])); const totals = artists.map(a => a.songs.reduce((n, id) => n + byId.get(id).v, 0)); const max = Math.max(1, ...totals);
   artists.forEach((a, i) => { a.power = Math.max(1, Math.min(10, Math.ceil(10 * Math.log1p(totals[i]) / Math.log1p(max)))); });
   await writeFile(join(process.env.BOLLY_OUT || root, 'data/data.json'), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), artists, songs }));
+  await writeFile(join(process.env.BOLLY_OUT || root, 'new-videos.js'), newVideos(songs));
   const line = x => x.line ?? `- ${cell(x.seed.song)} | ${cell(x.seed.film)}: ${cell(x.reason)}`;
   const report = [`# Bollywood resolution review`, ``, `Processed ${output.length + dropped.length} / ${groups.size}; resolved ${output.length}; flagged ${flagged.length}; dropped ${dropped.length}.`, `Artists: stars ${artists.filter(a => a.deck === 'stars').length}; voices ${artists.filter(a => a.deck === 'voices').length}; dropped ${removed.length}.`, `Unknown channels: ${unknown.size} unique channel/name pairs${previous ? ' (this run only)' : ''}.`, '', '## Resolved', ...output.map(x => x.line ?? `- ${cell(x.song.t)} | ${cell(x.song.film)}: ${cell(x.song.id)} | ${cell(x.channel)} | ${cell(x.title)}`), '', '## Flagged', ...flagged.map(line), '', '## Dropped songs', ...dropped.map(line), '', '## Dropped artists (fewer than 3 resolved songs)', ...removed.map(a => `- ${cell(a.name)} (${cell(a.deck)}): ${a.songs.length}`), '', '## Unknown channels', ...[...unknown].sort((a, b) => b[1] - a[1]).map(([name, count]) => `- ${cell(name)}: ${count}`), ''];
   await writeFile(join(process.env.BOLLY_OUT || root, 'REVIEW.md'), report.join('\n'));

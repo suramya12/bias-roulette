@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cleanNames, parseCSV, readAliases, readCredits, renamePhotos } from '../bollywood/scripts/names.mjs';
+import { cleanNames, newVideos, parseCSV, readAliases, readCredits, renamePhotos } from '../bollywood/scripts/names.mjs';
 import { createSavedCards } from '../pop/src/saved-cards.js';
 import { exportAll, importAll } from '../src/progress.js';
 import { RENAMED } from '../src/validation.js';
@@ -153,4 +153,26 @@ test('the card of a star who has a new name stays: in the browser and in a backu
   const backup = old.replace('Raashii', 'Raashi');
   assert.deepEqual(importAll(backup, { storage }), { ok: true, added: 0 });
   assert.deepEqual(JSON.parse(store.get(key)).a, ['Raashii Khanna', 'Rekha']);
+});
+
+test('a song is there once, and the card of the video that went is the card of the one that stays', async () => {
+  const { film } = readAliases(aliasRows), byId = new Map(data.songs.map((s) => [s.id, s])), seen = new Map();
+  const same = (text) => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '').replace(/(.)\1+/g, '$1');
+  for (const s of data.songs) {
+    assert.equal(film(s.film, String(s.year)), s.film, `${s.id}: another spelling of the film`);
+    const at = `${same(s.t)}|${same(s.film)}|${s.year}`;
+    assert.ok(!seen.has(at) || seen.get(at).singers.join() !== s.singers.join(), `${s.id} and ${seen.get(at)?.id}: ${s.t}`);
+    seen.set(at, s);
+  }
+  for (const [gone, stays] of [['Zti5s48tc7k', 'iMmKHLFZn10'], ['bSjVgMphIys', 'CB1XRxtn1TU'], ['K7o5Q2gBNF8', 'CqbKevWZQqE'], ['Sj7uK0vy6xI', 'auIDhujdAc4'], ['2m5p6ricIbQ', 'ASdyYQCT1fs'], ['1OHxdH2b5d8', 'tWetokWmX4g'], ['fPxRDrIt4Pk', 'nP6FSZM8A30']])
+    assert.ok(!byId.has(gone) && byId.get(stays).backups.includes(gone), `${gone} -> ${stays}`);
+  assert.equal(await readFile(file('bollywood/new-videos.js'), 'utf8'), newVideos(data.songs), 'run node bollywood/scripts/resolve.mjs');
+  assert.doesNotMatch(newVideos([{ id: 'a', backups: ['b', 'c'] }, { id: 'd', backups: ['c', 'a', 'e'] }]), /'c'|'a': 'd'/, 'a video of two songs, and one that is a song itself, stand for nothing');
+  // Both videos of Yaar Naa Miley were cards in 1.2.0.
+  const key = 'bolly.collection.v1', store = new Map([[key, '{"a":[],"s":["Zti5s48tc7k"]}']]);
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  await import('../bollywood/new-videos.js');
+  const saved = createSavedCards(key);
+  assert.deepEqual(saved.cards().s, ['Zti5s48tc7k', 'iMmKHLFZn10']);
+  assert.equal(saved.add('song', 'iMmKHLFZn10'), false, 'it is not won a second time');
 });

@@ -1,8 +1,9 @@
 // The names of people in the lists of the Bollywood side.
 //   cleanNames(text)      singers or composers as a film's track list or a video's title gives them -> the names in them
 //   readCredits(rows)     data/credits.csv -> who sings on a video
-//   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name) }: the one name a person has here
-// data/aliases.csv: kind (star or singer), name (as the person writes it today), also (another spelling), film (only there;
+//   readAliases(rows)     data/aliases.csv -> { star(name, film), singer(name), film(name, year) }: the one name a person or a film has here
+//   newVideos(songs)      new-videos.js: the song an older video stands for now
+// data/aliases.csv: kind (star, singer or film), name (as the person writes it today), also (another spelling), film (only there, for a film its year;
 // empty: everywhere). Two people a list runs together are "One, Two" there. A bare "Anushka" is somebody else in another film, so it needs the film.
 
 export const parseCSV = text => {
@@ -69,7 +70,7 @@ export function readCredits(rows, singer = (name) => name, wheel = []) {
 const key = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export function readAliases(rows) {
-  const maps = { star: new Map(), singer: new Map() };
+  const maps = { star: new Map(), singer: new Map(), film: new Map() };
   for (const { kind, name, also, film = '' } of rows) {
     if (!maps[kind] || !name || !also) throw new Error(`aliases.csv: incomplete row for ${name || also || kind}`);
     const at = `${key(also)}|${key(film)}`;
@@ -80,7 +81,15 @@ export function readAliases(rows) {
     if (map.has(`${key(name)}|`) && key(map.get(`${key(name)}|`)) !== key(name)) throw new Error(`aliases.csv: ${name} is the name of a ${kind} and another spelling at once`);
   }
   const find = (map) => (name, film = '') => map.get(`${key(name)}|${key(film)}`) ?? map.get(`${key(name)}|`) ?? name;
-  return { star: find(maps.star), singer: find(maps.singer) };
+  return { star: find(maps.star), singer: find(maps.singer), film: find(maps.film) };
+}
+
+/** new-videos.js: every video in the `backups` of a song that is no other song's, with the song it is a card of now. */
+export function newVideos(songs) {
+  const ids = new Set(songs.map((s) => s.id)), now = new Map();
+  for (const s of songs) for (const old of s.backups ?? []) if (!ids.has(old)) now.set(old, now.has(old) ? null : s.id);
+  const lines = [...now].filter(([, id]) => id).sort(([a], [b]) => (a < b ? -1 : 1)).map(([old, id]) => `  '${old}': '${id}',\n`);
+  return `// Written by bollywood/scripts/resolve.mjs from the backups in data/picks.csv: the video that took the place of an older one.\nimport { renew } from '../pop/src/saved-cards.js';\n\nrenew('bolly.collection.v1', {\n${lines.join('')}});\n`;
 }
 
 /** Photos stay with their person when the name changes. -> the same photos under the names of today; one that is there under both is the one of today. */

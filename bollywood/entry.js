@@ -1,3 +1,4 @@
+import './new-videos.js';
 import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
 import * as G from '../pop/src/game.js';
