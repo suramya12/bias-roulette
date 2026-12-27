@@ -128,16 +128,18 @@ export default [{
       if (i !== k) assert.equal(turn, 0, `${how}: ring ${i} rests`);
       else assert.ok(Math.abs(turn) > 1.9 && Math.abs(turn - Math.round(turn)) < 0.02, `${how}: whole ticks, so that one stands at the pointer again: ${turn}`);
     });
+    // Not a fixed time: on a slow computer the colour is still on its way after 300 ms.
+    const settled = async (k, how) => { await page.until(`document.querySelectorAll('.band')[${k}].matches('${how}')`); await evaluate('Promise.all(document.getAnimations().map((move) => move.finished.catch(() => {})))'); };
     const rests = (list) => assert.ok(list.every(({ turn, named }) => !turn && !named), 'nothing turns by itself');
     rests(await state());
     const far = await evaluate('(() => { const r = document.querySelectorAll(".band b")[1].getBoundingClientRect(); return { x: r.x + 60, y: 700 }; })()');
     await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', ...far });
-    await evaluate('new Promise((done) => setTimeout(done, 300))');
+    await settled(1, ':hover');
     only(await state(), 1, 'pointed at, far from the name');
     await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 200, y: 200 });
     await evaluate('document.querySelector("#today a").focus()');
     await key('Tab');
-    await evaluate('new Promise((done) => setTimeout(done, 300))');
+    await settled(0, ':focus-visible');
     only(await state(), 0, 'reached with the keyboard');
     const seconds = 'parseFloat(getComputedStyle(document.querySelector(".band svg")).transitionDuration)';
     assert.equal(await evaluate(seconds), 0, 'no turning with reduced motion');

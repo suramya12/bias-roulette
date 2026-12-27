@@ -2,6 +2,9 @@
    Type: 14 15 17 20 28 40, titles 56 and 72 on wide windows, names fitted. Space: 4 8 16 24 40 64. Square corners.
    One colour for each side. It marks the hub, the pointer, the choice you made and what you have won, nothing else. */
 @font-face { font-family: "Instrument Sans"; src: url(fonts/InstrumentSans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+/* Until that font is there: plain letters of nearly the same width, so that no line breaks elsewhere and nothing moves. */
+@font-face { font-family: "Till then"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); unicode-range: U+20-7E; ascent-override: 97%; descent-override: 25%; }
+@font-face { font-family: "Till then"; src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); font-weight: 600 700; unicode-range: U+20-7E; size-adjust: 97%; ascent-override: 100%; descent-override: 26%; }
 
 /* What the device or the line about the connection keeps at the top. Registered, so that a script reads it in pixels. */
 @property --safe-top { syntax: "<length>"; inherits: true; initial-value: 0px; }
@@ -29,7 +32,7 @@
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { background: var(--ground); color: var(--ink); font: 400 17px/1.4 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body { background: var(--ground); color: var(--ink); font: 400 17px/1.4 "Instrument Sans", "Till then", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 button, a, input { font: inherit; color: inherit; }
 button { border: 0; background: none; text-align: inherit; cursor: pointer; touch-action: manipulation; }
 :disabled, [aria-disabled=true] { cursor: default; }
