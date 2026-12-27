@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T05:40:14.540Z
+Generated: 2026-12-27T05:43:44.182Z
 
 ## Flagged
 
@@ -302,7 +302,6 @@ Generated: 2026-12-27T05:40:14.540Z
 | Linkin Park — Lost | QlfrXbyTkpI: fan copy of an animated MV; BCOSckYDsb4: fan copy of an animated MV |
 | Dua Lipa — Hallucinate | Bs3oL-rTl-k: fan copy of an animated MV; H1lYRJ-TuBQ: fan copy of an animated MV |
 | Fleet Foxes — The Shrine / An Argument | p8xdgPENxDs: fan copy of an animated MV; NsXQ13VpNpk: fan copy of an animated MV |
-| HUNTR/X — Takedown | -IMRzPJEAyE: fan copy of an animated MV |
 | Jodi Benson — Part of Your World | M7biCRgoQkI: fan copy of an animated MV; 80m2W5j6eRM: fan copy of an animated MV; pidfZNTXBbY: fan copy of an animated MV |
 | Carmen Twillie & Lebo M. — Circle of Life | pdu0JYK3B\_Q: fan copy of an animated MV; -zytX4zFQfw: fan copy of an animated MV |
 | Idina Menzel — Let It Go | kHue-HaXXzg: fan copy of an animated MV |
@@ -3095,7 +3094,7 @@ Generated: 2026-12-27T05:40:14.540Z
 | YOASOBI — The Bloom | [qwYhKlY4Tx0](https://www.youtube.com/watch?v=qwYhKlY4Tx0) | YOASOBI | mv | 267 |
 | Ado — KIRA | [qpcz3-iDUP8](https://www.youtube.com/watch?v=qpcz3-iDUP8) | Ado | mv | 198 |
 | Aiobahn feat. Kana Hanazawa — Fade into Blue | [04L-NZAObiE](https://www.youtube.com/watch?v=04L-NZAObiE) | Aiobahn | mv | 206 |
-| HUNTR/X — Takedown | [j5itLHDMJsE](https://www.youtube.com/watch?v=j5itLHDMJsE) | Netflix | mv | 193 |
+| HUNTR/X — Takedown | [Ve\_a9CXjlQc](https://www.youtube.com/watch?v=Ve_a9CXjlQc) | Republic Records | mv | 181 |
 | HUNTR/X — What It Sounds Like | [Ug\_pv5-r1js](https://www.youtube.com/watch?v=Ug_pv5-r1js) | Netflix Family | mv | 346 |
 | Rumi & Jinu — Free | [fjOeJssZX\_Q](https://www.youtube.com/watch?v=fjOeJssZX_Q) | Sony Pictures Animation | mv | 192 |
 | Pokémon — POKÉDANCE | [Wkrs11bLvpo](https://www.youtube.com/watch?v=Wkrs11bLvpo) | ポケモン公式YouTubeチャンネル | mv | 80 |

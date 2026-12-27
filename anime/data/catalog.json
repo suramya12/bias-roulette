@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T05:40:14.540Z",
+  "generated": "2026-12-27T05:43:44.182Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -158183,17 +158183,20 @@
       "source": "KPop Demon Hunters",
       "use": "MV",
       "year": 2025,
+      "picked": [
+        "Ve_a9CXjlQc"
+      ],
       "videos": [
         {
-          "id": "j5itLHDMJsE",
+          "id": "Ve_a9CXjlQc",
           "kind": "mv",
-          "channel": "Netflix",
-          "channelId": "UCWOA1ZGywLbqmigxE4Qlvuw",
-          "title": "“Takedown” Official Choreography | KPop Demon Hunters | Netflix",
+          "channel": "Republic Records",
+          "channelId": "UCE4pdOAge35Ylr-DJgvllbQ",
+          "title": "“Takedown” KPop Demon Hunters (Soundtrack from the Netflix Film) | HUNTR/X",
           "source": "official",
-          "seconds": 193,
-          "views": 1908685,
-          "published": "2026-10-28",
+          "seconds": 181,
+          "views": 50340948,
+          "published": "2025-06-26",
           "hd": true,
           "quality": {
             "hd": true,
@@ -158201,21 +158204,21 @@
             "height": 1080,
             "label": "1080p",
             "source": "watch-page-formats",
-            "checked": "2026-12-12T22:14:48.051Z"
+            "checked": "2026-12-27T05:43:33.386Z"
           },
-          "checked": "2026-12-12T22:14:48.051Z"
+          "checked": "2026-12-27T05:43:33.386Z"
         }
       ],
       "video": {
-        "id": "j5itLHDMJsE",
+        "id": "Ve_a9CXjlQc",
         "kind": "mv",
-        "channel": "Netflix",
-        "channelId": "UCWOA1ZGywLbqmigxE4Qlvuw",
-        "title": "“Takedown” Official Choreography | KPop Demon Hunters | Netflix",
+        "channel": "Republic Records",
+        "channelId": "UCE4pdOAge35Ylr-DJgvllbQ",
+        "title": "“Takedown” KPop Demon Hunters (Soundtrack from the Netflix Film) | HUNTR/X",
         "source": "official",
-        "seconds": 193,
-        "views": 1908685,
-        "published": "2026-10-28",
+        "seconds": 181,
+        "views": 50340948,
+        "published": "2025-06-26",
         "hd": true,
         "quality": {
           "hd": true,
@@ -158223,11 +158226,11 @@
           "height": 1080,
           "label": "1080p",
           "source": "watch-page-formats",
-          "checked": "2026-12-12T22:14:48.051Z"
+          "checked": "2026-12-27T05:43:33.386Z"
         },
-        "checked": "2026-12-12T22:14:48.051Z"
+        "checked": "2026-12-27T05:43:33.386Z"
       },
-      "flag": "-IMRzPJEAyE: fan copy of an animated MV"
+      "flag": null
     },
     {
       "id": "huntr-x|what-it-sounds-like",

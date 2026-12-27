@@ -87,7 +87,7 @@ test('playability distinguishes missing embed evidence from explicit denial', as
   assert.deepEqual(playability('<html>challenge</html>'), { status: 'UNKNOWN', embed: null, reason: 'Missing or malformed player response', parsed: false });
 });
 
-for (const term of ['AMV', 'cover', 'lyric', 'lyrics', 'nightcore', 'slowed', 'reverb', '1 hour', '10 hours', 'reaction', 'piano', 'guitar', 'drum', 'karaoke', 'instrumental', '8D', 'fanmade', 'fan made', 'edit', 'live', 'concert']) {
+for (const term of ['AMV', 'cover', 'lyric', 'lyrics', 'nightcore', 'slowed', 'reverb', '1 hour', '10 hours', 'reaction', 'piano', 'guitar', 'drum', 'karaoke', 'instrumental', '8D', 'fanmade', 'fan made', 'edit', 'live', 'concert', 'Official Choreography', 'Dance Practice']) {
   test(`rejects ${term}`, () => {
     assert.ok(classify({ ...video, title: `${video.title} ${term}` }, seed, channels).reject);
   });
