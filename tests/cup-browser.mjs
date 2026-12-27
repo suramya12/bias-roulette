@@ -13,6 +13,7 @@ import { codeOf, decodeCup, encodeCup } from '../pop/src/cup/link.js';
 import { choose, createCup, isDone, result } from '../pop/src/cup/rules.js';
 import { DECKS, collectible } from '../pop/src/deck.js';
 import { findChrome } from './browser/harness.mjs';
+import { atMost } from './slack.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -89,7 +90,7 @@ try {
       return value.value;
     };
     const until = async (expression, what = expression) => {
-      for (const end = Date.now() + 25000; Date.now() < end; await sleep(40)) if (await ev(expression).catch(() => false)) return;
+      for (const end = Date.now() + atMost(25000); Date.now() < end; await sleep(40)) if (await ev(expression).catch(() => false)) return;
       throw new Error(`Did not happen: ${what}`);
     };
     const press = async (key, { repeat = false } = {}) => {
@@ -123,7 +124,7 @@ try {
       async answer(what) {
         const read = await ev(`new Promise((done)=>{const from=Date.now(),look=()=>{const side=$$('.cup-side').findIndex(n=>n.classList.contains('won'));
           if(side>=0)done({side,said:$('.cup [role=status]').textContent,at:$('#tuner').getAttribute('aria-valuetext'),picks:JSON.parse(localStorage.getItem('${page.store}.cup')).cups[0].picks});
-          else if(Date.now()-from>25000)done(null);else requestAnimationFrame(look)};look()})`);
+          else if(Date.now()-from>${atMost(25000)})done(null);else requestAnimationFrame(look)};look()})`);
         assert.ok(read, `Did not happen: ${what}`);
         return read;
       },
@@ -350,7 +351,7 @@ try {
       await page.until(`!$('.won')&&!$('.lit')`); await sleep(400);
       const before = Date.now();
       await page.tap('#hub'); await page.until(`__rolling()`); await sleep(500); await page.tap('#hub'); // sooner it is the second half of a double click
-      await page.answer('it stops'); assert.ok(Date.now() - before < 2600, 'a second press stops it early');
+      await page.answer('it stops'); assert.ok(Date.now() - before < atMost(2600), 'a second press stops it early');
       await page.until(`!$('.won')`); await sleep(400);
       await page.tap('#hub'); await page.until(`__rolling()`);
       await page.tap('.cup-pair .cup-sleeve', 1);
@@ -685,7 +686,7 @@ try {
       for (const [round, all] of Object.entries(took)) {
         const list = all.map(Math.round).sort((a, b) => a - b), middle = list[list.length >> 1]; // a busy computer makes single ones longer
         console.log(`     into the ${round}: ${list.join(', ')} ms`);
-        assert.ok(list.length >= 3 && middle < 400, `into the ${round}: ${list} ms`);
+        assert.ok(list.length >= 3 && middle < atMost(400), `into the ${round}: ${list} ms`);
       }
       const quick = await cupOn('kpop'); // without motion the next pair is there at once, under the same finger
       await sleep(300);

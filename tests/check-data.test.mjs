@@ -87,3 +87,10 @@ test('a grown side is as large as asked, every time the same, and is in order', 
   const found = checkSide('pop', one.data, one.portraits, before, {}, weights);
   assert.deepEqual([found.artists, found.songs, found.problems.filter((text) => !/photos/.test(text))], [12, 90, []]);
 });
+
+test('a side that has more songs than asked is grown by artists alone, and everybody has a song', () => {
+  const one = grow('pop', data(), { Ann: photo }, { songs: 2, artists: 8 });
+  assert.deepEqual(checkSide('pop', one.data, one.portraits, before, {}, weights).problems.filter((text) => !/photos/.test(text)), []);
+  assert.deepEqual([one.data.artists.length, one.data.songs.length], [8, 9]);
+  assert.ok(one.data.artists.every((artist) => artist.songs.length));
+});

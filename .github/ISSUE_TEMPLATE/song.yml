@@ -1,0 +1,43 @@
+name: A song is wrong or missing
+description: The wrong video plays, a video does not play, or an artist or a song should be here
+title: "Song: "
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it?
+      options:
+        - A song is missing
+        - An artist, a title or a star is missing
+        - The wrong video plays
+        - The video does not play
+        - A name, a credit or a photo is wrong
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: On which side?
+      options: [K-pop, Pop & Latin, Anime, Bollywood]
+    validations:
+      required: true
+  - type: input
+    id: song
+    attributes:
+      label: Artist and song
+      placeholder: IVE, LOVE DIVE
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Link to the official video
+      description: >-
+        On the channel of the artist, the label, the film or the distributor. A song without an official video cannot be added.
+        [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names what was looked for already.
+      placeholder: https://www.youtube.com/watch?v=...
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: If a video does not play, name your country. Some videos are closed in some countries.

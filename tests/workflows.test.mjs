@@ -52,6 +52,15 @@ test('every check of the repository runs before anything is published', () => {
   assert.deepEqual(checks.filter((file) => !commands.includes(file)), [], 'a check that ci.yml never runs');
 });
 
+test('every job has a limit of time, and the shares of the browser check are all run', () => {
+  for (const [name, text] of workflows) for (const [, job, body] of text.matchAll(/^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)/gm)) {
+    if (/^    runs-on:/m.test(body)) assert.match(body, /^    timeout-minutes: \d+/m, `${name}: ${job}`);
+  }
+  const ci = workflows.find(([file]) => file === 'ci.yml')[1];
+  const shares = ci.match(/share: \[([\d, ]+)\]/)[1].split(', ').map(Number), [, of] = ci.match(/SHARE: \$\{\{ matrix\.share \}\}\/(\d)/);
+  assert.deepEqual(shares, Array.from({ length: Number(of) }, (_, i) => i + 1));
+});
+
 test('every command in a workflow exists', () => {
   for (const [name, text] of workflows) {
     for (const [, script] of text.matchAll(/npm run ([\w:-]+)/g)) assert.ok(scripts[script], `${name}: npm run ${script}`);

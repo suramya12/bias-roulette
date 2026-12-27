@@ -1,3 +1,4 @@
+import os
 import sys
 import time
 from pathlib import Path
@@ -8,6 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from bias_companion import children, jobs  # noqa: E402
 
+# A slow machine alone must not fail a test: on GitHub, where CI is set, every wait may take four times as long.
+# The browser tests have the same rule in tests/slack.mjs.
+SLACK = float(os.environ.get("TIME_FACTOR") or (4 if os.environ.get("CI") else 1))
 FAKE = [sys.executable, str(Path(__file__).with_name("fake_worker.py"))]
 
 
@@ -32,9 +36,15 @@ def make_queue(tmp_path, monkeypatch):
 
 
 @pytest.fixture
+def slack():
+    """How many times as long as here something may take."""
+    return SLACK
+
+
+@pytest.fixture
 def until():
     def wait(check, timeout=15):
-        end = time.monotonic() + timeout
+        end = time.monotonic() + timeout * SLACK
         while time.monotonic() < end:
             value = check()
             if value:

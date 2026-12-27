@@ -20,11 +20,13 @@ function numbers(seed) {
 }
 const idOf = (text) => createHash('sha256').update(text).digest('base64url').slice(0, 11);
 
-/** data, portraits: of one side. -> the same with this many artists on the dial, and this many songs that can be won. */
+/** data, portraits: of one side. -> the same with at least this many artists on the dial, and at least this many songs that can be won. */
 export function grow(side, data, portraits, { songs: wantSongs, artists: wantArtists }) {
   const rand = numbers(side), any = (list) => list[Math.floor(rand() * list.length)];
   const real = collectible(structuredClone(data), DECKS[side].pool), byId = new Map(real.songs.map((s) => [s.id, s]));
-  const artists = real.artists.slice(0, wantArtists), songs = real.songs.slice(0, wantSongs), photos = { ...portraits };
+  const artists = real.artists.slice(), songs = real.songs.slice(), photos = { ...portraits };
+  // A side that is larger than asked keeps all it has, and everybody new still gets a song.
+  const atLeast = Math.max(wantSongs, songs.length + Math.max(0, wantArtists - artists.length));
   const taken = new Set(artists.map((a) => a.name)), words = (texts) => [...new Set(texts.flatMap((text) => text.split(/\s+/)))].filter((word) => /\p{L}/u.test(word));
   const ofNames = words(real.artists.map((a) => a.name)), ofTitles = words(real.songs.map((s) => s.t)), withPhoto = Object.entries(portraits);
   const phrase = (from, like) => like.split(/\s+/).map(() => any(from)).join(' ');
@@ -40,7 +42,7 @@ export function grow(side, data, portraits, { songs: wantSongs, artists: wantArt
     }
   }
   const has = new Map(artists.map((a) => [a, a.songs.filter((id) => byId.has(id))])), left = new Set(artists.filter((a) => !a.songs.length));
-  while (songs.length < wantSongs) {
+  while (songs.length < atLeast) {
     // Everybody new gets a song first. After that they come where they fall, some to two or three artists, as in life.
     const like = any(real.songs), first = left.size ? [...left][0] : any(artists), of = new Set([first, ...(rand() < 0.3 ? [any(artists)] : []), ...(rand() < 0.1 ? [any(artists)] : [])]);
     left.delete(first);

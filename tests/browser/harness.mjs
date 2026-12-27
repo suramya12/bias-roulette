@@ -7,8 +7,24 @@ import { createServer } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { picture } from './picture.mjs';
+import { atMost } from '../slack.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
+/**
+ * The parts, shared out over so many machines: [part, ...] for each. Every part is in exactly one share, the same one each
+ * time, and the shares take about as long. A part that runs alone keeps all the other pages of its machine waiting.
+ */
+export function shares(parts, count, jobs = 4) {
+  const cost = (part) => (part.seconds ?? 10) * (part.alone ? jobs : 1);
+  const all = Array.from({ length: count }, () => ({ cost: 0, parts: [] }));
+  for (const part of [...parts].sort((a, b) => cost(b) - cost(a))) {
+    const lightest = all.reduce((least, one) => (one.cost < least.cost ? one : least));
+    lightest.parts.push(part);
+    lightest.cost += cost(part);
+  }
+  return all.map((one) => one.parts);
+}
+
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const SETUP = await readFile(new URL('./page-setup.js', import.meta.url), 'utf8');
 const PICTURES = ['i.ytimg.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
@@ -25,7 +41,7 @@ export const SIZES = [[1440, 900], [390, 844], [844, 390]];
 function said(child, pattern, what) {
   return new Promise((resolve, reject) => {
     let output = '';
-    const timeout = setTimeout(() => reject(new Error(`${what} did not start in 30 s: ${output.slice(-800)}`)), 30000);
+    const timeout = setTimeout(() => reject(new Error(`${what} did not start in ${atMost(30)} s: ${output.slice(-800)}`)), atMost(30000));
     const read = (data) => { output += data; const match = output.match(pattern); if (match) { clearTimeout(timeout); resolve(match); } };
     child.stdout.on('data', read); child.stderr.on('data', read);
     child.on('error', (error) => { clearTimeout(timeout); reject(new Error(`${what} did not start: ${error.message}`)); });
@@ -93,7 +109,7 @@ export async function startChrome(profile) {
   function send(method, params = {}, sessionId) {
     return new Promise((resolve, reject) => {
       const id = ++serial;
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Chrome did not answer in 40 s: ${method}`)); }, 40000);
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Chrome did not answer in ${atMost(40)} s: ${method}`)); }, atMost(40000));
       const settle = (done) => (value) => { clearTimeout(timer); done(value); };
       pending.set(id, { method, resolve: settle(resolve), reject: settle(reject) });
       socket.send(JSON.stringify({ id, method, params, sessionId }));
@@ -160,11 +176,19 @@ export async function openPage(chrome, { origin, shots, live = false }) {
     if (exceptionDetails) throw new Error(`${exceptionDetails.exception?.description || exceptionDetails.text}\n  in ${expression}`);
     return result.value;
   };
-  const until = async (expression, timeout = 30000) => {
-    const end = Date.now() + timeout;
+  const until = async (expression, wait = 30000) => {
+    const timeout = atMost(wait), end = Date.now() + timeout;
     do { if (await evaluate(expression)) return; await delay(40); } while (Date.now() < end);
     throw new Error(`Waited ${timeout / 1000} s for ${expression}\n${JSON.stringify(page.errors)}\n${await evaluate('JSON.stringify({ url: location.href, state: document.readyState, text: document.body?.innerText.slice(0, 1200) })')}`);
   };
+  /**
+   * What the expression gives at the moment when the condition comes true, both read in the page. For what stands there only a
+   * second, as the artist does before the song: a slow computer can need longer than that for the next question from here.
+   */
+  const caught = (condition, expression) => evaluate(`new Promise((done, fail) => {
+    const end = performance.now() + ${atMost(30000)}, look = () => { if (${condition}) done(${expression}); else if (performance.now() > end) fail(new Error('It never came')); else requestAnimationFrame(look); };
+    look();
+  })`);
   /** What the expression gives this many milliseconds from now. The page keeps the time: an answer may be on its way much longer. */
   const later = (ms, expression) => evaluate(`new Promise((done) => setTimeout(done, ${ms})).then(() => (${expression}))`);
   const size = async ([width, height], mobile = height !== 900 && width < 1000) => {
@@ -185,7 +209,7 @@ export async function openPage(chrome, { origin, shots, live = false }) {
   let compare; // an empty page: the game's own content policy allows no data: requests
 
   Object.assign(page, {
-    evaluate, until, later, size, motion, mouse, key, screenshot,
+    evaluate, until, caught, later, size, motion, mouse, key, screenshot,
     doubleClick: (point) => doubleClick(evaluate, point),
     navigate: (to) => cdp('Page.navigate', { url: origin + to }),
     text: (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent`),

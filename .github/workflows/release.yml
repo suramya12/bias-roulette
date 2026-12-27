@@ -1,5 +1,5 @@
 # A tag like v2.0.0 makes a draft release, after every check has passed: the built site, the companion's source,
-# their checksums, and this version's part of CHANGELOG.md. Read the draft on the Releases page, then publish it there.
+# their checksums, and as text this version's part of CHANGELOG.md with a list of the files. Read the draft on the Releases page, then publish it there.
 # Rehearse it on your own computer with: npm run release v2.0.0
 name: Release
 

@@ -1,0 +1,22 @@
+{
+ "kpop": {
+  "none": 8535,
+  "open": 0,
+  "albumTracks": 17522
+ },
+ "pop": {
+  "none": 2097,
+  "open": 3795,
+  "albumTracks": 0
+ },
+ "anime": {
+  "none": 5144,
+  "open": 0,
+  "albumTracks": 0
+ },
+ "bollywood": {
+  "none": 5609,
+  "open": 0,
+  "albumTracks": 0
+ }
+}

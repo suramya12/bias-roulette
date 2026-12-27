@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkVersion, earlierRelease, notesFor } from '../scripts/release.mjs';
+import { aboutFiles, checkVersion, earlierRelease, notesFor } from '../scripts/release.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -24,6 +24,22 @@ test('release notes are the text under the version in the changelog, and nothing
   assert.equal(notesFor(changelog, '2.0.0'), '### New\n- Cups.\n');
   assert.equal(notesFor(changelog, '1.2.0'), '- Older.\n');
   for (const version of ['2.0', '3.0.0', '1.1.1']) assert.throws(() => notesFor(changelog, version), /has no text under/);
+});
+
+test('the release notes say that the companion needs both archives in one folder', () => {
+  const line = aboutFiles('2.0.0').split('\n').find((one) => one.includes('`bias-roulette-2.0.0-companion.zip`')) ?? '';
+  assert.match(line, /does not run without the game: unpack both zips into the same folder/);
+  assert.match(aboutFiles('2.0.0'), /`bias-roulette-2\.0\.0-site\.zip`/);
+});
+
+test('package.json, package-lock.json, src/version.js and the changelog name the same version', async () => {
+  const read = (file) => readFile(path.join(root, file), 'utf8'), packageJson = await read('package.json'), { version } = JSON.parse(packageJson), lock = JSON.parse(await read('package-lock.json'));
+  assert.equal(checkVersion(`v${version}`, { packageJson, versionJs: await read('src/version.js') }), version);
+  assert.deepEqual([lock.version, lock.packages[''].version], [version, version]);
+  // "Unreleased" may stand above it between two releases.
+  const [newest] = [...(await read('CHANGELOG.md')).matchAll(/^## (.+)$/gm)].map((match) => match[1]).filter((heading) => heading !== 'Unreleased');
+  assert.match(newest, /^\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)$/);
+  assert.equal(newest.split(' ')[0], version);
 });
 
 /** A folder with these files (path -> text), removed after the test. */

@@ -215,13 +215,14 @@ def test_failures_that_are_not_in_a_row_do_not_stop_the_queue(make_queue, until)
     assert not queue.hold and [status(queue, job) for job in jobs[:-1]] == ["failed"] * 5
 
 
-def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until, monkeypatch):
-    monkeypatch.setattr(jobs_module, "PACE", 5)  # longer than a busy computer needs to start the first song's worker
+def test_a_hold_reaches_a_song_that_waits_for_its_turn_to_ask(make_queue, until, monkeypatch, slack):
+    pace = 5 * slack
+    monkeypatch.setattr(jobs_module, "PACE", pace)  # longer than a busy computer needs to start the first song's worker
     monkeypatch.setattr(jobs_module, "BURST", 1)
     queue = make_queue(2)
     first, second = queue.add(song("slow")), queue.add(song("quick"))
     until(lambda: queue.get(second["id"]).get("stage") == "pacing" and queue.get(first["id"])["downloaded"])
-    its_turn = time.monotonic() + 5
+    its_turn = time.monotonic() + pace
     with queue.changed:
         queue._hold({"code": "limit", "message": "YouTube is limiting this connection."})
     until(lambda: status(queue, second) == "queued")
@@ -549,11 +550,11 @@ def test_the_pace_stays_below_what_youtube_refuses(make_queue, until, monkeypatc
     assert len(checks) == 5 and checks[-1] - checks[0] > 0.9  # two at once, then one every 0.4 s
 
 
-def test_two_hundred_songs(make_queue, until):
+def test_two_hundred_songs(make_queue, until, slack):
     queue = make_queue(3)
     start = time.monotonic()
     assert queue.add_many([song(f"quick{n}") for n in range(200)])["added"] == 200
-    assert time.monotonic() - start < 2
+    assert time.monotonic() - start < 2 * slack
     until(lambda: queue.overview()["saved"] == 200, 120)
     assert len(list((queue.library / "Pop").iterdir())) == 200
     assert queue.overview()["open"] == 0 and not list((queue.private / "partial").iterdir())

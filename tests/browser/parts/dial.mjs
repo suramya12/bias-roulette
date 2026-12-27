@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DECKS, collectible } from '../../../pop/src/deck.js';
+import { atMost } from '../../slack.mjs';
 
 // The dial with its real motion, the hub, a hand on the dial, and the choices in the two sheets.
 
@@ -15,14 +16,14 @@ const brakes = async ({ evaluate }, press) => {
   }, { once: true, capture: true })); 0`);
   await press();
   const took = await evaluate('__took');
-  assert.ok(took > 0 && took <= 1500, `a press during the spin stops it within about a second, got ${took}`);
+  assert.ok(took > 0 && took <= atMost(1500), `a press during the spin stops it within about a second, got ${took}`);
 };
 
 export default [{
   name: 'dial: a spin, a stop, and the drawn result is the shown one',
   seconds: 30,
   async run(page) {
-    const { evaluate, until, later, navigate, click, text, motion } = page;
+    const { evaluate, until, caught, later, navigate, click, text, motion } = page;
     await navigate('kpop/#surprise');
     await until('__yt.length === 1 && location.hash === "#top100"');
     await navigate('pop/#roulette');
@@ -38,17 +39,15 @@ export default [{
       await until(`${label} === "Stop"`);
       if (stop) { await later(500, '0'); await brakes(page, () => click('#hub')); } // sooner it is the second half of a double click
       else assert.equal(await later(1500, label), 'Stop', 'it is still turning');
-      await until(`${label} === "Skip"`);
-      const shown = await evaluate('document.querySelector(".name").textContent');
-      const at = await evaluate(pointer), fresh = async (kind) => (await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1"))'))[kind].filter((id) => !had[kind].includes(id));
-      const [won = had.a.find((name) => name === at)] = await fresh('a'); // the same artist twice is possible, and no new card
+      const [shown, at, kept] = await caught(`${label} === "Skip"`, `[document.querySelector(".name").textContent, ${pointer}, JSON.parse(localStorage.getItem("encore.collection.v1"))]`);
+      const fresh = (cards, kind) => cards[kind].filter((id) => !had[kind].includes(id)), [won = had.a.find((name) => name === at)] = fresh(kept, 'a'); // the same artist twice is possible, and no new card
       assert.equal(at, won, 'the name at the pointer is the one that was drawn');
       assert.equal(shown.replace(/\s/g, ''), won.replace(/\s/g, ''), 'and the one written large');
       assert.ok(names.includes(won));
       const before = await evaluate('__yt.length');
       await until(`__yt.length === ${before + 1} && __yt.at(-1).plays === 1`);
       assert.equal(await evaluate(label), 'Spin again');
-      const plays = await evaluate('__yt.at(-1).videoId'), [song = had.s.find((id) => id === plays)] = await fresh('s');
+      const plays = await evaluate('__yt.at(-1).videoId'), [song = had.s.find((id) => id === plays)] = fresh(await evaluate('JSON.parse(localStorage.getItem("encore.collection.v1"))'), 's');
       assert.equal(plays, song, 'the drawn song plays');
     }
   },

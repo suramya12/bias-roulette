@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { atMost } from '../../tests/slack.mjs';
 
 const PLACES = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -21,7 +22,7 @@ export async function launch() {
   const gone = new Promise((resolve) => { child.once('exit', resolve); });
   const address = await new Promise((resolve, reject) => {
     let output = '';
-    const timer = setTimeout(() => reject(new Error(`Chrome did not start: ${output}`)), 30_000);
+    const timer = setTimeout(() => reject(new Error(`Chrome did not start: ${output}`)), atMost(30_000));
     child.once('error', reject);
     child.stderr.on('data', (data) => {
       output += data;
@@ -42,7 +43,7 @@ export async function launch() {
   };
   const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
     const id = ++serial;
-    const timer = setTimeout(() => { waiting.delete(id); reject(new Error(`No answer from Chrome: ${method}`)); }, 30_000);
+    const timer = setTimeout(() => { waiting.delete(id); reject(new Error(`No answer from Chrome: ${method}`)); }, atMost(30_000));
     waiting.set(id, { method, resolve, reject, timer });
     socket.send(JSON.stringify({ id, method, params, sessionId }));
   });
@@ -74,7 +75,8 @@ export async function launch() {
         return result.value;
       };
       // Not a limit on how fast the site must be: a machine with other work can take twenty seconds for one page.
-      page.until = async (expression, ms = 30_000) => {
+      page.until = async (expression, limit = 30_000) => {
+        const ms = atMost(limit);
         for (const end = Date.now() + ms; Date.now() < end; await wait(50)) {
           if (await page.eval(expression).catch(() => false)) return;
         }
@@ -90,7 +92,7 @@ export async function launch() {
       };
       /** Cut this tab off from every network, other sites included. */
       page.offline = (offline) => cdp('Network.emulateNetworkConditions', { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-      page.shot = async () => Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64');
+      page.shot = async (as = { format: 'png' }) => Buffer.from((await cdp('Page.captureScreenshot', as)).data, 'base64');
       page.close = async () => { listeners.delete(listen); await send('Target.closeTarget', { targetId }); };
       return page;
     }
