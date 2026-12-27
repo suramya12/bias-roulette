@@ -159,8 +159,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
 .watch-text .tick { margin-top: 8px; }
 .tick input { width: 18px; height: 18px; accent-color: var(--ink); }
-/* A hundred rows: those out of sight cost the first layout nothing. Their height is known, also before they are filled, so nothing moves when they come. */
-.chart li { content-visibility: auto; contain-intrinsic-height: var(--row); --row: 89px; }
+/* A hundred rows: those out of sight cost the first layout nothing. Their height is known, also before they are filled, so nothing moves when they come:
+   --row is all of it, with the line of 1px above it. */
+.chart li { content-visibility: auto; contain-intrinsic-height: auto calc(var(--row) - 1px); --row: 89px; }
 .chart li:empty { height: var(--row); }
 /* Two lines for the title and two for who it is by; the few that need more make the row higher. */
 /* A picture that starts a video is at least 120 by 70: developers.google.com/youtube/terms/required-minimum-functionality.

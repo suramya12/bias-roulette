@@ -14,7 +14,7 @@ const LOOK = `(async () => {
   return { count: document.querySelectorAll('#chart li').length, wrong };
 })()`;
 
-export default SIDES.map(({ id }) => ({
+const under = SIDES.map(({ id }) => ({
   name: `under the chart: "Next" is in sight, ${id}`,
   seconds: 12,
   async run({ evaluate, until, navigate, size }) {
@@ -29,3 +29,34 @@ export default SIDES.map(({ id }) => ({
     }
   },
 }));
+
+const row = (id) => `document.querySelector('#chart li[data-id="${id}"]').getBoundingClientRect()`;
+const ends = {
+  name: 'the last rows of the Top 100 are in sight when an address leads to them',
+  seconds: 12,
+  async run({ evaluate, until, navigate, size }) {
+    const filled = 'document.querySelectorAll("#chart .row").length === 100';
+    for (const { id: side } of SIDES) for (const at of [[390, 844], [844, 390], [1440, 900]]) {
+      await size(at);
+      await navigate('');
+      await navigate(`${side}/#top100`);
+      await until(filled);
+      for (const id of await evaluate('[99, 98].map((i) => document.querySelectorAll("#chart li")[i].dataset.id)')) for (const from of ['a new page', 'the Collection']) {
+        await navigate('');
+        if (from === 'a new page') await navigate(`${side}/#top100=s.${id}`);
+        else {
+          await navigate(`${side}/#collection`);
+          await until('document.querySelector("#colCount")?.textContent');
+          await evaluate(`location.hash = 'top100=s.${id}'; 0`);
+        }
+        await until(`${filled} && document.querySelector('#chart .at')?.dataset.id === '${id}'`);
+        // The rows get their pictures and titles a few at a time, and the ones on screen are drawn: nothing may move by that.
+        await evaluate('new Promise((done) => setTimeout(done, 300))');
+        const [below, height] = await evaluate(`[${row(id)}.bottom - Math.min(innerHeight, document.querySelector('#top100').getBoundingClientRect().bottom), ${row(id)}.height]`);
+        assert.ok(height > 60 && below <= 0, `${side} at ${at.join(' x ')}, from ${from}: ${Math.round(below)} px below the edge`);
+      }
+    }
+  },
+};
+
+export default [...under, ends];
