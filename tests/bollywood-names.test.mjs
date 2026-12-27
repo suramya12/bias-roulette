@@ -203,6 +203,18 @@ test('songs that a remark about dubs and versions had kept out are on the wheels
   }
 });
 
+test('the songs everybody knows are on the wheel of who is in the video', () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  for (const [id, song, star] of [
+    ['Q7F6ZlEoIUI', 'Haanikaarak Bapu', 'Zaira Wasim'], ['kuhKHiJx8NM', 'Gilehriyaan', 'Sanya Malhotra'], ['HfMTwkVQohM', 'Jimikki Ponnu', 'Rashmika Mandanna'],
+    ['k73w-k9_e7g', 'Thenmozhi', 'Nithya Menen'], ['aP7qPDeoIv0', 'Simtaangaran', 'Keerthy Suresh'], ['i1BqRYMFS08', 'Appadi Podu', 'Trisha Krishnan'],
+    ['ggJMQHltiQc', 'Diamond', 'Roopi Gill'], ['NwdQx2P_ytk', 'Bijlee Bijlee', 'Palak Tiwari'],
+  ]) {
+    assert.equal(byId.get(id)?.t, song, id);
+    assert.ok(data.artists.some((a) => a.name === star && a.songs.includes(id)), `${song}: ${star}`);
+  }
+});
+
 test('the page finds every file it asks for, on this computer and online', async () => {
   const online = JSON.parse(await readFile(file('site-files.json'), 'utf8')), server = await readFile(file('scripts/serve.mjs'), 'utf8');
   const asked = [...(await readFile(file('bollywood/entry.js'), 'utf8')).matchAll(/^import (?:.* from )?'\.\/(.+?)'/gm)].map((m) => `bollywood/${m[1]}`);
