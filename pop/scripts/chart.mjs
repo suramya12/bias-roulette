@@ -6,7 +6,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT, getText, decode, fold, key, cleanTitle, num, writeJSON, readJSON } from './lib.mjs';
 import { ALL, BIAS, BANDS, EXCLUDE, EXTRA_VIDEOS, BAD_VIDEOS } from './roster.mjs';
-import { newVideos, readCatalog, readChannels, readRetired, writeCatalog, problems, round3, score, songKey, wheels } from './catalog.mjs';
+import { newVideos, readCatalog, readChannels, readRetired, readVideos, writeCatalog, writeVideos, problems, round3, score, songKey, wheels } from './catalog.mjs';
 
 const K = 'https://kworb.net';
 const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, '');
@@ -29,11 +29,13 @@ for (const [name, o] of Object.entries(BANDS)) {
 }
 for (const r of ALL) for (const b of r.bands) if (r.latin) acts.find((a) => a.name === b).latin = true;
 const actNames = new Set(acts.map((a) => a.name));
-const catalog = await readCatalog(), channels = await readChannels(), retired = await readRetired();
+const catalog = await readCatalog(), channels = await readChannels(), retired = await readRetired(), videos = await readVideos();
 const left = new Set(retired.map((r) => r.id)); // these videos do not come back
 const bands = Object.fromEntries(ALL.map((r) => [r.name, r.bands]));
-const wrong = problems(catalog, actNames, { channels, retired, bands });
+const wrong = problems(catalog, actNames, { channels, retired, bands, videos });
 if (wrong.length) throw new Error(`data/catalog.json:\n  ${wrong.join('\n  ')}`);
+const unknown = catalog.songs.filter((s) => !videos[s.id][1]).length;
+if (unknown) console.warn(`${unknown} videos have no length in data/videos.json: nothing says they are not too short or too long`);
 
 const REJECT = /\b(audio|lyrics?|letra|visuali[sz]er|teaser|trailer|dance practice|practice|live|en vivo|ao vivo|fan ?made|reaction|8d|karaoke|instrumental|slowed|sped up|cover|shorts|rehearsal|behind the scenes|making of|concert|tour|vertical|color coded|acoustic|official audio|animated|dance video|choreography|commentary|interview|documentary|full album|mashup|stadium|anniversary|fan edition|weekends with|unplugged|mtv|grammys?|awards|festival|glastonbury|coachella|snl|tiny desk|tiktok|compilation|speed up|sessions?|coke studio|relief|premios?|vevo presents|acustic[oa]|stripped|asl)\b/;
 
@@ -158,19 +160,22 @@ function songTitleOf(title, names) {
     .filter((p) => !nameKeys.has(key(p)) && !/^(official )?(music )?video$|^official mv$/i.test(p));
   return cleanTitle(parts[0] || rest.trim() || title);
 }
-const accepted = new Set(channels.map((c) => c.name));
+const accepted = new Set(channels.map((c) => c.at));
 const latest = await readJSON('data/latest.json').catch(() => ({}));
 let added = 0;
 for (const r of ALL) {
   const l = latest[r.name];
   if (!l?.id || byId.has(l.id) || left.has(l.id)) continue;
-  if (!accepted.has(l.channel)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" is not in data/channels.json`); continue; }
+  const said = await getText(`https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${l.id}`, { json: true }).catch(() => null);
+  const at = said && decodeURIComponent(JSON.parse(said).author_url).replace(/^https?:\/\/www\.youtube\.com\//, '');
+  if (!accepted.has(at)) { console.warn(`latest MV ${l.id} (${r.name}) skipped: "${l.channel}" at ${at} is not in data/channels.json`); continue; }
   const song = { id: l.id, t: songTitleOf(l.title, [r.name]), by: r.name, y: Number(l.published?.slice(0, 4)), up: l.published, kind: 'mv', ch: l.channel, v: l.views };
   if ([r.name, ...r.bands].some((by) => has.has(songKey({ by, t: song.t })))) { console.warn(`latest MV ${l.id} "${song.t}" (${r.name}) skipped: the catalog has the song`); continue; }
+  videos[l.id] = [l.title, null, at];
   catalog.songs.push(song); byId.set(l.id, song); has.add(songKey(song)); added++;
   console.log(`latest MV added: ${r.name} | ${song.t} | ${l.published} | ${l.id}`);
 }
-if (added) await writeCatalog(catalog);
+if (added) { await writeCatalog(catalog); await writeVideos(videos); }
 await writeFile(join(ROOT, 'src/new-videos.js'), newVideos(retired));
 
 // ---- 4. Score, rank, and write what the game needs ----

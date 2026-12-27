@@ -9,6 +9,7 @@ This folder is two things. `data/` and `scripts/` are the Pop & Latin side. **`s
 | `data/catalog.json` | Edit this. The songs, a line for each. Saved cards are stored under the `id`, so a line leaves, or gets another video, only together with a line in `data/retired.json` |
 | `data/retired.json` | Edit this. Videos that left the list, and why. `now` names the video that took the place: whoever has the old card then has the new one |
 | `data/channels.json` | Edit this. The channels a video may come from, whose they are, and what says so. `npm run pop:resolve` refuses a song from any other channel |
+| `data/videos.json` | Edit this. What YouTube says of each video: title, length in seconds, address of the channel. A fourth field says why a video stays that looks wrong |
 | `scripts/roster.mjs` | Edit this. The artists (`ROSTER`, `BIAS_EXTRA`) and their bands |
 | `data/data.json` | What the game loads. Written by `npm run pop:resolve` |
 | `data/portraits.json` | Written by `npm run pop:portraits` |
@@ -21,6 +22,8 @@ This folder is two things. `data/` and `scripts/` are the Pop & Latin side. **`s
 - **The lead artist gets the song.** With "Other Artist - Song ft. This Artist" it belongs to the other artist. Of two equal artists, the one who is named first is `by`, the other is in `with`. Both have it on the dial.
 - **A member of a band has the band's songs too**, as Gwen Stefani has those of No Doubt. That is `bands` in `scripts/roster.mjs`.
 - An artist without a page on kworb.net gets their songs from their official videos alone. Their streams show as "—".
+- **Three songs play a fan's upload**, because they were in the game before and have no official video: "I Wanna Be Yours" and "Mardy Bum" by Arctic Monkeys, "Blackbird" by The Beatles. Nobody should lose a card.
+- `npm run pop:resolve` stops when a title speaks of a teaser, an interview, a whole album or the making of a video, when a video is shorter than 95 or longer than 720 seconds, when YouTube names a second lead artist who is not in `with`, and when a remix stands next to its song. The line in `data/videos.json` can say why it is right all the same.
 
 ## Correct a song
 
