@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T01:44:09.262Z",
+  "generated": "2026-12-27T01:53:51.663Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -2103,54 +2103,9 @@
       "show": "Your Name.",
       "use": "IN",
       "year": 2016,
-      "picked": [
-        "a2GujJZfXpg"
-      ],
-      "videos": [
-        {
-          "id": "a2GujJZfXpg",
-          "kind": "mv",
-          "channel": "RADWIMPS",
-          "channelId": "UCIVqvhyo8ttjYOmMJuhq_YQ",
-          "title": "スパークル [original ver.] -Your name. Music Video edition- 予告編 from new album「人間開花」初回盤DVD",
-          "source": "official",
-          "seconds": 182,
-          "views": 317701089,
-          "published": "2016-10-27",
-          "hd": true,
-          "quality": {
-            "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
-            "source": "watch-page-formats",
-            "checked": "2026-12-26T14:56:06.702Z"
-          },
-          "checked": "2026-12-26T14:56:06.702Z"
-        }
-      ],
-      "video": {
-        "id": "a2GujJZfXpg",
-        "kind": "mv",
-        "channel": "RADWIMPS",
-        "channelId": "UCIVqvhyo8ttjYOmMJuhq_YQ",
-        "title": "スパークル [original ver.] -Your name. Music Video edition- 予告編 from new album「人間開花」初回盤DVD",
-        "source": "official",
-        "seconds": 182,
-        "views": 317701089,
-        "published": "2016-10-27",
-        "hd": true,
-        "quality": {
-          "hd": true,
-          "width": 1920,
-          "height": 1080,
-          "label": "1080p",
-          "source": "watch-page-formats",
-          "checked": "2026-12-26T14:56:06.702Z"
-        },
-        "checked": "2026-12-26T14:56:06.702Z"
-      },
-      "flag": null
+      "videos": [],
+      "video": null,
+      "flag": "dropped by override"
     },
     {
       "id": "ichiro-mizuki|mazinger-z",
@@ -11855,54 +11810,9 @@
       "show": "Durarara!!",
       "use": "ED",
       "year": 2010,
-      "picked": [
-        "nz8Lrd-Jq9w"
-      ],
-      "videos": [
-        {
-          "id": "nz8Lrd-Jq9w",
-          "kind": "mv",
-          "channel": "Aniplex USA",
-          "channelId": "UCDb0peSmF5rLX7BvuTcJfCw",
-          "title": "Trust Me / Yuya Matsushita Promo Video (Durarara!! Ending Theme)",
-          "source": "official",
-          "seconds": 57,
-          "views": 184665,
-          "published": "2011-03-03",
-          "hd": false,
-          "quality": {
-            "hd": false,
-            "width": 646,
-            "height": 480,
-            "label": "480p",
-            "source": "watch-page-formats",
-            "checked": "2026-12-26T14:56:49.285Z"
-          },
-          "checked": "2026-12-26T14:56:49.285Z"
-        }
-      ],
-      "video": {
-        "id": "nz8Lrd-Jq9w",
-        "kind": "mv",
-        "channel": "Aniplex USA",
-        "channelId": "UCDb0peSmF5rLX7BvuTcJfCw",
-        "title": "Trust Me / Yuya Matsushita Promo Video (Durarara!! Ending Theme)",
-        "source": "official",
-        "seconds": 57,
-        "views": 184665,
-        "published": "2011-03-03",
-        "hd": false,
-        "quality": {
-          "hd": false,
-          "width": 646,
-          "height": 480,
-          "label": "480p",
-          "source": "watch-page-formats",
-          "checked": "2026-12-26T14:56:49.285Z"
-        },
-        "checked": "2026-12-26T14:56:49.285Z"
-      },
-      "flag": null
+      "videos": [],
+      "video": null,
+      "flag": "dropped by override"
     },
     {
       "id": "junko-iwao|scarlet",
@@ -11975,9 +11885,54 @@
       "show": "Evangelion: 1.0 You Are (Not) Alone",
       "use": "ED",
       "year": 2007,
-      "videos": [],
-      "video": null,
-      "flag": "set aside: no eligible HD copy"
+      "picked": [
+        "jmKRgqWGrWc"
+      ],
+      "videos": [
+        {
+          "id": "jmKRgqWGrWc",
+          "kind": "mv",
+          "channel": "UNIVERSAL MUSIC JAPAN",
+          "channelId": "UCl2aT0nRejTCQO_LHZAftBw",
+          "title": "Utada Hikaru「Beautiful World」　Directed by Tsurumaki Kazuya",
+          "source": "official",
+          "seconds": 165,
+          "views": 47485802,
+          "published": "2018-02-01",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T01:44:54.241Z"
+          },
+          "checked": "2026-12-27T01:44:54.241Z"
+        }
+      ],
+      "video": {
+        "id": "jmKRgqWGrWc",
+        "kind": "mv",
+        "channel": "UNIVERSAL MUSIC JAPAN",
+        "channelId": "UCl2aT0nRejTCQO_LHZAftBw",
+        "title": "Utada Hikaru「Beautiful World」　Directed by Tsurumaki Kazuya",
+        "source": "official",
+        "seconds": 165,
+        "views": 47485802,
+        "published": "2018-02-01",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T01:44:54.241Z"
+        },
+        "checked": "2026-12-27T01:44:54.241Z"
+      },
+      "flag": null
     },
     {
       "id": "hikaru-utada|sakura-nagashi",
@@ -12036,6 +11991,64 @@
           "checked": "2026-12-26T23:22:44.451Z"
         },
         "checked": "2026-12-26T23:22:44.451Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "hikaru-utada|one-last-kiss",
+      "artist": "Hikaru Utada",
+      "title": "One Last Kiss",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "use": "ED",
+      "year": 2021,
+      "picked": [
+        "0Uhh62MUEic"
+      ],
+      "videos": [
+        {
+          "id": "0Uhh62MUEic",
+          "kind": "mv",
+          "channel": "Hikaru Utada",
+          "channelId": "UChcgcbX3zMBwd0wTJyy2JlA",
+          "title": "宇多田ヒカル『One Last Kiss』",
+          "source": "official",
+          "seconds": 258,
+          "views": 122254939,
+          "published": "2021-03-08",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T01:44:54.550Z"
+          },
+          "checked": "2026-12-27T01:44:54.550Z"
+        }
+      ],
+      "video": {
+        "id": "0Uhh62MUEic",
+        "kind": "mv",
+        "channel": "Hikaru Utada",
+        "channelId": "UChcgcbX3zMBwd0wTJyy2JlA",
+        "title": "宇多田ヒカル『One Last Kiss』",
+        "source": "official",
+        "seconds": 258,
+        "views": 122254939,
+        "published": "2021-03-08",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T01:44:54.550Z"
+        },
+        "checked": "2026-12-27T01:44:54.550Z"
       },
       "flag": null
     },
@@ -23191,8 +23204,8 @@
       "flag": "Vbkcw5l5WuE: fan age/views gate unknown or unmet; uj3tlzxP5zE: fan age/views gate unknown or unmet"
     },
     {
-      "id": "ziyoou-vachi|tsuyobi",
-      "artist": "Ziyoou-vachi",
+      "id": "queen-bee|tsuyobi",
+      "artist": "QUEEN BEE",
       "title": "Tsuyobi",
       "aliases": [
         "強火"
@@ -23201,6 +23214,9 @@
       "show": "Fire Force",
       "use": "OP",
       "year": 2025,
+      "picked": [
+        "nv_Ghx0Jk-I"
+      ],
       "videos": [
         {
           "id": "nv_Ghx0Jk-I",
@@ -23245,7 +23261,7 @@
         },
         "checked": "2026-12-12T22:13:27.495Z"
       },
-      "flag": "DJEPWf9X-qo: fan age/views gate unknown or unmet; 4ep0CvDan14: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "umedacypher|uru-siren",
@@ -23677,8 +23693,8 @@
       "flag": null
     },
     {
-      "id": "suiyoubi-no-campanella|summertime-ghost",
-      "artist": "Suiyoubi no Campanella",
+      "id": "wednesday-campanella|summertime-ghost",
+      "artist": "Wednesday Campanella",
       "title": "Summertime Ghost",
       "aliases": [
         "サマータイムゴースト"
@@ -26002,8 +26018,8 @@
       "flag": "4-CTVoxgTso: fan age/views gate unknown or unmet; Ytgrd4sbbZ4: fan age/views gate unknown or unmet"
     },
     {
-      "id": "ziyoou-vachi|personal",
-      "artist": "Ziyoou-vachi",
+      "id": "queen-bee|personal",
+      "artist": "QUEEN BEE",
       "title": "PERSONAL",
       "aliases": [],
       "kind": "theme",
@@ -53781,8 +53797,8 @@
       "flag": null
     },
     {
-      "id": "maria-miki|suisou-no-machi-kara",
-      "artist": "Maria Miki",
+      "id": "mikimaria|suisou-no-machi-kara",
+      "artist": "Mikimaria",
       "title": "Suisou no Machi Kara",
       "aliases": [
         "水槽の街から"
@@ -54735,8 +54751,8 @@
       "flag": null
     },
     {
-      "id": "ziyoou-vachi|hoshi",
-      "artist": "Ziyoou-vachi",
+      "id": "queen-bee|hoshi",
+      "artist": "QUEEN BEE",
       "title": "Hoshi",
       "aliases": [
         "星"
@@ -83098,8 +83114,8 @@
       "flag": null
     },
     {
-      "id": "ziyoou-vachi|half",
-      "artist": "Ziyoou-vachi",
+      "id": "queen-bee|half",
+      "artist": "QUEEN BEE",
       "title": "HALF",
       "aliases": [],
       "kind": "theme",
@@ -98495,8 +98511,8 @@
       "flag": null
     },
     {
-      "id": "ziyoou-vachi|violence",
-      "artist": "Ziyoou-vachi",
+      "id": "queen-bee|violence",
+      "artist": "QUEEN BEE",
       "title": "Violence",
       "aliases": [
         "バイオレンス"
@@ -125004,8 +125020,8 @@
       "flag": null
     },
     {
-      "id": "suiyoubi-no-campanella|nabebugyou",
-      "artist": "Suiyoubi no Campanella",
+      "id": "wednesday-campanella|nabebugyou",
+      "artist": "Wednesday Campanella",
       "title": "Nabebugyou",
       "aliases": [
         "鍋奉行",
@@ -164480,6 +164496,64 @@
       "flag": null
     },
     {
+      "id": "ashnikko|paint-the-town-blue",
+      "artist": "Ashnikko",
+      "title": "Paint The Town Blue",
+      "aliases": [],
+      "kind": "animated-mv",
+      "source": "Arcane",
+      "use": "MV",
+      "year": 2024,
+      "picked": [
+        "pl2K9rvsS74"
+      ],
+      "videos": [
+        {
+          "id": "pl2K9rvsS74",
+          "kind": "mv",
+          "channel": "Netflix",
+          "channelId": "UCWOA1ZGywLbqmigxE4Qlvuw",
+          "title": "Arcane: Season 2 | \"Paint The Town Blue\" | Music Video | Netflix",
+          "source": "official",
+          "seconds": 169,
+          "views": 7422576,
+          "published": "2024-10-30",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T01:44:57.832Z"
+          },
+          "checked": "2026-12-27T01:44:57.832Z"
+        }
+      ],
+      "video": {
+        "id": "pl2K9rvsS74",
+        "kind": "mv",
+        "channel": "Netflix",
+        "channelId": "UCWOA1ZGywLbqmigxE4Qlvuw",
+        "title": "Arcane: Season 2 | \"Paint The Town Blue\" | Music Video | Netflix",
+        "source": "official",
+        "seconds": 169,
+        "views": 7422576,
+        "published": "2024-10-30",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T01:44:57.832Z"
+        },
+        "checked": "2026-12-27T01:44:57.832Z"
+      },
+      "flag": null
+    },
+    {
       "id": "marcus-king|sucker",
       "artist": "Marcus King",
       "title": "Sucker",
@@ -165346,6 +165420,66 @@
           "checked": "2026-12-26T15:31:42.678Z"
         },
         "checked": "2026-12-26T15:31:42.678Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "zhou-shen|rubia",
+      "artist": "Zhou Shen",
+      "title": "Rubia",
+      "aliases": [
+        "周深"
+      ],
+      "kind": "animated-mv",
+      "source": "Honkai Impact 3rd",
+      "use": "MV",
+      "year": 2021,
+      "picked": [
+        "wKVJi-FLvak"
+      ],
+      "videos": [
+        {
+          "id": "wKVJi-FLvak",
+          "kind": "mv",
+          "channel": "Honkai Impact 3rd",
+          "channelId": "UCko6H6LokKM__B03i5_vBQQ",
+          "title": "Honkai Impact 3rd Valkyrie Theme Rubia (Performed by Zhou Shen) - Honkai Impact 3rd",
+          "source": "official",
+          "seconds": 205,
+          "views": 14853638,
+          "published": "2021-01-29",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T01:44:59.520Z"
+          },
+          "checked": "2026-12-27T01:44:59.520Z"
+        }
+      ],
+      "video": {
+        "id": "wKVJi-FLvak",
+        "kind": "mv",
+        "channel": "Honkai Impact 3rd",
+        "channelId": "UCko6H6LokKM__B03i5_vBQQ",
+        "title": "Honkai Impact 3rd Valkyrie Theme Rubia (Performed by Zhou Shen) - Honkai Impact 3rd",
+        "source": "official",
+        "seconds": 205,
+        "views": 14853638,
+        "published": "2021-01-29",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T01:44:59.520Z"
+        },
+        "checked": "2026-12-27T01:44:59.520Z"
       },
       "flag": null
     },
