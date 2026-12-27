@@ -20,7 +20,7 @@
 //
 // Left out on purpose: `bias-roulette.lite` (measured on this device, wrong on another one).
 import { STORE as PASSPORT, mergeStates, normalizeState } from './passport.js';
-import { isVideoId } from './validation.js';
+import { isVideoId, nameToday } from './validation.js';
 
 export const APP = 'bias-roulette';
 export const FORMAT = 1;
@@ -44,7 +44,7 @@ const cards = {
   read(text) {
     const saved = parse(text);
     if (!isObj(saved)) return undefined;
-    return { a: names(own(saved, 'a')), s: names(own(saved, 's')).filter(isVideoId) };
+    return { a: [...new Set(names(own(saved, 'a')).map(nameToday))], s: names(own(saved, 's')).filter(isVideoId) };
   },
   merge: (here, file) => (here ? { a: union(here.a, file.a), s: union(here.s, file.s) } : file),
   count: (value) => (value ? value.a.length + value.s.length : 0),

@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { cleanNames, parseCSV, readAliases, renamePhotos } from '../bollywood/scripts/names.mjs';
+import { createSavedCards } from '../pop/src/saved-cards.js';
+import { exportAll, importAll } from '../src/progress.js';
+import { RENAMED } from '../src/validation.js';
+
+const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
+const data = JSON.parse(await readFile(file('bollywood/data/data.json'), 'utf8'));
+const aliasRows = parseCSV(await readFile(file('bollywood/data/aliases.csv'), 'utf8'));
+
+test('a singer is a name: letters, no stray bracket, no remark', () => {
+  for (const [text, names] of [
+    ['Kavita Krishnamurthy, Vinod Rathod, }', ['Kavita Krishnamurthy', 'Vinod Rathod']],
+    ['}', []], ['–', []], ['—', []], ['N, A', []], ['N/A', []], ['"Andhra King Taluka" Fans', []], ['Chorus', []], ['Instrumental', []],
+    ['Mohit Chauhan, Tanvi Shah, SuVi, Shalini)', ['Mohit Chauhan', 'Tanvi Shah', 'SuVi', 'Shalini']],
+    ['Haricharan, Mahalakshmi Iyer (Chorus, Humming)', ['Haricharan', 'Mahalakshmi Iyer']],
+    ['Mahalakshmi Iyer (Chorus', ['Mahalakshmi Iyer']], ['Humming)', []],
+    ['Suhas Sawan, Arun HK)', ['Suhas Sawan', 'Arun HK']],
+    ['Nitin Mukesh feat. Jubin Nautiyal', ['Nitin Mukesh', 'Jubin Nautiyal']], ['Diljit Dosanjh ft Tarunam', ['Diljit Dosanjh', 'Tarunam']],
+    ['Meet Bros, Rap by Earl Edgar', ['Meet Bros', 'Earl Edgar']], ['Arijit Singh, Crescendo Vocals by: Divya Kumar', ['Arijit Singh', 'Divya Kumar']],
+    ['Pritam except where mentioned', ['Pritam']], ['Rahul Nambiar, Sricharan.', ['Rahul Nambiar', 'Sricharan']], ['Kumar Sanu, 5:26', ['Kumar Sanu']],
+    // Names that look odd and are right.
+    ['Andrea Jeremiah, Withers, Bybit Rao', ['Andrea Jeremiah', 'Withers', 'Bybit Rao']], ['KK', ['KK']], ['Sam C. S., N. T. Rama Rao Jr.', ['Sam C. S.', 'N. T. Rama Rao Jr.']],
+    ['Aditi "Dot" Saigal', ['Aditi "Dot" Saigal']], ["100RBH, 7Bantai'Z, W.i.S.H.", ['100RBH', "7Bantai'Z", 'W.i.S.H.']], ['Shankar–Ehsaan–Loy', ['Shankar–Ehsaan–Loy']],
+    ['', []], [undefined, []],
+  ]) assert.deepEqual(cleanNames(text), names, String(text));
+});
+
+test('a person has one name, and a bare first name only counts in the film it is said for', () => {
+  const { star, singer } = readAliases([
+    { kind: 'star', name: 'Ramya Krishnan', also: 'Ramya Krishna', film: '' }, { kind: 'star', name: 'Anushka Shetty', also: 'Anushka', film: 'Vettaikaaran' }, { kind: 'singer', name: 'KK', also: 'K. K.', film: '' },
+  ]);
+  assert.deepEqual([star('ramya krishna'), star('Anushka', 'Vettaikaaran'), star('Anushka', 'Sultan'), star('Rekha'), singer('K.K.'), singer('K.K')], ['Ramya Krishnan', 'Anushka Shetty', 'Anushka', 'Rekha', 'KK', 'KK']);
+  assert.throws(() => readAliases([{ kind: 'star', name: 'A', also: '' }]), /incomplete/);
+  assert.throws(() => readAliases([{ kind: 'star', name: 'Bb', also: 'Aa' }, { kind: 'star', name: 'Cc', also: 'Aa' }]), /twice/);
+  assert.throws(() => readAliases([{ kind: 'star', name: 'Bb', also: 'Aa' }, { kind: 'star', name: 'Cc', also: 'Bb' }]), /at once/);
+  assert.deepEqual(renamePhotos({ 'Ramya Krishna': 1, Rekha: 2 }, { star }), { 'Ramya Krishnan': 1, Rekha: 2 });
+  assert.deepEqual(renamePhotos({ 'Ramya Krishna': 1, 'Ramya Krishnan': 3 }, { star }), { 'Ramya Krishnan': 3 });
+});
+
+test('the data step cleans singers, joins two spellings of a star and says who made a song without a singer', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'bolly-names-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'data'));
+  const songs = ['Alpha', 'Beta', 'Gamma', 'Delta'];
+  await writeFile(join(root, 'data/aliases.csv'), 'kind,name,also,film\nstar,New Name,Old Name,\n');
+  await writeFile(join(root, 'data/seeds.csv'), `deck,name,song,film,year,singers,composer,picturised_on
+STARS,Old Name,Alpha,Film,2026,"One, }",Three,"Old Name, New Name"
+STARS,New Name,Beta,Film,2026,},Three,New Name
+STARS,New Name,Gamma,Film,2026,,,"New Name, Third Star"
+STARS,New Name,Delta,Film,2026,Four,,New Name
+STARS,Third Star,Alpha,Film,2026,"One, }",Three,Third Star
+STARS,Third Star,Beta,Film,2026,},Three,Third Star
+STARS,Third Star,Delta,Film,2026,Four,,Third Star
+`);
+  await writeFile(join(root, 'data/picks.csv'), `song,film,video,views,channel,uploaded,checked,title,backups\n${songs.map((s, i) => `${s},Film,videoid000${i},${900 - i},Label,,2026-12-26,${s},\n`).join('')}`);
+  const step = async () => {
+    await promisify(execFile)(process.execPath, [file('bollywood/scripts/resolve.mjs')], { env: { ...process.env, BOLLY_ROOT: root, BOLLY_OUT: root } });
+    return JSON.parse(await readFile(join(root, 'data/data.json'), 'utf8'));
+  };
+  const built = await step();
+  assert.deepEqual(built.songs.map((s) => [s.t, s.singers, s.by, s.stars]), [
+    ['Alpha', ['One'], undefined, ['New Name', 'Third Star']], ['Beta', [], 'Three (music)', ['New Name', 'Third Star']],
+    ['Gamma', [], 'New Name, Third Star (on screen)', ['New Name', 'Third Star']], ['Delta', ['Four'], undefined, ['New Name', 'Third Star']],
+  ]);
+  // Gamma has no row for Third Star, but names them.
+  assert.deepEqual(built.artists.map((a) => [a.name, [...a.songs].sort()]), [['New Name', ['videoid0000', 'videoid0001', 'videoid0002', 'videoid0003']], ['Third Star', ['videoid0000', 'videoid0001', 'videoid0002', 'videoid0003']]]);
+  // A song that is kept without a row in picks.csv takes a singer found later, and then says nothing else.
+  await rm(join(root, 'data/picks.csv'));
+  await writeFile(join(root, 'data/seeds.csv'), (await readFile(join(root, 'data/seeds.csv'), 'utf8')).replaceAll('2026,},', '2026,Five,'));
+  assert.deepEqual((await step()).songs.filter((s) => s.t === 'Beta').map((s) => [s.id, s.singers, s.by]), [['videoid0001', ['Five'], undefined]]);
+});
+
+test('every singer and star in the data is a name, and nobody is there under two', () => {
+  const { star, singer } = readAliases(aliasRows);
+  for (const song of data.songs) {
+    assert.deepEqual(cleanNames(song.singers.join(', ')), song.singers, song.id);
+    assert.deepEqual(song.singers.map((name) => singer(name)), song.singers, song.id);
+    assert.deepEqual(song.stars.map((name) => star(name, song.film)), song.stars, song.id);
+    assert.ok(song.singers.length || song.by, `${song.id} says whose it is`);
+  }
+  const known = new Set(data.artists.map((a) => a.name));
+  for (const { kind, also, film } of aliasRows) assert.ok(kind !== 'star' || film || !known.has(also), `${also} is on the wheel`);
+});
+
+test('the card of a star who has a new name stays: in the browser and in a backup', () => {
+  const known = new Set(data.artists.map((a) => a.name)), key = 'bolly.collection.v1';
+  for (const [before, today] of Object.entries(RENAMED)) assert.ok(known.has(today) && !known.has(before), today);
+  const store = new Map([[key, '{"a":["Raashi Khanna","Rekha"],"s":["videoid0000"]}']]);
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const old = exportAll({ storage });
+  globalThis.localStorage = storage;
+  const saved = createSavedCards(key);
+  assert.deepEqual(saved.cards(), { a: ['Raashii Khanna', 'Rekha'], s: ['videoid0000'] });
+  assert.equal(saved.add('artist', 'Raashii Khanna'), false, 'she is not won a second time');
+  saved.add('song', 'videoid0001');
+  assert.deepEqual(JSON.parse(store.get(key)), { a: ['Raashii Khanna', 'Rekha'], s: ['videoid0000', 'videoid0001'] });
+  // A backup from before joins with the cards of today, and she counts once.
+  const backup = old.replace('Raashii', 'Raashi');
+  assert.deepEqual(importAll(backup, { storage }), { ok: true, added: 0 });
+  assert.deepEqual(JSON.parse(store.get(key)).a, ['Raashii Khanna', 'Rekha']);
+});

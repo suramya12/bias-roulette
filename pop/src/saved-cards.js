@@ -1,7 +1,9 @@
 // The collected cards of one side, in localStorage: { a: [artist names], s: [song ids] }.
 // Other tabs and a restored backup write the same key while this page is open, so what is stored is read
-// again before every write and joined with what this page knows. No card is ever dropped.
+// again before every write and joined with what this page knows. No card is ever dropped: the card of an
+// artist who has a new name in the data is read as a card with that name.
 import { collect } from './game.js';
+import { nameToday } from '../../src/validation.js';
 
 const strings = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
 const join = (a, b) => [...new Set([...a, ...b])];
@@ -12,7 +14,7 @@ export function createSavedCards(key) {
   function sync() {
     let stored = null;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch { /* keep what this page knows */ }
-    cards = { a: join(strings(stored?.a), cards.a), s: join(strings(stored?.s), cards.s) };
+    cards = { a: join(strings(stored?.a).map(nameToday), cards.a), s: join(strings(stored?.s), cards.s) };
     return cards;
   }
   sync();

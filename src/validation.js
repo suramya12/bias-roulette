@@ -5,6 +5,13 @@ export function isVideoId(id) {
   return typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id);
 }
 
+/**
+ * Artists who write their name another way now: { name on a saved card: name in the data }. Cards of artists are stored by name,
+ * so a new name in the data needs a line here, or the people who own the card lose it.
+ */
+export const RENAMED = Object.freeze({ 'Raashi Khanna': 'Raashii Khanna' });
+export const nameToday = (name) => (Object.hasOwn(RENAMED, name) ? RENAMED[name] : name);
+
 export function videoThumbnail(id, size = 'hqdefault') {
   return isVideoId(id) ? `https://i.ytimg.com/vi/${id}/${size}.jpg` : null;
 }

@@ -5,25 +5,22 @@ import { join } from 'node:path';
 import { safeFetch } from '../../scripts/safe-fetch.mjs';
 import { escapeMarkdown as cell } from '../../scripts/safe-text.mjs';
 import { extractInitialData, videosFromSearch, extractPlayerResponse, playability } from '../../anime/scripts/lib.mjs';
+import { cleanNames, parseCSV, readAliases } from './names.mjs';
 
 const root = process.env.BOLLY_ROOT || fileURLToPath(new URL('../', import.meta.url));
 const cache = join(root, '.cache');
 await mkdir(cache, { recursive: true });
-const parseCSV = text => {
-  const rows = []; let row = [], field = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (c === '"') { if (quoted && text[i + 1] === '"') { field += '"'; i++; } else quoted = !quoted; }
-    else if (c === ',' && !quoted) { row.push(field); field = ''; }
-    else if ((c === '\n' || c === '\r') && !quoted) { if (c === '\r' && text[i + 1] === '\n') i++; row.push(field); if (row.some(Boolean)) rows.push(row); row = []; field = ''; }
-    else field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const keys = rows.shift(); return rows.map(r => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ''])));
-};
-const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8'));
+const optional = file => readFile(join(root, file), 'utf8').then(parseCSV, e => { if (e.code === 'ENOENT') return []; throw e; });
+// Everybody has one name here: data/aliases.csv says which, and names.mjs takes out what is no name.
+const aliases = readAliases(await optional('data/aliases.csv'));
+const unique = list => [...new Set(list)];
+const rows = parseCSV(await readFile(join(root, 'data/seeds.csv'), 'utf8')).map(r => ({
+  ...r, name: aliases.star(r.name, r.film),
+  singers: unique(cleanNames(r.singers).map(n => aliases.singer(n))).join(', '), composer: unique(cleanNames(r.composer).map(n => aliases.singer(n))).join(', '),
+  picturised_on: unique(cleanNames(r.picturised_on).flatMap(n => aliases.star(n, r.film).split(', '))).join(', '),
+}));
 // Videos somebody checked by hand or by script: they win over a search. See readPicks.
-const picks = readPicks(await readFile(join(root, 'data/picks.csv'), 'utf8').then(parseCSV, (e) => { if (e.code === 'ENOENT') return []; throw e; }));
+const picks = readPicks(await optional('data/picks.csv'));
 const fold = foldText;
 const phonetic = s => fold(s).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ei/g, 'e').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').split(' ').map(w => w.length > 3 ? w.replace(/n$/, '') : w).join(' ');
 const contains = (hay, needle) => !!needle && (` ${phonetic(hay)} `).includes(` ${phonetic(needle)} `);
@@ -110,9 +107,15 @@ const keptLines = new Map(section('Resolved').map(l => [(l.match(/: ([\w\\-]{11,
 const oldFlagged = section('Flagged'), oldDropped = section('Dropped songs'), oldResolved = section('Resolved');
 const prefix = seed => `- ${cell(seed.song)} | ${cell(seed.film)}: `;
 const starsOf = group => [...new Set(group.flatMap(r => r.picturised_on.split(',').map(s => s.trim()).filter(Boolean)))];
+/** Whose song it is. Where no source names a singer, `by` says who made the music, or else who is on screen. */
+function credits(group) {
+  const seed = group[0], singers = seed.singers.split(', ').filter(Boolean), { composer } = seed, stars = starsOf(group);
+  const by = singers.length ? '' : composer ? `${composer} (music)` : stars.length ? `${stars.slice(0, 3).join(', ')} (on screen)` : '';
+  return { singers, composer, stars, ...(by && { by }) };
+}
 function entry(key, group, video) {
   const seed = group[0];
-  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), singers: seed.singers.split(',').map(s => s.trim()).filter(Boolean), composer: seed.composer, stars: starsOf(group), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
+  return { key, group, song: { id: video.id, t: seed.song, film: seed.film, year: Number(seed.year), ...credits(group), v: video.views, backups: video.backups }, channel: video.channel, title: video.title };
 }
 // Two passes: everything kept or still dropped is settled first, so a run that stops early never writes a short data.json.
 const todo = [];
@@ -129,7 +132,8 @@ for (const [key, group] of groups) {
   }
   if (kept) {
     used.add(kept.id);
-    output.push({ key, group, song: { ...kept, stars: starsOf(group) }, line: keptLines.get(kept.id) });
+    const { by, ...same } = kept; // the credits are those of the seed list as it is now
+    output.push({ key, group, song: { ...same, ...credits(group) }, line: keptLines.get(kept.id) });
     for (const l of oldFlagged) if (l.startsWith(prefix(seed))) flagged.push({ seed, line: l });
     continue;
   }
@@ -173,6 +177,8 @@ async function emit() {
   const songs = output.map(o => o.song).sort((a, b) => b.v - a.v || a.t.localeCompare(b.t)); songs.forEach((s, i) => { s.o = i + 1; });
   const artistMap = new Map();
   for (const item of output) for (const r of item.group) { const key = `${r.deck}|${r.name}`; if (!artistMap.has(key)) artistMap.set(key, { name: r.name, deck: r.deck.toLowerCase(), songs: [] }); const a = artistMap.get(key); if (!a.songs.includes(item.song.id)) a.songs.push(item.song.id); }
+  // A song is on the wheel of every star it names, also when the list has no row of its own for one of them.
+  for (const { song } of output) for (const name of song.stars) { const a = artistMap.get(`STARS|${name}`); if (a && !a.songs.includes(song.id)) a.songs.push(song.id); }
   for (const r of rows) { const key = `${r.deck}|${r.name}`; if (!artistMap.has(key)) artistMap.set(key, { name: r.name, deck: r.deck.toLowerCase(), songs: [] }); }
   const artists = [...artistMap.values()].filter(a => a.songs.length >= 3); const removed = [...artistMap.values()].filter(a => a.songs.length < 3);
   const byId = new Map(songs.map(s => [s.id, s])); const totals = artists.map(a => a.songs.reduce((n, id) => n + byId.get(id).v, 0)); const max = Math.max(1, ...totals);

@@ -8,10 +8,10 @@ start({
   deckNote: 'Spin for a star, then for one of their songs.',
   chartMethod: 'Ranked by official video views.',
   pool: DECKS.bollywood.pool,
-  prepare: (data) => { for (const s of data.songs) s.by = (s.singers || []).join(' · '); },
+  prepare: (data) => { for (const s of data.songs) s.by = (s.singers || []).join(' · ') || s.by || ''; },
   songModel: (s, { chart } = {}) => ({
     kind: 'song', id: s.id, tier: G.songRarity(s.o), title: s.t,
-    by: [s.film, s.year].filter(Boolean).join(' · '), detail: (s.singers || []).join(' · '), gem: '#' + s.o,
+    by: [s.film, s.year].filter(Boolean).join(' · '), detail: s.by, gem: '#' + s.o,
     img: videoThumbnail(s.id), yt: true, stats: [{ v: s.v, label: 'MV views' }],
     chips: (chart ? [s.film, s.year && String(s.year), s.composer] : [s.composer]).filter(Boolean), flavour: '',
   }),
