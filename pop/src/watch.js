@@ -1,7 +1,8 @@
 // The lines under the video in Spin: whom the dial stood on, title, who it is by, "New in your collection", another song,
 // Share, "Add to my wheel" and the word that opens the sheet of the wheel (roulette.js puts it there). All of them are in
-// sight when the video starts, on a small phone too. When they do not fit they first stand closer, then the title is small,
-// then "New" stands for "New in your collection", so that the last line stays one line, then a long list of names is
+// sight when the video starts, on a small phone too. When they do not fit they first stand closer, as far as it takes, and a
+// video beside the dial gets a little lower. Then the button is "Another song", then the type gets smaller in three steps, then
+// "New" stands for "New in your collection", so that the last line stays one line, then a long list of names is
 // counted ("and 3 more"), then whom the dial stood on shares a line with that. On the lowest phones "Add to my wheel" goes,
 // because the sheet can do that too, the way to it is called "Wheel", then "New" goes, and at last, under a very long title,
 // who sings. In a window that is still too low the last line fades out: the page goes on below.
@@ -52,22 +53,62 @@ export function writeWatch(section, { song, model: whole, isNew, another, star, 
   written.set(section, { whose, by: byline(model), short: shortBy(song, model), least: !model.detail || song.singers ? model.by : '', another });
   dress(section, 0);
 }
+/** The first two steps change nothing where the type is small from the beginning (styles.css). */
+export const sameAsBefore = (step) => (step === 1 || step === 2) && document.documentElement.matches('.tight, .short');
+/** How small the type is: 0 as it is meant, 1 to 4 a step smaller each. */
+export function shrink(watch, step) {
+  for (const [i, name] of ['modest', 'lesser', 'near', 'close'].entries()) watch.classList.toggle(name, step > i);
+}
+/**
+ * Space first: the margins under the video come closer, as far as it takes, then a video beside the dial gets lower, by an
+ * eighth at most. On a phone it is as wide as the window and stays so. over(): how many pixels too much there are now.
+ * full: it did not fit with larger type, so all of the space is tried first. -> whether it fits
+ */
+export function giveRoom(watch, over, full = false) {
+  const set = (give, wide = null) => {
+    watch.style.setProperty('--give', give);
+    if (wide) watch.style.setProperty('--wide', `${wide}px`); else watch.style.removeProperty('--wide');
+  };
+  let all = Infinity, left = Infinity;
+  if (!full) { set(0); all = over(); if (all <= 1) return true; }
+  set(1);
+  left = over();
+  if (left <= 1) {
+    if (full) { set(0); all = over(); if (all <= 1) return true; }
+    set(Math.min(1, Math.ceil(20 * all / (all - left)) / 20));
+    if (over() > 1) set(1);
+    return true;
+  }
+  if (!document.documentElement.matches('.side:not(.short)')) return false;
+  const high = watch.querySelector('.player').offsetHeight, least = Math.max(200, high * 7 / 8);
+  // Narrower lines may need one more.
+  for (let now = high - left; now >= least; now -= left) {
+    set(1, Math.floor(now * 16 / 9));
+    left = over();
+    if (left <= 1) return true;
+  }
+  set(1);
+  return false;
+}
 function dress(section, step) {
-  const { whose, by, short, least, another } = written.get(section);
-  const { classList } = section.querySelector('.watch');
-  for (const [i, name] of [[1, 'near'], [2, 'close'], [6, 'low'], [7, 'lowest']]) classList.toggle(name, step >= i);
+  const { whose, by, short, least, another } = written.get(section), watch = section.querySelector('.watch');
+  shrink(watch, step - 1);
+  watch.classList.toggle('low', step > 8);
+  watch.classList.toggle('lowest', step > 9);
   section.querySelector('.another').textContent = step ? 'Another song' : another;
-  section.querySelector('.new').textContent = step > 2 ? 'New' : 'New in your collection';
-  const joined = !!whose && step > 4, credit = joined && step > 7 ? least : step > 3 ? short : by;
+  section.querySelector('.new').textContent = step > 5 ? 'New' : 'New in your collection';
+  const joined = !!whose && step > 7, credit = joined && step > 10 ? least : step > 6 ? short : by;
   section.querySelector('.whose').hidden = !whose || joined;
   section.querySelector('.by').replaceChildren(...(joined ? [el('b', '', whose), credit && ', '] : []), credit);
 }
 /** Make it fit into the section as it is now. For a video on screen: the page is laid out for it. */
 export function fitWatch(section) {
   if (!written.has(section)) return;
-  for (let step = 0; step < 9; step++) {
+  const watch = section.querySelector('.watch'), over = () => section.scrollHeight - section.clientHeight;
+  for (let step = 0; step < 12; step++) {
+    if (sameAsBefore(step - 1)) continue;
     dress(section, step);
-    if (section.scrollHeight <= section.clientHeight + 1) break;
+    if (giveRoom(watch, over, step > 0)) break;
   }
   hint(section);
 }
