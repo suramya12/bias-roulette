@@ -15,8 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The companion is not part of the site, and the pull request has checked it. One of its machines is a Mac, and
+  # GitHub does not always have one free: the site waited for it in vain once.
   checks:
     uses: ./.github/workflows/ci.yml
+    with:
+      site-only: true
 
   build:
     runs-on: ubuntu-latest
@@ -35,7 +39,8 @@ jobs:
 
   deploy:
     needs: [checks, build]
-    if: github.ref == 'refs/heads/main'
+    # Said in full: after a job that was left out, GitHub would leave this one out too.
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

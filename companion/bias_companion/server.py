@@ -116,6 +116,25 @@ class Companion(ThreadingHTTPServer):
         return f"http://{self.guard.host}/?key={self.guard.key}"
 
 
+def show_song(path: Path | None) -> dict:
+    """The file manager opens with a saved song selected. Never with a folder: on a Mac an app is one, and it would start."""
+    if not path or not path.is_file():
+        raise BadRequest("The file is no longer there. It was moved, renamed or deleted.")
+    return _show(path, path.parent)
+
+
+def show_folder(library: Path) -> dict:
+    if not library.is_dir():
+        raise BadRequest("The folder is no longer there. It was moved, renamed or deleted.")
+    return _show(library, library)
+
+
+def _show(path: Path, folder: Path) -> dict:
+    if not desktop.show(path):
+        raise BadRequest(f"The folder could not be opened here. It is {folder}")
+    return {"shown": path.name}
+
+
 class Handler(BaseHTTPRequestHandler):
     server: Companion
     protocol_version = "HTTP/1.1"
@@ -276,7 +295,7 @@ class Handler(BaseHTTPRequestHandler):
             self.server.ready()
             return {**queue.add_many(known, body.get("kind", "audio"), body.get("quality", "m4a")), "unknown": len(ids) - len(known)}
         if path == "/_companion/library/show":
-            return self._show(queue.library)
+            return show_folder(queue.library)
         action = re.fullmatch(r"/_companion/queue/(pause|continue|cancel|retry)", path)
         if action:
             return {"pause": queue.pause_all, "continue": queue.go_on, "cancel": queue.cancel_all, "retry": queue.retry_all}[action[1]]()
@@ -287,13 +306,5 @@ class Handler(BaseHTTPRequestHandler):
         if action[2] == "move":
             return queue.move(job_id, body.get("to"))
         if action[2] == "show":
-            return self._show(queue.path(job_id))
+            return show_song(queue.path(job_id))
         return getattr(queue, action[2])(job_id)
-
-    @staticmethod
-    def _show(path: Path | None) -> dict:
-        if not path or not path.exists():
-            raise BadRequest("The file is no longer there. It was moved, renamed or deleted.")
-        if not desktop.show(path):
-            raise BadRequest(f"The folder could not be opened here. It is {path if path.is_dir() else path.parent}")
-        return {"shown": path.name}
