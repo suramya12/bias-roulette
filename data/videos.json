@@ -61056,13 +61056,6 @@
   "flags": [],
   "source": "override"
  },
- "IU | Monday Afternoon": {
-  "id": "dMZ6KX8etgQ",
-  "title": "IU - Monday Afternoon (Official Video)",
-  "channel": "VEVO Indonesia",
-  "flags": [],
-  "source": "override"
- },
  "YUQI | COPDD": {
   "id": "OEtzJSwJNvE",
   "title": "宋雨琦《COPDD》 (穿越火线手游“爽扣节”主题曲)  | 官方MV [4K 60HZ超高清畫質]｜騰訊音樂發行頻道",
@@ -62596,13 +62589,6 @@
   "flags": [],
   "source": "override"
  },
- "INFINITE | 환상그녀": {
-  "id": "yt7yOc1xOfs",
-  "title": "[PV]INFINITE_환상그녀_MBC엄마가_뭐길래_OST",
-  "channel": "woolliment",
-  "flags": [],
-  "source": "override"
- },
  "Apink | Bye Bye": {
   "id": "XTDRCwqqtC0",
   "title": "Apink「Bye Bye」Music Video",
@@ -62698,20 +62684,6 @@
   "id": "16I2N7m_mTw",
   "title": "[Remake] 헤이즈 (Heize) - 넌 어디에 Special Clip",
   "channel": "TOON STUDIO",
-  "flags": [],
-  "source": "override"
- },
- "Paul Blanco & Heize | 예고 없이": {
-  "id": "9ehxjV9wRpE",
-  "title": "Paul Blanco , 헤이즈 (Heize) - 예고 없이 (환승연애3 OST Part1)｜#세로듣는노래｜#환승연애 #OST｜ Stone Music Playlist",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Zion.T | Click Me": {
-  "id": "Ax8waD5rqvI",
-  "title": "Zion.T - Click Me (2013) (Feat. Dok2) [1집 Red Light]",
-  "channel": "OROMOTION",
   "flags": [],
   "source": "override"
  },
@@ -62883,13 +62855,6 @@
   "flags": [],
   "source": "override"
  },
- "tripleS | 오늘도 너야": {
-  "id": "z7ppc1LSDF8",
-  "title": "[오듣드] 서다현(트리플에스) - 오늘도 너야 (낭만닥터 김사부3 OST Part.7) #낭만닥터김사부3 #서다현 #OST #SBSCatch",
-  "channel": "SBS Catch",
-  "flags": [],
-  "source": "override"
- },
  "STAYC | MEOW": {
   "id": "b8yjHGQ4hA4",
   "title": "STAYC（ステイシー）'MEOW' MV",
@@ -62943,13 +62908,6 @@
   "id": "gjkNAs2i6bU",
   "title": "키나 KEENA - Take back my life Official M/V",
   "channel": "GENIE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "CLC | Another Level": {
-  "id": "N1Du6KGhuyg",
-  "title": "CLC - Another Level (Sung by 승희, 승연, 예은) (Sung by SEUNGHEE, SEUNGYEON, YEEUN) | 오늘부터 계약연애 OST",
-  "channel": "MUSIC&NEW 뮤직앤뉴",
   "flags": [],
   "source": "override"
  },
@@ -63055,13 +63013,6 @@
   "id": "LH3avcYcBms",
   "title": "ZEROBASEONE (제로베이스원) 박건욱 & 김태래 ‘솔직하지 못해서‘ ",
   "channel": "ZEROBASEONE",
-  "flags": [],
-  "source": "override"
- },
- "NCT WISH | To the End of This World": {
-  "id": "Z2oWlJqbyyI",
-  "title": "[MV] NCT WISH - 이 세상 끝까지 I SBS 우주메리미 (Would You Marry Me?) OST Part.3 #우주메리미 #SBSCatch",
-  "channel": "SBS Catch",
   "flags": [],
   "source": "override"
  },
@@ -63597,13 +63548,6 @@
   "flags": [],
   "source": "override"
  },
- "Kim Na Young | I'm Still Living That Day": {
-  "id": "Hg7H5K3Cr9k",
-  "title": "[MV] 김나영 - 아직 난 그날에 살아 I SBS 우주메리미 (Would You Marry Me?) OST Part.2 #우주메리미 #SBSCatch",
-  "channel": "SBS Catch",
-  "flags": [],
-  "source": "override"
- },
  "Kim Na Young | Dancing through the night": {
   "id": "IPnFAQAEvr0",
   "title": "[MV] Kim Na Young(김나영) - Dancing through the night (ENG SUB.) | 🥊Nice to Not Meet You 얄미운 사랑 OST",
@@ -63755,55 +63699,6 @@
   "id": "IdgLfipEyFE",
   "title": "[MV] Yang Da Il(양다일), 챈슬러, MC그리, 애즈원, 강민희 (미스에스) _ Already Christmas(어느새 크리스마스) (Prod. by 양다일)",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | 그대": {
-  "id": "ZsSsWeAJCwM",
-  "title": "Brown Eyed Soul - 그대",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | Rainy": {
-  "id": "i5NbsDH7RSo",
-  "title": "Brown Eyed Soul - Rainy",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | With Chocolate": {
-  "id": "npzTp8NLu-I",
-  "title": "Brown Eyed Soul - With Chocolate",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | Blowin' My Mind": {
-  "id": "9oM2ZD2Izls",
-  "title": "Brown Eyed Soul - Blowin' My Mind",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | Never Forget": {
-  "id": "aKi0oSsnifg",
-  "title": "Brown Eyed Soul - Never Forget",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | 담배가게 아가씨": {
-  "id": "5hTdQR-In6E",
-  "title": "Brown Eyed Soul - 담배가게 아가씨",
-  "channel": "STONE MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "Brown Eyed Soul | Soul Breeze": {
-  "id": "oiKQ06g7OUs",
-  "title": "Brown Eyed Soul - Soul Breeze",
-  "channel": "STONE MUSIC",
   "flags": [],
   "source": "override"
  },
@@ -64147,13 +64042,6 @@
   "id": "tcW5D8KidXM",
   "title": "eaJ - Sincerely,",
   "channel": "eaJ",
-  "flags": [],
-  "source": "override"
- },
- "WONPIL | Like A Fire": {
-  "id": "0l5V_6xfq44",
-  "title": "WONPIL (원필 (DAY6)) - Like A Fire | Best Mistake 3 (일진에게 반했을때) OST Part.2",
-  "channel": "MUSIC&NEW 뮤직앤뉴",
   "flags": [],
   "source": "override"
  },
@@ -64535,20 +64423,6 @@
   "flags": [],
   "source": "override"
  },
- "3RACHA | Broken Compass": {
-  "id": "3xeeYG1n8XM",
-  "title": "3RACHA - 고장난 나침반 (Broken Compass) (Prod. CB97)",
-  "channel": "3RACHA",
-  "flags": [],
-  "source": "override"
- },
- "3RACHA | SCENE STEALERS": {
-  "id": "OtlO8SzKlMs",
-  "title": "3RACHA - SCENE STEALERS (Prod. CB97)",
-  "channel": "3RACHA",
-  "flags": [],
-  "source": "override"
- },
  "DAESUNG | 추억들로": {
   "id": "9NrPvnQ-Nfs",
   "title": "재벌X형사 OST Part. 4  '대성 - 추억들로' 뮤직비디오 #재벌X형사 #FlexxCop #SBSCatch",
@@ -64714,41 +64588,6 @@
   "id": "qmJL2_9BscM",
   "title": "라비(Ravi) - NIRVANA (Feat. 박지민) + ALCOHOL REMIX Official M/V",
   "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "RAVI | Who are U": {
-  "id": "jdTJymqNo5o",
-  "title": "[Mixtape] 라비(Ravi) - Who are U (Feat.Superbee)",
-  "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "RAVI | MOVE": {
-  "id": "arv3dETL_rM",
-  "title": "[Mixtape] 라비(Ravi) - MOVE (prod. by Ravi)",
-  "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "RAVI | 자각몽": {
-  "id": "rNjCOlr2gaY",
-  "title": "[Mixtape] 라비(Ravi) - 자각몽 (Feat. MICRODOT) (prod. by Ravi)",
-  "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "RAVI | 착한 여자": {
-  "id": "UhwwtRTOmb4",
-  "title": "[Mixtape] 라비(Ravi) - 착한 여자 (feat. 한해, Soulman) (prod. by Ravi)",
-  "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "N & Gong Won | 이 밤은 왜": {
-  "id": "OPnEXsC6Cu0",
-  "title": "[로맨스의 절댓값 OST Part 3] 차학연(N), 공원 - 이 밤은 왜",
-  "channel": "스튜디오 마음C ",
   "flags": [],
   "source": "override"
  },
@@ -64927,20 +64766,6 @@
   "flags": [],
   "source": "override"
  },
- "LUHAN | Dream Land": {
-  "id": "giazjcYDjzk",
-  "title": "鹿晗《梦寐之地》【《穿越火线》主题曲】▏《Dream land》The theme song of Lu Han's new TV drama『《Cross Fire》 』",
-  "channel": "风华秋实 RF ENTERTAINMENT",
-  "flags": [],
-  "source": "override"
- },
- "LUHAN & Z.TAO | 敏感": {
-  "id": "DhXB--SZURQ",
-  "title": "鹿晗、黄子韬最新合作单曲《敏感（LHxZ.TAO)》▏Lu Han & Huang Zi Tao's cooperative song 《sensitive》▏鹿ハンX黄子韜 協力のシングル「敏感」",
-  "channel": "风华秋实 RF ENTERTAINMENT",
-  "flags": [],
-  "source": "override"
- },
  "JENYER | MAGNET": {
   "id": "EraWP4gyYCo",
   "title": "전지윤(Jeon Jiyoon)_낮AND밤_자석(MAGNET)_컨셉비디오(ConceptVido)",
@@ -64966,13 +64791,6 @@
   "id": "D-091clCCJE",
   "title": "하성운 (HA SUNG WOON) - 나란 사람 Because Of You (조선혼담공작소 꽃파당 OST) [Music Video]",
   "channel": "워너뮤직코리아 (Warner Music Korea)",
-  "flags": [],
-  "source": "override"
- },
- "HA SUNG WOON | Us in Those Days": {
-  "id": "vLUYIN_uo2w",
-  "title": "HA SUNG WOON(하성운) - Us in Those Days(그때의 우리) | 🏠 Family by Choice 조립식 가족 OST",
-  "channel": "MUSIC&NEW 뮤직앤뉴",
   "flags": [],
   "source": "override"
  },
@@ -65067,23 +64885,9 @@
   "flags": [],
   "source": "override"
  },
- "JACOB (THE BOYZ) | Stars in the Sky": {
-  "id": "YOaivruxLVs",
-  "title": "JACOB - Stars in the Sky (Visualizer)",
-  "channel": "Jacob Bae",
-  "flags": [],
-  "source": "override"
- },
  "JACOB (THE BOYZ) | Young & Confused": {
   "id": "il4KuW6q34Y",
   "title": "JACOB - Young & Confused (Visualizer)",
-  "channel": "Jacob Bae",
-  "flags": [],
-  "source": "override"
- },
- "JACOB (THE BOYZ) | Misunderstood": {
-  "id": "_IS7pwaY2Yk",
-  "title": "JACOB - Misunderstood (Visualizer)",
   "channel": "Jacob Bae",
   "flags": [],
   "source": "override"
@@ -65098,13 +64902,6 @@
  "JACOB (THE BOYZ) | Back & Forth": {
   "id": "gC_JYkX0LzA",
   "title": "JACOB - Back & Forth [ft. Sunwoo] (Visualizer)",
-  "channel": "Jacob Bae",
-  "flags": [],
-  "source": "override"
- },
- "JACOB (THE BOYZ) | Off the Record": {
-  "id": "BThyItW2i8o",
-  "title": "JACOB - Off the Record (Visualizer)",
   "channel": "Jacob Bae",
   "flags": [],
   "source": "override"
@@ -65211,13 +65008,6 @@
   "id": "Y4aFNokaT8U",
   "title": "이서연 (Y:SY) 'ENERGY' Official Video",
   "channel": "H1GHR MUSIC",
-  "flags": [],
-  "source": "override"
- },
- "LEE HAE RI | Do You Know": {
-  "id": "X0cj4rQr91Y",
-  "title": "[MV] 이해리 (다비치) - 그댄 알고 있나요 I SBS 우주메리미 (Would You Marry Me?) OST Part.5 #우주메리미 #SBSCatch",
-  "channel": "SBS Catch",
   "flags": [],
   "source": "override"
  },
@@ -65463,13 +65253,6 @@
   "id": "p_HEkdAAQd8",
   "title": "[MV] 정유지 (Uji) - 사랑, 아니라면 (Love, If not) / Official Music Video",
   "channel": "SEOUL MUSIC / 서울뮤직",
-  "flags": [],
-  "source": "override"
- },
- "UJI | 너만 봐": {
-  "id": "k-ZF3CQXZu8",
-  "title": "[MV] UJI(유지) (BESTie) - 너만 봐 (Feat. The Channels)",
-  "channel": "BESTieStory",
   "flags": [],
   "source": "override"
  },
@@ -65757,13 +65540,6 @@
   "id": "foOHrrPpm1c",
   "title": "[MV] 가호(Gaho) - Love Me",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "Gaho | Memories": {
-  "id": "SBYTyofcDlc",
-  "title": "[지리산 OST] Part.2 가호 - Memories (Official)",
-  "channel": "에이스토리 ASTORY",
   "flags": [],
   "source": "override"
  },
@@ -66201,38 +65977,17 @@
   "flags": [],
   "source": "override"
  },
- "Urban Zakapa | Snowing": {
-  "id": "kBMjzXc0nBU",
-  "title": "어반자카파(URBAN ZAKAPA) - Snowing",
-  "channel": "어반자카파 URBAN ZAKAPA",
-  "flags": [],
-  "source": "override"
- },
- "DK | You're My Christmas": {
-  "id": "mHJNduifECM",
-  "title": "도겸 - You're My Christmas",
-  "channel": "SEVENTEEN",
+ "WONPIL | Like A Fire": {
+  "id": "xc5ryvHac70",
+  "title": "[M/V] 꺼지지 않는 내 맘은 너를 향해 번져가 [일진에게 반했을 때] MV | 원필 (DAY6) - Like A Fire",
+  "channel": "콬TV",
   "flags": [],
   "source": "override"
  },
  "KIM KYU JONG | Autumn Night": {
-  "id": "s5Dskpehe70",
-  "title": "Kim Kyu Jong (김규종) - Autumn Night (가을밤)",
+  "id": "NH9E5rbd3dE",
+  "title": "MVㅣKim Kyu Jong (김규종) - Autumn Night (가을밤)",
   "channel": "DanalEntertainment",
-  "flags": [],
-  "source": "override"
- },
- "RAVI | 파블로프의 개": {
-  "id": "nJw25AMurfo",
-  "title": "[Mixtape] 라비(RAVI) - 파블로프의 개 (Feat. Cold Bay, Basick)",
-  "channel": "RealVIXX",
-  "flags": [],
-  "source": "override"
- },
- "Dickpunks & Jeon Jiyoon | Soul Mate": {
-  "id": "e64ClJUQFoY",
-  "title": "Dickpunks & Jeon Jiyoon (4MINUTE) - Soul Mate (소울메이트)",
-  "channel": "소니뮤직코리아 Sony Music Korea",
   "flags": [],
   "source": "override"
  }
