@@ -1,6 +1,6 @@
 # Video matches
 
-9280 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
+9287 songs matched, 34 flagged for a look, 58 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (9280)
+## All matches (9287)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -1834,6 +1834,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | DEAN | XOXO | [DEAN - XOXO \(feat. Tabber, Rad Museum\)](https://youtu.be/awgAOiRIbuY) | DEANTRBL | manual override |
 | Devine Channel & DAWN | Vanilla sky | [Devine Channel, DAWN - Vanilla sky Official M/V](https://youtu.be/oQAQhdT20P0) | GENIE MUSIC | manual override |
 | DeVita & DAWN | Ride For Me | [DeVita \(드비타\) - 'Ride For Me \(Feat. DAWN\)' Official Music Video \[KOR/CHN\]](https://youtu.be/nhFrXULFKaQ) | AOMGOFFICIAL | manual override |
+| Dickpunks & Jeon Jiyoon | Soul Mate | [Dickpunks & Jeon Jiyoon \(4MINUTE\) - Soul Mate \(소울메이트\)](https://youtu.be/e64ClJUQFoY) | 소니뮤직코리아 Sony Music Korea | manual override |
 | DINDIN & SONG HAYOUNG | Sleepless | [딘딘, 송하영 \(프로미스나인\) DINDIN, Hayoung Song -  잠이 안와 Sleepless \(Prod. 로코베리\) Official M/V](https://youtu.be/5uA8DlSJuo0) | GENIE MUSIC | manual override |
 | DINDIN & YUJU | Melting | [\[SPECIAL CLIP\] DINDIN, YUJU\(딘딘, 유주\) - Melting\(사랑인 걸까\) \(ENG SUB.\) \| 💍Maybe Meant to Be 어쩌다보니 천생연분 OST](https://youtu.be/6WE2z7IIhb4) | MUSIC&NEW 뮤직앤뉴 | manual override |
 | DINO | AUTOMATIC | [디노 \(DINO\) 'AUTOMATIC' Performance Film](https://youtu.be/qCF3_Xk_ZXQ) | HYBE LABELS | manual override |
@@ -1857,6 +1858,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | DK | Missed Connections | [\[MV\] DK\(도겸\) \(SEVENTEEN\) \_ Missed Connections\(내가 먼저\) \(Tempted\(위대한 유혹자\) OST Part.3\)](https://youtu.be/L_OWLO7lGxM) | 1theK \(원더케이\) | manual override |
 | DK | Short Hair | [\[M/V\] 도겸 \(SEVENTEEN\) - 단발머리 :: 웰컴투 삼달리\(Welcome to Samdal-ri\) OST Part.1](https://youtu.be/dm8uynwxU8U) | 모스트콘텐츠 MOSTCONTENTS | manual override |
 | DK | Stay With Me | [\[오싹한 연애 \(Spooky in Love\) OST Part 2\] 도겸 \(DK\) - Stay With Me MV](https://youtu.be/8KuRZJqhCMU) | STONE MUSIC | manual override |
+| DK | You're My Christmas | [도겸 - You're My Christmas](https://youtu.be/mHJNduifECM) | SEVENTEEN | manual override |
 | DK X SEUNGKWAN | Blue | [도겸X승관 \(SEVENTEEN\) 'Blue' Official MV \(Cinema Ver.\)](https://youtu.be/N9X1o0q4aIc) | HYBE LABELS | manual override |
 | DK X SEUNGKWAN | Feel Me | [\[essential; studio\] ' 도겸X승관 \(SEVENTEEN\) - Feel Me ' Official MV](https://youtu.be/iYkraEzsQ1g) | essential; | manual override |
 | DONGHAE | California Love | [DONGHAE 동해 'California Love \(Feat. 제노 of NCT\)' MV](https://youtu.be/HMQc3PdLOQ8) | SMTOWN | manual override |
@@ -2077,6 +2079,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Epik High | Gray So Gray | [Epik High \(에픽하이\) - 그래서 그래 ft. 윤하 Official Lyric MV](https://youtu.be/qYFc7mGe268) | EPIK HIGH | manual override |
 | Epik High | High Technology | [트로트 \+ High Technology by EPIK HIGH \(Music Video\)](https://youtu.be/iAJW9JuW-jQ) | map the soul | manual override |
 | Epik High | HOME IS FAR AWAY | [EPIK HIGH \(에픽하이\) - 빈차 \(HOME IS FAR AWAY\) ft. 오혁 of HYUKOH \[Official MV\]](https://youtu.be/pTD9Jysi3_g) | EPIK HIGH | manual override |
+| Epik High | I Remember | [에픽하이\(Epik High\) - I Remember](https://youtu.be/rk-tNX7J9EQ) | STONE MUSIC | manual override |
 | Epik High | Leica | [Epik High \(에픽하이\) - Leica ft. 김사월 Official Visualizer](https://youtu.be/Morx4BdGHaA) | EPIK HIGH | manual override |
 | Epik High | Lesson Zero | [Epik High \(에픽하이\) - Lesson Zero Official Visualizer](https://youtu.be/oF8kBwaVYb0) | EPIK HIGH | manual override |
 | Epik High | LOST ONE | [EPIK HIGH \(에픽하이\) - 개화\(開花\) \(LOST ONE\) ft. 김종완 of NELL \[Official MV\]](https://youtu.be/LvofNApz01I) | EPIK HIGH | manual override |
@@ -4476,6 +4479,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | KIM JONGHYEON | Lights | [\[MV\] KIM JONGHYEON\(김종현\(JR\)\) \_ Lights](https://youtu.be/x5U8qBEYFdY) | 1theK \(원더케이\) | manual override |
 | KIM JONGHYEON | MOTTO | [\[MV\] Kim Jonghyeon\(김종현\(JR\)\) \_ MOTTO](https://youtu.be/WpeB30Gvu7o) | 1theK \(원더케이\) | manual override |
 | KIM JUN, KIM HYUN JOONG & SON DAM BI | Mission No.4 | [김준, 김현중, 손담비 - Mission No.4 \(햅틱미션 O.S.T\)](https://youtu.be/A6-EzlEmYtU) | STONE MUSIC | manual override |
+| KIM KYU JONG | Autumn Night | [Kim Kyu Jong \(김규종\) - Autumn Night \(가을밤\)](https://youtu.be/s5Dskpehe70) | DanalEntertainment | manual override |
 | KIM KYU JONG | HUG ME | [\[KIM KYU JONG\(김규종\)\] HUG ME \(MUSIC VIDEO\)](https://youtu.be/z0lnyoL8SmY) | CI ENT | manual override |
 | KIM KYU JONG | Melt | [\[KIM KYU JONG\(김규종\)\] 녹는 중 \(Melt\) \(MUSIC VIDEO\)](https://youtu.be/gJD8rgtqjC8) | CI ENT | manual override |
 | KIM KYU JONG | My Precious One | [Kim Kyu Jong\(김규종\) \_ My Precious One\(소중한 사람\) MV](https://youtu.be/fUyU_fFckc0) | 1theK \(원더케이\) | manual override |
@@ -6598,6 +6602,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | RAVI | 유행 지난 춤 | [라비\(RAVI\) - '유행 지난 춤' MV](https://youtu.be/pxORFT7kbI4) | GROOVL1N | manual override |
 | RAVI | 자각몽 | [\[Mixtape\] 라비\(Ravi\) - 자각몽 \(Feat. MICRODOT\) \(prod. by Ravi\)](https://youtu.be/rNjCOlr2gaY) | RealVIXX | manual override |
 | RAVI | 착한 여자 | [\[Mixtape\] 라비\(Ravi\) - 착한 여자 \(feat. 한해, Soulman\) \(prod. by Ravi\)](https://youtu.be/UhwwtRTOmb4) | RealVIXX | manual override |
+| RAVI | 파블로프의 개 | [\[Mixtape\] 라비\(RAVI\) - 파블로프의 개 \(Feat. Cold Bay, Basick\)](https://youtu.be/nJw25AMurfo) | RealVIXX | manual override |
 | RAVI, Cold Bay & Xydo | FASHIONABLE | [라비\(RAVI\), Cold Bay\(콜드베이\), Xydo\(시도\) - FASHIONABLE \(Prod. GXXD\) Official M/V](https://youtu.be/TJFjCgWcd54) | GROOVL1N | manual override |
 | RAVI, YERI & KIM WOO SEOK | Sorrow | [라비\(RAVI\), 예리\(YERI\), 김우석\(KIMWOOSEOK\) : ‘애상’ \[Sorrow\] M/V Official @피버뮤직-16](https://youtu.be/D6tePwG6sss) | 피버TV - FEVER TV | manual override |
 | Red Velvet - IRENE & SEULGI | Cheetah | [Red Velvet - IRENE & SEULGI 'Cheetah' MV](https://youtu.be/Ts8HTHBRxvw) | SMTOWN | manual override |
@@ -8092,6 +8097,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | TVXQ\! | 동방의 투혼 | [TVXQ\! 동방신기 '동방의 투혼' MV](https://youtu.be/tomDm8c_qww) | SMTOWN | manual override |
 | TVXQ\! | サクラミチ | [東方神起 / 「サクラミチ」Music Video（Full Version）](https://youtu.be/8twoSqZT5ZU) | avex | manual override |
 | TVXQ\! | どうして君を好きになってしまったんだろう？ | [東方神起 / どうして君を好きになってしまったんだろう？](https://youtu.be/XcAr48e2x68) | avex | manual override |
+| TVXQ\! | まなざし | [東方神起 / 「まなざし」Lyric Video](https://youtu.be/hnVaXftDgpQ) | avex | manual override |
 | TVXQ\! | 明日は来るから | [東方神起 / 明日は来るから](https://youtu.be/Uc70f7lXdWM) | avex | manual override |
 | TVXQ\!, SUPER JUNIOR & SHINee | BOOM BOOM | [SMTOWN\_BOOM BOOM\(SUNG BY TVXQ\!, Super Junior, SHINee\)\_MUSIC VIDEO](https://youtu.be/nFJC4nt-OoM) | SMTOWN | manual override |
 | TWICE | Alcohol-Free | [TWICE "Alcohol-Free" M/V](https://youtu.be/XA2YEHn-A8Q) | JYP Entertainment ✔ |  |
@@ -8286,6 +8292,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Urban Zakapa | River | [어반자카파\(URBAN ZAKAPA\) - River M/V \(from 2nd album '02'\)](https://youtu.be/i3hmG7TcVdQ) | 어반자카파 URBAN ZAKAPA | manual override |
 | Urban Zakapa | Self Hatred | [\[MV\] 어반자카파 \(URBAN ZAKAPA\) - 미운 나 \(Self Hatred\)](https://youtu.be/tAjvFyaBb0A) | Bit More Than K-Pop  \|  FLUXUS INC. | manual override |
 | Urban Zakapa | Seoul Night | [\[🌊𝗔𝗕𝗬𝗦𝗦 𝗦𝗢𝗨𝗡𝗗\] Vol.7 다신 오지 않을 오늘의 밤 너랑 나 우리 둘 \| 어반자카파 '서울 밤 \(feat. 빈지노\)' Lyric Video](https://youtu.be/pFZAy08aczM) | ABYSS COMPANY | manual override |
+| Urban Zakapa | Snowing | [어반자카파\(URBAN ZAKAPA\) - Snowing](https://youtu.be/kBMjzXc0nBU) | 어반자카파 URBAN ZAKAPA | manual override |
 | Urban Zakapa | Stay | [어반자카파 \(URBAN ZAKAPA\) ‘Stay’ Official M/V](https://youtu.be/FZtZnRXlmv4) | 어반자카파 URBAN ZAKAPA | manual override |
 | Urban Zakapa | That kind of night | [\[MV\] Urban Zakapa\(어반자카파\) \_ That kind of night\(그런 밤\) \(Listen To Love\(이번 주 아내가 바람을 핍니다\) OST Part.3\)](https://youtu.be/3WwlzPJlFdA) | 1theK \(원더케이\) | manual override |
 | Urban Zakapa | Thursday Night | [\[MV\] Urban Zakapa\(어반자카파\) \_ Thursday Night\(목요일 밤\) \(feat. Beenzino\(빈지노\)\)](https://youtu.be/Rcagb_psrbs) | 1theK \(원더케이\) | manual override |
