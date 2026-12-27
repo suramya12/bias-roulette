@@ -2327,12 +2327,11 @@
   "source": "search"
  },
  "BTS | FIRE": {
-  "id": "4ujQOR2DMFM",
-  "title": "BTS (방탄소년단) '불타오르네 (FIRE)' Official MV",
-  "channel": "HYBE LABELS",
-  "verified": true,
+  "id": "ALj5MKjy2BU",
+  "title": "[MV] BTS(방탄소년단) _ FIRE (불타오르네)",
+  "channel": "1theK (원더케이)",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "BTS | Save ME": {
   "id": "GZjt_sA2eso",
@@ -2375,12 +2374,11 @@
   "source": "search"
  },
  "BTS | MIC Drop": {
-  "id": "8mBHDHIb-kM",
-  "title": "BTS (防弾少年団) 'MIC Drop -Japanese ver.-' Official MV",
-  "channel": "UNIVERSAL MUSIC JAPAN",
-  "verified": true,
+  "id": "kTlv5_Bs8aw",
+  "title": "BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV",
+  "channel": "HYBE LABELS",
   "flags": [],
-  "source": "search"
+  "source": "override"
  },
  "BTS | IDOL": {
   "id": "pBuZEGYXA6E",
@@ -50209,16 +50207,16 @@
   "source": "override"
  },
  "HUNTR/X | Takedown": {
-  "id": "Ve_a9CXjlQc",
-  "title": "“Takedown” KPop Demon Hunters (Soundtrack from the Netflix Film) | HUNTR/X",
-  "channel": "Republic Records",
+  "id": "l8Dr7vzMSVE",
+  "title": "“Takedown” Official Lyric Video feat. Jeongyeon, Jihyo and Chaeyoung from TWICE | KPop Demon Hunters",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
  "HUNTR/X | What It Sounds Like": {
-  "id": "Qz7-Pa3QFQI",
-  "title": "‘What It Sounds Like’ Lyric Video | KPop Demon Hunters | Netflix",
-  "channel": "Netflix",
+  "id": "TbMEMCvFbZk",
+  "title": "\"What It Sounds Like \" | Official Song Clip | KPop Demon Hunters | Sony Animation",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
@@ -50251,9 +50249,9 @@
   "source": "override"
  },
  "Saja Boys | Your Idol": {
-  "id": "fGyTN5UjnL4",
-  "title": "‘Your Idol’ Lyric Video | KPop Demon Hunters | Netflix",
-  "channel": "Netflix",
+  "id": "cWppAbqm9I8",
+  "title": "\"Your Idol\" | Official Song Clip | KPop Demon Hunters | Sony Animation",
+  "channel": "Sony Pictures Animation",
   "flags": [],
   "source": "override"
  },
