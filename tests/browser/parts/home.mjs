@@ -128,7 +128,7 @@ export default [{
       if (i !== k) assert.equal(turn, 0, `${how}: ring ${i} rests`);
       else assert.ok(Math.abs(turn) > 1.9 && Math.abs(turn - Math.round(turn)) < 0.02, `${how}: whole ticks, so that one stands at the pointer again: ${turn}`);
     });
-    // Not a fixed time: on a slow computer the colour is still on its way after 300 ms.
+    // Not a fixed time: a busy computer needs longer.
     const settled = async (k, how) => { await page.until(`document.querySelectorAll('.band')[${k}].matches('${how}')`); await evaluate('Promise.all(document.getAnimations().map((move) => move.finished.catch(() => {})))'); };
     const rests = (list) => assert.ok(list.every(({ turn, named }) => !turn && !named), 'nothing turns by itself');
     rests(await state());

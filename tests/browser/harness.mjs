@@ -91,6 +91,8 @@ export async function startChrome(profile) {
   const child = spawn(await findChrome(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--mute-audio',
     // Several pages run side by side; none may be slowed down as "in the background". Containers have a small /dev/shm.
     '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-dev-shm-usage',
+    // A mouse on every computer: the machines of GitHub have none, and there a page would rightly not answer to one.
+    '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true });
   const [, endpoint] = await said(child, /DevTools listening on (ws:\/\/\S+)/, 'Chrome');
   const socket = new WebSocket(endpoint);
