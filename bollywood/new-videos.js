@@ -201,6 +201,7 @@ renew('bolly.collection.v1', {
   'AM4UnPD5RkI': '6613uDk6XYI',
   'ARFnNhx256k': '2ZzFx716u3Y',
   'ARxqFnOO4vw': 'vJQvXHnkcIo',
+  'ATG6qBdzKlY': 'P4x2C6z80bQ',
   'ATq2CkXIm48': 't2fl4GALQ8E',
   'AaNRohgFw0w': 'FeNA4VaaZCg',
   'AbLBI1NcGAo': 'HYzwCiIsrHs',

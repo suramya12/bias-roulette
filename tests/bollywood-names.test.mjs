@@ -125,13 +125,15 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['iM3RsJArXy4', 'Hawa Mein Udati Jaaye', 'Single', 2002], ['tSd0rVcC3pk', 'Kya Baat Hai O Jaane Jaan', 'Single', 2000],
     // A song of a film was filed as a single.
     ['G8PU1HjZZj4', 'Lehnga', 'Jatt & Juliet 3', 2024], ['MtZkXrbEApk', 'Rang Deeni', 'Dev', 2004], ['mZfucROLgWY', 'Akhiyan', 'Mirza: The Untold Story', 2012], ['EpsGLGHdwXs', 'Gaana Mere Bas Ki Baat Nahin', 'Astitva', 2000],
+    // The label names this film, the card had another.
+    ['2nK6WBcGPOw', 'Main Nikla Gaddi Leke', 'Gadar 2', 2023], ['VJ5VASvpIUY', 'Chakle Chakle', 'Deewane Huye Paagal', 2005], ['oxO22SdjRDc', 'Kabhi Hanste Hai Kabhi Rote Hai', 'Dushmani: A Violent Love Story', 1996],
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
 
 test('a song that was filmed once and sung in two languages is one card, and so is a song with two videos', () => {
   const backups = new Map(data.songs.map((s) => [s.id, s.backups ?? []])), today = newVideos(data.songs);
   for (const [second, card] of [['tGXnuFu2LHU', '4w4FHupEIo8'], ['vlkNcHDFnGA', 'k-atPa3QUis'], ['jtdnl7bGJhE', 'HfMTwkVQohM'], ['mf60ZIcQk0k', 'BcA53r7e_UI'], ['6UoUE99XAto', '9LHVKp-PgfI'], ['fP62gsrEr7E', 'rhnWwvtGLyQ'], ['bV2GklFBaT8', 'i2ceSzs2y4Q'], ['hWJxJhsVWio', 'yLI2k4Ffc8M'],
-    ['Q-AV9KMLTFc', 'bESWkKFsKZE'], ['ufiWBv9h8dU', 'F-JoqgpSsBc'], ['ZLV6HA-MHKQ', 'fBRp9iIr6K8'], ['qQh_y1vT7jU', 'jnE4lfmLWGU'], ['kNw2G4dE6zk', 'KH4BlIvszws'], ['MgkGPK0Hf64', 'rLih_SVcVcg'], ['xlCRXHsxVVk', 'cqKr__ddilI'], ['p5AYTpfs0NA', 'ndTpO10kmgk'], ['d5KQ3pERQGA', 'xycd6Kgk27c'], ['Wwbd6Ay8g_w', '4HYrrHIk6l8'], ['goPexGc-SoI', 'RFNmDyBKqk8']]) {
+    ['Q-AV9KMLTFc', 'bESWkKFsKZE'], ['ufiWBv9h8dU', 'F-JoqgpSsBc'], ['ZLV6HA-MHKQ', 'fBRp9iIr6K8'], ['qQh_y1vT7jU', 'jnE4lfmLWGU'], ['kNw2G4dE6zk', 'KH4BlIvszws'], ['MgkGPK0Hf64', 'rLih_SVcVcg'], ['xlCRXHsxVVk', 'cqKr__ddilI'], ['p5AYTpfs0NA', 'ndTpO10kmgk'], ['d5KQ3pERQGA', 'xycd6Kgk27c'], ['Wwbd6Ay8g_w', '4HYrrHIk6l8'], ['goPexGc-SoI', 'RFNmDyBKqk8'], ['ATG6qBdzKlY', 'P4x2C6z80bQ']]) {
     assert.ok(!backups.has(second) && backups.get(card)?.includes(second), `${second} is a backup of ${card}`);
     assert.ok(today.includes(`  '${second}': '${card}',\n`), `the card of ${second} counts for ${card}`);
   }

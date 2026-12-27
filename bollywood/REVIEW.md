@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 15413 / 15413; resolved 15284; flagged 1; dropped 129.
+Processed 15412 / 15412; resolved 15283; flagged 1; dropped 129.
 Artists: stars 370; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -893,7 +893,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Kaho Naa Pyaar Hai | Kaho Naa... Pyaar Hai: -LESbtPT8uw | Zee Music Company | Kaho Naa Pyaar Hai - Title Track \| Hrithik Roshan & Ameesha Patel \| Alka Yagnik & Udit Narayan
 - Pyaar Ki Kashti Mein | Kaho Naa... Pyaar Hai: t\_oh\_NkPtn0 | Zee Music Company | Pyar Ki Kashti Mein - Kaho Naa Pyaar Hai \| Hrithik Roshan & Ameesha Patel \| Udit Narayan, Alka Y
 - Udja Kale Kawan | Gadar: Ek Prem Katha: YJ70xDuUlt8 | Zee Music Company | Gadar - Udja Kale Kawa \(Victory\) - Full Song Video \| Sunny Deol & Ameesha Patel \| Udit Narayan
-- Main Nikla Gaddi Leke | Gadar: Ek Prem Katha: 2nK6WBcGPOw | Zee Music Company | Main Nikla Gaddi Leke \| Gadar 2 \| Sunny Deol, Ameesha P, Utkarsh\| Mithoon, Udit N, Aditya N\| Uttam S
+- Main Nikla Gaddi Leke | Gadar 2: 2nK6WBcGPOw | Zee Music Company | Main Nikla Gaddi Leke \| Gadar 2 \| Sunny Deol, Ameesha P, Utkarsh\| Mithoon, Udit N, Aditya N\| Uttam S
 - Sanam Mere Humraaz | Humraaz: junrqchJKOU | Venus Movies | Sanam Mere Humraaz Full Video Song \| Humraaz \| Bobby Deol, Amisha Patel \| Kumar Sanu, Alka Yagnik
 - Dil Ne Kar Liya Aitbaar | Humraaz: GvSw0X8Zdss | Venus Movies | Dil Ne Kar Liya Aitbaar Full Video Song \| Humraaz \| Bobby Deol, Amisha Patel \| Udit Narayan, Alka
 - Lazy Lamhe | Thoda Pyaar Thoda Magic: 5BSnIjKO9zM | YRF | Lazy Lamhe Song \| Thoda Pyaar Thoda Magic \| Saif Ali Khan \| Ameesha Patel \| Anusha Mani
@@ -5459,7 +5459,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Vasanthamala | Muddula Priyudu: X7n9rwTKE1E | Aditya Music | Vasantham La Song \| Muddula Priyudu \| Venkatesh, Ramya Krishnan \| MM Keeravani \| SP Balu, KS Chithra
 - Tutak Tutak Tutiyan | Ghar Ka Chiraag: uOtkIO7R-Ds | Tips Official | Tutak Tutak Tutiyan - Lyrical \| Ghar Ka Chirag \| Chunky Pandey, Neelam, Rajesh Khanna \| Amit Kumar
 - Paanch Rupaiya Doge To | Tilak: fgBdvxE3ocY | Goldmines Gaane Sune Ansune | Paanch Rupaiya Doge To HD \| Shilpa Shirodkar, Siddharth \| Poornima \| Tilak 1992 Song
-- Chakle Chakle | Awara Paagal Deewana: VJ5VASvpIUY | T-Series Bollywood Classics | Chakle Chakle - Video Song \| Anu Malik \| Akshay Kumar, Sunil Shetty, Shahid Kapoor, Rimi Sen
+- Chakle Chakle | Deewane Huye Paagal: VJ5VASvpIUY | T-Series Bollywood Classics | Chakle Chakle - Video Song \| Anu Malik \| Akshay Kumar, Sunil Shetty, Shahid Kapoor, Rimi Sen
 - Kya Husn Hai | Lovers: d47hWOuf76U | Goldmines Gaane Sune Ansune | Kya Husn Hai \| Amit Kumar \| Lovers 1983 Songs \| Kumar Gaurav, Padmini Kolhapure
 - Zindagi Phoolon Ki Nahin | Griha Pravesh: dEIsv3syLfE | Shemaroo Filmi Gaane | Zindagi Phoolon Ki Nahin \(HD\) - Griha Pravesh Songs - Sanjeev Kumar - Sharmila Tagore - Bhupinder
 - Yaar Maine Ek Sapna | International Khiladi: B6NxaD6UuvM | Tips Official | Yaar Maine Ek Sapna - International Khiladi \| Akshay Kumar & Twinkle \| Udit Narayan
@@ -8489,7 +8489,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Ab Hain Neend Kise | Zamaana Deewana: hguCl0Z8-0Q | Ishtar Music | Ab Hain Neend Kise - Official Video Song \| Shahrukh Khan, Raveena Tandon \| Zamaana Deewana
 - Kya Pyaar Karoge Mujhse | Kucch To Hai: ww8qVIGO24A | T-Series Bollywood Classics | Kya Pyar Karoge Mujhse \(Female Version\) Video Song \| Kucch To Ha \| Alka Yagnik \| Tusshar K,Esha Deol
 - Haila Haila | Koi... Mil Gaya: vR0x8ROvCtc | Zee Music Company | Haila Haila \| Koi Mil Gaya \| Hrithik Roshan & Preity Zinta \| Alka Yagnik \| Udit Narayan
-- Chori Chori Chal O Gori | Duplicate: ATG6qBdzKlY | UMusicIndiaVEVO | Chori Chori Chal O Gori \(Music Video\) Shah Rukh Khan, Juhi Chawla \| Udit Narayan, Sadhna Sargam
 - Hai Na | Zubeidaa: OCOMDzv0NTA | SonyMusicIndiaVEVO | A.R. Rahman - Hai Na Best Video\|Zubeidaa\|Karisma Kapoor\|Alka Yagnik\|Udit Narayan
 - Aao Chalo Hum Kare Nain Mataka | Loafer: VCKjHtcNR7E | Tips Official | Aao Chalo Hum Kare Nain Mataka \| Loafer \| Anil Kapor, Juhi Chawla \| Udit, Poornima \| 90's Hindi Song
 - Ye Dil Deewana Hai | Hathyar: zZEXYFLRqQQ | Ishtar Music | Ye Dil Deewana Hai - Full Song \| Hathyar \| Sanjay Dutt & Shilpa Shetty \| Ishtar Music
@@ -14506,7 +14505,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Chandiranai Thottathu Yaar | Ratchagan: l-E9zUeNoKM | API Tamil Songs | Ratchagan Tamil Movie Songs \| Chandiranai Thottathu Yaar Song \| Nagarjuna \| Sushmita Sen \| AR Rahman
 - Maahi Ve | Highway: xHLnZMjJ8bY | T-Series | A.R Rahman Maahi Ve Song Highway \| Alia Bhatt, Randeep Hooda \| Imtiaz Ali
 - Aluva Puzha | Premam: fiAlruU48HI | Anwar Rasheed Entertainment Official | Premam Aluva Puzha Song, ft. Nivin Pauly, Anupama Parameswaran \| Vineeth Sreenivasan
-- Kabhi Hanste Hai Kabhi Rote Hai | Champion: oxO22SdjRDc | Red Chillies Entertainment | Kabhi Hanste Hai Kabhi Rote Hai \| Full Song \| Kavita Krishnamurthy \| Sunny Deol, Manisha Koirala
+- Kabhi Hanste Hai Kabhi Rote Hai | Dushmani: A Violent Love Story: oxO22SdjRDc | Red Chillies Entertainment | Kabhi Hanste Hai Kabhi Rote Hai \| Full Song \| Kavita Krishnamurthy \| Sunny Deol, Manisha Koirala
 - Pehli Baar | Dil Dhadakne Do: VkJlv0m6els | T-Series | 'Pehli Baar' VIDEO Song \| Dil Dhadakne Do \| Ranveer Singh, Anushka Sharma \| T-Series
 - Mera Rang | Single: IN5-ElYy9T4 | Ishtar Punjabi | MANINDER BUTTAR : Mera Rang \(Official Video\) Nargis Fakhri \|  Dr Zeus \| Ishtar Punjabi
 - Neenirade | Googly: g5O5ufz8w34 | DBeatsMusicWorld | Googly - Neenirade Full Song Video \| Yash \| Kriti Kharbanda
