@@ -5,6 +5,7 @@ import * as G from './game.js';
 import { button, byline, el, inSight, songModel } from './cards.js';
 import { bare, split } from './type.js';
 import { placeOf, topFor } from './run-along.js';
+import { shortBy } from './watch.js';
 import { decoded } from './deck.js';
 import { createTabGate } from './player.js';
 import { createAutoAdvance } from '../../src/auto-advance.js';
@@ -185,17 +186,34 @@ function createTop100(section, { config, top: TOP, updated, win, sound, createPl
     strip.hidden = !items.length;
     strip.replaceChildren(...items.map(([what, n]) => el('div', '', el('dt', '', what), el('dd', '', n))));
   }
+  /**
+   * The number, the credit and "Next" in sight, with the first row of the list below them or not. As in Spin (watch.js): a long
+   * list of singers is counted, then the lines stand closer, then the title is small, then a show is left
+   * out, and on the lowest phones the numbers, which stand in the row of the song as well where there is room.
+   */
+  function fit() {
+    if (result.hidden || !current) return;
+    const model = modelOf(current), long = byline(model), short = shortBy(current, model), counted = current.singers ? short : long;
+    for (const [step, credit] of [long, counted, counted, counted, short, short].entries()) {
+      result.querySelector('.by').textContent = `No. ${current.o}, ${credit}`;
+      result.classList.toggle('near', step > 1);
+      result.classList.toggle('close', step > 2);
+      $('#tStats').hidden = step > 4 || !$('#tStats').children.length;
+      if (result.querySelector('.after').getBoundingClientRect().bottom - result.getBoundingClientRect().top <= section.clientHeight) break;
+    }
+  }
+  desk.on.place = fit;
   function play(song, isNew = false) {
     phase = 'rest';
     current = song;
     const [title, note] = split(song.t), heading = result.querySelector('h2');
     heading.replaceChildren(title, ...(note ? [' ', el('small', '', note)] : []));
     heading.classList.toggle('long', title.length > 22);
-    result.querySelector('.by').textContent = `No. ${song.o}, ${byline(modelOf(song))}`;
     result.querySelector('.new').hidden = !isNew;
     renderStrip(song);
     nameNext();
     result.hidden = false;
+    fit();
     for (const li of list.children) li.classList.toggle('playing', li.dataset.id === song.id);
     desk.hub('Pick another', press, { dark: true });
     section.scrollTop = mine = 0;

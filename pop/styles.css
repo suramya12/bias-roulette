@@ -128,6 +128,8 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .mode .near .watch-text .by { margin-top: 0; font-size: 15px; }
 .mode .near .watch-text .new { margin-top: 0; font-size: 14px; }
 .mode .near .watch-text .text-btn { margin-top: 0; font-size: 15px; }
+.near .watch-text .tick { margin-top: 0; }
+.near .stats { margin-top: 4px; }
 .watch .another { margin-right: 16px; } /* Share is beside it, or below */
 .watch .share { margin-right: 16px; }
 .mark.on { text-decoration: underline 3px var(--accent); }
