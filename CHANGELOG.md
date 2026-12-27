@@ -15,7 +15,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - **Pictures to send** of a spin, a cup and your collection, all in one style.
 
 ### Music
-- **Many more songs, on every side.** Each artist was looked through from the first release to 26 December 2026, and new artists, shows and stars came with it. The home page has the numbers. [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names what is not here, and why.
+- **Many more songs, on every side.** Each artist was looked through from the first release to 26 December 2026, and new artists, shows and stars came with it. The home page has the numbers. [Songs left out](https://github.com/suramya12/bias-roulette/blob/main/docs/songs-left-out.md) names the songs that were looked for and are not here, and why.
 - **Cards play the song they name.** Where 1.2.0 had a cover, a dance video or another song of the film, the card plays the official video now. The card you have counts for it.
 
 ### Look
@@ -49,6 +49,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 - `pop/package.json` and `pop/scripts/serve.mjs`: `npm start` in the main folder serves all sides.
 - `src/identity.css`, `src/outfit.woff2`, `src/art.js`, `src/pull-machine.js`, `src/wheel.js`, `src/fx.js`, `landing-art/` and other files of the old look.
 - `anime/src/`, the old Anime page, and `anime/DESIGN.md` and `anime/briefs/`, which described it.
+- `npm run video-ids` and `npm run anime:runtime`, with the files they wrote. Nothing read them.
 
 ## 1.2.0 (2026-12-13)
 
