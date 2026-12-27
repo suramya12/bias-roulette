@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SIDES, csv, leftOut, page, parseCsv } from '../scripts/songs-left-out.mjs';
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -35,4 +39,14 @@ test('the page and the lists beside it say the same', async () => {
     assert.ok(text.includes(`| ${SIDES[side]} | ${counts[side].none.toLocaleString('en-US')} | ${counts[side].open.toLocaleString('en-US')} |`), side);
   }
   assert.equal(page(counts, '2026-12-26').split('\n').length, text.split('\n').length, 'the page is the one the script writes');
+});
+
+test('a folder without any coverage.csv is refused, and nothing is written', async () => {
+  const empty = await mkdtemp(path.join(tmpdir(), 'left-out-')), before = await read('docs/songs-left-out.md');
+  try {
+    const { code, stderr } = await new Promise((done) => execFile(process.execPath, [fileURLToPath(new URL('../scripts/songs-left-out.mjs', import.meta.url)), empty, '2030-01-01'], (error, stdout, stderr) => done({ code: error?.code ?? 0, stderr })));
+    assert.equal(code, 1);
+    assert.match(stderr, /No side has a coverage\.csv/);
+    assert.equal(await read('docs/songs-left-out.md'), before);
+  } finally { await rm(empty, { recursive: true, force: true }); }
 });

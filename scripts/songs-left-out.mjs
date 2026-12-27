@@ -3,7 +3,7 @@
 // FOLDER holds SIDE/coverage.csv for each side, as an update of the music leaves it: a line for every song that was found in a
 // discography or on an official channel, with the columns artist, song, released, status, a video id and a remark. The day is the
 // last one the update looked at. A side without the file keeps the list it has.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -94,6 +94,8 @@ ${tracks.length ? `- **Album tracks are not in the lists**, because hardly any h
 const read = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 async function main([folder, day]) {
   if (!folder || !/^\d{4}-\d\d-\d\d$/.test(day ?? '')) throw new Error('Name the folder of the coverage files and the last day: npm run left-out -- FOLDER 2026-12-26');
+  const found = await Promise.all(Object.keys(SIDES).map((side) => access(path.join(folder, side, 'coverage.csv')).then(() => true, () => false)));
+  if (!found.includes(true)) throw new Error(`No side has a coverage.csv in ${folder}. Nothing was written.`);
   await mkdir(path.join(root, 'docs/songs-left-out'), { recursive: true });
   const counts = await read('docs/songs-left-out/counts.json').catch(() => ({}));
   for (const side of Object.keys(SIDES)) {

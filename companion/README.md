@@ -128,6 +128,16 @@ On macOS and Linux:
 
 This writes a package with the game inside, a `.whl` file, to `companion/dist`. On the other computer, make a folder `companion` with an environment as under [Start it](#start-it), but install that file: write its name in place of `-e .`. The other commands stay the same. It is for your own computers: the game's artwork, photos and song data are not covered by the code's licence.
 
+## Remove it
+
+Close the companion, then delete these:
+
+- the folder `companion/.venv`, or the whole game folder
+- `.bias-companion` in your library folder, usually `Music/Bias Roulette`: the list of saved songs and the parts of unfinished downloads. The songs themselves are yours to keep.
+- in the browser, the site data of `localhost`: the cards you won there
+
+yt-dlp may also leave a small cache, the folder `.cache/yt-dlp` in your home folder. Nothing else on your computer is changed.
+
 ## Tests
 
 They need a clone. On Windows:

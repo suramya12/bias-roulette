@@ -16,7 +16,7 @@ A new game on the old collection: one dial, a Cup to play and to send, your own 
 
 ### Look
 - New on every page, light and dark as your device has it. There are four places, always in the same order: Spin, Cup, Top 100, Collection.
-- Top 100: large ranks, with the Spotify streams and video views behind each. The list and the dial move together.
+- Top 100: large ranks, with the video views behind each, and the Spotify streams on K-pop and Pop. The list and the dial move together.
 - Collection: what you won as pictures, what is missing as names. One search finds artists and songs, and every artist, song and set has a page of its own. The Passport is part of it now.
 - An artist without a photo is shown by their song titles.
 - Everything works with the keyboard, at a width of 320 pixels and with reduced motion, and axe, a checker for accessibility, finds no serious fault.

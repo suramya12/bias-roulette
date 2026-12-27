@@ -31,7 +31,7 @@ A dial with hundreds of artists on it. Press Spin: it lands on one of them, then
 
 **Cup.** Two songs at a time, and you choose the one that stays. Send the finished cup to a friend: they play the same one and see where you agree. *Today's cup* has eight songs, the same for everybody, and a new one comes every day.
 
-**Top 100.** The chart of each side, with the streams and views behind every place. Tap a song to play it.
+**Top 100.** The chart of each side, with the video views behind every place, and the Spotify streams on K-pop and Pop. Tap a song to play it.
 
 **Collection.** Every artist and song the dial landed on, and what is still missing. Sets are lists of songs to complete. After a few cups there is also *Ranking*, your own order of the songs you chose.
 
@@ -53,7 +53,7 @@ Your collection is saved in your browser and nowhere else. To take it to another
 
 ## Run it at home
 
-With [Node.js](https://nodejs.org/) 22 or newer:
+With [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 22 or newer:
 
 ```sh
 git clone https://github.com/suramya12/bias-roulette.git

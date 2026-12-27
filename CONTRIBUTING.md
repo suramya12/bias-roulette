@@ -47,7 +47,7 @@ GitHub runs all of them for every pull request. On your computer:
 
 No test may contact YouTube. A stand-in plays the videos.
 
-A few checks measure time, and a busy computer can fail them. Run that one again alone. `TIME_FACTOR=3` in front of a command gives it three times as long; GitHub's machines get four times as long by themselves.
+A few checks measure time, and a busy computer can fail them. Run that one again alone. `TIME_FACTOR=3` in front of a command gives it three times as long (in PowerShell `$env:TIME_FACTOR=3` on a line before it); GitHub's machines get four times as long by themselves.
 
 ## Where things are
 
@@ -247,7 +247,7 @@ What was found and not added is in [Songs left out](docs/songs-left-out.md), and
 
 ## Write a mode
 
-Spin, Cup, Top 100 and Collection are modes. Each is one object with an `id`, a `label` and three functions, and one line at the end of `pop/src/modes.js` adds it. The header, the address and the page need no change.
+Spin, Cup, Top 100 and Collection are modes. Each is one object with an `id`, a `label` and three functions, and two lines in `pop/src/modes.js` add it: an `import` at the top and one line at the end. The header, the address and the page need no change. `pop/modes.test.mjs` names the modes the page has, so add yours there too.
 
 ```js
 // pop/src/first-letters.js
