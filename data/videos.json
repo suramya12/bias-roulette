@@ -12635,13 +12635,6 @@
   "flags": [],
   "source": "override"
  },
- "AB6IX | MIRROR": {
-  "id": "rSXiUDOe-8w",
-  "title": "AB6IX (에이비식스) 'MIRROR' HALLOWEEN SPECIAL CHOREOGRAPHY VIDEO",
-  "channel": "AB6IX",
-  "flags": [],
-  "source": "override"
- },
  "AB6IX | CHANDELIER": {
   "id": "frcCQL6Y5bQ",
   "title": "[MV] AB6IX(에이비식스), BDC, Lee Eun Sang(이은상) _ CHANDELIER(샹들리에)",
@@ -12688,13 +12681,6 @@
   "id": "0v10NRDyio4",
   "title": "[MV] Yoon Jisung, LEE JIN HYUK, LEE DAEHWI(AB6IX) _ Sun shower(여우비) (Music in the trip OST Part.3)",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "AB6IX | TRAVELER": {
-  "id": "LGTxSXpyVQM",
-  "title": "AB6IX (에이비식스) 'TRAVELER' CHOREOGRAPHY VIDEO",
-  "channel": "AB6IX",
   "flags": [],
   "source": "override"
  },
@@ -13346,13 +13332,6 @@
   "id": "8y5RFHR1hhQ",
   "title": "[SUB] 다이나믹 듀오(Dynamicduo), 거미(GUMMY) - 'Take Care' M/V",
   "channel": "Amoeba Culture (아메바컬쳐)",
-  "flags": [],
-  "source": "override"
- },
- "Gummy | Flip Flop": {
-  "id": "O1kEWPHPFtg",
-  "title": "[#WSWF/풀버전] 루키 계급 댄스 비디오 | Flip Flop (Prod. Padi) - 거미 (GUMMY) & SINCE @CLASS MISSION",
-  "channel": "The CHOOM (더 춤)",
   "flags": [],
   "source": "override"
  },
@@ -17017,13 +16996,6 @@
   "flags": [],
   "source": "override"
  },
- "JIHYO | Closer": {
-  "id": "zcSB9oHz5AU",
-  "title": "JIHYO \"Closer\" Choreography Video",
-  "channel": "TWICE",
-  "flags": [],
-  "source": "override"
- },
  "JIHYO | ATM": {
   "id": "lY8jvTG0edQ",
   "title": "\"ATM (JIHYO)\" Lyric Video",
@@ -17207,9 +17179,9 @@
   "source": "override"
  },
  "YENA | STAR!": {
-  "id": "FJgQkBQXm-o",
-  "title": "YENA(최예나) - 'STAR! (feat. Hatsune Miku)' Choreography Video",
-  "channel": "YENA(최예나)",
+  "id": "I52yC34Ji2k",
+  "title": "YENA「STAR! (feat. Hatsune Miku)」 Music Video",
+  "channel": "Victor Entertainment",
   "flags": [],
   "source": "override"
  },
@@ -19615,8 +19587,8 @@
   "source": "override"
  },
  "idntt | Adolescence": {
-  "id": "pSKoZwm6yZs",
-  "title": "idntt 아이덴티티 'Adolescence' Choreography Video",
+  "id": "bWNZz2pcup8",
+  "title": "idntt 아이덴티티 'Adolescence' Special Clip in TAIPEI",
   "channel": "idntt",
   "flags": [],
   "source": "override"
@@ -19677,20 +19649,6 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Nemonade": {
-  "id": "4DsgVpFPSOc",
-  "title": "P1Harmony (피원하모니) – ‘네모네이드 (Nemonade)' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | That's It": {
-  "id": "QqBBvohoIvo",
-  "title": "P1Harmony (피원하모니) – ‘이거지 (That’s It)' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Scared": {
   "id": "US8zsyQm3kc",
   "title": "P1Harmony (피원하모니) - '겁나니 (Scared)' MV",
@@ -19698,38 +19656,10 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Reset": {
-  "id": "615v1irUgOI",
-  "title": "P1Harmony (피원하모니) – ‘Reset' Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Do It Like This": {
   "id": "oPXKWkSVDdE",
   "title": "P1Harmony (피원하모니) - 'Do It Like This' MV",
   "channel": "FNCEnt",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Peacemaker": {
-  "id": "XDPk1y2dAQQ",
-  "title": "P1Harmony (피원하모니) – ‘Peacemaker’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Follow Me": {
-  "id": "zF39OnqUwJk",
-  "title": "P1Harmony (피원하모니) – ‘Follow Me’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | Bop": {
-  "id": "AeCy__EownE",
-  "title": "P1Harmony (피원하모니) – ‘Bop’ Choreography Video",
-  "channel": "P1Harmony",
   "flags": [],
   "source": "override"
  },
@@ -19747,24 +19677,10 @@
   "flags": [],
   "source": "override"
  },
- "P1Harmony | Black Hole": {
-  "id": "Qb9Ujo30hNo",
-  "title": "P1Harmony (피원하모니) – ‘Black Hole’ Choreography Video",
-  "channel": "P1Harmony",
-  "flags": [],
-  "source": "override"
- },
  "P1Harmony | Back Down": {
   "id": "hE_I_HunRWQ",
   "title": "P1Harmony (피원하모니) - 'Back Down' MV",
   "channel": "FNCEnt",
-  "flags": [],
-  "source": "override"
- },
- "P1Harmony | BFF (Best Friends Forever)": {
-  "id": "wVjJLGPPQvo",
-  "title": "P1Harmony (피원하모니) - ‘BFF (Best Friends Forever)’ Choreography Video",
-  "channel": "P1Harmony",
   "flags": [],
   "source": "override"
  },
@@ -24840,13 +24756,6 @@
   "id": "ypwW-86Emr8",
   "title": "[MV] MIRYO (미료) _ Can I See You Again",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "MIRYO | How Come": {
-  "id": "onQtpAja7Qo",
-  "title": "MIRYO - '어쩌다' 안무 동영상",
-  "channel": "Miryo",
   "flags": [],
   "source": "override"
  },
@@ -32683,23 +32592,9 @@
   "flags": [],
   "source": "override"
  },
- "SEVENTEEN | Without You": {
-  "id": "gXpCm-IFBgE",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 모자를 눌러쓰고",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
  "SEVENTEEN | TRAUMA": {
   "id": "4tRsEUB6-bk",
   "title": "[M/V] SEVENTEEN(세븐틴) _ SVT HIPHOPTEAM - 'TRAUMA'",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Crazy in Love": {
-  "id": "gxsKfg0xK7Q",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - Crazy in Love",
   "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
@@ -32708,13 +32603,6 @@
   "id": "wvBtrgTeeTs",
   "title": "[MV] SEVENTEEN(세븐틴) _ SVT PERFORMANCETEAM – ‘13월의 춤’",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Our Dawn Is Hotter Than Day": {
-  "id": "MAWM7Y9Wnd0",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 우리의 새벽은 낮보다 뜨겁다 (Our Dawn Is Hotter Than Day)",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32750,13 +32638,6 @@
   "id": "cA1b99JSQq0",
   "title": "[MV]SEVENTEEN - Happy Ending MV",
   "channel": "SEVENTEEN Japan official Youtube",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | Good to Me": {
-  "id": "KFV7FMNWh0I",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - Good to Me",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32806,13 +32687,6 @@
   "id": "ck538udT0b8",
   "title": "SEVENTEEN (세븐틴) 슬기로운 의사생활 시즌2 OST Part 8 '여전히 아름다운지' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "SEVENTEEN | LIGHT A FLAME": {
-  "id": "nFSV1bK6-kI",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - 마음에 불을 지펴",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -32879,13 +32753,6 @@
   "flags": [],
   "source": "override"
  },
- "SEVENTEEN | DON QUIXOTE": {
-  "id": "SMlhFiZ2-8k",
-  "title": "[Choreography Video] SEVENTEEN(세븐틴) - DON QUIXOTE",
-  "channel": "SEVENTEEN",
-  "flags": [],
-  "source": "override"
- },
  "SEVENTEEN | Cheers to youth": {
   "id": "bw4AuPrLWeA",
   "title": "SEVENTEEN (세븐틴) '청춘찬가' Official MV",
@@ -32939,13 +32806,6 @@
   "id": "EJF2PV3BQtQ",
   "title": "JEONGHAN X WONWOO (SEVENTEEN) '어젯밤 (Guitar by 박주원)' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "S.COUPS X MINGYU | Worth it": {
-  "id": "osKZnpRhOn8",
-  "title": "[Choreography Video] S.COUPS X MINGYU (SEVENTEEN) - 'Worth it'",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -33047,13 +32907,6 @@
   "flags": [],
   "source": "override"
  },
- "NU'EST | Look(A Starlight Night)": {
-  "id": "rKNL7eME7JY",
-  "title": "[Choreography Video] NU'EST 5th Mini Album CANVAS 'Look(A Starlight Night)'",
-  "channel": "NU'EST",
-  "flags": [],
-  "source": "override"
- },
  "NU'EST | Daybreak (Minhyun&JR)": {
   "id": "GCa1fS0Mv4M",
   "title": "[MV] NU'EST(뉴이스트) _ Daybreak (Minhyun&JR)",
@@ -33064,13 +32917,6 @@
  "NU'EST | Talk about love": {
   "id": "ScsqaLQamTE",
   "title": "[SPECIAL VIDEO] NU'EST (뉴이스트) - Talk about love",
-  "channel": "NU'EST",
-  "flags": [],
-  "source": "override"
- },
- "NU'EST | Shadow": {
-  "id": "mUz1E7b6Diw",
-  "title": "[Choreography Video] NU'EST - Shadow",
   "channel": "NU'EST",
   "flags": [],
   "source": "override"
@@ -34521,13 +34367,6 @@
   "id": "JC6budcACNE",
   "title": "fromis_9 (프로미스나인) 'Stay This Way' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "fromis_9 | Rewind": {
-  "id": "dmsxXRqR9F4",
-  "title": "fromis_9 (프로미스나인) ‘Rewind’ Choreography Video",
-  "channel": "Official fromis_9",
   "flags": [],
   "source": "override"
  },
@@ -36275,8 +36114,8 @@
   "source": "override"
  },
  "HOSHI | Tiger": {
-  "id": "JMadvfCrF5M",
-  "title": "[Choreography Video] 호시 (HOSHI) - 호랑이 (Feat. Tiger JK)",
+  "id": "VIX5cpGIvgw",
+  "title": "호시 (HOSHI) - 호랑이 (Feat. Tiger JK)",
   "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
@@ -36376,13 +36215,6 @@
   "id": "vPQasPdd6fI",
   "title": "VERNON 'Black Eye' Official MV",
   "channel": "HYBE LABELS",
-  "flags": [],
-  "source": "override"
- },
- "THE 8 | Dreams Come True": {
-  "id": "pxTL3o9tJTo",
-  "title": "[Choreography Video] 徐明浩 THE 8 - Dreams Come True",
-  "channel": "SEVENTEEN",
   "flags": [],
   "source": "override"
  },
@@ -37642,13 +37474,6 @@
  "Dreamcatcher | Fairytale": {
   "id": "_9A1eCgVliI",
   "title": "[Special Clip] Dreamcatcher(드림캐쳐) 'Fairytale'",
-  "channel": "Dreamcatcher official",
-  "flags": [],
-  "source": "override"
- },
- "Dreamcatcher | Shatter": {
-  "id": "Cwx8LTB9PGI",
-  "title": "[Dance Video] Dreamcatcher(드림캐쳐) 'Shatter'",
   "channel": "Dreamcatcher official",
   "flags": [],
   "source": "override"
@@ -41034,44 +40859,9 @@
   "flags": [],
   "source": "override"
  },
- "CLC | To the sky": {
-  "id": "6iCb2U4VP5w",
-  "title": "[CLC X 성동 도시재생] 유진(YUJIN) - 'To the sky' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | SUMMER KISS": {
-  "id": "geQsnXSIYgg",
-  "title": "[CLC X 성동 도시재생] 승희(SEUNGHEE) & 엘키(ELKIE) - 'SUMMER KISS' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | SHOW": {
-  "id": "QfhBxZgN8vk",
-  "title": "[CLC X 성동 도시재생] 예은(YEEUN) - 'SHOW' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
  "CLC | HELICOPTER": {
   "id": "NeUODC6F7zk",
   "title": "CLC(씨엘씨) - 'HELICOPTER' Official Music Video",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | Breakdown": {
-  "id": "nMD7CF5bui0",
-  "title": "[CLC X 성동 도시재생] 승연(SEUNGYEON) - 'Breakdown' (Choreography Video)",
-  "channel": "CLC 씨엘씨 (Official YouTube Channel)",
-  "flags": [],
-  "source": "override"
- },
- "CLC | I Need U": {
-  "id": "LiKkydPHo7o",
-  "title": "[CLC X 성동 도시재생] 손(SORN) & 은빈(EUNBIN) - 'I Need U' (Choreography Video)",
   "channel": "CLC 씨엘씨 (Official YouTube Channel)",
   "flags": [],
   "source": "override"
@@ -41091,8 +40881,8 @@
   "source": "override"
  },
  "Crayon Pop | Bar Bar Bar": {
-  "id": "yMqL1iWfku4",
-  "title": "[Crayon Pop] 크레용팝 빠빠빠(Bar Bar Bar) - M/V (안무버젼)",
+  "id": "fX08TMfLu3I",
+  "title": "[Crayon Pop] 크레용팝 빠빠빠(Bar Bar Bar) 뮤직비디오 - Story Ver. MV",
   "channel": "CROAYON POP (크레용팝)",
   "flags": [],
   "source": "override"
@@ -41268,13 +41058,6 @@
  "NiziU | Sweet Bomb !": {
   "id": "LrLTnmzhhJE",
   "title": "NiziU「Sweet Bomb !」 Dance Performance -jjimjilbang ver.-",
-  "channel": "NiziU Official",
-  "flags": [],
-  "source": "override"
- },
- "NiziU | LOOK AT ME": {
-  "id": "wqTDFlCqAHE",
-  "title": "NiziU「LOOK AT ME」 Choreography Video",
   "channel": "NiziU Official",
   "flags": [],
   "source": "override"
@@ -45535,13 +45318,6 @@
   "flags": [],
   "source": "override"
  },
- "CHA EUN-WOO | Fu*king Great Time": {
-  "id": "cSt6gkeF2Lk",
-  "title": "CHA EUN-WOO 차은우 - 'Fu*king Great Time' Choreography Clip",
-  "channel": "차은우 CHAEUNWOO",
-  "flags": [],
-  "source": "override"
- },
  "CHA EUN-WOO | Sweet Papaya": {
   "id": "RtuIHmXRkwg",
   "title": "CHA EUN-WOO 차은우 - 'Sweet Papaya' M/V",
@@ -48314,20 +48090,6 @@
   "flags": [],
   "source": "override"
  },
- "Apink | Be Myself": {
-  "id": "QVrgquqLEsQ",
-  "title": "Apink 주지롱 Be Myself 안무영상 Choreography Video",
-  "channel": "Apink (에이핑크)",
-  "flags": [],
-  "source": "override"
- },
- "Apink | Love is Blind": {
-  "id": "Gs5dtaTZNSc",
-  "title": "Apink YOS Love is Blind 안무영상 Choreography Video",
-  "channel": "Apink (에이핑크)",
-  "flags": [],
-  "source": "override"
- },
  "Apink | Tap Clap": {
   "id": "zA0kX7V5x30",
   "title": "Apink 에이핑크 ‘Tap Clap' MV",
@@ -48437,34 +48199,6 @@
   "id": "_JrM7i2_k9s",
   "title": "[M/V] 하니, 솔지(EXID) - Flame",
   "channel": "SUPER SOUND Bugs!",
-  "flags": [],
-  "source": "override"
- },
- "KARD | Push & Pull": {
-  "id": "d-apYbGYNBk",
-  "title": "KARD - 'Push & Pull' Choreography Video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | Knockin' on my heaven's door": {
-  "id": "CMY14zAYUCA",
-  "title": "KARD - Knockin' on my heaven's door Choreography video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | GO BABY": {
-  "id": "kzW6V4m49_Y",
-  "title": "KARD - GO BABY _ Choreography Video",
-  "channel": "KARD",
-  "flags": [],
-  "source": "override"
- },
- "KARD | ENEMY": {
-  "id": "5QFxsrPNw6E",
-  "title": "KARD - ENEMY _ Choreography Video",
-  "channel": "KARD",
   "flags": [],
   "source": "override"
  },
@@ -49448,20 +49182,6 @@
   "flags": [],
   "source": "override"
  },
- "Weeekly | My Earth": {
-  "id": "TRUgFbJcFFQ",
-  "title": "Weeekly(위클리) : My Earth Choreography Video",
-  "channel": "Weeekly 위클리",
-  "flags": [],
-  "source": "override"
- },
- "Weeekly | Hello": {
-  "id": "bzBZqc6_He8",
-  "title": "Weeekly(위클리) : Hello Choreography Video (Baseball Team Ver.)",
-  "channel": "Weeekly 위클리",
-  "flags": [],
-  "source": "override"
- },
  "Weeekly | Holiday Party": {
   "id": "DZEOt4pQXXk",
   "title": "[MV] Weeekly(위클리) _ Holiday Party",
@@ -49529,13 +49249,6 @@
   "id": "VACXoKdmofo",
   "title": "[MV] Weeekly(위클리) _ Love(Weeekly X Kim Eana Project) (위클리 X 김이나 프로젝트)",
   "channel": "1theK (원더케이)",
-  "flags": [],
-  "source": "override"
- },
- "Weeekly | Solar": {
-  "id": "WsoE-HRNa6U",
-  "title": "Weeekly(위클리) : Solar Choreography Video (School-look Ver.)",
-  "channel": "Weeekly 위클리",
   "flags": [],
   "source": "override"
  },
@@ -49724,13 +49437,6 @@
  "izna | IZNA": {
   "id": "d3mqW9wqqx0",
   "title": "izna 'IZNA' MV",
-  "channel": "izna (이즈나)",
-  "flags": [],
-  "source": "override"
- },
- "izna | SASS": {
-  "id": "FFkxUtzd4vI",
-  "title": "izna (이즈나) 'SASS (Prod. THE HUB)' Choreography Video",
   "channel": "izna (이즈나)",
   "flags": [],
   "source": "override"
@@ -53879,13 +53585,6 @@
   "flags": [],
   "source": "override"
  },
- "YOUNGJAE | Tasty": {
-  "id": "Qmaou51wq9g",
-  "title": "영재(Youngjae) - 'Tasty' Choreography Video",
-  "channel": "영재 YOUNGJAE",
-  "flags": [],
-  "source": "override"
- },
  "YOUNGJAE | Day by Day": {
   "id": "iic8w-J4NnQ",
   "title": "[러브 앤 위시 OST] 영재 (Youngjae) – ‘Day by Day’ MV",
@@ -54170,13 +53869,6 @@
   "id": "ErKT_F8KRX8",
   "title": "Toheart (WooHyun&Key) \"Tell Me Why\" Official Music Video",
   "channel": "woolliment",
-  "flags": [],
-  "source": "override"
- },
- "NAM WOO HYUN | Stranger": {
-  "id": "gMhLl3QcAxM",
-  "title": "남우현(Nam Woo Hyun) “Stranger” Choreography Video",
-  "channel": "INFINITE",
   "flags": [],
   "source": "override"
  },
@@ -59697,9 +59389,9 @@
   "source": "override"
  },
  "LIZ | Heavy Love": {
-  "id": "UOd7er2Fgb4",
-  "title": "[FULL] 리즈 (IVE) - Heavy Love | 천국보다 아름다운 OST Part.5 | Heavenly Ever After | 녹음실 풀버전🎙️",
-  "channel": "고고씽 GOGOSING ",
+  "id": "NGHFNp2UxGY",
+  "title": "리즈 (IVE) - Heavy Love [Music Video]",
+  "channel": "워너뮤직코리아 (Warner Music Korea)",
   "flags": [],
   "source": "override"
  },

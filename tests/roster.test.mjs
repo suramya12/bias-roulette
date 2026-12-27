@@ -95,3 +95,9 @@ test('the wheels that were wrong stay right', () => {
   assert.equal(has('Heechul', 'SUPER JUNIOR-K.R.Y.').length, 0);
   assert.ok(has('Yesung', 'SUPER JUNIOR-K.R.Y.').length > 0);
 });
+
+test('no song plays a dance practice or a choreography video', async () => {
+  const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
+  const drill = /choreograph|안무|dance practice/i;
+  assert.deepEqual(Object.entries(videos).filter(([, v]) => drill.test(v.title)).map(([k]) => k), []);
+});
