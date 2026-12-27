@@ -176,3 +176,17 @@ test('a song is there once, and the card of the video that went is the card of t
   assert.deepEqual(saved.cards().s, ['Zti5s48tc7k', 'iMmKHLFZn10']);
   assert.equal(saved.add('song', 'iMmKHLFZn10'), false, 'it is not won a second time');
 });
+
+test('a singer has one spelling', () => {
+  const { singer } = readAliases(aliasRows), letters = new Map();
+  // Aditya N and Adityan are two people; whether Sri Charan and Sricharan are is not known.
+  const two = new Set(['Adityan', 'Sricharan']);
+  for (const name of new Set(data.songs.flatMap((s) => [...s.singers, ...s.composer.split(', ')]).filter(Boolean))) {
+    assert.equal(singer(name), name, 'another spelling in data/aliases.csv');
+    const plain = name.normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+    assert.ok(!letters.has(plain) || two.has(name) || two.has(letters.get(plain)), `${name} and ${letters.get(plain)}`);
+    letters.set(plain, name);
+  }
+  for (const [one, name] of [['Amaal Malik', 'Amaal Mallik'], ['Sadhna Sargam', 'Sadhana Sargam'], ['K.S. Chitra', 'K. S. Chithra'], ['S.P. Balu', 'S. P. Balasubrahmanyam'], ['Rahul Dev Burman', 'R. D. Burman'], ['Mohd. Aziz', 'Mohammed Aziz'],
+    ['Kamal Khan', 'Kamal Khan'], ['Kamaal Khan', 'Kamaal Khan']]) assert.equal(singer(one), name);
+});
