@@ -8,7 +8,7 @@ Openings, endings and insert songs, songs of animated films, and animated music 
 | `data/overrides.json` | Edit this. Videos chosen by hand: an id for a song, `null` to leave it out. No script writes it |
 | `data/channels.json` | Edit this. Channels that count as official (`trusted`), and channels that are never used (`blocked`) |
 | `data/kinds.json` | Edit this. The groups of songs, and the seed file of each |
-| `data/catalog.json`, `data/runtime.json`, `REVIEW.md` | Written by `npm run anime:resolve`: every song with its videos. The report has the problems first |
+| `data/catalog.json`, `REVIEW.md` | Written by `npm run anime:resolve`: every song with its videos. The report has the problems first |
 | `data/data.json` | What the game loads. Written by `npm run data:anime-engine` |
 | `data/health.json` | Written by `npm run anime:health` |
 

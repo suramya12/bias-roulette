@@ -21,7 +21,6 @@ import { isVideoId } from '../src/validation.js';
 import { checkedFacts } from './checked.mjs';
 import { MAX_BYTES, TIMEOUT_MS, safeFetch } from './safe-fetch.mjs';
 import { escapeMarkdown as esc } from './safe-text.mjs';
-import { writeVideoIds } from './video-ids.mjs';
 
 const hosts = ['www.youtube.com'];
 
@@ -306,7 +305,6 @@ for (const [id, keys] of byId) {
   }
 }
 await save();
-await writeVideoIds({ root, videos });
 
 // ---------- reports ----------
 const row = (key) => {

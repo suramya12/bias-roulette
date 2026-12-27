@@ -4,8 +4,7 @@
 //
 // Wheel entries ("artists") are the shows (field `show`; add-on kinds that have no show use
 // their `source`, e.g. the game or film an animated MV belongs to). Each song is one catalog
-// song, played from its chosen `video`. Same playable rules as anime/scripts/runtime.mjs and
-// anime/src/engine.js: a song needs at least one video; null entries in overrides.json drop a
+// song, played from its chosen `video`. A song needs at least one video; null entries in overrides.json drop a
 // song; booted videos or videos with 3+ strikes in health.json are not used (the first healthy
 // copy takes over, and a song with none left is dropped).
 //

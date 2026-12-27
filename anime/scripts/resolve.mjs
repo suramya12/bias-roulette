@@ -8,7 +8,6 @@ import {
   parseSeedLine, extractInitialData, assertSearchLayout, extractPlayerResponse, videosFromSearch,
   playability, classify, score, watchMetadata, copySource, copyGate, orderCopies, sameSong, COPY_POLICY,
 } from './lib.mjs';
-import { writeRuntimeCatalog } from './runtime.mjs';
 
 const animeRoot = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -350,7 +349,6 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
   const catalog = { generated: now(), songs };
   await mkdir(cacheDir, { recursive: true });
   await writeFile(join(dataDir, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
-  await writeRuntimeCatalog({ root, catalog });
   await writeFile(join(root, 'REVIEW.md'), reviewMarkdown(catalog), 'utf8');
   await writeFile(join(cacheDir, 'resolve-state.json'), `${JSON.stringify(nextState, null, 2)}\n`, 'utf8');
   log(summary(catalog));

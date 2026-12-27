@@ -160,8 +160,8 @@ test('no song plays a dance practice or a choreography video', async () => {
 });
 
 test('a song of an outside artist is on the wheel of the idol it names', async () => {
-  const ids = JSON.parse(await readFile(new URL('../data/video-ids.json', import.meta.url), 'utf8'));
-  const plays = (name) => idolSongs(roster, byName.get(name)).map((s) => ids[s.key]);
+  const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
+  const plays = (name) => idolSongs(roster, byName.get(name)).map((s) => videos[s.key]?.id ?? videos[s.key]);
   assert.ok(plays('Yunjin').includes('cfA_ZNkvwsU'), 'MAX, STUPID IN LOVE');
   assert.ok(plays('Jungkook').includes('a7GITgqwDVg'), 'Charlie Puth, Left And Right');
   assert.ok(plays('PURPLE KISS').includes('WFqGKa6p1V8'), 'Sweet Juice');

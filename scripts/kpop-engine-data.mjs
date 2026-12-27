@@ -4,7 +4,7 @@
 //
 // Wheel entries ("artists") are the idols. Each idol's songs are exactly what the K-pop
 // roulette plays: idolSongs() from src/catalog.js (group songs and sub-units the idol sings on, solo songs)
-// joined with data/videos.json (what src/main.js loads, via video-ids.json). Songs without a
+// joined with data/videos.json. Songs without a
 // resolved video are left out; the roulette honours no other exclusion file (dropped songs and
 // null overrides are already absent from videos.json), and neither do we.
 //

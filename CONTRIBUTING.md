@@ -65,7 +65,7 @@ A few checks measure time, and a busy computer can fail them. Run that one again
 | `companion/` | The optional program that saves songs on your own computer |
 | `art/` | Illustrated covers of an older version. No page loads them |
 
-Files that a script writes say so in their first line, or are named here: `*/data/data.json`, `kpop/data/portraits.json`, `anime/data/catalog.json`, `anime/data/runtime.json`, `data/videos.json`, `data/dropped.json`, `data/video-ids.json`, `data/photo-weights.json`, `data/landing.json`, `data/sets.json`, `REVIEW.md` and `DROPPED.md`. Never edit those by hand: the next run would undo it.
+Files that a script writes say so in their first line, or are named here: `*/data/data.json`, `kpop/data/portraits.json`, `anime/data/catalog.json`, `data/videos.json`, `data/dropped.json`, `data/photo-weights.json`, `data/landing.json`, `data/sets.json`, `REVIEW.md` and `DROPPED.md`. Never edit those by hand: the next run would undo it.
 
 ## Add a song
 
