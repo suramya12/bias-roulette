@@ -74,8 +74,6 @@ export function fitName(text, { w, h, top = 200 }) {
   fitted.set(key, best);
   return best;
 }
-/** The font has arrived: measure again. */
-export const forgetSizes = () => fitted.clear();
 
 // ---------- a poster of song titles ----------
 export const POSTER = { weight: 700, tight: 0.03, lead: 0.9 };
