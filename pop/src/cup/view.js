@@ -229,12 +229,12 @@ export function createView(section, context) {
   /** The next pair, as far as it is known. */
   const matchAfter = (cup) => [0, 1].flatMap((side) => match(choose(cup, side))?.pair.map((slot) => entrants[slot]) ?? []);
 
-  /** In the corner: what to do, until something was done; then the way back. */
+  /** In the corner: what to do, or which wheel this is from, until something was done; then the way back. */
   function turnCorner() {
-    const next = game().cup.picks.length ? undoButton : store.waiting() ? lastButton : null;
+    const source = sourceOf(game()), next = game().cup.picks.length ? undoButton : store.waiting() && !source ? lastButton : null;
     if (next && corner.firstChild === next) return;
     if (next === lastButton) lastButton.setAttribute('aria-label', `Last cup. ${placeOf(store.waiting().cup)}`);
-    corner.replaceChildren(next ?? el('span', 'cup-ask', 'Choose one'));
+    corner.replaceChildren(next ?? (source ? el('span', 'cup-source', source) : el('span', 'cup-ask', 'Choose one')));
   }
 
   /** The next two come in from their sides, and the last rounds announce themselves. */
@@ -356,17 +356,31 @@ export function createView(section, context) {
   // ---------- another cup ----------
   function openSheet() {
     wheel.cancel();
-    sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting() });
+    sheet.open({ game: peek ? { ...game(), cup: game().friend } : game(), entrants, waiting: store.waiting(), source: peek ? null : sourceOf(game()) });
   }
-  const draw = (kind, size, from) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : {}) });
-  function start(kind, size, from = 'all') {
-    const next = draw(kind, deck.fits(kind, size, from), from);
-    whenKnown(next, () => { store.open(next); begin('New cup. '); });
+  // chosen: the visitor wanted the best known ones although a wheel is on. The next cup is one of them too.
+  const draw = (kind, size, from, chosen) => ({ kind, cup: createCup(deck.draw(kind, size, from)), friend: null, ...(from === 'mine' ? { from: deck.source } : chosen ? { from } : {}) });
+  function start(kind, size, from = 'all', chosen = false) {
+    const next = draw(kind, deck.fits(kind, size, from), from, chosen);
+    whenKnown(next, () => { store.open(next); begin(from === 'mine' ? `New cup, ${sourceOf(next).toLowerCase()}. ` : 'New cup. '); });
+  }
+  /** The wheel a cup was drawn from, in words. */
+  const sourceOf = ({ from }) => ({ mine: 'From my wheel', spin: 'Unfinished only' })[from];
+  /** Nobody said what the next cup is of, and Spin has a wheel on: then it is of that. With too few on it, it is one of the best known, and that is said. */
+  function likeSpin(kind, size, then) {
+    const best = `Top ${deck.count(kind)}`;
+    whenHere({ here: () => false, ask: () => deck.gather(), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => then('all'))] }, () => {
+      const n = deck.count(kind, 'mine'), many = deck.plural(kind);
+      if (deck.fits(kind, size, 'mine')) { then('mine'); return; }
+      showToast(`Your wheel has ${n || 'no'} ${n === 1 ? many.slice(0, -1) : many}, and a cup needs 8. This one is from the ${best}.`);
+      then('all');
+    });
   }
   /** Another one like the cup on screen. One from a wheel is drawn from the same wheel as it is now, which may have changed. */
   function again() {
     const { kind, cup, from } = game(), size = cup.entrants.length, best = `Top ${deck.count(kind)}`;
-    if (!from) { start(kind, size); return; }
+    if (!from && deck.mine.on) { likeSpin(kind, size, (source) => start(kind, size, source)); return; }
+    if (!from || from === 'all') { start(kind, size, 'all', !!from); return; }
     if (from === 'mine' && !deck.marked) { start(kind, size); showToast(`There is no wheel now. This cup is from the ${best}.`); return; }
     whenHere({ here: () => false, ask: () => deck.gather(from), coming: 'Getting your wheel', lost: 'Your wheel did not load', other: () => [button('text-btn', `Cup from the ${best}`, () => start(kind, size))] }, () => {
       if (deck.fits(kind, size, 'mine') === size) {
@@ -501,7 +515,9 @@ export function createView(section, context) {
     if (!game()) {
       const size = deck.fits('song', 16);
       if (!size) { openEmpty(); return; }
-      store.open(draw('song', size));
+      const first = (from) => { store.open(draw('song', deck.fits('song', size, from), from)); resume(null); };
+      if (deck.mine.on) likeSpin('song', size, first); else first('all');
+      return;
     }
     whenKnown(game(), () => {
       // with the name of the champion, which may be a song that left the Top 100 since

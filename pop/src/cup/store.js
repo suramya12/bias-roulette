@@ -4,7 +4,8 @@
 //   dial    '0010…': a 1 for each match that the dial decided. Your ranking (src/ranking.js) counts your own choices only.
 //   by      Who plays it: the mark in the links this browser makes of this cup (link.js).
 //   from    Which wheel it was drawn from, for the next new cup: 'mine', the marked artists, or 'spin', whoever is on the dial
-//           of Spin. Not there for the best known ones.
+//           of Spin. 'all': the visitor chose the best known ones although a wheel was on. Not there: nobody chose, and the next
+//           cup is like Spin.
 //   friend  The link that brought this cup here, with the friend's choices. For the comparison.
 // Finished cups stay in the list: a friend who sends the same cup back is compared at once.
 // Whatever is stored goes through the same reader as a link, so a damaged value is dropped, never used.
@@ -21,7 +22,7 @@ function read(entry) {
   if (entry.picks.length >= blank.cup.entrants.length) return null;
   const theirs = decodeCup(entry.friend);
   const friend = theirs.ok && isDone(theirs.cup) && entry.friend.startsWith(entry.cup + '.') ? theirs.cup : null;
-  const dial = typeof entry.dial === 'string' && /^[01]*$/.test(entry.dial) ? entry.dial : '', from = ['mine', 'spin'].includes(entry.from) ? { from: entry.from } : {};
+  const dial = typeof entry.dial === 'string' && /^[01]*$/.test(entry.dial) ? entry.dial : '', from = ['mine', 'spin', 'all'].includes(entry.from) ? { from: entry.from } : {};
   return { kind: blank.kind, cup: createCup(blank.cup.entrants, [...entry.picks].map(Number)), by: isBy(entry.by) ? entry.by : null, ...(dial.includes('1') ? { dial } : {}), ...from, friend };
 }
 

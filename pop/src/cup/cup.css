@@ -12,7 +12,7 @@
 .cup-stage { padding-top: var(--lead); }
 .cup-stage.has-video { padding-top: var(--vlead); }
 .cup-head { display: flex; align-items: center; height: var(--headline); }
-/* The round gives way in a narrow window: the count, "Undo" and "Cups" are always there. */
+/* The round gives way in a narrow window: the count, "Undo", which wheel it is from, and "Cups" are always there. */
 .cup-head h2 { font-size: clamp(15px, var(--w) * .05, 20px); letter-spacing: -.01em; white-space: nowrap; }
 .large .cup-head h2 { font-size: clamp(17px, (var(--w) - 180px) / 6, var(--top, 40px)); letter-spacing: -.035em; }
 @media (min-width: 700px) { .up .large { --top: 56px; } }
