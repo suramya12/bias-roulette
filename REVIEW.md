@@ -1,6 +1,6 @@
 # Video matches
 
-8355 songs matched, 34 flagged for a look, 14 dropped (see DROPPED.md).
+8354 songs matched, 34 flagged for a look, 14 dropped (see DROPPED.md).
 
 To fix a match: open `data/overrides.json`, add a line `"ARTIST | SONG": "youtube link or ID"` (use `null` to drop the song),
 then run `npm run resolve`. Overrides are never overwritten by a re-run.
@@ -44,7 +44,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | Wanna One | Burn It Up | [Wanna One \(워너원\) - 활활 \(Burn It Up\) MV \(Extended Ver.\)](https://youtu.be/XwGqz8BhHho) | STONE MUSIC ✔ | alternate version |
 | Wonder Girls | Nobody | [Wonder Girls "NOBODY \(Kor. Ver\)" M/V](https://youtu.be/QZBn1e9pr2Q) | wondergirls ✔ | alternate version |
 
-## All matches (8355)
+## All matches (8354)
 
 | Artist | Song | Matched video | Channel (✔ = verified) | Flags |
 |---|---|---|---|---|
@@ -2261,7 +2261,6 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | gugudan | Shotgun | [gugudan\(구구단\) - 'Shotgun' Christmas Special Video](https://youtu.be/-DnGR2pm57Y) | gugudan | manual override |
 | gugudan | The Boots | [gugudan\(구구단\) - 'The Boots' Official M/V](https://youtu.be/y3KSD5sI0OM) | gugudan ✔ |  |
 | gugudan | Wonderland | [gugudan\(구구단\) - Wonderland Music Video](https://youtu.be/bi8Yi55awg8) | gugudan ✔ |  |
-| gugudan OGUOGU | ICE CHU | [구구단 오구오구\(OGUOGU\) - 'ICE CHU' Official M/V](https://youtu.be/Wut7K5vDjA0) | gugudan | manual override |
 | gugudan SEMINA | SEMINA | [gugudan SEMINA\(구구단 세미나\) - '샘이나' Official M/V](https://youtu.be/UpLwQAN25so) | gugudan | manual override |
 | GUMMY & BOBBY KIM | 요즘사람들 | [GUMMY&BOBBY KIM - 요즘사람들 M/V](https://youtu.be/pPcXRycJyVE) | YG ENTERTAINMENT | manual override |
 | Gummy & Kang Seungwon | Happy Ending | [\[MV\] GUMMY, Seungwon Kang\(거미, 강승원\) - Happy Ending](https://youtu.be/jiez-zcJRaA) | MUSIC&NEW 뮤직앤뉴 | manual override |

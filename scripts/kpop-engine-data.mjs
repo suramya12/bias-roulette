@@ -3,7 +3,7 @@
 //   npm run data:kpop
 //
 // Wheel entries ("artists") are the idols. Each idol's songs are exactly what the K-pop
-// roulette plays: idolSongs() from src/catalog.js (group songs, shared sets, solo songs)
+// roulette plays: idolSongs() from src/catalog.js (group songs and sub-units the idol sings on, solo songs)
 // joined with data/videos.json (what src/main.js loads, via video-ids.json). Songs without a
 // resolved video are left out; the roulette honours no other exclusion file (dropped songs and
 // null overrides are already absent from videos.json), and neither do we.
@@ -22,7 +22,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { idolSongs } from '../src/catalog.js';
+import { actOf, idolSongs } from '../src/catalog.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = async (rel) => JSON.parse(await readFile(join(ROOT, rel), 'utf8'));
@@ -82,7 +82,7 @@ for (const idol of roster.idols) {
     if (seen.has(id)) continue;
     seen.add(id);
     const s = touch(id, item.artist, item.title);
-    const isBand = item.artist === g.act || (idol.also || []).some((sid) => roster.sets[sid].artist === item.artist);
+    const isBand = item.artist === g.act || (idol.also || []).some((id) => actOf(roster, id).artist === item.artist);
     if (isBand) { nBand++; s.band = true; } else nSolo++;
     list.push(s);
     if (item.artist === g.act) {
