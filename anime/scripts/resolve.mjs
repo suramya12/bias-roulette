@@ -258,6 +258,7 @@ export function seedFields(song) {
   const { video, videos, flag, ...seed } = song;
   return seed;
 }
+const names = ({ id, artist, title, aliases }) => ({ id, artist, title, aliases });
 
 function fingerprint(seed, overrides, channels, health) {
   const key = `${seed.artist} | ${seed.title}`;
@@ -292,6 +293,8 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
     if (id !== null && (typeof id !== 'string' || !videoIdPattern.test(id))) throw new Error(`Invalid override for ${key}`);
   }
   const oldSongs = new Map(previous.songs.map(song => [song.id, song]));
+  // An entry whose seed line is gone: a line with another spelling of the artist or title finds it by its picked video.
+  const renamed = new Map(previous.songs.filter(song => !ids.has(song.id)).flatMap(song => song.videos.map(v => [v.id, song])));
   // A fresh clone has the committed catalogue but no state file (.cache is not committed). By default
   // that re-checks everything; --trust-catalog keeps songs whose seed line and override are unchanged,
   // so only new lines are searched.
@@ -300,7 +303,7 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
   const nextState = {}, songs = [];
   const loader = loadPage ?? createPageLoader({ cacheDir, refresh });
   for (const seed of seeds) {
-    const old = oldSongs.get(seed.id), stamp = fingerprint(seed, overrides, channels, health);
+    const old = oldSongs.get(seed.id) ?? seed.picked?.map(id => renamed.get(id)).find(Boolean), stamp = fingerprint(seed, overrides, channels, health);
     const overrideKey = `${seed.artist} | ${seed.title}`;
     const hasOverride = Object.hasOwn(overrides, overrideKey);
     const oldCopies = orderCopies((hasOverride && overrides[overrideKey] === null ? [] : old?.videos ?? (old?.video ? [old.video] : []))
@@ -319,6 +322,18 @@ export async function runResolver({ root = animeRoot, refresh = false, only = ''
       songs.push(old ? { ...old, videos: oldCopies, video: oldCopies[0] ?? null } : { ...seed, videos: [], video: null, flag: 'not resolved' });
       if (bootstrap && unchanged) nextState[seed.id] = stamp;
       else if (known[seed.id]) nextState[seed.id] = known[seed.id];
+      continue;
+    }
+    // The trusted catalogue has the videos already: another spelling of a name or a pick among the official copies
+    // needs no request. A pick makes the fan uploads give way, as in pickedCopies().
+    const official = oldCopies.filter(v => v.source === 'official');
+    const namesOnly = old?.video && seed.picked === undefined &&
+      JSON.stringify({ ...seedFields(old), ...names(seed) }) === JSON.stringify(seed);
+    const pickedHere = seed.picked?.every(id => official.some(v => v.id === id));
+    if (bootstrap && !refill && !refresh && !hasOverride && (namesOnly || pickedHere)) {
+      const videos = orderCopies(pickedHere ? official : oldCopies, old.video?.id);
+      songs.push({ ...seed, videos, video: videos[0], flag: pickedHere ? null : old.flag });
+      nextState[seed.id] = stamp;
       continue;
     }
     log(`Resolving ${seed.artist} | ${seed.title}`);

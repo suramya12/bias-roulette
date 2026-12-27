@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -180,6 +180,28 @@ test('a newly reviewed channel never changes the video a saved card points to', 
   const catalog = await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } });
   assert.equal(catalog.songs[0].video.id, saved.id);
   assert.deepEqual(catalog.songs[0].videos.map(v => v.source), ['fan', 'official']);
+});
+
+test('a new spelling or a pick among the copies of the catalogue needs no request', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'anime-names-'));
+  await mkdir(join(root, 'data', 'seeds'), { recursive: true });
+  const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
+  await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
+  await put('seeds/themes.txt', `Ling tosite sigure TK | unravel | Tokyo Ghoul | OP | 2014 | yt ${id(2)}`);
+  await put('overrides.json', {}); await put('health.json', {});
+  await put('channels.json', { trusted: { label: 'Label' }, blocked: {}, knownNames: [] });
+  const fan = video(1, { kind: 'tv', channelId: 'fan', source: 'fan' }), label = video(2, { kind: 'mv', channelId: 'label', source: 'official' });
+  await put('catalog.json', { songs: [{ ...seed, videos: [fan, label], video: fan, flag: null }] });
+  const catalog = await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } });
+  assert.equal(catalog.songs.length, 1);
+  assert.deepEqual([catalog.songs[0].artist, catalog.songs[0].video.id], ['Ling tosite sigure TK', label.id]);
+  assert.deepEqual(catalog.songs[0].videos.map(v => v.id), [label.id]);
+
+  await put('seeds/themes.txt', 'TK FROM LING TOSITE SIGURE | unravel | Tokyo Ghoul | OP | 2014 | aka アンラベル');
+  await put('catalog.json', { songs: [{ ...seed, videos: [fan], video: fan, flag: null }] });
+  await rm(join(root, '.cache'), { recursive: true });
+  const [song] = (await runResolver({ root, trustCatalog: true, log: quiet, loadPage: async () => { throw new Error('no request expected'); } })).songs;
+  assert.deepEqual([song.artist, song.aliases, song.video.id], ['TK FROM LING TOSITE SIGURE', ['アンラベル'], fan.id]);
 });
 
 test('network failures remain visible and retryable', async () => {

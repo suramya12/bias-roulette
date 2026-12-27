@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T00:41:34.853Z",
+  "generated": "2026-12-27T01:44:09.262Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -4022,7 +4022,7 @@
     },
     {
       "id": "asian-kung-fu-generation|rewrite",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Rewrite",
       "aliases": [
         "リライト"
@@ -6302,7 +6302,7 @@
     },
     {
       "id": "millennium-parade-belle|u",
-      "artist": "millennium parade & Belle",
+      "artist": "MILLENNIUM PARADE & Belle",
       "title": "U",
       "aliases": [
         "Uta",
@@ -7535,7 +7535,7 @@
     },
     {
       "id": "queen-bee|kaen",
-      "artist": "Queen Bee",
+      "artist": "QUEEN BEE",
       "title": "Kaen",
       "aliases": [
         "火炎",
@@ -8807,7 +8807,7 @@
     },
     {
       "id": "unison-square-garden|chaos-ga-kiwamaru",
-      "artist": "Unison Square Garden",
+      "artist": "UNISON SQUARE GARDEN",
       "title": "Chaos ga Kiwamaru",
       "aliases": [
         "カオスが極まる",
@@ -18202,7 +18202,7 @@
     },
     {
       "id": "asian-kung-fu-generation|haruka-kanata",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Haruka Kanata",
       "aliases": [
         "遥か彼方"
@@ -23617,8 +23617,8 @@
       "flag": "WyK2AeCO55w: fan age/views gate unknown or unmet; R1aGasVwS0o: fan age/views gate unknown or unmet; JmwBt6stS_4: fan age/views gate unknown or unmet"
     },
     {
-      "id": "suisei-hoshimachi|mou-dou-natte-mo-ii-ya",
-      "artist": "Suisei Hoshimachi",
+      "id": "hoshimachi-suisei|mou-dou-natte-mo-ii-ya",
+      "artist": "Hoshimachi Suisei",
       "title": "Mou Dou Natte mo Ii ya",
       "aliases": [
         "もうどうなってもいいや"
@@ -23627,6 +23627,9 @@
       "show": "Mobile Suit Gundam GQuuuuuuX",
       "use": "ED",
       "year": 2025,
+      "picked": [
+        "Rd3Gu4pQURY"
+      ],
       "videos": [
         {
           "id": "Rd3Gu4pQURY",
@@ -23671,7 +23674,7 @@
         },
         "checked": "2026-12-12T22:13:27.709Z"
       },
-      "flag": "ap0smMOJ2mU: fan age/views gate unknown or unmet"
+      "flag": null
     },
     {
       "id": "suiyoubi-no-campanella|summertime-ghost",
@@ -24878,8 +24881,8 @@
       "flag": null
     },
     {
-      "id": "shounan-no-kaze-feat-atarashii-gakkou-no-leaders|seishun-towa",
-      "artist": "Shounan no Kaze feat. Atarashii Gakkou no Leaders",
+      "id": "shonan-no-kaze-feat-atarashii-gakkou-no-leaders|seishun-towa",
+      "artist": "Shonan no Kaze feat. Atarashii Gakkou no Leaders",
       "title": "Seishun Towa",
       "aliases": [
         "青春永遠"
@@ -27613,7 +27616,7 @@
     },
     {
       "id": "asian-kung-fu-generation|skins",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Skins",
       "aliases": [
         "スキンズ"
@@ -28516,7 +28519,7 @@
     },
     {
       "id": "millennium-parade-feat-saya-gray-daniel-caesar|blue",
-      "artist": "millennium parade feat. Saya Gray & Daniel Caesar",
+      "artist": "MILLENNIUM PARADE feat. Saya Gray & Daniel Caesar",
       "title": "Blue",
       "aliases": [],
       "kind": "theme",
@@ -32104,8 +32107,8 @@
       "flag": null
     },
     {
-      "id": "murasaki-ima|mental-rental",
-      "artist": "Murasaki Ima",
+      "id": "mulasaki-ima|mental-rental",
+      "artist": "Mulasaki Ima",
       "title": "Mental Rental",
       "aliases": [
         "メンタルレンタル"
@@ -32694,8 +32697,8 @@
       "flag": null
     },
     {
-      "id": "kishida-kyoudan-the-akeboshi-rockets|genshi-kuzushi-meltdowner",
-      "artist": "Kishida Kyoudan & The Akeboshi Rockets",
+      "id": "kisida-kyodan-the-akebosi-rockets|genshi-kuzushi-meltdowner",
+      "artist": "Kisida Kyodan & The Akebosi Rockets",
       "title": "Genshi Kuzushi (Meltdowner)",
       "aliases": [
         "原子崩し"
@@ -35302,8 +35305,8 @@
       "flag": null
     },
     {
-      "id": "shikao-suga|kageboushi",
-      "artist": "Shikao Suga",
+      "id": "suga-shikao|kageboushi",
+      "artist": "Suga Shikao",
       "title": "Kageboushi",
       "aliases": [
         "カゲボウシ"
@@ -42000,8 +42003,8 @@
       "flag": null
     },
     {
-      "id": "nanawo-akari|ashita-no-watashi-ni-sachi-are",
-      "artist": "NANAWO AKARI",
+      "id": "nanaoakari|ashita-no-watashi-ni-sachi-are",
+      "artist": "NANAOAKARI",
       "title": "Ashita no Watashi ni Sachi Are",
       "aliases": [
         "明日の私に幸あれ"
@@ -48348,8 +48351,8 @@
       "flag": null
     },
     {
-      "id": "hiina-kaana-akari-kito-fairouz-ai|shimanchu-nu-takara",
-      "artist": "Hiina & Kaana (Akari Kito, Fairouz Ai)",
+      "id": "hina-kana-akari-kito-fairouz-ai|shimanchu-nu-takara",
+      "artist": "Hina & Kana (Akari Kito & Fairouz Ai)",
       "title": "Shimanchu nu Takara",
       "aliases": [
         "島人ぬ宝"
@@ -48408,8 +48411,8 @@
       "flag": null
     },
     {
-      "id": "hiina-kaana-akari-kito-fairouz-ai|best-friend",
-      "artist": "Hiina & Kaana (Akari Kito, Fairouz Ai)",
+      "id": "hina-kana-akari-kito-fairouz-ai|best-friend",
+      "artist": "Hina & Kana (Akari Kito & Fairouz Ai)",
       "title": "Best Friend",
       "aliases": [],
       "kind": "theme",
@@ -48822,8 +48825,8 @@
       "flag": null
     },
     {
-      "id": "bocchi-boromaru|romantic-ga-hoshii-nara",
-      "artist": "Bocchi Boromaru",
+      "id": "botchiboromaru|romantic-ga-hoshii-nara",
+      "artist": "BotchiBoromaru",
       "title": "Romantic ga Hoshii nara",
       "aliases": [
         "ロマンティックがほしいなら",
@@ -52116,8 +52119,8 @@
       "flag": null
     },
     {
-      "id": "taiiku-okazaki|suffer",
-      "artist": "Taiiku Okazaki",
+      "id": "okazaki-taiiku|suffer",
+      "artist": "Okazaki Taiiku",
       "title": "Suffer",
       "aliases": [
         "サファー"
@@ -54314,8 +54317,8 @@
       "flag": null
     },
     {
-      "id": "hak-nakamura|yoru-ni-ukabu",
-      "artist": "Hak Nakamura",
+      "id": "nakamura-hak|yoru-ni-ukabu",
+      "artist": "Nakamura Hak",
       "title": "Yoru ni Ukabu",
       "aliases": [
         "夜に浮かぶ"
@@ -54374,8 +54377,8 @@
       "flag": null
     },
     {
-      "id": "hak-nakamura|hikari",
-      "artist": "Hak Nakamura",
+      "id": "nakamura-hak|hikari",
+      "artist": "Nakamura Hak",
       "title": "Hikari",
       "aliases": [
         "光り"
@@ -59818,8 +59821,8 @@
       "flag": null
     },
     {
-      "id": "bocchi-boromaru|sakurakaze",
-      "artist": "Bocchi Boromaru",
+      "id": "botchiboromaru|sakurakaze",
+      "artist": "BotchiBoromaru",
       "title": "Sakurakaze",
       "aliases": [
         "桜風"
@@ -66392,8 +66395,8 @@
       "flag": null
     },
     {
-      "id": "meishou-hikoukai|aritari-na-nichijou-to-kouun-na-hibi-e",
-      "artist": "Meishou Hikoukai",
+      "id": "meishohikokai|aritari-na-nichijou-to-kouun-na-hibi-e",
+      "artist": "Meishohikokai",
       "title": "Aritari na Nichijou to Kouun na Hibi e",
       "aliases": [
         "在り来たりな日常と幸運な日々へ"
@@ -80601,7 +80604,7 @@
     },
     {
       "id": "daoko-yasuyuki-okamura|step-up-love",
-      "artist": "DAOKO × Yasuyuki Okamura",
+      "artist": "Daoko × Yasuyuki Okamura",
       "title": "Step Up LOVE",
       "aliases": [
         "ステップアップLOVE"
@@ -81667,8 +81670,8 @@
       "flag": null
     },
     {
-      "id": "taiiku-okazaki|knock-out",
-      "artist": "Taiiku Okazaki",
+      "id": "okazaki-taiiku|knock-out",
+      "artist": "Okazaki Taiiku",
       "title": "Knock Out",
       "aliases": [],
       "kind": "theme",
@@ -90423,7 +90426,7 @@
     },
     {
       "id": "millennium-parade-sheena-ringo|w-rk",
-      "artist": "Millennium Parade × Sheena Ringo",
+      "artist": "MILLENNIUM PARADE × Sheena Ringo",
       "title": "W●RK",
       "aliases": [
         "WORK"
@@ -95628,8 +95631,8 @@
       "flag": null
     },
     {
-      "id": "bocchi-boromaru|kamakura-style",
-      "artist": "Bocchi Boromaru",
+      "id": "botchiboromaru|kamakura-style",
+      "artist": "BotchiBoromaru",
       "title": "Kamakura STYLE",
       "aliases": [
         "鎌倉STYLE"
@@ -98969,7 +98972,7 @@
     },
     {
       "id": "asian-kung-fu-generation|dororo",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Dororo",
       "aliases": [
         "どろろ"
@@ -100502,8 +100505,8 @@
       "flag": null
     },
     {
-      "id": "ichigo-from-kishida-kyoudan-the-akeboshi-rockets|stone-ocean",
-      "artist": "ichigo from Kishida Kyoudan & The Akeboshi Rockets",
+      "id": "ichigo-from-kisida-kyodan-the-akebosi-rockets|stone-ocean",
+      "artist": "ichigo from Kisida Kyodan & The Akebosi Rockets",
       "title": "STONE OCEAN",
       "aliases": [],
       "kind": "theme",
@@ -101330,8 +101333,8 @@
       "flag": null
     },
     {
-      "id": "kishida-kyoudan-the-akeboshi-rockets|tensei-shitara-ken-deshita",
-      "artist": "Kishida Kyoudan & The Akeboshi Rockets",
+      "id": "kisida-kyodan-the-akebosi-rockets|tensei-shitara-ken-deshita",
+      "artist": "Kisida Kyodan & The Akebosi Rockets",
       "title": "Tensei Shitara Ken Deshita",
       "aliases": [
         "転生したら剣でした"
@@ -105780,8 +105783,8 @@
       "flag": null
     },
     {
-      "id": "bocchi-boromaru|ne-chu-show",
-      "artist": "Bocchi Boromaru",
+      "id": "botchiboromaru|ne-chu-show",
+      "artist": "BotchiBoromaru",
       "title": "NE-CHU-SHOW",
       "aliases": [],
       "kind": "theme",
@@ -106959,8 +106962,8 @@
       "flag": null
     },
     {
-      "id": "azusa-aoi-yuki|umarekawarou-to",
-      "artist": "Azusa (Aoi Yuki)",
+      "id": "azusa-aoi-yuuki|umarekawarou-to",
+      "artist": "Azusa (Aoi Yuuki)",
       "title": "Umarekawarou to",
       "aliases": [
         "生まれ変わろうと"
@@ -109536,7 +109539,7 @@
     },
     {
       "id": "asian-kung-fu-generation|life-is-beautiful",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Life is Beautiful",
       "aliases": [
         "ライフ イズ ビューティフル"
@@ -112688,7 +112691,7 @@
     },
     {
       "id": "asian-kung-fu-generation|blood-circulator",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "Blood Circulator",
       "aliases": [
         "ブラッドサーキュレーター"
@@ -118407,7 +118410,7 @@
     },
     {
       "id": "asian-kung-fu-generation|after-dark",
-      "artist": "Asian Kung-Fu Generation",
+      "artist": "ASIAN KUNG-FU GENERATION",
       "title": "After Dark",
       "aliases": [
         "アフターダーク"
@@ -119522,8 +119525,8 @@
       "flag": null
     },
     {
-      "id": "kanako-itou|fatima",
-      "artist": "Kanako Itou",
+      "id": "kanako-ito|fatima",
+      "artist": "Kanako Ito",
       "title": "Fatima",
       "aliases": [
         "ファティマ"
@@ -123827,8 +123830,8 @@
       "flag": null
     },
     {
-      "id": "minami|beautiful-soldier",
-      "artist": "Minami",
+      "id": "minami-kuribayashi|beautiful-soldier",
+      "artist": "Minami Kuribayashi",
       "title": "Beautiful Soldier",
       "aliases": [],
       "kind": "theme",
@@ -130334,8 +130337,8 @@
       "flag": null
     },
     {
-      "id": "shikao-suga|meiro",
-      "artist": "Shikao Suga",
+      "id": "suga-shikao|meiro",
+      "artist": "Suga Shikao",
       "title": "Meiro",
       "aliases": [
         "迷路"
@@ -136117,8 +136120,8 @@
       "flag": null
     },
     {
-      "id": "nanawo-akari-feat-sou|turing-love",
-      "artist": "Nanawo Akari feat. Sou",
+      "id": "nanaoakari-feat-sou|turing-love",
+      "artist": "NANAOAKARI feat. Sou",
       "title": "Turing Love",
       "aliases": [
         "チューリングラブ"
@@ -142607,8 +142610,8 @@
       "flag": null
     },
     {
-      "id": "macaroni-enpitsu|wasurenauta",
-      "artist": "Macaroni Enpitsu",
+      "id": "macaroni-empitsu|wasurenauta",
+      "artist": "Macaroni Empitsu",
       "title": "Wasurenauta",
       "aliases": [
         "忘レナ唄"
@@ -148211,8 +148214,8 @@
       "flag": null
     },
     {
-      "id": "konomi-suzuki-kashitarou-itou|kimiiro-bokuiro",
-      "artist": "Konomi Suzuki & Kashitarou Itou",
+      "id": "konomi-suzuki-kashitaro-ito|kimiiro-bokuiro",
+      "artist": "Konomi Suzuki & Kashitaro Ito",
       "title": "Kimiiro, Bokuiro",
       "aliases": [
         "君色、僕色"
@@ -148391,8 +148394,8 @@
       "flag": null
     },
     {
-      "id": "ima-murasaki|new-walk",
-      "artist": "Ima Murasaki",
+      "id": "mulasaki-ima|new-walk",
+      "artist": "Mulasaki Ima",
       "title": "New Walk",
       "aliases": [
         "紫今"
@@ -150646,8 +150649,8 @@
       "flag": null
     },
     {
-      "id": "itou-kashitarou|ayakashi-ayashi",
-      "artist": "Itou Kashitarou",
+      "id": "kashitaro-ito|ayakashi-ayashi",
+      "artist": "Kashitaro Ito",
       "title": "Ayakashi Ayashi",
       "aliases": [
         "伊東歌詞太郎",
@@ -160244,7 +160247,7 @@
     },
     {
       "id": "chinozo-feat-flower|goodbye-sengen",
-      "artist": "Chinozo feat. FloweR",
+      "artist": "Chinozo feat. flower",
       "title": "Goodbye Sengen",
       "aliases": [
         "グッバイ宣言"
@@ -164710,7 +164713,7 @@
     },
     {
       "id": "miyavi-pvris|snakes",
-      "artist": "Miyavi & PVRIS",
+      "artist": "MIYAVI & PVRIS",
       "title": "Snakes",
       "aliases": [],
       "kind": "animated-mv",
@@ -173396,8 +173399,8 @@
       "flag": null
     },
     {
-      "id": "nanawo-akari|dadadada-tenshi",
-      "artist": "NANAWO AKARI",
+      "id": "nanaoakari|dadadada-tenshi",
+      "artist": "NANAOAKARI",
       "title": "Dadadada Tenshi",
       "aliases": [
         "ダダダダ天使"
