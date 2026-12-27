@@ -113,6 +113,17 @@ test('a member who was away has not the songs made without them', () => {
   }
 });
 
+test('a member has the songs of an earlier group too', () => {
+  const count = (name, artist) => idolSongs(roster, byName.get(name)).filter((s) => s.artist === artist).length;
+  const all = (id) => (roster.sets[id] || roster.groups.find((g) => g.id === id)).songs.length;
+  for (const name of roster.sets.wannaone.members) assert.equal(count(name, 'Wanna One'), all('wannaone'), name);
+  assert.ok(['Daehwi', 'Bae Jin Young'].every((n) => roster.sets.wannaone.members.includes(n)));
+  for (const name of ['UJi', 'Kang Hyeyeon']) assert.equal(count(name, 'BESTie'), all('bestie'), name);
+  assert.ok(count('TAEYANG', 'BIGBANG') > 30);
+  const winwin = idolSongs(roster, byName.get('Winwin')).filter((s) => s.artist === 'NCT 127').map((s) => s.title);
+  assert.ok(winwin.includes('Cherry Bomb') && winwin.includes('Regular') && !winwin.includes('Simon Says') && !winwin.includes('Superhuman'));
+});
+
 test('a song by a part of a group is only on the wheels of those who sing it', () => {
   const on = (act, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.key === songKey(act, title))).map((i) => i.name).sort();
   assert.deepEqual(on('BTS', 'Euphoria'), ['BTS', 'Jungkook'].filter((n) => byName.has(n)));
