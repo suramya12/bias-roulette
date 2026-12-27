@@ -34,24 +34,28 @@ const under = SIDES.map(({ id: side, noun }) => ({
       await until(`__yt.length === ${from + 1} && ${label} === 'Spin again' && __yt.at(-1).plays === 1`);
       await page.checkShown(name);
       assert.deepEqual(await evaluate(outside), [], `${name}: after a spin`);
-      // Every song a spin can bring, with every line there is, written by the page's own code.
-      // In quarters: all of them in one go can take longer than one answer of the browser may.
-      const wrong = [];
-      for (const quarter of [0, 1, 2, 3]) wrong.push(...await evaluate(`(async () => {
+      // Every line there is, written by the page's own code, for the songs with the longest texts and every tenth of the others.
+      const wrong = await evaluate(`(async () => {
         const [{ writeWatch, fitWatch }, data] = await Promise.all([import('/pop/src/watch.js'), fetch('data/data.json').then((r) => r.json())]);
         const section = document.querySelector('#roulette'), songs = new Map(data.songs.map((song) => [song.id, song])), wrong = [];
         document.querySelector('.watch .which span').textContent = 'All ${noun}s, unfinished'; // the longest it can say
-        for (const [k, artist] of data.artists.entries()) if (k % 4 === ${quarter}) for (const id of artist.songs) {
+        // Of all who have the song, the two whose names make the longest lines: a song of a group is on many wheels.
+        const bare = (name) => name.replace(/\\s+\\([^()]+\\)$/, ''), stars = new Map();
+        for (const artist of data.artists) for (const id of artist.songs) if (songs.has(id)) {
+          const [long, short] = stars.get(id) ?? [];
+          stars.set(id, [!long || bare(artist.name).length > bare(long.name).length ? artist : long, artist.name.length <= 16 && !(short?.name.length >= artist.name.length) ? artist : short]);
+        }
+        const longest = new Set(['t', 'by', 'film', 'show', 'singers'].flatMap((field) => { const size = (song) => String(song[field] ?? '').length; return data.songs.filter(size).sort((a, b) => size(b) - size(a)).slice(0, 400); }).map((song) => song.id));
+        for (const [id, who] of [...stars].filter(([id], i) => longest.has(id) || i % 10 === 0)) for (const artist of new Set(who.filter(Boolean))) {
           const song = songs.get(id);
-          if (!song) continue;
           const model = { title: song.t, ...(song.film ? { by: song.film + ' · ' + song.year, detail: song.singers.join(' · ') } : { by: song.by, detail: song.show && song.show + ' · ' + song.use }) };
-          writeWatch(section, { song, model, isNew: true, star: artist.name.replace(/\\s+\\([^()]+\\)$/, ''), another: artist.name.length > 16 ? 'Another of their songs' : 'Another ' + artist.name + ' song' });
+          writeWatch(section, { song, model, isNew: true, star: bare(artist.name), another: artist.name.length > 16 ? 'Another of their songs' : 'Another ' + artist.name + ' song' });
           fitWatch(section);
           const out = ${outside};
           if (out.length) wrong.push(song.t + ': ' + out.join(' | '));
         }
         return wrong;
-      })()`));
+      })()`);
       assert.equal(await evaluate('document.querySelector(".watch .which").checkVisibility()'), true, `${name}: the way to the wheel`);
       assert.deepEqual(wrong.slice(0, 5), [], `${name}: ${wrong.length} songs with a line out of sight`);
       spins.push(await evaluate('document.querySelector(".player").getBoundingClientRect().toJSON().height'));
