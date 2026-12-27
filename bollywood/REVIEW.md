@@ -1,6 +1,6 @@
 # Bollywood resolution review
 
-Processed 14477 / 14477; resolved 14341; flagged 4; dropped 136.
+Processed 14720 / 14720; resolved 14585; flagged 4; dropped 135.
 Artists: stars 225; voices 0; dropped 0.
 Unknown channels: 0 unique channel/name pairs (this run only).
 
@@ -114,6 +114,7 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Radhe Radhe | Dream Girl: 13cHnQ1Suj8 | Zee Music Company | Radhe Radhe - Full Video \| Dream Girl \| Ayushmann Khurrana, Nushrat Bharucha \| Meet Bros\| Amit Gupta
 - Dil Ka Telephone | Dream Girl: jJTQhFv6Vk0 | Zee Music Company | Dil Ka Telephone - Dream Girl \| Ayushmann Khurrana \|Meet Bros Ft.Jonita Gandhi& Nakash Aziz \| Kumaar
 - Care Ni Karda | Chhalaang: WGdoaRVOm8o | T-Series | Chhalaang: Care Ni Karda \| Rajkummar R, Nushrratt B \| Yo Yo Honey Singh, Alfaaz, Hommie Dilliwala
+- Paro | Pyaar Ka Punchnama 2: zN6YlySa\_44 | Zee Music Company | Paro \| Pyaar Ka Punchnama 2 \| Kartik, Nushrat, Sunny, Sonnalli, Omkar & Ishita
 - Kaun Nachdi | Sonu Ke Titu Ki Sweety: NbWKYgaWzbI | T-Series | Kaun Nachdi \(Video\) \| Sonu Ke Titu Ki Sweety \| Guru Randhawa \| Neeti Mohan
 - Slow Motion | Bharat: 8AedZtuoVSg | T-Series | Full Video: Slow Motion \| Bharat \| Salman Khan,Disha Patani \| Vishal &Shekhar Feat.Nakash A,Shreya G
 - Do You Love Me | Baaghi 3: oWC2D19gFz8 | T-Series | Full Video: Do You Love Me \| Baaghi 3 \| Disha Patani \| Tiger S \| René Bendali \| Tanishk B \| Nikhita
@@ -14346,6 +14347,249 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Main Doob Jata Hoon | Blackmail: WpvpTxx7dRk | Universal Music India | Main Doob Doob Jata Hun \(Official Lyric Video\) \| Kishore Kumar \| Blackmail
 - Kyon Hum Tum Miley | Gang: 8evOOyi8cTg | Universal Music India | Kyon Hum Tum Miley \(Official Lyric Video\) \| Alka Yagnik, Anu Malik \| Gang
 - Aadungal Paadungal | Guru: f3HjS5DlQUs | API Tamil Songs | ஆடுங்கள் பாடுங்கள்  \| Aadungal Paadungal Lyric Video \| Kamal Haasan \| Sridevi \| SPB
+- High Heels Te Nache | Ki & Ka: N\_KpjLhJa1k | T-Series | HIGH HEELS TE NACHCHE Video Song \| KI & KA \| Meet Bros ft. Jaz Dhami \| Yo Yo Honey Singh \| T-Series
+- Teri Jawani Badi Mast Mast Hai | Pyaar Kiya To Darna Kya: Fd19\_8DpOGg | T-Series | Pyar Kiya To Darna Kya: Teri Jawani Badi Mast Mast Hai \(Full Song\) \| Sabri Brothers \| Sajid-Wajid
+- Jal Jal Ke Dhuan | Ek Khiladi Ek Haseena: NfMnMCC8anU | T-Series | Jal Jal Ke Dhuan \[Full Song\] Ek Khiladi Ek Haseena \| Pritam
+- Luv Letter | The Legend of Michael Mishra: R7spJ7YjNOY | T-Series | LUV LETTER VIDEO SONG \| The Legend of Michael Mishra \| MEET BROS,KANIKA KAPOOR \| T-Series
+- Lagan Lagi | Tere Naam: Ia1vUWaoqzE | T-Series | Lagan Lagi Full Song \| Tere Naam \| Salman Khan, Bhoomika Chawla \| Sukhwinder Singh \| Sajid-Wajid
+- Agar Aasman Tak Mere Haath Jaate | Meherbaan: GPoWi4UK3h4 | T-Series Bollywood Classics | Agar Aasman Tak Mere Haath Jaate Lyrical Video \|Meherbaan\|Anuradha Paudwal,Sonu Nigam \|Mithun,Ayasha
+- Saajan Mera Us Paar Hai | Gangaa Jamunaa Saraswati: rjNfz\_yFFfk | T-Series Bollywood Classics | Saajan Mera Us Paar Hai -Video Song \| Lata Mangeshkar \| Anu Malik \| Ganga Jamunaa Saraswati
+- Mehndi Lagane Ki Raat Aa Gayi | Aadmi Khilona Hai: A3Tq\_hSlO58 | Goldmines Gaane Sune Ansune | Mehndi Lagane Ki Raat Aa Gayi \| Kumar Sanu, Sadhana Sargam \| Aadmi Khilona Hai 1993 Songs \|
+- Pehli Baar Dil Yun | Hum Ho Gaye Aapke: fv9UiPVO4pk | Ishtar Music | Pehli Baar Dil Yun - 4K Video Song \| Hum Ho Gaye Aap ke \| Fardeen Khan \| Kumar Sanu \| Alka Yagnik
+- Jaate Ho Jaane Jaana | Parvarish: AVWy4w4nHqI | Goldmines Gaane Sune Ansune | Jaate Ho Jaane Jaana \| Asha Bhosle \| Parvarish 1977 Songs \| Amitabh Bachchan
+- Kisi Raah Me, Kisi Mod Par | Mere Humsafar: cvPqjN4xPGU | Saregama Music | Kisi Raah Men Kisi Mod with lyrics\| किसी राह में किसी मोड़ पर के बोल \| Lata \| Mukesh \| Mere Humsafar
+- Naachegi Saraswati | Gangaa Jamunaa Saraswati: y9FGsxe1eqQ | T-Series Bollywood Classics | Naachegi Saraswati Full Song \| Ganga Jamunaa Saraswati \| Lata Mangeshkar \|Anu Malik\|Amitabh Bachchan
+- Bulbula Re Bulbula | Aunty No. 1: -VwNkPh2w2w | Ishtar Music | Bulbula Re Bulbula - Lyrical Video \| Udit Narayan & Alka Yagnik \| Aunty No.1 \| 90's Evergreen Song
+- Akkh Jo Tujh Se Lad Gayi Hai | Akhiyon Se Goli Maare: 0Ln0BQ9a9aY | T-Series | Akkh Jo Tujhse Lad Gayi Re \(Full Song\) Film - Akhiyon Se Goli Maare
+- Gori Hai Kalaiyan | Mere Husband Ki Biwi: 7WH-Od55sgc | Jjust Music | Gori Hai Kalaiyan\| Mere Husband Ki Biwi\| Badshah, Akshay & IP, Kanika K, IP Singh, Sharvi Y\|Vijay G
+- Yenna Solla Pore | Venghai: LPGGO\_QoUU8 | SonyMusicSouthVEVO | Venghai - Yenna Solla Pore Video \| Dhanush, Tamannah \| DSP
+- Orey Oru | Venghai: YOUyqDk0wgw | SonyMusicSouthVEVO | Venghai - Orey Oru Video \| Dhanush, Tamannah \| DSP
+- Jab Se Tumko Dekha | Damini: vi\_KpOeRrWo | Red Chillies Entertainment | Jab Se Tumko Dekha \| Damini \| Full Song \|  Kumar Sanu, Sadhana Sargam \| Rishi Kapoor
+- Wada Karle Sajna Tere Bina | Haath Ki Safai: 9nkADFXXL0s | Goldmines Gaane Sune Ansune | Wada Karle Sajna Tere Bina \| Mohammed Rafi, Lata Mangeshkar \| Haath Ki Safai Songs \| Vinod Khanna
+- Pyar Ki | Housefull 3: iWPUpWJ44pI | T-Series | Pyar Ki Full Video Song \| HOUSEFULL 3 \| Shaarib & Toshi \| T-Series
+- Dil To Hai Dil | Muqaddar Ka Sikandar: 5NYAsEn6-Uo | Saregama Music | Dil To Hai Dil with lyrics \| दिल तोह दिल है गाने के बोल \| Muqaddar ka Sikandar \| Rekha, Amitabh
+- Ishq Kiya Kiya | Anthony Kaun Hai?: c2DJOvDtDXo | T-Series | Ishq Kiya Kiya \(Full Song\) \| Anthony Kaun Hai?
+- Main Kya Thi Kya Se Kya Ho Gayi | Krishna: NnIUqx898cA | Tips Official | Main Kya Thi Kya Se Kya Ho Gayi \| Krishna \| Sunil Shetty \| Bela Sulakhe \| Anu Malik \| 90's Sad Song
+- Oru Naalaikkul | Yaaradi Nee Mohini: M8p7vDY\_Vhw | SonyMusicSouthVEVO | Yaaradi Nee Mohini - Oru Naalaikkul Video \| Dhanush \| Yuvanshankar Raja
+- Yaaro En Nenjai | Kutty: ExVaiQ1xV5g | SonyMusicSouthVEVO | Kutty - Yaaro En Nenjai Video \| Dhanush \| Devi Sri Prasad
+- Kissa Hum Likhenge | Doli Saja Ke Rakhna: jZ2yq0miGu4 | Shemaroo Filmi Gaane | Kissa Hum Likhenge \| Doli Saja Ke Rakhna \| Anuradha Paudwal \| Bollywood Romantic Songs
+- Naach Meri Bulbul | Roti: C6JlLpmncz8 | Shemaroo Filmi Gaane | Naach Meri Bulbul \| Rajesh Khanna \| Roti \| Laxmikant \| Pyarelal \| Kishore Kumar \| Hindi Song
+- Tujh Sang Preet | Kaamchor: S7R6pJDwJlA | Saregama Music | Tujh Sang Preet with lyrics \| तुझ संग प्रीत के बोल \| Kishore Kumar \| Lata Mangeshkar \| Kaamchor
+- Inkaa Edho \(Padha Padha Raaraa\) | Darling: rC0YWZ0lly8 | SonyMusicSouthVEVO | Darling - Inka Edho Video \| Prabhas \| G.V. Prakash Kumar
+- Ek Do Teen | Waqt Ki Awaz: Z3doo9O6GfA | Shemaroo Filmi Gaane | Ek Do Teen \| Mithun \| Srdevi \| Waqt Ki Awaz \| Bollywood Songs \| Alisha Chinoy and Sudesh Bhosle
+- Mujhko Bhi Sang Le Chal | Zakhmi Dil: evoY9NdntNw | Goldmines Gaane Sune Ansune | Mujhko Bhi Sang Le Chal \| Sadhana Sargam \| Zakhmi Dil 1994 Songs \| Akshay Kumar
+- Rendu Kaadhal | Kaathuvaakula Rendu Kaadhal: YlymYnShOLw | Sony Music South | Kaathuvaakula Rendu Kaadhal - Rendu Kaadhal Music Video \| Vijay Sethupathi \| Anirudh \|Vignesh Shivan
+- Meri Saanson Mein | Aur Pyaar Ho Gaya: Q04pjPOAVLc | Saregama Music | Meri Sanson Mein with lyrics \| मेरी सांसों में के बोल \| Udit Narayan \| Aur Pyar Ho Gaya \| HD Song
+- Pehli Pehli Baar Jab | Jab Pyaar Kisise Hota Hai: KbXBxdmz\_OY | Tips Official | Full Song: Pehli Pehli Baar Jab \| Jab Pyaar Kisise Hota Hai \| Salman Khan \| Kumar Sanu \| 90s Song
+- Po Urave | Kaatrin Mozhi: JdVPh0vu2zI | T-Series Tamil | Po Urave Full Video Song \| Kaatrin Mozhi \| Jyotika \| A H Kaashif \| Madhan Karky \| Radhamohan
+- Panchi Nadiya Pawan Ke | Refugee: FVBgbuw6j14 | Saregama Music | Panchi Nadiya Pawan Ke - Sonu Nigam - Alka Yagnik - Refugee \[2000\]
+- Tere Bin Ek Pal | Aa Ab Laut Chalen: exEf\_HzEfxk | Saregama Music | Tere Bin Ek Pal – Full Song \| Udit Narayan , Jaspinder Narula -\| Aa Ab Laut Chalen \[1999\]
+- Assi Ishq Da Dard | Sheesha: e4Q1BqoJvNw | T-Series | Assi Ishq Da Dard \(Full Song\) Film - Sheesha
+- Jaise Bhi Tu Manega | Nache Nagin Gali Gali: QRR\_-WWAJ00 | Goldmines Gaane Sune Ansune | Jaise Bhi Tu Manega HD \| Nitish Bharadwaj \| Alka Yagnik \| Nache Nagin Gali Gali 1989 Song
+- Yaar Di Gali | Channo Kamli Yaar Di: Gbw64XQ5wDo | Speed Records | Yaar Di Gali \| Nooran Sisters \| Channo Kamli Yaar Di \| Releasing on 19 February, 2016
+- Nazar Nazar | Hathyar: mQ7DSCGgsqk | Ishtar Music | Nazar Nazar \(Hathyar\)
+- Humko Maloom Hai | Jaan-E-Mann: 9jeFD4I6Zuk | T-Series | Hum Ko Maaloom Hain \(Full Song\) Film - Jaan-E-Mann
+- Tere Begair | Channo Kamli Yaar Di: 5ixBiiM\_lCU | Speed Records | Tere Bagair \| Amrinder Gill \| Channo Kamli Yaar Di \| Releasing on 19 February, 2016
+- Nainon Mein Sapna | Himmatwala: \_rKJnqARxHw | Saregama Music | Naino Me Sapna with Lyrics \| नैनो में सपना गाने के बोल \| Himmatwala \| Ajay Devgan, Tamannah
+- Party Chale On | Race 3: BUobY0YtF48 | Tips Official | Party Chale On Song Video - Race 3 \| Salman Khan \| Mika Singh, Iulia Vantur \| Vicky-Hardik
+- Praanama | Darling: t8UkfCF5reU | SonyMusicSouthVEVO | Darling - Pranama Video \| Prabhas \| G.V. Prakash Kumar
+- Ishq Bhi Kya Cheez Hai | Kurukshetra: lvtM2-vAdtw | Saregama Music | Ishq Bhi Kya Cheez Hai \| इश्क़ भी क्या चीज़ है \| Kurukshetra \| Kumar Sanu \| Alka Yagnik \| Sanjay Dutt
+- Pudikale Pudikudhu | Venghai: jkjbyol43U8 | SonyMusicSouthVEVO | Venghai - Pudikale Pudikudhu Video \| Dhanush, Tamannah \| DSP
+- Tum Se Badhkar | Kaamchor: RDm4ZP-qMk4 | Saregama Music | Tum Se Badhkar with Lyrics \| तुमसे बढ़कर \| Kishore Kumar & Alka Yagnik \| Kaamchor
+- Mann Ki Lagan | Paap: jUDP6LmgcCE | Saregama Music | Mann Ki Lagan \| Rahat Fateh Ali Khan \| John Abraham \| Paap
+- Vaa Chellam | Thoranai: npkluExcaAY | SonyMusicSouthVEVO | Thoranai - Vaa Chellam Video \| Mani Sharma
+- Dekhe Akele Humne Solah Mele | Ek Vivaah... Aisa Bhi: An5J7xoKDBo | T-Series | Dekhe Akele Humne Solah Mele \[Full Song\] Ek Vivaah Aisa Bhi
+- Bhalegundi Baalaa | Sreekaram: YOgx7hmoTfw | SonyMusicSouthVEVO | Sreekaram - Bhalegundi Baalaa Video \| Sharwanand \| Kishor B \| Mickey J. Meyer
+- Excuse Me | Kanthaswamy: l5uXAX-kFGg | SonyMusicSouthVEVO | Kanthaswamy - Excuse Me Video \| Vikram, Shreya
+- Manja Sela | Thoranai: yNP\_IT01Ea4 | SonyMusicSouthVEVO | Thoranai - Manja Sela Video Song \| Vishal, Shreya \| Mani Sharma
+- Salam e Ishq | Muqaddar Ka Sikandar: hZz3eFN5P0U | Saregama Music | Salam e Ishq with lyrics \| सलाम ए इश्क़ गाने के बोल \| Muqaddar ka Sikandar \| Rekha \| Amitabh Bachchan
+- Bhara Bhara Bharaate | Bharaate: F2Acbqm0PSg | Anand Audio | Bhara Bhara Bharaate \| Roaring Star Sriimurali \| Sree Leela \| Chethan Kumar \| Arjun Janya \| Suprith
+- Khushiyaan Bator Lo | Shaitaan: nxqZEMYjC6w | Panorama Music | Shaitaan: Khushiyaan Bator Lo \(Song\) \| Ajay Devgn, R. Madhavan, Jyotika \| Amit T, Kumaar \| Jubin N
+- Oh Baby | Yaaradi Nee Mohini: OUYSNVGSX0E | SonyMusicSouthVEVO | Yaaradi Nee Mohini - Oh Baby Video \| Dhanush \| Yuvanshankar Raja
+- Gat Gat | Dream Girl: ggslLJ8qbMM | Zee Music Company | Gat Gat - Full Video \| Dream Girl \| Ayushmann K , Nushrat B \| Meet Bros Ft Jass Z , Khushboo G
+- Main Na Mil Saku Jo Tumse | Umrao Jaan: Ovyo2GQdIB8 | T-Series | Main Na Mil Sakun Jo Tumse \(Full Song\) Umrao Jaan \| Anu Malik, Javed Akhtar, Alka Yagni
+- Dheema | Love Insurance Kompany: 067FqlIxEWA | Sony Music South | Dheema Video Song \(Tamil\) \| Love Insurance Kompany \| Pradeep Ranganathan \| Anirudh \| Vignesh Shivan
+- Meow Meow | Kanthaswamy: oNztspXJu20 | Sony Music South | Kanthaswamy - Meow Meow Video \| Vikram, Shreya \| Devi Sri Prasad
+- Mujhe Jeena Sikha Do Naa | Sheesha: DdVZKLGssPw | T-Series | Mujhe Jeena Sikha Do Na \(Full Song\) Film - Sheesha
+- Uth Nind Se Mirziya Jaag Ja | Pratigya: Ya2Usoov4i0 | Goldmines Gaane Sune Ansune | Uth Neend Se Mirzia Jaag Ja \| Lata Mangeshkar, Mohammed Rafi \| Pratigya Songs \| Dharmendra
+- Main Is Se Mohabbat Karta Hoon | Majhdhaar: XaFnsdQg3l8 | Goldmines Gaane Sune Ansune | Main Isse Mohabbat Karta Hoon \|  Alka Yagnik, Udit Narayan \|  Yeh Majhdhaar 1996 Songs \| Salman Khan
+- Jab Hum Jawan Honge | Betaab: iihDX0bN0qY | Saregama Music | Jab Hum Jawan Honge - Shabbir Kumar - Lata Mangeshkar - Betaab \[1983\]
+- Sengarattan Paaraiyula | Sandakozhi 2: 1grgjUPjEIA | SonyMusicSouthVEVO | Sandakozhi 2 - Sengarattan Paaraiyula Tamil Video \| Vishal \| Yuvanshankar Raja
+- Sanam O Sanam | Pehchaan: etTCqAaZKQQ | Ishtar Music | Sanam O Sanam \| Pehchaan \| Lyrical video \| Abhijeet \| Kavita Krishanmurthy \| Madhu \| Saif Ali Khan
+- Teri Payal Baji Jahan | Bade Ghar Ki Beti: 33y0I9ZXrHQ | T-Series Bollywood Classics | Teri Payal Baji Jahan - Video Song \| Bade Ghar Ki Beti \| Mohd. Aziz, Anuradha Paudwal \| Rishi Kappor
+- Jatt Diyan Tauran Ne | Jatt James Bond: xjNGVdwHo7Q | Speed Records | Jatt Dian Tauran \(Official Video\) \| Jatt James Bond \| Gippy Grewal \| Zarine Khan \| Speed Records
+- Vellatu Kannazhagi | Mehandi Circus: UyvkSGB-kNQ | Think Music India | Mehandi Circus \| Vellattu Kannazhagi Video Song \| Sean Roldan \| Ranga \| Saravanaa Rajendran
+- Naan Konjam Karuppu Thaan | Kaththi Sandai: fwfYDoKUy\_s | SonyMusicSouthVEVO | Kaththi Sandai - Naan Konjam Karuppu Thaan Tamil Video \| Vishal \| Hiphop Tamizha
+- Ruaa Ruaa | Fateh: Xk0ALAXls6M | Zee Music Company | Ruaa Ruaa \| Fateh \| Sonu Sood, Jacqueliene \| Stebin Ben, Rupali Moghe, Haroon-Gavin, Mandeep Khurana
+- Kadhalaada | Vivegam: Cge0i-BeqKQ | Sony Music South | Vivegam - Kadhalaada Official Song Video \| Ajith Kumar \|  Anirudh
+- Mil Jaate Hain | Aarzoo: b8v8c2Msyq4 | Saregama Music | Mil Jaate Hain - Kumar Sanu - Alka Yagnik - Aarzoo \[1999\]
+- Mere Pyaar Ki Aavaaz Pe Chali Aanaa | Raaj Mahal: hAqR2bwc-0E | Goldmines Gaane Sune Ansune | Mere Pyar Ki Awaz Pe Chali Aana \| Mohammed Rafi, Lata Mangeshkar \| Raaj Mahal Songs \| Vinod Khanna
+- Othapana Kaatteri | Udanpirappe: dZWXBq58gj4 | SonyMusicSouthVEVO | Udanpirappe - Othapana Kaatteri Video \| Jyotika, Sasikumar, Samuthirakani \|D. Imman
+- Aaj Hamne Dil Ka | Sir: x9IhIy8XXoY | Vishesh Films | Aaj Hum Ne Dil Ka Har Kisa - Sir Movie \(1993\) \| Kumar Sanu \| Kavita Krishnamurthy
+- Sandalle Sandalle | Sreekaram: hxBQJPXZpEk | SonyMusicSouthVEVO | Sreekaram - Sandalle Sandalle Video \| Sharwanand \| Kishor B \| Mickey J. Meyer
+- Kaalangathale | Venghai: o7rXVEK2om8 | SonyMusicSouthVEVO | Venghai - Kaalangathale Video \| Dhanush, Tamannah \| DSP
+- Milo Na Milo | Love Story 2050: rCi8RS9DTeI | T-Series | Milo Na Milo \[Full Song\] Film - Love Story 2050
+- Mehfil Taa Sajdi | Beti No.1: Bp6fuooOQlI | T-Series | Mehfil Taan Sajdi \(Full Song\) Film \| Beti No.1
+- Aao Main Padhadoon Tumhain A, B, C | Kurbaan: do4qh0P5-Z0 | T-Series Bollywood Classics | Aao Main Padha Doon Tumhein A.B.C - Full Song \| Kurbaan \| Abhijeet, Sarika Kapoor \| Salman Khan
+- Dhire Se Chupke Se Dil Ne | Meherbaan: iO0AX005078 | Shemaroo Filmi Gaane | Dhire Se Chupke Se Dil Ne \| Mithun \| Meherbaan \| Bollywood Songs \| Anuradha Paudwal \| Sonu Nigam
+- Marjawaan | Channo Kamli Yaar Di: B-hAzMeZMew | Speed Records | Marjawaan \(Official Video\) \| Jassie Gill \| Channo Kamli Yaar Di \| Latest Punjabi Song \|Speed Records
+- Agle Janam Mohe Bitya | Umrao Jaan: xPpCe6yVA3w | T-Series | Agle Janam Mohe Bitiya \(Full Song\) Anu Malik, Anmol Malik, Javed Akhtar \| Umrao Jaan
+- Chaawat | Sarfira: rXAKWnqMAvc | Times Music | Chaawat \| Sarfira \| Akshay Kumar \| Radhikka \| G.V. Prakash \| Manoj Muntashir \| Shreya Ghoshal
+- Naa Romba Busy | Vasuvum Saravananum Onna Padichavanga: yperudKQpfM | SonyMusicSouthVEVO | Vasuvum Saravananum Onna Padichavanga - Naa Romba Busy Video Song \| Arya, Tamannah \| D. Imman
+- Aanchal Udaya Maine | Teri Meherbaniyan: ai-BXm\_4ITs | T-Series Bollywood Classics | Aanchal Udaya Maine -Full Song \| Teri Meherbaniyan \|Shabbir Kumar,Kavita Krishnamurthy\|Jackie Shroff
+- Kuch Toh Hua Hai | Singham Returns: fA7fIScVxJc | T-Series | Official: Kuchh Toh Hua Hai Full VIDEO Song \| Singham Returns \| Tulsi Kumar \| Ankit Tiwari
+- Dard Sahenge Kuch Na Kahenge | Saajan Ka Ghar: Z-IKTrKULUg | Tips Official | Dard Sahenge Kuch Na Kahenge \| Saajan Ka Ghar \| Manhar Udhas, Sadhana Sargam \| 90s Hindi Love Song
+- Neend Kise Chain Kahan | Zamaana Deewana: 2WCp0MixCBA | Ishtar Music | Neend Kise Chain Kahan \(Zamaana Deewana\)
+- Apna Ghar Hai | Swarag Se Sunder: H8c6KL1piY8 | Shemaroo Filmi Gaane | Apna Ghar Hai - Jeetendra - Jayapradha - Swarag Se Sunder - Laxmikant - Pyarelal - Hindi Love Songs
+- Dil Hai Tera Jaan Hai Teri | Muqaddar: FYj7PShr52s | Goldmines Gaane Sune Ansune | Dil Hai Tera Jaan Hai Teri \| Alka Yagnik, Kumar Sanu \| Muqaddar 1996 HD Songs \| Rohit Kumar, Simran
+- Kisi Pe Dil Agar Aa Jaye To | Rafoo Chakkar: gEP7N0CPvkQ | Goldmines Gaane Sune Ansune | Kisi Pe Dil Agar Aa Jaye Toh Kya Hota Hai \| Shailender Singh, Asha Bhosle \| Rafoo Chakkar 1975 Songs
+- Anney Yaaranney | Udanpirappe: NtJbWOBUNXk | SonyMusicSouthVEVO | Udanpirappe - Anney Yaaranney Video \| Jyotika, Sasikumar \| D. Imman
+- Tumhe Ho Na Ho | Gharaonda: AZXSBVWQ8wo | Goldmines Gaane Sune Ansune | Tumhe Ho Na Ho Mujhko Toh Itna Yakeen Hai \| Runa Laila \| Gharaonda 1977 Songs
+- Jab Se Mile Naina | First Love Letter: vyhqJ9jWsr0 | Ishtar Music | Jab Se Mile Naina - Female \(First Love Letter\)
+- Hasate Ho Rulate Ho | Yeh Teraa Ghar Yeh Meraa Ghar: Hq5qP4pXQlU | Goldmines Gaane Sune Ansune | हॅसाते हो रुलाते हो\| Hasate Ho Rulate Ho\| Alka Yagnik, Abhijeet \|Yeh Teraa Ghar Yeh Meraa Ghar Songs
+- Bhanware Ne Khilaaya Phool | Prem Rog: aZUlLH9-X08 | Saregama Music | Bhanware Ne Khilaya Phool - Suresh Wadkar - Lata Mangeshkar - Prem Rog \[1982\]
+- Bekha Diya Hamein | Umrao Jaan: kR4TaUtN6nk | T-Series | Behka Diya Hamein \(Full Song\) Umrao Jaan \| Anu Malik, Javed Akhtar, Alka Yagnik, Sonu Nigam
+- Khallas | Company: h6mK-OJ5YRo | T-Series Bollywood Classics | "Khallas Song" Lyrical Video \| Company \| Ajay Devgan, Ishsha Koppikar, Vivek Oberoi
+- Ishq Hai Jhootha | Ek Khiladi Ek Haseena: FRYZhtvKMyc | T-Series | Ishq Hai Jhootha \[Full Song\] Ek Khiladi Ek Haseena \| Pritam
+- Pyaar Ke Jadoo | Albela: lq46\_Q\_D\_i8 | Tips Official | Pyaar Ke Jadoo - Video Song \| Albela \| Govinda & Aishwariya Rai \| Alka Yagnik & Udit Narayan
+- Ladka Mud Mud Kar Maare | Akhiyon Se Goli Maare: 56-FJLcVlRk | T-Series | Ladka Mud Mud Kar Maare \[Full Song\] Akhiyon Se Goli Maare
+- Mere Humsafar | All Is Well: yX6Y2JYhGHM | T-Series | Mere Humsafar FULL VIDEO Song \| Mithoon, Tulsi Kumar \| All Is Well \| T-Series
+- Thoda Sa Pagla Thoda Siyaana | Aur Pyaar Ho Gaya: Tuv4AM04IOE | Saregama Music | Thodasa pagala thoda syana with lyrics \| थोडासा पगला के बोल \|Asha Bhosle \|Aur Pyar Ho Gaya \| HD Song
+- Pyar Zindagi Hai | Muqaddar Ka Sikandar: 30DZ1aFUv8c | Saregama Music | Pyar Zindagi Hai with lyrics \| प्यार ज़िन्दगी है गाने के बोल \| Muqaddar ka Sikandar \| Rekha, Amitabh
+- O Chhori Gori Gori | Akhiyon Se Goli Maare: iMbvz1Zgigk | T-Series | O Chhori Gori Gori \(Full Song\) Film - Akhiyon Se Goli Maare
+- Tujhe Dekhkar Jeeta | Kya Yehi Pyaar Hai: ZXlDW7jt9MA | Tips Official | Tujhe Dekh Kar Jeeta - Kya Yehi Pyaar Hai \| Jackie & Aftab \|  Alka Yagnik, Kumar Sanu & Sonu Nigam
+- Akhiyan Na Maar | Ek Khiladi Ek Haseena: yQ-LXeaLnp0 | T-Series | Ankhiyan Na Maar \[Full Song\] Ek Khiladi Ek Haseena \| Pritam
+- Hum Jis Raste Pe Chale | Teri Kasam: EoHasz374Ko | Universal Music India | Hum Jis Raste Pe Chale \(Lyrical Video\) \| Lata Mangeshkar \| Amit Kumar \| Teri Kasam
+- Palkein Uthake Dekhiye | Jaane Hoga Kya: fmWPCEpTxwQ | T-Series | PALKEIN UTHAKE DEKHIYE \[Full Song\] Jaane Hoga Kya
+- Jabse Mere Dil Ko Uff | Teri Meri Kahaani: tln7dg1sRN0 | T-Series | Jabse Mere Dil Ko Uff Official song \| Teri Meri Kahaani
+- Banke Mohabbat Tum To Base Ho | Dil Tera Diwana: T9ORhOgqiSg | Ishtar Music | Banke Mohabbat Tum To Base Ho \|  Dil Tera Diwana \| Lyrical Video \| Kumar Sanu \| Alka Yagnik
+- Jhirmir Jhirmir Meha Barse | Ek Vivaah... Aisa Bhi: vxdlobMRI4I | T-Series | Jhirmir Jhirmir Meha Barse- 1 \[Full Song\] Ek Vivaah Aisa Bhi
+- Re Mama | Hum Ho Gaye Aapke: 7-LRKYKZzSM | Ishtar Music | Re Mama - 4K Video Song \| Hum Ho Gaye Aapke \| Fardeen Khan \| Sunidhi Chauhan
+- Malare Oru Varthai | Poomagal Oorvalam: Oxn5ZPiMmvg | Star Music India | Malare Oru Varthai Lyrical Song \| Poomagal Oorvalam \| Prasanth \| Rambaa \| Siva.C
+- Kal Maine Khuli Aankh Se Ek Sapna Dekha | Jeena Marna Tere Sang: wpCKJbHA2Yk | T-Series | Kal Maine Khuli Aankh Se Ek Sapna Dekha \(Full Song\) \| Jeena Marna Tere Sang
+- Pawan Basanti Behne Lagi | Kayda Kanoon: BRoGKikr6FA | Goldmines Gaane Sune Ansune | Pawan Basanti Behne Lagi \| Sadhana Sargam, Suresh Wadkar \| Kayda Kanoon Songs \| Akshay Kumar
+- Tumhe Dil To De Chuke Hain | Mashooq: Luu4LaLmkqA | Ishtar Music | Tumhe Dil To De Chuke Hain - Lyrical Video Song \| Mashooq \| Kumar Sanu, Kavita
+- Apne Dil Se Badi Dushmani Ki | Betaab: tHcG8FC4nCg | Saregama Music | Apne Dil Se Badi Dushmani Ki - Shabbir Kumar - Lata Mangeshkar - Betaab \[1983\]
+- Main Deewani Main Mastani | Bandhan: Pt4HRmdrewQ | Ishtar Music | Main Deewani Main Mastani \(Bandhan\)
+- Jagaya Jagaya | Kaala Patthar: zzkT8YZ-34U | YRF | Jag Gaya Jag Gaya Song \| Kaala Patthar \| Amitabh Bachchan, Rakhi \| Mahendra, Pamela \| Rajesh Roshan
+- Tu Mila Subhanalla | Sardaar Gabbar Singh: jV8iVSIMRgw | Sony Music India | Tu Mila Subhanalla Hindi Video Song \| Sardaar Gabbar Singh
+- Kanha Kanha Kanha | Radha Ka Sangam: hmhkHXpAuXU | T-Series Bollywood Classics | Kanha Kanha Kanha Full song \| Radha Ka Sangam
+- Choodi Khankaoun | Zakhmi Dil: 9gzp2QpQdOs | Goldmines Gaane Sune Ansune | Choodi Khankaoun \| Kavita Krishnamurthy \| Zakhmi Dil 1994 Songs \| Akshay Kumar
+- Taal Pe Jab | Refugee: 997YGb2lPFo | Saregama Music | Taal Pe Jab - Sonu Nigam - Alka Yagnik - Refugee \[2000\]
+- Tune Jo Liya Mera Chumma | Beti No.1: 05460YHM1os | T-Series | Tune Jo Liya Mera Chumma \(Full Song\) Film - Beti No.1
+- Ishq Mohabbat | Maharaja: mnEPUOBjirA | Universal Music India | Ishq Mohabbat \(Lyrical Video\) \| Kavita Krishnamurthy \| Maharaja
+- Der Se Hua | Hum Ho Gaye Aapke: q2fzWzDV1sg | Ishtar Music | Der Se Hua \(Hum Ho Gaye Aap Ke\)
+- Mujhe Rabb Se | Ab Ke Baras: n0FTq-G7rEw | T-Series | Mujhe Rabb Se \[Full Song\] Ab Ke Baras
+- Tu Hai Aandhi | Sabse Bada Khiladi: F9eLxfF7u0Q | Tips Official | Tu Hai Aandhi Toba Re Toba Re - Lyrical \| Sabse Bada Khiladi \| Abhijeet Bhattacharya, Sadhana Sargam
+- Keh Rahi Hai Naazdeekiyaan | Happy Hardy and Heer: Slr\_ZtCQsXk | Tips Official | Keh Rahi Hai Nazdeekiyaan - Happy Hardy And Heer\|Himesh Reshammiya,Ranu Mondal,Payal Dev,Sameer Khan
+- Bichhuwa More Sajna Ka Pyar | Radha Ka Sangam: NJDsBUyegfg | T-Series Bollywood Classics | Bichhuwa More Sajna Ka Pyar Full song \| Radha Ka Sangam
+- Ye Dil Deewana Hai | Silsila Hai Pyar Ka: BVRoHZpnzsY | T-Series | Ye Dil Deewana Hai \[Full Song\] Silsila Hai Pyar Ka
+- Had Se Zyada Aati Hai | Chehraa: 82hEQoK3y-4 | Tips Official | Hadd Se Jyada Aati Hai - Video Song \| Chehra \| Madhu & Ayub Khan \| Anu Malik
+- Saiyan Nikas Gaye | Satyam Shivam Sundaram: DVvhxfEDcuE | Saregama Music | Saiyan Nikas Gaye - Lata Mangeshkar - Bhupinder Singh - Satyam Shivam Sundaram \[1978\]
+- Yashomati Maiya Se | Satyam Shivam Sundaram: 9\_8eHkWO24I | Saregama Music | Yashomati Maiya Se with lyrics \| यशोमती मैया से गाने के बोल \| Satyam Shivam Sundaram
+- Aa Ha Ayee Milan Ki Bela | Ayee Milan Ki Bela: IynViMv941E | Goldmines Gaane Sune Ansune | Aa Ha Ayee Milan Ki Bela \| Mohammed Rafi, Asha Bhosle\|Ayee Milan Ki Bela 1964 Songs \| Rajendra Kumar
+- Yehi Hai Pyar | Aa Ab Laut Chalen: uettOOuByjc | Saregama Music | Yehi Hai Pyar - Udit Narayan - Alka Yagnik - Jaspinder Narula - Aa Ab Laut Chalen \[1999\]
+- Mar Gaye Mar Gaye | Dalaal: h950oJhYU6I | Ishtar Music | Mar Gaye Mar Gaye \| Dalaal \| Lyrical video \| Udit Narayan \| Alka Yagnik \| Bappi Lahiri
+- Tumne Socha | Main Aurr Mrs Khanna: ET7JATxxTsY | T-Series | Tum Ne Socha \[Full Song\] Main Aurr Mrs Khanna
+- Beeti Na Bitai Raina | Parichay: JmvG8tk7ijA | Saregama Music | Beeti Na Bitai Raina with lyrics \| बीटी ना बिताई रैना के बोल \| Lata \| Bhupinder \| Parichay \| HD Song
+- Pyar Ka Samay Kam Hai Jahan | Raampur Ka Lakshman: xybz60tF0dc | Goldmines Gaane Sune Ansune | Pyar Ka Samay Kam Hai Jahan \| Mohammed Rafi, Lata Mangeshkar, Kishore \| Raampur Ka Lakshman Songs
+- Waqt Ne Kiya Kya Haseen Sitam | Kaagaz Ke Phool: 69vc3ov\_gOU | Saregama Music | Waqt Ne Kiya Kya Haseen Sitam with lyrics \| Geeta Dutt \| Kaagaz Ke Phool
+- Bol Sajni Mori Sajni | Doli Saja Ke Rakhna: VgE5JfsdhQ4 | Shemaroo Filmi Gaane | Bol Sajni Mori Sajni - Doli Saja Ke Rakhna Songs - Sonu Nigam - Kavita Krishnamurthy
+- Dekho Rootha Na Karo | Tere Ghar Ke Samne: StUdTFMb7B4 | Saregama Music | Dekho Rootha Na Karo - Mohammed Rafi - Lata Mangeshkar - Tere Ghar Ke Samne \[1963\]
+- Yeh Dhadkan Mere Dil Ki | Mashooq: LKppmuzV47A | Ishtar Music | Ye Dhadkan Mere Dil Ki \(Mashooq\)
+- Mambo Mamiya | Kanthaswamy: f6XM\_fCdMks | SonyMusicSouthVEVO | Kanthaswamy - Mambo Maamiya Video \| Vikram, Shreya
+- Yeh Parda Hata Do | Ek Phool Do Mali: c3aj-wR3uos | Saregama Music | Yeh Parda Hata Do With Lyrics \| Asha Bhosle \| Mohammed Rafi \| Ek Phool Do Mali
+- Duniya Mein Logon Ko | Apna Desh: gpAbcermVe8 | Saregama Music | Duniya Mein Logon Ko with lyrics \| दुनिया में लोगों को \| Apna Desh \| Asha Bhosle, R.D Burman
+- Jab Se Hai Seekha Dil Ne | Uff\! Yeh Mohabbat: pK8SxRQmBdc | Ishtar Music | Jab Se Hai Seekha Dil Ne \(Uff Yeh Mohabbat\)
+- Parbat Ke Peechhe | Mehbooba: uHzWcyrz7ZY | Saregama Music | Parbat Ke Peechhe \(Jhankar Beats\) - Lata Mangeshkar - Kishore Kumar - Mehbooba \[1976\]
+- Chaha Tha Tumhe | Hathyar: hspaXD0b1aw | Ishtar Music | Chaha Tha Tumhe \(Hathyar\)
+- Jadugar Jadugar | Chand Sa Roshan Chehra: \_WFYnpJ4dqs | T-Series Bollywood Classics | Jadugar Jadugar Full Video Song \| Chand Sa Roshan Chehra \(2005\) \| Udit Narayan, Sunidhi Chauhan
+- Kuchh To Hua Hai | Jaane Hoga Kya: rOcJpb93WUI | T-Series | Kuchh To Hua Hai \[Full Song\] Jaane Hoga Kya
+- Meri Chhat Pe Aaya Karo | Uff\! Yeh Mohabbat: ySf17StrKfY | Ishtar Music | Meri Chhat Pe Aaya Karo \(Uff Yeh Mohabbat\)
+- Chori Chori Aankh | Beti No.1: qIzCOr3c6P4 | T-Series | Chori Chori Aankh Ladi \(Full Song\) Film - Beti No.1
+- Bechaniyan Badhne Lagi | Jaane Hoga Kya: B5As\_tpU1ss | T-Series | Bechaniyan Badhne Lagi \[Full Song\] Jaane Hoga Kya
+- Jhoola Baahon Ka-1 | Doli Saja Ke Rakhna: Hzmdr1xmUP4 | T-Series | Jhoola Baahon Ka-1 \(Full Song\) Film - Doli Saja Ke Rakhna
+- Din Dhal Gaya Hai Abto Jane Do Yaar | Dil Tera Diwana: VVzZ1C2UiUE | Ishtar Music | Din Dhal Gaya Hai Ab To Jaane Do Yaar \| Dil Tera Diwana \| Lyrical Video \| Udit Narayan \| Alka Yagnik
+- Deewani Deewani | Uff\! Yeh Mohabbat: ib11q1hBeu4 | Ishtar Music | Deewani Deewani \(Uff Yeh Mohabbat\)
+- Mere Humsafar | Refugee: TAUKxUfwvwA | Saregama Music | Mere Humsafar - Sonu Nigam - Alka Yagnik - Refugee \[2000\]
+- Do Sitaron Ka Zameen Par | Kohinoor: liFXgM99bhM | Saregama Music | Do Sitaron Ka Zameen Par with lyrics \| दो सितारों का ज़मीन पर \|  Lata \| Mohd Rafi \| Kohinoor
+- Suno Kaho Suna | Aap Ki Kasam: abcMueS\_Siw | Saregama Music | Suno Kaho Suna with lyrics \| सुनो कहो सुना \| Aap Ki Kasam \| Lata Mangeshkar \| Kishore Kumar
+- Chhodkar Tera Pyar Ka Daman | Woh Kaun Thi?: fUKtadMHTR8 | Saregama Music | Chhod Kar Tere Pyar Ka Daman with lyrics \| छोड़कर तेरे प्यार का दमन \| Lata \| Mahendra \| Woh Kaun Thi
+- Ho Jata Hai Pyar | Kasauti: Qt5rVA3IfdU | Goldmines Gaane Sune Ansune | Ho Jata Hai Pyar \| Kishore Kumar, Lata Mangeshkar \| Kasauti 1974 Songs \| Amitabh Bachchan
+- Prem Hai Janmo Ka Sangam | Radha Ka Sangam: 6IjsISFWBnE | T-Series Bollywood Classics | Prem hai Janmo Ka sangam Full Song \| Radha ka sangam
+- Woh Teri Duniya Nahin | Dacait: j4Rd3uBXobY | T-Series Bollywood Classics | Woh Teri Duniya Nahin \[Full Song\] \| Dacait \| Sunny Deol, Minakshi Sheshadri
+- Tujhpe Fida | Heroine: V5TAR-q3a\_4 | Sony Music India | Tujhpe Fida - Official Full Song - Heroine
+- Aaja Maahi | 8 x 10 Tasveer: aiq9UYJg-lU | T-Series | Aaja Maahi Full Song  \| 8X10 Tasveer \| Akshaye Kumar & Aayesha Takiya \| Neeraj Shridhar, Tulsi Kumar
+- Teri Mast Mast Jawani | Jaane Hoga Kya: HeAEMIZ66Qs | T-Series | Teri Mast Mast Jawani \[Full Song\] Jaane Hoga Kya
+- Abhi Abhi | Socha Na Tha: I\_pLF9grYHU | T-Series | ABHI ABHI \[Full Song\] \| Socha Na Tha \| Abhay Deol
+- Kajra Lagake Gajra Sajake | Apna Desh: elNvPujJfBg | Saregama Music | Kajra Lagake Gajra Sajake with lyrics \| कजरा लगा के गजरा सजा के \| Kishore \| Lata \| Apna Desh
+- Kambal Na Hatao | First Love Letter: KpffaWa4D68 | Ishtar Music | Kambal Na Hatao \(First Love Letter\)
+- Rimjhim Ke Tarane Leke Aai Barsaat | Kala Bazar: T0Qfgmd8PsI | Saregama Music | Rimjhim Ke Tarane Leke Aai Barsaat with lyrics \| रिमझिम के तराने लेके\|Geeta \| Mohd Rafi \| Kala Bazar
+- Hum Dil Ke | Hulchul: X71zh9k8rX4 | Venus Movies | Hum Dil Ke \(Hulchul\)
+- Yaar Chulbula Hai | Dil Deke Dekho: 0fq5vPhcxuU | Shemaroo Filmi Gaane | शम्मी कपूर और आशा पारेख का चुलबुला गाना - यार चुलबुला है \| Yaar Chulbula Hai - HD \| Dil Deke Dekho
+- Koi Dekh Raha | Zor: wlqCdHM1mAk | Goldmines Gaane Sune Ansune | Koi Dekh Raha \| Udit Narayan, Kavita Krishnamurthy \| Zor 1998 Songs
+- Maine Seekha Jo Pyar Ka Pahada | Uff\! Yeh Mohabbat: uN3UwsuqGxo | Ishtar Music | Maine Seekha Jo Pyar Ka Pahada \(Uff Yeh Mohabbat\)
+- Bolo Bolo, Kuch To Bolo | Zamaane Ko Dikhana Hai: aUucsBGf9J4 | Universal Music India | Bolo Bolo Kuchh To Bolo \(Lyrical Video\) \| Asha Bhosle \| Mohammed Rafi \| Zamaane Ko Dikhana Hai
+- Chupke Se Dil De De | Maryada: iuVnkCNp-nY | Saregama Music | Chupke Se Dil Dede with lyrics \| चुपके से दिल दे दे \| Lata Mangeshkar \| Kishore Kumar \| Maryada
+- Karwaten Badalte Rahe | Aap Ki Kasam: hbjDlQwSygs | Saregama Music | Original LP Recording \| Karvaten Badalte Rahe \| Aap Ki Kasam \| Kishore Kumar \| Lata Mangeshkar
+- Haan Mujhe Tumse Mohabbat | Uff\! Yeh Mohabbat: Qu5uc\_owH5E | Ishtar Music | Haan Mujhe Tumse Mohabbat \(Uff Yeh Mohabbat\)
+- Azhage Azhage | Uyire Uyire: ZGCfcJz5bu0 | Divo Music | Azhage Azhage - Uyire Uyire \| Video Song \| Anup Rubens \| Rajhasan, Chinmayi
+- Kannai Parikkira Kashmir Roja | Poomagal Oorvalam: 95lKmBMjJdc | Star Music India | Kannai Parikkira Kashmir Roja 🌹 - Video Song \| Poomagal Oorvalam \| Prasanth \| Rambaa \| Star Music
+- Dhingtara Dhingtara | Hum Aapke Dil Mein Rehte Hain: X0zirhsbYgI | T-Series | "Dhingtana Dhingtana" \| Hum Aapke Dil Mein Rehte Hain Ft. Anil Kapoor
+- Khoye Khoye Din Hain | Hum Tumhare Hain Sanam: vVPJduxrL6E | T-Series | Khoye Khoye Din Hain \[Full Song\] Hum Tumhare Hain Sanam
+- Ram Ki Baaten, Ram Hi Jaane | Hifazat: UzQd-2lgS6w | T-Series Bollywood Classics | Ram Ki Baten Ram Hi Jane \[Full Song\] \| Hifazat
+- Aankhon Aankhon Mein Baat Hone Do | Aankhon Aankhon Mein: 9htoOplRX9g | Saregama Music | Aankhon Aankhon Mein Baat with lyrics \| आँखों-आँखों में बात \| Kishore \| Asha \| Aankhon Aankhon Mein
+- Shikari Ne Shikar Kiya | Shikari: \_--Hk9iZJMI | T-Series Bollywood Classics | Shikari Ne Shikar Kiya - Video Song \| Shikari \| Anuradha Paudwal, Udit Narayan \| Govinda, Karishma K
+- Chin China China | Aunty No. 1: GlihgSe\_qeQ | Ishtar Music | Chin China China \(Aunty No.1\)
+- Bol Baby Bol | Meri Jung: 4\_Dj2tx2MCU | Saregama Music | Bol Baby Bol with lyrics \| बोल बेबी बोल गाने के बोल \| Meri Jung \| Ani Kapoor\|Meenaksi Sheshadri
+- Khadi Raho Baith Jao | Deewana Mujh Sa Nahin: uUQRPFYd2is | Tips Official | Deewana Mujh Sa Nahin - Khadi Raho Baith Jao \(Full Song\) HQ
+- Humko Chhoone Paas Aaiye | Zindaggi Rocks: 3Ow9ZiiYYwA | T-Series | Humko Chhoone Paas Aayiye \[Full Song\] Zindagi Rocks
+- Bahut Shukriya, Badi Meharbani | Ek Musafir Ek Hasina: MVfiKmH8BfQ | Shemaroo Filmi Gaane | बहुत शुक्रिया बड़ी मेहेरबानी \| Bahut Shukriya\| Ek Musafir Ek Hasina \| Mohd. Rafi & Asha Bhosle Songs
+- Tere Mere Pyar Mein | Shola Aur Shabnam: yQIEgzkiR4s | Ishtar Music | Tere Mere Pyar Mein - Shola Aur Shabnam \| Alka Yagnik, Debashish Shailendra Singh \| Govinda
+- Raja Ki Qaid Mein Rani | Khauff: fmu1HXzdICs | T-Series Bollywood Classics | Raja Ki Qaid Mein Rani - Lyrical Video \| Khauff \| Sukhwinder Singh, Jaspinder Narula \| Sanjay Dutt
+- Duhai Hai Duhai | Ghar Mein Ram Gali Mein Shyam: 6VZKqxLVymo | Ishtar Music | Duhai Hai Duhai - Song \| Ghar Mein Ram Gali Mein Shyam \| Mohd. Aziz & Anuradha Paudwal \| 90's Hits
+- Aaj Kal Paon Zameen Par | Ghar: 8IN5F2HSuZ4 | Saregama Music | Aaj Kal Paon Zaamin Par Nahin Padte - Lata Mangeshkar - Ghar \[1978\]
+- Dekhne Ki Cheez Hoon Main | Dost Garibon Ka: h9tYfkx8LoQ | T-Series Bollywood Classics | Dekhane Ki Cheez Hoon Main Full Song \| Dost Garibon Ka \| Govinda
+- Pehli Nazar Ka Woh Pyar | Chand Sa Roshan Chehra: IAUS0bdK1Wo | T-Series Bollywood Classics | Pehli Nazar Ka Who Pyar - Full Video Song \| Chand Sa Roshan Chehra \(2005\) \| Udit N,Alka Y,Sunidhi C
+- Chunri Ude To Aankh Phadke | Shikari: Ih1\_s5ikfHQ | T-Series Bollywood Classics | Chunri Ude To Aankh Phadke - Video Song \| Shikari \| Abhijeet, Jaspinder Narula \| Govinda, Karishma K
+- Oye Oye Tere Si Ladki | Aflatoon: xND397TlGFQ | T-Series Bollywood Classics | Oye Oye Tere Si Ladki - Lyrical Video Song \| Aflatoon \| Udit Narayan, Anuradha Paudwal \| Akshaye K
+- Gusse Se Aur Khilti Ho | Dil Tera Diwana: jH1-OvIe\_Ik | Ishtar Music | Gusse Se Aur Khilti Ho \| Dil Tera Diwana \| Lyrical video \| Abhijeet \| Alka Yagnik\|Aadesh Shrivastava
+- O Re Gori | Aap Mujhe Achche Lagne Lage: MLjG2PzH7PM | Universal Music India | O Re Gori \(Lyric Video\) - Udit Narayan,Pamela \| Hrithik Roshan, Ammesha \|Aap Mujhe Achche Lagne Lage
+- Aapke Shahar Mein Aai Hoon | Mehbooba: UoMIv2rgbos | Saregama Music | Aapke Shahar Mein Aai Hoon - Lata Mangeshkar - Mehbooba \[1976\]
+- Teri Lagan Lagi | Uff\! Yeh Mohabbat: Ec0d6OZpFIk | Ishtar Music | Teri Lagan Lagi \| Uff Yeh Mohabbat \| Lyrical Video \| Anupama Deshpande \| Babul Supriyo
+- Ek Main Hoon Ek Tu | Darling Darling: Q0e6DFdQDI0 | Universal Music India | Ek Main Hoon Ek Tu \(Official Lyric Video\) \| Kishore Kumar, Asha Bhosle \| Darling Darling
+- Ae Ri Pawan Dhunde | Bemisal: s4FKScNrcWo | Shemaroo Filmi Gaane | Ae Ri Pawan Dhunde \(4K Video\) \| Bemisal \(1982\) \| Rakhee, Amitabh Bachchan \| Lata Mangeshkar Hit Song
+- Rekkai Thulirtha | Kaatrin Mozhi: 7mMYBCs0cEg | T-Series Tamil | Rekkai Thulirtha Full Video Song \| Kaatrin Mozhi \| Jyotika \| A H Kaashif \| Madhan Karky \| Radhamohan
+- Pagal Karna Pagal Hona | Salaakhen: dZ0vTZkgaG4 | T-Series Bollywood Classics | Pagal Karna Pagal Hona - Lyrical Video \| Salaakhen \| Anuradha Paudwal, Udit Narayan \| Sunny Deol
+- Aa Tujhko Is Dil Mei Basa Loon | Jeena Marna Tere Sang: \_5s1ESiRN-0 | T-Series Bollywood Classics | Aa Tujhko Is Dil Mein Basa Loon - Lyrical Video \| Jeena Marna Tere Sang \| Anuradha P, \| Sanjay Dutt
+- San San San Woh Chali Hawa | Kaagaz Ke Phool: ewBvipr9zh8 | Shemaroo Filmi Gaane | सन सन सन वो चली हवा \| वहीदा रहमान \| गुरु दत्त \| San San San Wo Chali Hawa \| Kaagaz Ke Phool \(1959\)
+- Koi Koi Raat Aisi Hoti Hai | Banarasi Babu: mU2tVWrOQw4 | Universal Music India | Koi Koi Raat Aisi Hoti Hai \(Official Lyric Video\) Dev Anand, Rakhee \| Lata Mangeshkar \|Banarasi Babu
+- Janam Janam Tumko Sanam Chaha | Chor Aur Chaand: FK19Bmz6rtQ | T-Series Bollywood Classics | Janam Janam Tumko Sanam Chaha \| Anuradha Paudwal, Udit Narayan \| Chor Aur Chand \| Aditya Pancholi
+- Dil Mein Hai Kya | Jeena Marna Tere Sang: 542de5E2jOc | T-Series Bollywood Classics | Dil Mein Hai Kya - Lyrical Video \| Jeena Marna Tere Sang \| Anuradha Paudwal, Hariharan \| Sanjay Dutt
+- Ye Kya Hua | Jeena Marna Tere Sang: maOi9SzrBaM | T-Series Bollywood Classics | Lyrical -Ye Kya Hua Mera Dil Kho Gaya \|Jeena Marna Tere Sang\| Anuradha P,Vipin Sachdeva \|Sanjay Dutt
+- Hai Tauba Mujhe Tune | Jawani Diwani: dM3FT6ylzoQ | Universal Music India | Hai Tauba Mujhe Tune \(Official Lyric Video\) \| Asha Bhosle \| Jawani Diwani
+- Hasino Ko Aate Hain | Lahu Ke Do Rang: 160O4LYONX0 | Goldmines Gaane Sune Ansune | Haseeno Ko Aate Hain Kya Kya Bahane \| Udit Narayan, Alka Yagnik \| Lahoo Ke Do Rang Songs \| Akshay
+- Shishe Ki Umar | Prem Pratigyaa: CM3bj87Mgh4 | T-Series Bollywood Classics | Shishe Ki Umar Lyrical Video \| Prem Pratigyaa \| Kishore Kumar \| Bappi Lahiri \| Mithun Chakraborty
+- Shakira | Welcome 2 Karachi: kZ4UDuYth38 | T-Series | 'Shakira' Full VIDEO Song \| Welcome 2 Karachi \| T-Series
+- Dil Bekraar Tha Dil Bekraar Hai | Teri Meherbaniyan: AHM0uK1Uq0c | T-Series Bollywood Classics | Dil Bekraar Tha Dil Bekraar Hai -Full Song \| Teri Meherbaniyan \| Shabbir K,Anuradha P \|Jackie Shroff
+- Ishq Kabhi Kario Na | Musafir: CMy273OEcrI | T-Series | Ishq Kabhi Kariyo Na \[Full Song\] Musafir
+- Dekhta hai Tu Kya | Krazzy 4: 1iJf\_8E7f8c | T-Series | Dekhta Hai Tu Kya \(Full Song\) Film - Krazzy-4
+- Khushiyon Ka Mausam | Zakhmi Dil: QfjLWbV0lhE | Goldmines Gaane Sune Ansune | Khushiyon Ka Mausam \| Kumar Sanu \| Zakhmi Dil 1994 Songs \| Akshay Kumar
+- Lo Ji Hum Aa Gaye | Ek Vivaah... Aisa Bhi: vHSWvGXrwo8 | T-Series | Lo Ji Hum Aa Gaye \[Full Song\] Ek Vivaah Aisa Bhi
+- Mujhme Zinda Hai Woh | Ek Vivaah... Aisa Bhi: qNtnqyXsL9k | T-Series | Mujhme Zinda Hai Woh - 1 \[Full Song\] Ek Vivaah Aisa Bhi
+- Magar Meri Jaan | Dulha Mil Gaya: 22DPXxtYuiw | T-Series | Magar Meri Jaan \[Full Song\] - Dulha Mil Gaya
+- Door Se Paas | Musafir: MLRgy2R1KJw | T-Series | Door Se Paas \[Full Song\] Musafir
+- Move Your Body | Johnny Gaddaar: 8iQU0ubwVdY | T-Series | Move Your Body Full Song \| Johnny Gaddaar \| Hard Kaur \| Shankar Ehsaan Loy
+- Deewane Tere Naam Ke | Saudagar: 2ob8f27UgIA | Saregama Music | Deewane Tere Naam Ke - Saudagar \[1991\]  - Sukhwinder Singh \| Laxmikant-Pyarelal \| Anand Bakshi
+- Nee Kadhalikkum Ponnu | Kutty: Fm9gHTsXDw8 | SonyMusicSouthVEVO | Kutty - Nee Kadhalikkum Ponnu Video \| Dhanush \| Devi Sri Prasad
+- Fateh Kar Fateh | Fateh: 5Dv3e7HCp6M | Zee Music Company | Fateh Kar Fateh \| Fateh \| Sonu Sood & Jacqueliene \| Arijit Singh, Haroon-Gavin, Mandeep Khurana
+- Coca Cola Pepsi | Venky Mama: l33VWbtgbAY | Aditya Music | Coca Cola Pepsi Full Video Song \| Venky Mama Songs \| Venkatesh, NagaChaitanya \| Thaman S
+- Yeh Chand Koi Deewana Hai | Chhupa Rustam: 0d09ug9Mkgw | Saregama Music | Yeh Chand Koi Deewana Hai with Lyrics \| Alka Yagnik \| Chhupa Rustam
+- Geet Gata Hoon Main | Lal Patthar: Ays7xJK8UF8 | Red Chillies Entertainment | Geet Gata Hoon Main \| Kishore Kumar \| Lal Patthar \| Vinod Mehra, Raaj Kumar
+- Hone Lagi | De Taali: SywrJtPo6Dw | T-Series | Hone Lagi \[Full Song\] De Taali
+- Quiero | Rakht: nqyjry7bY9s | T-Series | Quiero \[Full Song\] Rakht
+- Aaja Milke | Chamku: Lrv2bqiM-w8 | T-Series | Aaja Milke \[Full Song\] - Chamku
+- Aaj Mein Boond Hoon | De Taali: 8fxmi976\_P4 | T-Series | Aaj Main Boond Hoon \[Full Song\] De Taali
 
 ## Flagged
 - Ta Na Na | Money Hai Toh Honey Hai: Title names Esha Deol but no listed star: Ta Na Na song \(Video Song\) \| Money Hai Toh Honey Hai \| Govinda & Esha Deol
@@ -14362,7 +14606,6 @@ Unknown channels: 0 unique channel/name pairs (this run only).
 - Mehbooba Mehbooba | Aap Kaa Surroor: No candidate passed channel, identity, duration and embed checks.
 - Naino Mein Sapna | Himmatwala: No candidate passed channel, identity, duration and embed checks.
 - Peeyo Datt Ke | Marjaavaan: No candidate passed channel, identity, duration and embed checks.
-- Paro | Pyaar Ka Punchnama 2: No candidate passed channel, identity, duration and embed checks.
 - Dhagala Lagali | Dream Girl: No candidate passed channel, identity, duration and embed checks.
 - Mehendi Lagaungi | Pagglait: No candidate passed channel, identity, duration and embed checks.
 - Inkem Inkem Inkem Kaavaale | Geetha Govindam: No candidate passed channel, identity, duration and embed checks.
