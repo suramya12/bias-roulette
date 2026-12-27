@@ -84,7 +84,7 @@ Everywhere: a video that can't play here is skipped after 4 s; after 3 in a row 
 
 The toggle at the top switches to a second mode: a ring of photocards on a concert stage. Pull a card (button, tap the ring, or Enter/Space) and the ring spins round to it; tap again while it spins to stop it early. The winner glows in its tier colour as it comes round, and the celebration grows with rarity. Then its MV plays. The ring is `src/pull-machine.js`, shared with the Pop & Latin Top 100. Two lists:
 
-- **Connoisseur**: the all-time Top 100, ranked by the average of Spotify streams (all versions of the song) and official music video views on YouTube. K-pop as a genre: groups, soloists, KPop Demon Hunters (HUNTR/X, Saja Boys) and K/DA.
+- **Connoisseur**: the all-time Top 100, ranked by the average of Spotify streams (all versions of the song) and official music video views on YouTube. K-pop as a genre: groups, soloists, KPop Demon Hunters (HUNTR/X, Saja Boys) and K/DA; songs led by an artist outside K-pop are not counted. The versions of a song share one place, so PSY's "Oppa Is Just My Style" counts as "Gangnam Style".
 - **New to K-pop**: 100 hand-picked entry points, ranked by the same score. Edit `NEWBIE` in `scripts/charts.mjs`.
 
 `npm run charts` rebuilds `data/charts.json` from kworb.net (pages cached in `.cache/`; add `-- --fresh` for today's numbers). It prints songs it could not match, so you can add video ids to `EXTRA_VIDEOS`.

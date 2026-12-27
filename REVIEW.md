@@ -1138,7 +1138,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BTS | FOR YOU | [BTS 'FOR YOU' Official MV](https://youtu.be/TTG6nxwdhyA) | BTS JAPAN OFFICIAL | manual override |
 | BTS | Heartbeat | [BTS \(방탄소년단\) ‘Heartbeat \(BTS WORLD OST\)’ MV](https://youtu.be/aKSxbt-O6TA) | BTS WORLD Official | manual override |
 | BTS | Hooligan | [BTS \(방탄소년단\) 'Hooligan' Official MV](https://youtu.be/diBO0gMuTXo) | HYBE LABELS | manual override |
-| BTS | I NEED U | [BTS \(방탄소년단\) 'I NEED U' Official MV \(Original ver.\)](https://youtu.be/jjskoRh8GTE) | HYBE LABELS ✔ |  |
+| BTS | I NEED U | [\[MV\] BTS\(방탄소년단\) \_ I NEED U](https://youtu.be/NMdTd9e-LEI) | 1theK \(원더케이\) | manual override |
 | BTS | IDOL | [BTS \(방탄소년단\) 'IDOL' Official MV](https://youtu.be/pBuZEGYXA6E) | HYBE LABELS ✔ |  |
 | BTS | Just One Day | [\[MV\] BTS\(방탄소년단\) \_ Just One Day\(하루만\)](https://youtu.be/DTcKkcyS410) | 1theK \(원더케이\) | manual override |
 | BTS | Life Goes On | [BTS \(방탄소년단\) 'Life Goes On' Official MV](https://youtu.be/-5q5mZbe3V8) | HYBE LABELS ✔ |  |

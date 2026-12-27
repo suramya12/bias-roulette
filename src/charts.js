@@ -334,7 +334,7 @@ export class Charts {
     $('chartName').textContent = this.list === 'new' ? 'New to K-pop: 100 easy first loves' : 'The all-time K-pop Top 100';
     $('method').textContent = this.list === 'new'
       ? 'Hand-picked entry points (English hooks, crossover hits, viral dances, soundtrack songs), ordered by the same score as the Top 100.'
-      : `Ranked by the average of Spotify streams and official music video views on YouTube. Source: kworb.net, ${this.data.updated}.`;
+      : `Ranked by the average of Spotify streams and official music video views on YouTube, for songs led by a K-pop act. Versions of a song share one place. Source: kworb.net, ${this.data.updated}.`;
   }
 
   #renderList() {

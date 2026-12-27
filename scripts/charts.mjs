@@ -4,6 +4,10 @@
 //
 // Score = average of Spotify streams (all versions of the song) and the views of its
 // official YouTube video. Both numbers come from kworb.net, which tracks them daily.
+// A song has one place: its versions share it, with the streams of all of them and the views of
+// the most viewed official video. Without a stream figure there is no score, so a video of the game
+// that has more views than the last place needs, and is not in the list, is written to "leftOut"
+// with the reason; tests/charts.test.mjs fails when one has none.
 // The "New to K-pop" list is a hand-picked set of easy entry points (NEWBIE below),
 // ranked by the same score.
 
@@ -65,6 +69,11 @@ const ACTS = [
   ['HWASA', '7bmYpVgQub656uNTu6qGNQ', ['HWASA', '화사']],
   ['Jay Park', '4XDi67ZENZcbfKnvMnTYsI', ['Jay Park', '박재범']],
   ['HUNTR/X', '2yNNYQBChuox9A5Ka93BIn', ['HUNTR/X']],
+  ['iKON', '5qRSs6mvI17zrkJpOHkCoM', ['iKON']],
+  ['LEE HI', '7cVZApDoQZpS447nHTsNqu', ['LEE HI', '이하이']],
+  ['CHANYEOL & PUNCH', '6jV25rzTKQ2zMgrqHha1V5', ['CHANYEOL, PUNCH', '찬열, 펀치']],
+  ['MOMOLAND', '5RR0MLwcjc87wjSw2JYdwx', ['MOMOLAND', '모모랜드']],
+  ['FIFTY FIFTY', '4GJ6xDCF5jaUqD6avOuQT6', ['FIFTY FIFTY']],
   ['Saja Boys', '0BJ2EjOqcfgFvlZXNKrNbE', ['Saja Boys']],
   ['K/DA', '4gOc8TsQed9eqnqJct2c5v', ['K/DA']],
 ];
@@ -216,8 +225,6 @@ function trackRows(html) {
 
 // ---------- matching ----------
 const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
-const SKIP_VERSION = /remix|sped|slowed|instrumental|acoustic|inst\.|karaoke|a cappella|live|demo|edit\)|japanese|english ver|korean ver|chinese|-jp ver|version\)|ver\.\)|mix\)/i;
-const KEEP_VERSION = /explicit|clean/i;
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/;
 /**
@@ -225,7 +232,7 @@ const HANGUL = /[ㄱ-ㆎ가-힣]/;
  * "불장난 (PLAYING WITH FIRE)" -> { title: "PLAYING WITH FIRE", keys: [both] }
  */
 function parseTitle(raw) {
-  const t = raw.replace(/[’‘]/g, "'").replace(/\s+-\s+.*$/, '');
+  const t = raw.replace(/[’‘]/g, "'").replace(/\s+[-–]\s+.*$/, '').replace(/\s+-[^-]*ver\.?-$/i, '');
   const parens = [...t.matchAll(/\s+[([](.*?)[)\]]/g)].map((m) => m[1]).filter((p) => !/feat\.|with |ver\.|version|prod\./i.test(p));
   const base = t.replace(/\s+[([].*?[)\]]/g, '').trim() || t;
   const title = HANGUL.test(base) && parens[0] && !HANGUL.test(parens[0]) ? parens[0] : base;
@@ -234,10 +241,12 @@ function parseTitle(raw) {
 
 // Songs credited to a K-pop act but led by a Western artist: not counted.
 const EXCLUDE = new Set(['BTS | My Universe', 'BTS | Left and Right', 'Jung Kook | Left and Right', 'JENNIE | One Of The Girls',
-  'HWASA | Physical', 'BLACKPINK | Kiss And Make Up', 'LISA | SG', 'BLACKPINK | Sour Candy', 'BTS | Waste It On Me', 'Jung Kook | Dreamers']);
+  'HWASA | Physical', 'BLACKPINK | Kiss And Make Up', 'LISA | SG', 'BTS | Savage Love', 'BLACKPINK | Sour Candy', 'BTS | Waste It On Me']);
+// Videos of the game that are another version of a song in the list: "Act | title" -> that song.
+const VERSION_OF = { 'PSY | Oppa Is Just My Style': 'PSY | Gangnam Style' };
 // Titles that differ between Spotify and YouTube, or that fans know by another name.
 const ALIASES = { 'SEVENTEEN | Super': ['손오공'] };
-const DISPLAY = { 'BTS | Burning Up': 'FIRE', 'BTS | Boy With Luv': 'Boy With Luv' };
+const DISPLAY = { 'BTS | Burning Up': 'FIRE', 'MOMOLAND | BBoom Bboom': 'BBoom BBoom', 'BTS | Boy With Luv': 'Boy With Luv' };
 
 /** The YouTube title with the quoted song name removed, so "Permission to Dance" is not a dance video. */
 const shell = (t) => t.replace(/['‘’"“”「][^'‘’"“”」]+['‘’"“”」]/g, '');
@@ -269,7 +278,6 @@ async function main() {
     const html = await page(`https://kworb.net/spotify/artist/${id}_songs.html`);
     const songs = new Map();
     for (const t of trackRows(html)) {
-      if (SKIP_VERSION.test(t.title) && !KEEP_VERSION.test(t.title)) continue;
       const p = parseTitle(t.title);
       const k = norm(p.title);
       if (!k || EXCLUDE.has(`${act} | ${p.title}`)) continue;
@@ -326,6 +334,7 @@ async function main() {
   // Big songs (and newbie picks) whose video is not in kworb's lists: take the video id the
   // idol-mode resolver already verified (data/videos.json) and read its views from kworb.
   const known = JSON.parse(await readFile(path.join(root, 'data', 'videos.json'), 'utf8'));
+  const counts = JSON.parse(await readFile(path.join(root, 'data', 'kpop-views.json'), 'utf8')).views;
   const knownId = (act, title) => {
     const want = norm(title);
     for (const [k, v] of Object.entries(known)) {
@@ -342,7 +351,7 @@ async function main() {
       const id = knownId(act, s.title);
       if (!id) continue;
       const html = await page(`https://kworb.net/youtube/video/${id}.html`).catch(() => '');
-      const views = num(html.match(/Total views[^0-9]*([\d,]+)/)?.[1] || 0);
+      const views = num(html.match(/Total views[^0-9]*([\d,]+)/)?.[1] || 0) || counts[id] || 0;
       if (views) entries.set(key, { artist: act, title: s.title, videoId: id, views, streams: s.streams });
     }
   }
@@ -363,11 +372,23 @@ async function main() {
   }
   newbie.sort((a, b) => b.score - a.score);
 
+  // Videos with enough views for a place that have none: say why.
+  const placed = new Set(top.flatMap((e) => [e.videoId, norm(keyOf(e))]));
+  const leftOut = [];
+  for (const [key, v] of Object.entries(known)) {
+    const views = counts[v.id] || 0;
+    if (views / 2 <= top.at(-1).score || placed.has(v.id) || placed.has(norm(key))) continue;
+    const [artist, title] = key.split(' | ');
+    const why = VERSION_OF[key] ? `a version of ${VERSION_OF[key]}` : EXCLUDE.has(key) ? 'led by an artist outside K-pop' : '';
+    leftOut.push({ artist, title, videoId: v.id, views, why });
+  }
+
   const out = {
     updated: new Date().toISOString().slice(0, 10),
     source: 'kworb.net (Spotify streams, YouTube views)',
     method: 'Score = (Spotify streams + official video views) / 2',
     top,
+    leftOut,
     newbie: newbie.map((e, i) => ({ rank: i + 1, ...e })),
   };
   await writeFile(path.join(root, 'data', 'charts.json'), JSON.stringify(out, null, 1) + '\n');
@@ -375,6 +396,8 @@ async function main() {
   console.log(`Top 100 written (${all.length} candidates). #1 ${keyOf(top[0])}, #100 ${keyOf(top[99])} (${top[99].score.toLocaleString('en-US')}).`);
   console.log(`New to K-pop: ${newbie.length} songs.`);
   if (missing.length) console.log(`\nNEWBIE picks not found (${missing.length}):\n  ` + missing.join('\n  '));
+  const open = leftOut.filter((e) => !e.why);
+  if (open.length) console.log(`\nEnough views for a place, but no score and no reason (add the act or a reason):\n  ` + open.map(keyOf).join('\n  '));
   const bigUnmatched = unmatched.filter((u) => num(u.match(/\(([\d,]+)\)$/)[1]) > 300e6);
   if (bigUnmatched.length) console.log(`\nOfficial videos over 300M views with no Spotify match:\n  ` + bigUnmatched.join('\n  '));
   // Big Spotify songs with no video in the lists: candidates for EXTRA_VIDEOS.
