@@ -96,6 +96,19 @@ test('the wheels that were wrong stay right', () => {
   assert.ok(has('Yesung', 'SUPER JUNIOR-K.R.Y.').length > 0);
 });
 
+test('a song by a part of a group is only on the wheels of those who sing it', () => {
+  const on = (act, title) => roster.idols.filter((i) => idolSongs(roster, i).some((s) => s.key === songKey(act, title))).map((i) => i.name).sort();
+  assert.deepEqual(on('BTS', 'Euphoria'), ['BTS', 'Jungkook'].filter((n) => byName.has(n)));
+  assert.deepEqual(on('WINNER', "I'M YOUNG"), ['Nam Taehyun', 'WINNER'].filter((n) => byName.has(n)));
+  const adult = on('TREASURE', 'THE WAY TO');
+  for (const rapper of ['Choi Hyunsuk', 'Yoshi', 'Haruto']) assert.ok(!adult.includes(rapper), rapper);
+  assert.ok(adult.includes('Junkyu') && adult.includes('Asahi'));
+  assert.deepEqual(on('THE BOYZ', 'Passion Fruit'), ['Sunwoo', 'THE BOYZ']);
+  assert.deepEqual(on('THE BOYZ', 'Rat In The Trap'), ['Jacob', 'New', 'THE BOYZ']);
+  assert.deepEqual(on('THE BOYZ', 'Honey'), ['Sunwoo', 'THE BOYZ']);
+  assert.ok(!on('EXO', 'MAMA').includes('Xiumin'), "the video of MAMA is EXO-K's");
+});
+
 test('no song plays a dance practice or a choreography video', async () => {
   const videos = JSON.parse(await readFile(new URL('../data/videos.json', import.meta.url), 'utf8'));
   const drill = /choreograph|안무|dance practice/i;
