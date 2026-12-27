@@ -282,6 +282,11 @@ export function isClaimedToday(side, date = new Date()) {
   return state.day.date === today && state.day.sealed[side] === true;
 }
 
+/** A set song counts under its id now or under one it had before its video was replaced (item.was). */
+function ownsItem(ownedBySide, item) {
+  return isSide(item?.side) && [item.id, ...(item.was ?? [])].some((id) => ownedBySide[item.side].has(id));
+}
+
 /** Check sets against owned song video ids; award +150 dust for each newly completed set. */
 export function checkSets(sets) {
   if (!Array.isArray(sets) || !sets.length) return { completed: [], dust: 0 };
@@ -293,7 +298,7 @@ export function checkSets(sets) {
 
   for (const set of sets) {
     if (!set?.id || !Array.isArray(set.items) || !set.items.length || done.has(set.id)) continue;
-    const allOwned = set.items.every((item) => isSide(item?.side) && ownedBySide[item.side].has(item.id));
+    const allOwned = set.items.every((item) => ownsItem(ownedBySide, item));
     if (allOwned) {
       done.add(set.id);
       state.completedSets.push(set.id);
@@ -318,7 +323,7 @@ export function setProgress(sets) {
     const items = (set.items || []).map((item) => ({
       side: item.side,
       id: item.id,
-      owned: isSide(item.side) && ownedBySide[item.side].has(item.id),
+      owned: ownsItem(ownedBySide, item),
     }));
     const ownedCount = items.filter((item) => item.owned).length;
     const totalCount = items.length;

@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T05:43:57.423Z
+Generated: 2026-12-27T05:46:40.746Z
 
 ## Flagged
 
@@ -1120,7 +1120,7 @@ Generated: 2026-12-27T05:43:57.423Z
 | Chiai Fujikawa — Eien ni Ikkai no | [SHT6PLktB6o](https://www.youtube.com/watch?v=SHT6PLktB6o) | KADOKAWAanime | creditless | 90 |
 | iri — Period | [C2xa1Yn\_Nbc](https://www.youtube.com/watch?v=C2xa1Yn_Nbc) | 【フジテレビ】アニメ公式チャンネル | creditless | 90 |
 | TOOBOE — Yumegokochi | [IqJEHa3PLCQ](https://www.youtube.com/watch?v=IqJEHa3PLCQ) | 【フジテレビ】アニメ公式チャンネル | creditless | 90 |
-| Hina Tachibana — Dear My Soleil | [-7h--XTyj8A](https://www.youtube.com/watch?v=-7h--XTyj8A) | ハピネット【アニメ公式】 | creditless | 90 |
+| Hina Tachibana — Dear My Soleil | [b1E7qpFWpEM](https://www.youtube.com/watch?v=b1E7qpFWpEM) | ハピネット【アニメ公式】 | creditless | 90 |
 | 310 — Perfect Day | [g5yCkyCZ6ZA](https://www.youtube.com/watch?v=g5yCkyCZ6ZA) | アニプレックス チャンネル | creditless | 90 |
 | NANAOAKARI — Ashita no Watashi ni Sachi Are | [VEb3rctB3dc](https://www.youtube.com/watch?v=VEb3rctB3dc) | アニプレックス チャンネル | creditless | 90 |
 | Sangatsu no Phantasia — Kaze no Naka wa Hashirukkyanai\! | [YAds5em3jNs](https://www.youtube.com/watch?v=YAds5em3jNs) | アニプレックス チャンネル | tv | 90 |
@@ -1149,7 +1149,7 @@ Generated: 2026-12-27T05:43:57.423Z
 | Yui Sakurai — Hikari | [0-TmeFnVfyQ](https://www.youtube.com/watch?v=0-TmeFnVfyQ) | Crunchyroll | tv | 100 |
 | Mayu Maeshima — BEAUTIFUL | [iD1oBQb5V5c](https://www.youtube.com/watch?v=iD1oBQb5V5c) | KADOKAWAanime | creditless | 90 |
 | sajou no hana — Shirubekikoto | [45ZUyD\_SxeQ](https://www.youtube.com/watch?v=45ZUyD_SxeQ) | KADOKAWAanime | creditless | 90 |
-| the peggies — Like You o\(\>\<\)o Love You? | [6Kb695VS4B4](https://www.youtube.com/watch?v=6Kb695VS4B4) | KADOKAWAanime | creditless | 90 |
+| Banri, Seiha, Ouka, Minami & Kotono Shiunji — Like You o\(\>\<\)o Love You? | [6Kb695VS4B4](https://www.youtube.com/watch?v=6Kb695VS4B4) | KADOKAWAanime | creditless | 90 |
 | Makoto Furukawa — Hightail it | [tREaqJGPbds](https://www.youtube.com/watch?v=tREaqJGPbds) | KADOKAWAanime | creditless | 90 |
 | NICHIMEZO — A Miracle Worthy of You | [gmsbvp2RZJA](https://www.youtube.com/watch?v=gmsbvp2RZJA) | Crunchyroll | tv | 100 |
 | Kazuki Mikadono \(Yurina Amami\) — Aimai Graffiti | [4YVbQRK4rS0](https://www.youtube.com/watch?v=4YVbQRK4rS0) | Crunchyroll | tv | 100 |
@@ -2023,7 +2023,7 @@ Generated: 2026-12-27T05:43:57.423Z
 | Lysia Plaid \(Kana Hanazawa\) — Finally | [nzM2qhUdThw](https://www.youtube.com/watch?v=nzM2qhUdThw) | isekai channel @バンダイナムコフィルムワークス | creditless | 90 |
 | Yuki Tanaka — Familiar | [kApuWQXmrCA](https://www.youtube.com/watch?v=kApuWQXmrCA) | isekai channel @バンダイナムコフィルムワークス | creditless | 90 |
 | Fanka & JAWS — The Tides | [ILGsRUS5Xtw](https://www.youtube.com/watch?v=ILGsRUS5Xtw) | Crunchyroll | tv | 82 |
-| Fanka — OverThink | [hsGpTsQr8O0](https://www.youtube.com/watch?v=hsGpTsQr8O0) | アニプレックス チャンネル | mv | 90 |
+| bicaso feat. EAERAN — OverThink | [hsGpTsQr8O0](https://www.youtube.com/watch?v=hsGpTsQr8O0) | アニプレックス チャンネル | mv | 90 |
 | Kiyoe Yoshioka — Dekoboko | [XWB5xEzIfzo](https://www.youtube.com/watch?v=XWB5xEzIfzo) | KADOKAWAanime | creditless | 96 |
 | Sangatsu no Phantasia — Shikaku Unmei | [0llzTiAMYY8](https://www.youtube.com/watch?v=0llzTiAMYY8) | KADOKAWAanime | creditless | 97 |
 | sumika — Glitter | [VW92Wnl5eIs](https://www.youtube.com/watch?v=VW92Wnl5eIs) | KADOKAWAanime | creditless | 100 |

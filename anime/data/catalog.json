@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T05:43:57.423Z",
+  "generated": "2026-12-27T05:46:40.746Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -41262,54 +41262,54 @@
       "aliases": [],
       "kind": "theme",
       "show": "Can a Boy-Girl Friendship Survive?",
-      "use": "OP",
+      "use": "ED",
       "year": 2025,
       "picked": [
-        "-7h--XTyj8A"
+        "b1E7qpFWpEM"
       ],
       "videos": [
         {
-          "id": "-7h--XTyj8A",
+          "id": "b1E7qpFWpEM",
           "kind": "creditless",
           "channel": "ハピネット【アニメ公式】",
           "channelId": "UCpmsvJysavBvOKMBoLeO18Q",
-          "title": "TVアニメ「男女の友情は成立する？（いや、しないっ‼）」ノンクレジットOP | HoneyWorks feat.ハコニワリリィ「質問、恋って何でしょうか?」",
+          "title": "TVアニメ「男女の友情は成立する？（いや、しないっ‼）」ノンクレジットED | 立花日菜「Dear my Soleil」",
           "source": "official",
           "seconds": 90,
-          "views": 5860274,
-          "published": "2025-04-04",
+          "views": 509386,
+          "published": "2025-04-11",
           "hd": true,
           "quality": {
             "hd": true,
-            "width": 1920,
-            "height": 1080,
-            "label": "1080p",
+            "width": 1280,
+            "height": 720,
+            "label": "720p",
             "source": "watch-page-formats",
-            "checked": "2026-12-26T12:24:50.744Z"
+            "checked": "2026-12-27T05:46:39.916Z"
           },
-          "checked": "2026-12-26T12:24:50.744Z"
+          "checked": "2026-12-27T05:46:39.916Z"
         }
       ],
       "video": {
-        "id": "-7h--XTyj8A",
+        "id": "b1E7qpFWpEM",
         "kind": "creditless",
         "channel": "ハピネット【アニメ公式】",
         "channelId": "UCpmsvJysavBvOKMBoLeO18Q",
-        "title": "TVアニメ「男女の友情は成立する？（いや、しないっ‼）」ノンクレジットOP | HoneyWorks feat.ハコニワリリィ「質問、恋って何でしょうか?」",
+        "title": "TVアニメ「男女の友情は成立する？（いや、しないっ‼）」ノンクレジットED | 立花日菜「Dear my Soleil」",
         "source": "official",
         "seconds": 90,
-        "views": 5860274,
-        "published": "2025-04-04",
+        "views": 509386,
+        "published": "2025-04-11",
         "hd": true,
         "quality": {
           "hd": true,
-          "width": 1920,
-          "height": 1080,
-          "label": "1080p",
+          "width": 1280,
+          "height": 720,
+          "label": "720p",
           "source": "watch-page-formats",
-          "checked": "2026-12-26T12:24:50.744Z"
+          "checked": "2026-12-27T05:46:39.916Z"
         },
-        "checked": "2026-12-26T12:24:50.744Z"
+        "checked": "2026-12-27T05:46:39.916Z"
       },
       "flag": null
     },
@@ -42985,8 +42985,8 @@
       "flag": null
     },
     {
-      "id": "the-peggies|like-you-o-o-love-you",
-      "artist": "the peggies",
+      "id": "banri-seiha-ouka-minami-kotono-shiunji|like-you-o-o-love-you",
+      "artist": "Banri, Seiha, Ouka, Minami & Kotono Shiunji",
       "title": "Like You o(><)o Love You?",
       "aliases": [],
       "kind": "theme",
@@ -94824,14 +94824,14 @@
       "flag": null
     },
     {
-      "id": "fanka|overthink",
-      "artist": "Fanka",
+      "id": "bicaso-feat-eaeran|overthink",
+      "artist": "bicaso feat. EAERAN",
       "title": "OverThink",
       "aliases": [],
       "kind": "theme",
       "show": "Link Click",
       "use": "ED",
-      "year": 2021,
+      "year": 2022,
       "picked": [
         "hsGpTsQr8O0"
       ],

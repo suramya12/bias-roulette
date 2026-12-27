@@ -7,6 +7,7 @@
 // The id wins while it can be won. If it left the catalogue, artist and song find the replacement upload.
 // For anime, "artist" may be the show; for Bollywood the film, a singer or a star.
 // The script stops without writing when a song cannot be won: pick another one in the source.
+// A song whose video was replaced keeps its old ids in "was", so an owner of the old card still counts.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
@@ -79,6 +80,7 @@ export async function loadCatalogs(root = ROOT) {
     const data = await readJson(resolve(root, side, 'data/data.json'));
     catalogs[side] = collectible(data, deck.pool).songs.map((s) => ({
       id: s.id, title: s.t, artists: [s.by, s.show, s.film, ...(s.singers ?? []), ...(s.stars ?? [])].filter(Boolean),
+      ...(s.was?.length && { was: s.was }),
     }));
   }
   return catalogs;
@@ -131,7 +133,7 @@ export function buildSets(source, catalogs) {
       const hit = catalogs[song.side] && matchSong(catalogs[song.side], song);
       if (!hit) problems.push(`${id}: ${song.artist} - ${song.song} (${song.side}) cannot be won`);
       else if (items.some((item) => item.side === song.side && item.id === hit.id)) problems.push(`${id}: ${song.artist} - ${song.song} is in the set twice`);
-      else items.push({ side: song.side, id: hit.id });
+      else items.push({ side: song.side, id: hit.id, ...(hit.was && { was: hit.was }) });
     }
     const sides = new Set(items.map((item) => item.side)).size;
     if (items.length < 5) problems.push(`${id}: ${items.length} songs, a set needs at least 5`);

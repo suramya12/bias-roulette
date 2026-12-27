@@ -219,6 +219,24 @@ test('sets ownership, +150 dust on first completion, and nearly-complete-first s
   assert.equal(prog[2].complete, true);
 });
 
+test('a set song counts when the player owns the id it had before its video was replaced', () => {
+  globalThis.localStorage = makeStorage();
+  const sets = [
+    { id: 'moved', side: 'anime', name: 'Moved', blurb: 'b', items: [{ side: 'anime', id: 'new1', was: ['old1', 'older1'] }, { side: 'anime', id: 'a2' }] },
+    { id: 'other', side: 'anime', name: 'Other', blurb: 'b', items: [{ side: 'anime', id: 'new3', was: ['old3'] }, { side: 'anime', id: 'a2' }] },
+  ];
+
+  report('anime', { owned: 2, total: 10, ids: ['older1', 'a2'] });
+  const before = Object.fromEntries(setProgress(sets).map((s) => [s.id, s]));
+  assert.deepEqual([before.moved.ownedCount, before.moved.complete], [2, true]);
+  assert.deepEqual([before.other.ownedCount, before.other.complete], [1, false]);
+  assert.deepEqual(checkSets(sets).completed.map((s) => s.id), ['moved']);
+
+  // An old id belongs to one side only.
+  report('pop', { owned: 1, total: 10, ids: ['old3'] });
+  assert.deepEqual(checkSets(sets).completed, []);
+});
+
 test('date helpers handle month and leap-year boundaries', () => {
   assert.equal(prevDate('2026-03-01'), '2026-02-28');
   assert.equal(prevDate('2024-03-01'), '2024-02-29');

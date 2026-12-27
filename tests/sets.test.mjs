@@ -28,6 +28,22 @@ test('the names in the source find the same songs without the pinned id', async 
   }
 });
 
+test('a set names the old ids of a song whose video was replaced', () => {
+  const songs = Array.from({ length: 5 }, (_, i) => ({ id: `new${i}`, title: `Song ${i}`, artists: ['A'], ...(i === 0 && { was: ['old0'] }) }));
+  const source = { sets: [{ id: 'x', side: 'anime', name: 'X', blurb: '', songs: songs.map((s) => ({ side: 'anime', artist: 'A', song: s.title, id: s.id })) }] };
+  const { sets, problems } = buildSets(source, { anime: songs });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(sets[0].items.slice(0, 2), [{ side: 'anime', id: 'new0', was: ['old0'] }, { side: 'anime', id: 'new1' }]);
+});
+
+test('every replaced anime song in a published set carries its old ids', async () => {
+  const { songs } = JSON.parse(await readFile(new URL('../anime/data/data.json', import.meta.url), 'utf8'));
+  const was = new Map(songs.filter((s) => s.was).map((s) => [s.id, s.was]));
+  const items = (await read('sets.json')).sets.flatMap((set) => set.items).filter((item) => item.side === 'anime');
+  assert.ok(items.some((item) => was.has(item.id)), 'the sets hold replaced songs');
+  for (const item of items) assert.deepEqual(item.was, was.get(item.id), item.id);
+});
+
 test('a song that cannot be won, a double and a small set are reported', () => {
   const songs = catalogs.pop.slice(0, 5).map((s) => ({ side: 'pop', artist: s.artists[0], song: s.title, id: s.id }));
   const build = (list, side = 'pop') => buildSets({ sets: [{ id: 'x', side, name: 'X', blurb: '', songs: list }] }, catalogs).problems;
