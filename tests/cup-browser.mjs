@@ -32,7 +32,7 @@ const STILL = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180">
 const port = await freePort(), base = `http://localhost:${port}/`;
 const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: String(port) }, windowsHide: true });
 const profile = await mkdtemp(path.join(os.tmpdir(), 'cup-check-'));
-const chrome = spawn(await findChrome(), ['--headless=new', '--disable-gpu', '--no-first-run',
+const chrome = spawn(await findChrome(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
   '--no-default-browser-check', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true });
 const shots = process.env.CUP_SHOTS, axe = process.env.AXE_PATH ? await readFile(process.env.AXE_PATH, 'utf8') : null;
 if (shots) await mkdir(shots, { recursive: true });
