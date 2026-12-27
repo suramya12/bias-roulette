@@ -16,8 +16,9 @@
 //   engrave(band, at = 0, { soft })  Put names on the dial (dial.js, "band"). soft: fade from the names that are there.
 //   level(name, ms = 520)            How much of the dial is seen: one of LEVELS below. pair: only its edge, with room on it
 //                                    for a few names in zones (dial.js, "zone").
-//   hub(label, press, { off, dark }) The main button. press(event) runs on a click, and on a press on a turning dial.
+//   hub(label, press, { off, dark, retry })  The main button. press(event) runs on a click, and on a press on a turning dial.
 //                                    off: nothing to do now. dark: a video plays, the lights go down.
+//                                    retry: what was pressed did not work, and this is the same once more.
 //   spinTo(index, { least, seconds, flick })  Turn to a drawn result. flick: the speed of a hand, instead of a push.
 //   brake()                          At rest within a second, on the same result.
 //   land(), cancel()                 At rest now: on the result, or where it is (the spin gives null).
@@ -185,9 +186,10 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     // when it was pressed: a slow computer may get here much later
     const now = event.timeStamp;
     // The second half of a double click. It is not for what the first half brought, which may be another mode or another cup.
-    // Where the hub says the same as before it is another press: without motion a showdown is that quick.
+    // Where the hub says the same as before, or asks for the same once more, it is another press: without motion a showdown is
+    // that quick, and so is "no connection".
     const says = `${current.id} ${current.state.label}`;
-    if (now - pressed < DOUBLE && (current.moving || current.busy || (says !== said && !between))) return;
+    if (now - pressed < DOUBLE && (current.moving || current.busy || (says !== said && !between && !current.state.retry))) return;
     pressed = now;
     said = says;
     between = false;
@@ -220,7 +222,7 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     const desk = {
       id, on: {}, byHand: false,
       busy: false,
-      state: { band: null, at: 0, level: 'idle', label: '', press: null, off: false, dark: false },
+      state: { band: null, at: 0, level: 'idle', label: '', press: null, off: false, dark: false, retry: false },
       get area() { return area; },
       get index() { return desk === current ? dial.turning.index : desk.state.at; },
       get moving() { return desk === current && dial.turning.moving && !desk.byHand; },
@@ -236,8 +238,8 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
         desk.state.level = level;
         if (desk === current) place(ms);
       },
-      hub(words, act, { off = false, dark = false } = {}) {
-        Object.assign(desk.state, { label: words, press: act, off, dark });
+      hub(words, act, { off = false, dark = false, retry = false } = {}) {
+        Object.assign(desk.state, { label: words, press: act, off, dark, retry });
         if (desk === current) showHub();
       },
       spinTo(index, { least = 60, seconds = 3.4, flick = 0 } = {}) {

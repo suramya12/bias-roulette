@@ -90,7 +90,7 @@ export function createView(section, context) {
     const wait = (what) => { drawn = ''; open(what); };
     const slow = setTimeout(() => { if (mine === asked) wait({ large: coming, small: true, hub: 'Loading' }); }, screen ? SLOW : 0);
     ask().then(go(then), go(() => {
-      wait({ large: lost, small: true, text: 'Check the connection, then try again.', hub: 'Try again', other: other(), act: () => whenHere({ here, ask, coming, lost, other }, then) });
+      wait({ large: lost, small: true, text: 'Check the connection, then try again.', hub: 'Try again', retry: true, other: other(), act: () => whenHere({ here, ask, coming, lost, other }, then) });
     }));
   }
   /** Go on once everybody in this cup is known: at once most of the time. */
@@ -437,7 +437,7 @@ export function createView(section, context) {
   // ---------- the opening: something to say before the first match ----------
   let said = null;
   /** over: above the large words. text: below them. small: a sentence, not a number. hub, act: the one main thing. other: buttons for the rest. */
-  function open({ over = '', large, text = '', small = false, hub, act = null, other = [] }) {
+  function open({ over = '', large, text = '', small = false, hub, act = null, retry = false, other = [] }) {
     dropPlayer();
     result.clear();
     wheel.cancel();
@@ -447,7 +447,7 @@ export function createView(section, context) {
     opening.replaceChildren(...(over ? [el('p', 'cup-over', over)] : []), name, ...(text ? [el('p', 'cup-text', text)] : []), ...(other.length ? [el('div', 'pairs', ...other)] : []));
     layOpening();
     if (entrants.length) wheel.engrave(entrants.map((who) => who.name));
-    desk.hub(hub, act, { off: !act });
+    desk.hub(hub, act, { off: !act, retry });
     say([over, large, text].filter(Boolean).join('. '));
   }
   function layOpening() {

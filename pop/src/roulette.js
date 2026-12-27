@@ -407,7 +407,7 @@ function createRoulette(section, context) {
       retry = again;
       over.textContent = old ? 'The songs have changed since you opened this page.' : 'The songs did not load. Check the connection.';
       say(over.textContent);
-      if (old) desk.hub('Reload', () => location.reload()); else desk.hub('Try again', press);
+      if (old) desk.hub('Reload', () => location.reload()); else desk.hub('Try again', press, { retry: true });
       // friends can still name something else
       $('.group-aside').hidden = !group;
       return null;
