@@ -24,6 +24,9 @@ test('a person and their band do not have the same song twice on one wheel', () 
   const two = [song('a', 'Queen', 'Love Kills'), song('b', 'Freddie Mercury', 'Love Kills (Remastered)')];
   assert.match(check(two, { bands }).join(), /on the wheel of Freddie Mercury already, as Queen - Love Kills/);
   assert.deepEqual(check([two[0], song('b', 'ABBA', 'Love Kills')], { bands }), [], 'another act may have a song of that name');
+  const wheel = (one, two) => check([song('a', 'Queen', one), song('b', 'Queen', two)], { bands: { Queen: [] } }).length;
+  for (const [one, two] of [['Dura', 'Dura REMIX'], ['PORFA', '#Porfa ACOUSTIC'], ['Just a Little More Love', 'Just a Little More Love rmx'], ['Que Dia Es Hoy', 'Qué Día Es Hoy (Self-Control) Remix']]) assert.equal(wheel(one, two), 1, two);
+  for (const [one, two] of [['Alone', 'Alone, Pt. II'], ['Go Hard', 'Go Hard 2.0'], ['Rain', 'Rain III'], ['Remix', 'Acoustic']]) assert.equal(wheel(one, two), 0, two);
 });
 
 test('a lead artist whom the title of the video names is on the line', () => {

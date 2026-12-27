@@ -82,9 +82,9 @@ export function problems({ songs }, acts, { channels, retired = [], bands = {}, 
   for (const [one, theirs] of Object.entries(bands)) out.push(...twice(songs, [one, ...theirs]));
   if (videos) {
     // Whoever leads the song has it on the wheel, unless the wheel holds the song already in another version.
-    const holds = new Set(songs.flatMap((s) => [s.by, ...(s.with || [])].map((a) => `${a}|${key(s.t)}`)));
+    const holds = new Set(songs.flatMap((s) => [s.by, ...(s.with || [])].map((a) => `${a}|${songName(s.t)}`)));
     for (const s of songs) for (const a of unnamed(s, videos[s.id]?.[0], acts, bands)) {
-      if (!videos[s.id][3] && !holds.has(`${a}|${key(s.t)}`)) out.push(`${s.by} - ${s.t} (${s.id}): YouTube's title names ${a} as a lead artist too. Add them to "with", or say in data/videos.json why not`);
+      if (!videos[s.id][3] && !holds.has(`${a}|${songName(s.t)}`)) out.push(`${s.by} - ${s.t} (${s.id}): YouTube's title names ${a} as a lead artist too. Add them to "with", or say in data/videos.json why not`);
     }
   }
   for (const r of retired) {
@@ -96,12 +96,15 @@ export function problems({ songs }, acts, { channels, retired = [], bands = {}, 
   return out;
 }
 
-/** A wheel holds the songs of a person and of their bands: the same song under two of these names would stand there twice. */
+/** The song behind a title: "Dura REMIX" is "Dura". "Alone, Pt. II" and "Go Hard 2.0" are songs of their own. */
+export const songName = (t) => key(fold(t).replace(/#/g, '').replace(/\s*[([][^)\]]*[)\]]/g, ' ').replace(/(?<=\S)\s*\b(?:remix|rmx|acoustic|acustic[oa]|unplugged|a cappella|extended|demo)\b.*$/, '')) || key(t);
+
+/** A wheel holds the songs of a person and of their bands: the same song under two of these names, or as a remix, would stand there twice. */
 function twice(songs, names) {
   const seen = new Map(), out = [];
   for (const s of songs) {
     if (![s.by, ...(s.with || [])].some((a) => names.includes(a))) continue;
-    const k = key(s.t), first = seen.get(k);
+    const k = songName(s.t), first = seen.get(k);
     if (first) out.push(`${s.by} - ${s.t} (${s.id}): on the wheel of ${names[0]} already, as ${first.by} - ${first.t} (${first.id})`);
     else seen.set(k, s);
   }

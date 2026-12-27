@@ -77,7 +77,7 @@ Then run `node scripts/chart.mjs` and `node scripts/audit.mjs`. `chart.mjs` stop
 ### What belongs in the list
 
 - **Official videos only**, from the channel of the artist, the label, the film or the distributor. A check mark or "Official" in a channel's name proves nothing: read what the channel says about itself. The music video comes first, then an official performance video, then an official lyric video or visualizer. Audio uploads, teasers, dance practices, fan videos and reactions do not count. An official concert or television video counts only when the song has no other official video, as `performance`.
-- **One line per song.** The same song by a person and by their band would stand twice on one wheel, so it is listed once. Remixes, acoustic versions and other languages of the same recording are not separate songs.
+- **One line per song.** The same song by a person and by their band would stand twice on one wheel, so it is listed once. Remixes, acoustic versions and other languages of the same recording are not separate songs. The data step refuses a remix or an acoustic take next to the song itself. A numbered sequel ("Alone, Pt. II", "Go Hard 2.0") is a song of its own.
 - **Lead credit only.** A song with this artist as a guest (`Other Artist - Song ft. This Artist`) belongs to the other artist.
 - Titles are written as the artist writes them, without "(Official Video)" and the like.
 
