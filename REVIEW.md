@@ -1252,7 +1252,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BTS | Euphoria | [BTS \(방탄소년단\) 'Euphoria : Theme of LOVE YOURSELF 起 Wonder'](https://youtu.be/kX0vO4vlJuU) | HYBE LABELS | manual override |
 | BTS | FAKE LOVE | [BTS \(방탄소년단\) 'FAKE LOVE' Official MV](https://youtu.be/7C2z4GqqS5E) | HYBE LABELS ✔ |  |
 | BTS | Film out | [BTS \(방탄소년단\) 'Film out' Official MV](https://youtu.be/zFT3f9biz68) | HYBE LABELS | manual override |
-| BTS | FIRE | [BTS \(방탄소년단\) '불타오르네 \(FIRE\)' Official MV](https://youtu.be/4ujQOR2DMFM) | HYBE LABELS ✔ |  |
+| BTS | FIRE | [\[MV\] BTS\(방탄소년단\) \_ FIRE \(불타오르네\)](https://youtu.be/ALj5MKjy2BU) | 1theK \(원더케이\) | manual override |
 | BTS | FOR YOU | [BTS 'FOR YOU' Official MV](https://youtu.be/TTG6nxwdhyA) | BTS JAPAN OFFICIAL | manual override |
 | BTS | Heartbeat | [BTS \(방탄소년단\) ‘Heartbeat \(BTS WORLD OST\)’ MV](https://youtu.be/aKSxbt-O6TA) | BTS WORLD Official | manual override |
 | BTS | Hooligan | [BTS \(방탄소년단\) 'Hooligan' Official MV](https://youtu.be/diBO0gMuTXo) | HYBE LABELS | manual override |
@@ -1263,7 +1263,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | BTS | Lights | [BTS 'Lights' Official MV](https://youtu.be/eaUpme4jalE) | UNIVERSAL MUSIC JAPAN | manual override |
 | BTS | Make It Right | [BTS \(방탄소년단\) 'Make It Right \(feat. Lauv\)' Official MV](https://youtu.be/eXBu09fwe3I) | HYBE LABELS | manual override |
 | BTS | Merry Go Round | [BTS \(방탄소년단\) ‘Merry Go Round’ Official MV](https://youtu.be/eJXL4-4m5nY) | BANGTANTV | manual override |
-| BTS | MIC Drop | [BTS \(防弾少年団\) 'MIC Drop -Japanese ver.-' Official MV](https://youtu.be/8mBHDHIb-kM) | UNIVERSAL MUSIC JAPAN ✔ |  |
+| BTS | MIC Drop | [BTS \(방탄소년단\) 'MIC Drop \(Steve Aoki Remix\)' Official MV](https://youtu.be/kTlv5_Bs8aw) | HYBE LABELS | manual override |
 | BTS | N.O | [BTS \(방탄소년단\) 'N.O' Official MV](https://youtu.be/r5GaAEHvHj0) | HYBE LABELS | manual override |
 | BTS | No More Dream | [BTS \(방탄소년단\) 'No More Dream' Official MV](https://youtu.be/rBG5L7UsUxA) | HYBE LABELS ✔ |  |
 | BTS | NORMAL | [BTS \(방탄소년단\) ‘NORMAL’ Official MV](https://youtu.be/GEk4jHwfFTA) | HYBE LABELS | manual override |
@@ -2883,8 +2883,8 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | HUNTR/X | Free | ["Free" \| Official Lyric Video \| Sony Animation](https://youtu.be/fjOeJssZX_Q) | Sony Pictures Animation | manual override |
 | HUNTR/X | Golden | [“Golden” Official Lyric Video \| KPop Demon Hunters \| Sony Animation](https://youtu.be/yebNIHKAC4A) | Sony Pictures Animation | manual override |
 | HUNTR/X | How It’s Done | ["How It's Done" Official Lyric Video \| KPop Demon Hunters \| Sony Animation](https://youtu.be/QGsevnbItdU) | Sony Pictures Animation | manual override |
-| HUNTR/X | Takedown | [“Takedown” KPop Demon Hunters \(Soundtrack from the Netflix Film\) \| HUNTR/X](https://youtu.be/Ve_a9CXjlQc) | Republic Records | manual override |
-| HUNTR/X | What It Sounds Like | [‘What It Sounds Like’ Lyric Video \| KPop Demon Hunters \| Netflix](https://youtu.be/Qz7-Pa3QFQI) | Netflix | manual override |
+| HUNTR/X | Takedown | [“Takedown” Official Lyric Video feat. Jeongyeon, Jihyo and Chaeyoung from TWICE \| KPop Demon Hunters](https://youtu.be/l8Dr7vzMSVE) | Sony Pictures Animation | manual override |
+| HUNTR/X | What It Sounds Like | ["What It Sounds Like " \| Official Song Clip \| KPop Demon Hunters \| Sony Animation](https://youtu.be/TbMEMCvFbZk) | Sony Pictures Animation | manual override |
 | HUR HYUNJUN | Backseat | [현준\(HYUNJUN\) ‘Backseat’ Official MV](https://youtu.be/v-XYH0tk8D8) | Blossom Entertainment | manual override |
 | HUR HYUNJUN | BARAGI | [BARAGI ACOUSTIC 허현준 바라기  M/V  HYUNJUN HUR](https://youtu.be/r_RzMYVzu3c) | Hyunjun Hur | manual override |
 | HUR HYUNJUN | Let Me Drown | [Let Me Drown M/V -  HyunJun Hur \(허현준\)](https://youtu.be/a2TSTYeuV6w) | Hyunjun Hur | manual override |
@@ -6765,7 +6765,7 @@ then run `npm run resolve`. Overrides are never overwritten by a re-run.
 | S.M. THE BALLAD | Hot Times | [S.M. THE BALLAD 에스엠 더 발라드 'Hot Times \(시험하지 말기\)' MV](https://youtu.be/kBfcWmt9JHM) | SMTOWN | manual override |
 | S.M. THE BALLAD | Miss You | [S.M. THE BALLAD 에스엠 더 발라드 '너무 그리워 \(Miss You\)' MV](https://youtu.be/LCjOqBZCWUc) | SMTOWN | manual override |
 | Saja Boys | Soda Pop | ["Soda Pop" Official Lyric Video \| KPop Demon Hunters \| Sony Animation](https://youtu.be/983bBbJx0Mk) | Sony Pictures Animation | manual override |
-| Saja Boys | Your Idol | [‘Your Idol’ Lyric Video \| KPop Demon Hunters \| Netflix](https://youtu.be/fGyTN5UjnL4) | Netflix | manual override |
+| Saja Boys | Your Idol | ["Your Idol" \| Official Song Clip \| KPop Demon Hunters \| Sony Animation](https://youtu.be/cWppAbqm9I8) | Sony Pictures Animation | manual override |
 | SAM KIM & Crush | Make Up | [\[MV\] SAM KIM\(샘김\) \_ Make Up \(Feat. Crush\)](https://youtu.be/r1iFxWW_WjY) | 1theK \(원더케이\) | manual override |
 | SAM KIM & Crush | No Sense | [샘김\(SAMKIM\) - 'No눈치 No Sense \(feat. Crush\)' OFFICIAL MV](https://youtu.be/hK8mMncDXOc) | 안테나 Antenna | manual override |
 | Sam Kim & Loco | Think About' Chu | [\[MV\] Sam Kim\(샘김\), Loco\(로꼬\) \_ Think About' Chu](https://youtu.be/qvAQu5oJWT8) | 1theK \(원더케이\) | manual override |

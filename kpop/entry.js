@@ -1,7 +1,11 @@
 import { start } from '../pop/src/app.js';
 import { DECKS } from '../pop/src/deck.js';
 import * as G from '../pop/src/game.js';
+import { renew } from '../pop/src/saved-cards.js';
 import { videoThumbnail } from '../src/validation.js';
+import { SONG_IDS } from './earlier.js';
+
+renew('kpop.collection.v1', SONG_IDS);
 
 // The old K-pop page kept its cards under one shared key: { idol: { name: n }, song: { 'artist | title': n } }.
 // Carry those over once, for the idols and songs that still exist.
