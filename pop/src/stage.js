@@ -92,8 +92,8 @@ export function measure() {
 /** nodes: { canvas, hub, tuner }. sound: the shared Sound. view: from measure(). */
 export function createStage({ canvas, hub, tuner }, { sound, view }) {
   const root = document.documentElement, label = hub.firstElementChild, desks = new Map();
-  // chase: the index the dial runs along to
-  let current = null, area = null, pressed = -Infinity, chase = null;
+  // chase: the index the dial runs along to. between: something else was pressed since the hub was
+  let current = null, area = null, pressed = -Infinity, between = false, chase = null;
   const quiet = () => reduced.matches || document.hidden;
 
   const dial = new Dial(canvas, {
@@ -184,13 +184,15 @@ export function createStage({ canvas, hub, tuner }, { sound, view }) {
     if (!current || current.state.off) return;
     // when it was pressed: a slow computer may get here much later
     const now = event.timeStamp;
-    // the second half of a double click
-    if (now - pressed < DOUBLE && (current.moving || current.busy)) return;
+    // The second half of a double click. It is not for what the first half brought, which may be another mode or another cup.
+    if (now - pressed < DOUBLE && (current.moving || current.busy || !between)) return;
     pressed = now;
+    between = false;
     sound.unlock();
     current.state.press?.(event);
   }
   hub.addEventListener('click', press);
+  document.addEventListener('click', ({ target }) => { if (target !== hub && target !== label && target !== canvas) between = true; }, true);
   // a held key is one press
   hub.addEventListener('keydown', (event) => { if (event.repeat && event.key !== 'Tab') event.preventDefault(); });
 

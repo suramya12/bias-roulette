@@ -27,6 +27,8 @@ const SLOW = 400;
 const CREDIT = 18.2;
 // a second tap meant for the last pair must not choose from the new one
 const GUARD = 180;
+// ms: nor may a press that was meant for "New cup" or "Start" let the dial choose, when the cup came a moment later
+const BEGUN = 500;
 
 export function createView(section, context) {
   const { config, sound, win, createPlayer, early } = context, desk = context.desk(section);
@@ -49,7 +51,7 @@ export function createView(section, context) {
   const stage = el('div', 'cup-stage', el('div', 'cup-head', heading, count, corner, more), rail.node, video, pair);
   const opening = el('div', 'cup-opening');
   stage.hidden = opening.hidden = true;
-  const wheel = createWheel(desk, { onPress: () => cannotChoose() });
+  const wheel = createWheel(desk, { onPress: ({ timeStamp }) => { if (timeStamp >= dialAt) cannotChoose(); } });
   const sheet = createSheet({ deck, onStart: start, onBack: goBack });
   const result = createResult({ section, context, deck, onUndo: takeBack, onPlay: () => play(), onSheet: openSheet, onBack: goBack, onWatch: (on) => desk.hub('New cup', again, { dark: on }) });
   section.replaceChildren(live, opening, stage, result.node, sheet.node);
@@ -67,7 +69,8 @@ export function createView(section, context) {
   let peek = false;
   // the timer that ends the answer on screen
   let busy = null;
-  let openAt = 0;
+  // from when on a tap, and the hub, count
+  let openAt = 0, dialAt = 0;
   // inside: the side whose video is in the player
   let player = null, inside = -1;
   const game = () => store.current();
@@ -407,6 +410,7 @@ export function createView(section, context) {
   function play(words) {
     peek = false;
     render({ enter: true, focus: true });
+    dialAt = performance.now() + BEGUN;
     announce(words);
   }
 
