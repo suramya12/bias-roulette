@@ -106,7 +106,7 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['lpQC8LCLhUw', 'QzWlpg23GEg', 'Pyar Do Pyar Lo', 'Janbaaz'], ['TvngY4unjn4', 'jTg15DrXhB0', 'Desi Kalakaar', 'Single'], ['Eyx0Hvi1_Ng', 'fz9IDb2FV-0', 'Padi Padi Leche', 'Padi Padi Leche Manasu'],
     ['ysoXp9IcSDs', '3CkNmS8X9qw', 'Chura Liya Hai Tumne Jo Dil Ko', 'Yaadon Ki Baaraat'], ['Xd29mNwjUQQ', '7lfFZs50JHM', 'Kinna Sona', 'Marjaavaan'], ['YnzN4DM0gAA', 'tlkWnGOm34k', 'Aila Re Aila', 'Khatta Meetha'],
     ['WkKWQ6aP9gw', '291X-45t83A', 'Oh Priya Priya', 'Ishq'],
-    ['6436X3QNXLE', 'dvZjQLAjdFM', 'Balleilakka', 'Sivaji: The Boss'], ['qqRlgJ31VaU', 'iS_vWPIm0hw', 'Hamma Hamma', 'Bombay'], ['Ve2a1zWbf88', 'hJBHSmyqv0Y', 'Humraah', 'Malang'],
+    ['6436X3QNXLE', 'K_bqFi0JN5g', 'Suraj Hai Chanda Hai', 'Sivaji: The Boss'], ['dvZjQLAjdFM', 'K_bqFi0JN5g', 'Suraj Hai Chanda Hai', 'Sivaji: The Boss'], ['qqRlgJ31VaU', 'iS_vWPIm0hw', 'Hamma Hamma', 'Bombay'], ['Ve2a1zWbf88', 'hJBHSmyqv0Y', 'Humraah', 'Malang'],
   ]) {
     assert.deepEqual([byId.get(now)?.t, byId.get(now)?.film], [song, film], now);
     assert.ok(!byId.has(before) && renewed.includes(`'${before}': '${now}'`), `${before} -> ${now}`);
@@ -118,12 +118,17 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['1XwYoWDvDLA', 'Baadshah O Baadshah', 'Baadshah', 1999], ['w-Wd4vAbkio', 'Nuvvante Nakistamani', 'Santhosham', 2002], ['cJBCfSJkTXw', 'Masoom Chehra', 'Talaash: The Hunt Begins...', 2003], ['LROwbw1VA74', 'Chandni Roop Ki', 'Dus', 1997],
     ['PiqQAGTcrA0', 'Kasam Se Kasam Se', 'Jaanwar', 1999], ['hEViow4w1QE', 'Woh Kaun Thi', 'X: Past Is Present', 2015], ['IR9i8V86rtA', 'Tamasha', 'Single', 2020],
     ['qFhc3g8BZys', 'Mere Humsafar', 'Keemat', 1998], ['RFfwhrk0TFU', 'Chori Chori Chupke Chupke', 'Chori Chori Chupke Chupke', 2001], ['YLUGwmQK9Yk', 'Chand Aaya Hai', 'Dil Hi Dil Mein', 2000], ['zHHVPFPGHOA', 'Lo Sahib Phir Bhool Gayi Main', 'Maati Maangey Khoon', 1984],
+    ['VObFR0ss0YI', 'Mannile', 'Mazhai', 2005], ['RFNmDyBKqk8', 'Manmarziyan', 'Lootera', 2013], ['dCXBfKs3UI8', 'Naa Jaane Kahan Se Aaya Hai', 'I, Me Aur Main', 2013], ['xycd6Kgk27c', 'Yeh Jism', 'Jism 2', 2012],
+    ['wWftxC5Sqmg', 'Tune Yeh Kya Kiya', 'Bol Radha Bol', 1992], ['4HYrrHIk6l8', 'Aunty Ji', 'Ek Main Aur Ekk Tu', 2012], ['oFeaItjEr1A', 'Satt Bande', 'Parahuna', 2018], ['H2zaqPVQqOI', 'Maine Pee Hai Janab', 'Raaj Mahal', 1982],
+    // The year of the song, not of the day a label put it up again.
+    ['jz2gjvsiubA', 'Meri Chunar Udd Udd Jaye', 'Single', 2000], ['bglReTvdR_g', 'Tu', 'Single', 1998], ['DRoPphw3IdM', 'Mujhe Tumse Mohabbat Hai', 'Qayamat: City Under Threat', 2003],
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
 
 test('a song that was filmed once and sung in two languages is one card, and so is a song with two videos', () => {
   const backups = new Map(data.songs.map((s) => [s.id, s.backups ?? []])), today = newVideos(data.songs);
-  for (const [second, card] of [['tGXnuFu2LHU', '4w4FHupEIo8'], ['vlkNcHDFnGA', 'k-atPa3QUis'], ['jtdnl7bGJhE', 'HfMTwkVQohM'], ['mf60ZIcQk0k', 'BcA53r7e_UI'], ['6UoUE99XAto', '9LHVKp-PgfI'], ['fP62gsrEr7E', 'rhnWwvtGLyQ'], ['bV2GklFBaT8', 'i2ceSzs2y4Q'], ['hWJxJhsVWio', 'yLI2k4Ffc8M']]) {
+  for (const [second, card] of [['tGXnuFu2LHU', '4w4FHupEIo8'], ['vlkNcHDFnGA', 'k-atPa3QUis'], ['jtdnl7bGJhE', 'HfMTwkVQohM'], ['mf60ZIcQk0k', 'BcA53r7e_UI'], ['6UoUE99XAto', '9LHVKp-PgfI'], ['fP62gsrEr7E', 'rhnWwvtGLyQ'], ['bV2GklFBaT8', 'i2ceSzs2y4Q'], ['hWJxJhsVWio', 'yLI2k4Ffc8M'],
+    ['Q-AV9KMLTFc', 'bESWkKFsKZE'], ['ufiWBv9h8dU', 'F-JoqgpSsBc'], ['ZLV6HA-MHKQ', 'fBRp9iIr6K8'], ['qQh_y1vT7jU', 'jnE4lfmLWGU'], ['kNw2G4dE6zk', 'KH4BlIvszws'], ['MgkGPK0Hf64', 'rLih_SVcVcg'], ['xlCRXHsxVVk', 'cqKr__ddilI'], ['p5AYTpfs0NA', 'ndTpO10kmgk'], ['d5KQ3pERQGA', 'xycd6Kgk27c'], ['Wwbd6Ay8g_w', '4HYrrHIk6l8'], ['goPexGc-SoI', 'RFNmDyBKqk8']]) {
     assert.ok(!backups.has(second) && backups.get(card)?.includes(second), `${second} is a backup of ${card}`);
     assert.ok(today.includes(`  '${second}': '${card}',\n`), `the card of ${second} counts for ${card}`);
   }
@@ -329,6 +334,22 @@ test('the songs everybody knows are on the wheel of who is in the video', () => 
     assert.equal(byId.get(id)?.t, song, id);
     assert.ok(data.artists.some((a) => a.name === star && a.songs.includes(id)), `${song}: ${star}`);
   }
+});
+
+test('a star of the film who is not in the video has no card of it', () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  // The label names one actress in the title of the video; the list had every actress of the film, or of another film of that name.
+  for (const [id, there, gone] of [
+    ['2_BOt-1_yiM', 'Kareena Kapoor Khan', 'Zeenat Aman'], ['eH_oARs8j9Q', 'Priyanka Chopra', 'Zeenat Aman'], ['UCsW7nea7sI', 'Shilpa Shetty', 'Kajol'], ['OsBqRHx2JAA', 'Kajol', 'Shilpa Shetty'], ['sd84Wqq6UzM', 'Parineeti Chopra', 'Jacqueline Fernandez'],
+    ['7jhSVtC6Axs', 'Rimi Sen', 'Bipasha Basu'], ['2E2WA8_teMY', 'Udita Goswami', 'Shamita Shetty'], ['L46LdR9j7qA', 'Payal Rajput', 'Kajal Aggarwal'], ['wLtFFR6DQFg', 'Karisma Kapoor', 'Sushmita Sen'], ['h36kZpJGiUA', 'Esha Deol', 'Hansika Motwani'],
+    // She sings there.
+    ['8T7WQrcyE9s', 'Hansika Motwani', 'Shruti Haasan'], ['Hi0zzTVkGhE', 'Rakul Preet Singh', 'Shirley Setia'],
+  ]) {
+    const on = data.artists.filter((a) => a.songs.includes(id)).map((a) => a.name);
+    assert.ok(on.includes(there) && !on.includes(gone) && !byId.get(id).stars.includes(gone), `${id}: ${on}`);
+  }
+  // No star of this game is in these, or the video is two songs at once.
+  for (const id of ['XE5pvFV6zgM', 'OAHn2d5BOR0', 'pUL_SMnp9p4', 'ztpPlMekz0w', 'Tggg23a5mJI', 'OANnnheEoNo']) assert.ok(!byId.has(id), id);
 });
 
 test('the page finds every file it asks for, on this computer and online', async () => {
