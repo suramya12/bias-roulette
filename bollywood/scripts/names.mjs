@@ -109,8 +109,8 @@ export function wrongCard({ song, film, title = '', stars = [], singers = [] }) 
   return '';
 }
 
-// One name in the spellings of several labels: "Pyaar Tune", "Pyar Tune".
-const loose = (text) => key(text).replace(/ /g, '').replace(/w/g, 'v').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/h/g, '').replace(/(.)\1+/g, '$1');
+// One name in the spellings of several labels: "Pyaar Tune" and "Pyar Tune", "Fool & Final" and "Fool N Final".
+const loose = (text) => key(text.replace(/&/g, ' n ')).replace(/\band\b/g, 'n').replace(/ /g, '').replace(/w/g, 'v').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/h/g, '').replace(/(.)\1+/g, '$1');
 // The parts of a video's title, as they are and without "Movie", "Full Video" and the like.
 const partsOf = (title) => title.split(/[|:()"“”[\]–]+|\s-\s/).flatMap((part) => [part.trim(), part.replace(/\b(?:movie|film|full|video|telugu|tamil|hindi|title track|4k|8k|hd|(?:19|20)\d\d)\b/gi, ' ').trim()]).filter(Boolean);
 

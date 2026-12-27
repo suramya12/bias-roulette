@@ -140,12 +140,13 @@ test('a card that cannot be right is known: its title, its recording, its film a
     { song: 'Ek Ladki Bheegi Bhaagi Si', film: 'Single', title: 'Ek Ladki Bheegi Bhaagi Si | Urvashi Rautela |Recreation|Official Video' }, { song: 'Discover', film: 'Undercover', title: 'Discover | Undercover' }, { song: 'Shaan Se', film: 'Shaan', stars: ['Shaan'] },
   ]) assert.equal(wrongCard(card), '', card.song);
 
-  const { film } = readAliases(aliasRows), from = otherFilm([...new Set(data.songs.map((s) => s.film)), 'Bhaag Johnny', 'Thank You', 'Uyire Uyire', 'Nani'], film);
+  const { film } = readAliases(aliasRows), from = otherFilm([...new Set(data.songs.map((s) => s.film)), 'Bhaag Johnny', 'Thank You', 'Uyire Uyire', 'Nani', 'Fool N Final'], film);
   assert.equal(from({ song: 'Kinna Sona', film: 'Marjaavaan', title: 'Kinna Sona FULL VIDEO Song - Bhaag Johnny | Kunal Khemu' }), 'Bhaag Johnny');
   assert.equal(from({ song: 'Pyar Do Pyar Lo', film: 'Janbaaz', title: '"Thank you" "Pyaar Do Pyar Lo" Video Song | Feat. Akshay Kumar' }), 'Thank you');
   assert.equal(from({ song: 'Oh Priya Priya', film: 'Ishq', title: 'Oh Priya Priya - Uyire Uyire |  Video Song | Anup Rubens' }), 'Uyire Uyire');
   for (const card of [
     { song: 'Hoyna Hoyna', film: "Nani's Gang Leader", title: 'Hoyna Hoyna | Gangleader | Nani' }, { song: 'Thank You', film: 'Janbaaz', title: 'Thank You | Rekha' }, { song: 'Kinna Sona', film: 'Single', title: 'Kinna Sona - Bhaag Johnny' },
+    { song: 'Yeh Dooriyan', film: 'Fool & Final', title: 'Yeh Dooriyan | Fool N Final | Shahid Kapoor' },
     { song: 'Kinna Sona', film: 'Marjaavaan', title: 'Kinna Sona | Marjaavan | Bhaag Johnny' }, { song: 'Mera Chand Mujhe Aaya Hai Nazar', film: 'Yeh Hai Mumbai Meri Jaan', year: 1999, title: 'Mera Chand Mujhe Aaya Hai Nazar | Saif Ali Khan | Mr. Aashiq' },
   ]) assert.equal(from(card), '', card.title);
 
