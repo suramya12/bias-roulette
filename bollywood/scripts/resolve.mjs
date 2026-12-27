@@ -25,6 +25,7 @@ const picks = readPicks(await optional('data/picks.csv'));
 const fold = foldText;
 const phonetic = s => fold(s).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ei/g, 'e').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').split(' ').map(w => w.length > 3 ? w.replace(/n$/, '') : w).join(' ');
 const contains = (hay, needle) => !!needle && (` ${phonetic(hay)} `).includes(` ${phonetic(needle)} `);
+for (const r of rows) if (/^\s*#|^[^\p{L}\p{N}]*$/u.test(r.film)) throw new Error(`seeds.csv: ${r.film || 'nothing'} is no film (${r.song})`);
 const names = rows.filter(r => r.deck === 'STARS').map(r => r.name).filter((v, i, a) => a.indexOf(v) === i);
 const singers = [...new Set(rows.flatMap(r => r.singers.split(',').map(s => s.trim()).filter(Boolean)))];
 const films = [...new Set([...rows.map(r => r.film), 'Tera Mera Saath Rahe', 'Kahan Shuru Kahan Khatam'].filter(f => f.split(/\s+/).length >= 3 && f.length >= 12))];

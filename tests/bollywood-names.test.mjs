@@ -84,6 +84,20 @@ STARS,Third Star,Delta,Film,2026,Four,,Third Star
   assert.deepEqual((await step()).songs.filter((s) => s.t === 'Beta').map((s) => [s.id, s.singers, s.by]), [['videoid0001', ['Five'], undefined]]);
 });
 
+test('the film of a song is a film', () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s]));
+  for (const s of data.songs) {
+    assert.doesNotMatch(s.film, /^\s*#|^\W*$/, s.id);
+    // The film Shaan has a song by Shaan; only Chakravarthy (1987) has the name of its composer.
+    assert.ok(s.film === 'Chakravarthy' || !s.composer.split(', ').includes(s.film), `${s.id} ${s.t}: ${s.film} made the music`);
+  }
+  // Their titles name a hashtag, a singer, a director or a star where the film was looked for.
+  for (const [id, film] of Object.entries({
+    rFU28HBP7B0: 'Single', piNBxxgzEj8: 'Gurthunda Seethakalam', '4YY_-w_JpAA': 'Dear Krishna', GlOGXh7u0ow: 'Lal Haveli', JrC2PSY2G80: 'Yuva', gynzVSKgKgc: 'Yuva', nP6FSZM8A30: 'Saawariya',
+  })) assert.ok(byId.get(id)?.film.startsWith(film), `${id}: ${byId.get(id)?.film}`);
+  for (const id of ['fPxRDrIt4Pk', '-rpPQnsP7zg', '79aHDxzkYL4', 'iBp-a212_Qw', 'O-FiIR7JEDY', 'dmlzpTYDC5k', 'yd0DrYimDHY']) assert.ok(!byId.has(id), `${id} is another song or has another star`);
+});
+
 test('every singer and star in the data is a name, and nobody is there under two', () => {
   const { star, singer } = readAliases(aliasRows);
   for (const song of data.songs) {
