@@ -122,6 +122,9 @@ test('a card plays the song it names, and an older card counts for it', async ()
     ['wWftxC5Sqmg', 'Tune Yeh Kya Kiya', 'Bol Radha Bol', 1992], ['4HYrrHIk6l8', 'Aunty Ji', 'Ek Main Aur Ekk Tu', 2012], ['oFeaItjEr1A', 'Satt Bande', 'Parahuna', 2018], ['H2zaqPVQqOI', 'Maine Pee Hai Janab', 'Raaj Mahal', 1982],
     // The year of the song, not of the day a label put it up again.
     ['jz2gjvsiubA', 'Meri Chunar Udd Udd Jaye', 'Single', 2000], ['bglReTvdR_g', 'Tu', 'Single', 1998], ['DRoPphw3IdM', 'Mujhe Tumse Mohabbat Hai', 'Qayamat: City Under Threat', 2003],
+    ['iM3RsJArXy4', 'Hawa Mein Udati Jaaye', 'Single', 2002], ['tSd0rVcC3pk', 'Kya Baat Hai O Jaane Jaan', 'Single', 2000],
+    // A song of a film was filed as a single.
+    ['G8PU1HjZZj4', 'Lehnga', 'Jatt & Juliet 3', 2024], ['MtZkXrbEApk', 'Rang Deeni', 'Dev', 2004], ['mZfucROLgWY', 'Akhiyan', 'Mirza: The Untold Story', 2012], ['EpsGLGHdwXs', 'Gaana Mere Bas Ki Baat Nahin', 'Astitva', 2000],
   ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
 
