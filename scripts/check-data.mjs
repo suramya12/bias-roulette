@@ -77,7 +77,7 @@ export function checkSide(side, data, portraits, before = { artists: [], songs: 
   for (const [name, photo] of Object.entries(portraits)) {
     if (!photo) { say('photos:', name, 'has an empty entry'); continue; }
     if (!photo.img) say('photos:', name, 'has no picture');
-    else if (!safeUrl(photo.img, IMAGE_HOSTS)) say('photos: the page may not load the one of', name, 'from', photo.img);
+    else if (!safeUrl(photo.img, IMAGE_HOSTS)) say(`photos: the page may not load the one of ${name} from ${photo.img}`);
     const missing = [!photo.author?.trim() && 'its maker', !photo.license?.trim() && 'its licence', !safeUrl(photo.page, CREDIT_HOSTS) && 'a page to look it up'].filter(Boolean);
     if (missing.length) say('photos:', name, 'does not name', missing.join(' and '));
     if (photo.mv || !names.has(name)) continue;

@@ -569,7 +569,7 @@ async function longQueue(companion) {
 let chrome;
 try {
   // The long queue is slow until its page says "fast": no song may be saved before Cancel all, however slow the browser is.
-  const [first, second] = await Promise.all([startCompanion('songs', 0.08), startCompanion('many', 0.2)]);
+  const [first, second] = await Promise.all([startCompanion('songs', 0.1), startCompanion('many', 0.2)]);
   chrome = await startChrome();
   await Promise.all([controls(first), longQueue(second)]);
   assert.deepEqual(bad, []);
