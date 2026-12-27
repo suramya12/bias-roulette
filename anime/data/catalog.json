@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T04:29:14.470Z",
+  "generated": "2026-12-27T04:29:51.709Z",
   "songs": [
     {
       "id": "yuko-matsutani|lum-no-love-song",
@@ -89610,6 +89610,64 @@
           "checked": "2026-12-26T15:06:45.449Z"
         },
         "checked": "2026-12-26T15:06:45.449Z"
+      },
+      "flag": null
+    },
+    {
+      "id": "cider-girl|id",
+      "artist": "Cider Girl",
+      "title": "ID",
+      "aliases": [],
+      "kind": "theme",
+      "show": "Fire Force",
+      "use": "ED",
+      "year": 2020,
+      "picked": [
+        "Lavdgx5xHZg"
+      ],
+      "videos": [
+        {
+          "id": "Lavdgx5xHZg",
+          "kind": "mv",
+          "channel": "サイダーガール",
+          "channelId": "UCwG5cZ1dCYXAbrw_P-dQwiw",
+          "title": "サイダーガール “ID” Music Video",
+          "source": "official",
+          "seconds": 240,
+          "views": 2201154,
+          "published": "2020-07-04",
+          "hd": true,
+          "quality": {
+            "hd": true,
+            "width": 1920,
+            "height": 1080,
+            "label": "1080p",
+            "source": "watch-page-formats",
+            "checked": "2026-12-27T04:29:50.918Z"
+          },
+          "checked": "2026-12-27T04:29:50.918Z"
+        }
+      ],
+      "video": {
+        "id": "Lavdgx5xHZg",
+        "kind": "mv",
+        "channel": "サイダーガール",
+        "channelId": "UCwG5cZ1dCYXAbrw_P-dQwiw",
+        "title": "サイダーガール “ID” Music Video",
+        "source": "official",
+        "seconds": 240,
+        "views": 2201154,
+        "published": "2020-07-04",
+        "hd": true,
+        "quality": {
+          "hd": true,
+          "width": 1920,
+          "height": 1080,
+          "label": "1080p",
+          "source": "watch-page-formats",
+          "checked": "2026-12-27T04:29:50.918Z"
+        },
+        "checked": "2026-12-27T04:29:50.918Z"
       },
       "flag": null
     },

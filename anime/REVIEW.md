@@ -1,6 +1,6 @@
 # Anime resolver review
 
-Generated: 2026-12-27T04:29:14.470Z
+Generated: 2026-12-27T04:29:51.709Z
 
 ## Flagged
 
@@ -1936,6 +1936,7 @@ Generated: 2026-12-27T04:29:14.470Z
 | Lenny code fiction — Nounai | [jbTO40J4ENs](https://www.youtube.com/watch?v=jbTO40J4ENs) | Crunchyroll | tv | 90 |
 | Aimer — SPARK-AGAIN | [xLGtT8WuidM](https://www.youtube.com/watch?v=xLGtT8WuidM) | Crunchyroll | tv | 90 |
 | KANA-BOON — Torch of Liberty | [SXe3r64cWTk](https://www.youtube.com/watch?v=SXe3r64cWTk) | Crunchyroll | tv | 90 |
+| Cider Girl — ID | [Lavdgx5xHZg](https://www.youtube.com/watch?v=Lavdgx5xHZg) | サイダーガール | mv | 240 |
 | natori — Zettai Reido | [IuSAC8ZDf1A](https://www.youtube.com/watch?v=IuSAC8ZDf1A) | アニプレックス チャンネル | creditless | 90 |
 | Young Kee — Muteki | [Z8lRhKH6ClE](https://www.youtube.com/watch?v=Z8lRhKH6ClE) | アニプレックス チャンネル | creditless | 90 |
 | mekakushe — Koi no Retronym | [dngS6fxNmag](https://www.youtube.com/watch?v=dngS6fxNmag) | mekakushe official | mv | 229 |
