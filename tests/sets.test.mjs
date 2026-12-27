@@ -32,7 +32,7 @@ test('a song that cannot be won, a double and a small set are reported', () => {
   const songs = catalogs.pop.slice(0, 5).map((s) => ({ side: 'pop', artist: s.artists[0], song: s.title, id: s.id }));
   const build = (list, side = 'pop') => buildSets({ sets: [{ id: 'x', side, name: 'X', blurb: '', songs: list }] }, catalogs).problems;
   assert.deepEqual(build(songs), []);
-  assert.match(build([...songs, { side: 'pop', artist: 'Kali Uchis', song: 'telepatía', id: 'bn_p95HbHoQ' }]).join(), /Kali Uchis - telepatía \(pop\) cannot be won/);
+  assert.match(build([...songs, { side: 'pop', artist: 'Nobody', song: 'Not in any catalogue', id: 'aaaaaaaaaaa' }]).join(), /Nobody - Not in any catalogue \(pop\) cannot be won/);
   assert.match(build([...songs, songs[0]]).join(), /twice/);
   assert.match(build(songs.slice(1)).join(), /at least 5/);
   assert.match(build(songs, 'bridge').join(), /at least 3 sides/);
