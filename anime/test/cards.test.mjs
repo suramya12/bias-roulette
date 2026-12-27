@@ -1,11 +1,11 @@
 // A card is saved under the video id of its song. These tests hold what keeps a card when a song gets another video.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { engineData, main, newVideos } from '../scripts/engine-data.mjs';
 import { createSavedCards, renew } from '../../pop/src/saved-cards.js';
+import { folder } from '../../tests/folder.mjs';
 
 const read = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const id = (n) => String(n).padStart(11, '0');
@@ -48,7 +48,7 @@ test('the other names of a song go into the data, without its own title', () => 
 });
 
 test('the data step writes retired.json by itself', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'anime-cards-'));
+  const root = await folder('anime-cards');
   await mkdir(join(root, 'data'));
   const put = (name, value) => writeFile(join(root, 'data', name), JSON.stringify(value));
   const get = async (name) => JSON.parse(await readFile(join(root, 'data', name), 'utf8'));

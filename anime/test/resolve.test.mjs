@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseSeedLine } from '../scripts/lib.mjs';
 import { parseArgs, queriesFor, resolveSeed, runResolver, createPageLoader, reviewMarkdown, summary } from '../scripts/resolve.mjs';
+import { folder } from '../../tests/folder.mjs';
 
 const fixture = name => readFile(new URL(`fixtures/${name}.html.txt`, import.meta.url), 'utf8');
 const checked = '2026-11-17T00:00:00.000Z';
@@ -179,7 +179,7 @@ test('an official lyric video takes the place of another official video when the
 });
 
 test('a newly reviewed channel never changes the video a saved card points to', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'anime-main-'));
+  const root = await folder('anime-main');
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
   const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
   await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
@@ -194,7 +194,7 @@ test('a newly reviewed channel never changes the video a saved card points to', 
 });
 
 test('a new spelling or a pick among the copies of the catalogue needs no request', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'anime-names-'));
+  const root = await folder('anime-names');
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
   const put = (name, value) => writeFile(join(root, 'data', name), typeof value === 'string' ? value : JSON.stringify(value));
   await put('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
@@ -222,7 +222,7 @@ test('network failures remain visible and retryable', async () => {
 });
 
 test('raw-page cache avoids duplicate requests, refresh bypasses disk, and requests use a 2.5 s gap', async () => {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'anime-pages-'));
+  const cacheDir = await folder('anime-pages');
   let time = 1000, requests = 0;
   const starts = [], waits = [];
   const fetchImpl = async (_url, options) => {
@@ -246,7 +246,7 @@ test('raw-page cache avoids duplicate requests, refresh bypasses disk, and reque
 });
 
 test('HTTP errors and malformed challenge responses are not cached', async () => {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'anime-errors-'));
+  const cacheDir = await folder('anime-errors');
   const url = 'https://www.youtube.com/results?search_query=x';
   const badHTTP = createPageLoader({ cacheDir, fetchImpl: async () => ({ ok: false, status: 503 }) });
   await assert.rejects(badHTTP(url), /HTTP 503/);
@@ -255,7 +255,7 @@ test('HTTP errors and malformed challenge responses are not cached', async () =>
 });
 
 async function sandbox() {
-  const root = await mkdtemp(join(tmpdir(), 'anime-resolver-'));
+  const root = await folder('anime-resolver');
   await mkdir(join(root, 'data', 'seeds'), { recursive: true });
   const json = (name, data) => writeFile(join(root, 'data', name), JSON.stringify(data), 'utf8');
   await json('kinds.json', [{ id: 'theme', seed: 'themes.txt' }]);
