@@ -93,9 +93,27 @@ test('the film of a song is a film', () => {
   }
   // Their titles name a hashtag, a singer, a director or a star where the film was looked for.
   for (const [id, film] of Object.entries({
-    rFU28HBP7B0: 'Single', piNBxxgzEj8: 'Gurthunda Seethakalam', '4YY_-w_JpAA': 'Dear Krishna', GlOGXh7u0ow: 'Lal Haveli', JrC2PSY2G80: 'Yuva', gynzVSKgKgc: 'Yuva', nP6FSZM8A30: 'Saawariya',
+    rFU28HBP7B0: 'Single', piNBxxgzEj8: 'Gurthunda Seethakalam', '4YY_-w_JpAA': 'Dear Krishna', GlOGXh7u0ow: 'Lal Haveli', JrC2PSY2G80: 'Yuva', gynzVSKgKgc: 'Yuva', r5jimPyHPII: 'Saawariya',
   })) assert.ok(byId.get(id)?.film.startsWith(film), `${id}: ${byId.get(id)?.film}`);
   for (const id of ['fPxRDrIt4Pk', '-rpPQnsP7zg', '79aHDxzkYL4', 'iBp-a212_Qw', 'O-FiIR7JEDY', 'dmlzpTYDC5k', 'yd0DrYimDHY']) assert.ok(!byId.has(id), `${id} is another song or has another star`);
+});
+
+test('a card plays the song it names, and an older card counts for it', async () => {
+  const byId = new Map(data.songs.map((s) => [s.id, s])), renewed = await readFile(file('bollywood/new-videos.js'), 'utf8');
+  // The video of a card in 1.2.0 was another song of the film, another film's song of that name, or somebody else's version of it.
+  for (const [before, now, song, film] of [
+    ['1jjDs69WWUQ', 'iCKp0SmF9T8', 'Mujhse Shaadi Karogi', 'Mujhse Shaadi Karogi'], ['8XtXLVylOoU', 'bKZTnnFU9HA', 'Kuch Kuch Hota Hai', 'Kuch Kuch Hota Hai'], ['kzTWRX9Dhrg', 'rkOakcMqJ-8', 'Chalte Chalte', 'Chalte Chalte'],
+    ['lpQC8LCLhUw', 'QzWlpg23GEg', 'Pyar Do Pyar Lo', 'Janbaaz'], ['TvngY4unjn4', 'jTg15DrXhB0', 'Desi Kalakaar', 'Single'], ['Eyx0Hvi1_Ng', 'fz9IDb2FV-0', 'Padi Padi Leche', 'Padi Padi Leche Manasu'],
+    ['ysoXp9IcSDs', '3CkNmS8X9qw', 'Chura Liya Hai Tumne Jo Dil Ko', 'Yaadon Ki Baaraat'], ['Xd29mNwjUQQ', '7lfFZs50JHM', 'Kinna Sona', 'Marjaavaan'], ['YnzN4DM0gAA', 'tlkWnGOm34k', 'Aila Re Aila', 'Khatta Meetha'],
+    ['6436X3QNXLE', 'dvZjQLAjdFM', 'Balleilakka', 'Sivaji: The Boss'], ['qqRlgJ31VaU', 'iS_vWPIm0hw', 'Hamma Hamma', 'Bombay'], ['Ve2a1zWbf88', 'hJBHSmyqv0Y', 'Humraah', 'Malang'],
+  ]) {
+    assert.deepEqual([byId.get(now)?.t, byId.get(now)?.film], [song, film], now);
+    assert.ok(!byId.has(before) && renewed.includes(`'${before}': '${now}'`), `${before} -> ${now}`);
+  }
+  for (const [id, song, film, year] of [
+    ['ypSSrlyi5RQ', 'Ishq Di Galli Vich', 'No Entry', 2005], ['EsXG4YET4zs', 'Husnn Hai Suhaana', 'Coolie No. 1', 2020], ['svZPpCAxTQM', 'Husn Hai Suhana', 'Coolie No. 1', 1995], ['mhOkHwCH73g', 'Baarish', 'Single', 2020],
+    ['qFhc3g8BZys', 'Mere Humsafar', 'Keemat', 1998], ['RFfwhrk0TFU', 'Chori Chori Chupke Chupke', 'Chori Chori Chupke Chupke', 2001], ['YLUGwmQK9Yk', 'Chand Aaya Hai', 'Dil Hi Dil Mein', 2000], ['zHHVPFPGHOA', 'Lo Sahib Phir Bhool Gayi Main', 'Maati Maangey Khoon', 1984],
+  ]) assert.deepEqual([byId.get(id)?.t, byId.get(id)?.film, byId.get(id)?.year], [song, film, year], id);
 });
 
 test('every singer and star in the data is a name, and nobody is there under two', () => {
@@ -164,7 +182,7 @@ test('a song is there once, and the card of the video that went is the card of t
     assert.ok(!seen.has(at) || seen.get(at).singers.join() !== s.singers.join(), `${s.id} and ${seen.get(at)?.id}: ${s.t}`);
     seen.set(at, s);
   }
-  for (const [gone, stays] of [['Zti5s48tc7k', 'iMmKHLFZn10'], ['bSjVgMphIys', 'CB1XRxtn1TU'], ['K7o5Q2gBNF8', 'CqbKevWZQqE'], ['Sj7uK0vy6xI', 'auIDhujdAc4'], ['2m5p6ricIbQ', 'ASdyYQCT1fs'], ['1OHxdH2b5d8', 'tWetokWmX4g'], ['fPxRDrIt4Pk', 'nP6FSZM8A30']])
+  for (const [gone, stays] of [['Zti5s48tc7k', 'iMmKHLFZn10'], ['bSjVgMphIys', 'CB1XRxtn1TU'], ['K7o5Q2gBNF8', 'CqbKevWZQqE'], ['Sj7uK0vy6xI', 'auIDhujdAc4'], ['2m5p6ricIbQ', 'ASdyYQCT1fs'], ['1OHxdH2b5d8', 'tWetokWmX4g'], ['fPxRDrIt4Pk', 'r5jimPyHPII'], ['nP6FSZM8A30', 'r5jimPyHPII']])
     assert.ok(!byId.has(gone) && byId.get(stays).backups.includes(gone), `${gone} -> ${stays}`);
   assert.equal(await readFile(file('bollywood/new-videos.js'), 'utf8'), newVideos(data.songs), 'run node bollywood/scripts/resolve.mjs');
   assert.doesNotMatch(newVideos([{ id: 'a', backups: ['b', 'c'] }, { id: 'd', backups: ['c', 'a', 'e'] }]), /'c'|'a': 'd'/, 'a video of two songs, and one that is a song itself, stand for nothing');
