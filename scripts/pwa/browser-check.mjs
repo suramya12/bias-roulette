@@ -298,8 +298,8 @@ const checks = {
 
       await outdated(async (page) => {
         await page.eval(`location.hash = 'roulette=' + encodeURIComponent(${JSON.stringify(`a.${gone.name}`)})`);
-        await page.until(`!document.querySelector('#roulette .take').hidden`);
-        await page.eval(`document.querySelector('#roulette .take').click()`);
+        await page.until(`/^Choose /.test(${LABEL})`);
+        await page.eval(`document.querySelector('#hub').click()`);
         await page.until(`${LABEL} === 'Reload'`);
         assert.equal(await page.eval(`document.querySelector('#roulette .over').textContent`), 'The songs have changed since you opened this page.');
         await reloaded(page, `${HUB}.click()`);
@@ -594,9 +594,9 @@ const checks = {
     await page.go(`${site.url}${side}/?set#collection=${encodeURIComponent(`t.${set.id}`)}`);
     await page.until('document.querySelector("#colItem")?.hidden === false');
     await page.eval(`[...document.querySelectorAll('#colRest .name-btn')].find((node) => node.textContent.startsWith(${JSON.stringify(song.t.split(' (')[0])})).click()`);
-    await page.until(`!document.querySelector('#roulette').hidden && document.querySelector('.take').checkVisibility()`);
+    await page.until(`!document.querySelector('#roulette').hidden && /^Choose /.test(document.querySelector('#hubLabel').textContent)`);
     assert.equal(await page.eval('document.querySelector("#tuner").getAttribute("aria-valuetext")'), ownerOf(song, artists).name);
-    await page.eval('document.querySelector(".take").click()');
+    await page.eval('document.querySelector("#hub").click()');
     await page.until(`${PLAYER} === 'No connection. Videos need one.'`, 40_000);
     await page.eval('window.saved = null; document.querySelector(".mode:not([hidden]) .share").click()');
     await page.until('window.saved');

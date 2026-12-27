@@ -175,7 +175,7 @@ export default [{
     const press = async () => {
       await until('document.querySelector("#colItem")?.hidden === false');
       await evaluate(`[...document.querySelectorAll('#colRest .name-btn')].find((node) => node.textContent.startsWith(${json(song.t.split(' (')[0])})).click()`);
-      await until(`!document.querySelector('#roulette').hidden && document.querySelector('.take').checkVisibility()`);
+      await until(`!document.querySelector('#roulette').hidden && /^Choose /.test(${hub})`);
       assert.equal(await evaluate('document.querySelector("#tuner").getAttribute("aria-valuetext")'), owner.name);
       assert.match(await evaluate('document.querySelector(".hint").textContent'), /is one of (their|its) \d+ songs\.$|is (their|its) one song\.$/);
     };
@@ -183,7 +183,7 @@ export default [{
     await parts(page, { slow: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();
-    await click('.take');
+    await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     assert.ok(owner.songs.includes(await evaluate('__yt[0].videoId')), 'one of theirs');
     // Never.
@@ -191,7 +191,7 @@ export default [{
     await parts(page, { broken: 'artists' });
     await go(page, `kpop/#collection=${encodeURIComponent(`t.${set.id}`)}`, 'document.querySelector("#colItem")?.hidden === false');
     await press();
-    await click('.take');
+    await click('#hub');
     await until('__yt.length === 1 && __yt[0].plays === 1');
     // Nothing comes: the set does not open, says why, and the list of sets is there.
     await parts(page, { broken: REST });

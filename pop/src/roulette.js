@@ -92,6 +92,8 @@ function createRoulette(section, context) {
   // the showdown: its rules, what it spins over, and which half it is
   let duel = null, items = null, stage = 'artist';
   let band = null;
+  // the hub chooses the name that the visitor came for (show)
+  let aimed = false;
 
   // ---------- keep playing ----------
   // the next round waits for the visitor to look at the tab again, and to close a sheet
@@ -175,6 +177,7 @@ function createRoulette(section, context) {
   Object.assign(desk.on, {
     tick(index, speed) {
       if (phase === 'watch') return;
+      if (aimed && !desk.busy) { aimed = false; setHint(''); desk.hub('Spin', press); }
       // Without a photo the titles stand in the picture, and it is there that one after the other lights up.
       if (band.kind === 'songs' && picture.words) picture.light(index); else setName(band.full(index), speed);
     },
@@ -188,6 +191,7 @@ function createRoulette(section, context) {
       const level = desk.area.side ? 'idle' : 'landed';
       // turned on its side
       if (stage === 'votes' && phase !== 'watch' && desk.state.level !== level) { if (phase === 'idle' && !desk.busy) gathered(); else desk.level(level); return; }
+      if (aimed) aim();
       const { text } = shown;
       if (!text) return;
       if (artist && readout.classList.contains('landed') && !readout.classList.contains('duel')) setArtist();
@@ -201,10 +205,16 @@ function createRoulette(section, context) {
     if (phase !== 'idle') return;
     setHint('');
     setName(band.full(index));
-    const name = band.label(index);
-    take.textContent = name.length > 20 ? 'Choose this one' : `Choose ${name}`;
+    take.textContent = chooseOf(index);
     take.hidden = false;
   }
+  /** The hub chooses the name at the pointer. On a phone on its side it has room for short words only. */
+  function aim() {
+    const { index } = desk, next = band.list[index];
+    aimed = true;
+    desk.hub(chooseOf(index, desk.area.short ? 10 : 14), () => choose(next));
+  }
+  const chooseOf = (index, word = 20, name = band.label(index)) => (name.length > 20 || name.split(/[\s-]/).some((one) => one.length > word) ? 'Choose this one' : `Choose ${name}`);
 
   // ---------- the screens ----------
   function screen(watching) {
@@ -230,6 +240,7 @@ function createRoulette(section, context) {
   const of = noun === 'title' ? 'its' : 'their';
   function idle() {
     phase = 'idle';
+    aimed = false;
     stage = 'artist';
     duel = artist = song = null;
     screen(false);
@@ -310,6 +321,7 @@ function createRoulette(section, context) {
   }
   async function run(work) {
     const mine = ++turn;
+    aimed = false;
     gate.cancel();
     auto.invalidate();
     player.clearAutoPaused();
@@ -675,13 +687,17 @@ function createRoulette(section, context) {
   }
 
   // ---------- a name from the Collection, while something is here ----------
-  /** The dial stands on this artist, to be chosen. wanted: the song it is about. */
+  /**
+   * The dial stands on this artist, and the hub chooses them: that is what the visitor came for. Once the dial is moved to
+   * another name, or after this one, the hub spins again. wanted: the song it is about.
+   */
   function show(next, wanted) {
     const list = around(next), at = list.indexOf(next), count = next.n;
     engrave(bandOf.artists(list), at);
     desk.on.turned = turned;
-    desk.hub('Spin', press);
-    turned(at);
+    setHint('');
+    setName(band.full(at));
+    aim();
     if (wanted) setHint(`“${bare(wanted.t)}” is ${count > 1 ? 'one of ' : ''}${noun === 'title' ? 'its' : 'their'} ${count > 1 ? `${count} songs` : 'one song'}.`);
   }
   const ask = $('dialog');
